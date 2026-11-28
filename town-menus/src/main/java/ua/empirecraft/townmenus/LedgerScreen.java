@@ -170,7 +170,7 @@ final class LedgerScreen extends Screen {
     private void buildSale() {
         var held = object(data,"held");
         var codes = array(data,"codes");
-        if (held.isEmpty() || codes.isEmpty()) {
+        if (held.size() == 0 || codes.isEmpty()) {
             button(body, top + 65, 105, "Оновити", () -> refresh(page), true);
             return;
         }
@@ -416,9 +416,9 @@ final class LedgerScreen extends Screen {
 
     private void drawSale(GuiGraphics g) {
         var held = object(data,"held");
-        if (held.isEmpty() || array(data,"codes").isEmpty()) {
+        if (held.size() == 0 || array(data,"codes").isEmpty()) {
             String label = text(data,"hint");
-            if (label.isEmpty()) label = held.isEmpty() ? "Візьми товар у головну руку й онови екран." : "На ринку немає дозволеної валюти.";
+            if (label.isEmpty()) label = held.size() == 0 ? "Візьми товар у головну руку й онови екран." : "На ринку немає дозволеної валюти.";
             int line = top;
             for (var row : font.split(Component.literal(label),bodyW)) {
                 g.drawString(font,row,body,line,INK,false); line += 12;
