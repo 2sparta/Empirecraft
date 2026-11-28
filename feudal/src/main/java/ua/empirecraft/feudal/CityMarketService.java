@@ -222,6 +222,25 @@ public final class CityMarketService {
             event(a,market,"ORDER",key+" "+side+" "+quantity+" @"+price+" tariff="+expectedTariff);match(key);return key;
         });
     }
+    /** Immediate purchase at the selected listing's limit. A partial fill or stale quote leaves no order. */
+    public String purchaseListing(Actor actor, String request, String market, Place place, String listing,
+                                  long quantity, long price, long tariff) {
+        return db.atomic(() -> {
+            access(market, Department.GOODS, place);
+            var offer = order(listing);
+            require(market.equals(string(offer, "market")) && "SELL".equals(string(offer, "side"))
+                    && "GOODS".equals(string(offer, "department")) && "OPEN".equals(string(offer, "state"))
+                    && !actor.id().equals(string(offer, "owner")) && number(offer, "price") == price
+                    && number(offer, "remaining") >= quantity && number(offer, "ends") > s.now(),
+                    LocalText.tr("Лот змінився або вже проданий. Онови список."));
+            String purchase = order(actor, request, market, place, Department.GOODS,
+                    string(offer, "spec"), "", string(offer, "code"), "BUY", quantity, price, 1, tariff, null);
+            require("FILLED".equals(string(order(purchase), "state")),
+                    LocalText.tr("Доступної кількості вже недостатньо. Кошти не списано."));
+            return purchase;
+        });
+    }
+
     Map<String,Object> order(String id)throws SQLException {var o=db.one("SELECT * FROM cm_orders WHERE id=?",id);require(o!=null,LocalText.tr("Заявку не знайдено."));return o;}
     long priority()throws SQLException {return number(db.one("SELECT NEXT VALUE FOR cm_priority AS n"),"n");}
     void resumeMatch(String market,Department d)throws SQLException {if(!open(market,d))return;for(var r:db.query("SELECT id FROM cm_orders WHERE market=? AND department=? AND state='OPEN' ORDER BY priority",market,d.name()))match(string(r,"id"));}

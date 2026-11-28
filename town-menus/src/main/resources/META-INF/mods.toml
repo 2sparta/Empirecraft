@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All rights reserved"
+
+[[mods]]
+modId="empirecraft_town_menus"
+version="1.0.0"
+displayName="Empirecraft Town Menus"
+displayTest="IGNORE_ALL_VERSION"
+description="Native town and market screens for the Empirecraft Forge server."
+
+[[dependencies.empirecraft_town_menus]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
