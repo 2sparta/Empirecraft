@@ -1,0 +1,44 @@
+name: Forge town and market menus
+on:
+  pull_request:
+    paths: ['town-menus/**', 'forge-migration/**', '.github/workflows/town-menus.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /town-menus/
+            /potato-client/gradle/
+            /potato-client/gradlew
+            /forge-migration/
+            /feudal/src/main/java/
+            /server/libraries/
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build the Forge Towny backend and test the ledger
+        run: |
+          mkdir -p work/town-menus
+          curl -fsSL --retry 2 https://repo.maven.apache.org/maven2/com/h2database/h2/2.2.224/h2-2.2.224.jar -o work/town-menus/h2.jar
+          python3 forge-migration/build.py --forge-version 1.20.1-47.4.28 --h2 work/town-menus/h2.jar --test
+      - name: Compile and remap the native screens for Forge
+        working-directory: town-menus
+        run: bash ../potato-client/gradlew build --no-daemon
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: empirecraft-town-menus
+          path: |
+            town-menus/build/libs/empirecraft-town-menus-1.0.0.jar
+            work/forge-migration/empirecraft-towny-forge-0.6.0.jar
+          if-no-files-found: error
