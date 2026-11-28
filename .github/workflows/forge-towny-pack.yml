@@ -1,7 +1,7 @@
 name: Installed Forge Towny
 on:
   pull_request:
-    paths: ['forge-migration/**', 'server/mods/empirecraft-towny-forge-*', '.github/workflows/forge-towny-pack.yml']
+    paths: ['forge-migration/**', 'server/mods/empirecraft-towny-forge-*', 'server/mods/empirecraft-towny-journeymap-*', 'server/mods/empirecraft-world-rules-*', '.github/workflows/forge-towny-pack.yml']
   workflow_dispatch:
 
 permissions:
@@ -18,6 +18,12 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /forge-migration/tests/smoke_installed.py
+            /forge-migration/build_towny_consumers.py
+            /bridge/src/main/java/ua/empirecraft/townymap/TownyAccess.java
+            /world-rules/src/main/java/ua/empirecraft/worldrules/TownyWilderness.java
+            /mods/empirecraft-towny-journeymap-1.14.1.jar
+            /server/mods/empirecraft-towny-journeymap-1.14.1.jar
+            /server/mods/empirecraft-world-rules-1.0.4.jar
             /server/unix_args.txt
             /server/libraries/
             /server/mods/empirecraft-towny-forge-*
@@ -30,3 +36,12 @@ jobs:
         run: sha256sum -c empirecraft-towny-forge-0.6.0.jar.sha256
       - name: Start Forge 47.4.28 and verify Towny commands
         run: python3 forge-migration/tests/smoke_installed.py
+      - name: Build the Forge adapters for JourneyMap and natural renewal
+        run: |
+          git fetch --no-tags --depth=1 origin 36ef833cf5920f38d272bc858449312d60098adf
+          python3 forge-migration/build_towny_consumers.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forge-towny-consumers
+          path: work/forge-towny-consumers/*.jar
+          if-no-files-found: error

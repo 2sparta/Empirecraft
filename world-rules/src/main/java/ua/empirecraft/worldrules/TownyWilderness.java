@@ -5,10 +5,14 @@ import java.lang.reflect.Method;
 import java.util.function.Predicate;
 import java.util.logging.Logger;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 
 /** Read Towny on the server thread through Towny's loader; never guess an unavailable claim. */
 public final class TownyWilderness {
     private final Predicate<String> worlds;
+    private static final String FORGE_TOWNY = "ua.empirecraft.townyforge.TownyForge";
+    private boolean forgeChecked;
+    private Method forgeWilderness, forgeWorld;
     private Object plugin;
     private Class<?> bukkit, pluginType;
     private Method getInstance, isTownyWorld, getTownBlock;
@@ -19,6 +23,14 @@ public final class TownyWilderness {
     public TownyWilderness(Predicate<String> worlds) { this.worlds=worlds; }
     public boolean allowed(Object level, BlockPos pos) {
         try {
+            if (!forgeChecked) bindForge();
+            if (forgeWilderness != null) {
+                if (!(level instanceof ServerLevel server) || !server.m_7654_().m_18695_()) return false;
+                String dimension = server.m_46472_().m_135782_().toString();
+                String alias = (String) forgeWorld.invoke(null, dimension);
+                return (worlds.test(dimension) || (alias != null && worlds.test(alias)))
+                        && Boolean.TRUE.equals(forgeWilderness.invoke(null, server, pos));
+            }
             if (bukkit == null) { bukkit = Class.forName("org.bukkit.Bukkit"); pluginType = Class.forName("org.bukkit.plugin.Plugin"); }
             if (!Boolean.TRUE.equals(bukkit.getMethod("isPrimaryThread").invoke(null))) return false;
             Object manager = bukkit.getMethod("getPluginManager").invoke(null);
@@ -41,6 +53,20 @@ public final class TownyWilderness {
             }
             return false;
         }
+    }
+
+    private void bindForge() throws ReflectiveOperationException {
+        Class<?> towny;
+        try {
+            towny = Class.forName(FORGE_TOWNY);
+        } catch (ClassNotFoundException absent) {
+            forgeChecked = true;
+            return;
+        }
+        Method world = towny.getMethod("legacyWorld", String.class);
+        forgeWilderness = towny.getMethod("wilderness", ServerLevel.class, BlockPos.class);
+        forgeWorld = world;
+        forgeChecked = true;
     }
 
     private void bind(Object current) throws ReflectiveOperationException {
