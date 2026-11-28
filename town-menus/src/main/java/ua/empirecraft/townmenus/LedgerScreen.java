@@ -36,6 +36,7 @@ final class LedgerScreen extends Screen {
     private String confirmation = "";
     private String confirmationLabel = "";
     private List<JsonObject> filtered = List.of();
+    private final List<Button> rowButtons = new ArrayList<>();
 
     private LedgerScreen(String token, JsonObject data) {
         super(Component.literal("Міська рада"));
@@ -83,6 +84,7 @@ final class LedgerScreen extends Screen {
         top = y + 72;
         bottom = y + h - 48;
         searchBox = priceBox = quantityBox = null;
+        rowButtons.clear();
         String[][] tabs = market() ? MARKET : TOWN;
         int step = Math.min(28, Math.max(20, (h - 66) / tabs.length));
         for (int i = 0; i < tabs.length; i++) {
@@ -118,8 +120,8 @@ final class LedgerScreen extends Screen {
         }
         button(body + bodyW - 22, y + 43, 22, "↻", () -> refresh(page), true);
         updateRows();
-        button(body, bottom + 4, 27, "‹", () -> { start = Math.max(0, start - visible()); }, true);
-        button(body + bodyW - 27, bottom + 4, 27, "›", () -> { start = Math.min(lastStart(), start + visible()); }, true);
+        button(body, bottom + 4, 27, "‹", () -> scroll(-visible()), true);
+        button(body + bodyW - 27, bottom + 4, 27, "›", () -> scroll(visible()), true);
         if (listings) {
             var markets = array(data,"markets");
             if (markets.size() > 1) {
@@ -303,6 +305,30 @@ final class LedgerScreen extends Screen {
         });
         filtered = results.toList();
         start = Math.min(start,lastStart());
+        buildRowButtons();
+    }
+
+    private void scroll(int delta) {
+        start = Math.max(0, Math.min(lastStart(), start + delta));
+        buildRowButtons();
+    }
+
+    private void buildRowButtons() {
+        for (var widget : rowButtons) removeWidget(widget);
+        rowButtons.clear();
+        if (page.equals("residents")) return;
+        int actionW = Math.min(69, bodyW / 3);
+        for (int i = start; i < Math.min(filtered.size(), start + visible()); i++) {
+            var row = filtered.get(i);
+            boolean enabled = !flag(row,"own") && (!page.equals("orders") || flag(row,"enabled"));
+            String label = switch (page) {
+                case "buy" -> flag(row,"own") ? "Свій лот" : "Купити";
+                case "orders" -> enabled ? "Скасувати" : "В обробці";
+                default -> "Забрати";
+            };
+            rowButtons.add(button(body + bodyW - actionW, top + (i-start)*28 + 4, actionW - 3,
+                    clipped(label, actionW-7), () -> select(row), enabled));
+        }
     }
 
     private int visible() { return Math.max(1,(bottom - top - 2) / 28); }
@@ -313,29 +339,21 @@ final class LedgerScreen extends Screen {
 
     @Override public boolean mouseScrolled(double mx,double my,double delta) {
         if (confirmation.isEmpty() && list() && mx >= body && mx < body + bodyW && my >= top && my < bottom) {
-            start = Math.max(0,Math.min(lastStart(),start-(int)Math.signum(delta)*2));
+            scroll(-(int)Math.signum(delta) * 2);
             return true;
         }
         return super.mouseScrolled(mx,my,delta);
     }
 
-    @Override public boolean mouseClicked(double mx,double my,int button) {
-        if (super.mouseClicked(mx,my,button)) return true;
-        if (button != 0 || busy || !confirmation.isEmpty() || !list() || page.equals("residents")
-                || mx < body + bodyW - Math.min(69, bodyW / 3) || mx >= body + bodyW || my < top || my >= bottom) return false;
-        int index = start + (int)(my - top) / 28;
-        if (index >= filtered.size() || index >= start + visible()) return false;
-        var row = filtered.get(index);
-        if (flag(row,"own") || (page.equals("orders") && !flag(row,"enabled"))) return false;
+    private void select(JsonObject row) {
         selected = row;
         switch (page) {
             case "buy" -> { confirmation = "buy"; confirmationLabel = "Купити " + name(row) + "?"; }
             case "orders" -> { confirmation = "cancel"; confirmationLabel = "Скасувати «" + name(row) + "»?"; }
             case "assets" -> { confirmation = "collect"; confirmationLabel = "Забрати «" + name(row) + "»?"; }
-            default -> { return false; }
+            default -> { return; }
         }
         rebuildWidgets();
-        return true;
     }
 
     @Override public void render(GuiGraphics g,int mx,int my,float partial) {
@@ -347,7 +365,7 @@ final class LedgerScreen extends Screen {
         g.fill(x+8,y+33,x+w-8,y+34,0xffb39659);
         g.drawString(font, clipped(text(data,"title").isEmpty()? "Міська рада" : text(data,"title"), w-48), x+12,y+13,GOLD,false);
         if (!confirmation.isEmpty()) drawConfirmation(g);
-        else if (list()) drawList(g,mx,my);
+        else if (list()) drawList(g);
         else if (page.equals("sell")) drawSale(g);
         else if (page.equals("more") || page.equals("feudal")) {
             g.drawString(font,"Подробиці обраної служби відкриються в чаті.",body,bottom-15,FADED,false);
@@ -363,7 +381,7 @@ final class LedgerScreen extends Screen {
         super.render(g,mx,my,partial);
     }
 
-    private void drawList(GuiGraphics g,int mx,int my) {
+    private void drawList(GuiGraphics g) {
         if (filtered.isEmpty()) {
             String hint = text(data,"hint");
             if (hint.isEmpty() || page.equals("orders") || page.equals("assets")) hint = "Записів немає.";
@@ -389,13 +407,7 @@ final class LedgerScreen extends Screen {
             else if (page.equals("orders")) detail += " · " + number(row,"remaining") + " × " + text(row,"price") + " " + text(row,"unit");
             else if (page.equals("assets") && !icon.isEmpty()) detail += " · " + number(row,"remaining") + " шт.";
             g.drawString(font,clipped(detail,bodyW-(textX-body)-actionW-4),textX,sy+15,FADED,false);
-            boolean active = !busy && !flag(row,"own") && (!page.equals("orders") || flag(row,"enabled"));
-            int bx = body + bodyW - actionW;
-            boolean hover = mx>=bx && mx<body+bodyW && my>=sy && my<sy+27;
-            g.fill(bx,sy+4,body+bodyW-3,sy+23, active ? hover ? 0xff575b43 : 0xff3c4434 : 0xff77716a);
-            String action = switch (page) { case "buy" -> flag(row,"own")?"Свій лот":"Купити";
-                case "orders" -> flag(row,"enabled")?"Скасувати":"В обробці"; default -> "Забрати"; };
-            g.drawCenteredString(font,action,bx+(actionW-3)/2,sy+9,0xfffaf0d6);
+
         }
         String count = filtered.isEmpty() ? "0" : (start+1) + "–" + Math.min(filtered.size(),start+visible()) + " / " + filtered.size();
         if (flag(data,"truncated") && page.equals("buy")) count += " · перші 300 лотів";
@@ -426,7 +438,10 @@ final class LedgerScreen extends Screen {
         }
         if (confirmation.equals("buy")) {
             g.drawString(font,clipped("До " + text(selected,"price") + " " + text(selected,"unit") + " за одиницю + збір ринку",bodyW),body,top+30,FADED,false);
-            g.drawString(font,"Доступно: "+number(selected,"remaining"),body,top+43,FADED,false);
+            String condition = number(selected,"durabilityMax") > 0
+                    ? " · Міцність " + number(selected,"durability") + "/" + number(selected,"durabilityMax") : "";
+            if (flag(selected,"enchanted")) condition += " · Зачаровано";
+            g.drawString(font,clipped("Доступно: "+number(selected,"remaining")+condition,bodyW),body,top+43,FADED,false);
         }
         if (confirmation.equals("sell")) {
             g.drawString(font,clipped(sellPrice + " " + text(selected,"unit") + " / од.  ·  " + days + " д.  ·  + збір ринку",bodyW),body,top+34,FADED,false);

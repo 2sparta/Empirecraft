@@ -30,7 +30,7 @@ public final class TownMenus {
     private static final Gson JSON = new Gson();
     private static final Map<UUID, Session> SESSIONS = new java.util.HashMap<>();
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("empirecraft", "town_menus"), () -> "1", TownMenus::accepts, TownMenus::accepts);
+            new ResourceLocation("empirecraft", "town_menus"), () -> "1", NetworkRegistry.acceptMissingOr("1"), NetworkRegistry.acceptMissingOr("1"));
 
     public TownMenus() {
         CHANNEL.registerMessage(0, Request.class, Request::encode, Request::decode,
@@ -41,10 +41,6 @@ public final class TownMenus {
             if (event.getEntity() instanceof ServerPlayer player) SESSIONS.remove(player.getUUID());
         });
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> SESSIONS.clear());
-    }
-
-    private static boolean accepts(String v) {
-        return v.equals("1") || v.equals(NetworkRegistry.ABSENT) || v.equals(NetworkRegistry.ACCEPTVANILLA);
     }
 
     /** Called by the Forge Towny backend on the server thread. The callback belongs to one player and one opening. */

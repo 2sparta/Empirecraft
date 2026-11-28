@@ -223,19 +223,9 @@ final class ForgeTownScreens {
         long quantity = amount(query, "quantity", 1_000_000);
         long price = amount(query, "price", CurrencyService.MAX_MONEY);
         long tariff = amount(query, "tariff", Integer.MAX_VALUE);
-        return f.db.atomic(() -> {
-            var offer = f.markets.order(listing);
-            require(market.equals(string(offer, "market")) && "SELL".equals(string(offer, "side"))
-                    && "GOODS".equals(string(offer, "department")) && "OPEN".equals(string(offer, "state"))
-                    && !user.actor().id().equals(string(offer, "owner")) && number(offer, "price") == price
-                    && number(offer, "remaining") >= quantity && number(offer, "ends") > f.realms.now(),
-                    "Лот змінився або вже проданий. Онови список.");
-            String order = f.markets.order(user.actor(), request(), market, ForgeFeudal.place(user.player()), GOODS,
-                    string(offer, "spec"), "", string(offer, "code"), "BUY", quantity, price, 1, tariff, null);
-            require("FILLED".equals(string(f.markets.order(order), "state")),
-                    "Доступної кількості вже недостатньо. Кошти не списано.");
-            return "Покупку завершено. Забери товар у вкладці «Видача».";
-        });
+        f.markets.purchaseListing(user.actor(), request(), market, ForgeFeudal.place(user.player()),
+                listing, quantity, price, tariff);
+        return "Покупку завершено. Забери товар у вкладці «Видача».";
     }
 
     private String sell(ForgeFeudalCommands.User user, JsonObject query) throws Exception {
@@ -295,7 +285,8 @@ final class ForgeTownScreens {
         var key = ForgeRegistries.ITEMS.getKey(item.m_41720_());
         if (key == null) return Map.of();
         return Map.of("item", key.toString(), "name", shortName(item.m_41786_().getString()), "custom", item.m_41788_(),
-                "count", item.m_41613_());
+                "durabilityMax", item.m_41776_(), "durability", Math.max(0, item.m_41776_() - item.m_41773_()),
+                "enchanted", item.m_41793_());
     }
 
     private static String shortName(String name) {
