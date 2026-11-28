@@ -1,0 +1,24 @@
+{
+  "category": "immersive_jewelry:trouble",
+  "icon": "minecraft:barrier",
+  "name": "book.immersive_jewelry.entry.trouble.common",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.trouble.common.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.trouble.common.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.trouble.common.2",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.trouble.common.3",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 0
+}

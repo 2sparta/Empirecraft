@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:crops",
+  "icon": "minecraft:wheat_seeds",
+  "name": "Дикий рис",
+  "pages": [
+    {
+      "text": "Дикий рис$(br2)Дикий рис. Природні умови: вологе місце біля води. Дика поява доступна навесні, влітку й восени.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Потрібна мілка вода й вільне місце для верхньої частини. Перевір обидві частини рослини перед збиранням посадкового матеріалу.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 161
+}

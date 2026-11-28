@@ -1,0 +1,49 @@
+{
+  "category": "immersive_smithing:help",
+  "icon": "minecraft:barrier",
+  "name": "guide.immersive_smithing.troubleshooting.title",
+  "pages": [
+    {
+      "anchor": "commit",
+      "text": "book.immersive_smithing.help.troubleshooting.0.text",
+      "title": "book.immersive_smithing.help.troubleshooting.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "dimmed",
+      "text": "book.immersive_smithing.help.troubleshooting.1.text",
+      "title": "book.immersive_smithing.help.troubleshooting.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "shape",
+      "text": "book.immersive_smithing.help.troubleshooting.2.text",
+      "title": "book.immersive_smithing.help.troubleshooting.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "busy",
+      "text": "book.immersive_smithing.help.troubleshooting.3.text",
+      "title": "book.immersive_smithing.help.troubleshooting.3.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "recipe",
+      "text": "book.immersive_smithing.help.troubleshooting.4.text",
+      "title": "book.immersive_smithing.help.troubleshooting.4.title",
+      "type": "patchouli:text"
+    },
+    {
+      "title": "book.immersive_smithing.help.troubleshooting.5.title",
+      "topic": "work",
+      "type": "immersive_smithing:live_facts"
+    },
+    {
+      "entry": "immersive_smithing:help/troubleshooting",
+      "lesson": "shared_workshop",
+      "text": "book.immersive_smithing.help.troubleshooting.6.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 1
+}

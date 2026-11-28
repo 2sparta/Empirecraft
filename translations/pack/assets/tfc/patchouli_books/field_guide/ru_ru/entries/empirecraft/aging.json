@@ -1,0 +1,38 @@
+{
+  "category": "tfc:empirecraft/kitchen",
+  "extra_recipe_mappings": {
+    "vinery:aegis_wine": 0,
+    "vinery:apple_wine": 0,
+    "vinery:bolvar_wine": 0,
+    "vinery:chenet_wine": 0,
+    "vinery:cherry_wine": 0,
+    "vinery:cristel_wine": 0,
+    "vinery:glowing_wine": 0,
+    "vinery:jellie_wine": 0,
+    "vinery:lilitu_wine": 0,
+    "vinery:magnetic_wine": 0,
+    "vinery:mellohi_wine": 0,
+    "vinery:noir_wine": 0,
+    "vinery:red_wine": 0,
+    "vinery:solaris_wine": 0,
+    "vinery:stal_wine": 0,
+    "vinery:strad_wine": 0
+  },
+  "icon": "vinery:aegis_wine",
+  "name": "Витримка вина",
+  "pages": [
+    {
+      "text": "Витримка вина$(br2)Свіже вино має I рівень і базову дію 1 хв 20 с. Тривалість плавно зростає до 12 хвилин за 30 реальних діб. Рівно через 30 діб досягається II рівень, який є максимальним.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Вино витримується в інвентарі, скрині, стелажі й вивантаженій місцевості, а також під час простою сервера. Рахується час від розливу; сон та ігровий календар не прискорюють цей процес.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Тримай окремо партії різного часу розливу й позначай їх у сховищі. Для питної води готуй воду чи звичайні безалкогольні напої: вино відновлює мало спраги й має власну алкогольну дію.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 43
+}

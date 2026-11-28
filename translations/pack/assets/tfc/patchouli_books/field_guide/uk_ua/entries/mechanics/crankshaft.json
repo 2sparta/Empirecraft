@@ -1,0 +1,12 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Приводи Create",
+  "pages": [
+    {
+      "text": "Приводи Create$(br2)Кривошипи та дубльовані приводи TFC вимкнені. Побудуй кінетичну мережу Create; поточні механізми й передачі переглядай у JEI та Ponder.",
+      "type": "tfc:wrapped_text"
+    }
+  ],
+  "read_by_default": true
+}

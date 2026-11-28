@@ -1,0 +1,26 @@
+{
+  "category": "immersive_jewelry:wheel",
+  "icon": "immersive_jewelry:gem_dust",
+  "name": "book.immersive_jewelry.entry.wheel.recutting",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.wheel.recutting.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.wheel.recutting.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.wheel.recutting.2",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:wheel/recutting",
+      "lesson": "cut_mistakes_and_recut",
+      "text": "book.immersive_jewelry.wheel.recutting.watch.3",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 3
+}

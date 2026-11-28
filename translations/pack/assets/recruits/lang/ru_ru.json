@@ -1,6 +1,9 @@
 {
   "chat.recruits.text.embargoBlocked": "%s: Вы не можете торговать со мной из-за действующего эмбарго со стороны нашей фракции!",
   "chat.recruits.text.siegeBlockedOwnerOffline": "Осада на «%s» заблокирована: владелец «%s» не в сети.",
+  "description.recruits.siege_engineer": "Инженер осады является сильным подразделением для средневековых военных. Он может управлять осадным оружием, таким как катапульты и баллиста. Он может стрелять, ремонтировать и перезаряжать машины. С их целевым приоритетом они необходимы в каждой осаде.",
+  "description.recruits.title.siege_engineer": "инженер осады",
+  "entity.recruits.siege_engineer": "инженер осады",
   "gui.recruits.button.cancel": "Отмена",
   "gui.recruits.command.text.hold_formation": "Удерживать",
   "gui.recruits.command.tooltip.hold_formation": "Переключить удержание строя. (Новобранцы не покинут позицию)",

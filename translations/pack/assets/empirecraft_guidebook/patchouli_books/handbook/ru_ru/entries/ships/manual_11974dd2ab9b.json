@@ -1,0 +1,61 @@
+{
+  "category": "empirecraft_guidebook:ships",
+  "icon": "minecraft:oak_boat",
+  "name": "Права й команди",
+  "pages": [
+    {
+      "text": "Права й команди$(br2)Мер автоматично може керувати списками доступу свого міста. Іншому члену міста для цього потрібне vs_sails.ship.manage. Це право не дає доступу до чужого флоту. Адміністративний",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "обхід — окреме право vs_sails.ship.bypass; не видавайте його звичайним капітанам.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Приклади з Towny:",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "/ta townyperms stownrank матрос $(br) /ta townyperms group матрос аддперм vs_sails.ship.control $(br) /ta townyperms stownrank капитан $(br) /ta townyperms group капитан аддперм vs_sails.ship.control $(br) /ta townyperms group",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Капитан Аддперм vs_sails.ship.manage $(br) /ta townyperms group Мэр Аддперм vs_sails.ship.control",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "/городской ранг добавить моряк",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Альтернатива для окремого гравця: /lp user Імʼя permission set vs_sails.ship.control true. Ранг Towny зручніший для прав, що мають зникати після виходу з міста. Існуючі ранги та їхні дозволи не перезаписуються пакетом.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Команди для одного корабля, де ID показує /vs_sails inspect:",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "/vs_sails ship info ID $(br) /vs_sails ship trusttown ID $(br) /vs_sails ship untrusttown ID $(br) /vs_sails ship trustplayer ID UID $(br) /vs_sails ship untrustplayer ID UID",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Команди для всіх кораблів свого міста:",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "/vs_sails fleet trusttown НазваМіста$(br)/vs_sails fleet info$(br)/vs_sails fleet untrusttown НазваМіста$(br)/vs_sails fleet trustplayer ІмʼяАбоUUID$(br)/vs_sails fleet untrustplayer ІмʼяАбоUUID",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Продаж/передача:",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "текст",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 100
+}

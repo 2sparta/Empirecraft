@@ -1,0 +1,25 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "rusticdelight:coffee_beans": 0,
+    "rusticdelight:roasted_coffee_beans": 0,
+    "rusticdelight:wild_coffee": 0
+  },
+  "icon": "rusticdelight:coffee_beans",
+  "name": "Сільське задоволення",
+  "pages": [
+    {
+      "text": "Кава Rustic Delight$(br2)Відклади частину сирих зерен для посіву. Обсмажені зерна використовуй для напоїв за рецептами Rustic Delight.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — суглинок, мулистий суглинок. Допустимі — чорнозем, супісок, мул. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — теплий клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 9
+}

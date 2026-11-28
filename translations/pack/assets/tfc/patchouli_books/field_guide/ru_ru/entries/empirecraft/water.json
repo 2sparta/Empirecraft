@@ -1,0 +1,27 @@
+{
+  "category": "tfc:empirecraft/travel",
+  "extra_recipe_mappings": {
+    "legendarysurvivaloverhaul:canteen": 0,
+    "legendarysurvivaloverhaul:large_canteen": 0,
+    "legendarysurvivaloverhaul:purified_water_bottle": 0,
+    "legendarysurvivaloverhaul:raw_water_bottle": 0,
+    "legendarysurvivaloverhaul:water_plant_seeds": 0
+  },
+  "icon": "legendarysurvivaloverhaul:canteen",
+  "name": "Питна вода",
+  "pages": [
+    {
+      "text": "Питна вода$(br2)Візьми порожню скляну пляшку й натисни ПКМ по джерелу води. Отримаєш некип’ячену воду. Помісти пляшку у звичайну піч і дочекайся кип’ятіння; візьми її після завершення обробки.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Кип’ячена вода відновлює 4 із 20 пунктів спраги. Некип’ячена відновлює 3, але має 35% ризику короткої посиленої спраги. В дорозі тримай окремо готову питну воду й запас тари.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Фляги наповнюй та кип’яти їхніми рідними механіками. Кип’ятіння обробляє ту кількість води, яку ти набрав. Керамічний глек TFC також поповнює спрагу LSO.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 54
+}

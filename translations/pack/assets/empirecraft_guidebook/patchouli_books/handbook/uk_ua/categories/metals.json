@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:iron_ingot",
+  "name": "Плавлення й сплави",
+  "parent": "empirecraft_guidebook:crafts",
+  "sortnum": 2
+}

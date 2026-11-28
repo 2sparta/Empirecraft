@@ -1,0 +1,31 @@
+{
+  "category": "weaversparadise:getting_started",
+  "icon": "weaversparadise:wild_cotton",
+  "name": "Рослини",
+  "pages": [
+    {
+      "text": "Weavers Paradise додає кілька нових рослин, кожна з яких має власне призначення. Деякі дають текстильні волокна, інші виробляють барвники, а кілька містять унікальні ресурси, які неможливо отримати деінде.",
+      "type": "patchouli:text"
+    },
+    {
+      "item": "weaversparadise:wild_cotton",
+      "text": "Wild Cotton naturally grows across the world. Breaking it yields Cotton Seeds, allowing you to cultivate your own cotton farm.$(br2)$(t:Breaking this block without Leather Gloves deals 1 point of damage)$(#FF0000)Note to self$(/t)",
+      "title": "Дика бавовна",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "anchor": "cotton",
+      "item": "weaversparadise:cotton_seeds",
+      "text": "Cotton Seeds can be planted on farmland to grow Cotton Plants. Mature plants produce Cotton Bolls, which can be processed into Raw Cotton for spinning into thread.$(br2)$(t:Breaking this block without Leather Gloves deals 1 point of damage)$(#FF0000)Note to self$(/t)",
+      "title": "Бавовник",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "weaversparadise:chromatic_bloom",
+      "text": "Рідкісна квітка, що росте на шарі глибинного сланцю з шансом 1/16 на чанк.$(br)Цей предмет можна обробити 2 рази, щоб отримати 2 різні типи барвників:$(li)Плід хроматичної квітки (райдужний)$(li)Хроматичний пил (поліхроматичний)",
+      "title": "Хроматична квітка",
+      "type": "patchouli:spotlight"
+    }
+  ],
+  "sortnum": 2
+}

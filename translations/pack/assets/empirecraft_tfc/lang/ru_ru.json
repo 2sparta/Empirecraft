@@ -1,0 +1,22 @@
+{
+  "agriculture.empirecraft_tfc.inspect": "%s Предпочтительный %s Допустимый %s %s %s %%",
+  "agriculture.empirecraft_tfc.nitrogen": "Азот",
+  "agriculture.empirecraft_tfc.phosphorous": "Фосфор",
+  "agriculture.empirecraft_tfc.potassium": "Калий",
+  "agriculture.empirecraft_tfc.soil.chernozem": "Чернозем",
+  "agriculture.empirecraft_tfc.soil.clay": "Глина или грязь",
+  "agriculture.empirecraft_tfc.soil.loam": "Суглинок",
+  "agriculture.empirecraft_tfc.soil.other": "Специальная подложка",
+  "agriculture.empirecraft_tfc.soil.peat": "Торф",
+  "agriculture.empirecraft_tfc.soil.sand": "Песок",
+  "agriculture.empirecraft_tfc.soil.sandy_loam": "Песчаная суглинка",
+  "agriculture.empirecraft_tfc.soil.silt": "Силт",
+  "agriculture.empirecraft_tfc.soil.silty_loam": "Соль",
+  "agriculture.empirecraft_tfc.soil.wood": "Древесина",
+  "agriculture.empirecraft_tfc.unsuitable": "Почва непригодна. Предпочтительно %s. Толерировано %s.",
+  "block.empirecraft_tfc.dirt.chernozem": "Чернозем",
+  "block.empirecraft_tfc.farmland.chernozem": "Черноземье",
+  "block.empirecraft_tfc.grass.chernozem": "Черноземь Трава",
+  "block.empirecraft_tfc.grass_path.chernozem": "Черноземь Путь",
+  "block.empirecraft_tfc.rooted_dirt.chernozem": "Черноземь"
+}

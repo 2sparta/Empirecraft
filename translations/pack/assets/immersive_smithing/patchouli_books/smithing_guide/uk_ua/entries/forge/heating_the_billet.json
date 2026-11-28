@@ -1,0 +1,47 @@
+{
+  "category": "immersive_smithing:forge",
+  "icon": "minecraft:blaze_powder",
+  "name": "guide.immersive_smithing.heating_the_billet.title",
+  "pages": [
+    {
+      "anchor": "air",
+      "text": "book.immersive_smithing.forge.heating_the_billet.0.text",
+      "title": "book.immersive_smithing.forge.heating_the_billet.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "even",
+      "text": "book.immersive_smithing.forge.heating_the_billet.1.text",
+      "title": "book.immersive_smithing.forge.heating_the_billet.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "bands",
+      "text": "book.immersive_smithing.forge.heating_the_billet.2.text",
+      "title": "book.immersive_smithing.forge.heating_the_billet.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "family": "minecraft:iron",
+      "type": "immersive_smithing:material_card"
+    },
+    {
+      "title": "book.immersive_smithing.forge.heating_the_billet.4.title",
+      "topic": "work",
+      "type": "immersive_smithing:live_facts"
+    },
+    {
+      "entry": "immersive_smithing:forge/heating_the_billet",
+      "lesson": "even_heat",
+      "text": "book.immersive_smithing.forge.heating_the_billet.5.text",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:forge/heating_the_billet",
+      "lesson": "overheat_and_scale",
+      "text": "book.immersive_smithing.forge.heating_the_billet.6.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 3
+}

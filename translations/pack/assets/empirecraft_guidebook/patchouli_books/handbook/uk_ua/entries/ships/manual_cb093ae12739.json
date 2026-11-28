@@ -1,0 +1,13 @@
+{
+  "category": "empirecraft_guidebook:ships",
+  "icon": "minecraft:oak_boat",
+  "name": "Скасувати неприйняту пропозицію:",
+  "pages": [
+    {
+      "text": "Скасувати неприйняту пропозицію:$(br2)/vs_sails ship canceltransfer ID",
+      "type": "empirecraft_guidebook:wrapped_text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 101
+}

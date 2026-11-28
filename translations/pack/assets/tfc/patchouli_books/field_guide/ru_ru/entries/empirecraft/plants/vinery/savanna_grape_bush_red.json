@@ -1,0 +1,24 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "vinery:savanna_grape_seeds_red": 0,
+    "vinery:savanna_grapes_red": 0
+  },
+  "icon": "vinery:savanna_grape_seeds_red",
+  "name": "Червоний виноград савани",
+  "pages": [
+    {
+      "text": "Червоний виноград савани$(br2)Шукай кущі в спекотних місцевостях. Збирай червоний сорт савани для відповідного соку.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — супісок, суглинок. Допустимі — чорнозем, мулистий суглинок, мул. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — спекотний клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 30
+}

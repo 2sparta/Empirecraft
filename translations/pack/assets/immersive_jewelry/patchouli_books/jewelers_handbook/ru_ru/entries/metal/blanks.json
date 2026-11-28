@@ -1,0 +1,30 @@
+{
+  "category": "immersive_jewelry:metal",
+  "icon": "immersive_jewelry:ring_blank",
+  "name": "handbook.immersive_jewelry.blanks.title",
+  "pages": [
+    {
+      "text": "handbook.immersive_jewelry.blanks.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.blanks.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.blanks.2",
+      "type": "patchouli:text"
+    },
+    {
+      "show": "routes",
+      "type": "immersive_jewelry:metal_card"
+    },
+    {
+      "entry": "immersive_jewelry:metal/blanks",
+      "lesson": "blank_routes",
+      "text": "book.immersive_jewelry.metal.blanks.watch.0",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 0
+}

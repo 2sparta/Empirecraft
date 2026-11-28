@@ -1,0 +1,30 @@
+{
+  "category": "tfc:empirecraft/workshop",
+  "extra_recipe_mappings": {
+    "create:andesite_funnel": 0,
+    "create:andesite_tunnel": 0,
+    "create:attribute_filter": 0,
+    "create:belt_connector": 0,
+    "create:brass_funnel": 0,
+    "create:brass_tunnel": 0,
+    "create:chute": 0,
+    "create:filter": 0,
+    "create:mechanical_arm": 0,
+    "create:portable_fluid_interface": 0,
+    "create:portable_storage_interface": 0,
+    "create:smart_chute": 0
+  },
+  "icon": "create:belt_connector",
+  "name": "Подача в майстерні Create",
+  "pages": [
+    {
+      "text": "Подача в майстерні Create$(br2)Стрічки рухають предмети, жолоби опускають їх, а лійки подають і забирають зі сховищ. Перевір напрямок стрілок на блоках. Для сортування використовуй сумісну лійку з",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "фільтром і залиш місце під вихід.",
+      "type": "tfc:empirecraft/wrapped_text"
+    }
+  ],
+  "sortnum": 46
+}

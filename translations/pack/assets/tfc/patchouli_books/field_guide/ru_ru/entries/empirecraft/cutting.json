@@ -1,0 +1,23 @@
+{
+  "category": "tfc:empirecraft/kitchen",
+  "extra_recipe_mappings": {
+    "farmersdelight:cutting_board": 0,
+    "farmersdelight:diamond_knife": 0,
+    "farmersdelight:flint_knife": 0,
+    "farmersdelight:golden_knife": 0,
+    "farmersdelight:iron_knife": 0
+  },
+  "icon": "farmersdelight:cutting_board",
+  "name": "Ніж і дошка для нарізання",
+  "pages": [
+    {
+      "text": "Ніж і дошка для нарізання$(br2)Поклади інгредієнт на дошку правою кнопкою миші, потім клацни дошку потрібним інструментом. Для багатьох продуктів потрібен ніж, для окремих матеріалів рецепт вимагає",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "іншого інструмента. У JEI шукай вкладку нарізання.",
+      "type": "tfc:empirecraft/wrapped_text"
+    }
+  ],
+  "sortnum": 35
+}

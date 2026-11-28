@@ -1,0 +1,1214 @@
+{
+  "category": "tfc:the_world",
+  "extra_recipe_mappings": {
+    "tfc:kaolin_clay": 30,
+    "tfc:kaolin_clay_grass": 30,
+    "tfc:ore/amethyst": 56,
+    "tfc:ore/bituminous_coal": 28,
+    "tfc:ore/borax": 44,
+    "tfc:ore/cinnabar": 34,
+    "tfc:ore/cryolite": 36,
+    "tfc:ore/diamond": 52,
+    "tfc:ore/emerald": 50,
+    "tfc:ore/graphite": 32,
+    "tfc:ore/gypsum": 46,
+    "tfc:ore/halite": 48,
+    "tfc:ore/lapis_lazuli": 54,
+    "tfc:ore/lignite": 26,
+    "tfc:ore/normal_bismuthinite": 14,
+    "tfc:ore/normal_cassiterite": 12,
+    "tfc:ore/normal_garnierite": 16,
+    "tfc:ore/normal_hematite": 18,
+    "tfc:ore/normal_limonite": 22,
+    "tfc:ore/normal_magnetite": 20,
+    "tfc:ore/normal_malachite": 10,
+    "tfc:ore/normal_native_copper": 2,
+    "tfc:ore/normal_native_gold": 4,
+    "tfc:ore/normal_native_silver": 6,
+    "tfc:ore/normal_sphalerite": 24,
+    "tfc:ore/normal_tetrahedrite": 8,
+    "tfc:ore/opal": 58,
+    "tfc:ore/poor_bismuthinite": 14,
+    "tfc:ore/poor_cassiterite": 12,
+    "tfc:ore/poor_garnierite": 16,
+    "tfc:ore/poor_hematite": 18,
+    "tfc:ore/poor_limonite": 22,
+    "tfc:ore/poor_magnetite": 20,
+    "tfc:ore/poor_malachite": 10,
+    "tfc:ore/poor_native_copper": 2,
+    "tfc:ore/poor_native_gold": 4,
+    "tfc:ore/poor_native_silver": 6,
+    "tfc:ore/poor_sphalerite": 24,
+    "tfc:ore/poor_tetrahedrite": 8,
+    "tfc:ore/rich_bismuthinite": 14,
+    "tfc:ore/rich_cassiterite": 12,
+    "tfc:ore/rich_garnierite": 16,
+    "tfc:ore/rich_hematite": 18,
+    "tfc:ore/rich_limonite": 22,
+    "tfc:ore/rich_magnetite": 20,
+    "tfc:ore/rich_malachite": 10,
+    "tfc:ore/rich_native_copper": 2,
+    "tfc:ore/rich_native_gold": 4,
+    "tfc:ore/rich_native_silver": 6,
+    "tfc:ore/rich_sphalerite": 24,
+    "tfc:ore/rich_tetrahedrite": 8,
+    "tfc:ore/saltpeter": 38,
+    "tfc:ore/small_bismuthinite": 14,
+    "tfc:ore/small_cassiterite": 12,
+    "tfc:ore/small_garnierite": 16,
+    "tfc:ore/small_hematite": 18,
+    "tfc:ore/small_limonite": 22,
+    "tfc:ore/small_magnetite": 20,
+    "tfc:ore/small_malachite": 10,
+    "tfc:ore/small_native_copper": 2,
+    "tfc:ore/small_native_gold": 4,
+    "tfc:ore/small_native_silver": 6,
+    "tfc:ore/small_sphalerite": 24,
+    "tfc:ore/small_tetrahedrite": 8,
+    "tfc:ore/sulfur": 40,
+    "tfc:ore/sylvite": 42,
+    "tfc:pink_kaolin_clay": 30,
+    "tfc:red_kaolin_clay": 30,
+    "tfc:white_kaolin_clay": 30
+  },
+  "icon": "tfc:ore/normal_hematite",
+  "name": "Руды и минералы",
+  "pages": [
+    {
+      "text": "Руды и минералы в TFC редки - в отличие от Vanilla, они находятся в огромных, редких, но масштабных жилах, которые требуют $(l:mechanics/prospecting)поиска$(). Разные руды также появляются в разных типах пород и на разных высотах, что означает, что нахождение правильного типа породы на правильной высоте ключевое для поиска нужной вам руды.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Кроме того, некоторые руды $(thing)имеют класс$(). Блоки руд могут быть бедными, обычными или богатыми, и разные жилы будут иметь разные концентрации каждого типа блока. $(thing)Богатые$() жилы более прибыльны.$(br2)На следующих нескольких страницах показаны различные типы руд, как они выглядят и где их найти.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "native_copper",
+      "text": "Самородная медь является рудой $(thing)меди$(). Она может быть найдена в $(l:the_world/geology#igneous_extrusive)экструзивных магматических$() породах на высотах выше y=40.$(br2)Также она может быть найдена в отложениях на дне $(thing)рек$(), которые можно $(l:mechanics/panning)промывать$().",
+      "title": "Самородная медь",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_native_copper/dacite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_native_copper/dacite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_native_copper/dacite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды самородной меди в даците.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "native_gold",
+      "text": "Самородное золото является рудой $(thing)золота$(). Оно может быть найдено на высотах ниже y=70, но глубже расположенные жилы крупнее и богаче. Оно может быть найдено в $(l:the_world/geology#igneous_extrusive)экструзивных магматических$() и $(l:the_world/geology#igneous_intrusive)интрузивных магматических$() породах.$(br2)Также оно может быть найдено в отложениях на дне $(thing)рек$(), которые можно $(l:mechanics/panning)промывать$().",
+      "title": "Самородное золото",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_native_gold/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_native_gold/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_native_gold/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды самородного золота в диорите.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "native_silver",
+      "text": "Самородное серебро является рудой $(thing)серебра$(). Маленькие бедные жилы могут быть найдены в $(thing)граните$() или $(thing)диорите$() в районах поднятия, выше y=90. Большие и богатые жилы могут быть найдены в $(thing)граните$(), $(thing)диорите$(), $(thing)аспидном сланце$(), и $(thing)гнейсе$() глубоко под землей ниже y=20.$(br2)Также оно может быть найдено в отложениях в $(thing)реках$(), которые можно $(l:mechanics/panning)промывать$().",
+      "title": "Самородное серебро",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_native_silver/granite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_native_silver/granite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_native_silver/granite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды самородного серебра в граните.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "tetrahedrite",
+      "text": "Тетраэдрит является рудой $(thing)меди$(). Он может быть найден на любой высоте, но глубоко расположенные жилы часто богаче. Он может быть найден в $(l:the_world/geology#metamorphic)метаморфических$() породах.",
+      "title": "Тетраэдрит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_tetrahedrite/schist"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_tetrahedrite/schist"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_tetrahedrite/schist"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды тетраэдрита в аспидном сланце.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "malachite",
+      "text": "Малахит является рудой $(thing)меди$(). Его можно найти в основном в $(thing)мраморе$() или $(thing)известняке$(), $(thing)меле$() и $(thing)доломите$(). Можно найти на большинстве высот, однако более глубокие жилы часто крупнее и богаче.",
+      "title": "Малахит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_malachite/marble"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_malachite/marble"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_malachite/marble"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Малахит в мраморе.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "cassiterite",
+      "text": "Касситерит является рудой $(thing)олова$(). Его можно найти в $(l:the_world/geology#igneous_intrusive)интрузивных магматических$() породах на большой высоте, выше y=80 в регионах поднятия или в дайках.$(br2)Также его можно найти в отложениях в на дне $(thing)рек$(), которые можно $(l:mechanics/panning)промывать$().",
+      "title": "Касситерит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_cassiterite/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_cassiterite/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_cassiterite/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды касситерита в диорите.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "bismuthinite",
+      "text": "Висмутин является рудой $(thing)висмута$(). Его можно найти в $(l:the_world/geology#sedimentary)осадочных$() породах у поверхности, или в больших и богатых жилах в $(l:the_world/geology#igneous_intrusive)интрузивных магматических$() породах глубоко под землей.",
+      "title": "Висмутин",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_bismuthinite/shale"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_bismuthinite/shale"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_bismuthinite/shale"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды висмутина в сланце.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "garnierite",
+      "text": "Гарниерит является рудой $(thing)никеля$(). Его можно найти на высотах ниже y=0. В основном он встречается в $(thing)габбро$() глубоко под землей. Меньшие, более редкие жилы также могут встречаться в любой $(l:the_world/geology#igneous_intrusive)интрузивной магматической$() породе.",
+      "title": "Гарниерит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_garnierite/gabbro"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_garnierite/gabbro"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_garnierite/gabbro"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды гарниерита в габбро.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "hematite",
+      "text": "Гематит является рудой $(thing)железа$(). Его можно найти в больших жилах в любых $(l:the_world/geology#igneous_extrusive)экструзивных магматических$() породах у поверхности.",
+      "title": "Гематит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_hematite/andesite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_hematite/andesite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_hematite/andesite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды гематита в андезите.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "magnetite",
+      "text": "Магнетит является рудой $(thing)железа$(). Его можно найти в больших жилах в любых $(l:the_world/geology#sedimentary)осадочных$() породах у поверхности.",
+      "title": "Магнетит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_magnetite/limestone"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_magnetite/limestone"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_magnetite/limestone"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды магнетита в известняке.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "limonite",
+      "text": "Лимонит является рудой $(thing)железа$(). Его можно найти в больших жилах в любых $(l:the_world/geology#sedimentary)осадочных$() породах у поверхности.",
+      "title": "Лимонит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_limonite/chalk"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_limonite/chalk"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_limonite/chalk"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды лимонита в меле.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "sphalerite",
+      "text": "Сфалерит является рудой $(thing)цинка$(). Маленькие, бедные жилы можно найти в $(l:the_world/geology#igneous_extrusive)экструзивных магматических$() породах у поверхности, и большие, богатые жилы можно найти в $(l:the_world/geology#igneous_intrusive)интрузивных магматических$() породах глубоко под землей.",
+      "title": "Сфалерит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_sphalerite/quartzite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_sphalerite/quartzite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_sphalerite/quartzite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Руды сфалерита в кварците.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "lignite",
+      "item": "tfc:ore/lignite",
+      "link_recipes": false,
+      "text": "Лигнит - это тип низкосортной $(thing)угольной$() руды. Его можно найти в очень больших плоских месторождениях у поверхности в $(l:the_world/geology#sedimentary)осадочных$() породах.",
+      "title": "Лигнит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/lignite/dolomite"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Лигнит в доломите.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "bituminous_coal",
+      "item": "tfc:ore/bituminous_coal",
+      "link_recipes": false,
+      "text": "Битумный уголь - это тип среднесортной $(thing)угольной$() руды. Его можно найти в очень больших плоских месторождениях у поверхности в $(l:the_world/geology#sedimentary)осадочных$() породах.",
+      "title": "Битумный уголь",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/bituminous_coal/chert"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Битумный уголь в кремнистом сланце.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "kaolinite",
+      "item": "tfc:kaolin_clay",
+      "link_recipes": false,
+      "text": "Каолинит - это мягкий $(thing)минерал$(), который используется в строительстве $(l:mechanics/fire_clay)огнеупорной глины$(). Его можно найти на больших высотах на плато, древних горах и в высокогорьях, при $(l:the_world/climate#temperature)температуре$() не менее 18°C и $(l:the_world/climate#rainfall)осадках$() не менее 300 мм. Цветок $(thing)кровавой лилии$() растет на каолиновой глине.",
+      "title": "Каолинит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:plant/blood_lily",
+            "Y": "tfc:kaolin_clay_grass"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:plant/blood_lily",
+            "Y": "tfc:red_kaolin_clay"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:plant/blood_lily",
+            "Y": "tfc:white_kaolin_clay"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:plant/blood_lily",
+            "Y": "tfc:pink_kaolin_clay"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Варианты каолиновой глины.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "graphite",
+      "item": "tfc:ore/graphite",
+      "link_recipes": false,
+      "text": "Графит - это $(thing)минерал$(), который используется для создания $(l:mechanics/fire_clay)огнеупорной глины$(). Его можно найти в $(thing)гнейсе$(), $(thing)мраморе$(), $(thing)кварците$(), и $(thing)аспидном сланце$() на глубинах ниже y=60.",
+      "title": "Графит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/graphite/gneiss"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Графит в гнейсе.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "cinnabar",
+      "item": "tfc:ore/cinnabar",
+      "link_recipes": false,
+      "text": "Киноварь - это $(thing)минерал$(), который может быть измельчен в $(l:mechanics/quern)жернове$(), чтобы получить $(thing)пыль красного камня$(). Его можно найти в жилах глубоко под землей, в $(thing)кварците$(), $(thing)граните$(), $(thing)филлите$() и $(thing)аспидном сланце$().",
+      "title": "Киноварь",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/cinnabar/quartzite"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Киноварь в кварците.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "cryolite",
+      "item": "tfc:ore/cryolite",
+      "link_recipes": false,
+      "text": "Криолит - это $(thing)минерал$(), который может быть измельчен в $(l:mechanics/quern)жернове$(), чтобы получить $(thing)пыль красного камня$(). Его можно найти в жилах глубоко под землей, в $(thing)граните$() и $(thing)диорите$().",
+      "title": "Криолит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/cryolite/granite"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Криолит в граните.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "saltpeter",
+      "item": "tfc:ore/saltpeter",
+      "link_recipes": false,
+      "text": "Селитра - это $(thing)минерал$(), который может быть измельчен в $(l:mechanics/quern)жернове$(), а затем использован в крафте $(thing)пороха$(). Ее можно найти в очень больших плоских месторождениях у поверхности в $(l:the_world/geology#sedimentary)осадочных$() породах.",
+      "title": "Селитра",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/saltpeter/shale"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Селитра в сланце.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "sulfur",
+      "item": "tfc:ore/sulfur",
+      "link_recipes": false,
+      "text": "Сера - это $(thing)минерал$(), который может быть измельчен в $(l:mechanics/quern)жернове$(), а затем использован в крафте $(thing)пороха$(). Она находится у уровня лавы глубоко под землей, в редких, но больших и богатых жилах, в любой $(l:the_world/geology#metamorphic)метаморфической$() или $(l:the_world/geology#igneous_intrusive)интрузивной магматической$() породе.",
+      "title": "Сера",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/sulfur/gabbro"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Сера в габбро.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "sylvite",
+      "item": "tfc:ore/sylvite",
+      "link_recipes": false,
+      "text": "Сильвит - это $(thing)минерал$(), который может быть измельчен в $(l:mechanics/quern)жернове$(), а затем использован как $(l:mechanics/fertilizers)удобрение$(). Его можно найти в очень больших плоских месторождениях у поверхности в $(thing)сланце$(), $(thing)аргиллите$() и $(thing)кремнистом сланце$().",
+      "title": "Сильвит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/sylvite/chert"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Сильвит в кремнистом сланце.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "borax",
+      "item": "tfc:ore/borax",
+      "link_recipes": false,
+      "text": "Бура - это $(thing)минерал$(), который может быть измельчен в $(l:mechanics/quern)жернове$(), чтобы произвести $(l:mechanics/flux)флюс$(). Ее можно найти в очень больших плоских месторождениях у поверхности в $(thing)аргиллите$(), $(thing)известняке$() и $(thing)сланце$().",
+      "title": "Бура",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/borax/shale"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Бура в сланце.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "gypsum",
+      "item": "tfc:ore/gypsum",
+      "link_recipes": false,
+      "text": "Гипс - это декоративный $(thing)минерал$(), который может быть использован для изготовления $(l:mechanics/advanced_building_materials#alabaster)алебастра$(). Его можно найти в очень больших плоских месторождениях у поверхности в $(l:the_world/geology#sedimentary)осадочных$() породах.",
+      "title": "Гипс",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/gypsum/chalk"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Гипс в меле.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "halite",
+      "item": "tfc:ore/halite",
+      "link_recipes": false,
+      "text": "Галит - это $(thing)минерал$(), который может быть измельчен в $(l:mechanics/quern)жернове$(), чтобы сделать $(thing)соль$(), которая является важным $(l:mechanics/decay#salting)консервантом$(). Его можно найти в очень больших плоских месторождениях у поверхности в $(l:the_world/geology#sedimentary)осадочных$() породах.",
+      "title": "Галит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/halite/chalk"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Галит в меле.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "emerald",
+      "item": "tfc:ore/emerald",
+      "link_recipes": false,
+      "text": "Изумруд - это декоративный $(l:mechanics/gems)драгоценный камень$(). Он выглядит довольно красиво, возможно, если бы вы могли найти кого-то еще в этом невероятно одиноком мире, вы могли бы торговать им...$(br2)Он появляется в тонких вертикальных рудных формациях, которые могут достигать высоты в сотню блоков. Его можно найти в $(l:the_world/geology#igneous_intrusive)интрузивных магматические$() породах.",
+      "title": "Изумруд",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/emerald/diorite"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Изумруд в диорите.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "diamond",
+      "item": "tfc:ore/diamond",
+      "link_recipes": false,
+      "text": "Kimberlite is a decorative and priceless $(l:mechanics/gems)Gemstone$(). It appears in thin vertical ore formations called $(l:https://en.wikipedia.org/wiki/Volcanic_pipe)Kimberlite Pipes$() which can be up to a hundred blocks tall. It can only be found in $(thing)Gabbro$().",
+      "title": "Кимберлит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/diamond/gabbro"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Кимберлит в габбро.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "lapis_lazuli",
+      "item": "tfc:ore/lapis_lazuli",
+      "link_recipes": false,
+      "text": "Лазурит - это декоративный $(thing)минерал$(), который может быть использован для изготовления $(l:mechanics/dye)синего красителя$(). Его можно найти в больших, но редких жилах в $(thing)известняке$() и $(thing)мраморе$(), между y=-20 и y=80.",
+      "title": "Лазурит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/lapis_lazuli/marble"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Лазурит в мраморе.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "amethyst",
+      "item": "tfc:ore/amethyst",
+      "link_recipes": false,
+      "text": "Аметист - это декоративный $(thing)минерал$(), который может быть использован для изготовления $(l:mechanics/glassworking)стекла$(). Его можно найти в $(thing)осадочных$() и $(thing)метаморфических$() породах под реками выше y=40.",
+      "title": "Аметист",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/amethyst/marble"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Аметист в мраморе.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "opal",
+      "item": "tfc:ore/opal",
+      "link_recipes": false,
+      "text": "Опал - это декоративный $(thing)минерал$(). Его можно найти в $(thing)осадочных$() и $(thing)экструзивных магматических$() породах под реками выше y=40.",
+      "title": "Опал",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/opal/basalt"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Опал в базальте.",
+      "type": "patchouli:multiblock"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 1
+}

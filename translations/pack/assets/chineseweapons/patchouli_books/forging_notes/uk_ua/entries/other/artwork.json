@@ -1,0 +1,18 @@
+{
+  "category": "chineseweapons:other",
+  "icon": "minecraft:book",
+  "name": "patchouli.chineseweapons.book.entries.other.banquan.artwork.name",
+  "pages": [
+    {
+      "text": "patchouli.chineseweapons.book.entries.other.banquan.artwork.pages.1.text",
+      "title": "patchouli.chineseweapons.book.entries.other.banquan.artwork.name",
+      "type": "text"
+    },
+    {
+      "text": "patchouli.chineseweapons.book.entries.other.banquan.artwork.pages.2.text",
+      "type": "text"
+    }
+  ],
+  "read_by_default": "true",
+  "sortnum": 1
+}

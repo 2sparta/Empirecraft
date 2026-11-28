@@ -1,0 +1,26 @@
+{
+  "category": "immersive_smithing:atlas",
+  "icon": "minecraft:shield",
+  "name": "process.immersive_smithing.shield_hardware",
+  "pages": [
+    {
+      "profile": "immersive_smithing:shield_hardware",
+      "type": "immersive_smithing:process_card"
+    },
+    {
+      "profile": "immersive_smithing:shield_hardware",
+      "type": "immersive_smithing:process_examples"
+    },
+    {
+      "text": "book.immersive_smithing.atlas.shield_hardware.2.text",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:atlas/shield_hardware",
+      "lesson": "atlas_shield_hardware",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 10
+}

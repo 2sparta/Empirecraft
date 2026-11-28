@@ -1,0 +1,34 @@
+{
+  "category": "tfc:empirecraft/travel",
+  "extra_recipe_mappings": {
+    "starcatcher:azure_crystal_rod": 0,
+    "starcatcher:bamboo_rod": 0,
+    "starcatcher:boner_rod": 0,
+    "starcatcher:humble_rod": 0,
+    "starcatcher:iceborn_rod": 0,
+    "starcatcher:lush_glowberry_rod": 0,
+    "starcatcher:naturalist_rod": 0,
+    "starcatcher:obsidian_rod": 0,
+    "starcatcher:sharktooth_rod": 0,
+    "starcatcher:sky_rod": 0,
+    "starcatcher:slimed_rod": 0,
+    "starcatcher:starcatcher_rod": 0
+  },
+  "icon": "starcatcher:azure_crystal_rod",
+  "name": "Зоряний ловець",
+  "pages": [
+    {
+      "text": "Вудки Starcatcher$(br2)Для рибальства використовуй снасті Starcatcher та їхні поточні рецепти. Підготуй потрібні частини, наживку й місце з водою. Перевір різновид снасті та умови риби, яку хочеш упіймати.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Звертай увагу на підказки рибальського інтерфейсу й поведінку снасті. Різні водойми та умови дають різні можливості улову. Частину риби можна використати на кухні, для торгівлі чи міської події.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Міські рибальські турніри мають власні умови вступу, заліку та видачі нагород. Перед вступним внеском прочитай правила конкретного турніру й переконайся, що знаєш місце та строк проведення.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 55
+}

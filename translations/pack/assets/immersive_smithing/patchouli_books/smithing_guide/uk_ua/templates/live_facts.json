@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "class": "com.otectus.immersivesmithing.client.guide.LiveFacts",
+      "topic": "#topic",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 14
+    },
+    {
+      "text": "заголовок",
+      "type": "patchouli:header",
+      "x": -1,
+      "y": 0
+    }
+  ]
+}

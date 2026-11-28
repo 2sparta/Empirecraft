@@ -1,0 +1,33 @@
+{
+  "category": "tfc:the_world",
+  "icon": "minecraft:book",
+  "name": "Клімат і календар",
+  "pages": [
+    {
+      "anchor": "calendar",
+      "text": "Клімат і календар$(br2)Використовуй календар та сезони, налаштовані для цієї збірки. Власні календар, сезони й температура тіла TFC вимкнені. Для сільського господарства залишаються узгоджені сезонні",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "вимоги культур. Дикі рослини доступні від весни до осені.",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "anchor": "climate",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "temperature",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "rainfall",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 2
+}

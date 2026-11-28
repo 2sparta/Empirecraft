@@ -1,0 +1,41 @@
+{
+  "category": "empirecraft_guidebook:diplomacy",
+  "icon": "minecraft:written_book",
+  "name": "Поетапне заснування конфедерації або федерації",
+  "pages": [
+    {
+      "text": "Поетапне заснування конфедерації або федерації$(br2)/t confed create Назва_союзу$(br)/t confed invite Держава_Б$(br)/t confed invite Держава_В$(br)/t confed amend ID_СОЮЗУ ДЕРЖАВА_ЗАСНОВНИК",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Повний текст погодженого конфедеративного договору...$(br)/t union sign ID_СОЮЗУ ДЕРЖАВА",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Для федерації використовуйте /t federation create і ті самі підкоманди. До появи трьох учасників і письмового статуту підписання заблоковане. Кожна зміна складу або тексту проєкту анулює попередні підписи та",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "республіканські мандати; усі погоджуються з новими умовами.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Поетапний проєкт починається з нульових внесків і компетенцій defense,trade. Для іншої валюти, фінансування чи компетенцій використовуйте повну /t union propose із явними умовами. У чинному союзі invite створює",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "одностайне рішення ради.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Якщо є кілька союзів, укажіть /t union invite ID_СОЮЗУ ДЕРЖАВА_ЗАСНОВНИК ЗАПРОШЕНА_ДЕРЖАВА. /t federation charter та /t federation powers без ID працюють, коли у вашої держави одна чинна федерація. /t union terminate ID_СОЮЗУ ДЕРЖАВА",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "відкриває голосування про завершення; це не одностороннє видалення.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 120
+}

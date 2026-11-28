@@ -1,0 +1,26 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "fruitsdelight:pineapple": 0,
+    "fruitsdelight:pineapple_sapling": 0,
+    "fruitsdelight:pineapple_slice": 0,
+    "fruitsdelight:wild_pineapple": 0
+  },
+  "icon": "fruitsdelight:pineapple",
+  "name": "Ананас",
+  "pages": [
+    {
+      "text": "Ананас$(br2)Для посадки підготуй пісок, червоний пісок або грубу землю. Стиглий плід використовуй у фруктових стравах.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — супісок, суглинок. Допустимі — мул, мулистий суглинок, чорнозем. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — спекотний клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 14
+}

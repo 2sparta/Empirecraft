@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:crops",
+  "icon": "minecraft:wheat_seeds",
+  "name": "Дикий ананас",
+  "pages": [
+    {
+      "text": "Дикий ананас$(br2)Дикий ананас. Природні умови: спекотний клімат. Дика поява доступна навесні, влітку й восени.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Придатна основа: пісок, червоний пісок або груба земля. На звичайній траві природна рослина не приживається.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 177
+}

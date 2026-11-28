@@ -1,0 +1,20 @@
+{
+  "category": "immersive_jewelry:trouble",
+  "icon": "minecraft:writable_book",
+  "name": "book.immersive_jewelry.entry.trouble.packs",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.trouble.packs.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.trouble.packs.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.trouble.packs.2",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 1
+}

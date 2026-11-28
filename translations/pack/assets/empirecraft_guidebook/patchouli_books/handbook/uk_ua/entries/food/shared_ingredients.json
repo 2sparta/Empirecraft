@@ -1,0 +1,16 @@
+{
+  "category": "empirecraft_guidebook:food",
+  "icon": "tfc:food/maize_flour",
+  "name": "Борошно й тісто",
+  "pages": [
+    {
+      "text": "Борошно й тісто\n\nУсі шість видів борошна й тіста TFC приймаються в рецептах їжі інших модів. Перемелюйте зерно у жорні TFC або млині Create. Замішуйте відповідне тісто за рецептом TFC з водою. Його можна різати на",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "пасту Farmer’s Delight, використовувати у випічці й випікати у звичайній печі. Варіанти тіста самого TFC зберігають власні рецепти. Старе тісто Create й Farmer’s Delight автоматично переходить у пшеничне TFC при",
+      "type": "empirecraft_guidebook:wrapped_text"
+    }
+  ],
+  "read_by_default": true
+}

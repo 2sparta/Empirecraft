@@ -1,0 +1,30 @@
+{
+  "category": "immersive_jewelry:start",
+  "icon": "immersive_jewelry:ring",
+  "name": "book.immersive_jewelry.entry.start.first_piece",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.start.first_piece.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.start.first_piece.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.start.first_piece.2",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.start.first_piece.3",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:start/first_piece",
+      "lesson": "first_piece",
+      "text": "book.immersive_jewelry.start.first_piece.watch.4",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 1
+}

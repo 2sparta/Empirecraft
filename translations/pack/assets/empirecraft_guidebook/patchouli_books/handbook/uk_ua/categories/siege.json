@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:iron_block",
+  "name": "Артилерія й облога",
+  "parent": "empirecraft_guidebook:equipment",
+  "sortnum": 2
+}

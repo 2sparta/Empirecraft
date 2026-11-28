@@ -1,0 +1,30 @@
+{
+  "category": "immersive_jewelry:setting",
+  "icon": "immersive_jewelry:jewelers_pliers",
+  "name": "handbook.immersive_jewelry.setting.title",
+  "pages": [
+    {
+      "text": "handbook.immersive_jewelry.setting.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.setting.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.setting.2",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.setting.3",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:setting/prongs",
+      "lesson": "seat_and_prongs",
+      "text": "book.immersive_jewelry.setting.prongs.watch.0",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 1
+}

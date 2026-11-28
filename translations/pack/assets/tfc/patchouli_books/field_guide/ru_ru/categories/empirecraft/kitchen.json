@@ -1,0 +1,7 @@
+{
+  "description": "Нарізання, готування, заготівлі й бродіння.",
+  "icon": "farmersdelight:cooking_pot",
+  "name": "Кухня й напої",
+  "parent": "tfc:empirecraft",
+  "sortnum": 1
+}

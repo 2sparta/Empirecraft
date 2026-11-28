@@ -1,0 +1,11 @@
+{
+  "components": [
+    {
+      "class": "com.otectus.immersivejewelry.client.guide.MetalCard",
+      "show": "#show",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

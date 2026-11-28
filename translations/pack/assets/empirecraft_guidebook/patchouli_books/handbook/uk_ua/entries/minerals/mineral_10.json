@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:minerals",
+  "icon": "tfc:ore/lignite",
+  "name": "Лігніт",
+  "pages": [
+    {
+      "text": "Лігніт$(br2)Лігніт. Застосування: Паливо.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Шукай відповідне родовище, добувай сировину та перевір потрібну форму матеріалу перед роботою. Результат або робочий матеріал: Буре вугілля. Для порошку, сплаву чи обробленого самоцвіту вибери відповідний поточний",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "рецепт.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 239
+}

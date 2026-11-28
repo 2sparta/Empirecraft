@@ -4,7 +4,7 @@ import hashlib,json,os,shlex,shutil,subprocess,sys,zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent;REPO=ROOT.parent;BUILD=ROOT/'build';SDK=REPO/'sails/build'
-NAME='empirecraft-pack-fixes-1.0.2.jar'
+NAME='empirecraft-pack-fixes-1.0.3.jar'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def archive(path,entries):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -26,8 +26,8 @@ def main():
     subprocess.run([str(java),'-Xmx1G','-cp',remapper,'dev.architectury.tinyremapper.Main',str(BUILD/'mod-named.jar'),str(BUILD/'mod-srg.jar'),str(SDK/'named-srg.tiny'),'named','srg',*cp,'--ignoreConflicts'],check=True)
     with zipfile.ZipFile(BUILD/'mod-srg.jar') as z:entries={n:z.read(n) for n in z.namelist() if n.endswith('.class')}
     resources=ROOT/'src/main/resources';entries.update({p.relative_to(resources).as_posix():p.read_bytes() for p in resources.rglob('*') if p.is_file()})
-    overlay=ROOT/'inputs/Empirecraft-Translations-uk-ru-1.1.0.zip'
-    assert sha(overlay)=='92fa291b65c9f726c30e9192d3d6edd9ebf14b68c82e15d1196a377e313d0758','Use the reviewed translation input'
+    overlay=ROOT/'inputs/Empirecraft-Translations-uk-ru-1.2.0.zip'
+    assert sha(overlay)=='852dac5ca7663ff7ecd315c8d32d3347f25229e03c22854a58b9790c46b83f5b','Use the reviewed translation input'
     with zipfile.ZipFile(overlay) as z:
         for name in z.namelist():
             if name.startswith(('assets/','licenses/')) or name=='CREDITS.md':entries['builtin/translations/'+name]=z.read(name)

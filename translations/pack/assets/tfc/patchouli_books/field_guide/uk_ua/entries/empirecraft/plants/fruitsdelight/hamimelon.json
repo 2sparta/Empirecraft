@@ -1,0 +1,25 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "fruitsdelight:hamimelon": 0,
+    "fruitsdelight:hamimelon_seeds": 0,
+    "fruitsdelight:hamimelon_slice": 0
+  },
+  "icon": "fruitsdelight:hamimelon_seeds",
+  "name": "Диня хамі",
+  "pages": [
+    {
+      "text": "Диня хамі$(br2)Посій насіння на ріллі й залиш вільний блок поряд зі стеблом для плоду.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — чорнозем, суглинок, мулистий суглинок. Допустимі — супісок, мул. Основна поживна речовина — фосфор. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — спекотний клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 18
+}

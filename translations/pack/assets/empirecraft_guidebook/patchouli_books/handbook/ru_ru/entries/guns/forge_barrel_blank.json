@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:guns",
+  "icon": "empirecraft_tfc:barrel_blank",
+  "name": "Кована заготовка ствола",
+  "pages": [
+    {
+      "text": "Кована заготовка ствола$(br2)Вибери виріб у книзі зразків кузні Immersive Smithing. Потрібний запас металу — 72 одиниць кузні. Один злиток дає 9 таких одиниць. Додаткові компоненти перевір у JEI.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Прогрій заготовку в горні, перенеси щипцями на ковадло й заверши обробку за підказками станції.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 276
+}

@@ -95,20 +95,20 @@
       ]
     },
     {
-      "path": "server/mods/FarmersDelight-1.20.1-1.2.11a-empirecraft-no-end.1.jar",
-      "sha256": "18625880df3ae7e8e1b3491112b2b739cccc48c44568f174a9adc0ed39bf4510",
+      "path": "server/mods/FarmersDelight-1.20.1-1.3.4-empirecraft.1.jar",
+      "sha256": "cedff2c412c5954b469576be62685f976637a6da468fcfc3dbd32895d061c735",
       "resources": [
         {
           "path": "assets/farmersdelight/lang/en_us.json",
-          "keys": 318
+          "keys": 425
         },
         {
           "path": "assets/farmersdelight/lang/ru_ru.json",
-          "keys": 318
+          "keys": 425
         },
         {
           "path": "assets/farmersdelight/lang/uk_ua.json",
-          "keys": 281
+          "keys": 280
         }
       ]
     },
@@ -137,16 +137,6 @@
         {
           "path": "assets/jade/lang/uk_ua.json",
           "keys": 282
-        }
-      ]
-    },
-    {
-      "path": "server/mods/Medieval Decoration v.1.2 1.20.1.jar",
-      "sha256": "f8ceec57e9b5630b360056120b59fac239fd9e488a022f905e563404c543e30f",
-      "resources": [
-        {
-          "path": "assets/medieval_deco/lang/en_us.json",
-          "keys": 27
         }
       ]
     },
@@ -248,6 +238,54 @@
       ]
     },
     {
+      "path": "server/mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.4.jar",
+      "sha256": "8ea7f8a31a94c01f7f596c8be4be8126d7e5aa2dbc4457b834d8d427a45a6873",
+      "resources": [
+        {
+          "path": "assets/minecraft/lang/en_us.json",
+          "keys": 21
+        },
+        {
+          "path": "assets/minecraft/lang/ru_ru.json",
+          "keys": 21
+        },
+        {
+          "path": "assets/minecraft/lang/uk_ua.json",
+          "keys": 21
+        },
+        {
+          "path": "assets/tfc/lang/en_us.json",
+          "keys": 8484
+        },
+        {
+          "path": "assets/tfc/lang/ru_ru.json",
+          "keys": 8490
+        },
+        {
+          "path": "assets/tfc/lang/uk_ua.json",
+          "keys": 8490
+        }
+      ]
+    },
+    {
+      "path": "server/mods/TownyRecruits.jar",
+      "sha256": "1065525e814a600eb4acfc54034cf8e62f90800e794d03850df98f853ebd3ff8",
+      "resources": [
+        {
+          "path": "assets/townyrecruits/lang/en_us.json",
+          "keys": 121
+        },
+        {
+          "path": "assets/townyrecruits/lang/ru_ru.json",
+          "keys": 121
+        },
+        {
+          "path": "assets/townyrecruits/lang/uk_ua.json",
+          "keys": 121
+        }
+      ]
+    },
+    {
       "path": "server/mods/TreeChop-1.20.1-forge-0.19.0-fixed.jar",
       "sha256": "219fbe5bf8d862dc7b524ca5a0151f66bba4d53a01010858e136a9e8c4d55d4f",
       "resources": [
@@ -275,6 +313,24 @@
       "path": "server/mods/admanticheat-1.9.3-RELEASE.jar",
       "sha256": "d5e86af7fe7554b464624ed5663de3b1047f4aea404ad32eb36f5686e5298ff6",
       "resources": []
+    },
+    {
+      "path": "server/mods/alexsmobs-1.22.9-empirecraft.2.jar",
+      "sha256": "bb88226a7b14ed7f2509891a1c2080f6953a3d193391fc46b952f4f1f556a0bc",
+      "resources": [
+        {
+          "path": "assets/alexsmobs/lang/en_us.json",
+          "keys": 1076
+        },
+        {
+          "path": "assets/alexsmobs/lang/ru_ru.json",
+          "keys": 1075
+        },
+        {
+          "path": "assets/alexsmobs/lang/uk_ua.json",
+          "keys": 1091
+        }
+      ]
     },
     {
       "path": "server/mods/alternate_current-mc1.20-1.7.0.jar",
@@ -310,26 +366,6 @@
       ]
     },
     {
-      "path": "server/mods/antixray-forge-1.4.6+1.20.1.jar!/META-INF/jars/mixinextras-forge-0.4.0.jar!/META-INF/jars/MixinExtras-0.4.0.jar",
-      "sha256": "2df0ec9169bd82f698ffb10e9c551af93665a89a750fd54debabe8bc397834ea",
-      "resources": []
-    },
-    {
-      "path": "server/mods/antixray-forge-1.4.6+1.20.1.jar!/META-INF/jars/mixinextras-forge-0.4.0.jar",
-      "sha256": "8f053824d072fa4f086d6bca1171c505110c277915e1a766f1ea2af3fc507607",
-      "resources": []
-    },
-    {
-      "path": "server/mods/antixray-forge-1.4.6+1.20.1.jar!/META-INF/jars/toml4j-0.7.2.jar",
-      "sha256": "0cbfeb2ba73991ba00c16efdeccf6e13a0f4fc02066b7a8bde95dd41ac3ca5bc",
-      "resources": []
-    },
-    {
-      "path": "server/mods/antixray-forge-1.4.6+1.20.1.jar",
-      "sha256": "d8ced4101b1d90adfc4df223f9e28bbc0884b43fd83a0820ea8caab1e3918e23",
-      "resources": []
-    },
-    {
       "path": "server/mods/architectury-9.2.14-forge.jar",
       "sha256": "4f4bc11582522db74247b8d572fa058e10c36748693c66f56c426d7046cb78b6",
       "resources": []
@@ -345,6 +381,20 @@
         {
           "path": "assets/astikorcarts/lang/ru_ru.json",
           "keys": 15
+        }
+      ]
+    },
+    {
+      "path": "server/mods/axiomata-forge-0.1.0-beta.10-1.20.1.jar",
+      "sha256": "2c319d18814d14e7a19f88ad6c89cd3bb57c0a9affbe232af054d011af7021f2",
+      "resources": [
+        {
+          "path": "assets/axiomata/lang/en_us.json",
+          "keys": 68
+        },
+        {
+          "path": "assets/axiomata/lang/ru_ru.json",
+          "keys": 68
         }
       ]
     },
@@ -397,6 +447,21 @@
       ]
     },
     {
+      "path": "server/mods/blockandboard-forge-1.20.1-0.6.0.jar!/META-INF/jarjar/com.mctabletop.mctabletop-core-0.6.0.jar",
+      "sha256": "e21eeaf2f66457536a17522522ea52a2badba3edef5a87404b3833c36e504936",
+      "resources": []
+    },
+    {
+      "path": "server/mods/blockandboard-forge-1.20.1-0.6.0.jar",
+      "sha256": "878a9c2eb7aa532c7f83877348e3d7479b138595a3a94fc8c53ce8efe2c36540",
+      "resources": [
+        {
+          "path": "assets/mctabletop/lang/en_us.json",
+          "keys": 3155
+        }
+      ]
+    },
+    {
       "path": "server/mods/callablehorses-1.20.1-1.3.0.1.jar",
       "sha256": "7f28c7d5255292c08cdf200295fd5c92689a5009a056e7a47c255e97d9de520b",
       "resources": [
@@ -407,20 +472,20 @@
       ]
     },
     {
-      "path": "server/mods/caupona-1.20.1-0.4.14.jar",
-      "sha256": "4f12edee42b1238ccb0589031ccb70f5a71d13ed6691790a71422e87420f8f48",
+      "path": "server/mods/chineseweapons-forge-1.20.1-1.2.1.6-empirecraft.2.jar",
+      "sha256": "6b6ee78bdb8fd65672f2d6ee6c82d5d6570159afac73e39466e02ab1cb3e8d17",
       "resources": [
         {
-          "path": "assets/caupona/lang/en_us.json",
-          "keys": 336
+          "path": "assets/chineseweapons/lang/en_us.json",
+          "keys": 400
         },
         {
-          "path": "assets/caupona/lang/ru_ru.json",
-          "keys": 336
+          "path": "assets/chineseweapons/lang/ru_ru.json",
+          "keys": 390
         },
         {
-          "path": "assets/caupona/lang/uk_ua.json",
-          "keys": 336
+          "path": "assets/chineseweapons/lang/uk_ua.json",
+          "keys": 83
         }
       ]
     },
@@ -435,12 +500,12 @@
       ]
     },
     {
-      "path": "server/mods/chippedexttras-1.4-empirecraft.2.jar",
-      "sha256": "162ad38343df8f34bbb41f5b64759728402b957b3b777d93450307a8736098ad",
+      "path": "server/mods/citadel-2.6.3-1.20.1.jar",
+      "sha256": "56c7ab87348a5292583aac787b6cf11b5193e77f02af1d17ea75a96f8640b3ce",
       "resources": [
         {
-          "path": "assets/chippedexttras/lang/en_us.json",
-          "keys": 3736
+          "path": "assets/citadel/lang/en_us.json",
+          "keys": 24
         }
       ]
     },
@@ -622,6 +687,24 @@
       ]
     },
     {
+      "path": "server/mods/curios-forge-5.14.1+1.20.1.jar",
+      "sha256": "6d77ae8ad532fdf303390f404b0081b3b4ac4f61e7f1f4b4d4a9077e132dae4f",
+      "resources": [
+        {
+          "path": "assets/curios/lang/en_us.json",
+          "keys": 48
+        },
+        {
+          "path": "assets/curios/lang/ru_ru.json",
+          "keys": 46
+        },
+        {
+          "path": "assets/curios/lang/uk_ua.json",
+          "keys": 46
+        }
+      ]
+    },
+    {
       "path": "server/mods/dawnoftimebuilder-forge-1.20.1-1.5.42.jar",
       "sha256": "6ca9bee171821df0097b9a2db7e6dd664cc452b67f5ed05562ae3ded91c06a31",
       "resources": [
@@ -650,6 +733,20 @@
         {
           "path": "assets/decorative_blocks/lang/ru_ru.json",
           "keys": 37
+        }
+      ]
+    },
+    {
+      "path": "server/mods/diegesis-forge-1.20.1-1.0.0-beta.11-empirecraft.1.jar",
+      "sha256": "b8ef25e5f58607289606050399a4f0a5eb0af5bb479ed5ab08f9e74e56036d26",
+      "resources": [
+        {
+          "path": "assets/diegesis/lang/en_us.json",
+          "keys": 3
+        },
+        {
+          "path": "assets/diegesis/lang/ru_ru.json",
+          "keys": 3
         }
       ]
     },
@@ -686,8 +783,22 @@
       ]
     },
     {
-      "path": "server/mods/empirecraft-calendar-1.2.0.jar",
-      "sha256": "610edba4d007a6241b734be3acd711a8f4e87e0cf3be193ea0ccd22e76156536",
+      "path": "server/mods/empirecraft-armory-1.3.0.jar",
+      "sha256": "3e274ccb4ee4635deac6686c1ebe45045a7fdd8d6d73a192153bd9791f05e4f4",
+      "resources": [
+        {
+          "path": "assets/empirecraft_armory/lang/en_us.json",
+          "keys": 284
+        },
+        {
+          "path": "assets/empirecraft_armory/lang/uk_ua.json",
+          "keys": 284
+        }
+      ]
+    },
+    {
+      "path": "server/mods/empirecraft-calendar-1.2.4.jar",
+      "sha256": "7835943a15d8d587c1fc111d3833aa213a13bdfb165a4f325bb03888b7f60542",
       "resources": [
         {
           "path": "assets/empirecraft_calendar/lang/en_us.json",
@@ -704,18 +815,44 @@
       ]
     },
     {
+      "path": "server/mods/empirecraft-casting-1.4.0.jar",
+      "sha256": "eb569bb7b65c7c5aeb47cfe30f8526dc4d0a4a543cdf5fa1792518fbd13ffd92",
+      "resources": [
+        {
+          "path": "assets/empirecraft_casting/lang/en_us.json",
+          "keys": 30
+        },
+        {
+          "path": "assets/empirecraft_casting/lang/ru_ru.json",
+          "keys": 29
+        },
+        {
+          "path": "assets/empirecraft_casting/lang/uk_ua.json",
+          "keys": 30
+        },
+        {
+          "path": "assets/empirecraft_crucible/lang/en_us.json",
+          "keys": 2
+        },
+        {
+          "path": "assets/empirecraft_crucible/lang/uk_ua.json",
+          "keys": 2
+        }
+      ]
+    },
+    {
       "path": "server/mods/empirecraft-civic-events-1.0.0.jar",
       "sha256": "c91162c929f25ea749e2a45e4c24cf4891f20bbc72c76ca70cbc6bb7e10c73b8",
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-claim-guard-1.0.1.jar",
-      "sha256": "3d57e81a5eb18cedd099f010c918a20fc23cc0c4de047001b9e9709348980f4e",
+      "path": "server/mods/empirecraft-claim-guard-1.0.2.jar",
+      "sha256": "0c25127aa9a5fbaafc7874e9b51d82e81b14ec4fd2d41aec45124dce712d8348",
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-content-policy-1.0.1.jar",
-      "sha256": "84979a5fd5e965cda4b236598d893cdc04548b2c4b2fbafdf18f9286be66ee7a",
+      "path": "server/mods/empirecraft-content-policy-1.0.2.jar",
+      "sha256": "dd272604a9606a6c6defaf611eab4df3b9c2983a1fc06e0c01054233b8925941",
       "resources": []
     },
     {
@@ -724,8 +861,13 @@
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-engagement-1.1.0.jar",
-      "sha256": "02f13152ce0121bcdee8d1ca4c47ec9ebe829d6d59cd7151d9df779799d63c56",
+      "path": "server/mods/empirecraft-earth-0.1.3.jar",
+      "sha256": "a2bf64c1f4eeda37e38a9b89084275533835f3a0211a13f1c5accb61574afd34",
+      "resources": []
+    },
+    {
+      "path": "server/mods/empirecraft-engagement-1.1.2.jar",
+      "sha256": "8feb72a97509148d753897b74eb26c649b02c161f52d5367b76809ffc7aaa135",
       "resources": [
         {
           "path": "assets/empirecraft_engagement/lang/en_us.json",
@@ -742,55 +884,152 @@
       ]
     },
     {
-      "path": "server/mods/empirecraft-fauna-1.0.1.jar",
-      "sha256": "b33063e6b7293a77438eed4cb29805502abd29d485ca7554e05607bf2fbea4b1",
+      "path": "server/mods/empirecraft-equine-genetics-1.0.0.jar",
+      "sha256": "8ac5e54319e82a7e2227b03527e3bdf05d12f76818b3fd3a47456640d52e5238",
+      "resources": []
+    },
+    {
+      "path": "server/mods/empirecraft-fauna-1.2.0.jar",
+      "sha256": "148fd1d4103d98547ef8001835f7d9e45c07008884a4a6c5f092118453ffee18",
       "resources": [
         {
           "path": "assets/empirecraft_fauna/lang/ru_ru.json",
-          "keys": 446
+          "keys": 448
         },
         {
           "path": "assets/empirecraft_fauna/lang/uk_ua.json",
-          "keys": 446
+          "keys": 448
         }
       ]
     },
     {
-      "path": "server/mods/empirecraft-forging-1.1.3.jar",
-      "sha256": "75d93ce0af0915de0b357e932423e83bd6ba7da72ff91c0dcd291c1bc66e95cb",
+      "path": "server/mods/empirecraft-forging-1.2.0.jar",
+      "sha256": "91d39ecf047610faf5c80fe4c989c53d6c498f8cd7d55a18cd6a862a6039113b",
       "resources": [
         {
           "path": "assets/empirecraft_forging/lang/en_us.json",
-          "keys": 28
+          "keys": 36
         },
         {
           "path": "assets/empirecraft_forging/lang/ru_ru.json",
-          "keys": 43
+          "keys": 51
         },
         {
           "path": "assets/empirecraft_forging/lang/uk_ua.json",
-          "keys": 43
+          "keys": 51
         }
       ]
     },
     {
-      "path": "server/mods/empirecraft-locks-compat-1.0.0.jar",
-      "sha256": "67350933e1b8285a62f7590806a88dc325cba8d9e8171bbc2263ae95037682cf",
+      "path": "server/mods/empirecraft-handbook-1.0.9.jar",
+      "sha256": "af90896ae358c2dcaa6119220b480deacb970226bc9a47b2d03175ae876faec7",
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-no-end-1.0.0.jar",
-      "sha256": "59ff31be40eb26efc2d02062f8a53de7953c8c479603491c413f20a1e12b434a",
+      "path": "server/mods/empirecraft-immersive-crafts-1.0.0.jar",
+      "sha256": "1efc9ba5de99cf90d444998042d6aedb9a169cfdba6f880ccd49bdc243cf925e",
+      "resources": [
+        {
+          "path": "assets/immersive_jewelry/lang/en_us.json",
+          "keys": 2
+        },
+        {
+          "path": "assets/immersive_jewelry/lang/uk_ua.json",
+          "keys": 2
+        }
+      ]
+    },
+    {
+      "path": "server/mods/empirecraft-interactions-1.2.1.jar",
+      "sha256": "e26f7c0a6a627b4194bc03b6eb094cb4d309afe60d450675220d3fde81c250f4",
+      "resources": [
+        {
+          "path": "assets/empirecraft_interactions/lang/en_us.json",
+          "keys": 7
+        },
+        {
+          "path": "assets/empirecraft_interactions/lang/uk_ua.json",
+          "keys": 7
+        }
+      ]
+    },
+    {
+      "path": "server/mods/empirecraft-layered-armor-1.0.4.jar",
+      "sha256": "c88216333b8f173c474c22dbf16116d27150c54b50f1a8fb2c205b4909dea747",
+      "resources": [
+        {
+          "path": "assets/empirecraft_armor/lang/en_us.json",
+          "keys": 6
+        },
+        {
+          "path": "assets/empirecraft_armor/lang/ru_ru.json",
+          "keys": 6
+        },
+        {
+          "path": "assets/empirecraft_armor/lang/uk_ua.json",
+          "keys": 6
+        }
+      ]
+    },
+    {
+      "path": "server/mods/empirecraft-locks-compat-1.0.1.jar",
+      "sha256": "4ede650437026cf33f62af51f9465a56eba8d17e0121c6207db3ce6d74981266",
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-ore-retrogen-1.1.0.jar",
-      "sha256": "7171aa8616791a7718315869cef500cadef359be1e14d18c4998534e333c59ad",
+      "path": "server/mods/empirecraft-menu-art-1.1.0.jar",
+      "sha256": "7c8b22351e0dfcddd76273446b3881bef28543ac1e55b9e4475ee94c1da53ae5",
+      "resources": [
+        {
+          "path": "assets/empirecraft_menu_art/lang/en_us.json",
+          "keys": 46
+        },
+        {
+          "path": "assets/empirecraft_menu_art/lang/ru_ru.json",
+          "keys": 46
+        },
+        {
+          "path": "assets/empirecraft_menu_art/lang/uk_ua.json",
+          "keys": 46
+        }
+      ]
+    },
+    {
+      "path": "server/mods/empirecraft-no-end-1.0.2.jar",
+      "sha256": "1696b902e87bbb03b28a21c183b0e162d2640e4bf5c46f59a4a60ebbb7d625c1",
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-seasonal-leaves-1.2.2.jar",
-      "sha256": "5713a16e0d0b663974326af578401b22f5ff335273ccc834c1c422e02d87b3c4",
+      "path": "server/mods/empirecraft-ore-retrogen-1.1.1.jar",
+      "sha256": "b221110bc2b9542e89b5461553d7b6c0904c46726ab10f048fcc87b879325c5b",
+      "resources": []
+    },
+    {
+      "path": "server/mods/empirecraft-pack-fixes-1.0.2.jar",
+      "sha256": "bfee580f826c903798139d9fc638d20175b4628da7d6043cde00f31b3f373414",
+      "resources": []
+    },
+    {
+      "path": "server/mods/empirecraft-provenance-1.0.0.jar",
+      "sha256": "855a91de63cd47bf3b545f18c9697a068585c88c80afa9eccedf018828ef2117",
+      "resources": [
+        {
+          "path": "assets/empirecraft_provenance/lang/en_us.json",
+          "keys": 8
+        },
+        {
+          "path": "assets/empirecraft_provenance/lang/ru_ru.json",
+          "keys": 8
+        },
+        {
+          "path": "assets/empirecraft_provenance/lang/uk_ua.json",
+          "keys": 8
+        }
+      ]
+    },
+    {
+      "path": "server/mods/empirecraft-seasonal-leaves-1.3.4.jar",
+      "sha256": "a1c0a17d0bbcfb0aa16496e4b05f09c4319deb3c43d8a0949c0e4abbb79ee64c",
       "resources": []
     },
     {
@@ -799,8 +1038,8 @@
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-ship-physics-1.2.2.jar",
-      "sha256": "6ffb4825e245a581f61f5248cdd80580343161df441622cea63fe45b28e312c6",
+      "path": "server/mods/empirecraft-ship-physics-1.2.3.jar",
+      "sha256": "8846d2efe0ce5e5ab8a03b476885d21ba4d2e8dabd9bba55ffcee492789efb5d",
       "resources": [
         {
           "path": "assets/empirecraft_ship_physics/lang/en_us.json",
@@ -817,31 +1056,80 @@
       ]
     },
     {
+      "path": "server/mods/empirecraft-tfc-integration-1.0.11.jar",
+      "sha256": "58932097f218d404217f2a05aba6cc037368a00230f13ef32659cf5b75b27d53",
+      "resources": [
+        {
+          "path": "assets/empirecraft_tfc/lang/en_us.json",
+          "keys": 73
+        },
+        {
+          "path": "assets/empirecraft_tfc/lang/ru_ru.json",
+          "keys": 53
+        },
+        {
+          "path": "assets/empirecraft_tfc/lang/uk_ua.json",
+          "keys": 73
+        },
+        {
+          "path": "assets/tfc/lang/en_us.json",
+          "keys": 1
+        },
+        {
+          "path": "assets/tfc/lang/ru_ru.json",
+          "keys": 1
+        },
+        {
+          "path": "assets/tfc/lang/uk_ua.json",
+          "keys": 1
+        }
+      ]
+    },
+    {
       "path": "server/mods/empirecraft-titles-resources-1.0.0.jar",
       "sha256": "01a95c3182872e92d89fb46f2f84253aad1991ea7fab4b9be89c6d65fa1ac904",
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-towny-journeymap-1.10.0.jar",
-      "sha256": "34bac49b917f64baf3156b8191756597dabd821e38325b8c9db876dd324ecb49",
+      "path": "server/mods/empirecraft-towny-journeymap-1.14.1.jar",
+      "sha256": "71deb99fa5da9981959559fe825d08bbc4fa9bb7214749a2801cc6e983ab38c6",
       "resources": [
         {
           "path": "assets/empirecraft_townymap/lang/en_us.json",
-          "keys": 11
+          "keys": 13
         },
         {
           "path": "assets/empirecraft_townymap/lang/ru_ru.json",
-          "keys": 11
+          "keys": 13
         },
         {
           "path": "assets/empirecraft_townymap/lang/uk_ua.json",
-          "keys": 11
+          "keys": 13
         }
       ]
     },
     {
-      "path": "server/mods/empirecraft-world-rules-1.0.2.jar",
-      "sha256": "9c583af2f044eb5fec89ce10f85ff979d5dfd999aafb847f607108a074eab60c",
+      "path": "server/mods/empirecraft-wildlife-1.0.1.jar",
+      "sha256": "b5f54e566540dbb45cdf429fa3c7f0a3aead3e61d8b57443454172fd2cebe39d",
+      "resources": []
+    },
+    {
+      "path": "server/mods/empirecraft-workshop-1.0.0.jar",
+      "sha256": "643e79c1b055f1d9b903a28903d51287a0a9034fd739eb998b0335a44e157229",
+      "resources": [
+        {
+          "path": "assets/empirecraft_workshop/lang/en_us.json",
+          "keys": 5
+        },
+        {
+          "path": "assets/empirecraft_workshop/lang/uk_ua.json",
+          "keys": 5
+        }
+      ]
+    },
+    {
+      "path": "server/mods/empirecraft-world-rules-1.0.4.jar",
+      "sha256": "59610923596104cb6bd4d8cc12a3ee726544f2b1cb9ee701d41a3df0e0abc9d5",
       "resources": []
     },
     {
@@ -895,6 +1183,24 @@
       ]
     },
     {
+      "path": "server/mods/epic-knights-thirty-years-war-1.20.1-forge-1.3-empirecraft.1.jar",
+      "sha256": "996a83a3576a92dcda220e29ea3d1dee506b25af9fbb70f491a9b1897719f0a6",
+      "resources": [
+        {
+          "path": "assets/thirtyyearswar/lang/en_us.json",
+          "keys": 90
+        },
+        {
+          "path": "assets/thirtyyearswar/lang/ru_ru.json",
+          "keys": 90
+        },
+        {
+          "path": "assets/thirtyyearswar/lang/uk_ua.json",
+          "keys": 90
+        }
+      ]
+    },
+    {
       "path": "server/mods/etched-3.0.4.jar",
       "sha256": "18fa648a887eb8ae284e278b1c361c8bffe73947336761d8b1787052dd34fe69",
       "resources": [
@@ -914,7 +1220,7 @@
     },
     {
       "path": "server/mods/fancytabsections-6.2.3-FORGE-1.20.1.jar",
-      "sha256": "6e23b6f9d59dcff95373b1593b5418c80986f83f6587983d65016082b5996aa7",
+      "sha256": "125c660184570f51f5e7e3634b07af3f6c05576dc2ee9705d5d9b820e5460067",
       "resources": [
         {
           "path": "assets/fancytabsections/lang/en_us.json",
@@ -923,8 +1229,8 @@
       ]
     },
     {
-      "path": "server/mods/farmersrespite-1.20.1-2.1.2-empirecraft-recipes.1.jar",
-      "sha256": "cbf08c75874fa027f5a057347a46b0474a0bd33be1d6a941cc2537df2228016b",
+      "path": "server/mods/farmersrespite-1.20.1-2.1.2-empirecraft-recipes.2.jar",
+      "sha256": "c9dc45d037624b40d91f303cbbd27bc2daead9fb905efec9418aee68ff3393d9",
       "resources": [
         {
           "path": "assets/farmersrespite/lang/en_us.json",
@@ -1025,6 +1331,20 @@
       ]
     },
     {
+      "path": "server/mods/hamzabus_ottoman_mod-1.0.4-forge-empirecraft.2.jar",
+      "sha256": "d16f17a1fd850150992dfc56318ba128a0fbbebcea0c9db7e8102a24e9b2c113",
+      "resources": [
+        {
+          "path": "assets/hamzabus_ottoman_mod/lang/en_us.json",
+          "keys": 83
+        },
+        {
+          "path": "assets/hamzabus_ottoman_mod/lang/uk_ua.json",
+          "keys": 75
+        }
+      ]
+    },
+    {
       "path": "server/mods/handcrafted-forge-1.20.1-3.0.6.jar",
       "sha256": "1da3c7c524bfb656bb370757af55f08f1678e8e1cb934e1c4c04aa773ed64a79",
       "resources": [
@@ -1043,12 +1363,54 @@
       ]
     },
     {
+      "path": "server/mods/handson_delight-forge-1.20.1-1.5.0-empirecraft.1.jar",
+      "sha256": "5897852e05661ddd54519810c659ce4cd7d7dc397b474d7ac320c722adaeeda8",
+      "resources": [
+        {
+          "path": "assets/handson_delight/lang/en_us.json",
+          "keys": 26
+        },
+        {
+          "path": "assets/handson_delight/lang/ru_ru.json",
+          "keys": 26
+        }
+      ]
+    },
+    {
       "path": "server/mods/hearth_and_home-forge-1.20.1-2.0.3.jar",
       "sha256": "5749723c247a93a2dbe41d8cb46cb1809b2ddcfc2a924ddd4daeaaffea63e4ae",
       "resources": [
         {
           "path": "assets/hearth_and_home/lang/en_us.json",
           "keys": 295
+        }
+      ]
+    },
+    {
+      "path": "server/mods/immersive-smithing-1.3.1.jar",
+      "sha256": "766bec4e5706dcf78d70d7f2a2f4432cdb954ed52e9878a7d0406f8cd0c06cf1",
+      "resources": [
+        {
+          "path": "assets/immersive_smithing/lang/en_us.json",
+          "keys": 1517
+        },
+        {
+          "path": "assets/immersive_smithing/lang/ru_ru.json",
+          "keys": 368
+        }
+      ]
+    },
+    {
+      "path": "server/mods/immersive_jewelry_1.3.1.jar",
+      "sha256": "e7dbd88e05630dfb390cd0fd8176af24a6b8b71501f8b8a51422df31be925b07",
+      "resources": [
+        {
+          "path": "assets/immersive_jewelry/lang/en_us.json",
+          "keys": 1369
+        },
+        {
+          "path": "assets/immersive_jewelry/lang/ru_ru.json",
+          "keys": 1369
         }
       ]
     },
@@ -1089,6 +1451,20 @@
       ]
     },
     {
+      "path": "server/mods/immersive_tanning_1.3.0.jar",
+      "sha256": "a3922f8a5f0b196a5cb915b35f53b52c9ffb05061b4abeb594e80cfc82fa57f5",
+      "resources": [
+        {
+          "path": "assets/immersive_tanning/lang/en_us.json",
+          "keys": 486
+        },
+        {
+          "path": "assets/immersive_tanning/lang/ru_ru.json",
+          "keys": 210
+        }
+      ]
+    },
+    {
       "path": "server/mods/journeymap-forge-1.20.1-6.0.7.jar!/META-INF/jarjar/common-networking-forge-1.0.6-1.20.1.jar",
       "sha256": "182812d2534b60d07ea0ae947fea02dd18dd37db4386ee5ba32b5fcd028aecf6",
       "resources": []
@@ -1118,6 +1494,20 @@
         {
           "path": "assets/journeymap/lang/uk_ua.json",
           "keys": 1400
+        }
+      ]
+    },
+    {
+      "path": "server/mods/knockedback-1.6.2-empirecraft.2.jar",
+      "sha256": "885cd3a7e7b67266e6adea9d3a0e011a2d75d139ef563640f9bb0a6e21d368ef",
+      "resources": [
+        {
+          "path": "assets/knockedback/lang/en_us.json",
+          "keys": 68
+        },
+        {
+          "path": "assets/knockedback/lang/uk_ua.json",
+          "keys": 2
         }
       ]
     },
@@ -1155,6 +1545,24 @@
       "path": "server/mods/kubejs-forge-2001.6.5-build.26.jar",
       "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb",
       "resources": []
+    },
+    {
+      "path": "server/mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.2.jar",
+      "sha256": "a1947087f084df26e7bc0573654f1417d0666d4793517ea0c24b16ccc099c42a",
+      "resources": [
+        {
+          "path": "assets/legendarysurvivaloverhaul/lang/en_us.json",
+          "keys": 132
+        },
+        {
+          "path": "assets/legendarysurvivaloverhaul/lang/ru_ru.json",
+          "keys": 132
+        },
+        {
+          "path": "assets/legendarysurvivaloverhaul/lang/uk_ua.json",
+          "keys": 132
+        }
+      ]
     },
     {
       "path": "server/mods/letsdo-API-forge-1.2.15-forge.jar!/META-INF/jars/jankson-1.2.1.jar",
@@ -1219,11 +1627,11 @@
     },
     {
       "path": "server/mods/medieval_boomsticks-no_stars (8).jar",
-      "sha256": "b5ba292cde703946a18cd18c87c93ae970eef057dbbeff8c6b6243aa4397c3c9",
+      "sha256": "40b5d936f24a9a485ac94523fdbe79887c1d5c9d050e89a0ecfe36a315d6fe1c",
       "resources": [
         {
           "path": "assets/medieval_boomsticks/lang/en_us.json",
-          "keys": 41
+          "keys": 36
         }
       ]
     },
@@ -1286,20 +1694,6 @@
         {
           "path": "assets/moonlight/lang/uk_ua.json",
           "keys": 9
-        }
-      ]
-    },
-    {
-      "path": "server/mods/musketmod-1.20.1-forge-1.5.4.jar",
-      "sha256": "4e213daae42d92606639dd98c340e2274ffaa460a4832850d468900ee326a5ad",
-      "resources": [
-        {
-          "path": "assets/musketmod/lang/en_us.json",
-          "keys": 40
-        },
-        {
-          "path": "assets/musketmod/lang/ru_ru.json",
-          "keys": 39
         }
       ]
     },
@@ -1375,18 +1769,9 @@
       "resources": []
     },
     {
-      "path": "server/mods/overgeared-forge-1.20.1-1.6.36-empirecraft.1.jar",
-      "sha256": "ed5ddf454a1b3f84dddbf9acc48f4ab4a892bc6ce41899336ad4af22d548e65d",
-      "resources": [
-        {
-          "path": "assets/overgeared/lang/en_us.json",
-          "keys": 260
-        },
-        {
-          "path": "assets/overgeared/lang/ru_ru.json",
-          "keys": 260
-        }
-      ]
+      "path": "server/mods/packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+      "sha256": "12f96ecb8e61e0b3d3f0ca5701f479904904501dd251aa7bb60205afdf6bc2ce",
+      "resources": []
     },
     {
       "path": "server/mods/player-animation-lib-forge-1.0.2-rc1+1.20.jar",
@@ -1408,34 +1793,16 @@
       ]
     },
     {
-      "path": "server/mods/realistic_horse_genetics-1.20.1-13.5.jar",
-      "sha256": "2681b3f916db400306c4e9348ec0a5669d5bb214facd6406228c11532ea9e0fa",
-      "resources": [
-        {
-          "path": "assets/horse_colors/lang/en_us.json",
-          "keys": 162
-        },
-        {
-          "path": "assets/horse_colors/lang/ru_ru.json",
-          "keys": 101
-        },
-        {
-          "path": "assets/horse_colors/lang/uk_ua.json",
-          "keys": 157
-        }
-      ]
-    },
-    {
-      "path": "server/mods/recruits-1.20.1-1.15.0.jar",
-      "sha256": "5c0c9252b332babf7e7cf5fc9a5a6f08018df5b9f86827853db2cb3f39b127ce",
+      "path": "server/mods/recruits-1.20.1-1.15.2-empirecraft.2.jar",
+      "sha256": "2c8ff480a26ee01e70fa307121a5152659e3bb11599e579cbd24d772cd9942b6",
       "resources": [
         {
           "path": "assets/recruits/lang/en_us.json",
-          "keys": 573
+          "keys": 640
         },
         {
           "path": "assets/recruits/lang/ru_ru.json",
-          "keys": 544
+          "keys": 608
         }
       ]
     },
@@ -1534,16 +1901,24 @@
       ]
     },
     {
-      "path": "server/mods/siege-machines-1.20.1-forge-1.39 (2).jar",
-      "sha256": "acd8e84b4ce6bacebbc50036e4364b986e88214f38d0be526b8aef7aabe61210",
+      "path": "server/mods/siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.3.jar",
+      "sha256": "bfcbcc1ca4935385bab56be8bfad8380e9a968074f814a5acb1d3e573e5a3ab7",
       "resources": [
         {
-          "path": "assets/siegemachines/lang/en_us.json",
-          "keys": 34
+          "path": "assets/empirecraft_siegeworks/lang/en_us.json",
+          "keys": 7
         },
         {
-          "path": "assets/siegemachines/lang/ru_ru.json",
-          "keys": 33
+          "path": "assets/empirecraft_siegeworks/lang/uk_ua.json",
+          "keys": 7
+        },
+        {
+          "path": "assets/siegeworks/lang/en_us.json",
+          "keys": 683
+        },
+        {
+          "path": "assets/siegeworks/lang/ru_ru.json",
+          "keys": 683
         }
       ]
     },
@@ -1567,8 +1942,8 @@
       "resources": []
     },
     {
-      "path": "server/mods/spawn-4.0.8-1.20.1-empirecraft.1.jar",
-      "sha256": "430660492453d180f600cf03d7ad9471d0b1a0024d4e214cf015b73f53a355f8",
+      "path": "server/mods/spawn-4.0.8-1.20.1-empirecraft.2.jar",
+      "sha256": "e3a505348da0c05c0d1d6b2ac2f994cbe905ee82babd0332ec8237ad4648b9a2",
       "resources": [
         {
           "path": "assets/spawn/lang/en_us.json",
@@ -1639,20 +2014,6 @@
       ]
     },
     {
-      "path": "server/mods/sulfur_gunpowder-1.0.0-forge-1.20.1.jar",
-      "sha256": "dc9382efc0e71d3535158ede0a89b1341fab330703a25b488529b4d05a7493f4",
-      "resources": [
-        {
-          "path": "assets/sulfur_gunpowder/lang/en_us.json",
-          "keys": 3
-        },
-        {
-          "path": "assets/sulfur_gunpowder/lang/ru_ru.json",
-          "keys": 3
-        }
-      ]
-    },
-    {
       "path": "server/mods/supplementaries-1.20-3.1.44-forge-empirecraft-recipes.1.jar!/META-INF/jars/mixinextras-forge-0.3.6.jar",
       "sha256": "0db89434877a94faf66181f72c87d64a058b7fb14e9b6b3ced7f6a43b0986756",
       "resources": []
@@ -1681,16 +2042,20 @@
       ]
     },
     {
-      "path": "server/mods/table_top_craft-1.20.1-6.1.2.jar",
-      "sha256": "d08586bda0ec8ab6dc989d26577db599c34962c0ae04cff4ca5734b8cbaac074",
+      "path": "server/mods/tfc_muskets-1.20.1-forge-1.0.3-empirecraft.1.jar",
+      "sha256": "a1f3fc7823b182e18c1a3624a465fbdd7af112ab1639d59c5557e5bc4479e944",
       "resources": [
         {
-          "path": "assets/table_top_craft/lang/en_us.json",
-          "keys": 279
+          "path": "assets/musketmod/lang/en_us.json",
+          "keys": 40
         },
         {
-          "path": "assets/table_top_craft/lang/ru_ru.json",
-          "keys": 279
+          "path": "assets/tfc_muskets/lang/en_us.json",
+          "keys": 6
+        },
+        {
+          "path": "assets/tfc_muskets/lang/uk_ua.json",
+          "keys": 6
         }
       ]
     },
@@ -1709,34 +2074,20 @@
       ]
     },
     {
-      "path": "server/mods/townyrecruits-1.5.0.jar",
-      "sha256": "f62a19efc055e49cbcb0d8b1baed1d71ed0e860f4fc208284510ec7ebbc2f2f9",
-      "resources": [
-        {
-          "path": "assets/townyrecruits/lang/en_us.json",
-          "keys": 121
-        },
-        {
-          "path": "assets/townyrecruits/lang/ru_ru.json",
-          "keys": 121
-        },
-        {
-          "path": "assets/townyrecruits/lang/uk_ua.json",
-          "keys": 121
-        }
-      ]
-    },
-    {
-      "path": "server/mods/trmt-0.5.1b-1.20.1-forge.jar",
-      "sha256": "f93ce88322cfe4e1636d83e2a536ec9acd032f217b5ed9a3312acbe6ae804d5c",
+      "path": "server/mods/trmt-0.5.1b-1.20.1-forge-empirecraft.3.jar",
+      "sha256": "bdbdc0f813f68d5fec004ee82a464cabeff7ff9026314f258418383d4438465a",
       "resources": [
         {
           "path": "assets/trmt/lang/en_us.json",
-          "keys": 11
+          "keys": 38
         },
         {
           "path": "assets/trmt/lang/ru_ru.json",
           "keys": 11
+        },
+        {
+          "path": "assets/trmt/lang/uk_ua.json",
+          "keys": 38
         }
       ]
     },
@@ -1887,13 +2238,18 @@
       ]
     },
     {
-      "path": "server/mods/vs_sails-1.20.1-0.3.2-empirecraft.18-forge.jar!/META-INF/jars/architectury-forge-9.1.12.jar",
-      "sha256": "262e31f3804f0eb8dda5ecdd0507605ed052e4df7bd379231065d32bdcafa49f",
+      "path": "server/mods/vortylib-forge-1.20.1-1.2.5.2.jar",
+      "sha256": "6573d1917b226eff43d501b671b44bf7dfaa283056305f898777145043630359",
       "resources": []
     },
     {
-      "path": "server/mods/vs_sails-1.20.1-0.3.2-empirecraft.18-forge.jar",
-      "sha256": "80e22e7b42f240f70633315aea0b04a613e53fd233f0036522cd9c41fffe0adc",
+      "path": "server/mods/vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar!/META-INF/jars/architectury-forge-9.1.12.jar",
+      "sha256": "dd2b768bbfce12afb934aa19689f0e126ae4b56543a7ebe83fac4197a40bdc18",
+      "resources": []
+    },
+    {
+      "path": "server/mods/vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar",
+      "sha256": "ce5270fb1261e088dcf4714465b53b0ac4d3e84139098e96631f3ab86a5ea508",
       "resources": [
         {
           "path": "assets/vs_sails/lang/en_us.json",
@@ -1910,6 +2266,24 @@
       ]
     },
     {
+      "path": "server/mods/weaversparadise-1.6.4.1-empirecraft.1.jar",
+      "sha256": "cbd34e34e1bb9dff700da5ed2a0a5fd7f78360f6332b93952bf00b5edcfb70d5",
+      "resources": [
+        {
+          "path": "assets/weaversparadise/lang/en_us.json",
+          "keys": 358
+        },
+        {
+          "path": "assets/weaversparadise/lang/ru_ru.json",
+          "keys": 358
+        },
+        {
+          "path": "assets/weaversparadise/lang/uk_ua.json",
+          "keys": 358
+        }
+      ]
+    },
+    {
       "path": "server/mods/wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
       "sha256": "933f30375180c27a70a94aa59757ced14175bb9155a83e92c8151f8db229d442",
       "resources": [
@@ -1922,36 +2296,6 @@
           "keys": 528
         }
       ]
-    },
-    {
-      "path": "server/mods/worldedit-mod-7.2.15.jar!/META-INF/jars/fabric-api-base-0.4.29+b04edc7a27.jar",
-      "sha256": "eb944c8cbf8d6272052e043d2817dc7fee28a0c5fd7fdf209bdb610634a3dc8e",
-      "resources": []
-    },
-    {
-      "path": "server/mods/worldedit-mod-7.2.15.jar!/META-INF/jars/fabric-command-api-v2-2.2.11+b3afc78b27.jar",
-      "sha256": "4e803bc8f5b65de3d29517f3f4b110133b922a77b72b475168b80b4554aa6fab",
-      "resources": []
-    },
-    {
-      "path": "server/mods/worldedit-mod-7.2.15.jar!/META-INF/jars/fabric-events-interaction-v0-0.6.0+b3afc78b27.jar",
-      "sha256": "56901899a95c22461bf03c0682098ad22addbc03dad8e8851fb7852961d3cf83",
-      "resources": []
-    },
-    {
-      "path": "server/mods/worldedit-mod-7.2.15.jar!/META-INF/jars/fabric-lifecycle-events-v1-2.2.20+b3afc78b27.jar",
-      "sha256": "f268d89698a1f89e643ab5c67e445ebb4df9734890753b5e86d20297d0265f01",
-      "resources": []
-    },
-    {
-      "path": "server/mods/worldedit-mod-7.2.15.jar!/META-INF/jars/fabric-networking-api-v1-1.3.8+b3afc78b27.jar",
-      "sha256": "24ea0e86a46c43b4ca80220267fbb5272b53348f8adba77ea4b907e4e01f85a0",
-      "resources": []
-    },
-    {
-      "path": "server/mods/worldedit-mod-7.2.15.jar",
-      "sha256": "17db6b3e94f52d25426684663e1e1846823cbb7907f1c365ac329e5bc7bfaf2c",
-      "resources": []
     },
     {
       "path": "mods/ImmediatelyFast-Forge-1.5.5+1.20.4.jar!/META-INF/jars/Reflect-1.6.2.jar",
@@ -1974,30 +2318,30 @@
       "resources": []
     },
     {
-      "path": "mods/chatplus-forge-2.8.1-empirecraft.2.jar!/META-INF/jars/mixinextras-forge-0.3.6.jar",
+      "path": "mods/chatplus-forge-2.8.1-empirecraft.3.jar!/META-INF/jars/mixinextras-forge-0.3.6.jar",
       "sha256": "e0ad079bb17c153cda4fea6f2e66db6a231503c3b05a282be18161b09fdbcbac",
       "resources": []
     },
     {
-      "path": "mods/chatplus-forge-2.8.1-empirecraft.2.jar!/META-INF/jars/vosk-0.3.45.jar",
+      "path": "mods/chatplus-forge-2.8.1-empirecraft.3.jar!/META-INF/jars/vosk-0.3.45.jar",
       "sha256": "1b3a3cc7355b1caee970f6d77cbe263ff722ab1902ac2221bd7832ae2605e9fa",
       "resources": []
     },
     {
-      "path": "mods/chatplus-forge-2.8.1-empirecraft.2.jar",
-      "sha256": "455605debd9e0c9dc02e8f74370b458075829f694e2a3635d1aefafcd3c59961",
+      "path": "mods/chatplus-forge-2.8.1-empirecraft.3.jar",
+      "sha256": "31246074de9ad48284c5c1f1236662a0c9ca00b31ba43828eee11673cf633a47",
       "resources": [
         {
           "path": "assets/chatplus/lang/en_us.json",
-          "keys": 634
+          "keys": 642
         },
         {
           "path": "assets/chatplus/lang/ru_ru.json",
-          "keys": 12
+          "keys": 20
         },
         {
           "path": "assets/chatplus/lang/uk_ua.json",
-          "keys": 12
+          "keys": 20
         }
       ]
     },
@@ -2166,6 +2510,11 @@
       "resources": []
     },
     {
+      "path": "mods/polytone-1.20-3.5.26.jar!/META-INF/jars/mixinextras-forge-0.4.0.jar!/META-INF/jars/MixinExtras-0.4.0.jar",
+      "sha256": "2df0ec9169bd82f698ffb10e9c551af93665a89a750fd54debabe8bc397834ea",
+      "resources": []
+    },
+    {
       "path": "mods/polytone-1.20-3.5.26.jar!/META-INF/jars/mixinextras-forge-0.4.0.jar",
       "sha256": "d72e7d7e44303c813c1b3a178da9370d57f3d41102feed491e2594c3bdf236d5",
       "resources": []
@@ -2199,6 +2548,11 @@
     "accuratehitboxes": {
       "en_us": 2
     },
+    "alexsmobs": {
+      "en_us": 1076,
+      "ru_ru": 1075,
+      "uk_ua": 1091
+    },
     "amendments": {
       "en_us": 92,
       "ru_ru": 90,
@@ -2217,6 +2571,10 @@
       "en_us": 15,
       "ru_ru": 15
     },
+    "axiomata": {
+      "en_us": 68,
+      "ru_ru": 68
+    },
     "betsyross": {
       "en_us": 30
     },
@@ -2232,21 +2590,21 @@
     "callablehorses": {
       "en_us": 17
     },
-    "caupona": {
-      "en_us": 336,
-      "ru_ru": 336,
-      "uk_ua": 336
-    },
     "chatplus": {
-      "en_us": 634,
-      "ru_ru": 12,
-      "uk_ua": 12
+      "en_us": 642,
+      "ru_ru": 20,
+      "uk_ua": 20
+    },
+    "chineseweapons": {
+      "en_us": 400,
+      "ru_ru": 390,
+      "uk_ua": 83
     },
     "chipped": {
       "en_us": 5956
     },
-    "chippedexttras": {
-      "en_us": 3736
+    "citadel": {
+      "en_us": 24
     },
     "cloth-config2": {
       "en_us": 49,
@@ -2284,6 +2642,11 @@
       "ru_ru": 556,
       "uk_ua": 669
     },
+    "curios": {
+      "en_us": 48,
+      "ru_ru": 46,
+      "uk_ua": 46
+    },
     "darkagesarmory": {
       "en_us": 161,
       "ru_ru": 161
@@ -2296,6 +2659,10 @@
     "decorative_blocks": {
       "en_us": 58,
       "ru_ru": 37
+    },
+    "diegesis": {
+      "en_us": 3,
+      "ru_ru": 3
     },
     "doapi": {
       "en_us": 21
@@ -2326,10 +2693,28 @@
       "ru_ru": 68,
       "uk_ua": 68
     },
+    "empirecraft_armor": {
+      "en_us": 6,
+      "ru_ru": 6,
+      "uk_ua": 6
+    },
+    "empirecraft_armory": {
+      "en_us": 284,
+      "uk_ua": 284
+    },
     "empirecraft_calendar": {
       "en_us": 17,
       "ru_ru": 17,
       "uk_ua": 17
+    },
+    "empirecraft_casting": {
+      "en_us": 30,
+      "ru_ru": 29,
+      "uk_ua": 30
+    },
+    "empirecraft_crucible": {
+      "en_us": 2,
+      "uk_ua": 2
     },
     "empirecraft_engagement": {
       "en_us": 24,
@@ -2337,23 +2722,50 @@
       "uk_ua": 24
     },
     "empirecraft_fauna": {
-      "ru_ru": 446,
-      "uk_ua": 446
+      "ru_ru": 448,
+      "uk_ua": 448
     },
     "empirecraft_forging": {
-      "en_us": 28,
-      "ru_ru": 43,
-      "uk_ua": 43
+      "en_us": 36,
+      "ru_ru": 51,
+      "uk_ua": 51
+    },
+    "empirecraft_interactions": {
+      "en_us": 7,
+      "uk_ua": 7
+    },
+    "empirecraft_menu_art": {
+      "en_us": 46,
+      "ru_ru": 46,
+      "uk_ua": 46
+    },
+    "empirecraft_provenance": {
+      "en_us": 8,
+      "ru_ru": 8,
+      "uk_ua": 8
     },
     "empirecraft_ship_physics": {
       "en_us": 35,
       "ru_ru": 35,
       "uk_ua": 35
     },
+    "empirecraft_siegeworks": {
+      "en_us": 7,
+      "uk_ua": 7
+    },
+    "empirecraft_tfc": {
+      "en_us": 73,
+      "ru_ru": 53,
+      "uk_ua": 73
+    },
     "empirecraft_townymap": {
-      "en_us": 11,
-      "ru_ru": 11,
-      "uk_ua": 11
+      "en_us": 13,
+      "ru_ru": 13,
+      "uk_ua": 13
+    },
+    "empirecraft_workshop": {
+      "en_us": 5,
+      "uk_ua": 5
     },
     "entityculling": {
       "en_us": 27,
@@ -2377,9 +2789,9 @@
       "en_us": 13
     },
     "farmersdelight": {
-      "en_us": 318,
-      "ru_ru": 318,
-      "uk_ua": 281
+      "en_us": 425,
+      "ru_ru": 425,
+      "uk_ua": 280
     },
     "farmersrespite": {
       "en_us": 131
@@ -2402,18 +2814,26 @@
       "en_us": 110,
       "ru_ru": 66
     },
+    "hamzabus_ottoman_mod": {
+      "en_us": 83,
+      "uk_ua": 75
+    },
     "handcrafted": {
       "en_us": 392,
       "ru_ru": 391,
       "uk_ua": 370
     },
+    "handson_delight": {
+      "en_us": 26,
+      "ru_ru": 26
+    },
     "hearth_and_home": {
       "en_us": 295
     },
-    "horse_colors": {
-      "en_us": 162,
-      "ru_ru": 101,
-      "uk_ua": 157
+    "immersive_jewelry": {
+      "en_us": 1371,
+      "uk_ua": 2,
+      "ru_ru": 1369
     },
     "immersive_melodies": {
       "en_us": 35,
@@ -2424,6 +2844,14 @@
       "en_us": 79,
       "ru_ru": 78,
       "uk_ua": 78
+    },
+    "immersive_smithing": {
+      "en_us": 1517,
+      "ru_ru": 368
+    },
+    "immersive_tanning": {
+      "en_us": 486,
+      "ru_ru": 210
     },
     "jade": {
       "en_us": 282,
@@ -2439,6 +2867,15 @@
       "en_us": 1398,
       "ru_ru": 1437,
       "uk_ua": 1400
+    },
+    "knockedback": {
+      "en_us": 68,
+      "uk_ua": 2
+    },
+    "legendarysurvivaloverhaul": {
+      "en_us": 132,
+      "ru_ru": 132,
+      "uk_ua": 132
     },
     "libtooltips": {
       "en_us": 21
@@ -2456,11 +2893,11 @@
       "en_us": 426,
       "ru_ru": 426
     },
-    "medieval_boomsticks": {
-      "en_us": 41
+    "mctabletop": {
+      "en_us": 3155
     },
-    "medieval_deco": {
-      "en_us": 27
+    "medieval_boomsticks": {
+      "en_us": 36
     },
     "medieval_paintings": {
       "en_us": 121
@@ -2468,6 +2905,11 @@
     "midnightlib": {
       "en_us": 12,
       "uk_ua": 7
+    },
+    "minecraft": {
+      "en_us": 21,
+      "ru_ru": 21,
+      "uk_ua": 21
     },
     "modernfix": {
       "en_us": 155,
@@ -2479,8 +2921,7 @@
       "uk_ua": 9
     },
     "musketmod": {
-      "en_us": 40,
-      "ru_ru": 39
+      "en_us": 40
     },
     "naturalist": {
       "en_us": 491,
@@ -2499,10 +2940,6 @@
     },
     "ok_zoomer": {
       "en_us": 159
-    },
-    "overgeared": {
-      "en_us": 260,
-      "ru_ru": 260
     },
     "patchouli": {
       "en_us": 90,
@@ -2532,8 +2969,8 @@
       "uk_ua": 188
     },
     "recruits": {
-      "en_us": 573,
-      "ru_ru": 544
+      "en_us": 640,
+      "ru_ru": 608
     },
     "rusticdelight": {
       "en_us": 119,
@@ -2547,9 +2984,9 @@
       "ru_ru": 36,
       "uk_ua": 36
     },
-    "siegemachines": {
-      "en_us": 34,
-      "ru_ru": 33
+    "siegeworks": {
+      "en_us": 683,
+      "ru_ru": 683
     },
     "simplekits": {
       "en_us": 15,
@@ -2578,18 +3015,24 @@
     "structure_layout_optimizer": {
       "en_us": 2
     },
-    "sulfur_gunpowder": {
-      "en_us": 3,
-      "ru_ru": 3
-    },
     "supplementaries": {
       "en_us": 591,
       "ru_ru": 598,
       "uk_ua": 554
     },
-    "table_top_craft": {
-      "en_us": 279,
-      "ru_ru": 279
+    "tfc": {
+      "en_us": 8484,
+      "ru_ru": 8490,
+      "uk_ua": 8490
+    },
+    "tfc_muskets": {
+      "en_us": 6,
+      "uk_ua": 6
+    },
+    "thirtyyearswar": {
+      "en_us": 90,
+      "ru_ru": 90,
+      "uk_ua": 90
     },
     "timber_joinery": {
       "en_us": 152,
@@ -2612,8 +3055,9 @@
       "uk_ua": 10
     },
     "trmt": {
-      "en_us": 11,
-      "ru_ru": 11
+      "en_us": 38,
+      "ru_ru": 11,
+      "uk_ua": 38
     },
     "valkyrienskies": {
       "en_us": 57,
@@ -2633,6 +3077,11 @@
       "en_us": 118,
       "ru_ru": 79,
       "uk_ua": 32
+    },
+    "weaversparadise": {
+      "en_us": 358,
+      "ru_ru": 358,
+      "uk_ua": 358
     },
     "wonderoussea": {
       "en_us": 528,

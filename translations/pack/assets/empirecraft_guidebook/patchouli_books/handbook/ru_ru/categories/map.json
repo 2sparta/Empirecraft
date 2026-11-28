@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:map",
+  "name": "Карта, зв’язок і контакти",
+  "parent": "empirecraft_guidebook:society",
+  "sortnum": 3
+}

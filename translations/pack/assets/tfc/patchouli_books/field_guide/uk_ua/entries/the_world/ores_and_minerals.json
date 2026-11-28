@@ -1,0 +1,1214 @@
+{
+  "category": "tfc:the_world",
+  "extra_recipe_mappings": {
+    "tfc:kaolin_clay": 30,
+    "tfc:kaolin_clay_grass": 30,
+    "tfc:ore/amethyst": 56,
+    "tfc:ore/bituminous_coal": 28,
+    "tfc:ore/borax": 44,
+    "tfc:ore/cinnabar": 34,
+    "tfc:ore/cryolite": 36,
+    "tfc:ore/diamond": 52,
+    "tfc:ore/emerald": 50,
+    "tfc:ore/graphite": 32,
+    "tfc:ore/gypsum": 46,
+    "tfc:ore/halite": 48,
+    "tfc:ore/lapis_lazuli": 54,
+    "tfc:ore/lignite": 26,
+    "tfc:ore/normal_bismuthinite": 14,
+    "tfc:ore/normal_cassiterite": 12,
+    "tfc:ore/normal_garnierite": 16,
+    "tfc:ore/normal_hematite": 18,
+    "tfc:ore/normal_limonite": 22,
+    "tfc:ore/normal_magnetite": 20,
+    "tfc:ore/normal_malachite": 10,
+    "tfc:ore/normal_native_copper": 2,
+    "tfc:ore/normal_native_gold": 4,
+    "tfc:ore/normal_native_silver": 6,
+    "tfc:ore/normal_sphalerite": 24,
+    "tfc:ore/normal_tetrahedrite": 8,
+    "tfc:ore/opal": 58,
+    "tfc:ore/poor_bismuthinite": 14,
+    "tfc:ore/poor_cassiterite": 12,
+    "tfc:ore/poor_garnierite": 16,
+    "tfc:ore/poor_hematite": 18,
+    "tfc:ore/poor_limonite": 22,
+    "tfc:ore/poor_magnetite": 20,
+    "tfc:ore/poor_malachite": 10,
+    "tfc:ore/poor_native_copper": 2,
+    "tfc:ore/poor_native_gold": 4,
+    "tfc:ore/poor_native_silver": 6,
+    "tfc:ore/poor_sphalerite": 24,
+    "tfc:ore/poor_tetrahedrite": 8,
+    "tfc:ore/rich_bismuthinite": 14,
+    "tfc:ore/rich_cassiterite": 12,
+    "tfc:ore/rich_garnierite": 16,
+    "tfc:ore/rich_hematite": 18,
+    "tfc:ore/rich_limonite": 22,
+    "tfc:ore/rich_magnetite": 20,
+    "tfc:ore/rich_malachite": 10,
+    "tfc:ore/rich_native_copper": 2,
+    "tfc:ore/rich_native_gold": 4,
+    "tfc:ore/rich_native_silver": 6,
+    "tfc:ore/rich_sphalerite": 24,
+    "tfc:ore/rich_tetrahedrite": 8,
+    "tfc:ore/saltpeter": 38,
+    "tfc:ore/small_bismuthinite": 14,
+    "tfc:ore/small_cassiterite": 12,
+    "tfc:ore/small_garnierite": 16,
+    "tfc:ore/small_hematite": 18,
+    "tfc:ore/small_limonite": 22,
+    "tfc:ore/small_magnetite": 20,
+    "tfc:ore/small_malachite": 10,
+    "tfc:ore/small_native_copper": 2,
+    "tfc:ore/small_native_gold": 4,
+    "tfc:ore/small_native_silver": 6,
+    "tfc:ore/small_sphalerite": 24,
+    "tfc:ore/small_tetrahedrite": 8,
+    "tfc:ore/sulfur": 40,
+    "tfc:ore/sylvite": 42,
+    "tfc:pink_kaolin_clay": 30,
+    "tfc:red_kaolin_clay": 30,
+    "tfc:white_kaolin_clay": 30
+  },
+  "icon": "tfc:ore/normal_hematite",
+  "name": "Руди та мінерали",
+  "pages": [
+    {
+      "text": "Руди та мінерали в TerraFirmaCraft, на відміну від ванільних, знаходяться у масивних, розсіяних, але рідкісних жилах, які потребують певного $(l:mechanics/prospecting)пошуку$(). Різні руди також з’являються в різних типах порід і на різних висотах, тобто пошук правильного типу порід на правильній висоті є ключовим для визначення місця розташування певної руди.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "In addition, some ores are $(thing)Graded$(). Ore blocks may be Poor, Normal, or Rich, and different veins will have different concentrations of each type of block. Veins that are $(thing)richer$() are more lucrative.$(br2)The next several pages show the different types of ores, what they look like, and where to find them.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "native_copper",
+      "text": "Native Copper is an ore of $(thing)Copper$() metal. It can be found in $(l:the_world/geology#igneous_extrusive)Igneous Extrusive$() rocks, at elevations above y=40.$(br2)It can also be found in deposits in $(thing)rivers$(), which can be $(l:mechanics/panning)panned$().",
+      "title": "Самородна мідь",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_native_copper/dacite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_native_copper/dacite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_native_copper/dacite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Самородна мідь у дациті",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "native_gold",
+      "text": "Native Gold is an ore of $(thing)Gold$() metal. It can be found at elevations below y=70, but deeper veins are larger and richer. It can be found in $(l:the_world/geology#igneous_extrusive)Igneous Extrusive$() and $(l:the_world/geology#igneous_intrusive)Igneous Intrusive$() rocks.$(br2)It can also be found in deposits in $(thing)rivers$(), which can be $(l:mechanics/panning)panned$().",
+      "title": "Самородне золото",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_native_gold/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_native_gold/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_native_gold/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Самородне золото у діориті",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "native_silver",
+      "text": "Native Silver is an ore of $(thing)Silver$() metal. Small poor veins can be found in $(thing)Granite$() or $(thing)Diorite$() in uplift regions, above y=90. Larger and richer veins can be found in $(thing)Granite$(), $(thing)Diorite$(), $(thing)Schist$(), and $(thing)Gneiss$() deep underground below y=20.$(br2)It can also be found in deposits in $(thing)rivers$(), which can be $(l:mechanics/panning)panned$().",
+      "title": "Самородне срібло",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_native_silver/granite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_native_silver/granite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_native_silver/granite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Самородне срібло у граніті",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "tetrahedrite",
+      "text": "Тетраедрит містить метал $(thing)мідь$(). Його можна знайти на будь-якій глибині, але глибші родовища є багатішими. Міститься у $(l:the_world/geology#metamorphic)метаморфічних$() породах.",
+      "title": "Тетраедрит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_tetrahedrite/schist"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_tetrahedrite/schist"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_tetrahedrite/schist"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Тетраедрит у аспідному сланці",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "malachite",
+      "text": "Malachite is an ore of $(thing)Copper$() metal. It can be found primarily in $(thing)Marble$() or $(thing)Limestone$(), $(thing)Chalk$(), and $(thing)Dolomite$(). It can be found at most elevations, however deeper veins are often larger and richer.",
+      "title": "Малахіт",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_malachite/marble"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_malachite/marble"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_malachite/marble"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Малахіт у мармурі",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "cassiterite",
+      "text": "Cassiterite is an ore of $(thing)Tin$() metal. It can be found in $(l:the_world/geology#igneous_intrusive)Igneous Intrusive$() rocks at high elevation, above y=80 in uplift regions or in dikes.$(br2)It can also be found in deposits in $(thing)rivers$(), which can be $(l:mechanics/panning)panned$().",
+      "title": "Каситерит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_cassiterite/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_cassiterite/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_cassiterite/diorite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Каситерит у діориті",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "bismuthinite",
+      "text": "Bismuthinite is an ore of $(thing)Bismuth$() metal. It can be found in $(l:the_world/geology#sedimentary)Sedimentary$() rocks near the surface, or larger and richer veins in $(l:the_world/geology#igneous_intrusive)Igneous Intrusive$() rocks deep underground.",
+      "title": "Бісмутин",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_bismuthinite/shale"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_bismuthinite/shale"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_bismuthinite/shale"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Бісмутин у глинистому сланці",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "garnierite",
+      "text": "Garnierite is an ore of $(thing)Nickel$() metal. It can be found at elevations below y=0. It can be found primarily in $(thing)Gabbro$() deep underground. Smaller, rarer veins can also be found in any $(l:the_world/geology#igneous_intrusive)Igneous Intrusive$() rock.",
+      "title": "Гарнієрит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_garnierite/gabbro"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_garnierite/gabbro"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_garnierite/gabbro"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Гарнієрит у габро",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "hematite",
+      "text": "Hematite is an ore of $(thing)Iron$() metal. It can be found in large veins in any $(l:the_world/geology#igneous_extrusive)Igneous Extrusive$() rocks near the surface.",
+      "title": "Гематит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_hematite/andesite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_hematite/andesite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_hematite/andesite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Гематит у андезиті",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "magnetite",
+      "text": "Magnetite is an ore of $(thing)Iron$() metal. It can be found in large veins in any $(l:the_world/geology#sedimentary)Sedimentary$() rocks near the surface.",
+      "title": "Магнетит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_magnetite/limestone"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_magnetite/limestone"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_magnetite/limestone"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Магнетит у вапняку",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "limonite",
+      "text": "Limonite is an ore of $(thing)Iron$() metal. It can be found in large veins in any $(l:the_world/geology#sedimentary)Sedimentary$() rocks near the surface.",
+      "title": "Лімоніт",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_limonite/chalk"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_limonite/chalk"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_limonite/chalk"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Лімоніт у крейді",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "sphalerite",
+      "text": "Sphalerite is an ore of $(thing)Zinc$() metal. Small, poor veins can be found in $(l:the_world/geology#igneous_extrusive)Igneous Extrusive$() rocks near the surface, and large richer veins can be found in $(l:the_world/geology#igneous_intrusive)Igneous Intrusive$() rocks deep underground.",
+      "title": "Сфалерит",
+      "type": "patchouli:text"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:ore/poor_sphalerite/quartzite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/normal_sphalerite/quartzite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:ore/rich_sphalerite/quartzite"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Сфалерит у кварциті",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "lignite",
+      "item": "tfc:ore/lignite",
+      "link_recipes": false,
+      "text": "Lignite is a type of low-grade $(thing)Coal$() ore. It can be found in very large flat deposits near the surface in $(l:the_world/geology#sedimentary)Sedimentary$() rocks.",
+      "title": "Буре вугілля",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/lignite/dolomite"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Буре вугілля у доломіті",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "bituminous_coal",
+      "item": "tfc:ore/bituminous_coal",
+      "link_recipes": false,
+      "text": "Bituminous Coal is a type of mid-grade $(thing)Coal$() ore. It can be found in very large flat deposits near the surface in $(l:the_world/geology#sedimentary)Sedimentary$() rocks.",
+      "title": "Кам'яне вугілля",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/bituminous_coal/chert"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Кам'яне вугілля у кременистому сланці",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "kaolinite",
+      "item": "tfc:kaolin_clay",
+      "link_recipes": false,
+      "text": "Kaolinite is a soft $(thing)Mineral$() which is used in the construction of $(l:mechanics/fire_clay)Fire Clay$(). It can be found spawning at high altitudes in Plateaus, Old Mountains, and Highlands, at a $(l:the_world/climate#temperature)temperature$() of at least 18°C, with a $(l:the_world/climate#rainfall)rainfall$() of at least 300mm. The $(thing)Blood Lily$() flower grows on Kaolin clay.",
+      "title": "Каолініт",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "multiblocks": [
+        {
+          "mapping": {
+            "X": "tfc:plant/blood_lily",
+            "Y": "tfc:kaolin_clay_grass"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:plant/blood_lily",
+            "Y": "tfc:red_kaolin_clay"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:plant/blood_lily",
+            "Y": "tfc:white_kaolin_clay"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "0"
+            ]
+          ]
+        },
+        {
+          "mapping": {
+            "X": "tfc:plant/blood_lily",
+            "Y": "tfc:pink_kaolin_clay"
+          },
+          "pattern": [
+            [
+              "X"
+            ],
+            [
+              "Y"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "text": "Variants of kaolin clay.",
+      "type": "tfc:multimultiblock"
+    },
+    {
+      "anchor": "graphite",
+      "item": "tfc:ore/graphite",
+      "link_recipes": false,
+      "text": "Graphite is a $(thing)Mineral$() which is used in the construction of $(l:mechanics/fire_clay)Fire Clay$(). It can be found in $(thing)Gneiss$(), $(thing)Marble$(), $(thing)Quartzite$(), and $(thing)Schist$() rocks, in elevations below y=60 and above y=-30.",
+      "title": "Графіт",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/graphite/gneiss"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Графіт у гнейсі",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "cinnabar",
+      "item": "tfc:ore/cinnabar",
+      "link_recipes": false,
+      "text": "Cinnabar is a $(thing)Mineral$() which can be ground in the $(l:mechanics/quern)Quern$() to obtain $(thing)Redstone Dust$(). It can be found in veins deep underground, in $(thing)Quartzite$(), $(thing)Gneiss$(), $(thing)Phyllite$(), and $(thing)Schist$().",
+      "title": "Кіновар",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/cinnabar/quartzite"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Кіновар у кварциті",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "cryolite",
+      "item": "tfc:ore/cryolite",
+      "link_recipes": false,
+      "text": "Cryolite is a $(thing)Mineral$() which can be ground in the $(l:mechanics/quern)Quern$() to obtain $(thing)Redstone Dust$(). It can be found in veins deep underground, in $(thing)Granite$(), and $(thing)Diorite$().",
+      "title": "Кріоліт",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/cryolite/granite"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Кріоліт у граніті",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "saltpeter",
+      "item": "tfc:ore/saltpeter",
+      "link_recipes": false,
+      "text": "Saltpeter is a $(thing)Mineral$() which can be ground in the $(l:mechanics/quern)Quern$(), and then used in the crafting of $(thing)Gunpowder$(). It can be found in very large flat deposits near the surface in $(l:the_world/geology#sedimentary)Sedimentary$() rocks.",
+      "title": "Селітра",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/saltpeter/shale"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Селітра у сланці",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "sulfur",
+      "item": "tfc:ore/sulfur",
+      "link_recipes": false,
+      "text": "Sulfur is a $(thing)Mineral$() which can be ground in the $(l:mechanics/quern)Quern$(), and then used in the crafting of $(thing)Gunpowder$(). It is found near lava level deep underground, in sparse but large and plentiful veins, in any $(l:the_world/geology#metamorphic)Metamorphic$() or $(l:the_world/geology#igneous_intrusive)Igneous Intrusive$() rock.",
+      "title": "Сірка",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/sulfur/gabbro"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Sulfur in Gabbro.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "sylvite",
+      "item": "tfc:ore/sylvite",
+      "link_recipes": false,
+      "text": "Sylvite is a $(thing)Mineral$() which can be ground in the $(l:mechanics/quern)Quern$(), and then used as a $(l:mechanics/fertilizers)Fertilizer$(). It can be found in very large flat deposits near the surface in $(thing)Shale$(), $(thing)Claystone$() and $(thing)Chert$().",
+      "title": "Сильвін",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/sylvite/chert"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Сильвін у кременистому сланці",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "borax",
+      "item": "tfc:ore/borax",
+      "link_recipes": false,
+      "text": "Borax is a $(thing)Mineral$() which can be ground in the $(l:mechanics/quern)Quern$() to produce $(l:mechanics/flux)Flux$(). It can be found in very large flat deposits near the surface in $(thing)Claystone$(), $(thing)Limestone$(), and $(thing)Shale$().",
+      "title": "Бура",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/borax/shale"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Бура у глинистому сланці",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "gypsum",
+      "item": "tfc:ore/gypsum",
+      "link_recipes": false,
+      "text": "Gypsum is a decorative $(thing)Mineral$() which can be used to make $(l:mechanics/advanced_building_materials#alabaster)Alabaster$(). It can be found in very large flat deposits near the surface in $(l:the_world/geology#sedimentary)Sedimentary$() rocks.",
+      "title": "Гіпс",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/gypsum/chalk"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Gypsum in Chalk.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "halite",
+      "item": "tfc:ore/halite",
+      "link_recipes": false,
+      "text": "Halite is a $(thing)Mineral$() which can be ground in the $(l:mechanics/quern)Quern$() to make $(thing)Salt$(), which is an important $(l:mechanics/decay#salting)Preservative$(). It can be found in very large flat deposits near the surface in $(l:the_world/geology#sedimentary)Sedimentary$() rocks.",
+      "title": "Галіт",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/halite/chalk"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Галіт у крейді",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "emerald",
+      "item": "tfc:ore/emerald",
+      "link_recipes": false,
+      "text": "Смарагд є декоративним $(l:mechanics/gems)дорогоцінним каменем$(). Виглядає досить гарно. Знайти б когось у цьому неймовірно самотньому світі, то міг би обмінятися з ним...$(br2)Він з’являється у тонких вертикальних рудних утвореннях, висота яких може досягати 60 блоків. Його можна знайти в $(l:the_world/geology#igneous_intrusive)магматичних інтрузивних$() породах.",
+      "title": "Смарагд",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/emerald/diorite"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Смарагд у діориті",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "diamond",
+      "item": "tfc:ore/diamond",
+      "link_recipes": false,
+      "text": "Кімберліт є декоративним та коштовним $(l:mechanics/gems)дорогоцінним каменем$(). Виявляється в тонких вертикальних рудних утвореннях, що мають назву $(l:https://en.wikipedia.org/wiki/Volcanic_pipe)кімберлітові трубки$(). Вони можуть досягати 60 блоків у висоту. Міститься виключно у $(thing)габро$().",
+      "title": "Кімберліт",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/diamond/gabbro"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Кімберліт у габро",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "lapis_lazuli",
+      "item": "tfc:ore/lapis_lazuli",
+      "link_recipes": false,
+      "text": "Lapis Lazuli is a decorative $(thing)Mineral$() which can be used to make $(l:mechanics/dye)Blue Dye$(). It can be found in large, but sparse veins in $(thing)Limestone$() and $(thing)Marble$(), between y=-20 and y=80.",
+      "title": "Лазурит",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/lapis_lazuli/marble"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Lapis Lazuli in Marble.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "amethyst",
+      "item": "tfc:ore/amethyst",
+      "link_recipes": false,
+      "text": "Amethyst is a decorative $(thing)Mineral$() which can be used to make $(l:mechanics/glassworking)Glass$(). It can be found in $(thing)Sedimentary$() and $(thing)Metamorphic$() rock beneath rivers above y=40.",
+      "title": "Amethyst",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/amethyst/marble"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Amethyst in Marble.",
+      "type": "patchouli:multiblock"
+    },
+    {
+      "anchor": "opal",
+      "item": "tfc:ore/opal",
+      "link_recipes": false,
+      "text": "Opal is a decorative $(thing)Mineral$(). It can be found in $(thing)Sedimentary$() and $(thing)Igneous Extrusive$() rock beneath rivers above y=40.",
+      "title": "Opal",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "enable_visualize": false,
+      "multiblock": {
+        "mapping": {
+          "X": "tfc:ore/opal/basalt"
+        },
+        "pattern": [
+          [
+            "X"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "name": "",
+      "text": "Opal in Basalt.",
+      "type": "patchouli:multiblock"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 1
+}

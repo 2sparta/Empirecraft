@@ -1,0 +1,25 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "fruitsdelight:lemon": 0,
+    "fruitsdelight:lemon_seeds": 0,
+    "fruitsdelight:lemon_tree": 0
+  },
+  "icon": "fruitsdelight:lemon",
+  "name": "Лимон",
+  "pages": [
+    {
+      "text": "Лимон$(br2)Знайди дике дерево в теплому кліматі. Посади лимонне насіння й залиш місце для крони. Плоди використовуй для соку та страв.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — супісок, суглинок. Допустимі — мул, мулистий суглинок, чорнозем. Основна поживна речовина — фосфор. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — теплий клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 17
+}

@@ -1,0 +1,16 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Борошно, тісто та кухня",
+  "pages": [
+    {
+      "text": "Борошно, тісто та кухня$(br2)Борошно й тісто різних культур TFC використовуються в рецептах інших харчових модів. Дублікати тіста Farmer’s Delight і Create прибрано. За допомогою JEI перевір, які зернові",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "заміни приймає конкретна страва.",
+      "type": "tfc:wrapped_text"
+    }
+  ],
+  "read_by_default": true
+}

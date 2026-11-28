@@ -1,0 +1,38 @@
+{
+  "category": "immersive_smithing:first_workshop",
+  "icon": "immersive_smithing:iron_smithing_tongs",
+  "name": "guide.immersive_smithing.smithing_tongs.title",
+  "pages": [
+    {
+      "anchor": "carry",
+      "text": "book.immersive_smithing.first_workshop.smithing_tongs.0.text",
+      "title": "book.immersive_smithing.first_workshop.smithing_tongs.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "dropped",
+      "text": "book.immersive_smithing.first_workshop.smithing_tongs.1.text",
+      "title": "book.immersive_smithing.first_workshop.smithing_tongs.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "recycle",
+      "text": "book.immersive_smithing.first_workshop.smithing_tongs.2.text",
+      "title": "book.immersive_smithing.first_workshop.smithing_tongs.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:first_workshop/smithing_tongs",
+      "lesson": "draw_and_transport",
+      "text": "book.immersive_smithing.first_workshop.smithing_tongs.3.text",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:first_workshop/smithing_tongs",
+      "lesson": "interrupted_work",
+      "text": "book.immersive_smithing.first_workshop.smithing_tongs.4.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 1
+}

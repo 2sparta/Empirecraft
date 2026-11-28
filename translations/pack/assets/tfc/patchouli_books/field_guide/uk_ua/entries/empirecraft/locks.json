@@ -1,0 +1,23 @@
+{
+  "category": "tfc:empirecraft/workshop",
+  "extra_recipe_mappings": {
+    "locks:key": 0,
+    "locks:key_blank": 0,
+    "locks:key_ring": 0,
+    "locks:steel_lock": 0,
+    "locks:steel_lock_pick": 0
+  },
+  "icon": "locks:steel_lock",
+  "name": "Сталеві замки й ключі",
+  "pages": [
+    {
+      "text": "Сталеві замки й ключі$(br2)Встановлюй замки на сумісні двері й сховища за правилами Locks. Збережи ключі та перевір, хто має законний доступ. Для міських приміщень враховуй також права ділянки Towny.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Для дозволеного злому використовується сталева відмичка. Підготуй її та відкрий відповідну мінігру, уважно працюючи зі станом механізму. Захист приватів і власності продовжує діяти.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 50
+}

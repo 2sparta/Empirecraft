@@ -1,0 +1,52 @@
+{
+  "category": "weaversparadise:getting_started",
+  "icon": "weaversparadise:cotton_boll",
+  "name": "Материалы",
+  "pages": [
+    {
+      "text": "Weavers Paradise мод о создании одежды, но перед тем как мы приступим к интересному придется немного замарать руки.$(br2)Для начала познакомимся с изначальными материалами, и как их нужно обрабатывать для последующего использования",
+      "type": "patchouli:text"
+    },
+    {
+      "recipe": "weaversparadise:spinning_jenny_recipe",
+      "text": "Прялка Дженни это крафтовая станция нужная для переработки сырья в катушки с нужным материалом.",
+      "type": "patchouli:crafting"
+    },
+    {
+      "item": "weaversparadise:raw_cotton",
+      "text": "Создаётся из x4 $(l:weaversparadise:getting_started/plants#cotton)Сырья Хлопка$(/l). Имеет средние свойства и является самым простым в получении.",
+      "title": "Хлопок",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "tag:minecraft:wool",
+      "text": "Создаётся из x1 любой Шерсти. Имеет наибольшее количество прочности из всех материалов.",
+      "title": "Шерсть",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:string",
+      "text": "Создаётся из x5 Ниток. Имеет наименьшее количество прочности.",
+      "title": "Шёлк",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "weaversparadise:jeans_spool",
+      "text": "Создаётся из x4 Хлопковых Катушек.",
+      "title": "Джинс",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "flag": "|mod:cold_sweat,mod:legendarysurvivaloverhaul",
+      "text": "Weavers Paradise также совместим с некоторыми модами на температуру. На данный момент:$(br)$(bold)> Cold Sweat$(br)$(bold)> Legendary Survival Overhaul",
+      "title": "Температура",
+      "type": "patchouli:text"
+    },
+    {
+      "flag": "|mod:cold_sweat,mod:legendarysurvivaloverhaul",
+      "text": "И добавляет такие свойства материалам:$(br)$(bold)Хлопок$() - средняя защита от холода и жары$(br)$(bold)Шёлк$() - защита от жары$(br)$(bold)Шерсть$() - защита от холода",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 1
+}

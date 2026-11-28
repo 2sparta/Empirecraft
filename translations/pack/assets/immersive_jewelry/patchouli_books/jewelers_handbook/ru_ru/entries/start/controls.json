@@ -1,0 +1,23 @@
+{
+  "category": "immersive_jewelry:start",
+  "icon": "minecraft:oak_sign",
+  "name": "book.immersive_jewelry.entry.start.controls",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.start.controls.0",
+      "type": "patchouli:text"
+    },
+    {
+      "type": "immersive_jewelry:keys_card"
+    },
+    {
+      "text": "book.immersive_jewelry.start.controls.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.start.controls.2",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 3
+}

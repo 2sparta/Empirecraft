@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:cooked_beef",
+  "name": "Кухня й приготування їжі",
+  "parent": "empirecraft_guidebook:homestead",
+  "sortnum": 2
+}

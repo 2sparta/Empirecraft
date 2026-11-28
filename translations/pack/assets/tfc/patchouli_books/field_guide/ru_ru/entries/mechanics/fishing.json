@@ -1,0 +1,16 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Звёздный ловец",
+  "pages": [
+    {
+      "text": "Рибальство Starcatcher$(br2)Система рибальства TFC та звичайна ванільна вудка не є шляхом розвитку. Використовуй спорядження й мінігру Starcatcher. Рідний довідник Starcatcher видається командою",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "/гиды.",
+      "type": "tfc:wrapped_text"
+    }
+  ],
+  "read_by_default": true
+}

@@ -1,0 +1,36 @@
+{
+  "category": "immersive_smithing:atlas",
+  "icon": "immersive_smithing:hot_workpiece",
+  "name": "book.immersive_smithing.entry.overview",
+  "pages": [
+    {
+      "text": "book.immersive_smithing.atlas.overview.0.text",
+      "title": "book.immersive_smithing.atlas.overview.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.atlas.overview.1.text",
+      "title": "book.immersive_smithing.atlas.overview.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "browser",
+      "title": "book.immersive_smithing.atlas.overview.2.title",
+      "type": "immersive_smithing:process_browser"
+    },
+    {
+      "profile": "selected",
+      "type": "immersive_smithing:process_card"
+    },
+    {
+      "profile": "selected",
+      "type": "immersive_smithing:process_examples"
+    },
+    {
+      "text": "book.immersive_smithing.atlas.overview.5.text",
+      "title": "book.immersive_smithing.atlas.overview.5.title",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": -1
+}

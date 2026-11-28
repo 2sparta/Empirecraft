@@ -1,0 +1,45 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:red_dye",
+  "name": "Барвник",
+  "pages": [
+    {
+      "text": "All 16 vanilla $(thing)Dye Colors$() can be obtained as items. Most flowers and other colorful plants can be ground into dye using a $(l:mechanics/quern)Quern$(). Powders of $(l:the_world/ores_and_minerals)metal ores$() can be crafted directly into dye. $(l:the_world/ores_and_minerals#graphite)Graphite$(), $(l:the_world/ores_and_minerals#kaolinite)Kaolinite$(), $(l:the_world/ores_and_minerals#sylvite)Sylvite$(), $(l:the_world/ores_and_minerals#lapis_lazuli)Lapis$(), Coke, and Charcoal powder can be crafted into dye as well.",
+      "type": "patchouli:text"
+    },
+    {
+      "item": "tfc:bucket/red_dye",
+      "link_recipes": false,
+      "text": "Барвники також можуть бути перетворені в рідини. Барвник і 1000mB $(item) води $(), вареної в горщику $(l:mechanics/pot), $() виробляє таку ж кількість $(thing) Барвникової рідини $(). Барвникові рідини використовуються в $(l:mechanics/barrels) барвниках $() до кольорових елементів.",
+      "title": "Барвникові рідини",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "recipe": "tfc:barrel/dye/red_concrete_powder",
+      "text": "Фарбування предметів у бочку дешевше, ніж використання предметів, що вимагає лише 25 мБ барвної рідини.",
+      "type": "tfc:sealed_barrel_recipe"
+    },
+    {
+      "recipe": "tfc:barrel/dye/disc_chirp",
+      "text": "Флюїди для фарбування можна використовувати для завершення $(item) Музичних дисків $().",
+      "type": "tfc:sealed_barrel_recipe"
+    },
+    {
+      "recipe": "tfc:barrel/dye/red_leather",
+      "text": "Флюїди для фарбування можуть навіть фарбувати шкіру, як якщо б вона була виготовлена!",
+      "type": "tfc:sealed_barrel_recipe"
+    },
+    {
+      "anchor": "lye",
+      "recipe": "tfc:barrel/dye/bleach_concrete_powder",
+      "text": "П'ять $(item) деревної попелу $() і 1000mB з $(item) води $(), звареної в $(l:mechanics/pot) горщику $(), виробляє луж. 25mB з Лай видаляє колір з кольорового елемента.",
+      "type": "tfc:sealed_barrel_recipe"
+    },
+    {
+      "text": "$(li)$(item)Black Dye$() is used for $(l:mechanics/scribing_table)Scribing Tables$().$(li)$(item)Red Dye$() is used for $(l:mechanics/powderkegs)Powderkegs$(). $(li)Unfired $(l:mechanics/decay#small_vessels)Small Vessels$() and $(l:mechanics/decay#large_vessels)Large Vessels$() can be dyed$().",
+      "title": "Інше",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true
+}

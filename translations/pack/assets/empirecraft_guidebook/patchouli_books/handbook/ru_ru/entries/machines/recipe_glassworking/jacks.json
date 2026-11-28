@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:machines",
+  "icon": "tfc:jacks",
+  "name": "Шишка",
+  "pages": [
+    {
+      "recipe": "empirecraft_tfc:glassworking/jacks",
+      "type": "patchouli:crafting"
+    },
+    {
+      "text": "Рецепт використовує матеріали саме поточної інтеграції. Підготуй точний тип заготовки й потрібну кількість. Використання результату переглядай у JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 307
+}

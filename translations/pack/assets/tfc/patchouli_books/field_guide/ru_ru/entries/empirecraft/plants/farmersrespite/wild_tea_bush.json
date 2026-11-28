@@ -1,0 +1,27 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "farmersrespite:black_tea_leaves": 0,
+    "farmersrespite:green_tea_leaves": 0,
+    "farmersrespite:tea_seeds": 0,
+    "farmersrespite:wild_tea_bush": 0,
+    "farmersrespite:yellow_tea_leaves": 0
+  },
+  "icon": "farmersrespite:tea_seeds",
+  "name": "Чайний кущ",
+  "pages": [
+    {
+      "text": "Чайний кущ$(br2)З дикого куща збережи насіння. Різні листки використовують для різних напоїв. Рецепт заварювання відкривай у JEI.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — супісок, торф. Допустимі — мул, суглинок, мулистий суглинок. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — теплий клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 7
+}

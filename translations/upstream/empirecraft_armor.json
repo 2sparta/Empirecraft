@@ -1,0 +1,26 @@
+{
+  "en_us": {
+    "empirecraft.armor.layers": "Equipped layers:",
+    "empirecraft.armor.order": "Remove outer armor first. Order: padding → mail → outer armor.",
+    "empirecraft.armor.rank.0": "Padding",
+    "empirecraft.armor.rank.1": "Mail",
+    "empirecraft.armor.rank.2": "Outer",
+    "empirecraft.armor.title": "Armor layers"
+  },
+  "ru_ru": {
+    "empirecraft.armor.layers": "Надетые слои:",
+    "empirecraft.armor.order": "Сначала снимите внешнюю броню. Порядок: подкладка → кольчуга → панцирь.",
+    "empirecraft.armor.rank.0": "Подкладка",
+    "empirecraft.armor.rank.1": "Кольчуга",
+    "empirecraft.armor.rank.2": "Панцирь",
+    "empirecraft.armor.title": "Слои брони"
+  },
+  "uk_ua": {
+    "empirecraft.armor.layers": "Одягнені шари:",
+    "empirecraft.armor.order": "Спершу зніміть зовнішню броню. Порядок: підкладка → кольчуга → панцир.",
+    "empirecraft.armor.rank.0": "Підкладка",
+    "empirecraft.armor.rank.1": "Кольчуга",
+    "empirecraft.armor.rank.2": "Панцир",
+    "empirecraft.armor.title": "Шари броні"
+  }
+}

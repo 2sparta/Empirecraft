@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:egg",
+  "name": "Тваринництво та генетика",
+  "parent": "empirecraft_guidebook:homestead",
+  "sortnum": 1
+}

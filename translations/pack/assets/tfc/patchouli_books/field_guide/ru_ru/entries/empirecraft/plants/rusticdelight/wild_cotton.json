@@ -1,0 +1,25 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "rusticdelight:cotton_boll": 0,
+    "rusticdelight:cotton_seeds": 0,
+    "rusticdelight:wild_cotton": 0
+  },
+  "icon": "rusticdelight:cotton_seeds",
+  "name": "Бавовна",
+  "pages": [
+    {
+      "text": "Бавовна$(br2)З дикої бавовни збережи насіння. Вирости стиглі коробочки на ріллі й перевір у JEI, як отримати з них волокно.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — чорнозем, суглинок, мулистий суглинок. Допустимі — супісок, мул. Основна поживна речовина — азот. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — теплий клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 10
+}

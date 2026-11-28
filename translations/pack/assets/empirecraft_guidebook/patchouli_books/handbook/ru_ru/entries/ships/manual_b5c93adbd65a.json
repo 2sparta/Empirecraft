@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:ships",
+  "icon": "minecraft:oak_boat",
+  "name": "Налаштування",
+  "pages": [
+    {
+      "text": "$(br2) водостойкость-сила 8.0 $(br) волна-сила 1.0 $(br) минимальное погружение-корпус 0.35 $(br) корабельные звуки true",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "wave-strength: 0..2, нуль вимикає хитавицю. minimum-hull-immersion:$(br)0.03..0.8, мінімальна занурена частка для корпусів із буями.$(br)ship-sounds = false вимикає фонові звуки; звичайні звуки пошкоджень$(br)Ship Physics і далі залежать від",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "фактичних зіткнень.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 96
+}
