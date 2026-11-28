@@ -2,6 +2,10 @@
 
 Серверний мод `empirecraft-towny-forge-0.6.0.jar` працює з Minecraft 1.20.1 і Forge 47.4.23. У чистому світі він сам створює `world/empirecraft/towny-state.json` та `world/empirecraft/feudal/feudal.mv.db`. Клієнтам залишається звичайна збірка Empirecraft. [Forge 47.4.23](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
 
+## Встановлення на чинний Forge-сервер
+
+Серверний пакет містить `server/mods/empirecraft-towny-forge-0.6.0.jar`. Для оновлення на хостингу додайте його до `mods` поряд з іншими Forge-модами й перезапустіть сервер. TownyRecruits і JourneyMap використовують дані Towny, а команди `/town`, `/t` і `/nation` реєструє саме цей JAR. Поточний світ та його папку `empirecraft` слід зберегти.
+
 ## Підготовка нового світу
 
 Потрібні JDK 17 або 21, Python із PyYAML, бібліотеки Forge для збірки й моди чинного пакета. Для накладання інтеграції JourneyMap потрібен той самий Forge SDK із Tiny Remapper. H2 2.2.224 входить у зібраний JAR. [Вихідний код і ліцензія H2](https://github.com/h2database/h2database/tree/version-2.2.224)

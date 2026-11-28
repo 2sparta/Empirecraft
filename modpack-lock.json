@@ -3,8 +3,8 @@
   "mohist": "71a84ff7",
   "forge": "47.4.23",
   "client_jar_count": 134,
-  "server_jar_count": 141,
-  "updated_mod_count": 96,
+  "server_jar_count": 142,
+  "updated_mod_count": 97,
   "mods": [
     {
       "id": "accuratehitboxes",
@@ -1146,6 +1146,21 @@
       "size": 100856,
       "pin_reason": "Original Titles.rar font art; resource-only lowcodefml mod. Server transactions in titles/.",
       "git_sha": "7c8cd371a75514104fae52daf6996d6949ef6d2e"
+    },
+    {
+      "id": "empirecraft_towny",
+      "file": "empirecraft-towny-forge-0.6.0.jar",
+      "version": "0.6.0",
+      "sides": [
+        "server"
+      ],
+      "sha256": "5bbd8971d62efc5ebbeae6447fe32cddf4c2daab90f227f6fdbe7c618e9e3879",
+      "sha512": "6a74d3fa4aa0c2efba9a5d9527a30653c44818f622dff095f9fd1605407ce0add853d110946fa73588f7825c92713801af33f892b1c9483533b01bfe7a1ca41c",
+      "size": 3164849,
+      "git_sha": "c96bf21ccf0331e68e531ab640579693038aa039",
+      "source": "local:forge-migration",
+      "added": true,
+      "updated": true
     },
     {
       "id": "empirecraft_townymap",
