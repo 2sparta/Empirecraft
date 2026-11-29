@@ -78,7 +78,15 @@ public final class FeudalCoreTest {
             service.setBalance("p:" + MAYOR_B.id(), "GRO", 200);
             String sell = market.order(MAYOR_A, request(), bazaar, place, Department.GOODS, spec, "", "GRO", "SELL", 2, 50, 1, 1, item);
             commerce.finish(sell, true);
-            market.order(MAYOR_B, request(), bazaar, place, Department.GOODS, spec, "", "GRO", "BUY", 2, 50, 1, 1, null);
+            String listing = string(db.one("SELECT id FROM cm_orders WHERE market=? AND side='SELL'", bazaar), "id");
+            reject(() -> market.purchaseListing(MAYOR_B, request(), bazaar, place, listing, 2, 49, 1));
+            reject(() -> market.purchaseListing(MAYOR_B, request(), bazaar, new Place(WORLD, 100, 66, 4), listing, 2, 50, 1));
+            reject(() -> market.purchaseListing(MAYOR_A, request(), bazaar, place, listing, 1, 50, 1));
+            reject(() -> market.purchaseListing(MAYOR_B, request(), bazaar, place, listing, 3, 50, 1));
+            check(service.balance("p:" + MAYOR_B.id(), "GRO") == 200
+                    && db.one("SELECT id FROM cm_orders WHERE side='BUY'") == null, "rejected screen purchase leaves money and orders intact");
+            market.purchaseListing(MAYOR_B, request(), bazaar, place, listing, 2, 50, 1);
+            reject(() -> market.purchaseListing(MAYOR_B, request(), bazaar, place, listing, 1, 50, 1));
             var asset = db.one("SELECT id FROM cm_assets WHERE owner=? AND spec=? AND quantity=2", "p:" + MAYOR_B.id(), spec);
             check(asset != null, "paid market order delivered to buyer escrow");
             check(!market.open(bazaar, Department.CREDIT), "credit disabled");

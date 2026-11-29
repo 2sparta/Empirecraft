@@ -28,7 +28,6 @@ import ua.empirecraft.feudal.CityMarketService.Department;
 import ua.empirecraft.feudal.FeudalService.Actor;
 import ua.empirecraft.feudal.ShipRegistrationService.Anchor;
 import ua.empirecraft.townyforge.TownyForge;
-import ua.empirecraft.townyforge.TownyMenu;
 import static ua.empirecraft.feudal.Database.*;
 import static ua.empirecraft.feudal.Model.*;
 
@@ -37,29 +36,29 @@ final class ForgeFeudalCommands {
     private final ForgeFairCommands fairs;
     private final ForgeMarketManagement marketManagement;
     private final ForgeCivicCommands civic;
+    private final ForgeTownScreens screens;
 
     ForgeFeudalCommands(ForgeFeudal f) {
         this.f = f;
         fairs = new ForgeFairCommands(f);
         marketManagement = new ForgeMarketManagement(f);
         civic = new ForgeCivicCommands(f);
+        screens = new ForgeTownScreens(f, this);
     }
 
     void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        ForgeFeudalMenu.register(dispatcher);
+        screens.register(dispatcher);
         dispatcher.register(root("town").then(command("treaty", this::treaty)).then(command("treasury", this::treasury))
                 .then(command("fleet", this::fleet)).then(command("provisions", this::provision))
                 .then(command("state", this::state)).then(command("castle", this::castle))
                 .then(command("diplomacy", civic::diplomacy)).then(command("union", civic::union)).then(command("dynasty", civic::dynasty))
-                .then(root("menu").executes(ctx -> {
-                    menu(ctx.getSource(), true);
-                    return 1;
-                })));
-        dispatcher.register(command("feudal", (user, ignored) -> ForgeFeudalMenu.open(user.player)));
+                .then(command("menu", (user, ignored) -> townMenu(user, "town"))));
+        dispatcher.register(command("feudal", (user, ignored) -> townMenu(user, "feudal")));
         dispatcher.register(command("treasury", this::treasury));
         var currency = dispatcher.register(command("currency", this::currency));
         dispatcher.register(root("cu").executes(currency.getCommand()).redirect(currency));
-        dispatcher.register(command("market", this::market));
+        dispatcher.register(command("market", (user, args) -> market(user, args))
+                .executes(ctx -> run(ctx, this::market, "menu")));
         dispatcher.register(command("provisions", this::provision));
         dispatcher.register(command("fleet", this::fleet));
         dispatcher.register(command("shiprequest", this::shipRequest));
@@ -96,22 +95,23 @@ final class ForgeFeudalCommands {
         return 0;
     }
 
-    private void menu(CommandSourceStack source, boolean town) {
-        try {
-            if (town) {
-                var store = TownyForge.store();
-                if (store == null) {
-                    source.m_81352_(Component.m_237113_("Towny ще не завантажено."));
-                    return;
-                }
-                TownyMenu.open(source.m_81375_(), store);
-            } else {
-                ForgeFeudalMenu.open(source.m_81375_());
-            }
-        } catch (Exception error) {
-            LogUtils.getLogger().error("Feudal menu failed to open", error);
-            source.m_81352_(Component.m_237113_("Меню не відкрито. Деталі в журналі сервера."));
-        }
+    private void townMenu(User user, String page) {
+        if (screens.open(user, page)) return;
+        user.say("Міська рада");
+        user.link("Про місто", "/town", false);
+        user.link("Жителі", "/town reslist", false);
+        user.link("Територія", "/town here", false);
+        user.link("Скарбниця", "/treasury menu", false);
+        user.link("Договори", "/town treaty menu", false);
+        user.link("Дипломатія", "/town diplomacy menu", false);
+        user.link("Стан володіння", "/town state status", false);
+        user.link("Провізія", "/provisions menu", false);
+        user.link("Флот", "/fleet menu", false);
+        user.link("Ринок", "/market menu", false);
+    }
+
+    void runMarketAction(User user, String... arguments) throws Exception {
+        market(user, arguments);
     }
 
     private void treaty(User u, String[] a) throws Exception {
@@ -433,6 +433,7 @@ final class ForgeFeudalCommands {
         var p = ForgeFeudal.place(u.player);
         switch (a[0]) {
             case "menu" -> {
+                if (screens.open(u, "buy")) return;
                 u.say("Міський ринок");
                 u.link("Ринки", "/market list", false);
                 u.link("Мої активи", "/market assets", false);

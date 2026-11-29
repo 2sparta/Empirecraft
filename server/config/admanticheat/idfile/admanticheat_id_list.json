@@ -959,6 +959,12 @@
       "version": "1.6.4.1",
       "sha256": "cbd34e34e1bb9dff700da5ed2a0a5fd7f78360f6332b93952bf00b5edcfb70d5",
       "filePresent": true
+    },
+    {
+      "id": "empirecraft_client_debug",
+      "version": "1.0.0",
+      "sha256": "89b8e6969cf0e233e71163f12e07b88d3741459a69371101ec20c93ffee49145",
+      "filePresent": true
     }
   ],
   "resourcePackIds": [
@@ -992,6 +998,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1795910110693,
-  "integrityHash": "77da01a560e0f333a22a3148697622d7fe558c25e8bfd6b7d94046a33a6195f7"
+  "lastUpdated": 1795911289041,
+  "integrityHash": "e83a197054ae33e2c1adae712b331d9138dbd75987a9629c24b369b4879f5191"
 }

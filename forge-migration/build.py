@@ -132,6 +132,7 @@ def main():
     parser.add_argument("--output", type=Path, default=REPO / "work/forge-migration")
     parser.add_argument("--pack-mods", type=Path, help="Build impact guards over this server mod directory")
     parser.add_argument("--sdk", type=Path, help="Named Forge SDK with Tiny Remapper for the JourneyMap overlay")
+    parser.add_argument("--forge-version", default=FORGE, help="SRG Forge library version for this build")
     parser.add_argument("--h2", type=Path, required=True, help="Official H2 2.2.224 JAR")
     parser.add_argument("--test", action="store_true", help="Check travel rules with a synthetic Towny snapshot")
     parser.add_argument("--native-probe", action="store_true", help="Build the disposable server impact test")
@@ -141,7 +142,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     jars = sorted(args.libraries.resolve().rglob("*.jar"))
-    order = [f"forge-{FORGE}-server.jar", "server-1.20.1-20230612.114412-srg.jar"]
+    order = [f"forge-{args.forge_version}-server.jar", "server-1.20.1-20230612.114412-srg.jar"]
     for name in order:
         if not any(jar.name == name for jar in jars):
             parser.error(f"Required SRG artifact missing: {name}")
