@@ -23,16 +23,28 @@ jobs:
             translations
             ship-cannons
             validation
-      - name: Scan the installed mods and embed the missing Russian strings
+      - name: Rebuild the revised Smithing and Tanning guide resources
         run: |
-          python3 translations/scan.py > /tmp/localization-scan.json
-          python3 translations/build.py
-          python3 .github/reviewed-localization-input.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          payload = json.loads(Path('.github/reviewed-localization-input.json').read_text())
+          for name, updates in payload['delta'].items():
+              path = Path(name)
+              values = json.loads(path.read_text())
+              assert updates.keys() <= values.keys() or all(key for key in updates)
+              values.update(updates)
+              path.write_text(json.dumps(values, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
+          subprocess.run([sys.executable, 'translations/build.py'], check=True)
+          exec(compile(payload['pack'], 'package-reviewed-localization', 'exec'))
+          PY
           python3 translations/scan.py > /tmp/localization-final-scan.json
           git diff --check
           git add -u
-          git add translations/pack/assets/empirecraft_client_debug/lang/ru_ru.json translations/upstream/empirecraft_client_debug.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Localize client-debug recording prompts and refresh the installed language audit'
+          git commit -m 'Polish the remaining workshop guide labels and demonstrations'
           git push origin "HEAD:refs/heads/codex/review-books-and-tooltips"
