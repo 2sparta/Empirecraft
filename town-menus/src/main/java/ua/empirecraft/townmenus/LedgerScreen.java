@@ -21,7 +21,7 @@ final class LedgerScreen extends Screen {
     private static final int INK = 0xff2e2a26, FADED = 0xff605445, GOLD = 0xfff4d894;
     private static final int NAV = 0xff272c32, FRAME = 0xff151a21, PAPER = 0xffe4d7ba;
     private static final String[][] TOWN = {{"town","Огляд"}, {"residents","Жителі"}, {"land","Землі"},
-            {"treasury","Скарбниця"}, {"feudal","Володіння"}, {"buy","Ринок"}};
+            {"treasury","Скарбниця"}, {"feudal","Володіння"}, {"provisions","Провізія"}, {"buy","Ринок"}};
     private static final String[][] MARKET = {{"buy","Купівля"}, {"sell","Продаж"}, {"orders","Мої заявки"},
             {"assets","Видача"}, {"more","Інше"}, {"town","Місто"}};
     private final String token;
@@ -49,8 +49,22 @@ final class LedgerScreen extends Screen {
 
     static void receive(String token, int revision, JsonObject data) {
         var game = Minecraft.getInstance();
+        String page = text(data, "page");
         if (revision == 0) {
-            game.setScreen("guild".equals(text(data, "page")) ? new GuildScreen(token, data) : new LedgerScreen(token, data));
+            game.setScreen(switch (page) {
+                case "guild" -> new GuildScreen(token, data);
+                case "provisions" -> new ProvisionScreen(token, revision, data);
+                default -> new LedgerScreen(token, data);
+            });
+            return;
+        }
+        if (game.screen instanceof ProvisionScreen provision) {
+            if (!provision.matches(token, revision)) return;
+            if (!page.isEmpty() && !page.equals("provisions")) {
+                var ledger = new LedgerScreen(token, data);
+                ledger.revision = revision;
+                game.setScreen(ledger);
+            } else provision.receive(data);
             return;
         }
         if (game.screen instanceof GuildScreen guild) {
@@ -58,7 +72,8 @@ final class LedgerScreen extends Screen {
             return;
         }
         if (!(game.screen instanceof LedgerScreen screen) || !screen.token.equals(token) || screen.revision != revision) return;
-        screen.finish(data);
+        if (page.equals("provisions")) game.setScreen(new ProvisionScreen(token, revision, data));
+        else screen.finish(data);
     }
 
     private void finish(JsonObject next) {
@@ -243,8 +258,11 @@ final class LedgerScreen extends Screen {
         if (busy) return;
         var args = new JsonObject();
         args.addProperty("key", key);
-        send(page, "townCommand", args);
-        onClose();
+        if (key.equals("provision")) refresh("provisions");
+        else {
+            send(page, "townCommand", args);
+            onClose();
+        }
     }
 
     private void refresh(String target) { send(target, "view", new JsonObject()); }

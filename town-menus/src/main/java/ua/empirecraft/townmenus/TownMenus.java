@@ -31,7 +31,7 @@ public final class TownMenus {
     private static final Gson JSON = new Gson();
     private static final Map<UUID, Session> SESSIONS = new java.util.HashMap<>();
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("empirecraft", "town_menus"), () -> "2", NetworkRegistry.acceptMissingOr("2"), NetworkRegistry.acceptMissingOr("2"));
+            new ResourceLocation("empirecraft", "town_menus"), () -> "3", NetworkRegistry.acceptMissingOr("3"), NetworkRegistry.acceptMissingOr("3"));
 
     public TownMenus() {
         CHANNEL.registerMessage(0, Request.class, Request::encode, Request::decode,

@@ -2602,10 +2602,10 @@
       "sides": [
         "server"
       ],
-      "sha256": "4e8c97d9d3b595b853a9522e94c0215ce455bceae371f26ac4a7429e5add4ded",
-      "sha512": "0d4227be953711c89df155e1e1bdbe6b90fc72b08fdd6f520a30458cb980ede51c753c0ee91f2fa64088596fe17cdfb2aa845df8be6ccf4a4a65620daeca03e9",
-      "size": 3215744,
-      "git_sha": "1bc7087cba0f0bb617a1b171d4324c1235e24709",
+      "sha256": "8fc376a3730dabfe60fd4f2546a9f59ff7c9f80d6247dfc77398fc2b827fcd33",
+      "sha512": "5f13f3f87b886d511565aea4cecf117cf58af54dbc1994eb5709ff147c08e5d1eb15992d02f09ed4bcea2e33dc60f361b4af596e5072b37d042bb4b1c944002d",
+      "size": 3224802,
+      "git_sha": "daa58e32dc7be4ac924e5aa85f413c43296ec403",
       "source": "local:forge-migration",
       "added": true,
       "updated": true
@@ -2615,16 +2615,16 @@
       "source": "local:town-menus",
       "added": true,
       "updated": true,
-      "file": "empirecraft-town-menus-1.1.0.jar",
-      "version": "1.1.0",
+      "file": "empirecraft-town-menus-1.2.0.jar",
+      "version": "1.2.0",
       "sides": [
         "client",
         "server"
       ],
-      "sha256": "9d5c92e8c6c5ae6a0c9b8b923b0ab693b14cc882f470f2389a37fa9e493a9508",
-      "sha512": "53f2af6f4c88decc396bc99abf74280fd7a347349ff2e05c05cb8c93f2dc06cddd04903ac56403cdca4e3937318d1bb25267f3c2da691b27b2abf7b70f5ef448",
-      "size": 41149,
-      "git_sha": "74f5ca34588e84629051ab12271e4a9283df1ef1"
+      "sha256": "47df437ae32b0a5c50e494a5123affdd4cc7f8deb22c3e24909498e2936e7fa0",
+      "sha512": "b1518e369d83b640e74402c95e9a57025ef48b7f316f42a5a4b851d69bfe8e6ba491a72279584f45e695131576f033728947965524a1df9b41f6e7cca1b1f65b",
+      "size": 52096,
+      "git_sha": "42acc84ed573b551bd274a4c9a9853bea2e3a5f0"
     }
   ],
   "excluded": [

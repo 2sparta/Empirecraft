@@ -10,7 +10,7 @@ import ua.empirecraft.feudal.FeudalService.Actor;
 /** Main-thread H2 ledger. PREPARED inventory intents freeze the town until explicit reconciliation. */
 public final class ProvisionService {
     final FeudalService s;final Database db;final CommerceService commerce;
-    public static final int SLOTS=45;
+    public static final int SLOTS=52;
     public ProvisionService(FeudalService s,CommerceService commerce)throws SQLException {
         this.s=s;this.db=s.db;this.commerce=commerce;
         for(String ddl:List.of(
