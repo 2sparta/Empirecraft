@@ -1,6 +1,15 @@
 # Towny і Feudal на Forge
 
-Серверний мод `empirecraft-towny-forge-0.6.0.jar` працює з Minecraft 1.20.1 і Forge 47.4.23. У чистому світі він сам створює `world/empirecraft/towny-state.json` та `world/empirecraft/feudal/feudal.mv.db`. Клієнтам залишається звичайна збірка Empirecraft. [Forge 47.4.23](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
+Серверний мод `empirecraft-towny-forge-0.6.0.jar` працює з Minecraft 1.20.1. Встановлений JAR перевірено на Forge 47.4.28. У чистому світі він сам створює `world/empirecraft/towny-state.json` та `world/empirecraft/feudal/feudal.mv.db`. Клієнтам залишається звичайна збірка Empirecraft. [Forge 47.4.23](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
+
+## Встановлення на чинний Forge-сервер
+
+1. Зупиніть сервер. Скопіюйте `server/mods/empirecraft-towny-forge-0.6.0.jar` у серверну папку `mods`. Він реєструє `/town`, `/t` і `/nation`.
+2. Замініть серверні `empirecraft-towny-journeymap-1.14.1.jar` і `empirecraft-world-rules-1.0.4.jar` оновленими однойменними файлами. Застосуйте той самий міст JourneyMap у клієнтському пакеті.
+3. Додайте `"minecraft:overworld"` до списку `worlds` у `config/empirecraft_world_rules-common.toml`, якщо природне відновлення має працювати у звичайному світі Forge. Збережіть наявні значення списку.
+4. Запустіть сервер із чинною папкою світу. У консолі виконайте `town list`, `t list` і `nation list`.
+
+Якщо дані поселень збереглися лише у старій папці Bukkit Towny, для них потрібен окремий імпорт. Стан Forge Towny зберігається у `world/empirecraft/towny-state.json`.
 
 ## Підготовка нового світу
 

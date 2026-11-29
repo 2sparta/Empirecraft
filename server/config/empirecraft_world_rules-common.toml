@@ -1,5 +1,5 @@
-#Bukkit world names. Towny must be enabled and available; unknown claim state never permits a change.
-worlds = ["world", "world_europe"]
+#Forge dimension IDs and legacy Bukkit world names. Renewal requires an available Towny claim check.
+worlds = ["world", "world_europe", "minecraft:overworld"]
 #Range: 20 ~ 72000
 intervalTicks = 100
 #Only already-loaded chunks around online players are sampled; no chunk generation.
