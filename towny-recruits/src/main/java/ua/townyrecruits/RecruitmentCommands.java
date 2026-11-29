@@ -129,6 +129,10 @@ public final class RecruitmentCommands {
             return ItemStack.f_41583_;
         }
     }
+    private static String townLabel(Bridge b,UUID town){
+        try{return b.towny.names("town").stream().filter(e->e.id().equals(town)).map(TownyNames.Entry::name).findFirst().orElse(town.toString());}
+        catch(ReflectiveOperationException e){return town.toString();}
+    }
     private static int military(CommandSourceStack source, String name, String text) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         Bridge bridge = Bridge.INSTANCE;
         if (bridge == null || !bridge.ready) { say(source, "Towny ще не готовий."); return 0; }
@@ -199,7 +203,18 @@ public final class RecruitmentCommands {
                 r.state.approveVillage(args.get(1),b.towny.id(town),Integer.parseInt(args.get(3)),args.size()==5?Integer.parseInt(args.get(4)):6,System.currentTimeMillis(),new java.util.Random());
                 var v=r.state.villages.get(args.get(1));say(source,"Село "+args.get(1)+": домів "+v.households.size()+", людський ресурс "+v.available+"/"+v.capacity()+"; +1 кожні "+(v.regenMillis/3600000)+" год.");return 1;
             }
-            if(args.size()==1&&args.get(0).equals("villages")){for(var e:r.state.villages.entrySet())say(source,e.getKey()+": "+e.getValue().town+" · "+e.getValue().available+"/"+e.getValue().capacity());return 1;}
+            if(args.size()==3&&args.get(0).equals("village")&&args.get(1).equals("remove")){
+                r.state.removeVillage(args.get(2));say(source,"Село "+args.get(2)+" знято з реєстрації. Людський ресурс міста перераховано.");return 1;
+            }
+            if(args.size()==2&&args.get(0).equals("village")){
+                var v=r.state.villages.get(args.get(1));if(v==null)throw new IllegalArgumentException("Село не знайдено: "+args.get(1));
+                say(source,"Село "+args.get(1)+" · "+townLabel(b,v.town)+" · домів "+v.households.size()+", люди "+v.available+"/"+v.capacity()+", +1 кожні "+(v.regenMillis/3600000)+" год.");return 1;
+            }
+            if(args.size()==1&&args.get(0).equals("villages")){
+                if(r.state.villages.isEmpty()){say(source,"Села не зареєстровані.");return 1;}
+                for(var e:r.state.villages.entrySet()){var v=e.getValue();say(source,e.getKey()+" · "+townLabel(b,v.town)+" · люди "+v.available+"/"+v.capacity()+" · домів "+v.households.size());}
+                return 1;
+            }
             if(args.size()==3&&Set.of("unlock","lock").contains(args.get(0))&&args.get(1).equals("shieldman")){var n=nation(b,args.get(2));r.state.change(()->r.state.nations.get(n.id()).shieldman=args.get(0).equals("unlock"));say(source,n.name()+": щитоносці "+(r.state.nations.get(n.id()).shieldman?"доступні":"заблоковані"));return 1;}
             if(args.equals(List.of("pending"))){for(var p:r.state.purchases.values())if(RecruitmentState.pending(p))say(source,p.unit+": покупець "+p.player+", стан "+p.phase);say(source,"Перевірка при вході гравця виконується автоматично. /tarmyadmin recover <UUID покупки> — повторити її.");return 1;}
             if((args.size()==2||args.size()==3)&&args.get(0).equals("recover")){
@@ -214,7 +229,7 @@ public final class RecruitmentCommands {
                 }else r.recover(player);
                 say(source,"Стан покупки: "+r.state.purchases.get(p.unit).phase);return 1;
             }
-            say(source,"/tarmyadmin village <ID> <місто> <домів> [годин_відновлення]; villages; unlock|lock shieldman <нація>; pending; recover <UUID>");return 1;
+            say(source,"/tarmyadmin village <ID> <місто> <домів> [годин_відновлення]; village <ID>; village remove <ID>; villages; unlock|lock shieldman <нація>; pending; recover <UUID>");return 1;
         }catch(Exception ex){source.m_81352_(Component.m_237113_(Bridge.errorText(ex)));return 0;}
     }
     static void show(CommandSourceStack source,Bridge b,Policy.Nation n){var limits=b.recruitment.state.nations.get(n.id());say(source,n.name()+": військо "+b.count(n.id())+"/"+TownyRecruitMenu.cap(b.limit(n.id()))+", на гравця "+limits.perPlayer);}

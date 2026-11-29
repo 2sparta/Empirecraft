@@ -41,6 +41,21 @@ public final class RecruitmentStateTest {
         UUID failedDismissal=UUID.randomUUID();
         try{failed.change(()->failed.dismissed.add(failedDismissal));throw new AssertionError("disk error ignored");}catch(RuntimeException expected){}
         check(!failed.dismissed.contains(failedDismissal),"failed dismissal persistence rolls tombstone back");
+        var villages=new RecruitmentState(dir.resolve("villages.json"));var villageTown=UUID.randomUUID();var dice=new java.util.Random(7L);
+        boolean emptyRejected=false;try{villages.approveVillage("selo_empty",villageTown,0,6,1000L,dice);}catch(IllegalArgumentException expected){emptyRejected=true;}
+        check(emptyRejected&&villages.villages.isEmpty(),"новое село без домов не регистрируется");
+        villages.approveVillage("selo_one",villageTown,3,6,1000L,dice);
+        var registered=villages.villages.get("selo_one");
+        check(registered.households.size()==3&&registered.capacity()>=6&&registered.capacity()<=12,"три двора дают 2–4 человека каждый");
+        check(registered.available==registered.capacity(),"новое село получает полный людской ресурс");
+        check(villages.people(villageTown)==registered.available,"людской ресурс города суммируется по селам");
+        boolean locked=false;try{villages.approveVillage("selo_one",UUID.randomUUID(),3,6,2000L,dice);}catch(IllegalArgumentException expected){locked=true;}
+        check(locked,"село нельзя перевесить на другое місто");
+        villages.approveVillage("selo_one",villageTown,5,12,2000L,dice);check(villages.villages.get("selo_one").households.size()==5&&villages.villages.get("selo_one").regenMillis==43200000L,"дома и срок восстановления обновляются");
+        var reopenedVillages=new RecruitmentState(dir.resolve("villages.json"));check(reopenedVillages.villages.containsKey("selo_one")&&reopenedVillages.villages.get("selo_one").households.size()==5,"село переживает перезапуск");
+        reopenedVillages.removeVillage("selo_one");check(reopenedVillages.villages.isEmpty()&&reopenedVillages.people(villageTown)==0,"село снимается с учёта и ресурс обнуляется");
+        boolean missingRejected=false;try{reopenedVillages.removeVillage("selo_one");}catch(IllegalArgumentException expected){missingRejected=true;}
+        check(missingRejected,"повторное снятие неизвестного села отклоняется");
         System.out.println("RECRUITMENT_LEDGER_PASS checks="+checks);
     }
 }

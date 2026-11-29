@@ -27,7 +27,7 @@ public final class RecruitmentState {
     public Map<String,Village> villages=new LinkedHashMap<>();
     public void approveVillage(String name,UUID town,int houses,int hours,long now,java.util.random.RandomGenerator random){
         if(!name.matches("[a-zA-Z0-9_-]{1,64}")||houses<0||houses>10000||hours<1||hours>720)throw new IllegalArgumentException("village ID: a-z/0-9/_/-; houses 0..10000; hours 1..720");
-        change(()->{Village v=villages.get(name);if(v==null){v=new Village();v.town=town;v.refreshed=now;villages.put(name,v);}if(!v.town.equals(town))throw new IllegalArgumentException("Село вже закріплене за іншим містом.");
+        change(()->{Village v=villages.get(name);if(v==null){if(houses<1)throw new IllegalArgumentException("Нове село потребує щонайменше 1 дім.");v=new Village();v.town=town;v.refreshed=now;villages.put(name,v);}if(!v.town.equals(town))throw new IllegalArgumentException("Село вже закріплене за іншим містом.");
             int old=v.capacity();while(v.households.size()<houses)v.households.add(random.nextInt(2,5));while(v.households.size()>houses)v.households.remove(v.households.size()-1);
             v.available=Math.min(v.capacity(),v.available+Math.max(0,v.capacity()-old));v.regenMillis=hours*3600000L;
             if(v.available==v.capacity())v.refreshed=now;
@@ -41,6 +41,9 @@ public final class RecruitmentState {
             long count=(now-v.refreshed)/v.regenMillis;
             if(count>0){v.available=(int)Math.min(v.capacity(),v.available+count);v.refreshed=v.available==v.capacity()?now:v.refreshed+count*v.regenMillis;}
         }});
+    }
+    public void removeVillage(String name){
+        change(()->{if(villages.remove(name)==null)throw new IllegalArgumentException("Село не знайдено: "+name);});
     }
     public int people(UUID town){return villages.values().stream().filter(v->v.town.equals(town)).mapToInt(v->v.available).sum();}
     private void spendPeople(UUID town,int amount){
