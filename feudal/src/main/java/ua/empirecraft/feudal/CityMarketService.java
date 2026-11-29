@@ -77,8 +77,12 @@ public final class CityMarketService {
         db.execute("ALTER TABLE cm_orders ADD COLUMN IF NOT EXISTS fair_id VARCHAR(36) DEFAULT ''");
         credit=new MarketCredit(this);contracts=new MarketContracts(this);agreements=new MarketAgreements(this);
         documents=new MarketDocuments(this);official=new MarketOfficialExchange(this);treaties=new MarketTreaties(this);
-        notices=new MarketNotices(this);fairs=new MarketFairs(this);fishing=new MarketFishing(this);procurement=new MarketProcurement(this);auctions=new MarketAuctions(this);charts=new MarketCharts(this);s.cityMarkets=this;
+        notices=new MarketNotices(this);fairs=new MarketFairs(this);fishing=new MarketFishing(this);procurement=new MarketProcurement(this);auctions=new MarketAuctions(this);charts=new MarketCharts(this);
+        guilds=new GuildService(this);guildOrders=new GuildOrders(guilds);s.cityMarkets=this;
     }
+    final GuildService guilds;
+    final GuildOrders guildOrders;
+
     static String id(){return UUID.randomUUID().toString();}
     static String hash(String text){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)));}catch(Exception ex){throw new IllegalStateException(ex);}}
     static String account(String id){return "m:"+id;}
@@ -324,6 +328,7 @@ public final class CityMarketService {
         else if(kind.equals("ASSET")){if(!applied)db.execute("UPDATE cm_assets SET quantity=quantity+? WHERE id=?",number(t,"quantity"),related);}
         else if(kind.equals("LOAN"))credit.finish(related,applied);
         else if(kind.equals("SUPPLY"))contracts.finishSupply(t,applied);
+        else if(kind.equals("GUILD_DELIVER")||kind.equals("GUILD_PICKUP"))guildOrders.finishTransfer(t,applied);
         else if(kind.equals("FAIR_SAMPLE")||kind.equals("FAIR_PUBLISH"))fairs.mail.finish(kind,related,applied);
         else if(kind.equals("FISH_PRIZE"))fishing.finish(related,applied);
         }finally{actionContext=previousAction;actorContext=previousActor;}
@@ -333,7 +338,7 @@ public final class CityMarketService {
         for(var m:db.query("SELECT * FROM cm_markets WHERE state='OPEN'"))if(!territory(string(m,"id"))){db.execute("UPDATE cm_markets SET state='SUSPENDED',reason='Втрачено територію' WHERE id=?",string(m,"id"));event(new Actor("territory",true),string(m,"id"),"SUSPEND",LocalText.tr("Втрачено міські чанки"));}
         for(var o:db.query("SELECT * FROM cm_orders WHERE state='OPEN' AND ends<=?",s.now()))cancelWork(o,"EXPIRED");
             if (s.debtsEnabled) credit.tick();
-            contracts.tick();documents.tick();treaties.tick();fairs.tick();fishing.tick();notices.tick();auctions.tick();procurement.tick();return null;
+            contracts.tick();guildOrders.tick();documents.tick();treaties.tick();fairs.tick();fishing.tick();notices.tick();auctions.tick();procurement.tick();return null;
     });}
     public void observe(Actor a,String market,Place p){db.transaction(()->{
         require(inMarket(market,p) && open(market,Department.FX),LocalText.tr("Нові курси доступні лише на ринку з відкритим Валютним відділом."));var cd=db.one("SELECT at_time FROM cm_observe_cooldown WHERE person=? AND market=?",a.id(),market);if(cd!=null && s.now()-number(cd,"at_time")<30000)return null;

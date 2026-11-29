@@ -50,7 +50,11 @@ final class LedgerScreen extends Screen {
     static void receive(String token, int revision, JsonObject data) {
         var game = Minecraft.getInstance();
         if (revision == 0) {
-            game.setScreen(new LedgerScreen(token, data));
+            game.setScreen("guild".equals(text(data, "page")) ? new GuildScreen(token, data) : new LedgerScreen(token, data));
+            return;
+        }
+        if (game.screen instanceof GuildScreen guild) {
+            guild.receive(token, revision, data);
             return;
         }
         if (!(game.screen instanceof LedgerScreen screen) || !screen.token.equals(token) || screen.revision != revision) return;

@@ -1,5 +1,6 @@
 """Start the shipped Towny JAR on the shipped Forge runtime in an isolated world."""
 
+import argparse
 import os
 from pathlib import Path
 import shutil
@@ -21,16 +22,24 @@ MODS = (
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--towny", type=Path)
+    parser.add_argument("--menus", type=Path)
+    args = parser.parse_args()
+    if (args.towny is None) != (args.menus is None):
+        parser.error("Pass both --towny and --menus to verify the guild build.")
+    mods = (args.towny, args.menus) if args.menus else tuple(SERVER / "mods" / mod for mod in MODS)
     with tempfile.TemporaryDirectory(prefix="empirecraft-towny-smoke-") as tmp:
         work = Path(tmp)
         (work / "libraries").symlink_to(SERVER / "libraries", target_is_directory=True)
         shutil.copyfile(SERVER / "unix_args.txt", work / "forge-args.txt")
         (work / "mods").mkdir()
-        for mod in MODS:
-            shutil.copyfile(SERVER / "mods" / mod, work / "mods" / mod)
-        (work / "config").mkdir()
-        config = "empirecraft_world_rules-common.toml"
-        shutil.copyfile(SERVER / "config" / config, work / "config" / config)
+        for mod in mods:
+            shutil.copyfile(mod, work / "mods" / mod.name)
+        if not args.menus:
+            (work / "config").mkdir()
+            config = "empirecraft_world_rules-common.toml"
+            shutil.copyfile(SERVER / "config" / config, work / "config" / config)
         (work / "eula.txt").write_text("eula=true\n")
         (work / "server.properties").write_text(
             "server-ip=127.0.0.1\nserver-port=0\nonline-mode=true\n"
@@ -44,18 +53,23 @@ def main():
         ) as server:
             try:
                 # Minecraft's console starts reading stdin before server startup ends.
-                output, _ = server.communicate("town list\nt list\nnation list\nstop\n", timeout=120)
+                commands = "town list\nt list\nnation list\n"
+                if args.menus:
+                    commands += "help guild\n"
+                output, _ = server.communicate(commands + "stop\n", timeout=120)
             except subprocess.TimeoutExpired:
                 server.kill()
                 output, _ = server.communicate()
                 raise AssertionError(output[-12000:]) from None
             if (server.returncode != 0 or output.count("Міста •") != 2 or "Нації •" not in output
                     or "Empirecraft Feudal Forge ready" not in output
+                    or args.menus and not any("/guild" in line for line in output.splitlines() if "Server thread/INFO" in line)
                     or "Towny bridge could not read Towny" in output
                     or "Natural renewal paused: claim status is unavailable" in output
                     or not (work / "smoke-world/empirecraft/towny-state.json").is_file()):
                 raise AssertionError(output[-16000:])
-            print("PASS /town, /t and /nation on Forge with JourneyMap and World Rules installed")
+            print("PASS /guild and Towny commands with both release JARs" if args.menus
+                  else "PASS /town, /t and /nation on Forge with JourneyMap and World Rules installed")
 
 
 if __name__ == "__main__":

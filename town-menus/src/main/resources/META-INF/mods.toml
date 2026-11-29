@@ -4,10 +4,10 @@ license="All rights reserved"
 
 [[mods]]
 modId="empirecraft_town_menus"
-version="1.0.0"
+version="1.1.0"
 displayName="Empirecraft Town Menus"
 displayTest="IGNORE_ALL_VERSION"
-description="Native town and market screens for the Empirecraft Forge server."
+description="Native town, market and guild screens for the Empirecraft Forge server."
 
 [[dependencies.empirecraft_town_menus]]
 modId="minecraft"

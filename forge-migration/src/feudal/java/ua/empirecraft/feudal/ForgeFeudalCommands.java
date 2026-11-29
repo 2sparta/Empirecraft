@@ -37,6 +37,7 @@ final class ForgeFeudalCommands {
     private final ForgeMarketManagement marketManagement;
     private final ForgeCivicCommands civic;
     private final ForgeTownScreens screens;
+    private final ForgeGuildScreens guildScreens;
 
     ForgeFeudalCommands(ForgeFeudal f) {
         this.f = f;
@@ -44,6 +45,7 @@ final class ForgeFeudalCommands {
         marketManagement = new ForgeMarketManagement(f);
         civic = new ForgeCivicCommands(f);
         screens = new ForgeTownScreens(f, this);
+        guildScreens = new ForgeGuildScreens(f);
     }
 
     void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -59,6 +61,7 @@ final class ForgeFeudalCommands {
         dispatcher.register(root("cu").executes(currency.getCommand()).redirect(currency));
         dispatcher.register(command("market", (user, args) -> market(user, args))
                 .executes(ctx -> run(ctx, this::market, "menu")));
+        dispatcher.register(command("guild", guildScreens::command));
         dispatcher.register(command("provisions", this::provision));
         dispatcher.register(command("fleet", this::fleet));
         dispatcher.register(command("shiprequest", this::shipRequest));

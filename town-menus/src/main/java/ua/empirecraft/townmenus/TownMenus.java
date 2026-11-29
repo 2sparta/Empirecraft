@@ -26,11 +26,12 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod("empirecraft_town_menus")
 public final class TownMenus {
+    static final int GUILD_REQUEST_LIMIT = 10_000;
     private static final int MAX_REPLY = 180_000;
     private static final Gson JSON = new Gson();
     private static final Map<UUID, Session> SESSIONS = new java.util.HashMap<>();
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("empirecraft", "town_menus"), () -> "1", NetworkRegistry.acceptMissingOr("1"), NetworkRegistry.acceptMissingOr("1"));
+            new ResourceLocation("empirecraft", "town_menus"), () -> "2", NetworkRegistry.acceptMissingOr("2"), NetworkRegistry.acceptMissingOr("2"));
 
     public TownMenus() {
         CHANNEL.registerMessage(0, Request.class, Request::encode, Request::decode,
@@ -46,7 +47,7 @@ public final class TownMenus {
     /** Called by the Forge Towny backend on the server thread. The callback belongs to one player and one opening. */
     public static boolean open(ServerPlayer player, String page, Function<JsonObject, JsonObject> backend) {
         if (!CHANNEL.isRemotePresent(player.connection.connection)) return false;
-        var session = new Session(backend);
+        var session = new Session(page.equals("guild"), backend);
         SESSIONS.put(player.getUUID(), session);
         reply(player, session, 0, invoke(session, new Request(session.token, 0, page, "view", "{}", 0)));
         return true;
@@ -69,7 +70,7 @@ public final class TownMenus {
                 }
                 return;
             }
-            if (request.revision <= session.revision) return;
+            if (request.page.equals("guild") != session.guild || request.revision <= session.revision) return;
             session.revision = request.revision;
             if (now < session.nextRequest) {
                 reply(player, session, request.revision, error("Зачекай мить і повтори дію."));
@@ -103,6 +104,7 @@ public final class TownMenus {
     }
 
     private static void reply(ServerPlayer player, Session session, int revision, JsonObject response) {
+        if (session.guild) response.addProperty("page", "guild");
         String body = response.toString();
         send(player, new Reply(session.token, revision, body.length() <= MAX_REPLY ? body : error("Відповідь завелика.").toString()));
     }
@@ -121,18 +123,26 @@ public final class TownMenus {
     private static final class Session {
         final String token = UUID.randomUUID().toString();
         final Function<JsonObject, JsonObject> handler;
+        final boolean guild;
         long expires = System.nanoTime() + TimeUnit.MINUTES.toNanos(10), nextRequest;
         int revision;
-        Session(Function<JsonObject, JsonObject> handler) { this.handler = handler; }
+        Session(boolean guild, Function<JsonObject, JsonObject> handler) {
+            this.guild = guild;
+            this.handler = handler;
+        }
     }
 
     record Request(String token, int revision, String page, String action, String json, int offset) {
         static void encode(Request r, FriendlyByteBuf b) {
             b.writeUtf(r.token, 40); b.writeVarInt(r.revision);
-            b.writeUtf(r.page, 24); b.writeUtf(r.action, 24); b.writeUtf(r.json, 1024); b.writeVarInt(r.offset);
+            b.writeUtf(r.page, 24); b.writeUtf(r.action, 24); b.writeUtf(r.json, r.page.equals("guild") ? GUILD_REQUEST_LIMIT : 1024); b.writeVarInt(r.offset);
         }
         static Request decode(FriendlyByteBuf b) {
-            return new Request(b.readUtf(40), b.readVarInt(), b.readUtf(24), b.readUtf(24), b.readUtf(1024), b.readVarInt());
+            String token = b.readUtf(40);
+            int revision = b.readVarInt();
+            String page = b.readUtf(24);
+            return new Request(token, revision, page, b.readUtf(24),
+                    b.readUtf(page.equals("guild") ? GUILD_REQUEST_LIMIT : 1024), b.readVarInt());
         }
     }
 
