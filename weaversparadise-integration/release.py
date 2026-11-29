@@ -7,6 +7,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from runpy import run_path
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
@@ -30,7 +31,14 @@ def update_row(path, rows, values):
 
     text = path.read_text()
     assert indent(original) in text, f"Unexpected formatting in {path}"
-    path.write_text(text.replace(indent(original), indent(updated), 1))
+    text = text.replace(indent(original), indent(updated), 1)
+    if rows == "modIds":
+        integrity = run_path(str(REPO / "ship-cannons/release.py"))["integrity"]
+        previous_hash = json.dumps({"integrityHash": data["integrityHash"]})[1:-1]
+        current_hash = json.dumps({"integrityHash": integrity(data)})[1:-1]
+        assert previous_hash in text, f"Missing ADM checksum in {path}"
+        text = text.replace(previous_hash, current_hash, 1)
+    path.write_text(text)
 
 
 def main():

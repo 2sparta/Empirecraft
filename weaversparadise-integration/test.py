@@ -6,6 +6,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+from runpy import run_path
 
 from PIL import Image
 
@@ -120,6 +121,8 @@ def main():
     sha256 = hashlib.sha256(JAR.read_bytes()).hexdigest()
     lock = json.loads((REPO / "modpack-lock.json").read_text())
     adm = json.loads((REPO / "server/config/admanticheat/idfile/admanticheat_id_list.json").read_text())
+    integrity = run_path(str(REPO / "ship-cannons/release.py"))["integrity"]
+    check(integrity(adm) == adm["integrityHash"], "anti-cheat inventory checksum matches its entries")
     for group in (lock["mods"], adm["modIds"]):
         row = next(entry for entry in group if entry["id"] == "weaversparadise")
         check(row["sha256"] == sha256 and row["version"] == "1.6.4.1-empirecraft.2",
