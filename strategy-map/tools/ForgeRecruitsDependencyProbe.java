@@ -22,7 +22,7 @@ public final class ForgeRecruitsDependencyProbe {
         dist.set(null, side);
         var version = FMLLoader.class.getDeclaredField("versionInfo");
         version.setAccessible(true);
-        version.set(null, new VersionInfo("47.4.23", "1.20.1", "20230612.114412", "net.minecraftforge"));
+        version.set(null, new VersionInfo(args[2], args[3], args[4], args[5]));
         var constructor = cpw.mods.modlauncher.Environment.class.getDeclaredConstructor(Launcher.class);
         constructor.setAccessible(true);
         IEnvironment environment = constructor.newInstance((Launcher) null);
@@ -31,7 +31,7 @@ public final class ForgeRecruitsDependencyProbe {
         Environment.build(environment);
 
         var locator = new ModsFolderLocator();
-        var files = Arrays.stream(args).skip(2).map(name -> {
+        var files = Arrays.stream(args).skip(6).map(name -> {
             var file = new ModFile(SecureJar.from(Path.of(name)), locator, ModFileParser::modsTomlParser);
             if (!file.identifyMods()) throw new AssertionError("Could not read mod descriptor: " + name);
             return file;
