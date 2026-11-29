@@ -108,6 +108,15 @@ final class ForgeGuildScreens {
                 String name = value(q, "player");
                 orders().assign(a, req, id, (int) integer(q, "step", 0, 20, 0), name.isEmpty() ? "" : person(name));
             }
+            case "taskAdd", "taskAssign", "taskDone", "taskRemove" -> {
+                String assignee = value(q, "player");
+                orders().task(a, req, id, value(q, "task"), switch (action) {
+                    case "taskAdd" -> "add";
+                    case "taskAssign" -> "assign";
+                    case "taskDone" -> "done";
+                    default -> "remove";
+                }, value(q, "title"), assignee.isEmpty() ? "" : person(assignee));
+            }
             case "submit" -> orders().submit(a, req, id, value(q, "evidence"));
             case "approve" -> orders().review(a, req, id);
             case "dispute" -> orders().dispute(a, req, id, value(q, "reason"));
@@ -177,6 +186,7 @@ final class ForgeGuildScreens {
             case "profile" -> profile(actor, state);
             case "order" -> order(actor, state);
             case "members", "applications", "ledger" -> guildPanel(actor, state);
+            case "tasks" -> tasks(actor, state);
             case "" -> switch (state.tab) {
                 case "catalog" -> catalog(state);
                 case "mine" -> mine(actor, state);
@@ -356,6 +366,34 @@ final class ForgeGuildScreens {
         return result;
     }
 
+    private Page tasks(Actor actor, State state) throws SQLException {
+        var order = orders().order(state.id);
+        var member = guilds().membership(actor.id());
+        require(member != null && string(order, "guild").equals(string(member, "guild")), "Завдання бачать учасники гільдії.");
+        boolean active = Set.of("WORKING", "REVIEW").contains(string(order, "state"));
+        boolean manage = active && GuildService.officer(member);
+        var result = new Page(state, "Внутрішні завдання");
+        if (manage) result.actions.add(action("Додати завдання", "taskAdd", target(state.id),
+                field("title", "Завдання", "Наприклад: заготовити деревину", 200, ""),
+                field("player", "Виконавець", "Ім’я учасника або порожнє поле", 16, "")));
+        var tasks = f.db.query("SELECT * FROM guild_tasks WHERE order_id=? ORDER BY created,id LIMIT ? OFFSET ?",
+                state.id, GuildService.PAGE_SIZE + 1, state.offset);
+        for (var task : tasks.stream().limit(GuildService.PAGE_SIZE).toList()) {
+            String title = string(task, "title"), assigned = string(task, "assignee");
+            boolean completed = Database.bool(task, "completed");
+            var target = Map.<String, Object>of("target", state.id, "task", string(task, "id"));
+            if (active && !completed && (manage || actor.id().equals(assigned)))
+                result.actions.add(action("Завершити: " + title, "taskDone", target));
+            if (manage && !completed) result.actions.add(action("Призначити: " + title, "taskAssign", target,
+                    field("player", "Виконавець", "Ім’я учасника або порожнє поле", 16, "")));
+            if (manage) result.actions.add(action("Видалити: " + title, "taskRemove", target));
+        }
+        list(result, tasks, row -> new Row(string(row, "title"),
+                (Database.bool(row, "completed") ? "Готово" : "У роботі") + " · "
+                        + (string(row, "assignee") == null ? "Без виконавця" : name(string(row, "assignee"))), "", ""));
+        return result;
+    }
+
     private Page order(Actor actor, State state) throws SQLException {
         var order = orders().order(state.id);
         String guild = string(order, "guild"), phase = string(order, "state");
@@ -394,6 +432,7 @@ final class ForgeGuildScreens {
             result.lines.add("Предмет: " + item.m_41786_().getString() + " · У сховищі: " + orders().stock(state.id));
         }
         Map<String, Object> target = target(state.id);
+        if (own && !phase.equals("OFFERED")) result.actions.add(view("Внутрішні завдання", "tasks", state.id));
         if (phase.equals("OFFERED")) {
             if (manager) {
                 result.actions.add(action("Прийняти", "accept", target));
@@ -463,7 +502,7 @@ final class ForgeGuildScreens {
             });
             for (var notice : db.query("SELECT seq,text FROM guild_notices WHERE player=? AND seen=FALSE ORDER BY seq LIMIT 5", id)) {
                 player.m_213846_(Component.m_237113_(string(notice, "text")));
-                db.execute("UPDATE guild_notices SET seen=TRUE WHERE seq=?", number(notice, "seq"));
+                db.execute("DELETE FROM guild_notices WHERE seq=?", number(notice, "seq"));
             }
         }
     }

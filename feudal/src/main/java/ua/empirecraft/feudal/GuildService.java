@@ -197,6 +197,10 @@ final class GuildService {
 
     private void dropMember(String guild, String player) throws SQLException {
         db.execute("DELETE FROM guild_members WHERE guild=? AND player=?", guild, player);
+        db.execute("""
+                UPDATE guild_tasks SET assignee=NULL WHERE assignee=? AND completed=FALSE
+                AND order_id IN(SELECT id FROM guild_orders WHERE guild=? AND state IN('WORKING','REVIEW','DISPUTE'))
+                """, player, guild);
         db.execute("UPDATE guild_orders SET responsible=NULL WHERE guild=? AND responsible=? AND state IN('WORKING','REVIEW','DISPUTE')",
                 guild, player);
         db.execute("""

@@ -62,6 +62,14 @@ final class GuildOrders {
                     quantity BIGINT NOT NULL CHECK(quantity>=0), PRIMARY KEY(order_id,player)
                 )
                 """);
+        db.execute("""
+                CREATE TABLE IF NOT EXISTS guild_tasks (
+                    id VARCHAR(36) PRIMARY KEY, order_id VARCHAR(36) NOT NULL REFERENCES guild_orders(id),
+                    title VARCHAR(200) NOT NULL, assignee VARCHAR(36), completed BOOLEAN DEFAULT FALSE NOT NULL,
+                    created BIGINT NOT NULL
+                )
+                """);
+        db.execute("CREATE INDEX IF NOT EXISTS guild_tasks_by_order ON guild_tasks(order_id,created,id)");
         db.execute("CREATE INDEX IF NOT EXISTS guild_orders_inbox ON guild_orders(guild,state,created)");
         db.execute("CREATE INDEX IF NOT EXISTS guild_orders_deadline ON guild_orders(state,response_by,due)");
         db.execute("CREATE INDEX IF NOT EXISTS guild_orders_payer ON guild_orders(payer,state,created)");
@@ -155,6 +163,42 @@ final class GuildOrders {
                     target, id, step) == 1, "Цей етап уже не можна перепризначити.");
             if (target != null) guilds.notice(target, "Вас призначено на роботу за замовленням гільдії. Відкрийте /guild.");
             return id;
+        });
+    }
+
+    String task(Actor actor, String req, String order, String task, String action, String title, String player) {
+        return market.once(actor, req, "guild-task|" + List.of(order, task, action, title, player), () -> {
+            var row = order(order);
+            String guild = string(row, "guild");
+            require(Set.of("WORKING", "REVIEW").contains(string(row, "state")), "Замовлення вже не в роботі.");
+            if (action.equals("add")) {
+                manager(actor, row);
+                require(db.one("SELECT id FROM guild_tasks WHERE order_id=? LIMIT 1 OFFSET 59", order) == null,
+                        "Для замовлення дозволено до 60 внутрішніх завдань.");
+                if (!player.isEmpty()) require(memberOf(player, guild), "Призначити можна лише учасника гільдії.");
+                db.execute("INSERT INTO guild_tasks(id,order_id,title,assignee,created) VALUES(?,?,?,?,?)",
+                        CityMarketService.id(), order, text(title, 200, "Опишіть завдання."), player.isEmpty() ? null : player, realms.now());
+            } else {
+                var entry = db.one("SELECT * FROM guild_tasks WHERE id=? AND order_id=?", task, order);
+                require(entry != null, "Завдання не знайдено.");
+                switch (action) {
+                    case "done" -> {
+                        require(!Database.bool(entry, "completed"), "Завдання вже завершено.");
+                        if (!actor.id().equals(string(entry, "assignee")) || !memberOf(actor.id(), guild)) manager(actor, row);
+                        db.execute("UPDATE guild_tasks SET completed=TRUE WHERE id=?", task);
+                    }
+                    case "assign" -> {
+                        manager(actor, row);
+                        require(!Database.bool(entry, "completed") && (player.isEmpty() || memberOf(player, guild)),
+                                "Призначте учасника на незавершене завдання.");
+                        db.execute("UPDATE guild_tasks SET assignee=? WHERE id=?", player.isEmpty() ? null : player, task);
+                    }
+                    case "remove" -> { manager(actor, row); db.execute("DELETE FROM guild_tasks WHERE id=?", task); }
+                    default -> throw new IllegalArgumentException("Невідома дія із завданням.");
+                }
+            }
+            if (!player.isEmpty()) guilds.notice(player, "Ви отримали завдання гільдії. Відкрийте /guild.");
+            return order;
         });
     }
 

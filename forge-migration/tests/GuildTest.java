@@ -80,6 +80,14 @@ public final class GuildTest {
             orders.respond(OFFICER, id(), order, "accept", "");
             reject(() -> orders.respond(MAYOR, id(), order, "withdraw", ""));
             reject(() -> orders.submit(WORKER, id(), order, "unassigned"));
+            orders.task(OFFICER, id(), order, "", "add", "Gather stone", MEMBER.id());
+            orders.task(OFFICER, id(), order, "", "add", "Set piers", WORKER.id());
+            var task = db.one("SELECT id FROM guild_tasks WHERE order_id=? AND assignee=?", order, MEMBER.id());
+            String taskId = string(task, "id");
+            reject(() -> orders.task(WORKER, id(), order, taskId, "done", "", ""));
+            orders.task(MEMBER, id(), order, taskId, "done", "", "");
+            check(Database.bool(db.one("SELECT completed FROM guild_tasks WHERE id=?", taskId), "completed"),
+                    "independent internal tasks with exclusive assignments");
             orders.assign(OFFICER, id(), order, 1, WORKER.id());
             orders.submit(WORKER, id(), order, "Two stone piers complete");
             reject(() -> orders.review(LEADER, id(), order));

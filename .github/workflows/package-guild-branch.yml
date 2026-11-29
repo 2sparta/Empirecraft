@@ -1,0 +1,61 @@
+name: Package and install verified Guilds JARs
+on:
+  push:
+    branches: [codex/empirecraft-guilds]
+    paths: [.github/workflows/package-guild-branch.yml, forge-migration/package_guild_branch.py]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /town-menus/
+            /potato-client/gradle/
+            /potato-client/gradlew
+            /forge-migration/
+            /feudal/src/main/java/
+            /server/libraries/
+            /server/unix_args.txt
+            /server/config/admanticheat/idfile/admanticheat_id_list.json
+            /server/mods/empirecraft-towny-forge-*
+            /modpack-lock.json
+            /validation/installed-releases-2026-11-01.json
+            /ship-cannons/release.py
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build and test Forge Towny and guild ledger
+        run: |
+          mkdir -p work/town-menus
+          curl -fsSL --retry 2 https://repo.maven.apache.org/maven2/com/h2database/h2/2.2.224/h2-2.2.224.jar -o work/town-menus/h2.jar
+          python3 forge-migration/build.py --forge-version 1.20.1-47.4.28 --h2 work/town-menus/h2.jar --test
+      - name: Compile and remap the native screens
+        working-directory: town-menus
+        run: bash ../potato-client/gradlew build --no-daemon
+      - name: Start both release JARs on the shipped Forge runtime
+        run: python3 forge-migration/tests/smoke_installed.py --towny work/forge-migration/empirecraft-towny-forge-0.6.0.jar --menus town-menus/build/libs/empirecraft-town-menus-1.1.0.jar
+      - name: Install and record the tested release on the PR branch
+        run: |
+          python3 forge-migration/package_guild_branch.py
+          git diff --check
+          git add --sparse -f mods/empirecraft-town-menus-1.1.0.jar* server/mods/empirecraft-town-menus-1.1.0.jar*
+          git add -u
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Install and pin the tested Forge guilds and menus'
+          git push origin "HEAD:refs/heads/codex/empirecraft-guilds"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: empirecraft-guilds
+          path: |
+            town-menus/build/libs/empirecraft-town-menus-1.1.0.jar
+            work/forge-migration/empirecraft-towny-forge-0.6.0.jar
+          if-no-files-found: error
