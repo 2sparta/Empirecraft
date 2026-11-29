@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             /.github/workflows/codex-weavers-package.yml
             /weaversparadise-integration/
+            /pack-fixes/inputs/Empirecraft-Translations-uk-ru-1.2.0.zip
             /mods/weaversparadise-*
             /mods/jei-*
             /mods/curios-forge-*
@@ -26,6 +27,7 @@ jobs:
             /server/mods/weaversparadise-*
             /server/mods/curios-forge-*
             /server/mods/vortylib-*
+            /server/mods/Patchouli-1.20.1-85-FORGE.jar
             /server/libraries/
             /server/config/admanticheat/idfile/admanticheat_id_list.json
             /modpack-lock.json
@@ -41,6 +43,7 @@ jobs:
           "$RUNNER_TEMP/weavers-build/bin/pip" install Pillow==11.3.0
           "$RUNNER_TEMP/weavers-build/bin/python" weaversparadise-integration/release.py
           "$RUNNER_TEMP/weavers-build/bin/python" weaversparadise-integration/test.py
+          "$RUNNER_TEMP/weavers-build/bin/python" weaversparadise-integration/smoke.py
       - name: Publish verified game files
         run: |
           git config user.name 'github-actions[bot]'

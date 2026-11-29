@@ -61,6 +61,7 @@
 ```sh
 python weaversparadise-integration/release.py
 python weaversparadise-integration/test.py
+python weaversparadise-integration/smoke.py
 ```
 
 Збірка створює `weaversparadise-1.6.4.1-empirecraft.2.jar` для двох сторін і оновлює контрольні суми. Перелік вирізаних рецептів є в `audit/removed.json`.

@@ -4,6 +4,7 @@ import java.util.function.Consumer;
 import java.util.jar.JarFile;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
@@ -47,7 +48,7 @@ public final class PatchClasses {
                 String type = "Lnet/minecraftforge/registries/DeferredRegister;";
                 registration.add(new FieldInsnNode(GETSTATIC, node.name, "ITEMS", type));
                 registration.add(call(PATCH + "MedievalDyes", "register", "(" + type + ")V"));
-                init.instructions.insertBefore(init.instructions.getLast(), registration);
+                insertBeforeReturn(init, registration);
             });
             patch(jar, out, "data/initializers/BuiltInDyeTypes", node -> replace(node, "register", "()V", body -> {
                 body.add(call(PATCH + "ClientPalette", "register", "()V"));
@@ -92,7 +93,7 @@ public final class PatchClasses {
                 forgetResult.add(new InsnNode(ICONST_0));
                 forgetResult.add(new FieldInsnNode(GETSTATIC, "net/minecraft/world/item/ItemStack", "f_41583_", STACK));
                 forgetResult.add(new MethodInsnNode(INVOKEVIRTUAL, node.name, "m_6836_", "(I" + STACK + ")V", false));
-                read.instructions.insertBefore(read.instructions.getLast(), forgetResult);
+                insertBeforeReturn(read, forgetResult);
                 replace(node, "m_7155_", "(I" + STACK + "Lnet/minecraft/core/Direction;)Z", body -> {
                     body.add(new VarInsnNode(ILOAD, 1));
                     body.add(new VarInsnNode(ALOAD, 2));
@@ -207,6 +208,16 @@ public final class PatchClasses {
 
     private static MethodInsnNode call(String owner, String name, String desc) {
         return new MethodInsnNode(INVOKESTATIC, owner, name, desc, false);
+    }
+
+    private static void insertBeforeReturn(MethodNode method, InsnList instructions) {
+        for (AbstractInsnNode insn : method.instructions) {
+            if (insn.getOpcode() == RETURN) {
+                method.instructions.insertBefore(insn, instructions);
+                return;
+            }
+        }
+        throw new IllegalStateException("Missing return from " + method.name);
     }
 
     private static MethodNode method(ClassNode node, String name, String desc) {
