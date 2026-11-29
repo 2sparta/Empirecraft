@@ -1,7 +1,7 @@
 name: Installed Forge Towny
 on:
   pull_request:
-    paths: ['forge-migration/**', 'server/mods/empirecraft-towny-forge-*', 'server/mods/empirecraft-towny-journeymap-*', 'server/mods/empirecraft-world-rules-*', '.github/workflows/forge-towny-pack.yml']
+    paths: ['forge-migration/**', 'server/mods/empirecraft-towny-forge-*', 'mods/empirecraft-towny-journeymap-*', 'server/mods/empirecraft-towny-journeymap-*', 'server/mods/empirecraft-world-rules-*', '.github/workflows/forge-towny-pack.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,8 +22,11 @@ jobs:
             /bridge/src/main/java/ua/empirecraft/townymap/TownyAccess.java
             /world-rules/src/main/java/ua/empirecraft/worldrules/TownyWilderness.java
             /mods/empirecraft-towny-journeymap-1.14.1.jar
+            /mods/empirecraft-towny-journeymap-1.14.1.jar.sha256
             /server/mods/empirecraft-towny-journeymap-1.14.1.jar
+            /server/mods/empirecraft-towny-journeymap-1.14.1.jar.sha256
             /server/mods/empirecraft-world-rules-1.0.4.jar
+            /server/mods/empirecraft-world-rules-1.0.4.jar.sha256
             /server/unix_args.txt
             /server/libraries/
             /server/mods/empirecraft-towny-forge-*
@@ -31,9 +34,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Verify the packaged JAR checksum
-        working-directory: server/mods
-        run: sha256sum -c empirecraft-towny-forge-0.6.0.jar.sha256
+      - name: Verify the shipped Towny core and adapter JARs
+        run: |
+          cd server/mods
+          sha256sum -c empirecraft-towny-forge-0.6.0.jar.sha256 \
+            empirecraft-towny-journeymap-1.14.1.jar.sha256 \
+            empirecraft-world-rules-1.0.4.jar.sha256
+          cd ../../mods
+          sha256sum -c empirecraft-towny-journeymap-1.14.1.jar.sha256
+          cmp empirecraft-towny-journeymap-1.14.1.jar ../server/mods/empirecraft-towny-journeymap-1.14.1.jar
       - name: Start Forge 47.4.28 and verify Towny commands
         run: python3 forge-migration/tests/smoke_installed.py
       - name: Build the Forge adapters for JourneyMap and natural renewal

@@ -39,10 +39,11 @@ IMPACT_JARS = {
 BRIDGE_JARS = {
     "TownyRecruits.jar": ("towny-recruits", "ua/townyrecruits",
         ("TownyAccess", "Recruitment", "RecruitmentCommands"),
-        "68dc998d62bfd778e33bde437ba2decc1d035ca7e810c02765afb6984fe846f1"),
+        ("68dc998d62bfd778e33bde437ba2decc1d035ca7e810c02765afb6984fe846f1",)),
     "empirecraft-towny-journeymap-1.14.1.jar": ("bridge", "ua/empirecraft/townymap",
         ("TownyAccess", "contact/ContactMail"),
-        "71deb99fa5da9981959559fe825d08bbc4fa9bb7214749a2801cc6e983ab38c6"),
+        ("71deb99fa5da9981959559fe825d08bbc4fa9bb7214749a2801cc6e983ab38c6",
+         "262366eeb3b785109284402fed18056f43105465a80b5ccfd9f0a98d763e290c")),
 }
 FORGE_LIB = Path("libraries/net/minecraftforge/forge") / FORGE
 PLAYER = re.compile(r"[A-Za-z0-9_]{1,16}")
@@ -478,12 +479,12 @@ def impact_overlays(mods, artifacts):
 
 def bridge_overlays(mods, artifacts):
     result = []
-    for filename, (_, package, classes, expected) in BRIDGE_JARS.items():
+    for filename, (_, package, classes, accepted_digests) in BRIDGE_JARS.items():
         base = mods / filename
         if not base.is_file():
             continue
         overlay = artifacts / "native-bridges" / filename
-        if digest(base, "sha256") != expected or not overlay.is_file():
+        if digest(base, "sha256") not in accepted_digests or not overlay.is_file():
             raise ValueError(f"Build the matching Forge integration for {filename} with build.py --pack-mods")
         prefixes = tuple(prefix for name in classes for prefix in (f"{package}/{name}.", f"{package}/{name}$"))
         with zipfile.ZipFile(base) as original, zipfile.ZipFile(overlay) as patched:

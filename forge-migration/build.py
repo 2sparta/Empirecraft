@@ -87,11 +87,11 @@ version="1"
 def build_bridges(mods, compiler, java, sdk, jars, work, output):
     output.mkdir(exist_ok=True)
     mods_classpath = sorted(mods.glob("*.jar"))
-    for name, (project, package, types, expected) in BRIDGE_JARS.items():
+    for name, (project, package, types, accepted_digests) in BRIDGE_JARS.items():
         base = mods / name
         if not base.is_file():
             continue
-        if digest(base, "sha256") != expected:
+        if digest(base, "sha256") not in accepted_digests:
             raise ValueError(f"Expected the current pack artifact {name} in {mods}")
         named = project == "bridge"
         if named and sdk is None:
