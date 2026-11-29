@@ -1,7 +1,7 @@
 name: Forge town and market menus
 on:
   pull_request:
-    paths: ['town-menus/**', 'forge-migration/**', '.github/workflows/town-menus.yml']
+    paths: ['town-menus/**', 'forge-migration/**', 'feudal/src/main/java/ua/empirecraft/feudal/Guild*.java', 'feudal/src/main/java/ua/empirecraft/feudal/CityMarketService.java', '.github/workflows/town-menus.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,7 @@ jobs:
             /forge-migration/
             /feudal/src/main/java/
             /server/libraries/
+            /server/unix_args.txt
       - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
         with:
           distribution: temurin
@@ -35,10 +36,12 @@ jobs:
       - name: Compile and remap the native screens for Forge
         working-directory: town-menus
         run: bash ../potato-client/gradlew build --no-daemon
+      - name: Start both release JARs and check the command tree
+        run: python3 forge-migration/tests/smoke_installed.py --towny work/forge-migration/empirecraft-towny-forge-0.6.0.jar --menus town-menus/build/libs/empirecraft-town-menus-1.1.0.jar
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: empirecraft-town-menus
           path: |
-            town-menus/build/libs/empirecraft-town-menus-1.0.0.jar
+            town-menus/build/libs/empirecraft-town-menus-1.1.0.jar
             work/forge-migration/empirecraft-towny-forge-0.6.0.jar
           if-no-files-found: error

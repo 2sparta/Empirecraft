@@ -26,11 +26,12 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod("empirecraft_town_menus")
 public final class TownMenus {
+    static final int GUILD_REQUEST_LIMIT = 10_000;
     private static final int MAX_REPLY = 180_000;
     private static final Gson JSON = new Gson();
     private static final Map<UUID, Session> SESSIONS = new java.util.HashMap<>();
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("empirecraft", "town_menus"), () -> "1", NetworkRegistry.acceptMissingOr("1"), NetworkRegistry.acceptMissingOr("1"));
+            new ResourceLocation("empirecraft", "town_menus"), () -> "2", NetworkRegistry.acceptMissingOr("2"), NetworkRegistry.acceptMissingOr("2"));
 
     public TownMenus() {
         CHANNEL.registerMessage(0, Request.class, Request::encode, Request::decode,
@@ -129,10 +130,14 @@ public final class TownMenus {
     record Request(String token, int revision, String page, String action, String json, int offset) {
         static void encode(Request r, FriendlyByteBuf b) {
             b.writeUtf(r.token, 40); b.writeVarInt(r.revision);
-            b.writeUtf(r.page, 24); b.writeUtf(r.action, 24); b.writeUtf(r.json, 1024); b.writeVarInt(r.offset);
+            b.writeUtf(r.page, 24); b.writeUtf(r.action, 24); b.writeUtf(r.json, r.page.equals("guild") ? GUILD_REQUEST_LIMIT : 1024); b.writeVarInt(r.offset);
         }
         static Request decode(FriendlyByteBuf b) {
-            return new Request(b.readUtf(40), b.readVarInt(), b.readUtf(24), b.readUtf(24), b.readUtf(1024), b.readVarInt());
+            String token = b.readUtf(40);
+            int revision = b.readVarInt();
+            String page = b.readUtf(24);
+            return new Request(token, revision, page, b.readUtf(24),
+                    b.readUtf(page.equals("guild") ? GUILD_REQUEST_LIMIT : 1024), b.readVarInt());
         }
     }
 

@@ -16,7 +16,7 @@ H2_SHA256 = "b9d8f19358ada82a4f6eb5b174c6cfe320a375b5a9cb5a4fe456d623e6e55497"
 FEUDAL_SERVICES = """
     ArmyService CastleGeometry CityMarketService CommerceService ContractService ContractTerms CurrencyCurve
     CurrencyExchange CurrencyMarket CurrencyService Database DiscordMessage FeudalService
-    FleetGeometry FleetService MarketAgreements MarketAuctions MarketCharts MarketContracts
+    FleetGeometry FleetService GuildOrders GuildService MarketAgreements MarketAuctions MarketCharts MarketContracts
     MarketCredit MarketDocuments MarketFairs MarketFishing MarketMail MarketNotices
     MarketOfficialExchange MarketProcurement MarketTreaties Model PoliticalModel PoliticalUnions
     PoliticsRules PoliticsService ProvisionClock ProvisionService RealmService RegistrationNotices
@@ -172,12 +172,14 @@ def main():
             tests = temp / "tests"
             subprocess.run([*compiler, "--release", "17", "-encoding", "UTF-8", "-proc:none",
                             "-cp", classpath, "-d", str(tests), str(ROOT / "tests/TownyTravelTest.java"),
-                            str(ROOT / "tests/TownyCoreTest.java"), str(ROOT / "tests/FeudalCoreTest.java")], check=True)
+                            str(ROOT / "tests/TownyCoreTest.java"), str(ROOT / "tests/FeudalCoreTest.java"),
+                            str(ROOT / "tests/GuildTest.java")], check=True)
             runtime = str(Path(java_home) / "bin/java") if java_home else "java"
             testpath = os.pathsep.join((str(tests), str(ROOT / "src/towny/resources"), classpath))
             subprocess.run([runtime, "-cp", testpath, "ua.empirecraft.townyforge.TownyTravelTest"], check=True)
             subprocess.run([runtime, "-cp", testpath, "ua.empirecraft.townyforge.TownyCoreTest", str(temp / "test-world")], check=True)
             subprocess.run([runtime, "-cp", testpath, "ua.empirecraft.feudal.FeudalCoreTest"], check=True)
+            subprocess.run([runtime, "-cp", testpath, "ua.empirecraft.feudal.GuildTest"], check=True)
         archive(temp / COMPANION, classes, "forgemigration", ROOT / "src/main/resources",
                 "Manifest-Version: 1.0\r\nMixinConfigs: empirecraft_forge_migration.mixins.json\r\n\r\n")
         archive(temp / TOWNY, classes, "townyforge", ROOT / "src/towny/resources",

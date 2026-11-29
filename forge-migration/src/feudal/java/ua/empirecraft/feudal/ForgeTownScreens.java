@@ -47,11 +47,14 @@ final class ForgeTownScreens {
     void register(CommandDispatcher<CommandSourceStack> dispatcher) { this.dispatcher = dispatcher; }
 
     boolean open(ForgeFeudalCommands.User user, String page) {
+        return open(user.player(), page, query -> reply(user, query));
+    }
+
+    static boolean open(ServerPlayer player, String page, Function<JsonObject, JsonObject> handler) {
         try {
             var type = Class.forName("ua.empirecraft.townmenus.TownMenus");
-            Function<JsonObject, JsonObject> handler = query -> reply(user, query);
             return (Boolean) type.getMethod("open", ServerPlayer.class, String.class, Function.class)
-                    .invoke(null, user.player(), page, handler);
+                    .invoke(null, player, page, handler);
         } catch (ClassNotFoundException absent) {
             return false;
         } catch (ReflectiveOperationException | LinkageError failure) {

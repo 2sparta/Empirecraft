@@ -160,6 +160,7 @@ public final class ForgeFeudal {
             treaties.tick();
             currency.tick();
             markets.tick();
+            ForgeGuildScreens.sendNotices(server, db);
             commerce.tick();
             fleet.tick();
             if (now >= nextPolitics) {
@@ -355,6 +356,10 @@ public final class ForgeFeudal {
 
     String hometown(String person) {
         return townId(TownyForge.view().townOf(UUID.fromString(person)));
+    }
+
+    net.minecraft.server.level.ServerPlayer guildPlayer(UUID player) {
+        return server.m_6846_().m_11259_(player);
     }
 
     String playerName(String person) {
