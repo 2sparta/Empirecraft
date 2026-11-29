@@ -1,0 +1,38 @@
+name: Package client-debug localization
+on:
+  push:
+    branches: [codex/review-books-and-tooltips]
+    paths: [.github/workflows/stage-reviewed-localization.yml]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            mods
+            server/mods
+            server/config/admanticheat/idfile
+            server-cleanup
+            pack-fixes
+            translations
+            ship-cannons
+            validation
+      - name: Scan the installed mods and embed the missing Russian strings
+        run: |
+          python3 translations/scan.py > /tmp/localization-scan.json
+          python3 translations/build.py
+          python3 .github/reviewed-localization-input.py
+          python3 translations/scan.py > /tmp/localization-final-scan.json
+          git diff --check
+          git add -u
+          git add translations/pack/assets/empirecraft_client_debug/lang/ru_ru.json translations/upstream/empirecraft_client_debug.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Localize client-debug recording prompts and refresh the installed language audit'
+          git push origin "HEAD:refs/heads/codex/review-books-and-tooltips"

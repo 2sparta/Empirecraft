@@ -1,0 +1,12 @@
+{
+  "empirecraft_client_debug.enabled": "Отладка",
+  "empirecraft_client_debug.hint": "Запись длится до 5 минут. Снимите галочку, чтобы сохранить отчёт раньше. Файлы сохраняются в %s.",
+  "empirecraft_client_debug.status.error": "Не удалось сохранить отчёт. Подробности в logs/latest.log.",
+  "empirecraft_client_debug.status.idle": "Запись выключена.",
+  "empirecraft_client_debug.status.recording": "Идёт запись. Вернитесь в игру и повторите действия, при которых падает FPS.",
+  "empirecraft_client_debug.status.recording_metrics": "Идёт запись метрик. Java Flight Recorder недоступен.",
+  "empirecraft_client_debug.status.saved": "Отчёт сохранён в %s.",
+  "empirecraft_client_debug.status.saved_metrics": "Метрики сохранены в %s. Запись JFR недоступна.",
+  "empirecraft_client_debug.status.saving": "Сохранение отчёта…",
+  "empirecraft_client_debug.title": "Отладка"
+}
