@@ -12,7 +12,26 @@ from build_recruits_compat import BASE_JAR, DESCRIPTOR, HERE, RELEASE_NAME, buil
 
 ROOT = HERE.parent
 LIBRARIES = Path(os.environ.get('EMPIRECRAFT_SERVER_LIBRARIES', ROOT / 'server/libraries'))
-FORGE_VERSION = '1.20.1-47.4.23'
+def launch_libraries():
+    args = list((LIBRARIES / "net/minecraftforge/forge").glob("*/unix_args.txt"))
+    assert len(args) == 1, f"Expected one Forge server launch profile under {LIBRARIES}"
+    arguments = args[0].read_text().splitlines()
+    prefix = "-DlegacyClassPath="
+    legacy = next(line.removeprefix(prefix) for line in arguments if line.startswith(prefix))
+    classpath = []
+    for entry in legacy.split(":"):
+        assert entry.startswith("libraries/"), f"Unexpected Forge library path {entry}"
+        jar = LIBRARIES / entry.removeprefix("libraries/")
+        if not jar.is_file():
+            raise FileNotFoundError(jar)
+        classpath.append(str(jar))
+    versions = [next(line.split()[1] for line in arguments if line.startswith(f"--fml.{key} "))
+                for key in ("forgeVersion", "mcVersion", "mcpVersion", "forgeGroup")]
+    profile = args[0].parent
+    forge = profile / f"forge-{profile.name}-universal.jar"
+    if not forge.is_file():
+        raise FileNotFoundError(forge)
+    return forge, os.pathsep.join(classpath), versions
 
 
 def main():
@@ -22,21 +41,12 @@ def main():
     assert len(bridges) == 1, 'Expected one installed bridge'
     bridge = bridges[0]
     journeymap = ROOT / 'mods/journeymap-forge-1.20.1-6.0.7.jar'
-    forge = LIBRARIES / f'net/minecraftforge/forge/{FORGE_VERSION}/forge-{FORGE_VERSION}-universal.jar'
+    forge, classpath, versions = launch_libraries()
     assert client.read_bytes() == server.read_bytes()
     with ZipFile(BASE_JAR) as original, ZipFile(client) as updated:
         assert original.namelist() == updated.namelist()
         assert [name for name in original.namelist() if original.read(name) != updated.read(name)] == [DESCRIPTOR]
 
-    groups = (
-        'com/electronwill/night-config', 'com/google/code/gson', 'com/google/guava', 'com/mojang/logging',
-        'cpw/mods/modlauncher', 'cpw/mods/securejarhandler', 'net/minecraftforge/accesstransformers',
-        'net/minecraftforge/fmlloader', 'net/minecraftforge/forgespi', 'net/minecraftforge/mergetool',
-        'net/minecraftforge/unsafe', 'org/apache/commons/commons-lang3', 'org/apache/logging/log4j/*/2.20.0',
-        'org/apache/maven/maven-artifact', 'org/ow2/asm/*/9.7', 'org/slf4j/slf4j-api/2.0.6', 'org/spongepowered/mixin',
-    )
-    libraries = sorted(jar for group in groups for directory in LIBRARIES.glob(group) for jar in directory.rglob('*.jar'))
-    classpath = os.pathsep.join(map(str, libraries))
     java = Path(os.environ['JAVA_HOME']) / 'bin/java' if 'JAVA_HOME' in os.environ else 'java'
     with TemporaryDirectory(prefix='recruits-compat-') as temp:
         work = Path(temp)
@@ -44,10 +54,11 @@ def main():
         build(rebuilt)
         assert rebuilt.read_bytes() == client.read_bytes()
         # Only the Minecraft identity is needed for dependency sorting. All mod descriptors are shipped JARs.
-        minecraft = work / 'minecraft-1.20.1.jar'
+        minecraft_version = versions[1]
+        minecraft = work / f'minecraft-{minecraft_version}.jar'
         with ZipFile(minecraft, 'w') as fixture:
             fixture.writestr(DESCRIPTOR, 'modLoader="minecraft"\nloaderVersion="[1,)"\nlicense="All Rights Reserved"\n'
-                             '[[mods]]\nmodId="minecraft"\nversion="1.20.1"\n')
+                             f'[[mods]]\nmodId="minecraft"\nversion="{minecraft_version}"\n')
         with ZipFile(journeymap) as archive:
             common_networking = work / 'common-networking-forge-1.0.6-1.20.1.jar'
             common_networking.write_bytes(archive.read(f'META-INF/jarjar/{common_networking.name}'))
@@ -64,7 +75,7 @@ def main():
             ('CLIENT', 'accept', client),
             ('DEDICATED_SERVER', 'accept', server),
         ):
-            subprocess.run([*command, side, expected, minecraft, forge, journeymap, common_networking, bridge, recruits],
+            subprocess.run([*command, side, expected, *versions, minecraft, forge, journeymap, common_networking, bridge, recruits],
                            check=True)
 
 

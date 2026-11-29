@@ -80,18 +80,7 @@ jobs:
             /mods/empirecraft-towny-journeymap-*.jar
             /mods/journeymap-forge-*.jar
             /server/mods/recruits-*.jar
-            /server/libraries/com/electronwill/night-config/
-            /server/libraries/com/google/code/gson/
-            /server/libraries/com/google/guava/
-            /server/libraries/com/mojang/logging/
-            /server/libraries/cpw/mods/
-            /server/libraries/net/minecraftforge/
-            /server/libraries/org/apache/commons/commons-lang3/
-            /server/libraries/org/apache/logging/log4j/
-            /server/libraries/org/apache/maven/maven-artifact/
-            /server/libraries/org/ow2/asm/
-            /server/libraries/org/slf4j/slf4j-api/
-            /server/libraries/org/spongepowered/mixin/
+            /server/libraries/
       - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
         with:
           distribution: temurin
