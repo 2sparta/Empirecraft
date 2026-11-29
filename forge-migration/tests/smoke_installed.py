@@ -15,6 +15,8 @@ MODS = (
     "empirecraft-world-rules-1.0.4.jar",
     "combatlog-2.8.4-forge+1.20.1.jar",
     "empirecraft-no-end-1.0.2.jar",
+    "valkyrienskies-120-2.4.11-empirecraft.1.jar",
+    "kotlinforforge-4.12.0-all (1).jar",
 )
 
 
