@@ -123,10 +123,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.2: chunk palette serialization, safe Ponder/JEI and Bukkit mount getters. Exact native and bytecode checks: pack-fixes/audit/runtime-release.json.",
-      "sha256": "f1bb871b7a51b7d15b6aa8a7636ec4a10c15363a3a8643fcd71d04729d60d3ec",
-      "sha512": "1eed0e19be3845967fe846d999e6047f4dcbf714e819f841653e3132c258914b4b8aa9605fba8464560dc214b865068281441e8d338e92887ae21db604fd1980",
-      "size": 1866428,
-      "git_sha": "01e207e434f5886972ce21c0ff44473628b870e7",
+      "sha256": "402757ac7bf28635034cc4b9b7f939ab1d99ae5934ea8ed4dc4481516885422e",
+      "sha512": "167a9890b68bac762e148e3ba36d513f2b30808db7e35fc56b57443c0cbadd31a57d8ad50781f738d13359365497dba677187df3f0fa4de14993ac2a5de84a77",
+      "size": 1870469,
+      "git_sha": "8740256b897b7a952f72197cda47e2fa51c6d5ea",
       "artifact": "mods/empirecraft-pack-fixes-1.0.3.jar"
     },
     {

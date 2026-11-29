@@ -985,7 +985,7 @@
       "ru_ru": {
         "covered": 1371,
         "missing": 0,
-        "overlay_keys": 2
+        "overlay_keys": 75
       },
       "uk_ua": {
         "covered": 1371,
@@ -1027,7 +1027,7 @@
       "ru_ru": {
         "covered": 1517,
         "missing": 0,
-        "overlay_keys": 1149
+        "overlay_keys": 1272
       },
       "uk_ua": {
         "covered": 1517,
@@ -1920,7 +1920,7 @@
   ],
   "namespaces_with_english": 136,
   "overlay_keys": {
-    "ru_ru": 23579,
+    "ru_ru": 23775,
     "uk_ua": 32070
   },
   "pack_format": 15,
