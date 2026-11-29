@@ -1,16 +1,20 @@
 {
-  "name": "Окрашивание ткани",
-  "icon": "weaversparadise:dyeing_barrel",
   "category": "weaversparadise:dyemaking",
-  "sortnum": 2,
+  "icon": "weaversparadise:dyeing_barrel_block",
+  "name": "Покраска",
   "pages": [
     {
-      "type": "patchouli:crafting",
-      "recipe": "weaversparadise:misc/dyeing_barrel_recipe"
+      "recipe": "weaversparadise:dyeing_barrel_recipe",
+      "text": "Покраска предметов не так проста на первый взгляд, для того чтобы начать ей заниматся вам нужна Покрасочная Бочка. Некоторые предметы можно покрасить только одним Бутилированным Красителем, тогда как другие предметы с несколькими частями, двумя. Трафареты позволяют использовать 2 Бутилированных Красителя на одной стороне/предмете.",
+      "title": "Покраска",
+      "type": "patchouli:crafting"
     },
     {
-      "type": "patchouli:text",
-      "text": "Используй красильную бочку, чтобы нанести краситель на одежду или плащ. Выбери часть изделия и забери готовую вещь."
+      "item": "weaversparadise:base_stencil,weaversparadise:half_stencil,weaversparadise:checkers_stencil,weaversparadise:checkers_small_stencil,weaversparadise:lines_vertical_stencil,weaversparadise:lines_small_stencil,weaversparadise:lines_big_stencil,weaversparadise:cross_stencil,weaversparadise:paws_stencil,weaversparadise:star_stencil,weaversparadise:dirt_stencil,weaversparadise:flower_stencil",
+      "text": "Трафареты позволяют кастомизировать вашу одежду ещё больше! Чтобы их создать вам нужно положить основу для трафарета в Камнерез",
+      "title": "Трафареты",
+      "type": "patchouli:spotlight"
     }
-  ]
+  ],
+  "sortnum": 2
 }

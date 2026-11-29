@@ -1,26 +1,156 @@
 {
-  "name": "Кольори й геральдика",
-  "icon": "weaversparadise:dye_template_crimson_cross",
   "category": "weaversparadise:dyemaking",
-  "sortnum": 1,
+  "icon": "weaversparadise:dye_core",
+  "name": "Типи барвників",
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Небілений льон$(br)Ковальська чорнота$(br)Горіховий коричневий$(br)Золота вохра$(br)Мареновий червоний",
-      "title": "Однотонні барвники"
+      "text": "Набридло користуватися лише кольорами? Тоді типи барвників саме те, що потрібно! Більшість із них повністю змінюють відображення предмета, змінюючи рендеринг, і цей запис пояснить більшість із них.$(br2)Деякі типи барвників використовують $(l:weaversparadise:dyemaking/learning_the_basics#double_dye)вторинні кольори$()",
+      "type": "patchouli:text"
     },
     {
-      "type": "patchouli:text",
-      "text": "Кермесовий багрянець$(br)Вайдовий синій$(br)Шавлієвий зелений$(br)Вересовий пурпур$(br)Випалена глина"
+      "item": "weaversparadise:dye_core",
+      "text": "Звичайне відображення, використовує лише один колір. Найпростіший варіант, нічого не потребує.",
+      "title": "Звичайний",
+      "type": "patchouli:spotlight"
     },
     {
-      "type": "patchouli:text",
-      "text": "Багряний хрест$(br)Золотий косий хрест$(br)Монастирська шахівниця$(br)Портові смуги$(br)Цехові ромби",
-      "title": "Гербові візерунки"
+      "item": "weaversparadise:flag_agender,weaversparadise:flag_aroace,weaversparadise:flag_aromantic,weaversparadise:flag_asexual,weaversparadise:flag_bisexual,weaversparadise:flag_demiboy,weaversparadise:flag_demigender,weaversparadise:flag_demigirl,weaversparadise:flag_gay,weaversparadise:flag_genderfluid,weaversparadise:flag_genderqueer,weaversparadise:flag_intersex,weaversparadise:flag_lesbian,weaversparadise:flag_nonbinary,weaversparadise:flag_pansexual,weaversparadise:flag_pride,weaversparadise:flag_trans",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує маску прайд-прапора поверх стандартної текстури.",
+      "title": "Прайд",
+      "type": "patchouli:spotlight"
     },
     {
-      "type": "patchouli:text",
-      "text": "Лісові шеврони$(br)Чотиридільний герб$(br)Річкова перев'язь$(br)Мідна плетінка$(br)Кайма паломника"
+      "item": "minecraft:redstone",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Має силу 0-15, яка визначає його колір (#640000-#FF0000). Не може використовувати вибрані кольори, може бути лише червоним.",
+      "title": "Редстоун",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Барвник, що використовує вибраний колір, але завжди має максимальну кількість світла, тому світиться в темряві.",
+      "title": "Світлокамінь",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:redstone_lamp",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Працює подібно до світлокаменю, але його силу можна налаштовувати редстоуном. Створюється або нанесенням світлокаменю на редстоунове ядро барвника, або нанесенням редстоуну на світлокам’яне ядро барвника.",
+      "title": "Лампа",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:sculk",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Пульсує, коли поруч із гравцем спрацьовують звуки.",
+      "title": "Скалк",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Працює так само, як скалк.",
+      "title": "Кольоровий скалк",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:rotten_flesh",
+      "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори, щоб показати, наскільки гравець голодний, інтерполюючи від першого кольору до другого.",
+      "title": "Голод",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice",
+      "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори, щоб показати, скільки здоров’я має істота, інтерполюючи від першого кольору до другого.",
+      "title": "Здоров’я",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:sunflower",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Інтерполює кольори, щоб показати час доби.",
+      "title": "Час доби",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:clock",
+      "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Інтерполює кольори, щоб показати час доби.",
+      "title": "Кольоровий час доби",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "weaversparadise:chromatic_bloom_fruit",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Зсуває кольори з часом, створюючи RGB-ефект.",
+      "title": "Веселка",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:moss_block",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Використовує кольори листя.",
+      "title": "Біом",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:ender_eye",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Відображається так само, як портал в Енд.",
+      "title": "Ендер",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:sugar",
+      "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Інтерполює перший колір у другий залежно від швидкості.",
+      "title": "Швидкість",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:phantom_membrane",
+      "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Інтерполює перший колір у другий залежно від відстані до бедроку.",
+      "title": "Висота (бедрок)",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Інтерполює перший колір у другий залежно від відстані до рівня моря (зазвичай y:63).",
+      "title": "Висота (море)",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:air",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Нічого не відображає.",
+      "title": "Невидимий",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:powder_snow_bucket",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Відображається як статичний шум.",
+      "title": "Статика",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує вибрані кольори. Рендерер зміщує пікселі за допомогою шуму Вороного.",
+      "title": "Кристал",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:barrier",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує вибрані кольори. Застосовує негатив після освітлення.",
+      "title": "Негатив",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:barrier",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує вибрані кольори. Застосовує негатив до освітлення.",
+      "title": "Справжній негатив",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:dragon_breath",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Відображає фіолетову туманність.",
+      "title": "Туманність",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "weaversparadise:chromatic_dust",
+      "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує вибрані кольори. Визначає зсув відтінку за кутом і позицією камери.",
+      "title": "Поліхроматичний",
+      "type": "patchouli:spotlight"
     }
-  ]
+  ],
+  "sortnum": 3
 }

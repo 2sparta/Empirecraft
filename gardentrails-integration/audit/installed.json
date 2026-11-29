@@ -1,0 +1,21 @@
+{
+  "mod": "gardentrails",
+  "upstream": "gardentrails-forge-1.20.1-0.1.14.jar",
+  "upstream_sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849",
+  "mod_version": "0.1.14",
+  "size": 855451,
+  "sides": ["client", "server"],
+  "git_sha": "45dc85102aecbf3b7da5f9c59b586b0f2546b86c",
+  "installed_files": [
+    "mods/gardentrails-forge-1.20.1-0.1.14.jar",
+    "mods/gardentrails-forge-1.20.1-0.1.14.jar.sha256",
+    "server/mods/gardentrails-forge-1.20.1-0.1.14.jar",
+    "server/mods/gardentrails-forge-1.20.1-0.1.14.jar.sha256"
+  ],
+  "runtime_changes": [
+    "removed data/gardentrails/recipes/silk.json (fixed three-cocoon recipe)",
+    "removed data/gardentrails/recipes/silk_worm_eggs.json (cocoon-to-eggs shortcut)",
+    "added cocoon reel length, cauldron boiling and mulberry hatching in KubeJS"
+  ],
+  "notes": "The jar itself is the unmodified upstream 0.1.14 build; every gameplay change is applied by KubeJS at load time so client and server stay byte-identical."
+}

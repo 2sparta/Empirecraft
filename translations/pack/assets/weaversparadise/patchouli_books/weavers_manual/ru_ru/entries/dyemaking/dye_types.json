@@ -1,26 +1,156 @@
 {
-  "name": "Цвета и геральдика",
-  "icon": "weaversparadise:dye_template_crimson_cross",
   "category": "weaversparadise:dyemaking",
-  "sortnum": 1,
+  "icon": "weaversparadise:dye_core",
+  "name": "Типы Красителей",
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Небелёный лён$(br)Кузнечная чернь$(br)Ореховый коричневый$(br)Золотая охра$(br)Мареновый красный",
-      "title": "Однотонные красители"
+      "text": "Устали от обычных цветов? Тогда Типы Красителей как раз то, что нужно! Большинство из них полностью меняют отображение предмета, изменяя рендеринг, и эта запись объяснит большую часть типов.$(br2)Некоторые Типы Красителей используют $(l:weaversparadise:dyemaking/learning_the_basics#double_dye)вторичные цвета$()",
+      "type": "patchouli:text"
     },
     {
-      "type": "patchouli:text",
-      "text": "Кермесовый багрянец$(br)Вайдовый синий$(br)Шалфейный зелёный$(br)Вересовый пурпур$(br)Обожжённая глина"
+      "item": "weaversparadise:dye_core",
+      "text": "Стандартный рендеринг, использует только один цвет.",
+      "title": "Стандартный",
+      "type": "patchouli:spotlight"
     },
     {
-      "type": "patchouli:text",
-      "text": "Багряный крест$(br)Золотой косой крест$(br)Монастырская шахматка$(br)Портовые полосы$(br)Цеховые ромбы",
-      "title": "Гербовые узоры"
+      "item": "weaversparadise:flag_agender,weaversparadise:flag_aroace,weaversparadise:flag_aromantic,weaversparadise:flag_asexual,weaversparadise:flag_bisexual,weaversparadise:flag_demiboy,weaversparadise:flag_demigender,weaversparadise:flag_demigirl,weaversparadise:flag_gay,weaversparadise:flag_genderfluid,weaversparadise:flag_genderqueer,weaversparadise:flag_intersex,weaversparadise:flag_lesbian,weaversparadise:flag_nonbinary,weaversparadise:flag_pansexual,weaversparadise:flag_pride,weaversparadise:flag_trans",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует прайд флаг как маску и накладывает цвет на текстуру одежды.",
+      "title": "Гордость",
+      "type": "patchouli:spotlight"
     },
     {
-      "type": "patchouli:text",
-      "text": "Лесные шевроны$(br)Четверочастный герб$(br)Речная перевязь$(br)Медная плетёнка$(br)Кайма паломника"
+      "item": "minecraft:redstone",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Имеет силу от 0 до 15 которая обозначает его цвет (#640000-#FF0000). Не может использовать цвета, всегда красный.",
+      "title": "Редстоун",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Тип красителя который использует цвет но всегда имеет максимальный цвет, и поэтому светится в темноте.",
+      "title": "Светокамень",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:redstone_lamp",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Работает схоже с светокаменным, но его силу можно настроить используя редстоун. Создаётся либо применяя редстоун к Ядру Красителя с типом Светокамень, либо применяя светокамень к Ядру Красителя с типом Редстоун.",
+      "title": "Лампа",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:sculk",
+      "text": "$(bold)Двойной Цвет:$() Нет$(br2)Не может использовать цвета. Пульсирует когда возле игрока воспроизводится звук.",
+      "title": "Скалк",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "text": "$(bold)Двойной Цвет:$() Да$(br2)Работает схоже с типом Скалк но использует цвета.",
+      "title": "Цветной Скалк",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:rotten_flesh",
+      "text": "$(bold)Двойной Цвет:$() Да$(br2)Использует цвета чтобы показать насколько игрок голодный, используя интерполяцию от первого до второго цвета.",
+      "title": "Голод",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice",
+      "text": "$(bold)Двойной Цвет:$() Да$(br2)Использует цвета чтобы показать сколько здоровья у игрока, используя интерполяцию от первого до второго цвета.",
+      "title": "Здоровье",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:sunflower",
+      "text": "$(bold)Двойной Цвет:$() Нет$(br2)Не может использовать цвета. Использует интерполяцию между неизменными цветами чтобы показать время дня.",
+      "title": "Время Дня",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:clock",
+      "text": "$(bold)Двойной Цвет:$() Да$(br2)Использует цвета чтобы показать время дня, используя интерполяцию от первого до второго цвета.",
+      "title": "Цветное Время Дня",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "weaversparadise:chromatic_bloom_fruit",
+      "text": "$(bold)Двойной Цвет:$() Нет$(br2)Не может использовать цвета. Использует игровое время чтобы выбрать один из цветов RGB спектра.",
+      "title": "Радуга",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:moss_block",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Использует цвета листвы.",
+      "title": "Биом",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:ender_eye",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Отображается так же, как портал в Энд.",
+      "title": "Эндер",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:sugar",
+      "text": "$(bold)Двойной цвет:$() Да$(br2)Использует выбранные цвета. Интерполирует первый цвет во второй в зависимости от скорости.",
+      "title": "Скорость",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:phantom_membrane",
+      "text": "$(bold)Двойной цвет:$() Да$(br2)Использует выбранные цвета. Интерполирует первый цвет во второй в зависимости от расстояния до бедрока.",
+      "title": "Высота (бедрок)",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "text": "$(bold)Двойной цвет:$() Да$(br2)Использует выбранные цвета. Интерполирует первый цвет во второй в зависимости от расстояния до уровня моря (обычно y:63).",
+      "title": "Высота (море)",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:air",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Ничего не отображает.",
+      "title": "Невидимый",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:powder_snow_bucket",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Отображается как статический шум.",
+      "title": "Статика",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует выбранные цвета. Рендерер смещает пиксели с помощью шума Вороного.",
+      "title": "Кристалл",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:barrier",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует выбранные цвета. Применяет негатив после освещения.",
+      "title": "Негатив",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:barrier",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует выбранные цвета. Применяет негатив до освещения.",
+      "title": "Истинный негатив",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:dragon_breath",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Отображает фиолетовую туманность.",
+      "title": "Туманность",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "weaversparadise:chromatic_dust",
+      "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует выбранные цвета. Определяет сдвиг оттенка по углу и позиции камеры.",
+      "title": "Полихроматический",
+      "type": "patchouli:spotlight"
     }
-  ]
+  ],
+  "sortnum": 3
 }

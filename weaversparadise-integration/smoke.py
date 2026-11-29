@@ -33,7 +33,8 @@ def main():
             "generate-structures=false\nview-distance=2\nsimulation-distance=2\nlevel-type=minecraft:flat\n"
             'generator-settings={"layers":[{"block":"minecraft:stone","height":64}],"biome":"minecraft:plains"}\n'
         )
-        for pattern in ("weaversparadise-*-empirecraft.2.jar", "curios-forge-*.jar", "vortylib-forge-*.jar", "Patchouli-*-FORGE.jar"):
+        for pattern in ("weaversparadise-*-empirecraft.2.jar", "curios-forge-*.jar", "vortylib-forge-*.jar", "Patchouli-*-FORGE.jar",
+                        "gardentrails-forge-*.jar"):
             file = next((REPO / "server/mods").glob(pattern))
             (mods / file.name).symlink_to(file)
         with zipfile.ZipFile(REPO / "pack-fixes/inputs/Empirecraft-Translations-uk-ru-1.2.0.zip") as archive:

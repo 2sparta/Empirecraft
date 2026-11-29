@@ -1,7 +1,7 @@
 {
   "upstream": "weaversparadise_1.6.4.1.jar",
   "upstream_sha256": "1bea59f00fa1628db2184e3f5aa10c34861bcea2c3a9bd5029d1a2c3727b62ed",
-  "mod_version": "1.6.4.1-empirecraft.2",
+  "mod_version": "1.6.4.1",
   "removed_items": {
     "chromatic_bloom_fruit": "fantasy plant",
     "chromatic_dust": "fantasy reagent",
@@ -33,7 +33,6 @@
     "jeans_spool": "jeans are 19th-century workwear",
     "overalls": "dungarees are 19th-century workwear",
     "pants_jeans": "jeans are 19th-century workwear",
-    "spinning_jenny": "industrial-revolution machine, far past the medieval period",
     "starbloom_fruit": "fantasy plant",
     "t_shirt": "t-shirt is 20th-century underwear that became outerwear",
     "tank_top": "tank top is 20th-century underwear",
@@ -45,7 +44,7 @@
     "witchroot_fruit_cooked": "fantasy plant",
     "wool_hoodie": "hooded sweatshirt is 20th-century sportswear"
   },
-  "removed_recipe_count": 103,
+  "removed_recipe_count": 102,
   "removed_recipes": [
     {
       "path": "data/weaversparadise/recipes/dye_core/dye_core_agender_recipe.json",
@@ -636,13 +635,6 @@
       "reason": "modern pride flag"
     },
     {
-      "path": "data/weaversparadise/recipes/misc/spinning_jenny_recipe.json",
-      "produces": [
-        "spinning_jenny"
-      ],
-      "reason": "industrial-revolution machine, far past the medieval period"
-    },
-    {
       "path": "data/weaversparadise/recipes/misc/spool_jeans_recipe.json",
       "produces": [
         "jeans_spool"
@@ -769,11 +761,24 @@
       "reason": "jeans are 19th-century workwear"
     }
   ],
-  "removed_block_loot": 2,
+  "removed_block_loot": 1,
   "removed_loot_modifiers": [
     "data/weaversparadise/loot_modifiers/armor_lootbox_modifier.json"
   ],
-  "kept_recipe_count": 135,
+  "retuned_recipes": [
+    {
+      "path": "data/weaversparadise/recipes/misc/spool_silk_recipe.json",
+      "field": "input",
+      "from": {
+        "item": "minecraft:string"
+      },
+      "to": {
+        "item": "gardentrails:silk"
+      },
+      "reason": "silk spools must be spun from boiled silkworm silk, not spider string"
+    }
+  ],
+  "kept_recipe_count": 136,
   "kept_plushies": [
     "player_plushie",
     "player_plushie_rename_token"

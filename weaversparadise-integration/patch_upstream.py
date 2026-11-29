@@ -34,7 +34,6 @@ MODERN = {
     "thigh_highs_cotton": "modern hosiery",
     "thigh_highs_silk": "modern hosiery",
     "thigh_highs_wool": "modern hosiery",
-    "spinning_jenny": "industrial-revolution machine, far past the medieval period",
 }
 
 FANTASY = {
@@ -57,7 +56,8 @@ DYED = ["dye_core"]
 REMOVED_ITEMS = {**MODERN, **FANTASY, **{f: "modern pride flag" for f in FLAGS},
                  **{d: "modern tie-dye/pride colour core" for d in DYED}}
 
-REMOVED_BLOCK_LOOT = ["spinning_jenny", "chromatic_bloom"]
+REMOVED_BLOCK_LOOT = ["chromatic_bloom"]
+SPOOL_SILK_RECIPE = "data/weaversparadise/recipes/misc/spool_silk_recipe.json"
 REMOVED_LOOT_MODIFIERS = ["armor_lootbox_modifier"]
 
 
@@ -184,6 +184,19 @@ def main():
         assert len(data["entries"]) < before
         entries[global_list] = (json.dumps(data, indent=2) + "\n").encode()
 
+    retuned = []
+    if SPOOL_SILK_RECIPE in entries:
+        data = json.loads(entries[SPOOL_SILK_RECIPE])
+        data["input"] = {"item": "gardentrails:silk"}
+        entries[SPOOL_SILK_RECIPE] = (json.dumps(data, indent=2) + "\n").encode()
+        retuned.append({
+            "path": SPOOL_SILK_RECIPE,
+            "field": "input",
+            "from": {"item": "minecraft:string"},
+            "to": {"item": "gardentrails:silk"},
+            "reason": "silk spools must be spun from boiled silkworm silk, not spider string",
+        })
+
     dangling = sorted(kept_items & set(REMOVED_ITEMS))
     assert not dangling, ("kept recipe still produces a removed item", dangling)
 
@@ -196,6 +209,7 @@ def main():
         "removed_recipes": sorted(removed_recipes, key=lambda row: row["path"]),
         "removed_block_loot": len(removed_loot),
         "removed_loot_modifiers": removed_modifiers,
+        "retuned_recipes": retuned,
         "kept_recipe_count": len(kept_recipes),
         "kept_plushies": ["player_plushie", "player_plushie_rename_token"],
     }

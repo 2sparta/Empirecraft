@@ -28,6 +28,7 @@ jobs:
             /server/mods/curios-forge-*
             /server/mods/vortylib-*
             /server/mods/Patchouli-1.20.1-85-FORGE.jar
+            /server/mods/gardentrails-forge-1.20.1-0.1.14.jar
             /server/libraries/
             /server/config/admanticheat/idfile/admanticheat_id_list.json
             /modpack-lock.json
