@@ -201,7 +201,7 @@
     {
       "id": "empirecraft_townymap",
       "version": "1.14.1",
-      "sha256": "71deb99fa5da9981959559fe825d08bbc4fa9bb7214749a2801cc6e983ab38c6",
+      "sha256": "262366eeb3b785109284402fed18056f43105465a80b5ccfd9f0a98d763e290c",
       "filePresent": true
     },
     {
@@ -998,6 +998,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1795894002721,
-  "integrityHash": "1c8d64d4881e3d66afc6faeab504e4c55e31839a8acf8b08b4399aefd638ec7e"
+  "lastUpdated": 1795940567734,
+  "integrityHash": "02bbba14ba373ae82ae48a11e16c0962ab54ee0eada3629780237101668ea1da"
 }
