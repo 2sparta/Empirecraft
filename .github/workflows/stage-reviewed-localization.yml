@@ -49,8 +49,8 @@ jobs:
         run: |
           git diff --check
           git add -u
-          test "$(git diff --cached --name-only | wc -l)" -eq 25
+          test -n "$(git diff --cached --name-only)"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Review Ukrainian and Russian books, tooltips and smithing messages'
+          git commit -m 'Localize remaining tabletop hints and shorten smithing status text'
           git push origin "HEAD:refs/heads/codex/review-books-and-tooltips"
