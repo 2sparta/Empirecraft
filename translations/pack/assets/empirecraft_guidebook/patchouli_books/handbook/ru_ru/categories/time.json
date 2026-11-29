@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:clock",
+  "name": "Календар і жива природа",
+  "parent": "empirecraft_guidebook:world",
+  "sortnum": 2
+}

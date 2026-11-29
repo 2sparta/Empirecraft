@@ -1,0 +1,20 @@
+{
+  "category": "immersive_jewelry:metal",
+  "icon": "minecraft:gold_ingot",
+  "name": "book.immersive_jewelry.entry.metal.metals",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.metal.metals.0",
+      "type": "patchouli:text"
+    },
+    {
+      "show": "metals",
+      "type": "immersive_jewelry:metal_card"
+    },
+    {
+      "text": "book.immersive_jewelry.metal.metals.1",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 2
+}

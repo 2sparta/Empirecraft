@@ -1,0 +1,213 @@
+{
+  "category": "weaversparadise:interesting_stuff",
+  "icon": "weaversparadise:flag_pride",
+  "name": "Прайд-флаги",
+  "pages": [
+    {
+      "text": "Прайд-флаги были простой функцией, добавленной в ранних версиях для рецептов, но позже их также адаптировали для размещения в мире.",
+      "type": "patchouli:text"
+    },
+    {
+      "draw_filler": false,
+      "type": "patchouli:empty"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity",
+      "name": "Обычный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_base_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"agender\"}",
+      "name": "Агендерный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_agender_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"aroace\"}",
+      "name": "Ароэйс",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_aroace_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"aromantic\"}",
+      "name": "Аромантический",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_aromantic_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"asexual\"}",
+      "name": "Асексуальный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_asexual_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"bisexual\"}",
+      "name": "Бисексуальный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_bisexual_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"demiboy\"}",
+      "name": "Демибой",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_demiboy_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"demigender\"}",
+      "name": "Демигендерный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_demigender_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"demigirl\"}",
+      "name": "Демигёрл",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_demigirl_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"gay\"}",
+      "name": "Винцианский",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_gay_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"genderfluid\"}",
+      "name": "Гендерфлюидный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_genderfluid_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"genderqueer\"}",
+      "name": "Гендерквирный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_genderqueer_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"intersex\"}",
+      "name": "Интерсекс",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_intersex_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"lesbian\"}",
+      "name": "Лесбийский",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_lesbian_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"nonbinary\"}",
+      "name": "Небинарный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_nonbinary_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"pansexual\"}",
+      "name": "Пансексуальный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_pansexual_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"pride\"}",
+      "name": "Прайд",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_pride_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "weaversparadise:hanging_flag_entity{variant:\"trans\"}",
+      "name": "Трансгендерный",
+      "offset": -0.25,
+      "scale": "0.5",
+      "type": "patchouli:entity"
+    },
+    {
+      "recipe": "weaversparadise:flag_trans_recipe",
+      "type": "patchouli:crafting"
+    }
+  ]
+}

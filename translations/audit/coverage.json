@@ -1,12 +1,12 @@
 {
-  "english_keys": 31453,
+  "english_keys": 50234,
   "limitations": [
     "Machine translation drafts were used for missing prose; manual review focuses on gameplay terms and formatting.",
     "Original proper names, identifiers, abbreviations and credits can remain in Latin script.",
     "Hard-coded text without localization keys and text rendered inside textures is outside resource-pack coverage.",
     "Full graphical client has not been launched."
   ],
-  "localized_book_files": 310,
+  "localized_book_files": 1410,
   "minecraft": "1.20.1",
   "missing": {
     "ru_ru": 0,
@@ -25,6 +25,20 @@
         "covered": 2,
         "missing": 0,
         "overlay_keys": 2
+      }
+    },
+    {
+      "english_keys": 1076,
+      "namespace": "alexsmobs",
+      "ru_ru": {
+        "covered": 1076,
+        "missing": 0,
+        "overlay_keys": 2
+      },
+      "uk_ua": {
+        "covered": 1076,
+        "missing": 0,
+        "overlay_keys": 0
       }
     },
     {
@@ -81,6 +95,20 @@
         "covered": 15,
         "missing": 0,
         "overlay_keys": 15
+      }
+    },
+    {
+      "english_keys": 68,
+      "namespace": "axiomata",
+      "ru_ru": {
+        "covered": 68,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 68,
+        "missing": 0,
+        "overlay_keys": 68
       }
     },
     {
@@ -154,17 +182,31 @@
       }
     },
     {
-      "english_keys": 634,
+      "english_keys": 642,
       "namespace": "chatplus",
       "ru_ru": {
-        "covered": 634,
+        "covered": 642,
         "missing": 0,
         "overlay_keys": 622
       },
       "uk_ua": {
-        "covered": 634,
+        "covered": 642,
         "missing": 0,
         "overlay_keys": 622
+      }
+    },
+    {
+      "english_keys": 400,
+      "namespace": "chineseweapons",
+      "ru_ru": {
+        "covered": 400,
+        "missing": 0,
+        "overlay_keys": 44
+      },
+      "uk_ua": {
+        "covered": 400,
+        "missing": 0,
+        "overlay_keys": 317
       }
     },
     {
@@ -193,6 +235,20 @@
         "covered": 3736,
         "missing": 0,
         "overlay_keys": 4537
+      }
+    },
+    {
+      "english_keys": 24,
+      "namespace": "citadel",
+      "ru_ru": {
+        "covered": 24,
+        "missing": 0,
+        "overlay_keys": 24
+      },
+      "uk_ua": {
+        "covered": 24,
+        "missing": 0,
+        "overlay_keys": 24
       }
     },
     {
@@ -308,6 +364,20 @@
       }
     },
     {
+      "english_keys": 48,
+      "namespace": "curios",
+      "ru_ru": {
+        "covered": 48,
+        "missing": 0,
+        "overlay_keys": 2
+      },
+      "uk_ua": {
+        "covered": 48,
+        "missing": 0,
+        "overlay_keys": 2
+      }
+    },
+    {
       "english_keys": 161,
       "namespace": "darkagesarmory",
       "ru_ru": {
@@ -347,6 +417,20 @@
         "covered": 58,
         "missing": 0,
         "overlay_keys": 69
+      }
+    },
+    {
+      "english_keys": 3,
+      "namespace": "diegesis",
+      "ru_ru": {
+        "covered": 3,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 3,
+        "missing": 0,
+        "overlay_keys": 3
       }
     },
     {
@@ -448,6 +532,34 @@
       }
     },
     {
+      "english_keys": 6,
+      "namespace": "empirecraft_armor",
+      "ru_ru": {
+        "covered": 6,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 6,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 284,
+      "namespace": "empirecraft_armory",
+      "ru_ru": {
+        "covered": 284,
+        "missing": 0,
+        "overlay_keys": 284
+      },
+      "uk_ua": {
+        "covered": 284,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
       "english_keys": 17,
       "namespace": "empirecraft_calendar",
       "ru_ru": {
@@ -459,6 +571,34 @@
         "covered": 17,
         "missing": 0,
         "overlay_keys": 1
+      }
+    },
+    {
+      "english_keys": 30,
+      "namespace": "empirecraft_casting",
+      "ru_ru": {
+        "covered": 30,
+        "missing": 0,
+        "overlay_keys": 1
+      },
+      "uk_ua": {
+        "covered": 30,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 2,
+      "namespace": "empirecraft_crucible",
+      "ru_ru": {
+        "covered": 2,
+        "missing": 0,
+        "overlay_keys": 2
+      },
+      "uk_ua": {
+        "covered": 2,
+        "missing": 0,
+        "overlay_keys": 0
       }
     },
     {
@@ -476,15 +616,57 @@
       }
     },
     {
-      "english_keys": 28,
+      "english_keys": 36,
       "namespace": "empirecraft_forging",
       "ru_ru": {
-        "covered": 28,
+        "covered": 36,
         "missing": 0,
         "overlay_keys": 0
       },
       "uk_ua": {
-        "covered": 28,
+        "covered": 36,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 7,
+      "namespace": "empirecraft_interactions",
+      "ru_ru": {
+        "covered": 7,
+        "missing": 0,
+        "overlay_keys": 7
+      },
+      "uk_ua": {
+        "covered": 7,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 46,
+      "namespace": "empirecraft_menu_art",
+      "ru_ru": {
+        "covered": 46,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 46,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 8,
+      "namespace": "empirecraft_provenance",
+      "ru_ru": {
+        "covered": 8,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 8,
         "missing": 0,
         "overlay_keys": 0
       }
@@ -504,15 +686,57 @@
       }
     },
     {
-      "english_keys": 11,
+      "english_keys": 7,
+      "namespace": "empirecraft_siegeworks",
+      "ru_ru": {
+        "covered": 7,
+        "missing": 0,
+        "overlay_keys": 7
+      },
+      "uk_ua": {
+        "covered": 7,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 73,
+      "namespace": "empirecraft_tfc",
+      "ru_ru": {
+        "covered": 73,
+        "missing": 0,
+        "overlay_keys": 20
+      },
+      "uk_ua": {
+        "covered": 73,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 13,
       "namespace": "empirecraft_townymap",
       "ru_ru": {
-        "covered": 11,
+        "covered": 13,
         "missing": 0,
         "overlay_keys": 0
       },
       "uk_ua": {
-        "covered": 11,
+        "covered": 13,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 5,
+      "namespace": "empirecraft_workshop",
+      "ru_ru": {
+        "covered": 5,
+        "missing": 0,
+        "overlay_keys": 5
+      },
+      "uk_ua": {
+        "covered": 5,
         "missing": 0,
         "overlay_keys": 0
       }
@@ -588,17 +812,17 @@
       }
     },
     {
-      "english_keys": 318,
+      "english_keys": 425,
       "namespace": "farmersdelight",
       "ru_ru": {
-        "covered": 318,
+        "covered": 425,
         "missing": 0,
-        "overlay_keys": 6
+        "overlay_keys": 136
       },
       "uk_ua": {
-        "covered": 318,
+        "covered": 425,
         "missing": 0,
-        "overlay_keys": 44
+        "overlay_keys": 247
       }
     },
     {
@@ -686,6 +910,20 @@
       }
     },
     {
+      "english_keys": 83,
+      "namespace": "hamzabus_ottoman_mod",
+      "ru_ru": {
+        "covered": 83,
+        "missing": 0,
+        "overlay_keys": 83
+      },
+      "uk_ua": {
+        "covered": 83,
+        "missing": 0,
+        "overlay_keys": 8
+      }
+    },
+    {
       "english_keys": 392,
       "namespace": "handcrafted",
       "ru_ru": {
@@ -697,6 +935,20 @@
         "covered": 392,
         "missing": 0,
         "overlay_keys": 152
+      }
+    },
+    {
+      "english_keys": 26,
+      "namespace": "handson_delight",
+      "ru_ru": {
+        "covered": 26,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 26,
+        "missing": 0,
+        "overlay_keys": 26
       }
     },
     {
@@ -728,6 +980,20 @@
       }
     },
     {
+      "english_keys": 1371,
+      "namespace": "immersive_jewelry",
+      "ru_ru": {
+        "covered": 1371,
+        "missing": 0,
+        "overlay_keys": 2
+      },
+      "uk_ua": {
+        "covered": 1371,
+        "missing": 0,
+        "overlay_keys": 1369
+      }
+    },
+    {
       "english_keys": 35,
       "namespace": "immersive_melodies",
       "ru_ru": {
@@ -753,6 +1019,34 @@
         "covered": 79,
         "missing": 0,
         "overlay_keys": 5
+      }
+    },
+    {
+      "english_keys": 1517,
+      "namespace": "immersive_smithing",
+      "ru_ru": {
+        "covered": 1517,
+        "missing": 0,
+        "overlay_keys": 1149
+      },
+      "uk_ua": {
+        "covered": 1517,
+        "missing": 0,
+        "overlay_keys": 1517
+      }
+    },
+    {
+      "english_keys": 486,
+      "namespace": "immersive_tanning",
+      "ru_ru": {
+        "covered": 486,
+        "missing": 0,
+        "overlay_keys": 276
+      },
+      "uk_ua": {
+        "covered": 486,
+        "missing": 0,
+        "overlay_keys": 486
       }
     },
     {
@@ -795,6 +1089,34 @@
         "covered": 1398,
         "missing": 0,
         "overlay_keys": 32
+      }
+    },
+    {
+      "english_keys": 68,
+      "namespace": "knockedback",
+      "ru_ru": {
+        "covered": 68,
+        "missing": 0,
+        "overlay_keys": 68
+      },
+      "uk_ua": {
+        "covered": 68,
+        "missing": 0,
+        "overlay_keys": 66
+      }
+    },
+    {
+      "english_keys": 132,
+      "namespace": "legendarysurvivaloverhaul",
+      "ru_ru": {
+        "covered": 132,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 132,
+        "missing": 0,
+        "overlay_keys": 0
       }
     },
     {
@@ -854,15 +1176,29 @@
       }
     },
     {
-      "english_keys": 41,
+      "english_keys": 3155,
+      "namespace": "mctabletop",
+      "ru_ru": {
+        "covered": 3155,
+        "missing": 0,
+        "overlay_keys": 3155
+      },
+      "uk_ua": {
+        "covered": 3155,
+        "missing": 0,
+        "overlay_keys": 3155
+      }
+    },
+    {
+      "english_keys": 36,
       "namespace": "medieval_boomsticks",
       "ru_ru": {
-        "covered": 41,
+        "covered": 36,
         "missing": 0,
         "overlay_keys": 41
       },
       "uk_ua": {
-        "covered": 41,
+        "covered": 36,
         "missing": 0,
         "overlay_keys": 41
       }
@@ -910,6 +1246,20 @@
       }
     },
     {
+      "english_keys": 21,
+      "namespace": "minecraft",
+      "ru_ru": {
+        "covered": 21,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 21,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
       "english_keys": 155,
       "namespace": "modernfix",
       "ru_ru": {
@@ -943,7 +1293,7 @@
       "ru_ru": {
         "covered": 40,
         "missing": 0,
-        "overlay_keys": 2
+        "overlay_keys": 40
       },
       "uk_ua": {
         "covered": 40,
@@ -1120,17 +1470,17 @@
       }
     },
     {
-      "english_keys": 573,
+      "english_keys": 640,
       "namespace": "recruits",
       "ru_ru": {
-        "covered": 573,
+        "covered": 640,
         "missing": 0,
-        "overlay_keys": 29
+        "overlay_keys": 32
       },
       "uk_ua": {
-        "covered": 573,
+        "covered": 640,
         "missing": 0,
-        "overlay_keys": 573
+        "overlay_keys": 640
       }
     },
     {
@@ -1187,6 +1537,20 @@
         "covered": 34,
         "missing": 0,
         "overlay_keys": 34
+      }
+    },
+    {
+      "english_keys": 683,
+      "namespace": "siegeworks",
+      "ru_ru": {
+        "covered": 683,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 683,
+        "missing": 0,
+        "overlay_keys": 683
       }
     },
     {
@@ -1344,6 +1708,48 @@
       }
     },
     {
+      "english_keys": 8484,
+      "namespace": "tfc",
+      "ru_ru": {
+        "covered": 8484,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 8484,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 6,
+      "namespace": "tfc_muskets",
+      "ru_ru": {
+        "covered": 6,
+        "missing": 0,
+        "overlay_keys": 6
+      },
+      "uk_ua": {
+        "covered": 6,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 90,
+      "namespace": "thirtyyearswar",
+      "ru_ru": {
+        "covered": 90,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 90,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
       "english_keys": 152,
       "namespace": "timber_joinery",
       "ru_ru": {
@@ -1414,15 +1820,15 @@
       }
     },
     {
-      "english_keys": 11,
+      "english_keys": 38,
       "namespace": "trmt",
       "ru_ru": {
-        "covered": 11,
+        "covered": 38,
         "missing": 0,
-        "overlay_keys": 0
+        "overlay_keys": 38
       },
       "uk_ua": {
-        "covered": 11,
+        "covered": 38,
         "missing": 0,
         "overlay_keys": 11
       }
@@ -1484,6 +1890,20 @@
       }
     },
     {
+      "english_keys": 358,
+      "namespace": "weaversparadise",
+      "ru_ru": {
+        "covered": 358,
+        "missing": 0,
+        "overlay_keys": 0
+      },
+      "uk_ua": {
+        "covered": 358,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
       "english_keys": 528,
       "namespace": "wonderoussea",
       "ru_ru": {
@@ -1498,11 +1918,11 @@
       }
     }
   ],
-  "namespaces_with_english": 106,
+  "namespaces_with_english": 136,
   "overlay_keys": {
-    "ru_ru": 18233,
-    "uk_ua": 24076
+    "ru_ru": 23579,
+    "uk_ua": 32070
   },
   "pack_format": 15,
-  "unique_jars_including_nested": 231
+  "unique_jars_including_nested": 249
 }

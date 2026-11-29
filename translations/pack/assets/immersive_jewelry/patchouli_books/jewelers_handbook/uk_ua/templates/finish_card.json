@@ -1,0 +1,11 @@
+{
+  "components": [
+    {
+      "class": "com.otectus.immersivejewelry.client.guide.FinishCard",
+      "finish": "#finish",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

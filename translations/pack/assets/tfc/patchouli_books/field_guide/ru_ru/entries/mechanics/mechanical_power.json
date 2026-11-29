@@ -1,0 +1,42 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Механічна енергія Create",
+  "pages": [
+    {
+      "anchor": "windmill",
+      "text": "Механічна енергія Create$(br2)Водяні колеса й дубльовані механізми TFC не є джерелом обертання у збірці. Використовуй Create. Жорно TFC інтегроване з валами Create; схема з’єднання описана в Довіднику",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "Эмпайркрафт.",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "anchor": "water_wheel",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "axle",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "gearbox",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "quern",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "trip_hammer",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true
+}

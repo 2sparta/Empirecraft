@@ -1,0 +1,169 @@
+{
+  "category": "immersive_smithing:help",
+  "icon": "minecraft:ender_eye",
+  "name": "book.immersive_smithing.entry.demonstrations",
+  "pages": [
+    {
+      "text": "book.immersive_smithing.help.demonstrations.0.text",
+      "title": "book.immersive_smithing.help.demonstrations.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "first_workshop",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "first_sword",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "forge_targets",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "fuel_and_ignition",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "materials_and_units",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "plan_commit_cancel",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "even_heat",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "overheat_and_scale",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "draw_and_transport",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "anvil_basics",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "turn_and_reheat",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "marks_and_recovery",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "quench",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "quench_interruptions",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "fitting",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "grindstone",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "quality_and_mark",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "recycle_and_cast",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "tool_tiers",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "work_views_and_controls",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "shared_workshop",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "interrupted_work",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "automation_boundaries",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "recipe_routes",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "netherite",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "epic_knights_upgrades",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 2
+}

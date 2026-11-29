@@ -1,0 +1,102 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Тваринництво DragN’s",
+  "pages": [
+    {
+      "anchor": "mammals",
+      "text": "Тваринництво DragN’s$(br2)Основні свійські тварини належать DragN’s Livestock Overhaul. До них адаптовано поведінку, розмноження та сумісні механіки TFC; не шукай для цього ванільні моделі корів",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "чи курей.",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "anchor": "wooly_animals",
+      "text": "Рідний довідник DragN’s описує його види й інструменти. Довідник Empirecraft пояснює спільні правила саме збірки.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "dairy_animals",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "oviparous_animals",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "horses",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "pig",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "cow",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "goat",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "yak",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "alpaca",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "sheep",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "musk_ox",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "chicken",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "duck",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "quail",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "donkey",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "mule",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "horse",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true
+}

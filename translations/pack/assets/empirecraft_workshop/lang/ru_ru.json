@@ -1,0 +1,7 @@
+{
+  "workshop.casting.collect": "Собрать готовую партию",
+  "workshop.casting.diameter": "Диаметр: 5 490 мм, кратное 5",
+  "workshop.casting.need_fuel": "Металл и достаточное количество топлива для печи требуются в инвентаре. Диаметр должен быть 5 490 мм, кратный 5.",
+  "workshop.casting.progress": "Melting: %s%%",
+  "workshop.casting.start": "Расплав топливо в инвентаре"
+}

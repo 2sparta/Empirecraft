@@ -1,0 +1,26 @@
+{
+  "category": "immersive_jewelry:wheel",
+  "icon": "immersive_jewelry:lapidary_wheel",
+  "name": "handbook.immersive_jewelry.wheel.title",
+  "pages": [
+    {
+      "text": "handbook.immersive_jewelry.wheel.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.wheel.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.wheel.2",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:wheel/wheel",
+      "lesson": "round_cut",
+      "text": "book.immersive_jewelry.wheel.wheel.watch.0",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 0
+}

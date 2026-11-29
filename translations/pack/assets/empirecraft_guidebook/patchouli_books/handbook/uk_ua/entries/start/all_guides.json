@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:start",
+  "icon": "patchouli:guide_book",
+  "name": "Відновити всі довідники",
+  "pages": [
+    {
+      "text": "Відновити всі довідники$(br2)Команда /guides видає Довідник Empirecraft, польовий посібник TFC, нотатки Chinese Weapons, довідник тваринництва DragN’s, довідник Starcatcher та посібник Siegeworks.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Потрібно шість вільних слотів. Повторна видача доступна через 24 реальні години; перезапуск сервера не скидає цей строк.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Для рецептів саме цієї збірки дивись JEI. У Довіднику Empirecraft описані узгоджені механіки, а змінені розділи TFC пояснюють, які системи замінено. Незмінені технічні можливості модів також описані у їхніх рідних посібниках.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 7
+}

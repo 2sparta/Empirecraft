@@ -1,0 +1,23 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "ecologics:prickly_pear": 0
+  },
+  "icon": "ecologics:prickly_pear",
+  "name": "Опунція",
+  "pages": [
+    {
+      "text": "Опунція$(br2)Шукай плоди опунції у спекотній місцевості. Для посадки підготуй піщану ділянку.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — пісок, супісок. Допустимі — суглинок. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — спекотний клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 21
+}

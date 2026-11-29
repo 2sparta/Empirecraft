@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:gold_ingot",
+  "name": "Валюта, ринок і договори",
+  "parent": "empirecraft_guidebook:society",
+  "sortnum": 2
+}

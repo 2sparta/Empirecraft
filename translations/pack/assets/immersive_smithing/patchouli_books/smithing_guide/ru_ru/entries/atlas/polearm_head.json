@@ -1,0 +1,26 @@
+{
+  "category": "immersive_smithing:atlas",
+  "icon": "immersive_smithing:hot_workpiece",
+  "name": "process.immersive_smithing.polearm_head",
+  "pages": [
+    {
+      "profile": "immersive_smithing:polearm_head",
+      "type": "immersive_smithing:process_card"
+    },
+    {
+      "profile": "immersive_smithing:polearm_head",
+      "type": "immersive_smithing:process_examples"
+    },
+    {
+      "text": "book.immersive_smithing.atlas.polearm_head.2.text",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:atlas/polearm_head",
+      "lesson": "atlas_polearm_head",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 4
+}

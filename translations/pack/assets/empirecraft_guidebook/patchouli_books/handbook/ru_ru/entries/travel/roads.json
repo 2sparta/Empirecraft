@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:travel",
+  "icon": "minecraft:dirt_path",
+  "name": "Стежки й покриття дороги",
+  "pages": [
+    {
+      "text": "Стежки й покриття дороги$(br2)The Roads More Travelled змінює поверхню під впливом руху. Часто використовуваний маршрут поступово залишає слід. Для головної дороги обирай відповідне стійке покриття й",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "відводь шлях від полів та декоративних ділянок.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Поєднуй дорогу з мостами, місцями відпочинку та водопостачанням. Для важкого воза й каравану підготуй ширші повороти й достатній проїзд біля міських брам.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 61
+}

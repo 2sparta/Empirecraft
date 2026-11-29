@@ -1,0 +1,24 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "fruitsdelight:blueberry": 0,
+    "fruitsdelight:blueberry_bush": 0
+  },
+  "icon": "fruitsdelight:blueberry",
+  "name": "Лохина",
+  "pages": [
+    {
+      "text": "Лохина$(br2)Дочекайся стиглих ягід. Частину врожаю залиш для розмноження, решту перероби на десерти чи заготовки.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — супісок, торф. Допустимі — мул, суглинок, мулистий суглинок. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — помірний клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 15
+}

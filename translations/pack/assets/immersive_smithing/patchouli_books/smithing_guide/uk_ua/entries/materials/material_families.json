@@ -1,0 +1,39 @@
+{
+  "category": "immersive_smithing:materials",
+  "icon": "minecraft:iron_ingot",
+  "name": "guide.immersive_smithing.material_families.title",
+  "pages": [
+    {
+      "anchor": "family",
+      "text": "book.immersive_smithing.materials.material_families.0.text",
+      "title": "book.immersive_smithing.materials.material_families.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "units",
+      "text": "book.immersive_smithing.materials.material_families.1.text",
+      "title": "book.immersive_smithing.materials.material_families.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.material_families.2.text",
+      "title": "book.immersive_smithing.materials.material_families.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "family": "minecraft:iron",
+      "type": "immersive_smithing:material_card"
+    },
+    {
+      "family": "minecraft:gold",
+      "type": "immersive_smithing:material_card"
+    },
+    {
+      "entry": "immersive_smithing:materials/material_families",
+      "lesson": "materials_and_units",
+      "text": "book.immersive_smithing.materials.material_families.5.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 0
+}

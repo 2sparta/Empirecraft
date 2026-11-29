@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:minerals",
+  "icon": "minecraft:emerald",
+  "name": "Смарагд",
+  "pages": [
+    {
+      "text": "Смарагд$(br2)Смарагд. Застосування: Наявні рецепти й торгівля без другого предмета смарагду.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Шукай відповідне родовище, добувай сировину та перевір потрібну форму матеріалу перед роботою. Результат або робочий матеріал: minecraft:emerald. Для порошку, сплаву чи обробленого самоцвіту вибери відповідний поточний",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "рецепт.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 247
+}

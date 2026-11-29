@@ -1,0 +1,39 @@
+{
+  "category": "immersive_jewelry:care",
+  "icon": "immersive_jewelry:jewelers_pliers",
+  "name": "book.immersive_jewelry.entry.care.rework",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.care.rework.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.care.rework.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.care.rework.2",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.care.rework.3",
+      "type": "patchouli:text"
+    },
+    {
+      "type": "immersive_jewelry:care_card"
+    },
+    {
+      "entry": "immersive_jewelry:care/rework",
+      "lesson": "retighten_and_repair",
+      "text": "book.immersive_jewelry.care.rework.watch.4",
+      "type": "immersive_jewelry:watch"
+    },
+    {
+      "entry": "immersive_jewelry:care/rework",
+      "lesson": "remove_and_reuse",
+      "text": "book.immersive_jewelry.care.rework.watch.5",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 1
+}

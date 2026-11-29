@@ -1,0 +1,25 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "farmersdelight:rice": 0,
+    "farmersdelight:rice_panicle": 0,
+    "farmersdelight:wild_rice": 0
+  },
+  "icon": "farmersdelight:rice",
+  "name": "Рис",
+  "pages": [
+    {
+      "text": "Рис$(br2)Саджай рис на дно мілкої води. Залиш місце для верхнього ярусу. Збирай стиглі волоті й обмолочуй їх за рецептом у JEI.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — мул, глина. Допустимі — суглинок, мулистий суглинок, чорнозем, супісок, торф. Основна поживна речовина — азот. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — вологе місце біля води. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 6
+}

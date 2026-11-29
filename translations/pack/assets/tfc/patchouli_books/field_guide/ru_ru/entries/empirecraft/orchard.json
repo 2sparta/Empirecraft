@@ -1,0 +1,34 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "ecologics:walnut_sapling": 0,
+    "fruitsdelight:apple_sapling": 0,
+    "fruitsdelight:bayberry_sapling": 0,
+    "fruitsdelight:durian_sapling": 0,
+    "fruitsdelight:fig_sapling": 0,
+    "fruitsdelight:hawberry_sapling": 0,
+    "fruitsdelight:kiwi_sapling": 0,
+    "fruitsdelight:lychee_sapling": 0,
+    "fruitsdelight:mango_sapling": 0,
+    "fruitsdelight:mangosteen_sapling": 0,
+    "fruitsdelight:orange_sapling": 0,
+    "fruitsdelight:peach_sapling": 0,
+    "fruitsdelight:pear_sapling": 0,
+    "fruitsdelight:persimmon_sapling": 0,
+    "vinery:apple_tree_sapling": 0,
+    "vinery:dark_cherry_sapling": 0
+  },
+  "icon": "ecologics:walnut_sapling",
+  "name": "Плодові саджанці",
+  "pages": [
+    {
+      "text": "Плодові саджанці$(br2)Виділи саджанцям місце для крони та перевір ґрунт порожньою рукою із затиснутим Shift. Плодові саджанці зазвичай використовують фосфор. На суглинках добре росте більшість дерев, для",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "інжиру й апельсина також підходить супісок.",
+      "type": "tfc:empirecraft/wrapped_text"
+    }
+  ],
+  "sortnum": 33
+}

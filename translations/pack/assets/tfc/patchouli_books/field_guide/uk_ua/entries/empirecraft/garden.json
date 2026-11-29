@@ -1,0 +1,37 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "dumplings_delight:chinese_cabbage": 0,
+    "dumplings_delight:chinese_cabbage_seeds": 0,
+    "dumplings_delight:eggplant": 0,
+    "dumplings_delight:eggplant_seeds": 0,
+    "dumplings_delight:fennel": 0,
+    "dumplings_delight:fennel_seeds": 0,
+    "dumplings_delight:garlic": 0,
+    "dumplings_delight:garlic_chive": 0,
+    "dumplings_delight:garlic_chive_seeds": 0,
+    "dumplings_delight:garlic_clove": 0,
+    "dumplings_delight:greenonion": 0
+  },
+  "icon": "dumplings_delight:eggplant",
+  "name": "Міські Вареники Насолода",
+  "pages": [
+    {
+      "text": "Город Dumplings Delight$(br2)Ці культури дають начинку та приправи. Баклажан і зелена цибуля використовують калій. Для посіву перевір посадковий предмет у JEI.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Підготуй рівну ділянку, джерело води й мотику. Оброби ґрунт та перевір ріллю TFC. Вибери культуру за сезоном і кліматичними вимогами; збережи частину насіння для наступного посіву.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Рілля має поживні речовини. Повторне вирощування виснажує потрібний культурі запас. Чергуй культури й застосовуй відповідні добрива; розрізняй нестачу поживи, води та невідповідний сезон.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Звичайні культури інших модів зберігають свої предмети й працюють на придатній ріллі. Насіння нових культур TFC зрідка випадає з трави. Плодові саджанці й ягідні кущі можна шукати у мандрівного торговця.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 34
+}

@@ -1,0 +1,25 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "farmersrespite:coffee_beans": 0,
+    "farmersrespite:coffee_berries": 0,
+    "farmersrespite:wild_coffee_bush": 0
+  },
+  "icon": "farmersrespite:coffee_beans",
+  "name": "Фермерский респит",
+  "pages": [
+    {
+      "text": "Кава Farmer’s Respite$(br2)Збережи зерна з дикої кави для власних кущів. Використання ягід, зерен і готового напою дивись окремо в JEI.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — суглинок, мулистий суглинок. Допустимі — чорнозем, супісок, мул. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — теплий клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 8
+}

@@ -1,0 +1,26 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "farmersdelight:cabbage": 0,
+    "farmersdelight:cabbage_leaf": 0,
+    "farmersdelight:cabbage_seeds": 0,
+    "farmersdelight:wild_cabbages": 0
+  },
+  "icon": "farmersdelight:cabbage_seeds",
+  "name": "Капуста",
+  "pages": [
+    {
+      "text": "Капуста$(br2)З дикої капусти збережи насіння й посій його на ріллі. Стиглі качани можна розібрати на листя для страв.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — чорнозем, суглинок, мулистий суглинок. Допустимі — супісок, мул. Основна поживна речовина — азот. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — помірний клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 0
+}

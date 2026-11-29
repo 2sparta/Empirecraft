@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:ships",
+  "icon": "minecraft:oak_boat",
+  "name": "Прямий обмін",
+  "pages": [
+    {
+      "text": "Прямий обмін$(br2)/trade ship <ID корабля> <місто-покупець> <ціна> <код валюти> [опис]",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Мер продавця підтверджує пропозицію у меню. Мер покупця отримує її у /fleet$(br)і має 30 секунд для прийняття. Обидва чинні мери мають бути онлайн поруч$(br)один з одним (до 6 блоків). Корабель і гроші передаються разом.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 104
+}

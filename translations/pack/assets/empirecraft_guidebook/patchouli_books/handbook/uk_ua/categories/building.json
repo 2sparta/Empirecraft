@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:stone_bricks",
+  "name": "Будівництво, замки та креслення",
+  "parent": "empirecraft_guidebook:crafts",
+  "sortnum": 5
+}

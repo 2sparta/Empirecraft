@@ -1,0 +1,28 @@
+{
+  "category": "weaversparadise:clothing_items",
+  "icon": "weaversparadise:choker",
+  "name": "Чокер",
+  "pages": [
+    {
+      "text": "Слот Curio: Ожерелье$(br)",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "$(br)$(#FF5555)$(bold)> Проклятие Утраты$()$(br)$(#FF5555)$(bold)> Проклятие Несъёмности$()$(br)$(#FF55FF)$(bold)> Прочность I-V$()$(br)$(#FF55FF)$(bold)> Починка$()$(br)$(#FF55FF)$(bold)> Дыхательные Упражнения I-III - добавляет до +50% дополнительного кислорода пока под водой$()",
+      "title": "Зачарования",
+      "type": "patchouli:text"
+    },
+    {
+      "entity": "minecraft:item{Item:{id:\"weaversparadise:choker\", Count:1b}}",
+      "name": "Чокер",
+      "offset": -0.5,
+      "scale": 2,
+      "type": "weaversparadise:double_sided_clothing_list"
+    },
+    {
+      "recipe": "weaversparadise:choker_recipe",
+      "text": "Предмет для данного рецепта можно получить положив кожу в Камнерез",
+      "type": "patchouli:crafting"
+    }
+  ]
+}

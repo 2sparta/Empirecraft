@@ -1,0 +1,35 @@
+{
+  "category": "tfc:empirecraft/kitchen",
+  "extra_recipe_mappings": {
+    "brewinandchewin:beer": 0,
+    "brewinandchewin:heating_cask": 0,
+    "brewinandchewin:keg": 0,
+    "brewinandchewin:kombucha": 0,
+    "brewinandchewin:mead": 0,
+    "brewinandchewin:rice_wine": 0,
+    "brewinandchewin:steel_toe_stout": 0,
+    "brewinandchewin:strongroot_ale": 0,
+    "brewinandchewin:tankard": 0
+  },
+  "icon": "brewinandchewin:keg",
+  "name": "Бродіння й пивоваріння",
+  "pages": [
+    {
+      "text": "Бродіння й пивоваріння$(br2)Підготуй зерно або сумісне борошно, воду, потрібні додатки та посуд для результату. Для бродіння вибери маршрут Brewin’ and Chewin’ або погоджений маршрут TFC; обидва дають",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "пиво B&C.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "У пивоварній установці стеж за температурою, повним набором інгредієнтів і часом. Став нагрівальні чи охолоджувальні блоки за вимогами конкретного напою. Після завершення забери продукт у правильну тару.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Нагрівальна бочка використовує доступні казан і багаття у своєму рецепті. Для великої партії спершу перевір одну варку, потім забезпеч постійні зерно, воду й тару.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 41
+}

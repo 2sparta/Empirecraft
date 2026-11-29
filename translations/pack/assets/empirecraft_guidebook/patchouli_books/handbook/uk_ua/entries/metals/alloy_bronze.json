@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:metals",
+  "icon": "createbigcannons:bronze_ingot",
+  "name": "Бронза",
+  "pages": [
+    {
+      "text": "Бронза$(br2)Допустимі частки суміші:$(br)мідь: 88–92%$(br)олово: 8–12%",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Вимірюй усі компоненти в одиницях металу. Після додавання перевір сумарний об’єм, частки й назву результату в тиглі. На кожен звичайний злиток відкладай 100 одиниць готового металу. Для проміжного сталевого сплаву продовжуй",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "відповідний тепловий маршрут.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 250
+}

@@ -1,0 +1,18 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Вогнетривка кераміка",
+  "pages": [
+    {
+      "anchor": "crucible",
+      "text": "Вогнетривка кераміка$(br2)Вогнетривкі вироби доступні через змінені рецепти збірки. Графіт не потрібен як окрема обов’язкова ресурсна гілка. Для каоліну, суміші та випалу звіряйся з поточним рецептом JEI.",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "anchor": "fire_bricks",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true
+}

@@ -1,0 +1,21 @@
+{
+  "category": "immersive_jewelry:start",
+  "icon": "immersive_jewelry:lapidary_wheel",
+  "name": "book.immersive_jewelry.entry.start.stations",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.start.stations.0",
+      "type": "patchouli:text"
+    },
+    {
+      "type": "immersive_jewelry:tools_card"
+    },
+    {
+      "entry": "immersive_jewelry:start/stations",
+      "lesson": "laps_and_tools",
+      "text": "book.immersive_jewelry.start.stations.watch.1",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 2
+}

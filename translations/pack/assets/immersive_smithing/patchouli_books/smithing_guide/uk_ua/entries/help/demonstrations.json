@@ -1,0 +1,169 @@
+{
+  "category": "immersive_smithing:help",
+  "icon": "minecraft:ender_eye",
+  "name": "book.immersive_smithing.entry.demonstrations",
+  "pages": [
+    {
+      "text": "book.immersive_smithing.help.demonstrations.0.text",
+      "title": "book.immersive_smithing.help.demonstrations.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "first_workshop",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "first_sword",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "forge_targets",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "fuel_and_ignition",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "materials_and_units",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "plan_commit_cancel",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "even_heat",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "overheat_and_scale",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "draw_and_transport",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "anvil_basics",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "turn_and_reheat",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "marks_and_recovery",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "quench",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "quench_interruptions",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "fitting",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "grindstone",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "quality_and_mark",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "recycle_and_cast",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "tool_tiers",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "work_views_and_controls",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "shared_workshop",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "interrupted_work",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "automation_boundaries",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "recipe_routes",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "netherite",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:help/demonstrations",
+      "lesson": "epic_knights_upgrades",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 2
+}

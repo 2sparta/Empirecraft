@@ -753,7 +753,7 @@
     {
       "id": "empirecraft_pack_fixes",
       "version": "1.0.2",
-      "sha256": "bfee580f826c903798139d9fc638d20175b4628da7d6043cde00f31b3f373414",
+      "sha256": "f1bb871b7a51b7d15b6aa8a7636ec4a10c15363a3a8643fcd71d04729d60d3ec",
       "filePresent": true
     },
     {
@@ -998,6 +998,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1795894002721,
-  "integrityHash": "1c8d64d4881e3d66afc6faeab504e4c55e31839a8acf8b08b4399aefd638ec7e"
+  "lastUpdated": 1795911289041,
+  "integrityHash": "e83a197054ae33e2c1adae712b331d9138dbd75987a9629c24b369b4879f5191"
 }

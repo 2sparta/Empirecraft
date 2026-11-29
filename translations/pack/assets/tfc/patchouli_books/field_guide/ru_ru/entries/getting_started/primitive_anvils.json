@@ -1,0 +1,23 @@
+{
+  "category": "tfc:getting_started",
+  "icon": "minecraft:book",
+  "name": "Перші металеві вироби",
+  "pages": [
+    {
+      "anchor": "stone_anvils",
+      "text": "Перші металеві вироби$(br2)Почни з гончарства, випалу форм, плавлення й лиття металів TFC. Подальші вироби й деталі обробляються через ковальську систему збірки та Overgeared. Старе кування зварних",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "заготовок на ковадлі TFC замінене.",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "anchor": "raw_rock",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 6
+}

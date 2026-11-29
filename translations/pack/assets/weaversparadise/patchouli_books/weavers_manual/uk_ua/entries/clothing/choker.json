@@ -1,0 +1,28 @@
+{
+  "category": "weaversparadise:clothing_items",
+  "icon": "weaversparadise:choker",
+  "name": "Чокер",
+  "pages": [
+    {
+      "text": "Слот Curio: Намисто$(br)",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "$(br)$(#FF5555)$(bold)> Прокляття зникнення$()$(br)$(#FF5555)$(bold)> Прокляття прив’язки$()$(br)$(#FF55FF)$(bold)> Незламність I-V$()$(br)$(#FF55FF)$(bold)> Лагодження$()$(br)$(#FF55FF)$(bold)> Дихальні вправи I-III - додає до +50% додаткового кисню під водою$()",
+      "title": "Зачарування",
+      "type": "patchouli:text"
+    },
+    {
+      "entity": "minecraft:item{Item:{id:\"weaversparadise:choker\", Count:1b}}",
+      "name": "Чокер",
+      "offset": -0.5,
+      "scale": 2,
+      "type": "weaversparadise:double_sided_clothing_list"
+    },
+    {
+      "recipe": "weaversparadise:choker_recipe",
+      "text": "Предмет для цього рецепта отримується, якщо покласти шкіру в каменеріз.",
+      "type": "patchouli:crafting"
+    }
+  ]
+}

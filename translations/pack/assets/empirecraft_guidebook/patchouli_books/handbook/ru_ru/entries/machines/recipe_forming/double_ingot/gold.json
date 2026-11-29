@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:machines",
+  "icon": "tfc:metal/double_ingot/gold",
+  "name": "Подвійний злиток золота",
+  "pages": [
+    {
+      "recipe": "empirecraft_tfc:forming/double_ingot/gold",
+      "type": "patchouli:crafting"
+    },
+    {
+      "text": "Рецепт використовує матеріали саме поточної інтеграції. Підготуй точний тип заготовки й потрібну кількість. Використання результату переглядай у JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 283
+}

@@ -1,0 +1,24 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "spawn:sunflower": 0,
+    "spawn:sunflower_seeds": 0
+  },
+  "icon": "spawn:sunflower_seeds",
+  "name": "Соняшник",
+  "pages": [
+    {
+      "text": "Соняшник$(br2)Соняшник Spawn має власне насіння. Залиш частину для посіву, а використання решти перевір у JEI.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — чорнозем, суглинок, мулистий суглинок. Допустимі — супісок, мул. Основна поживна речовина — азот. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — помірний клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 22
+}

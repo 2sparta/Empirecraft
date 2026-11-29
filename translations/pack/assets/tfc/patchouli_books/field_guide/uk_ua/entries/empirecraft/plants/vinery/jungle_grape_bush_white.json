@@ -1,0 +1,24 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "vinery:jungle_grape_seeds_white": 0,
+    "vinery:jungle_grapes_white": 0
+  },
+  "icon": "vinery:jungle_grape_seeds_white",
+  "name": "Білий виноград джунглів",
+  "pages": [
+    {
+      "text": "Білий виноград джунглів$(br2)Цей виноград росте ліаною. Підготуй блок збоку як опору. Збирай білий сорт для відповідного соку.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — мулистий суглинок, суглинок. Допустимі — супісок, чорнозем, мул. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — спекотний клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 29
+}

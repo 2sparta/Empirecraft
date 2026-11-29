@@ -1,0 +1,25 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "farmersdelight:tomato": 0,
+    "farmersdelight:tomato_seeds": 0,
+    "farmersdelight:wild_tomatoes": 0
+  },
+  "icon": "farmersdelight:tomato_seeds",
+  "name": "Помідори",
+  "pages": [
+    {
+      "text": "Помідори$(br2)Посій насіння на ріллі. Мотузка над рослиною дає помідорам опору для додаткового ярусу. Збирай стиглий урожай правою кнопкою миші.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — чорнозем, суглинок, мулистий суглинок. Допустимі — супісок, мул. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — теплий клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 2
+}

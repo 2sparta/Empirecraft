@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:ships",
+  "icon": "minecraft:oak_boat",
+  "name": "Sails 18: герметичний корпус і вода на великих кораблях",
+  "pages": [
+    {
+      "text": "Парусы 18: паруса и паруса на парусниках $(br2): ship-physics/dist/Empirecraft-Ship-Safety-18.zip. $(br) Парусы: паруса/dist/Empirecraft-Sails-18-Water-Sealing.zip.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Перед заміною зупиніть сервер; збережіть резервну копію світу й конфігурації.$(br)Скопіюйте папки client і server пакета на відповідні сторони та замініть$(br)ADM-список із пакета.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Повторне збирання збережених кораблів не потрібне.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 91
+}

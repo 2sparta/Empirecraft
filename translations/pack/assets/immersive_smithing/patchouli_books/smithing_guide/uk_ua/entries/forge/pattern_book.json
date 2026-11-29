@@ -1,0 +1,38 @@
+{
+  "category": "immersive_smithing:forge",
+  "icon": "immersive_smithing:smithing_guide",
+  "name": "guide.immersive_smithing.pattern_book.title",
+  "pages": [
+    {
+      "anchor": "plan",
+      "text": "book.immersive_smithing.forge.pattern_book.0.text",
+      "title": "book.immersive_smithing.forge.pattern_book.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "find",
+      "text": "book.immersive_smithing.forge.pattern_book.1.text",
+      "title": "book.immersive_smithing.forge.pattern_book.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "commit",
+      "text": "book.immersive_smithing.forge.pattern_book.2.text",
+      "title": "book.immersive_smithing.forge.pattern_book.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "cancel",
+      "text": "book.immersive_smithing.forge.pattern_book.3.text",
+      "title": "book.immersive_smithing.forge.pattern_book.3.title",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:forge/pattern_book",
+      "lesson": "plan_commit_cancel",
+      "text": "book.immersive_smithing.forge.pattern_book.4.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 2
+}

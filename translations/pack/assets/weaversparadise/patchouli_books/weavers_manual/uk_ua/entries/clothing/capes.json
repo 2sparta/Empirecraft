@@ -1,0 +1,52 @@
+{
+  "category": "weaversparadise:clothing_items",
+  "icon": "weaversparadise:cotton_cape",
+  "name": "Плащі",
+  "pages": [
+    {
+      "text": "Слот Curio: Плащ$(br)Замінює ванільні плащі та елітри",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "$(br)$(#FF5555)$(bold)> Прокляття зникнення$()$(br)$(#FF5555)$(bold)> Прокляття прив’язки$()$(br)$(#FF55FF)$(bold)> Незламність I-V$()$(br)$(#FF55FF)$(bold)> Лагодження$()",
+      "title": "Зачарування",
+      "type": "patchouli:text"
+    },
+    {
+      "entity": "minecraft:item{Item:{id:\"weaversparadise:cotton_cape\", Count:1b}}",
+      "name": "Бавовняний плащ",
+      "offset": -0.35,
+      "scale": 2,
+      "type": "weaversparadise:single_sided_clothing_list"
+    },
+    {
+      "recipe": "weaversparadise:cape_cotton_recipe",
+      "text": "",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "minecraft:item{Item:{id:\"weaversparadise:silk_cape\", Count:1b}}",
+      "name": "Шовковий плащ",
+      "offset": -0.35,
+      "scale": 2,
+      "type": "weaversparadise:single_sided_clothing_list"
+    },
+    {
+      "recipe": "weaversparadise:cape_silk_recipe",
+      "text": "",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "minecraft:item{Item:{id:\"weaversparadise:wool_cape\", Count:1b}}",
+      "name": "Вовняний плащ",
+      "offset": -0.35,
+      "scale": 2,
+      "type": "weaversparadise:single_sided_clothing_list"
+    },
+    {
+      "recipe": "weaversparadise:cape_wool_recipe",
+      "text": "",
+      "type": "patchouli:crafting"
+    }
+  ]
+}

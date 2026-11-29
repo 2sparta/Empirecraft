@@ -10,7 +10,9 @@
     "empirecraft.map.towns": "Towns",
     "empirecraft.map.trade": "Trade centers",
     "empirecraft.map.unavailable": "Map memory could not be read. Return to the map and try again.",
-    "empirecraft.map.unknown": "You have not visited this chunk. Its territory is unknown."
+    "empirecraft.map.unknown": "You have not visited this chunk. Its territory is unknown.",
+    "key.categories.empirecraft.navigation": "Empirecraft · Navigation",
+    "key.empirecraft.save_ship": "Record ship through spyglass"
   },
   "ru_ru": {
     "empirecraft.map.hierarchy": "Вассальная иерархия",
@@ -23,7 +25,9 @@
     "empirecraft.map.towns": "Города",
     "empirecraft.map.trade": "Торговые центры",
     "empirecraft.map.unavailable": "Не удалось прочитать память карты. Вернитесь к карте и попробуйте снова.",
-    "empirecraft.map.unknown": "Вы ещё не посещали этот чанк. Его территория неизвестна."
+    "empirecraft.map.unknown": "Вы ещё не посещали этот чанк. Его территория неизвестна.",
+    "key.categories.empirecraft.navigation": "Empirecraft · Навигация",
+    "key.empirecraft.save_ship": "Зафиксировать корабль через подзорную трубу"
   },
   "uk_ua": {
     "empirecraft.map.hierarchy": "Васальна ієрархія",
@@ -36,6 +40,8 @@
     "empirecraft.map.towns": "Міста",
     "empirecraft.map.trade": "Торгові центри",
     "empirecraft.map.unavailable": "Не вдалося прочитати пам’ять мапи. Поверніться до мапи та спробуйте ще раз.",
-    "empirecraft.map.unknown": "Ви ще не відвідували цей чанк. Його територія невідома."
+    "empirecraft.map.unknown": "Ви ще не відвідували цей чанк. Його територія невідома.",
+    "key.categories.empirecraft.navigation": "Empirecraft · Навігація",
+    "key.empirecraft.save_ship": "Зафіксувати корабель через підзорну трубу"
   }
 }

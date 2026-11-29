@@ -1,0 +1,31 @@
+{
+  "category": "immersive_smithing:anvil",
+  "icon": "minecraft:stick",
+  "name": "guide.immersive_smithing.fitting.title",
+  "pages": [
+    {
+      "anchor": "after",
+      "text": "book.immersive_smithing.anvil.fitting.0.text",
+      "title": "book.immersive_smithing.anvil.fitting.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "fit",
+      "text": "book.immersive_smithing.anvil.fitting.1.text",
+      "title": "book.immersive_smithing.anvil.fitting.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.anvil.fitting.2.text",
+      "title": "book.immersive_smithing.anvil.fitting.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:anvil/fitting",
+      "lesson": "fitting",
+      "text": "book.immersive_smithing.anvil.fitting.3.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 3
+}

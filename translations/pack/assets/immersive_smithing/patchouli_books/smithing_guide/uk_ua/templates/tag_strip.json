@@ -1,0 +1,19 @@
+{
+  "components": [
+    {
+      "class": "com.otectus.immersivesmithing.client.guide.TagStrip",
+      "label": "#label",
+      "tag": "#tag",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "max_width": 116,
+      "text": "текст",
+      "type": "patchouli:text",
+      "x": 0,
+      "y": 22
+    }
+  ]
+}

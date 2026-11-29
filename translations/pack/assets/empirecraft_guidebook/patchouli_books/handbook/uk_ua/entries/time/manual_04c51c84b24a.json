@@ -1,0 +1,29 @@
+{
+  "category": "empirecraft_guidebook:time",
+  "icon": "minecraft:clock",
+  "name": "Місяці",
+  "pages": [
+    {
+      "text": "Місяці$(br2)Використані давні та стилізовані народні назви. Кожний підсезон Serene Seasons тепер є окремим місяцем.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "№ — Назва — Відповідник — Підсезон$(br)1 — Просинець — січень — Mid Winter$(br)2 — Сніжень — лютий — Late Winter$(br)3 — Березозіл — березень — Early Spring$(br)4 — Цвітень — квітень — Mid Spring$(br)5 — Травник —",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "травень — Late Spring$(br)6 — Кресень — червень — Early Summer$(br)7 — Липець — липень — Mid Summer$(br)8 — Жнивець — серпень — Late Summer",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "9 — Руєн — вересень — Early Autumn$(br)10 — Листобій — жовтень — Mid Autumn$(br)11 — Падолист — листопад — Late Autumn$(br)12 — Студень — грудень — Early Winter",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дата, рік і година відображаються на предметі-календарі Serene Seasons, під час входу та командами /calendar і /календар. Новий світ починається з першого Березозолу. У Nether та End серверна команда показує дату основного світу.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 82
+}

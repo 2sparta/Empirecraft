@@ -1,0 +1,21 @@
+{
+  "category": "chineseweapons:ovo",
+  "icon": "minecraft:emerald",
+  "name": "patchouli.chineseweapons.book.categories.ovo.name",
+  "pages": [
+    {
+      "images": [
+        "chineseweapons:textures/book/logo.png"
+      ],
+      "text": "patchouli.chineseweapons.book.categories.ovo.description",
+      "type": "image"
+    },
+    {
+      "text": "patchouli.chineseweapons.book.entries.ovo.ovo.pages.0.text",
+      "title": "patchouli.chineseweapons.book.categories.ovo.title",
+      "type": "text"
+    }
+  ],
+  "read_by_default": "false",
+  "sortnum": 0
+}

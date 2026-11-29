@@ -1,0 +1,20 @@
+{
+  "en_us": {
+    "empirecraft_siegeworks.blueprint": "Plan",
+    "empirecraft_siegeworks.hammer": "Hammer",
+    "empirecraft_siegeworks.hammers": "Overgeared and TFC hammers also work.",
+    "empirecraft_siegeworks.instructions": "Totals for the complete engine/item.\nDraw its blueprint at a drawing table.\nBuild by the blueprint stages.\nHold a hammer; materials in inventory.",
+    "empirecraft_siegeworks.quality": "Counts are for a clean blueprint. Lower quality increases material costs.",
+    "empirecraft_siegeworks.stages": "Stages: %s · clean blueprint",
+    "empirecraft_siegeworks.title": "Siegeworks construction"
+  },
+  "uk_ua": {
+    "empirecraft_siegeworks.blueprint": "Схема",
+    "empirecraft_siegeworks.hammer": "Молот",
+    "empirecraft_siegeworks.hammers": "Також підходять ковальський молот Overgeared та молоти TFC.",
+    "empirecraft_siegeworks.instructions": "Загальні витрати на весь виріб.\nКреслення: на столі кресляра.\nБудівництво: за етапами креслення.\nМолот у руці, матеріали в інвентарі.",
+    "empirecraft_siegeworks.quality": "Наведені витрати для точного креслення. Гірша якість збільшує витрати.",
+    "empirecraft_siegeworks.stages": "Етапів: %s · точне креслення",
+    "empirecraft_siegeworks.title": "Будівництво Siegeworks"
+  }
+}

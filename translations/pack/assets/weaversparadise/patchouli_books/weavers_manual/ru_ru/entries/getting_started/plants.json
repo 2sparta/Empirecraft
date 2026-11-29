@@ -1,0 +1,31 @@
+{
+  "category": "weaversparadise:getting_started",
+  "icon": "weaversparadise:wild_cotton",
+  "name": "Растения",
+  "pages": [
+    {
+      "text": "Weavers Paradise добавляет несколько растений с разными применениями. Некоторые позволяют получить сырье для ткани, некоторые особые красители а некоторые материалы которые нигде больше не найти.",
+      "type": "patchouli:text"
+    },
+    {
+      "item": "weaversparadise:wild_cotton",
+      "text": "Wild Cotton naturally grows across the world. Breaking it yields Cotton Seeds, allowing you to cultivate your own cotton farm.$(br2)$(t:Breaking this block without Leather Gloves deals 1 point of damage)$(#FF0000)Note to self$(/t)",
+      "title": "Дикий Хлопок",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "anchor": "cotton",
+      "item": "weaversparadise:cotton_seeds",
+      "text": "Cotton Seeds can be planted on farmland to grow Cotton Plants. Mature plants produce Cotton Bolls, which can be processed into Raw Cotton for spinning into thread.$(br2)$(t:Breaking this block without Leather Gloves deals 1 point of damage)$(#FF0000)Note to self$(/t)",
+      "title": "Хлопковый Куст",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "weaversparadise:chromatic_bloom",
+      "text": "Редкое растение которое растёт на уровне глубинного сланца с шансом 1/16 на чанк.$(br)Этот предмет можно обработать дважды чтобы получить два разных типа красителя:$(li)Фрукт Хроматоцвета (радужный)$(li)Хроматическая Пыль (полихроматический)",
+      "title": "Хроматоцвет",
+      "type": "patchouli:spotlight"
+    }
+  ],
+  "sortnum": 2
+}

@@ -1,0 +1,19 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "spawn:tropical_wildflowers": 0
+  },
+  "icon": "spawn:tropical_wildflowers",
+  "name": "Тропічні дикі квіти",
+  "pages": [
+    {
+      "text": "Тропічні дикі квіти$(br2)Шукай у теплих природних місцевостях. Зібрані квіти можна перенести для оздоблення.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Дика поява — теплий клімат. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 23
+}

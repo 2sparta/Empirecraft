@@ -1,0 +1,7 @@
+{
+  "description": "Дикі оселища, посадковий матеріал і живлення культур.",
+  "icon": "farmersdelight:tomato_seeds",
+  "name": "Рослини й ґрунти",
+  "parent": "tfc:empirecraft",
+  "sortnum": 0
+}

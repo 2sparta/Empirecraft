@@ -1,0 +1,12 @@
+{
+  "en_us": {
+    "diegesis.debug.off": "Diegesis hit boxes hidden",
+    "diegesis.debug.on": "Diegesis hit boxes shown",
+    "diegesis.focus": "At the block"
+  },
+  "ru_ru": {
+    "diegesis.debug.off": "Хитбоксы Diegesis скрыты",
+    "diegesis.debug.on": "Хитбоксы Diegesis видны",
+    "diegesis.focus": "У блока"
+  }
+}

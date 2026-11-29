@@ -1,0 +1,26 @@
+{
+  "category": "immersive_jewelry:start",
+  "icon": "immersive_jewelry:unfinished_jewelry",
+  "name": "book.immersive_jewelry.entry.start.leaving",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.start.leaving.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.start.leaving.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.start.leaving.2",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:start/leaving",
+      "lesson": "portable_stone",
+      "text": "book.immersive_jewelry.start.leaving.watch.3",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 4
+}

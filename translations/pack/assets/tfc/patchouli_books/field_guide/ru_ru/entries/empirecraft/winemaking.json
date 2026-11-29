@@ -1,0 +1,31 @@
+{
+  "category": "tfc:empirecraft/kitchen",
+  "extra_recipe_mappings": {
+    "vinery:apple_juice": 0,
+    "vinery:apple_mash": 0,
+    "vinery:apple_press": 0,
+    "vinery:fermentation_barrel": 0,
+    "vinery:grapevine_pot": 0,
+    "vinery:red_grapejuice": 0,
+    "vinery:red_jungle_grapejuice": 0,
+    "vinery:red_savanna_grapejuice": 0,
+    "vinery:red_taiga_grapejuice": 0,
+    "vinery:white_grapejuice": 0,
+    "vinery:white_jungle_grapejuice": 0,
+    "vinery:white_savanna_grapejuice": 0,
+    "vinery:white_taiga_grapejuice": 0
+  },
+  "icon": "vinery:fermentation_barrel",
+  "name": "Виноробство",
+  "pages": [
+    {
+      "text": "Виноробство$(br2)Знайди потрібний сорт винограду або придбай посадковий матеріал. Підготуй місце для кущів, а джунглевому винограду — опору. Збирай урожай і переробляй його на сік для відповідного вина.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Для яблучних рецептів підходять погоджені яблука TFC. Вибирай вино за дією й рецептом, підготуй бочку та пляшки. Після розливу починається його реальна витримка.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 42
+}

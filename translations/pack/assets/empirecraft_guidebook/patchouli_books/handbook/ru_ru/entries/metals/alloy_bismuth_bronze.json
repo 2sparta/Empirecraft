@@ -1,0 +1,23 @@
+{
+  "advancement": "empirecraft_casting:retired",
+  "category": "empirecraft_guidebook:metals",
+  "icon": "tfc:metal/ingot/bismuth_bronze",
+  "name": "Вісмутова бронза",
+  "pages": [
+    {
+      "text": "Вісмутова бронза\n\nДопустимі частки суміші:\nцинк: 20–30%\nмідь: 50–65%\nвісмут: 10–20%",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Вимірюй усі компоненти в одиницях металу. Після додавання перевір сумарний об’єм, частки й назву результату в тиглі. На кожен звичайний злиток відкладай 100 одиниць готового металу. Для проміжного сталевого сплаву продовжуй",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "відповідний тепловий маршрут.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "secret": true,
+  "sortnum": 245
+}

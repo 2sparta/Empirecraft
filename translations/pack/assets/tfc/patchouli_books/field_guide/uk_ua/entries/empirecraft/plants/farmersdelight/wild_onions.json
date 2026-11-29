@@ -1,0 +1,24 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "farmersdelight:onion": 0,
+    "farmersdelight:wild_onions": 0
+  },
+  "icon": "farmersdelight:onion",
+  "name": "Цибуля",
+  "pages": [
+    {
+      "text": "Цибуля$(br2)Посади саму цибулину на ріллі. З дикої рослини також може випасти декоративний аліум.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — супісок, суглинок, мулистий суглинок. Допустимі — чорнозем, мул. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — придатна природна місцевість. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 1
+}

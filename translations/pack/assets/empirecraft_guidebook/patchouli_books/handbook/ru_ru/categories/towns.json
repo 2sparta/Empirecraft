@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:bell",
+  "name": "Заснування й розвиток міста",
+  "parent": "empirecraft_guidebook:society",
+  "sortnum": 0
+}

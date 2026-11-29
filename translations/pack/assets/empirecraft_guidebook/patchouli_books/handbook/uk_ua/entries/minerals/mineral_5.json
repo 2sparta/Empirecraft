@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:minerals",
+  "icon": "tfc:powder/flux",
+  "name": "Бура",
+  "pages": [
+    {
+      "text": "Бура$(br2)Бура. Застосування: Флюс для металургії.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Шукай відповідне родовище, добувай сировину та перевір потрібну форму матеріалу перед роботою. Результат або робочий матеріал: Флюс. Для порошку, сплаву чи обробленого самоцвіту вибери відповідний поточний рецепт.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 234
+}

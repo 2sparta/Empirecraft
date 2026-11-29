@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:crops",
+  "icon": "minecraft:wheat_seeds",
+  "name": "Дика бавовна",
+  "pages": [
+    {
+      "text": "Дика бавовна$(br2)Дика бавовна. Природні умови: теплий клімат. Дика поява доступна навесні, влітку й восени.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Збирай посадковий матеріал і зберігай частину для власних посівів. Сезон появи дикої рослини та сезон росту вирощуваної культури перевіряй окремо.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 164
+}

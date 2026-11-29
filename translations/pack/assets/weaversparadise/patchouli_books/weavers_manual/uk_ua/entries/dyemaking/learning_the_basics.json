@@ -1,0 +1,30 @@
+{
+  "category": "weaversparadise:dyemaking",
+  "icon": "weaversparadise:mortar_and_pestle",
+  "name": "Вивчення основ",
+  "pages": [
+    {
+      "recipe": "weaversparadise:dyemaking_table_recipe",
+      "text": "Щоб почати працювати з барвниками, вам потрібно створити стіл виготовлення барвників і дістати 2 скляні пляшки.",
+      "title": "Вивчення основ",
+      "type": "patchouli:crafting"
+    },
+    {
+      "recipe": "weaversparadise:pestle_recipe",
+      "recipe2": "weaversparadise:mortar_and_pestle_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "text": "Базовий пляшковий барвник створюється лише з трьох інгредієнтів: пляшки води, порожньої скляної пляшки та будь-яких барвників або пігментів. Щоб створити спеціалізованіші барвники, додайте ядро барвника під час крафту, щоб визначити $(l:weaversparadise:dyemaking/dye_types)тип барвника$().",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "double_dye",
+      "item": "weaversparadise:dye_core",
+      "text": "Деяким типам барвників потрібен вторинний колір. Щоб додати його, покладіть пляшковий барвник назад у стіл виготовлення барвників у слот пляшки води, а потім додайте другі барвники, щоб завершити рецепт.",
+      "title": "Подвійні кольори",
+      "type": "patchouli:spotlight"
+    }
+  ],
+  "sortnum": 1
+}

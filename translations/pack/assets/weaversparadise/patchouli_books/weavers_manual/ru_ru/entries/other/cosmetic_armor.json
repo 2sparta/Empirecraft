@@ -1,0 +1,51 @@
+{
+  "category": "weaversparadise:interesting_stuff",
+  "icon": "weaversparadise:armor_lootbox",
+  "name": "Косметическая броня",
+  "pages": [
+    {
+      "text": "В некоторых сундуках в мире можно найти лутбокс с бронёй. Из него можно получить одну из частей косметической брони. У этой брони такая же защита, как у железной, но прочность как у алмазной.",
+      "type": "patchouli:text"
+    },
+    {
+      "entity": "minecraft:armor_stand{ShowArms:1b,ArmorItems:[{id:\"weaversparadise:astolfo_armor_boots\",Count:1b},{id:\"weaversparadise:astolfo_armor_skirt\",Count:1b},{id:\"weaversparadise:astolfo_armor_chestplate\",Count:1b},{id:\"weaversparadise:astolfo_armor_wig\",Count:1b}]}",
+      "name": "Astolfo",
+      "type": "patchouli:entity"
+    },
+    {
+      "entity": "minecraft:armor_stand{ShowArms:1b,ArmorItems:[{id:\"weaversparadise:bridget_armor_boots\",Count:1b},{id:\"weaversparadise:bridget_armor_skirt\",Count:1b},{id:\"weaversparadise:bridget_armor_jacket\",Count:1b},{id:\"weaversparadise:bridget_armor_hat\",Count:1b}]}",
+      "name": "Bridget",
+      "type": "patchouli:entity"
+    },
+    {
+      "entity": "minecraft:armor_stand{ShowArms:1b,ArmorItems:[{id:\"weaversparadise:felix_armor_boots\",Count:1b},{id:\"weaversparadise:felix_armor_skirt\",Count:1b},{id:\"weaversparadise:felix_armor_jacket\",Count:1b},{id:\"weaversparadise:felix_armor_hat\",Count:1b}]}",
+      "name": "Felix",
+      "type": "patchouli:entity"
+    },
+    {
+      "entity": "minecraft:armor_stand{ShowArms:1b,ArmorItems:[{id:\"weaversparadise:griffith_armor_boots\",Count:1b},{id:\"weaversparadise:griffith_armor_leggings\",Count:1b},{id:\"weaversparadise:griffith_armor_chestplate\",Count:1b},{id:\"weaversparadise:griffith_armor_wig\",Count:1b}]}",
+      "name": "Griffith",
+      "type": "patchouli:entity"
+    },
+    {
+      "entity": "minecraft:armor_stand{ShowArms:1b,ArmorItems:[{id:\"weaversparadise:niko_armor_boots\",Count:1b},{id:\"weaversparadise:niko_armor_leggings\",Count:1b},{id:\"weaversparadise:niko_armor_chestplate\",Count:1b},{id:\"weaversparadise:niko_armor_hat\",Count:1b}]}",
+      "name": "Niko",
+      "type": "patchouli:entity"
+    },
+    {
+      "entity": "minecraft:armor_stand{ShowArms:1b,ArmorItems:[{id:\"weaversparadise:gabriel_armor_boots\",Count:1b},{id:\"weaversparadise:gabriel_armor_leggings\",Count:1b},{id:\"weaversparadise:gabriel_armor_chestplate\",Count:1b},{id:\"weaversparadise:gabriel_armor_helmet\",Count:1b}]}",
+      "name": "Gabriel",
+      "type": "patchouli:entity"
+    },
+    {
+      "entity": "minecraft:armor_stand{ShowArms:1b,ArmorItems:[{id:\"weaversparadise:giselle_armor_boots\",Count:1b},{id:\"weaversparadise:giselle_armor_leggings\",Count:1b},{id:\"weaversparadise:giselle_armor_chestplate\",Count:1b},{id:\"weaversparadise:giselle_armor_wig\",Count:1b}]}",
+      "name": "Giselle",
+      "type": "patchouli:entity"
+    },
+    {
+      "entity": "minecraft:armor_stand{ShowArms:1b,ArmorItems:[{id:\"minecraft:air\",Count:1b},{id:\"weaversparadise:mikkela_armor_leggings\",Count:1b},{id:\"weaversparadise:mikkela_armor_chestplate\",Count:1b},{id:\"weaversparadise:mikkela_armor_wig\",Count:1b}]}",
+      "name": "Mikkela",
+      "type": "patchouli:entity"
+    }
+  ]
+}
