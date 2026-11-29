@@ -27,7 +27,7 @@ def main():
     with zipfile.ZipFile(BUILD/'mod-srg.jar') as z:entries={n:z.read(n) for n in z.namelist() if n.endswith('.class')}
     resources=ROOT/'src/main/resources';entries.update({p.relative_to(resources).as_posix():p.read_bytes() for p in resources.rglob('*') if p.is_file()})
     overlay=ROOT/'inputs/Empirecraft-Translations-uk-ru-1.2.0.zip'
-    assert sha(overlay)=='3aa1c4adf2c3b0f105d07431d5f80204048257ea712a6d83b8ed1e849c630217','Use the reviewed translation input'
+    assert sha(overlay)=='0a5004403c2e89ad7f1e3249c05f71ec619b9512649ff4e80d9f12afd520827a','Use the reviewed translation input'
     with zipfile.ZipFile(overlay) as z:
         for name in z.namelist():
             if name.startswith(('assets/','licenses/')) or name=='CREDITS.md':entries['builtin/translations/'+name]=z.read(name)
