@@ -1,7 +1,7 @@
 {
   "upstream": "weaversparadise_1.6.4.1.jar",
   "upstream_sha256": "1bea59f00fa1628db2184e3f5aa10c34861bcea2c3a9bd5029d1a2c3727b62ed",
-  "mod_version": "1.6.4.1",
+  "mod_version": "1.6.4.1-empirecraft.2",
   "removed_items": {
     "chromatic_bloom_fruit": "fantasy plant",
     "chromatic_dust": "fantasy reagent",
