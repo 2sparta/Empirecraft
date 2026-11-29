@@ -1,0 +1,26 @@
+{
+  "category": "immersive_smithing:atlas",
+  "icon": "minecraft:iron_chestplate",
+  "name": "process.immersive_smithing.armor_plate",
+  "pages": [
+    {
+      "profile": "immersive_smithing:armor_plate",
+      "type": "immersive_smithing:process_card"
+    },
+    {
+      "profile": "immersive_smithing:armor_plate",
+      "type": "immersive_smithing:process_examples"
+    },
+    {
+      "text": "book.immersive_smithing.atlas.armor_plate.2.text",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:atlas/armor_plate",
+      "lesson": "atlas_armor_plate",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 9
+}

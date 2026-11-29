@@ -1,0 +1,25 @@
+{
+  "category": "empirecraft_guidebook:ships",
+  "icon": "minecraft:oak_boat",
+  "name": "Хто володіє кораблем",
+  "pages": [
+    {
+      "text": "Хто володіє кораблем$(br2)Дані зберігаються в world/data/vs_sails_ownership.dat основного світу. Реєстр спільний для вимірів і не копіюється разом із шаблоном VS. Явне розділення старого корабля командою /vs_sails separate",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "успадковує його власника та дозволи; звичайна копія потребує окремої реєстрації.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Старим кораблям власник автоматично не вгадується. Адміністратор перевіряє власника та вводить /vs_sails ship assign ID Місто. До цього старий корабель захищений від усіх звичайних дій у будь-якому приваті Towny.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Особистий корабель, зібраний гравцем без міста, може зареєструвати його записаний засновник після вступу до міста й отримання права керувати флотом: /vs_sails ship claim ID.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 98
+}

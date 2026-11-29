@@ -1,0 +1,33 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Зберігання їжі",
+  "pages": [
+    {
+      "anchor": "small_vessels",
+      "text": "Зберігання їжі$(br2)Псування їжі TFC вимкнене. Стара порада сушити, солити, маринувати чи консервувати їжу для зупинки цього таймера не потрібна. Використовуй доступні кулінарні рецепти збірки.",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "anchor": "large_vessels",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "salting",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "vinegar",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "pests",
+      "text": "Чинні рецепти та докладні інструкції дивись у Довіднику Empirecraft і JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true
+}

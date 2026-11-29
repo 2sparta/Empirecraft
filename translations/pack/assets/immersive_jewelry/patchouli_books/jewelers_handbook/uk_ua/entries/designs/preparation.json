@@ -1,0 +1,30 @@
+{
+  "category": "immersive_jewelry:designs",
+  "icon": "immersive_jewelry:polishing_compound",
+  "name": "book.immersive_jewelry.entry.designs.preparation",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.designs.preparation.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.designs.preparation.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.designs.preparation.2",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.designs.preparation.3",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:designs/preparation",
+      "lesson": "staging_and_supplies",
+      "text": "book.immersive_jewelry.designs.preparation.watch.4",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 3
+}

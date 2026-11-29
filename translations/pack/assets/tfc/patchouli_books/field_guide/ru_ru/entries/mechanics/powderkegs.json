@@ -1,0 +1,16 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Порох і артилерія",
+  "pages": [
+    {
+      "text": "Порох і артилерія$(br2)Порохові бочки TFC вимкнені. Для вогнепальної зброї й артилерії використовуються рецепти збірки зі селітрою та сіркою TFC. Старий мод Sulfur Gunpowder вилучений. Точні пропорції, патрони й",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "деталі зброї відкривай у JEI.",
+      "type": "tfc:wrapped_text"
+    }
+  ],
+  "read_by_default": true
+}

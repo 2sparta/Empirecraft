@@ -1,0 +1,43 @@
+{
+  "category": "immersive_smithing:anvil",
+  "icon": "immersive_smithing:smiths_trough",
+  "name": "guide.immersive_smithing.smiths_trough.title",
+  "pages": [
+    {
+      "anchor": "fill",
+      "text": "book.immersive_smithing.anvil.smiths_trough.0.text",
+      "title": "book.immersive_smithing.anvil.smiths_trough.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "title": "book.immersive_smithing.anvil.smiths_trough.1.title",
+      "topic": "trough",
+      "type": "immersive_smithing:live_facts"
+    },
+    {
+      "anchor": "quench",
+      "text": "book.immersive_smithing.anvil.smiths_trough.2.text",
+      "title": "book.immersive_smithing.anvil.smiths_trough.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "interrupt",
+      "text": "book.immersive_smithing.anvil.smiths_trough.3.text",
+      "title": "book.immersive_smithing.anvil.smiths_trough.3.title",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:anvil/smiths_trough",
+      "lesson": "quench",
+      "text": "book.immersive_smithing.anvil.smiths_trough.4.text",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:anvil/smiths_trough",
+      "lesson": "quench_interruptions",
+      "text": "book.immersive_smithing.anvil.smiths_trough.5.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 2
+}

@@ -1,0 +1,20 @@
+{
+  "category": "immersive_jewelry:workshop",
+  "icon": "minecraft:emerald",
+  "name": "handbook.immersive_jewelry.jeweler.title",
+  "pages": [
+    {
+      "text": "handbook.immersive_jewelry.jeweler.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.jeweler.1",
+      "type": "patchouli:text"
+    },
+    {
+      "topic": "workshop",
+      "type": "immersive_jewelry:policy_card"
+    }
+  ],
+  "sortnum": 0
+}

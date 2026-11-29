@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:crafting_table",
+  "name": "Механічна майстерня Create",
+  "parent": "empirecraft_guidebook:crafts",
+  "sortnum": 4
+}

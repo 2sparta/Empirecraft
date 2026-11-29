@@ -1,0 +1,78 @@
+{
+  "category": "weaversparadise:getting_started",
+  "icon": "weaversparadise:needle_with_thread",
+  "name": "Просунуті матеріали",
+  "pages": [
+    {
+      "text": "Для створення деяких предметів одягу потрібні складніші матеріали. Для більшості таких рецептів потрібно використовувати голку з ниткою. Предмети з якістю використовуються для розрахунку середньої якості фінального результату.",
+      "type": "patchouli:text"
+    },
+    {
+      "recipe": "weaversparadise:needle_recipe",
+      "recipe2": "weaversparadise:needle_threading_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "recipe": "weaversparadise:button_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "cotton_base",
+      "recipe": "weaversparadise:upperwear_base_cotton_recipe",
+      "recipe2": "weaversparadise:upperwear_base_buttons_cotton_recipe",
+      "title": "Бавовняна основа",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "silk_base",
+      "recipe": "weaversparadise:upperwear_base_silk_recipe",
+      "recipe2": "weaversparadise:upperwear_base_buttons_silk_recipe",
+      "title": "Шовкова основа",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "wool_base",
+      "recipe": "weaversparadise:upperwear_base_wool_recipe",
+      "recipe2": "weaversparadise:upperwear_base_buttons_wool_recipe",
+      "title": "Вовняна основа",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "cotton_sleeves",
+      "recipe": "weaversparadise:sleeve_long_cotton_recipe",
+      "recipe2": "weaversparadise:sleeve_short_cotton_recipe",
+      "title": "Бавовняні рукави",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "silk_sleeves",
+      "recipe": "weaversparadise:sleeve_long_silk_recipe",
+      "recipe2": "weaversparadise:sleeve_short_silk_recipe",
+      "title": "Шовкові рукави",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "wool_sleeves",
+      "recipe": "weaversparadise:sleeve_long_wool_recipe",
+      "recipe2": "weaversparadise:sleeve_short_wool_recipe",
+      "title": "Вовняні рукави",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "cotton_pant_legs",
+      "recipe": "weaversparadise:pant_leg_cotton_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "silk_pant_legs",
+      "recipe": "weaversparadise:pant_leg_silk_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "anchor": "jeans_pant_legs",
+      "recipe": "weaversparadise:pant_leg_jeans_recipe",
+      "type": "patchouli:crafting"
+    }
+  ],
+  "sortnum": 4
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:wheat",
+  "name": "Землеробство й дикі культури",
+  "parent": "empirecraft_guidebook:homestead",
+  "sortnum": 0
+}

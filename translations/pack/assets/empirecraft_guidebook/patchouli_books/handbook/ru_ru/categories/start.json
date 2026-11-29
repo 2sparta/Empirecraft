@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:book",
+  "name": "Перші кроки",
+  "parent": "empirecraft_guidebook:world",
+  "sortnum": 0
+}

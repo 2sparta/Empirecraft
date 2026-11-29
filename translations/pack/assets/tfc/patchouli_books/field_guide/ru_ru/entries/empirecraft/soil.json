@@ -1,0 +1,26 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "empirecraft_tfc:dirt/chernozem": 0,
+    "empirecraft_tfc:grass/chernozem": 0,
+    "farmersdelight:organic_compost": 0,
+    "farmersdelight:rich_soil": 0
+  },
+  "icon": "farmersdelight:organic_compost",
+  "name": "Ґрунт і добрива",
+  "pages": [
+    {
+      "text": "Ґрунт і добрива$(br2)Затисни Shift і клацни порожньою рукою рослину або ґрунт під нею. Підказка покаже придатні ґрунти, основну поживну речовину та її запас. Чорнозем дає природну надбавку до родючості.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Внеси добриво TFC, клацнувши ріллю, підніжжя рослини або її ґрунт. Органічний компост додає азот, фосфор і калій. Враховуй також воду, світло та сезон.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Якщо адміністратор вимкнув ріст керованих рослин, вони залишаться на своїй стадії навіть на придатній ділянці.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 32
+}

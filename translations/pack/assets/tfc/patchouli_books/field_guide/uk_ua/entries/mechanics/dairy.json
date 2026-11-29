@@ -1,0 +1,31 @@
+{
+  "category": "tfc:mechanics",
+  "extra_recipe_mappings": {
+    "minecraft:milk_bucket": 0,
+    "tfc:food/cheese": 1
+  },
+  "icon": "tfc:textures/item/food/cheese.png",
+  "name": "Молочні продукти",
+  "pages": [
+    {
+      "text": "$(thing)Dairy$() is a $(l:getting_started/food_and_water#nutrients)Nutrient$() obtained from the milk produced by $(l:mechanics/animal_husbandry#dairy_animals)Dairy Animals$(). It can be drank, or processed into $(thing)Cheese$(). Drinking can be done out of a jug, and always restores $(l:getting_started/food_and_water#thirst)Thirst$(). However, it only adds to nutrition when drank after eating a food. Practically, this means that drinking milk twice in a row is ineffectual. A meal must precede it.",
+      "title": "Молочний продукт",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Щоб розпочати процес $(thing)приготування сиру$() треба додати до $(thing)молока$() трохи $(thing)оцету$(). Це треба робити у $(l:mechanics/barrels)діжці$(), у пропорції 9:1. Влий у діжку 9 відер молока, та додай одне відро оцту. Це є найлегшим варіантом отримання $(thing)молочного згустку$().",
+      "type": "patchouli:text"
+    },
+    {
+      "recipe": "tfc:barrel/curdling",
+      "text": "Після змішування молока та оцту воно згорнеться, якщо його закрити в діжці на вісім годин. Для цього не потрібні додаткові інгредієнти, лише час.",
+      "type": "tfc:sealed_barrel_recipe"
+    },
+    {
+      "recipe": "tfc:barrel/cheese",
+      "text": "Для виготовлення сиру треба отриманий молочний згусток знову закрити у діжці на вісім годин. Сир є молочним продуктом тривалого зберігання, і його можна використовувати в деяких стравах, наприклад у $(l:mechanics/sandwiches)бутербродах$().",
+      "type": "tfc:sealed_barrel_recipe"
+    }
+  ],
+  "read_by_default": true
+}

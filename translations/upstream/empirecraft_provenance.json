@@ -1,0 +1,32 @@
+{
+  "en_us": {
+    "guild.empirecraft_provenance.armorers": "Armourers' Guild",
+    "guild.empirecraft_provenance.founders": "Founders' Guild",
+    "guild.empirecraft_provenance.smiths": "Smiths' Guild",
+    "guild.empirecraft_provenance.weavers": "Weavers' Guild",
+    "tooltip.empirecraft_provenance.day": "Forged on day %s",
+    "tooltip.empirecraft_provenance.guild": "Mark: %s",
+    "tooltip.empirecraft_provenance.maker": "Made by %s",
+    "tooltip.empirecraft_provenance.origin": "Workshop at %s (%s)"
+  },
+  "ru_ru": {
+    "guild.empirecraft_provenance.armorers": "Гильдия бронников",
+    "guild.empirecraft_provenance.founders": "Гильдия литейщиков",
+    "guild.empirecraft_provenance.smiths": "Гильдия кузнецов",
+    "guild.empirecraft_provenance.weavers": "Гильдия ткачей",
+    "tooltip.empirecraft_provenance.day": "Выковано в день %s",
+    "tooltip.empirecraft_provenance.guild": "Клеймо: %s",
+    "tooltip.empirecraft_provenance.maker": "Изготовил %s",
+    "tooltip.empirecraft_provenance.origin": "Мастерская: %s (%s)"
+  },
+  "uk_ua": {
+    "guild.empirecraft_provenance.armorers": "Гільдія бронників",
+    "guild.empirecraft_provenance.founders": "Гільдія ливарів",
+    "guild.empirecraft_provenance.smiths": "Гільдія ковалів",
+    "guild.empirecraft_provenance.weavers": "Гільдія ткачів",
+    "tooltip.empirecraft_provenance.day": "Викувано в день %s",
+    "tooltip.empirecraft_provenance.guild": "Клеймо: %s",
+    "tooltip.empirecraft_provenance.maker": "Виготовив %s",
+    "tooltip.empirecraft_provenance.origin": "Майстерня: %s (%s)"
+  }
+}

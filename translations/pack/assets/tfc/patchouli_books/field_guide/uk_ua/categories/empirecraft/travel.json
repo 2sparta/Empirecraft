@@ -1,0 +1,7 @@
+{
+  "description": "Віз, вітрила, питна вода та рибальські снасті.",
+  "icon": "astikorcarts:supply_cart",
+  "name": "Подорожі",
+  "parent": "tfc:empirecraft",
+  "sortnum": 3
+}

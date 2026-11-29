@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:raw_copper",
+  "name": "Руди й мінерали",
+  "parent": "empirecraft_guidebook:crafts",
+  "sortnum": 1
+}

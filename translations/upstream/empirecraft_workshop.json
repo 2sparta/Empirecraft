@@ -1,0 +1,16 @@
+{
+  "en_us": {
+    "workshop.casting.collect": "Collect finished batch",
+    "workshop.casting.diameter": "Diameter: 5–490 mm, multiples of 5",
+    "workshop.casting.need_fuel": "Metal and enough furnace fuel are required in inventory. Diameter must be 5–490 mm, a multiple of 5.",
+    "workshop.casting.progress": "Melting: %s%%",
+    "workshop.casting.start": "Melt · fuel in inventory"
+  },
+  "uk_ua": {
+    "workshop.casting.collect": "Забрати готову партію",
+    "workshop.casting.diameter": "Діаметр: 5–490 мм, кратний 5",
+    "workshop.casting.need_fuel": "Потрібні метал і достатньо палива в інвентарі. Діаметр — 5–490 мм, кратний 5.",
+    "workshop.casting.progress": "Виплавлення: %s%%",
+    "workshop.casting.start": "Виплавити · паливо в інвентарі"
+  }
+}

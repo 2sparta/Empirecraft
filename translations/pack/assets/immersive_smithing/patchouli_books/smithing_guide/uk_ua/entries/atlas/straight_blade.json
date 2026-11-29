@@ -1,0 +1,26 @@
+{
+  "category": "immersive_smithing:atlas",
+  "icon": "minecraft:iron_sword",
+  "name": "process.immersive_smithing.straight_blade",
+  "pages": [
+    {
+      "profile": "immersive_smithing:straight_blade",
+      "type": "immersive_smithing:process_card"
+    },
+    {
+      "profile": "immersive_smithing:straight_blade",
+      "type": "immersive_smithing:process_examples"
+    },
+    {
+      "text": "book.immersive_smithing.atlas.straight_blade.2.text",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:atlas/straight_blade",
+      "lesson": "atlas_straight_blade",
+      "text": "та прокручуйте, щоб віддзеркалити її.",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 0
+}

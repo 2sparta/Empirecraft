@@ -1,0 +1,26 @@
+{
+  "category": "immersive_jewelry:designs",
+  "icon": "immersive_jewelry:jewelers_bench",
+  "name": "book.immersive_jewelry.entry.designs.folio",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.designs.folio.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.designs.folio.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.designs.folio.2",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:designs/folio",
+      "lesson": "folio_and_sketch",
+      "text": "book.immersive_jewelry.designs.folio.watch.3",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 0
+}

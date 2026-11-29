@@ -1,0 +1,11 @@
+{
+  "components": [
+    {
+      "class": "com.otectus.immersivejewelry.client.guide.PolicyCard",
+      "topic": "#topic",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

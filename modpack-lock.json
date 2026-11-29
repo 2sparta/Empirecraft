@@ -1032,7 +1032,7 @@
     },
     {
       "id": "empirecraft_pack_fixes",
-      "file": "empirecraft-pack-fixes-1.0.2.jar",
+      "file": "empirecraft-pack-fixes-1.0.3.jar",
       "version": "1.0.2",
       "sides": [
         "client",
@@ -1042,10 +1042,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.2: chunk palette serialization, safe Ponder/JEI and Bukkit mount getters. Exact native and bytecode checks: pack-fixes/audit/runtime-release.json.",
-      "sha256": "bfee580f826c903798139d9fc638d20175b4628da7d6043cde00f31b3f373414",
-      "sha512": "66d0874753533e94243b197471d1721ab71305425a61b1d83e19d25169c471254c14460f190ed15a25c66aa5d5e2fb94e8577d1fa1574e5cb81c16620f58b91d",
-      "size": 823625,
-      "git_sha": "2e9b17cc62d4b3d529e6f6c6a40f212a913236e4"
+      "sha256": "f1bb871b7a51b7d15b6aa8a7636ec4a10c15363a3a8643fcd71d04729d60d3ec",
+      "sha512": "1eed0e19be3845967fe846d999e6047f4dcbf714e819f841653e3132c258914b4b8aa9605fba8464560dc214b865068281441e8d338e92887ae21db604fd1980",
+      "size": 1866428,
+      "git_sha": "01e207e434f5886972ce21c0ff44473628b870e7"
     },
     {
       "id": "empirecraft_provenance",
@@ -1146,21 +1146,6 @@
       "size": 100856,
       "pin_reason": "Original Titles.rar font art; resource-only lowcodefml mod. Server transactions in titles/.",
       "git_sha": "7c8cd371a75514104fae52daf6996d6949ef6d2e"
-    },
-    {
-      "id": "empirecraft_towny",
-      "file": "empirecraft-towny-forge-0.6.0.jar",
-      "version": "0.6.0",
-      "sides": [
-        "server"
-      ],
-      "sha256": "5bbd8971d62efc5ebbeae6447fe32cddf4c2daab90f227f6fdbe7c618e9e3879",
-      "sha512": "6a74d3fa4aa0c2efba9a5d9527a30653c44818f622dff095f9fd1605407ce0add853d110946fa73588f7825c92713801af33f892b1c9483533b01bfe7a1ca41c",
-      "size": 3164849,
-      "git_sha": "c96bf21ccf0331e68e531ab640579693038aa039",
-      "source": "local:forge-migration",
-      "added": true,
-      "updated": true
     },
     {
       "id": "empirecraft_townymap",
@@ -2609,6 +2594,21 @@
       "size": 5716165,
       "pin_reason": "Native registration exclusions and bronze unification; native-content/ contains pinned inputs and validation.",
       "sha256": "933f30375180c27a70a94aa59757ced14175bb9155a83e92c8151f8db229d442"
+    },
+    {
+      "id": "empirecraft_towny",
+      "file": "empirecraft-towny-forge-0.6.0.jar",
+      "version": "0.6.0",
+      "sides": [
+        "server"
+      ],
+      "sha256": "5bbd8971d62efc5ebbeae6447fe32cddf4c2daab90f227f6fdbe7c618e9e3879",
+      "sha512": "6a74d3fa4aa0c2efba9a5d9527a30653c44818f622dff095f9fd1605407ce0add853d110946fa73588f7825c92713801af33f892b1c9483533b01bfe7a1ca41c",
+      "size": 3164849,
+      "git_sha": "c96bf21ccf0331e68e531ab640579693038aa039",
+      "source": "local:forge-migration",
+      "added": true,
+      "updated": true
     }
   ],
   "excluded": [

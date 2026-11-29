@@ -1,0 +1,25 @@
+{
+  "category": "empirecraft_guidebook:stone",
+  "icon": "minecraft:iron_axe",
+  "name": "Рубання дерева TreeChop",
+  "pages": [
+    {
+      "text": "Рубання дерева TreeChop$(br2)TreeChop дозволяє поступово підрубувати дерево. Серія ударів готує його до валки замість звичайного окремого руйнування кожної колоди. Працюй придатною сокирою й дивись на",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "індикатор рубання.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Режими рубання й валки перемикаються налаштованими клавішами моду. У власному вікні TreeChop можна переглянути поточний режим і поведінку присідання. Перед роботою поряд із дерев’яною будівлею звір, що саме ти",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "підрубуєш.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 17
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:honey_bottle",
+  "name": "Пиво, вино, чай і кава",
+  "parent": "empirecraft_guidebook:homestead",
+  "sortnum": 3
+}

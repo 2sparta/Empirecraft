@@ -1,0 +1,16 @@
+{
+  "category": "immersive_jewelry:care",
+  "icon": "minecraft:chest",
+  "name": "book.immersive_jewelry.entry.care.storage",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.care.storage.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.care.storage.1",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 2
+}

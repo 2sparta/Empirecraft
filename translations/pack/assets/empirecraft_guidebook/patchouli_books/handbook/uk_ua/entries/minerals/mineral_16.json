@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:minerals",
+  "icon": "minecraft:amethyst_shard",
+  "name": "Аметист",
+  "pages": [
+    {
+      "text": "Аметист$(br2)Аметист. Застосування: Наявні рецепти аметисту й порошок для склоробства.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Шукай відповідне родовище, добувай сировину та перевір потрібну форму матеріалу перед роботою. Результат або робочий матеріал: minecraft:amethyst_shard. Для порошку, сплаву чи обробленого самоцвіту вибери",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "відповідний поточний рецепт.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 245
+}

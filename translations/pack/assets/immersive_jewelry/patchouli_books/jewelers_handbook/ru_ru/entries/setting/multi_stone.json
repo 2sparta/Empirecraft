@@ -1,0 +1,22 @@
+{
+  "category": "immersive_jewelry:setting",
+  "icon": "immersive_jewelry:circlet",
+  "name": "book.immersive_jewelry.entry.setting.multi_stone",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.setting.multi_stone.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.setting.multi_stone.1",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:setting/multi_stone",
+      "lesson": "three_stones",
+      "text": "book.immersive_jewelry.setting.multi_stone.watch.2",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 3
+}

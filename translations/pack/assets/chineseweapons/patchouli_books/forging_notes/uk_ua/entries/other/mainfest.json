@@ -1,0 +1,21 @@
+{
+  "category": "chineseweapons:other",
+  "icon": "minecraft:feather",
+  "name": "patchouli.chineseweapons.book.entries.other.mainfest.name",
+  "pages": [
+    {
+      "images": [
+        "chineseweapons:textures/book/logo.png"
+      ],
+      "text": "patchouli.chineseweapons.book.entries.other.mainfest.pages.0.text",
+      "type": "image"
+    },
+    {
+      "link_text": "patchouli.chineseweapons.book.entries.other.mainfest.pages.2.text",
+      "text": "patchouli.chineseweapons.book.entries.other.mainfest.pages.1.text",
+      "type": "link",
+      "url": "https://www.ctnstudios.top"
+    }
+  ],
+  "sortnum": 0
+}

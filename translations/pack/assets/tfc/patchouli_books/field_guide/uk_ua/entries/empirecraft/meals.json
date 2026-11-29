@@ -1,0 +1,61 @@
+{
+  "category": "tfc:empirecraft/kitchen",
+  "extra_recipe_mappings": {
+    "dumplings_delight:beef_tomato_boiled_dumpling": 0,
+    "dumplings_delight:calamari_boiled_dumpling": 0,
+    "dumplings_delight:chicken_mushroom_boiled_dumpling": 0,
+    "dumplings_delight:cod_boiled_dumpling": 0,
+    "dumplings_delight:dandelion_leaf_boiled_dumpling": 0,
+    "dumplings_delight:dumpling_medley": 0,
+    "dumplings_delight:eggplant_egg_boiled_dumpling": 0,
+    "dumplings_delight:fungus_boiled_dumpling": 0,
+    "dumplings_delight:garlic_chive_egg_boiled_dumpling": 0,
+    "dumplings_delight:mushroom_boiled_dumpling": 0,
+    "dumplings_delight:mutton_boiled_dumpling": 0,
+    "dumplings_delight:pork_cabbage_boiled_dumpling": 0,
+    "dumplings_delight:pork_cabbage_wonton": 0,
+    "dumplings_delight:pork_carrot_wonton": 0,
+    "dumplings_delight:pork_fennel_boiled_dumpling": 0,
+    "dumplings_delight:pork_kelp_boiled_dumpling": 0,
+    "dumplings_delight:pork_mushroom_wonton": 0,
+    "dumplings_delight:pork_potato_boiled_dumpling": 0,
+    "dumplings_delight:pufferfish_boiled_dumpling": 0,
+    "dumplings_delight:rabbit_meat_boiled_dumpling": 0,
+    "dumplings_delight:salmon_boiled_dumpling": 0,
+    "dumplings_delight:tomato_egg_boiled_dumpling": 0,
+    "farmersdelight:cabbage_rolls": 0,
+    "farmersdelight:chicken_soup": 0,
+    "farmersdelight:cooked_rice": 0,
+    "farmersdelight:honey_glazed_ham_block": 0,
+    "farmersdelight:kelp_roll": 0,
+    "farmersdelight:noodle_soup": 0,
+    "farmersdelight:onion_soup": 0,
+    "farmersdelight:pumpkin_soup": 0,
+    "farmersdelight:rice_roll_medley_block": 0,
+    "farmersdelight:roast_chicken_block": 0,
+    "farmersdelight:shepherds_pie_block": 0,
+    "farmersdelight:stuffed_pumpkin_block": 0,
+    "farmersdelight:vegetable_soup": 0
+  },
+  "icon": "farmersdelight:cooked_rice",
+  "name": "Страви й порції",
+  "pages": [
+    {
+      "text": "Страви й порції$(br2)Для готової страви перевір потрібну тару й проміжні заготовки у JEI. Великі страви Farmer’s Delight ставлять на поверхню й беруть із них окремі порції. Для супів підготуй миски.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Розділи кухню на сировину, нарізання, нагрівання, змішування та готові порції. Farmer’s Delight дає ножі, дошку й казанок; інші харчові моди додають інгредієнти та страви для цих робочих місць.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Перед приготуванням відкрий конкретний рецепт і перевір тару, інструмент, паливо та всі продукти. Частина страв потребує проміжного нарізаного продукту або борошна, а не сирого врожаю.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Для походу готуй їжу з відповідним насиченням, питну воду й запас тари. Супи та бульйони також можуть відновлювати частину спраги. Алкоголь використовуй як окремий продукт із власною дією.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 38
+}

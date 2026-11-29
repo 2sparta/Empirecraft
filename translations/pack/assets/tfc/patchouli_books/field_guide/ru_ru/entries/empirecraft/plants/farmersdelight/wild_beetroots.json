@@ -1,0 +1,25 @@
+{
+  "category": "tfc:empirecraft/growing",
+  "extra_recipe_mappings": {
+    "farmersdelight:wild_beetroots": 0,
+    "minecraft:beetroot": 0,
+    "minecraft:beetroot_seeds": 0
+  },
+  "icon": "minecraft:beetroot_seeds",
+  "name": "Буряк",
+  "pages": [
+    {
+      "text": "Буряк$(br2)На ріллю висівай насіння. Після збирання стиглого буряка залиш частину насіння для повторного посіву.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Бажані ґрунти — супісок, суглинок, мулистий суглинок. Допустимі — чорнозем, мул. Основна поживна речовина — калій. Для перевірки в грі затисни Shift і клацни порожньою рукою рослину або ґрунт.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Дика поява — придатна природна місцевість. Шукай навесні, влітку й восени. Для посівів діють окремі умови росту.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 5
+}

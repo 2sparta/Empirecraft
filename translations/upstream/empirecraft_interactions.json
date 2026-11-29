@@ -1,0 +1,20 @@
+{
+  "en_us": {
+    "empirecraft.animal.pen.clear": "Cleared this animal's shelter.",
+    "empirecraft.animal.pen.look": "Look at a tame animal you own.",
+    "empirecraft.animal.pen.set": "Set a shelter for this animal when it is frightened.",
+    "empirecraft.table.look": "Look at a nearby game table.",
+    "empirecraft.table.owner": "The table owner or an operator can change guest access.",
+    "empirecraft.table.private": "Private table. New seats are open to the owner.",
+    "empirecraft.table.public": "Public table. Visitors can take available seats."
+  },
+  "uk_ua": {
+    "empirecraft.animal.pen.clear": "Місце укриття тварини скинуто.",
+    "empirecraft.animal.pen.look": "Наведіть приціл на приручену тварину, яка вам належить.",
+    "empirecraft.animal.pen.set": "Позначено місце, куди тварина бігтиме під час тривоги.",
+    "empirecraft.table.look": "Наведіть приціл на ігровий стіл поблизу.",
+    "empirecraft.table.owner": "Змінювати доступ може власник столу або оператор.",
+    "empirecraft.table.private": "Приватний стіл. Нові місця доступні власнику.",
+    "empirecraft.table.public": "Публічний стіл. Відвідувачі можуть займати вільні місця."
+  }
+}

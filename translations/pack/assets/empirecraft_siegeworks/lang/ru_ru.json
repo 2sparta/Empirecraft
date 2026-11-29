@@ -1,0 +1,9 @@
+{
+  "empirecraft_siegeworks.blueprint": "План",
+  "empirecraft_siegeworks.hammer": "Молоток",
+  "empirecraft_siegeworks.hammers": "Также работают молотки Overgeared и TFC.",
+  "empirecraft_siegeworks.instructions": "Итоговые данные по всему двигателю/предмету. Нарисуйте его чертеж на чертежном столе. Постройте по этапам чертежа. Держите молоток; материалы в инвентаре.",
+  "empirecraft_siegeworks.quality": "Подсчеты за чистый чертеж. Более низкое качество увеличивает материальные затраты.",
+  "empirecraft_siegeworks.stages": "Этапы: %s чистый план",
+  "empirecraft_siegeworks.title": "Строительство Siegeworks"
+}

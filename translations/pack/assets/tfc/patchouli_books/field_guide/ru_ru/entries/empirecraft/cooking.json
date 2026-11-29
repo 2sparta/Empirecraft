@@ -1,0 +1,21 @@
+{
+  "category": "tfc:empirecraft/kitchen",
+  "extra_recipe_mappings": {
+    "farmersdelight:cooking_pot": 0,
+    "farmersdelight:skillet": 0,
+    "farmersdelight:stove": 0
+  },
+  "icon": "farmersdelight:cooking_pot",
+  "name": "Казанок, плита й пательня",
+  "pages": [
+    {
+      "text": "Казанок, плита й пательня$(br2)Постав казанок над джерелом тепла, наприклад плитою або багаттям. Додай інгредієнти за рецептом і, якщо страва цього потребує, поклади потрібну миску чи іншу тару у слот",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "видачі. Пательню також можна поставити над джерелом тепла.",
+      "type": "tfc:empirecraft/wrapped_text"
+    }
+  ],
+  "sortnum": 36
+}

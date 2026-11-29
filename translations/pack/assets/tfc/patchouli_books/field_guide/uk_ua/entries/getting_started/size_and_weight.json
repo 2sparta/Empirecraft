@@ -1,0 +1,14 @@
+{
+  "category": "tfc:getting_started",
+  "icon": "minecraft:book",
+  "name": "Розміри й стаки",
+  "pages": [
+    {
+      "anchor": "overburdening",
+      "text": "Розміри й стаки$(br2)Обмеження ваги TFC та зменшені стаки вимкнені. Злитки складаються звичайними стаками по 64. Температура предмета TFC при цьому зберігається: гарячі предмети без щипців можуть обпікати.",
+      "type": "tfc:wrapped_text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 9
+}

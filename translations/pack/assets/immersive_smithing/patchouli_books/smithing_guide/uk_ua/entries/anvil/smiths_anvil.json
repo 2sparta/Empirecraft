@@ -1,0 +1,31 @@
+{
+  "category": "immersive_smithing:anvil",
+  "icon": "immersive_smithing:smiths_anvil",
+  "name": "guide.immersive_smithing.smiths_anvil.title",
+  "pages": [
+    {
+      "anchor": "place",
+      "text": "book.immersive_smithing.anvil.smiths_anvil.0.text",
+      "title": "book.immersive_smithing.anvil.smiths_anvil.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "broken",
+      "text": "book.immersive_smithing.anvil.smiths_anvil.1.text",
+      "title": "book.immersive_smithing.anvil.smiths_anvil.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.anvil.smiths_anvil.2.text",
+      "title": "book.immersive_smithing.anvil.smiths_anvil.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:anvil/smiths_anvil",
+      "lesson": "anvil_basics",
+      "text": "book.immersive_smithing.anvil.smiths_anvil.3.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 0
+}

@@ -1,0 +1,19 @@
+{
+  "category": "weaversparadise:interesting_stuff",
+  "icon": "weaversparadise:player_plushie",
+  "name": "Плюшевые игрушки!",
+  "pages": [
+    {
+      "item": "weaversparadise:player_plushie",
+      "text": "В некоторых сундуках в мире можно найти плюшевые игрушки игрока!$(br)Чтобы изменить скин такой игрушки, переименуйте Жетон переименования плюшевой игрушки игрока на наковальне в имя нужного игрока, а затем совместите его с игрушкой в верстаке.",
+      "title": "Плюшевые игрушки!",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "recipe": "weaversparadise:player_plushie_rename_token_recipe",
+      "recipe2": "weaversparadise:plushie_renaming_recipe",
+      "title": "Рецепты",
+      "type": "patchouli:crafting"
+    }
+  ]
+}

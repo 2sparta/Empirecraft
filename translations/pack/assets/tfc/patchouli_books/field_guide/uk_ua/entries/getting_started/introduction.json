@@ -1,0 +1,22 @@
+{
+  "category": "tfc:getting_started",
+  "icon": "minecraft:book",
+  "name": "Польовий посібник Empirecraft",
+  "pages": [
+    {
+      "anchor": "knife",
+      "text": "Польовий посібник Empirecraft$(br2)Цей світ використовує правила Empirecraft. Основний докладний довідник відкривається через /guides. Налаштування нового світу TFC, його здоров’я, спрага,",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "харчові групи та календар не застосовуються.",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "Сезони визначає чинний календар збірки, спрагу й температуру — Legendary Survival Overhaul. Подальші змінені статті пояснюють саме нашу інтеграцію.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 0
+}

@@ -1,0 +1,33 @@
+{
+  "category": "tfc:empirecraft/workshop",
+  "extra_recipe_mappings": {
+    "create:basin": 0,
+    "create:crushing_wheel": 0,
+    "create:deployer": 0,
+    "create:depot": 0,
+    "create:encased_fan": 0,
+    "create:mechanical_crafter": 0,
+    "create:mechanical_mixer": 0,
+    "create:mechanical_press": 0,
+    "create:mechanical_saw": 0,
+    "create:millstone": 0,
+    "create:spout": 0
+  },
+  "icon": "create:mechanical_press",
+  "name": "Переробка в Create",
+  "pages": [
+    {
+      "text": "Переробка в Create$(br2)На пресі виготовляй потрібний різновид листа з правильної заготовки. Пилкою обробляй дозволені деталі, зокрема стрижні, дерев’яні частини й компоненти вогнепалу за поточними",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "рецептами.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Зберігай проміжні результати окремо. Перед з’єднанням двох машин перевір, що вихід першої точно є входом другої. Для автоматизації додай контроль виходу, щоб заповнений склад не зупинив весь ланцюжок.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 45
+}

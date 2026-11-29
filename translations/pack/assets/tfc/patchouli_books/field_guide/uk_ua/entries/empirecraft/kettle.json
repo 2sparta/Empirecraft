@@ -1,0 +1,24 @@
+{
+  "category": "tfc:empirecraft/kitchen",
+  "extra_recipe_mappings": {
+    "farmersrespite:black_tea": 0,
+    "farmersrespite:coffee": 0,
+    "farmersrespite:green_tea": 0,
+    "farmersrespite:kettle": 0,
+    "farmersrespite:yellow_tea": 0,
+    "rusticdelight:coffee": 0
+  },
+  "icon": "farmersrespite:kettle",
+  "name": "Чайник і гарячі напої",
+  "pages": [
+    {
+      "text": "Чайник і гарячі напої$(br2)Для чайника Farmer’s Respite підготуй джерело тепла, воду, потрібні листки чи зерна та відповідну тару. Подивись рецепт напою в JEI, щоб відрізнити чайник від маршрутів приготування Rustic",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Радість.",
+      "type": "tfc:empirecraft/wrapped_text"
+    }
+  ],
+  "sortnum": 40
+}

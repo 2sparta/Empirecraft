@@ -1,0 +1,30 @@
+{
+  "category": "weaversparadise:dyemaking",
+  "icon": "weaversparadise:mortar_and_pestle",
+  "name": "Начнём с основ",
+  "pages": [
+    {
+      "recipe": "weaversparadise:dyemaking_table_recipe",
+      "text": "Для начала работы с красителями понадобится Станция Изготовления Красителей и 2 Бутылочки",
+      "title": "Начнём с основ",
+      "type": "patchouli:crafting"
+    },
+    {
+      "recipe": "weaversparadise:pestle_recipe",
+      "recipe2": "weaversparadise:mortar_and_pestle_recipe",
+      "type": "patchouli:crafting"
+    },
+    {
+      "text": "Стандартный Бутилированный Краситель создаётся из: Бутылочки с водой, Бутылочки, и любых красителей и/или пигментов. Чтобы создать более специализированные красители, добавьте Ядро Красителя во время создания которое обозначит $(l:weaversparadise:dyemaking/dye_types)Тип Красителя$().",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "double_dye",
+      "item": "weaversparadise:dye_core",
+      "text": "Некоторые Типы Красителей требуют второй цвет. Чтобы добавить второй цвет к существующему Бутилированному Красителю, положите его в Станция Изготовления Красителей в слот для Бутылочки с водой, и добавьте второй краситель или пигмент.",
+      "title": "Двойные Цвета",
+      "type": "patchouli:spotlight"
+    }
+  ],
+  "sortnum": 1
+}

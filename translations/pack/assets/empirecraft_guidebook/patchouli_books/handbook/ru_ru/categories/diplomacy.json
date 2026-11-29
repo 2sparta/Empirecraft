@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:written_book",
+  "name": "Політика, союзи та васали",
+  "parent": "empirecraft_guidebook:society",
+  "sortnum": 1
+}

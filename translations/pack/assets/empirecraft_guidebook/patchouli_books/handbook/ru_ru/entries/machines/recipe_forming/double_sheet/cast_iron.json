@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:machines",
+  "icon": "tfc:metal/double_sheet/cast_iron",
+  "name": "Подвійний лист сірого чавуну (4 злитки)",
+  "pages": [
+    {
+      "recipe": "empirecraft_tfc:forming/double_sheet/cast_iron",
+      "type": "patchouli:crafting"
+    },
+    {
+      "text": "Рецепт використовує матеріали саме поточної інтеграції. Підготуй точний тип заготовки й потрібну кількість. Використання результату переглядай у JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 296
+}

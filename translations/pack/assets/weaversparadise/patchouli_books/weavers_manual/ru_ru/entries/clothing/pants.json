@@ -1,0 +1,52 @@
+{
+  "category": "weaversparadise:clothing_items",
+  "icon": "weaversparadise:pants_cotton",
+  "name": "Штаны",
+  "pages": [
+    {
+      "text": "Слот Curio: Штаны$(br)",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "$(br)$(#FF5555)$(bold)> Проклятие Утраты$()$(br)$(#FF5555)$(bold)> Проклятие Несъёмности$()$(br)$(#FF55FF)$(bold)> Прочность I-V$()$(br)$(#FF55FF)$(bold)> Починка$()$(br2)$(bold)Хлопок:$()$(br)$(#FF55FF)$(bold)> Мягкий и Уютный I-V - добавляет до +10% к эффективности движения$(bold)$()$(br2)$(bold)Шёлк:$()$(br)$(#FF55FF)$(bold)> Грация I-V - добавляет до +10% к эффективности передвижения в воде$()$(br2)$(bold)Джинс:$()$(br)$(#FF55FF)$(bold)Крепыш - шанс до 16.6% отразить любую стрелу при попадании.$()",
+      "title": "Зачарования",
+      "type": "patchouli:text"
+    },
+    {
+      "entity": "minecraft:item{Item:{id:\"weaversparadise:pants_cotton\", Count:1b}}",
+      "name": "Хлопковые Штаны",
+      "offset": 0,
+      "scale": 2,
+      "type": "weaversparadise:single_sided_clothing_list"
+    },
+    {
+      "recipe": "weaversparadise:pants_cotton_recipe",
+      "text": "$(l:weaversparadise:getting_started/advanced_materials#cotton_pant_legs)Этот рецепт использует продвинутые материалы$()",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "minecraft:item{Item:{id:\"weaversparadise:pants_silk\", Count:1b}}",
+      "name": "Шёлковые штаны",
+      "offset": 0,
+      "scale": 2,
+      "type": "weaversparadise:single_sided_clothing_list"
+    },
+    {
+      "recipe": "weaversparadise:pants_silk_recipe",
+      "text": "$(l:weaversparadise:getting_started/advanced_materials#silk_pant_legs)Этот рецепт использует продвинутые материалы$()",
+      "type": "patchouli:crafting"
+    },
+    {
+      "entity": "minecraft:item{Item:{id:\"weaversparadise:pants_jeans\", Count:1b}}",
+      "name": "Джинсовые Штаны",
+      "offset": 0,
+      "scale": 2,
+      "type": "weaversparadise:single_sided_clothing_list"
+    },
+    {
+      "recipe": "weaversparadise:pants_jeans_recipe",
+      "text": "$(l:weaversparadise:getting_started/advanced_materials#jeans_pant_legs)Этот рецепт использует продвинутые материалы$()",
+      "type": "patchouli:crafting"
+    }
+  ]
+}

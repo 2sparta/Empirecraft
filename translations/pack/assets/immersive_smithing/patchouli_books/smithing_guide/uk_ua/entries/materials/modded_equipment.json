@@ -1,0 +1,60 @@
+{
+  "category": "immersive_smithing:materials",
+  "icon": "minecraft:iron_axe",
+  "name": "guide.immersive_smithing.modded_equipment.title",
+  "pages": [
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.0.text",
+      "title": "book.immersive_smithing.materials.modded_equipment.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.1.text",
+      "title": "book.immersive_smithing.materials.modded_equipment.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.2.text",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.3.text",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.4.text",
+      "title": "book.immersive_smithing.materials.modded_equipment.4.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.5.text",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.6.text",
+      "title": "book.immersive_smithing.materials.modded_equipment.6.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.7.text",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.materials.modded_equipment.8.text",
+      "title": "book.immersive_smithing.materials.modded_equipment.8.title",
+      "type": "patchouli:text"
+    },
+    {
+      "title": "book.immersive_smithing.materials.modded_equipment.9.title",
+      "topic": "integrations",
+      "type": "immersive_smithing:live_facts"
+    },
+    {
+      "entry": "immersive_smithing:materials/modded_equipment",
+      "lesson": "recipe_routes",
+      "text": "book.immersive_smithing.materials.modded_equipment.10.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 2
+}

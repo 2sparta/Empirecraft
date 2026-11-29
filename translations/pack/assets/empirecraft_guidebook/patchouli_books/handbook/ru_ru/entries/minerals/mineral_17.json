@@ -1,0 +1,21 @@
+{
+  "category": "empirecraft_guidebook:minerals",
+  "icon": "minecraft:diamond",
+  "name": "Алмаз",
+  "pages": [
+    {
+      "text": "Алмаз$(br2)Алмаз. Застосування: Наявні алмазні рецепти без другого предмета алмаза.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Шукай відповідне родовище, добувай сировину та перевір потрібну форму матеріалу перед роботою. Результат або робочий матеріал: minecraft:diamond. Для порошку, сплаву чи обробленого самоцвіту вибери відповідний поточний",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "рецепт.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 246
+}

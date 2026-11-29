@@ -1,0 +1,19 @@
+{
+  "components": [
+    {
+      "class": "com.otectus.immersivesmithing.client.guide.WatchButton",
+      "entry": "#entry",
+      "lesson": "#lesson",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "max_width": 116,
+      "text": "текст",
+      "type": "patchouli:text",
+      "x": 0,
+      "y": 26
+    }
+  ]
+}

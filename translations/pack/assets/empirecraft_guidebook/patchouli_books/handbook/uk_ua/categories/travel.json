@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:saddle",
+  "name": "Подорожі, вози й спорядження",
+  "parent": "empirecraft_guidebook:world",
+  "sortnum": 3
+}

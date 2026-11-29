@@ -1,0 +1,16 @@
+{
+  "components": [
+    {
+      "class": "com.otectus.immersivesmithing.client.guide.ProcessBrowser",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 14
+    },
+    {
+      "text": "заголовок",
+      "type": "patchouli:header",
+      "x": -1,
+      "y": 0
+    }
+  ]
+}

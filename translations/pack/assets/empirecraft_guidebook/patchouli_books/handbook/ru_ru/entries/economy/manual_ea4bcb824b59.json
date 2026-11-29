@@ -1,0 +1,33 @@
+{
+  "category": "empirecraft_guidebook:economy",
+  "icon": "minecraft:gold_ingot",
+  "name": "Казни",
+  "pages": [
+    {
+      "text": "Казни$(br2)Команда — Дія$(br)/t bank [balance] — Монетні залишки казни свого міста$(br)/t bank deposit 10 [код] — Особисті монети → казна$(br)/t bank withdraw 10 [код] — Казна → особисті монети за наявності прав",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "/t банк банкир добавить игрока — $(br) /t банк банкир удалить игрока —",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "/t bank log [курсор] — Публічний журнал валюти міста$(br)/t bank gold balance — Старий золотий залишок міської казни$(br)/t bank gold withdraw 1 — Перенести старе золото казни до фізичної видачі через /cu collect$(br)/cu treasury",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "<володіння> [deposit — withdraw <сума> <код>] — Негородська казна",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "У всіх рядках /t bank можна замінити на /t treasury, /t банк, /t казна. Підлегла казна приймає валюту верховної незалежної держави; за відсутності валюти — BASE. Республіканські витрати продовжують потребувати",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "бюджетного погодження. Золотий резерв — забезпечення валюти, а не бюджет казни.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 133
+}

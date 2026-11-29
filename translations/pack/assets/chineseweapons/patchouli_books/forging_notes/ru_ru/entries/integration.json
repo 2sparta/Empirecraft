@@ -1,0 +1,11 @@
+{
+  "category": "chineseweapons:integration",
+  "icon": "chineseweapons:iron_mountain_character_armor_helmet",
+  "name": "Китайское оборудование",
+  "pages": [
+    {
+      "text": "Откройте главный справочник Empirecraft, глава об оборудовании на китайском языке. Оригинальные кредиты остаются здесь; JEI показывает текущие рецепты.",
+      "type": "patchouli:text"
+    }
+  ]
+}

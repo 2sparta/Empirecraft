@@ -1,0 +1,50 @@
+{
+  "category": "immersive_smithing:anvil",
+  "icon": "immersive_smithing:iron_smithing_hammer",
+  "name": "guide.immersive_smithing.shaping.title",
+  "pages": [
+    {
+      "anchor": "marks",
+      "text": "book.immersive_smithing.anvil.shaping.0.text",
+      "title": "book.immersive_smithing.anvil.shaping.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "heat",
+      "text": "book.immersive_smithing.anvil.shaping.1.text",
+      "title": "book.immersive_smithing.anvil.shaping.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "blows",
+      "text": "book.immersive_smithing.anvil.shaping.2.text",
+      "title": "book.immersive_smithing.anvil.shaping.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "flip",
+      "text": "book.immersive_smithing.anvil.shaping.3.text",
+      "title": "book.immersive_smithing.anvil.shaping.3.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "order",
+      "text": "book.immersive_smithing.anvil.shaping.4.text",
+      "title": "book.immersive_smithing.anvil.shaping.4.title",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:anvil/shaping",
+      "lesson": "turn_and_reheat",
+      "text": "book.immersive_smithing.anvil.shaping.5.text",
+      "type": "immersive_smithing:watch"
+    },
+    {
+      "entry": "immersive_smithing:anvil/shaping",
+      "lesson": "marks_and_recovery",
+      "text": "book.immersive_smithing.anvil.shaping.6.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 1
+}

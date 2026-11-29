@@ -1,0 +1,24 @@
+{
+  "category": "immersive_jewelry:stones",
+  "icon": "immersive_jewelry:rough_gem",
+  "name": "book.immersive_jewelry.entry.stones.appraisal",
+  "pages": [
+    {
+      "text": "book.immersive_jewelry.stones.appraisal.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.stones.appraisal.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.stones.appraisal.2",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.stones.appraisal.3",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 1
+}

@@ -1,0 +1,45 @@
+{
+  "category": "empirecraft_guidebook:economy",
+  "icon": "minecraft:gold_ingot",
+  "name": "Роботи та постачання",
+  "pages": [
+    {
+      "text": "Роботи та постачання$(br2)• /market jobs supply KRN 100.00 3 100 true Залізо для мосту — точний зразок у руці; true дозволяє часткову поставку.$(br)• /market contract ID deliver 30 — фізичне здавання в JOBS; за недоступної будівлі",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "й відкритого пункту повернення: contract ID recover 30.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "• /market jobs work KRN 100.00 7 40.00:Опори;60.00:Готовий_прохід опис результату, координати та правила приймання — резерв усієї оплати, 1–20 етапів, сума етапів дорівнює винагороді.$(br)• /market contract ID accept, submit 1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "докази, approve, dispute причина.$(br)• Після прийняття роботи одностороннє cancel недоступне.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Відсутність реакції протягом 48 годин або прострочення роботи переводить її в спір; гроші залишаються в резерві.$(br)• Незалежний адміністратор: /market contract ID arbitrate сума_виконавцю причина.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Розподіляється лише фактичний залишок резерву; міський збір утримується з виплати виконавцю.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "• Погоджені зміни опису та строку: /market contract ID amend дні новий_опис; погоджене розірвання: contract ID terminate сума_виконавцю причина. Друга сторона спочатку переглядає /market agreement",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "ID_ПРОПОЗИЦІЇ, потім підписує agreement accept ID_ПРОПОЗИЦІЇ.",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "Зміна етапів або їх фінансових сум після прийняття в цьому інтерфейсі не передбачена: можна погоджено завершити стару роботу й створити новий профінансований контракт. Контракт не перевозить вантаж між містами.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 124
+}

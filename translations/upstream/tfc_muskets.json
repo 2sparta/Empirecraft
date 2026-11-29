@@ -1,0 +1,18 @@
+{
+  "en_us": {
+    "item.tfc_muskets.blunderbuss_barrel": "Blunderbuss Barrel",
+    "item.tfc_muskets.bullet": "Bullet",
+    "item.tfc_muskets.gunpowder_pinch": "Gunpowder Pinch",
+    "item.tfc_muskets.musket_barrel": "Musket Barrel",
+    "item.tfc_muskets.scrap": "Metal Scrap",
+    "item.tfc_muskets.wooden_stock": "Wooden Stock"
+  },
+  "uk_ua": {
+    "item.tfc_muskets.blunderbuss_barrel": "Ствол мушкетона",
+    "item.tfc_muskets.bullet": "Куля",
+    "item.tfc_muskets.gunpowder_pinch": "Мірка пороху",
+    "item.tfc_muskets.musket_barrel": "Ствол мушкета",
+    "item.tfc_muskets.scrap": "Заготовка кулі",
+    "item.tfc_muskets.wooden_stock": "Дерев’яна ложа"
+  }
+}

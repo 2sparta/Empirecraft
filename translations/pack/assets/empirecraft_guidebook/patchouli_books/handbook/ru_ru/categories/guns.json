@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:gunpowder",
+  "name": "Вогнепальна зброя й порох",
+  "parent": "empirecraft_guidebook:equipment",
+  "sortnum": 1
+}

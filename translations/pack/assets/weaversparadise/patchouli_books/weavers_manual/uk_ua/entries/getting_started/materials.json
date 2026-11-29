@@ -1,0 +1,52 @@
+{
+  "category": "weaversparadise:getting_started",
+  "icon": "weaversparadise:cotton_boll",
+  "name": "Матеріали",
+  "pages": [
+    {
+      "text": "Weavers Paradise - це мод про створення одягу, але перш ніж перейти до цікавого, доведеться трохи забруднити руки.$(br2)Спершу познайомимося з основними матеріалами та тим, як обробляти їх для подальшого використання.",
+      "type": "patchouli:text"
+    },
+    {
+      "recipe": "weaversparadise:spinning_jenny_recipe",
+      "text": "Прядка Дженні - це крафтова станція, потрібна для переробки сировини на котушки.",
+      "type": "patchouli:crafting"
+    },
+    {
+      "item": "weaversparadise:raw_cotton",
+      "text": "Створюється з x4 $(l:weaversparadise:getting_started/plants#cotton)сирої бавовни$(/l). Має середні властивості й найпростіше добувається.",
+      "title": "Бавовна",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "tag:minecraft:wool",
+      "text": "Створюється з x1 будь-якої вовни. Має найбільшу міцність серед усіх матеріалів.",
+      "title": "Вовна",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "minecraft:string",
+      "text": "Створюється з x5 ниток. Має найменшу міцність.",
+      "title": "Шовк",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "item": "weaversparadise:jeans_spool",
+      "text": "Створюється з x4 бавовняних котушок. Має середні властивості.",
+      "title": "Джинс",
+      "type": "patchouli:spotlight"
+    },
+    {
+      "flag": "|mod:cold_sweat,mod:legendarysurvivaloverhaul",
+      "text": "Weavers Paradise також підтримує деякі температурні моди. Наразі:$(br)$(bold)> Cold Sweat$(br)$(bold)> Legendary Survival Overhaul",
+      "title": "Температура",
+      "type": "patchouli:text"
+    },
+    {
+      "flag": "|mod:cold_sweat,mod:legendarysurvivaloverhaul",
+      "text": "Він додає матеріалам такі властивості:$(br)$(bold)Бавовна$() - середній захист і від спеки, і від холоду$(br)$(bold)Шовк$() - захист від спеки$(br)$(bold)Вовна$() - захист від холоду",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 1
+}

@@ -1,0 +1,16 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Жорно й Create",
+  "pages": [
+    {
+      "text": "Жорно й Create$(br2)Жорно TFC перемелює сумісні предмети та має інтеграцію з валом Create. Підготуй вхідний предмет і місце для результату. Повний порядок з’єднання та доступні рецепти відкривай в",
+      "type": "tfc:wrapped_text"
+    },
+    {
+      "text": "Empirecraft і JEI.",
+      "type": "tfc:wrapped_text"
+    }
+  ],
+  "read_by_default": true
+}

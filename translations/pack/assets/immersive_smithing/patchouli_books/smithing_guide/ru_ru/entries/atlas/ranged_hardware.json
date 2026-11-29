@@ -1,0 +1,26 @@
+{
+  "category": "immersive_smithing:atlas",
+  "icon": "minecraft:crossbow",
+  "name": "process.immersive_smithing.ranged_hardware",
+  "pages": [
+    {
+      "profile": "immersive_smithing:ranged_hardware",
+      "type": "immersive_smithing:process_card"
+    },
+    {
+      "profile": "immersive_smithing:ranged_hardware",
+      "type": "immersive_smithing:process_examples"
+    },
+    {
+      "text": "book.immersive_smithing.atlas.ranged_hardware.2.text",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_smithing:atlas/ranged_hardware",
+      "lesson": "atlas_ranged_hardware",
+      "text": "чтобы отразить её.",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 11
+}

@@ -1,0 +1,30 @@
+{
+  "category": "immersive_jewelry:stones",
+  "icon": "minecraft:emerald",
+  "name": "handbook.immersive_jewelry.stones.title",
+  "pages": [
+    {
+      "text": "handbook.immersive_jewelry.stones.0",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.stones.1",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "handbook.immersive_jewelry.stones.2",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_jewelry.stones.sources.0",
+      "type": "patchouli:text"
+    },
+    {
+      "entry": "immersive_jewelry:stones/sources",
+      "lesson": "appraisal_and_sources",
+      "text": "book.immersive_jewelry.stones.sources.watch.1",
+      "type": "immersive_jewelry:watch"
+    }
+  ],
+  "sortnum": 0
+}

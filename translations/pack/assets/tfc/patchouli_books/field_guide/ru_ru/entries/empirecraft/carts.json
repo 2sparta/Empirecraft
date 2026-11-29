@@ -1,0 +1,26 @@
+{
+  "category": "tfc:empirecraft/travel",
+  "extra_recipe_mappings": {
+    "astikorcarts:animal_cart": 0,
+    "astikorcarts:plow": 0,
+    "astikorcarts:supply_cart": 0,
+    "astikorcarts:wheel": 0
+  },
+  "icon": "astikorcarts:supply_cart",
+  "name": "Вози та перевезення",
+  "pages": [
+    {
+      "text": "Вози та перевезення$(br2)Підготуй віз AstikorCarts і сумісну тяглову тварину. Підійди до воза та використовуй його «Клавішу дії» з налаштувань керування для з’єднання. Переконайся, що віз справді рухається",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "за твариною, перед завантаженням.",
+      "type": "tfc:empirecraft/wrapped_text"
+    },
+    {
+      "text": "Вибирай транспорт за вантажем і маршрутом. Для перевезення тварин залишай безпечний в’їзд і місце висадки. На вузьких мостах і різких поворотах зменшуй темп та перевіряй, чи віз проходить за тягачем.",
+      "type": "patchouli:text"
+    }
+  ],
+  "sortnum": 53
+}

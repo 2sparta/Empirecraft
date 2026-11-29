@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:guns",
+  "icon": "minecraft:gunpowder",
+  "name": "minecraft:gunpowder",
+  "pages": [
+    {
+      "recipe": "tfc_muskets:gunpowder",
+      "type": "patchouli:crafting"
+    },
+    {
+      "text": "Рецепт використовує матеріали саме поточної інтеграції. Підготуй точний тип заготовки й потрібну кількість. Використання результату переглядай у JEI.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 315
+}

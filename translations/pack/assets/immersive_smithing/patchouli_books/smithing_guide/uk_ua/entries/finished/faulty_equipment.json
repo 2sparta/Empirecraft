@@ -1,0 +1,28 @@
+{
+  "category": "immersive_smithing:finished",
+  "icon": "minecraft:iron_ingot",
+  "name": "guide.immersive_smithing.faulty_equipment.title",
+  "pages": [
+    {
+      "text": "book.immersive_smithing.finished.faulty_equipment.0.text",
+      "title": "book.immersive_smithing.finished.faulty_equipment.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "aspect": "effects",
+      "type": "immersive_smithing:quality_card"
+    },
+    {
+      "anchor": "recover",
+      "text": "book.immersive_smithing.finished.faulty_equipment.2.text",
+      "title": "book.immersive_smithing.finished.faulty_equipment.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "title": "book.immersive_smithing.finished.faulty_equipment.3.title",
+      "topic": "work",
+      "type": "immersive_smithing:live_facts"
+    }
+  ],
+  "sortnum": 1
+}

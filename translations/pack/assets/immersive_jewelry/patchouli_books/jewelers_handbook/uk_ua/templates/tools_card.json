@@ -1,0 +1,10 @@
+{
+  "components": [
+    {
+      "class": "com.otectus.immersivejewelry.client.guide.ToolsCard",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

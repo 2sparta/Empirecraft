@@ -1,0 +1,12 @@
+{
+  "category": "tfc:mechanics",
+  "icon": "minecraft:book",
+  "name": "Насоси й рідини",
+  "pages": [
+    {
+      "text": "Насоси й рідини$(br2)Насоси та дубльовану механіку TFC замінено інтеграцією збірки. Доступні засоби Create відкривай у JEI та Ponder.",
+      "type": "tfc:wrapped_text"
+    }
+  ],
+  "read_by_default": true
+}

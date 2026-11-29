@@ -1,0 +1,17 @@
+{
+  "category": "empirecraft_guidebook:pottery",
+  "icon": "tfc:ceramic/sword_blade_mold",
+  "name": "Клинок золотого меча",
+  "pages": [
+    {
+      "text": "Клинок золотого меча$(br2)Деталь: Клинок золотого меча. Форма TFC: лезо меча. Налий 200 одиниць відповідного розплаву в готову випалену форму.",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Після застигання дістань лезо з форми. Переглянь застосування готової деталі в JEI. Повна витрата металу: 200 одиниць; один звичайний злиток дорівнює 100 одиницям.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "sortnum": 274
+}

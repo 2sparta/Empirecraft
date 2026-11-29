@@ -1,0 +1,7 @@
+{
+  "description": "Практичні інструкції, порядок дій та правила поточної збірки.",
+  "icon": "minecraft:water_bucket",
+  "name": "Вода, здоров’я і температура",
+  "parent": "empirecraft_guidebook:world",
+  "sortnum": 1
+}

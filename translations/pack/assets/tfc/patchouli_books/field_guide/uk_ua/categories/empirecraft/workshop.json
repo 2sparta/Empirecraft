@@ -1,0 +1,7 @@
+{
+  "description": "Обертання, верстати, креслення та оздоблення.",
+  "icon": "create:cogwheel",
+  "name": "Майстерня",
+  "parent": "tfc:empirecraft",
+  "sortnum": 2
+}

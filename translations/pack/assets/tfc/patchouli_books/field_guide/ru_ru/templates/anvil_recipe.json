@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "class": "net.dries007.tfc.compat.patchouli.component.AnvilComponent",
+      "recipe": "#recipe",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "text": "текст",
+      "type": "patchouli:text",
+      "x": 0,
+      "y": 45
+    }
+  ]
+}

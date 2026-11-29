@@ -1,0 +1,36 @@
+{
+  "category": "immersive_smithing:forge",
+  "icon": "minecraft:iron_ingot",
+  "name": "guide.immersive_smithing.casting.title",
+  "pages": [
+    {
+      "anchor": "cast",
+      "text": "book.immersive_smithing.forge.casting.0.text",
+      "title": "book.immersive_smithing.forge.casting.0.title",
+      "type": "patchouli:text"
+    },
+    {
+      "anchor": "remainders",
+      "text": "book.immersive_smithing.forge.casting.1.text",
+      "title": "book.immersive_smithing.forge.casting.1.title",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "book.immersive_smithing.forge.casting.2.text",
+      "title": "book.immersive_smithing.forge.casting.2.title",
+      "type": "patchouli:text"
+    },
+    {
+      "title": "book.immersive_smithing.forge.casting.3.title",
+      "topic": "casting",
+      "type": "immersive_smithing:live_facts"
+    },
+    {
+      "entry": "immersive_smithing:forge/casting",
+      "lesson": "recycle_and_cast",
+      "text": "book.immersive_smithing.forge.casting.4.text",
+      "type": "immersive_smithing:watch"
+    }
+  ],
+  "sortnum": 4
+}

@@ -1,0 +1,10 @@
+{
+  "en_us": {
+    "fluid_type.empirecraft_casting.andesite_alloy": "Molten Andesite Alloy",
+    "fluid_type.empirecraft_casting.andesite_melt": "Molten Andesite"
+  },
+  "uk_ua": {
+    "fluid_type.empirecraft_casting.andesite_alloy": "Розплав андезитового сплаву",
+    "fluid_type.empirecraft_casting.andesite_melt": "Розплав андезиту"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "advancement": "empirecraft_casting:retired",
+  "category": "empirecraft_guidebook:metals",
+  "icon": "tfc:metal/ingot/black_bronze",
+  "name": "Чорна бронза",
+  "pages": [
+    {
+      "text": "Чорна бронза\n\nДопустимі частки суміші:\nмідь: 50–70%\nсрібло: 10–25%\nзолото: 10–25%",
+      "type": "empirecraft_guidebook:wrapped_text"
+    },
+    {
+      "text": "Вимірюй усі компоненти в одиницях металу. Після додавання перевір сумарний об’єм, частки й назву результату в тиглі. На кожен звичайний злиток відкладай 100 одиниць готового металу. Для проміжного сталевого сплаву продовжуй",
+      "type": "patchouli:text"
+    },
+    {
+      "text": "відповідний тепловий маршрут.",
+      "type": "patchouli:text"
+    }
+  ],
+  "read_by_default": true,
+  "secret": true,
+  "sortnum": 246
+}

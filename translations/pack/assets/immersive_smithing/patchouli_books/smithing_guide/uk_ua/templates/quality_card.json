@@ -1,0 +1,11 @@
+{
+  "components": [
+    {
+      "aspect": "#aspect",
+      "class": "com.otectus.immersivesmithing.client.guide.QualityCard",
+      "type": "patchouli:custom",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}
