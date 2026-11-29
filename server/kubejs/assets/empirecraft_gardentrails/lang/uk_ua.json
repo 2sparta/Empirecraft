@@ -1,0 +1,8 @@
+{
+  "empirecraft.gardentrails.cocoon_length": "Довжина кокона: %s м",
+  "empirecraft.gardentrails.cocoon_threads": "Після варіння: %s ниток шовку",
+  "empirecraft.gardentrails.need_heat": "Під казаном потрібен вогонь",
+  "empirecraft.gardentrails.boiled": "Кокон зварено: %s ниток шовку (%s м шовку)",
+  "empirecraft.gardentrails.butterfly": "З кокона вибирається шовкопряд-метелик",
+  "empirecraft.gardentrails.butterfly_refused": "Тут надто холодно або сухо: метелик не вилупиться"
+}

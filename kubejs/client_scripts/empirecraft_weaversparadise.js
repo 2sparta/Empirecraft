@@ -15,7 +15,7 @@ const EC_WP_CUT = [
   'weaversparadise:thigh_highs_cotton',
   'weaversparadise:thigh_highs_silk',
   'weaversparadise:thigh_highs_wool',
-  'weaversparadise:spinning_jenny',
+  // spinning_jenny is kept by owner request: it spins Garden Trails silk into spools.
   'weaversparadise:chromatic_bloom_fruit',
   'weaversparadise:chromatic_dust',
   'weaversparadise:starbloom_fruit',
