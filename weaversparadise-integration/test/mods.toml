@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="stationprobe"
+version="1"
+displayName="Weavers Station Probe"

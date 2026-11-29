@@ -2565,16 +2565,16 @@
     },
     {
       "id": "weaversparadise",
-      "file": "weaversparadise-1.6.4.1-empirecraft.1.jar",
-      "version": "1.6.4.1",
+      "file": "weaversparadise-1.6.4.1-empirecraft.2.jar",
+      "version": "1.6.4.1-empirecraft.2",
       "sides": [
         "client",
         "server"
       ],
-      "sha256": "0fe8a6e1ef765e1bc912cf875773c63810def8b8aeb31e083c0847782ed7dee8",
-      "sha512": "032b9042c16ee7110315aaef9533497d0df235480434d6a088edf3d970d58f27bfa02946a3166256a28779897d6c224469d15a4a1e8cec542a037ee95acd66cb",
-      "size": 2244718,
-      "git_sha": "269c0432bd9c40f7700f78c6047fa539f09c952f",
+      "sha256": "cd7278b6b9b92caa3fe3da274311018150a030f6b17104716f9124c06fb44380",
+      "sha512": "40792364e6ff521ce9cad49d1dc24aab15ba2b686d70977c8c35c5190afffe4c1ff4c52f986378cd7f69260b31bc40c5cbf30f81789f39c08838e9b607eccdec",
+      "size": 9456317,
+      "git_sha": "06f01e6724eda3dcf96d952336a8bb167d9e2b46",
       "source": "installed:repository",
       "updated": true
     },

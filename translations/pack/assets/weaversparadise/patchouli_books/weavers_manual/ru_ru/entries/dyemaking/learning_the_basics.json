@@ -1,30 +1,25 @@
 {
+  "name": "Мастерская красильщика",
+  "icon": "weaversparadise:dyemaking_block",
   "category": "weaversparadise:dyemaking",
-  "icon": "weaversparadise:mortar_and_pestle",
-  "name": "Начнём с основ",
+  "sortnum": 0,
   "pages": [
     {
-      "recipe": "weaversparadise:dyemaking_table_recipe",
-      "text": "Для начала работы с красителями понадобится Станция Изготовления Красителей и 2 Бутылочки",
-      "title": "Начнём с основ",
-      "type": "patchouli:crafting"
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/dyemaking_table_recipe",
+      "title": "Станция красителей"
     },
     {
-      "recipe": "weaversparadise:pestle_recipe",
-      "recipe2": "weaversparadise:mortar_and_pestle_recipe",
-      "type": "patchouli:crafting"
+      "type": "patchouli:text",
+      "text": "Сделай многоразовый шаблон из бумаги, нити, красителя и материала, указанного в JEI. Открой станцию красителей и положи шаблон в первый слот."
     },
     {
-      "text": "Стандартный Бутилированный Краситель создаётся из: Бутылочки с водой, Бутылочки, и любых красителей и/или пигментов. Чтобы создать более специализированные красители, добавьте Ядро Красителя во время создания которое обозначит $(l:weaversparadise:dyemaking/dye_types)Тип Красителя$().",
-      "type": "patchouli:text"
+      "type": "patchouli:text",
+      "text": "Во второй слот положи основной краситель, а в третий — дополнительный краситель для гербовых узоров. В четвёртый слот положи пустую стеклянную бутылочку. Готовый краситель появится справа."
     },
     {
-      "anchor": "double_dye",
-      "item": "weaversparadise:dye_core",
-      "text": "Некоторые Типы Красителей требуют второй цвет. Чтобы добавить второй цвет к существующему Бутилированному Красителю, положите его в Станция Изготовления Красителей в слот для Бутылочки с водой, и добавьте второй краситель или пигмент.",
-      "title": "Двойные Цвета",
-      "type": "patchouli:spotlight"
+      "type": "patchouli:text",
+      "text": "Станция расходует бутылочку и красители. Шаблон остаётся в станции для следующей порции. Каждой бутылочки хватает на десять окрашиваний. Рецепты всех вариантов есть в JEI."
     }
-  ],
-  "sortnum": 1
+  ]
 }
