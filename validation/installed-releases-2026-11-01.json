@@ -812,14 +812,31 @@
       "sides": [
         "server"
       ],
-      "sha256": "5bbd8971d62efc5ebbeae6447fe32cddf4c2daab90f227f6fdbe7c618e9e3879",
-      "sha512": "6a74d3fa4aa0c2efba9a5d9527a30653c44818f622dff095f9fd1605407ce0add853d110946fa73588f7825c92713801af33f892b1c9483533b01bfe7a1ca41c",
-      "size": 3164849,
-      "git_sha": "c96bf21ccf0331e68e531ab640579693038aa039",
+      "sha256": "4e8c97d9d3b595b853a9522e94c0215ce455bceae371f26ac4a7429e5add4ded",
+      "sha512": "0d4227be953711c89df155e1e1bdbe6b90fc72b08fdd6f520a30458cb980ede51c753c0ee91f2fa64088596fe17cdfb2aa845df8be6ccf4a4a65620daeca03e9",
+      "size": 3215744,
+      "git_sha": "1bc7087cba0f0bb617a1b171d4324c1235e24709",
       "source": "local:forge-migration",
       "added": true,
       "updated": true,
       "artifact": "server/mods/empirecraft-towny-forge-0.6.0.jar"
+    },
+    {
+      "id": "empirecraft_town_menus",
+      "source": "local:town-menus",
+      "added": true,
+      "updated": true,
+      "file": "empirecraft-town-menus-1.1.0.jar",
+      "version": "1.1.0",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "9d5c92e8c6c5ae6a0c9b8b923b0ab693b14cc882f470f2389a37fa9e493a9508",
+      "sha512": "53f2af6f4c88decc396bc99abf74280fd7a347349ff2e05c05cb8c93f2dc06cddd04903ac56403cdca4e3937318d1bb25267f3c2da691b27b2abf7b70f5ef448",
+      "size": 41149,
+      "git_sha": "74f5ca34588e84629051ab12271e4a9283df1ef1",
+      "artifact": "mods/empirecraft-town-menus-1.1.0.jar"
     }
   ],
   "retired": [
@@ -946,8 +963,8 @@
     "mods/empirecraft-interactions-1.1.0.jar",
     "server/mods/empirecraft-interactions-1.1.0.jar"
   ],
-  "client_jar_count": 134,
-  "server_jar_count": 142,
+  "client_jar_count": 135,
+  "server_jar_count": 143,
   "limitations": [
     "No production server deployment or graphical client login. Existing unrelated lock and ADM rows are preserved."
   ],
