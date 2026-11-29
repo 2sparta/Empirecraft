@@ -23,7 +23,7 @@ final class DiscordNotifications implements CommandExecutor,AutoCloseable {
         String token=System.getenv(environment);tokenPresent=token!=null&&!token.isBlank();
         String fallback=config.getString("discord.notifications.channel-id","");
         if(fallback==null||fallback.isBlank())fallback=Objects.toString(System.getenv("EMPIRECRAFT_DISCORD_ADMIN_CHANNEL_ID"),"");
-        var routing=new LinkedHashMap<String,String>();for(var entry=Map.of("CASTLE","castles","MARKET","markets","SHIP","ships","VILLAGE","villages").entrySet()){
+        var routing=new LinkedHashMap<String,String>();for(var entry:Map.of("CASTLE","castles","MARKET","markets","SHIP","ships").entrySet()){
             String id=config.getString("discord.notifications.channels."+entry.getValue(),"");if(id==null||id.isBlank())id=fallback;
             if(!id.isBlank()&&!id.matches("[0-9]{17,20}"))throw new IllegalArgumentException("Invalid Discord channel ID for "+entry.getValue());routing.put(entry.getKey(),id);
         }
