@@ -8,7 +8,13 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 SERVER = ROOT / "server"
-TOWNY = "empirecraft-towny-forge-0.6.0.jar"
+MODS = (
+    "empirecraft-towny-forge-0.6.0.jar",
+    "empirecraft-towny-journeymap-1.14.1.jar",
+    "journeymap-forge-1.20.1-6.0.7.jar",
+    "empirecraft-world-rules-1.0.4.jar",
+    "combatlog-2.8.4-forge+1.20.1.jar",
+)
 
 
 def main():
@@ -17,7 +23,11 @@ def main():
         (work / "libraries").symlink_to(SERVER / "libraries", target_is_directory=True)
         shutil.copyfile(SERVER / "unix_args.txt", work / "forge-args.txt")
         (work / "mods").mkdir()
-        shutil.copyfile(SERVER / "mods" / TOWNY, work / "mods" / TOWNY)
+        for mod in MODS:
+            shutil.copyfile(SERVER / "mods" / mod, work / "mods" / mod)
+        (work / "config").mkdir()
+        config = "empirecraft_world_rules-common.toml"
+        shutil.copyfile(SERVER / "config" / config, work / "config" / config)
         (work / "eula.txt").write_text("eula=true\n")
         (work / "server.properties").write_text(
             "server-ip=127.0.0.1\nserver-port=0\nonline-mode=true\n"
@@ -38,9 +48,11 @@ def main():
                 raise AssertionError(output[-12000:]) from None
             if (server.returncode != 0 or output.count("Міста •") != 2 or "Нації •" not in output
                     or "Empirecraft Feudal Forge ready" not in output
+                    or "Towny bridge could not read Towny" in output
+                    or "Natural renewal paused: claim status is unavailable" in output
                     or not (work / "smoke-world/empirecraft/towny-state.json").is_file()):
                 raise AssertionError(output[-16000:])
-            print("PASS installed Forge Towny registers /town, /t and /nation; Feudal and the Towny store start")
+            print("PASS /town, /t and /nation on Forge with JourneyMap and World Rules installed")
 
 
 if __name__ == "__main__":
