@@ -90,18 +90,7 @@ def main():
     installed_raw = (REPO / 'mods' / name).read_bytes()
     installed = archive(installed_raw)
     towny_access = 'ua/empirecraft/townymap/TownyAccess'
-    adapter = (towny_access + '.class', towny_access + '
-        assert [path.name for path in (REPO / folder).glob('empirecraft-handbook-*.jar')] == [active_book.name]
-        for filename, content in [(name, installed_raw), (active_book.name, active_raw)]:
-            assert (REPO / folder / filename).read_bytes() == content, ('Side differs', folder, filename)
-            assert (REPO / folder / (filename + '.sha256')).read_text() == digest(content) + '  ' + filename + '\n'
-        assert not (REPO / folder / 'empirecraft-towny-journeymap-1.14.0.jar').exists()
-    print(f'SHIP_MAP_STATIC_PASS preservedClasses={len(preserved)} tests=100 pairedArtifacts=2 sha256={sha}')
-
-
-if __name__ == '__main__':
-    main()
-)
+    adapter = (towny_access + '.class', towny_access + '$')
     assert all(path.startswith(adapter) for path in installed.keys() - current.keys())
     assert all(installed.get(path) == data for path, data in current.items() if not path.startswith(adapter))
     assert towny_access + '$ForgeData.class' in installed
@@ -109,7 +98,7 @@ if __name__ == '__main__':
 
     for folder in ['mods', 'server/mods']:
         assert [path.name for path in (REPO / folder).glob('empirecraft-handbook-*.jar')] == [active_book.name]
-        for filename, content in [(name, raw), (active_book.name, active_raw)]:
+        for filename, content in [(name, installed_raw), (active_book.name, active_raw)]:
             assert (REPO / folder / filename).read_bytes() == content, ('Side differs', folder, filename)
             assert (REPO / folder / (filename + '.sha256')).read_text() == digest(content) + '  ' + filename + '\n'
         assert not (REPO / folder / 'empirecraft-towny-journeymap-1.14.0.jar').exists()
