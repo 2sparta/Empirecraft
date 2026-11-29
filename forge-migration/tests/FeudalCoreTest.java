@@ -99,6 +99,17 @@ public final class FeudalCoreTest {
             check(stock.settle(A, 1, clock.now, calendar), "reserve initialized");
             String deposit = stock.transfer(MAYOR_A, A, 0, 0, "forge1:bread", 16, 5, 64, item);
             commerce.finish(deposit, true);
+            String extra = stock.transfer(MAYOR_A, A, 51, 0, "forge1:apple", 2, 4, 64, item);
+            reject(() -> stock.transfer(MAYOR_A, A, 50, 0, "forge1:apple", 1, 4, 64, item));
+            commerce.finish(extra, true);
+            check(number(db.one("SELECT quantity FROM provision_stock WHERE town=? AND slot=51", A), "quantity") == 2,
+                    "new slot 52 stores its own stack");
+            reject(() -> stock.transfer(MAYOR_A, A, 52, 0, "forge1:apple", 1, 4, 64, item));
+            reject(() -> stock.transfer(MAYOR_A, A, 51, 0, "forge1:apple", -1, 4, 64, item));
+            String withdrawal = stock.transfer(MAYOR_A, A, 51, 1, "forge1:apple", -1, 4, 64, item);
+            commerce.finish(withdrawal, true);
+            check(number(db.one("SELECT quantity FROM provision_stock WHERE town=? AND slot=51", A), "quantity") == 1,
+                    "withdrawal from slot 52 is journaled");
             check(stock.canSupport(A, 2, clock.now, calendar), "funded expansion");
             var army = new ArmyService(service, stock, politics);
             String unit = UUID.randomUUID().toString();

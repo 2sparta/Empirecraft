@@ -51,7 +51,8 @@ final class ForgeFeudalCommands {
     void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         screens.register(dispatcher);
         dispatcher.register(root("town").then(command("treaty", this::treaty)).then(command("treasury", this::treasury))
-                .then(command("fleet", this::fleet)).then(command("provisions", this::provision))
+                .then(command("fleet", this::fleet)).then(provisionCommand("provisions"))
+                .then(provisionCommand("provision")).then(provisionCommand("provishion"))
                 .then(command("state", this::state)).then(command("castle", this::castle))
                 .then(command("diplomacy", civic::diplomacy)).then(command("union", civic::union)).then(command("dynasty", civic::dynasty))
                 .then(command("menu", (user, ignored) -> townMenu(user, "town"))));
@@ -62,7 +63,7 @@ final class ForgeFeudalCommands {
         dispatcher.register(command("market", (user, args) -> market(user, args))
                 .executes(ctx -> run(ctx, this::market, "menu")));
         dispatcher.register(command("guild", guildScreens::command));
-        dispatcher.register(command("provisions", this::provision));
+        dispatcher.register(provisionCommand("provisions"));
         dispatcher.register(command("fleet", this::fleet));
         dispatcher.register(command("shiprequest", this::shipRequest));
         dispatcher.register(command("shipadmin", this::shipAdmin).requires(source -> source.m_6761_(2)));
@@ -714,7 +715,13 @@ final class ForgeFeudalCommands {
         }
     }
 
+    private LiteralArgumentBuilder<CommandSourceStack> provisionCommand(String name) {
+        return command(name, this::provision).executes(ctx -> run(ctx, this::provision, "menu"));
+    }
+
     private void provision(User u, String[] a) throws Exception {
+        if (a.length == 1 && Set.of("menu", "status", "deposit", "withdraw").contains(a[0])
+                && screens.open(u, a[0].equals("menu") ? "provisions" : "provision-" + a[0])) return;
         if (a[0].equals("menu")) {
             u.say("Міське сховище провізії");
             u.link("Запаси міста", "/provisions status", false);
@@ -723,7 +730,8 @@ final class ForgeFeudalCommands {
             return;
         }
         if (a[0].equals("help")) {
-            u.say("/provisions status | deposit <комірка 1–45> <кількість> | withdraw <комірка 1–45> <кількість>");
+            u.say("/provisions status | deposit <комірка 1–" + ProvisionService.SLOTS
+                    + "> <кількість> | withdraw <комірка 1–" + ProvisionService.SLOTS + "> <кількість>");
             return;
         }
         String city = home(u);
@@ -744,6 +752,7 @@ final class ForgeFeudalCommands {
         boolean withdraw = a[0].equals("withdraw");
         if (withdraw) f.realms.controlTreasury(u.actor, f.realms.estate(city));
         int slot = positive(a, 1) - 1, count = positive(a, 2);
+        require(slot < ProvisionService.SLOTS, "Комірка поза межами складу.");
         var stored = f.db.one("SELECT * FROM provision_stock WHERE town=? AND slot=?", city, slot);
         require(!withdraw || stored != null, "Комірка порожня.");
         var item = withdraw ? ForgeFeudalItems.prototype(string(stored, "item")) : u.player.m_21205_();

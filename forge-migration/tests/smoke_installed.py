@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--menus", type=Path)
     args = parser.parse_args()
     if (args.towny is None) != (args.menus is None):
-        parser.error("Pass both --towny and --menus to verify the guild build.")
+        parser.error("Pass both --towny and --menus to verify the native menu build.")
     mods = (args.towny, args.menus) if args.menus else tuple(SERVER / "mods" / mod for mod in MODS)
     with tempfile.TemporaryDirectory(prefix="empirecraft-towny-smoke-") as tmp:
         work = Path(tmp)
@@ -55,7 +55,7 @@ def main():
                 # Minecraft's console starts reading stdin before server startup ends.
                 commands = "town list\nt list\nnation list\n"
                 if args.menus:
-                    commands += "help guild\n"
+                    commands += "help guild\nhelp t provisions\nhelp t provishion\n"
                 output, _ = server.communicate(commands + "stop\n", timeout=120)
             except subprocess.TimeoutExpired:
                 server.kill()
@@ -63,12 +63,12 @@ def main():
                 raise AssertionError(output[-12000:]) from None
             if (server.returncode != 0 or output.count("Міста •") != 2 or "Нації •" not in output
                     or "Empirecraft Feudal Forge ready" not in output
-                    or args.menus and not any("/guild" in line for line in output.splitlines() if "Server thread/INFO" in line)
+                    or args.menus and not all(command in output for command in ("/guild", "/t provisions", "/t provishion"))
                     or "Towny bridge could not read Towny" in output
                     or "Natural renewal paused: claim status is unavailable" in output
                     or not (work / "smoke-world/empirecraft/towny-state.json").is_file()):
                 raise AssertionError(output[-16000:])
-            print("PASS /guild and Towny commands with both release JARs" if args.menus
+            print("PASS /guild, /t provisions and Towny commands with both release JARs" if args.menus
                   else "PASS /town, /t and /nation on Forge with JourneyMap and World Rules installed")
 
 

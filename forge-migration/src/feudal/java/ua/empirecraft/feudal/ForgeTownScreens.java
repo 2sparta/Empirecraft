@@ -36,11 +36,13 @@ final class ForgeTownScreens {
             Map.entry("board", "market board help"), Map.entry("auctions", "market auction help"));
 
     private final ForgeFeudal f;
+    private final ForgeProvisionScreen provision;
     private final ForgeFeudalCommands commands;
     private CommandDispatcher<CommandSourceStack> dispatcher;
 
     ForgeTownScreens(ForgeFeudal feudal, ForgeFeudalCommands commands) {
         this.f = feudal;
+        this.provision = new ForgeProvisionScreen(feudal);
         this.commands = commands;
     }
 
@@ -72,6 +74,7 @@ final class ForgeTownScreens {
             require(f.ready(), "Міські служби ще завантажуються.");
             f.synchronizeTowns();
             String page = value(query, "page"), action = value(query, "action");
+            if (page.equals("provisions") || page.startsWith("provision-")) return provision.reply(user, page, action, query);
             if (action.equals("townCommand")) {
                 String key = value(query, "key");
                 String command = TOWN_COMMANDS.get(key);
@@ -99,15 +102,17 @@ final class ForgeTownScreens {
             if (!message.isEmpty()) view.put("notice", message);
             return JSON.toJsonTree(view).getAsJsonObject();
         } catch (IllegalArgumentException | com.mojang.brigadier.exceptions.CommandSyntaxException failure) {
-            return error(failure.getMessage());
+            return screenError(query, failure.getMessage());
         } catch (Exception failure) {
             LogUtils.getLogger().error("Town screen request failed", failure);
-            return error("Дію не завершено. Подробиці в журналі сервера.");
+            return screenError(query, "Дію не завершено. Подробиці в журналі сервера.");
         }
     }
 
-    private static JsonObject error(String message) {
+    private static JsonObject screenError(JsonObject query, String message) {
         var result = new JsonObject();
+        String page = value(query, "page");
+        if (page.equals("provisions") || page.startsWith("provision-")) result.addProperty("page", "provisions");
         result.addProperty("error", Objects.toString(message, "Дія недоступна."));
         return result;
     }

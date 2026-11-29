@@ -16,7 +16,7 @@ import static ua.empirecraft.feudal.Model.require;
 
 final class ForgeFeudalItems {
     private static final String FORMAT = "forge1:";
-    private static final int SLOTS = 36;
+    static final int SLOTS = 36;
 
     record Transfer(CommerceService.InventoryChange intent, List<ItemStack> items) {}
 
@@ -51,6 +51,20 @@ final class ForgeFeudalItems {
         for (var movement : movements) move(after, movement);
         var intent = new CommerceService.InventoryChange(player.m_20148_().toString(), FORMAT + encode(before), FORMAT + encode(after));
         return new Transfer(intent, List.copyOf(after));
+    }
+
+    static Transfer changeSlot(ServerPlayer player, int slot, ItemStack item, int count, boolean give) {
+        require(player.f_36096_.m_142621_().m_41619_(), "Спочатку звільніть предмет на курсорі.");
+        require(slot >= 0 && slot < SLOTS && count > 0 && !item.m_41619_(), "Неправильна комірка або кількість.");
+        var before = items(player);
+        var available = before.get(slot);
+        require(available.m_41619_() ? give : prototype(item).equals(prototype(available)), "Предмет у комірці змінився.");
+        int total = available.m_41613_() + (give ? count : -count);
+        require(total >= 0 && total <= item.m_41741_(), "У комірці недостатньо предметів або місця.");
+        var after = new ArrayList<>(before);
+        after.set(slot, item.m_255036_(total));
+        return new Transfer(new CommerceService.InventoryChange(player.m_20148_().toString(),
+                FORMAT + encode(before), FORMAT + encode(after)), List.copyOf(after));
     }
 
     private static void move(List<ItemStack> after, Movement movement) {
