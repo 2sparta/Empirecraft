@@ -968,8 +968,8 @@
     },
     {
       "id": "empirecraft_town_menus",
-      "version": "1.1.0",
-      "sha256": "9d5c92e8c6c5ae6a0c9b8b923b0ab693b14cc882f470f2389a37fa9e493a9508",
+      "version": "1.2.0",
+      "sha256": "47df437ae32b0a5c50e494a5123affdd4cc7f8deb22c3e24909498e2936e7fa0",
       "filePresent": true
     }
   ],
@@ -1004,6 +1004,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1795959595754,
-  "integrityHash": "330a9f1193c37e48d97be87b441dbd2c55401f2fb92548610a0be78647aa1776"
+  "lastUpdated": 1795967074301,
+  "integrityHash": "19b5f6db536dc6713de819e8fe037541399fcc5d4b30765973741fe566ed824a"
 }
