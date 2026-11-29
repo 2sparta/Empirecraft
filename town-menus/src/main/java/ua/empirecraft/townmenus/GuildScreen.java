@@ -143,7 +143,7 @@ final class GuildScreen extends Screen {
                     rebuildWidgets();
                 });
             }
-        } else if (!options.isEmpty()) {
+        } else if (options.size() > 0) {
             action(text(options, values.get(key)), () -> {
                 var keys = options.keySet().stream().sorted().toList();
                 values.put(key, keys.get((keys.indexOf(values.get(key)) + 1) % keys.size()));

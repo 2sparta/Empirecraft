@@ -36,7 +36,7 @@ jobs:
           mkdir -p work/town-menus
           curl -fsSL --retry 2 https://repo.maven.apache.org/maven2/com/h2database/h2/2.2.224/h2-2.2.224.jar -o work/town-menus/h2.jar
           python3 forge-migration/build.py --forge-version 1.20.1-47.4.28 --h2 work/town-menus/h2.jar --test
-      - name: Compile and remap the native screens
+      - name: Build the native client and server menu
         working-directory: town-menus
         run: bash ../potato-client/gradlew build --no-daemon
       - name: Start both release JARs on the shipped Forge runtime

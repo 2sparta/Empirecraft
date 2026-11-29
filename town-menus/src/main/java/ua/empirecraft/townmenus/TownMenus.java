@@ -47,7 +47,7 @@ public final class TownMenus {
     /** Called by the Forge Towny backend on the server thread. The callback belongs to one player and one opening. */
     public static boolean open(ServerPlayer player, String page, Function<JsonObject, JsonObject> backend) {
         if (!CHANNEL.isRemotePresent(player.connection.connection)) return false;
-        var session = new Session(backend);
+        var session = new Session(page.equals("guild"), backend);
         SESSIONS.put(player.getUUID(), session);
         reply(player, session, 0, invoke(session, new Request(session.token, 0, page, "view", "{}", 0)));
         return true;
@@ -70,7 +70,7 @@ public final class TownMenus {
                 }
                 return;
             }
-            if (request.revision <= session.revision) return;
+            if (request.page.equals("guild") != session.guild || request.revision <= session.revision) return;
             session.revision = request.revision;
             if (now < session.nextRequest) {
                 reply(player, session, request.revision, error("Зачекай мить і повтори дію."));
@@ -104,6 +104,7 @@ public final class TownMenus {
     }
 
     private static void reply(ServerPlayer player, Session session, int revision, JsonObject response) {
+        if (session.guild) response.addProperty("page", "guild");
         String body = response.toString();
         send(player, new Reply(session.token, revision, body.length() <= MAX_REPLY ? body : error("Відповідь завелика.").toString()));
     }
@@ -122,9 +123,13 @@ public final class TownMenus {
     private static final class Session {
         final String token = UUID.randomUUID().toString();
         final Function<JsonObject, JsonObject> handler;
+        final boolean guild;
         long expires = System.nanoTime() + TimeUnit.MINUTES.toNanos(10), nextRequest;
         int revision;
-        Session(Function<JsonObject, JsonObject> handler) { this.handler = handler; }
+        Session(boolean guild, Function<JsonObject, JsonObject> handler) {
+            this.guild = guild;
+            this.handler = handler;
+        }
     }
 
     record Request(String token, int revision, String page, String action, String json, int offset) {
