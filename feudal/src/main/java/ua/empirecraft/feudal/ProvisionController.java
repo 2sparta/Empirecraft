@@ -77,10 +77,19 @@ var r=TownyAPI.getInstance().getResident(p);require(r!=null && r.hasTown(),Local
         h.inventory.clear();h.versions.clear();
         for(var row:service.db.query("SELECT * FROM provision_stock WHERE town=? ORDER BY slot",id(t))){int slot=(int)number(row,"slot");h.versions.put(slot,number(row,"version"));if(number(row,"quantity")>0){var item=ItemTransactions.prototype(string(row,"item"));item.setAmount((int)number(row,"quantity"));h.inventory.setItem(slot,item);}}
         var state=service.town(id(t));long now=service.s.now(),since=number(state,"hungry_since");
-        h.inventory.setItem(45,icon(Material.CHEST,LocalText.tr("Міське сховище"),LocalText.tr("Натисніть їжу у своєму інвентарі, щоб внести."),LocalText.tr("ЛКМ — стак або доступна частина; ПКМ — 1."),LocalText.tr("Мер і помічник можуть забирати їжу з комірок.")));
-        h.inventory.setItem(47,icon(Material.WHEAT,LocalText.tr("Запас: ")+hunger(service.reserve(id(t)))+LocalText.tr(" од. голоду"),c.seasonName(now),LocalText.tr("Територія: ")+chunks(t)+LocalText.tr(" Minecraft-чанків"),LocalText.tr("Наступні 24 год: ")+hunger(c.cost(now,now+ProvisionClock.DAY,chunks(t)))+LocalText.tr(" од."),LocalText.tr("Кожен чанк: 8 × сезон / реальну добу.")));
-        h.inventory.setItem(49,icon(since>0?Material.ROTTEN_FLESH:Material.BREAD,since>0?LocalText.tr("Місто голодує"):LocalText.tr("Місто забезпечене"),since>0?LocalText.tr("Без їжі: ")+((now-since)/3_600_000)+LocalText.tr(" год."):LocalText.tr("Провізія витрачається також під час простою."),LocalText.tr("Голод за всю історію: ")+number(state,"hungry_ms")/3_600_000+LocalText.tr(" год."),LocalText.tr("Втрата окраїн: після ")+lossDelay()/3_600_000+LocalText.tr(" год."),LocalText.tr("Розпад міста: після ")+collapseDelay()/3_600_000+LocalText.tr(" год. повного голоду.")));
-        h.inventory.setItem(53,icon(Material.PAPER,LocalText.tr("Місткість залежить від запасу"),LocalText.tr("Для нових чанків потрібен запас на 24 години."),LocalText.tr("Оновити показники: натисніть тут."),LocalText.tr("Облік — поживність їжі, без насичення.")));
+        h.inventory.setItem(ProvisionService.SLOTS,icon(Material.WHEAT,
+                LocalText.tr("Запас: ")+hunger(service.reserve(id(t)))+LocalText.tr(" од. голоду"),
+                c.seasonName(now),LocalText.tr("Територія: ")+chunks(t)+LocalText.tr(" Minecraft-чанків"),
+                LocalText.tr("Наступні 24 год: ")+hunger(c.cost(now,now+ProvisionClock.DAY,chunks(t)))+LocalText.tr(" од."),
+                LocalText.tr("ЛКМ — стак або доступна частина; ПКМ — 1."),
+                LocalText.tr("Для нових чанків потрібен запас на 24 години.")));
+        h.inventory.setItem(ProvisionService.SLOTS + 1,icon(since>0?Material.ROTTEN_FLESH:Material.BREAD,
+                since>0?LocalText.tr("Місто голодує"):LocalText.tr("Місто забезпечене"),
+                since>0?LocalText.tr("Без їжі: ")+((now-since)/3_600_000)+LocalText.tr(" год."):LocalText.tr("Провізія витрачається також під час простою."),
+                LocalText.tr("Голод за всю історію: ")+number(state,"hungry_ms")/3_600_000+LocalText.tr(" год."),
+                LocalText.tr("Втрата окраїн: після ")+lossDelay()/3_600_000+LocalText.tr(" год."),
+                LocalText.tr("Розпад міста: після ")+collapseDelay()/3_600_000+LocalText.tr(" год. повного голоду."),
+                LocalText.tr("Оновити показники: натисніть тут.")));
     }
     @EventHandler(priority=EventPriority.HIGHEST) public void click(InventoryClickEvent e){
         if(!(e.getView().getTopInventory().getHolder() instanceof Chest h))return;e.setCancelled(true);
@@ -91,7 +100,7 @@ var r=TownyAPI.getInstance().getResident(p);require(r!=null && r.hasTown(),Local
             var c=clock(t);require(settle(t,c),LocalText.tr("Незавершена передача провізії: зверніться до адміністратора."));
             var land=reservations.get(t.getUUID());if(land!=null){long now=service.s.now();land.values().removeIf(expiry->expiry<now);require(land.isEmpty(),LocalText.tr("Дочекайтеся завершення приватизації території перед передачею їжі."));}
             require(ItemTransactions.empty(p.getItemOnCursor()),LocalText.tr("Звільніть курсор."));
-            if(e.getRawSlot()==53){render(h,t,c);return;}
+            if(e.getRawSlot()==ProvisionService.SLOTS || e.getRawSlot()==ProvisionService.SLOTS + 1){render(h,t,c);return;}
             if(e.getClick()!=ClickType.LEFT && e.getClick()!=ClickType.RIGHT)return;
             ItemStack[] before=p.getInventory().getStorageContents(),after;String encoded;int slot,delta,nutrition,max;long expected;
             if(e.getClickedInventory()==p.getInventory() && e.getSlot()>=0 && e.getSlot()<before.length){
