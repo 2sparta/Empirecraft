@@ -235,7 +235,9 @@ def main():
             before = dict(values)
             for key, text in english.items():
                 if ns == 'chatplus' and key.startswith('empirecraft.chat.tab.'):
-                    values[key] = CHAT_TAB_LABELS[key.removeprefix('empirecraft.chat.tab.')][index]
+                    label = CHAT_TAB_LABELS.get(key.removeprefix('empirecraft.chat.tab.'))
+                    if label is not None:
+                        values[key] = label[index]
                     continue
                 generated = generated_terms(text, index)
                 if generated:
