@@ -16,7 +16,7 @@ final class RegistrationOutbox {
         return null;
     });}
     Delivery claim(Function<String,String> channels,long now){return db.atomic(()->{
-        var kinds=new ArrayList<String>();for(String kind:List.of("CASTLE","MARKET","SHIP")){String channel=channels.apply(kind);if(channel!=null&&channel.matches("[0-9]{17,20}"))kinds.add(kind);}
+        var kinds=new ArrayList<String>();for(String kind:List.of("CASTLE","MARKET","SHIP","VILLAGE")){String channel=channels.apply(kind);if(channel!=null&&channel.matches("[0-9]{17,20}"))kinds.add(kind);}
         if(kinds.isEmpty())return null;var args=new ArrayList<Object>();args.add(now);args.addAll(kinds);
         String placeholders=String.join(",",Collections.nCopies(kinds.size(),"?"));
         for(var row:db.query("SELECT * FROM registration_outbox WHERE state='PENDING' AND next_attempt<=? AND kind IN ("+placeholders+") ORDER BY id LIMIT 1",args.toArray())){

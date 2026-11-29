@@ -208,6 +208,13 @@ public final class TownyBridge implements Listener {
             service.sync(kingdoms.snapshot());
         }
         service.completeFounding(new FeudalService.Actor(person,false),townId(town));
+        var home=town.getHomeBlockOrNull();var coord=home==null?null:home.getWorldCoord();Nation nation=town.getNationOrNull();
+        try{
+            RegistrationNotices.village(service,townId(town),town.getName(),person,nation==null?null:nationId(nation),
+                coord!=null?coord.getWorldName():(town.getWorld()==null?"—":town.getWorld().getName()),
+                coord==null?0:(int)Math.floor((coord.getX()+0.5)*Coord.getCellSize()),home==null?0:home.getY(),
+                coord==null?0:(int)Math.floor((coord.getZ()+0.5)*Coord.getCellSize()),town.getTownBlocks().size());
+        }catch(Exception notice){plugin.failure("Village registration notice",notice);}
         if(kingdoms!=null)kingdoms.reconcile();
         service.db.transaction(()->{service.db.execute("DELETE FROM pending_foundings WHERE person=?",person);return null;});
         Player online=Bukkit.getPlayer(UUID.fromString(person));if(online!=null)plugin.message(online,LocalText.tr("Баронство ")+town.getName()+LocalText.tr(" засноване та підпорядковане погодженому сюзерену."));
