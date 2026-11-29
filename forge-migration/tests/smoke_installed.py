@@ -55,7 +55,7 @@ def main():
                 # Minecraft's console starts reading stdin before server startup ends.
                 commands = "town list\nt list\nnation list\n"
                 if args.menus:
-                    commands += "help guild\nhelp t provisions\nhelp t provishion\n"
+                    commands += "help guild\nhelp town provisions\nhelp town provishion\nt provisions\nt provishion\n"
                 output, _ = server.communicate(commands + "stop\n", timeout=120)
             except subprocess.TimeoutExpired:
                 server.kill()
@@ -63,7 +63,8 @@ def main():
                 raise AssertionError(output[-12000:]) from None
             if (server.returncode != 0 or output.count("Міста •") != 2 or "Нації •" not in output
                     or "Empirecraft Feudal Forge ready" not in output
-                    or args.menus and not all(command in output for command in ("/guild", "/t provisions", "/t provishion"))
+                    or args.menus and (not all(command in output for command in ("/guild", "/town provisions", "/town provishion"))
+                                      or output.count("A player is required to run this command here") != 2)
                     or "Towny bridge could not read Towny" in output
                     or "Natural renewal paused: claim status is unavailable" in output
                     or not (work / "smoke-world/empirecraft/towny-state.json").is_file()):

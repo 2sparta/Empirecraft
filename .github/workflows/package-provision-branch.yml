@@ -33,7 +33,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Build and test Forge Towny and guild ledger
+      - name: Build and test Forge Towny and the provision ledger
         run: |
           mkdir -p work/town-menus
           curl -fsSL --retry 2 https://repo.maven.apache.org/maven2/com/h2database/h2/2.2.224/h2-2.2.224.jar -o work/town-menus/h2.jar
