@@ -2,8 +2,8 @@
   "minecraft": "1.20.1",
   "mohist": "71a84ff7",
   "forge": "47.4.23",
-  "client_jar_count": 135,
-  "server_jar_count": 143,
+  "client_jar_count": 136,
+  "server_jar_count": 144,
   "updated_mod_count": 98,
   "mods": [
     {
@@ -2571,9 +2571,9 @@
         "client",
         "server"
       ],
-      "sha256": "cbd34e34e1bb9dff700da5ed2a0a5fd7f78360f6332b93952bf00b5edcfb70d5",
-      "sha512": "fb0045209e6dc122c45e6c90607a8b57c1b9e134b6c412b8bebd87609d3055d389ab7786c779be09cba33d269ff13ff57423a27228456218c8b0855e3e5c67ce",
-      "size": 2243990,
+      "sha256": "0fe8a6e1ef765e1bc912cf875773c63810def8b8aeb31e083c0847782ed7dee8",
+      "sha512": "032b9042c16ee7110315aaef9533497d0df235480434d6a088edf3d970d58f27bfa02946a3166256a28779897d6c224469d15a4a1e8cec542a037ee95acd66cb",
+      "size": 2244718,
       "git_sha": "269c0432bd9c40f7700f78c6047fa539f09c952f",
       "source": "installed:repository",
       "updated": true
@@ -2625,6 +2625,21 @@
       "sha512": "b1518e369d83b640e74402c95e9a57025ef48b7f316f42a5a4b851d69bfe8e6ba491a72279584f45e695131576f033728947965524a1df9b41f6e7cca1b1f65b",
       "size": 52096,
       "git_sha": "42acc84ed573b551bd274a4c9a9853bea2e3a5f0"
+    },
+    {
+      "id": "gardentrails",
+      "file": "gardentrails-forge-1.20.1-0.1.14.jar",
+      "version": "0.1.14",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849",
+      "sha512": "3a38fbb2b75b9d85f6d88a3abd8135d8cd4e672362aeb5399746411994ca66ec29c23fe01eae7cf89adffb81bb8cf0ae617ae30a9b347dbc88191a3fb8101341",
+      "size": 855451,
+      "source": "gardentrails",
+      "pin_reason": null,
+      "git_sha": "45dc85102aecbf3b7da5f9c59b586b0f2546b86c"
     }
   ],
   "excluded": [

@@ -29,8 +29,11 @@ MODERN = {
     "thigh_highs_cotton": "modern hosiery",
     "thigh_highs_silk": "modern hosiery",
     "thigh_highs_wool": "modern hosiery",
-    "spinning_jenny": "industrial-revolution machine, far past the medieval period",
 }
+
+# The spinning jenny is deliberately kept: the owner asked for it to return as the
+# machine that turns Garden Trails silk into spools, and it is now the only way to
+# make silk fabric (see gardentrails-integration/README.uk.md).
 
 FANTASY = {
     "chromatic_bloom_fruit": "fantasy plant",
@@ -52,7 +55,12 @@ DYED = ["dye_core"]
 REMOVED_ITEMS = {**MODERN, **FANTASY, **{f: "modern pride flag" for f in FLAGS},
                  **{d: "modern tie-dye/pride colour core" for d in DYED}}
 
-REMOVED_BLOCK_LOOT = ["spinning_jenny", "chromatic_bloom"]
+REMOVED_BLOCK_LOOT = ["chromatic_bloom"]
+
+# Vanilla string is spider silk, not reeled silkworm silk. The spool recipe is
+# retuned to the silk Garden Trails produces after boiling, so silk fabric can
+# only be woven from a real silk chain.
+SPOOL_SILK_RECIPE = "data/weaversparadise/recipes/misc/spool_silk_recipe.json"
 REMOVED_LOOT_MODIFIERS = ["armor_lootbox_modifier"]
 
 
@@ -119,6 +127,19 @@ def main():
         assert len(data["entries"]) < before
         entries[global_list] = (json.dumps(data, indent=2) + "\n").encode()
 
+    retuned = []
+    if SPOOL_SILK_RECIPE in entries:
+        data = json.loads(entries[SPOOL_SILK_RECIPE])
+        data["input"] = {"item": "gardentrails:silk"}
+        entries[SPOOL_SILK_RECIPE] = (json.dumps(data, indent=2) + "\n").encode()
+        retuned.append({
+            "path": SPOOL_SILK_RECIPE,
+            "field": "input",
+            "from": {"item": "minecraft:string"},
+            "to": {"item": "gardentrails:silk"},
+            "reason": "silk spools must be spun from boiled silkworm silk, not spider string",
+        })
+
     dangling = sorted(kept_items & set(REMOVED_ITEMS))
     assert not dangling, ("kept recipe still produces a removed item", dangling)
 
@@ -131,6 +152,7 @@ def main():
         "removed_recipes": sorted(removed_recipes, key=lambda row: row["path"]),
         "removed_block_loot": len(removed_loot),
         "removed_loot_modifiers": removed_modifiers,
+        "retuned_recipes": retuned,
         "kept_recipe_count": len(kept_recipes),
         "kept_plushies": ["player_plushie", "player_plushie_rename_token"],
     }
@@ -150,7 +172,12 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.out, "w", zipfile.ZIP_DEFLATED) as dst:
         for name in order:
-            dst.writestr(name, entries[name])
+            # Fixed timestamp: rebuilding the same upstream release must give the
+            # same jar hash that modpack-lock.json pins.
+            info = zipfile.ZipInfo(name, date_time=(1980, 2, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            dst.writestr(info, entries[name])
     print(f"PASS patched {args.out.name}: {len(removed_recipes)} recipes removed, "
           f"{len(kept_recipes)} kept, {len(removed_loot)} block loot tables, "
           f"{len(removed_modifiers)} loot modifier")

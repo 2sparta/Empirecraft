@@ -53,8 +53,18 @@ def main():
         for keep in ("wool_cloth", "silk_cloth", "cotton_cloth", "player_plushie", "raw_cotton"):
             check(keep in produced, f"kept recipe still produces {keep}")
 
-        check("data/weaversparadise/loot_tables/blocks/spinning_jenny.json" not in entries,
-              "spinning jenny block loot removed")
+        check("data/weaversparadise/loot_tables/blocks/spinning_jenny.json" in entries,
+              "spinning jenny block loot restored")
+        check("data/weaversparadise/recipes/misc/spinning_jenny_recipe.json" in entries,
+              "spinning jenny is craftable again")
+        check("spinning_jenny" not in cut, "spinning jenny is no longer in the cut list")
+        spool = json.loads(jar.read("data/weaversparadise/recipes/misc/spool_silk_recipe.json"))
+        check(spool["input"] == {"item": "gardentrails:silk"},
+              "silk spool is spun from Garden Trails silk")
+        check(spool.get("count_required") == 5 and spool.get("craft_time") == 100,
+              "silk spool keeps 5 fibres and 100 ticks")
+        check("minecraft:string" not in json.dumps(spool),
+              "spider string no longer makes a silk spool")
         check("data/weaversparadise/loot_modifiers/armor_lootbox_modifier.json" not in entries,
               "armour loot-box modifier removed")
         global_loot = json.loads(jar.read("data/forge/loot_modifiers/global_loot_modifiers.json"))
