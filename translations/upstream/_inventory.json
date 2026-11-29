@@ -1005,8 +1005,8 @@
       "resources": []
     },
     {
-      "path": "server/mods/empirecraft-pack-fixes-1.0.2.jar",
-      "sha256": "bfee580f826c903798139d9fc638d20175b4628da7d6043cde00f31b3f373414",
+      "path": "server/mods/empirecraft-pack-fixes-1.0.3.jar",
+      "sha256": "c45ca47b392acdc677f62a3a5d77b99a5f212854cd064a61b8aa8aebb489431a",
       "resources": []
     },
     {
@@ -1091,8 +1091,13 @@
       "resources": []
     },
     {
+      "path": "server/mods/empirecraft-towny-forge-0.6.0.jar",
+      "sha256": "5bbd8971d62efc5ebbeae6447fe32cddf4c2daab90f227f6fdbe7c618e9e3879",
+      "resources": []
+    },
+    {
       "path": "server/mods/empirecraft-towny-journeymap-1.14.1.jar",
-      "sha256": "71deb99fa5da9981959559fe825d08bbc4fa9bb7214749a2801cc6e983ab38c6",
+      "sha256": "262366eeb3b785109284402fed18056f43105465a80b5ccfd9f0a98d763e290c",
       "resources": [
         {
           "path": "assets/empirecraft_townymap/lang/en_us.json",
@@ -1129,7 +1134,7 @@
     },
     {
       "path": "server/mods/empirecraft-world-rules-1.0.4.jar",
-      "sha256": "59610923596104cb6bd4d8cc12a3ee726544f2b1cb9ee701d41a3df0e0abc9d5",
+      "sha256": "450e41ac7372f5b9e41c1458eb2af2ece8c67265f7f85cab851c3500b540e2db",
       "resources": []
     },
     {
@@ -2392,6 +2397,20 @@
       ]
     },
     {
+      "path": "mods/empirecraft-client-debug-1.0.0.jar",
+      "sha256": "89b8e6969cf0e233e71163f12e07b88d3741459a69371101ec20c93ffee49145",
+      "resources": [
+        {
+          "path": "assets/empirecraft_client_debug/lang/en_us.json",
+          "keys": 10
+        },
+        {
+          "path": "assets/empirecraft_client_debug/lang/uk_ua.json",
+          "keys": 10
+        }
+      ]
+    },
+    {
       "path": "mods/entityculling-forge-1.11.3-mc1.20.1.jar!/META-INF/jars/TRansition-1.0.26-1.20.1-forge-SNAPSHOT.jar",
       "sha256": "167b53de0ba084b6808025879882d27ffb92a5cbd5eec3d9d61b192e017e0e4b",
       "resources": []
@@ -2711,6 +2730,10 @@
       "en_us": 30,
       "ru_ru": 29,
       "uk_ua": 30
+    },
+    "empirecraft_client_debug": {
+      "en_us": 10,
+      "uk_ua": 10
     },
     "empirecraft_crucible": {
       "en_us": 2,

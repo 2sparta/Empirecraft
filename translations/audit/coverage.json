@@ -1,5 +1,5 @@
 {
-  "english_keys": 50234,
+  "english_keys": 50244,
   "limitations": [
     "Machine translation drafts were used for missing prose; manual review focuses on gameplay terms and formatting.",
     "Original proper names, identifiers, abbreviations and credits can remain in Latin script.",
@@ -583,6 +583,20 @@
       },
       "uk_ua": {
         "covered": 30,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
+      "english_keys": 10,
+      "namespace": "empirecraft_client_debug",
+      "ru_ru": {
+        "covered": 10,
+        "missing": 0,
+        "overlay_keys": 10
+      },
+      "uk_ua": {
+        "covered": 10,
         "missing": 0,
         "overlay_keys": 0
       }
@@ -1918,11 +1932,11 @@
       }
     }
   ],
-  "namespaces_with_english": 136,
+  "namespaces_with_english": 137,
   "overlay_keys": {
-    "ru_ru": 23774,
+    "ru_ru": 23784,
     "uk_ua": 32070
   },
   "pack_format": 15,
-  "unique_jars_including_nested": 249
+  "unique_jars_including_nested": 251
 }
