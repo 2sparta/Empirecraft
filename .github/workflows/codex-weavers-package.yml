@@ -1,0 +1,52 @@
+name: Package medieval Weavers dyes
+on:
+  push:
+    branches:
+      - codex/medieval-weavers-dyes
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/codex-weavers-package.yml
+            /weaversparadise-integration/
+            /mods/weaversparadise-*
+            /mods/jei-*
+            /mods/curios-forge-*
+            /mods/vortylib-*
+            /mods/vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar
+            /mods/empirecraft-tfc-integration-1.0.11.jar
+            /server/mods/weaversparadise-*
+            /server/mods/curios-forge-*
+            /server/mods/vortylib-*
+            /server/libraries/
+            /server/config/admanticheat/idfile/admanticheat_id_list.json
+            /modpack-lock.json
+            /tfc-integration/src/main/resources/data/empirecraft_tfc/recipes/crafting/
+            /translations/pack/assets/weaversparadise/
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Package and verify
+        run: |
+          python3 -m venv "$RUNNER_TEMP/weavers-build"
+          "$RUNNER_TEMP/weavers-build/bin/pip" install Pillow==11.3.0
+          "$RUNNER_TEMP/weavers-build/bin/python" weaversparadise-integration/release.py
+          "$RUNNER_TEMP/weavers-build/bin/python" weaversparadise-integration/test.py
+      - name: Publish verified game files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- mods server/mods server/config/admanticheat/idfile/admanticheat_id_list.json modpack-lock.json translations/pack/assets/weaversparadise weaversparadise-integration/audit/removed.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Package tested medieval dyes for client and server'
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi

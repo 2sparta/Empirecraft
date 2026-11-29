@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Verify the patched Weavers' Paradise jar and the recipes that consume its cloth."""
+import hashlib
+import io
 import json
 import sys
 import zipfile
 from pathlib import Path
 
+from PIL import Image
+
+from medieval_assets import PALETTE
+
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
-JAR = REPO / "mods/weaversparadise-1.6.4.1-empirecraft.1.jar"
-SERVER_JAR = REPO / "server/mods/weaversparadise-1.6.4.1-empirecraft.1.jar"
+JAR = REPO / "mods/weaversparadise-1.6.4.1-empirecraft.2.jar"
+SERVER_JAR = REPO / "server/mods/weaversparadise-1.6.4.1-empirecraft.2.jar"
 CURIOS = REPO / "mods/curios-forge-5.14.1+1.20.1.jar"
 CURIOS_SERVER = REPO / "server/mods/curios-forge-5.14.1+1.20.1.jar"
 VORTY = REPO / "mods/vortylib-forge-1.20.1-1.2.5.2.jar"
@@ -53,6 +59,43 @@ def main():
         for keep in ("wool_cloth", "silk_cloth", "cotton_cloth", "player_plushie", "raw_cotton"):
             check(keep in produced, f"kept recipe still produces {keep}")
 
+        templates = [f"dye_template_{row[0]}" for row in PALETTE]
+        check(len(templates) == len(set(templates)) == 20, "20 distinct dye templates")
+        check(set(templates) <= produced, "every template has a crafting recipe")
+        check(not any("/recipes/dye_core/" in name and name.endswith(".json") for name in entries),
+              "legacy dye core recipes removed")
+        recipe_ingredients = set()
+        for template in templates:
+            recipe = json.loads(jar.read(f"data/weaversparadise/recipes/medieval/{template}.json"))
+            recipe_ingredients.add(tuple(sorted(item["item"] for item in recipe["ingredients"])))
+        check(len(recipe_ingredients) == 20, "template recipes have unambiguous ingredient combinations")
+        bottles = json.loads(jar.read("data/weaversparadise/tags/items/dyemaking_bottles.json"))
+        check("minecraft:glass_bottle" in bottles["values"] and
+              {entry["id"] for entry in bottles["values"] if isinstance(entry, dict)} ==
+              {f"tfc:{glass}_glass_bottle" for glass in ("silica", "hematitic", "olivine", "volcanic")},
+              "station accepts vanilla and all four TFC glass bottles")
+        for locale in ("uk_ua", "ru_ru", "en_us"):
+            lang = json.loads(jar.read(f"assets/weaversparadise/lang/{locale}.json"))
+            check(all(f"item.weaversparadise.{template}" in lang for template in templates),
+                  f"template names translated for {locale}")
+            prefix = f"assets/weaversparadise/patchouli_books/weavers_manual/{locale}/entries/dyemaking/"
+            for page in ("learning_the_basics", "dye_types", "dyeing"):
+                name = f"{prefix}{page}.json"
+                check(jar.read(f"builtin/medieval_guide/{name}") == jar.read(name),
+                      f"{locale} {page} overrides the old translation bundle")
+        original = "assets/weaversparadise/textures/clothing/cape_wool.png"
+        source = Image.open(io.BytesIO(jar.read(original))).convert("RGBA")
+        patterns = set()
+        for row in PALETTE:
+            if row[8] == "solid":
+                continue
+            path = "assets/weaversparadise/textures/medieval/" + row[0] + "/clothing/cape_wool.png"
+            sample = Image.open(io.BytesIO(jar.read(path))).convert("RGBA")
+            check(sample.getchannel("A").tobytes() == source.getchannel("A").tobytes(),
+                  f"{row[0]} cape retains the original texture mask")
+            patterns.add(sample.tobytes())
+        check(len(patterns) == 10, "all heraldic styles have distinct cape textures")
+
         check("data/weaversparadise/loot_tables/blocks/spinning_jenny.json" not in entries,
               "spinning jenny block loot removed")
         check("data/weaversparadise/loot_modifiers/armor_lootbox_modifier.json" not in entries,
@@ -63,6 +106,17 @@ def main():
 
         check("assets/weaversparadise/textures/block/spinning_jenny_texture.png" in entries,
               "textures kept so existing worlds still render cut items")
+
+    sha256 = hashlib.sha256(JAR.read_bytes()).hexdigest()
+    lock = json.loads((REPO / "modpack-lock.json").read_text())
+    adm = json.loads((REPO / "server/config/admanticheat/idfile/admanticheat_id_list.json").read_text())
+    for group in (lock["mods"], adm["modIds"]):
+        row = next(entry for entry in group if entry["id"] == "weaversparadise")
+        check(row["sha256"] == sha256 and row["version"] == "1.6.4.1-empirecraft.2",
+              "manifest and anti-cheat accept the installed release")
+    check(not (JAR.parent / "weaversparadise-1.6.4.1-empirecraft.1.jar").exists() and
+          not (SERVER_JAR.parent / "weaversparadise-1.6.4.1-empirecraft.1.jar").exists(),
+          "no duplicate previous release in the installed directories")
 
     sdk = {}
     with zipfile.ZipFile(REPO / "mods/vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar") as sails:

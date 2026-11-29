@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Build the Empirecraft Weavers' Paradise jar from the pinned upstream release.
 
-Only data-driven content is removed (recipes, block loot, the loot-box modifier).
-Item models and textures stay in place so items that already sit in an existing
-world keep rendering instead of turning into missing-texture cubes.
+Replace the dye station and palette, and remove selected recipes and loot.
+Keep registered legacy items and clothing textures for existing worlds.
 """
 import argparse
 import hashlib
 import json
+import os
+import shutil
+import subprocess
+import tempfile
 import zipfile
 from pathlib import Path
+
+from medieval_assets import install_assets, java_source
 
 ROOT = Path(__file__).resolve().parent
 
@@ -68,14 +73,70 @@ def result_items(data):
     return [i.split(":")[-1] for i in items if i and i.startswith("weaversparadise:")]
 
 
+
+def compile_station(entries, args):
+    """Compile against the Forge server's SRG names, then patch selected upstream hooks."""
+    javac = str(args.jdk / "bin/javac") if args.jdk else shutil.which("javac")
+    java = str(args.jdk / "bin/java") if args.jdk else shutil.which("java")
+    libraries = args.libraries
+    asm_dir = libraries / "org/ow2/asm"
+    asm = os.pathsep.join(str(asm_dir / artifact / "9.9.1" / (artifact + "-9.9.1.jar"))
+                         for artifact in ("asm", "asm-tree"))
+    api_jars = [next(libraries.glob(pattern)) for pattern in (
+        "net/minecraftforge/forge/*/*-server.jar",
+        "net/minecraft/server/*/*-srg.jar",
+        "net/minecraftforge/forge/*/*-universal.jar",
+        "net/minecraftforge/fmlcore/*/*.jar",
+        "net/minecraftforge/fmlloader/*/*.jar",
+        "net/minecraftforge/javafmllanguage/*/*.jar",
+        "net/minecraftforge/eventbus/*/*.jar",
+        "net/minecraftforge/forgespi/*/*.jar",
+        "net/minecraftforge/mergetool/*/*-api.jar",
+        "com/mojang/datafixerupper/*/*.jar",
+        "com/github/oshi/oshi-core/*/*.jar",
+        "io/netty/netty-buffer/*/*.jar",
+        "io/netty/netty-common/*/*.jar",
+        "com/google/guava/guava/*/*.jar",
+        "com/mojang/brigadier/*/*.jar",
+    )]
+    jei = next((ROOT.parent / "mods").glob("jei-*-forge-*.jar"))
+    classpath = os.pathsep.join(map(str, [args.upstream, jei, *api_jars]))
+    with tempfile.TemporaryDirectory(prefix="weavers-build-") as temporary:
+        temporary = Path(temporary)
+        generated = temporary / "GeneratedPalette.java"
+        generated.write_text(java_source(entries))
+        classes = temporary / "classes"
+        patcher = temporary / "patcher"
+        source = ROOT / "src"
+        subprocess.run([javac, "--release", "17", "-classpath", classpath, "-d", str(classes),
+                        str(generated), *map(str, sorted(p for p in source.glob("*.java")
+                                                       if p.name != "PatchClasses.java"))], check=True)
+        subprocess.run([javac, "--release", "17", "-classpath", asm, "-d", str(patcher),
+                        str(source / "PatchClasses.java")], check=True)
+        subprocess.run([java, "-classpath", str(patcher) + os.pathsep + asm, "PatchClasses",
+                        str(args.upstream), str(classes)], check=True)
+        compiled = {file.relative_to(classes).as_posix(): file.read_bytes()
+                    for file in classes.rglob("*.class")}
+    entries.update(compiled)
+    return compiled
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--audit", type=Path, default=ROOT / "audit/removed.json")
+    parser.add_argument("--libraries", type=Path, default=ROOT.parent / "server/libraries")
+    parser.add_argument("--jdk", type=Path, help="JDK 17 directory")
     args = parser.parse_args()
+    for path in ("upstream", "out", "audit", "libraries"):
+        setattr(args, path, getattr(args, path).resolve())
+    if args.jdk:
+        args.jdk = args.jdk.resolve()
 
     upstream_sha = hashlib.sha256(args.upstream.read_bytes()).hexdigest()
+    expected = "1bea59f00fa1628db2184e3f5aa10c34861bcea2c3a9bd5029d1a2c3727b62ed"
+    if upstream_sha != expected:
+        parser.error("The Java hooks require the pinned upstream 1.6.4.1 JAR")
     with zipfile.ZipFile(args.upstream) as src:
         entries = {name: src.read(name) for name in src.namelist()}
 
@@ -86,7 +147,11 @@ def main():
         data = json.loads(blob)
         produced = result_items(data)
         hit = [item for item in produced if item in REMOVED_ITEMS]
-        if hit:
+        if name.startswith("data/weaversparadise/recipes/dye_core/") and not hit:
+            removed_recipes.append({"path": name, "produces": produced,
+                                    "reason": "legacy dye core upgrade"})
+            del entries[name]
+        elif hit:
             removed_recipes.append({"path": name, "produces": hit,
                                     "reason": REMOVED_ITEMS[hit[0]]})
             del entries[name]
@@ -125,7 +190,7 @@ def main():
     audit = {
         "upstream": args.upstream.name,
         "upstream_sha256": upstream_sha,
-        "mod_version": "1.6.4.1",
+        "mod_version": "1.6.4.1-empirecraft.2",
         "removed_items": dict(sorted(REMOVED_ITEMS.items())),
         "removed_recipe_count": len(removed_recipes),
         "removed_recipes": sorted(removed_recipes, key=lambda row: row["path"]),
@@ -137,20 +202,33 @@ def main():
     args.audit.parent.mkdir(parents=True, exist_ok=True)
     args.audit.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n")
 
+    manifest_path = "META-INF/mods.toml"
+    entries[manifest_path] = entries[manifest_path].replace(b'version="1.6.4.1"', b'version="1.6.4.1-empirecraft.2"')
     entries["META-INF/empirecraft-weaversparadise.json"] = json.dumps({
         "based_on": args.upstream.name,
         "upstream_sha256": upstream_sha,
         "removed_recipe_count": len(removed_recipes),
         "removed_items": sorted(REMOVED_ITEMS),
         "removed_loot_modifiers": removed_modifiers,
+        "dye_palette": "medieval-v1",
         "note": "Textures and item models kept so existing worlds still render the items.",
     }, indent=2).encode()
 
+    compiled_station = compile_station(entries, args)
+    install_assets(entries)
+    for name in list(entries):
+        if name.startswith("xox/labvorty/weaversparadise/gui/menu/DyemakingMenu$"):
+            if name not in compiled_station:
+                del entries[name]
+    entries.pop("xox/labvorty/weaversparadise/data/initializers/TieDyeBuiltInDyeTypes.class", None)
     order = sorted(entries, key=lambda n: (n != "META-INF/MANIFEST.MF", n))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.out, "w", zipfile.ZIP_DEFLATED) as dst:
         for name in order:
-            dst.writestr(name, entries[name])
+            info = zipfile.ZipInfo(name, (2026, 11, 29, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            dst.writestr(info, entries[name])
     print(f"PASS patched {args.out.name}: {len(removed_recipes)} recipes removed, "
           f"{len(kept_recipes)} kept, {len(removed_loot)} block loot tables, "
           f"{len(removed_modifiers)} loot modifier")

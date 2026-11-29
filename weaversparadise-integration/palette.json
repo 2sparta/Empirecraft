@@ -1,0 +1,22 @@
+[
+  ["linen", "Natural Linen", "Небілений льон", "Небелёный лён", "D9C9A6", "white", "", "", "solid", "bone_meal"],
+  ["iron_black", "Iron Black", "Ковальська чорнота", "Кузнечная чернь", "29282B", "black", "", "", "solid", "charcoal"],
+  ["walnut", "Walnut Brown", "Горіховий коричневий", "Ореховый коричневый", "633C2A", "brown", "", "", "solid", "stick"],
+  ["ochre", "Golden Ochre", "Золота вохра", "Золотая охра", "CCA34D", "yellow", "", "", "solid", "clay_ball"],
+  ["madder", "Madder Red", "Мареновий червоний", "Мареновый красный", "A53A34", "red", "", "", "solid", "brick"],
+  ["kermes", "Kermes Crimson", "Кермесовий багрянець", "Кермесовый багрянец", "75283E", "red", "", "", "solid", "charcoal"],
+  ["woad", "Woad Blue", "Вайдовий синій", "Вайдовый синий", "395C81", "blue", "", "", "solid", "flint"],
+  ["sage", "Sage Green", "Шавлієвий зелений", "Шалфейный зелёный", "727F50", "green", "", "", "solid", "stick"],
+  ["heather", "Heather Purple", "Вересовий пурпур", "Вересовый пурпур", "694562", "purple", "", "", "solid", "feather"],
+  ["clay", "Baked Clay", "Випалена глина", "Обожжённая глина", "B86B48", "orange", "", "", "solid", "brick"],
+  ["crimson_cross", "Crimson Cross", "Багряний хрест", "Багряный крест", "D9C9A6", "white", "A53A34", "red", "cross", "iron_nugget"],
+  ["golden_saltire", "Golden Saltire", "Золотий косий хрест", "Золотой косой крест", "395C81", "blue", "DEB65E", "yellow", "saltire", "gold_nugget"],
+  ["abbey_checks", "Abbey Checks", "Монастирська шахівниця", "Монастырская шахматка", "29282B", "black", "D9C9A6", "white", "checks", "flint"],
+  ["harbor_stripes", "Harbour Stripes", "Портові смуги", "Портовые полосы", "395C81", "blue", "D9C9A6", "white", "bars", "clay_ball"],
+  ["guild_diamonds", "Guild Lozenges", "Цехові ромби", "Цеховые ромбы", "694562", "purple", "DEB65E", "yellow", "diamonds", "gold_nugget"],
+  ["forest_chevrons", "Forest Chevrons", "Лісові шеврони", "Лесные шевроны", "3F563A", "green", "D9C9A6", "white", "chevrons", "leather"],
+  ["quartered", "Quartered Arms", "Чотиридільний герб", "Четверочастный герб", "75283E", "red", "DEB65E", "yellow", "quarters", "iron_nugget"],
+  ["river_bend", "River Bend", "Річкова перев'язь", "Речная перевязь", "395C81", "blue", "AFC2C2", "light_blue", "bend", "bone_meal"],
+  ["copper_braid", "Copper Braid", "Мідна плетінка", "Медная плетёнка", "633C2A", "brown", "D79359", "orange", "braid", "copper_ingot"],
+  ["pilgrim_border", "Pilgrim's Border", "Кайма паломника", "Кайма паломника", "3F563A", "green", "DEB65E", "yellow", "border", "bone_meal"]
+]
