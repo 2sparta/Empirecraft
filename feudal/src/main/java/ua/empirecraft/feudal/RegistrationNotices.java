@@ -31,17 +31,6 @@ final class RegistrationNotices {
         fields.put("Координати",anchor.world()+": "+anchor.x()+", "+anchor.y()+", "+anchor.z());fields.put("Схвалення","/shipadmin approve "+id);fields.put("Відмова","/shipadmin reject "+id+" <примітка>");
         new RegistrationOutbox(s.db).enqueue("SHIP","ship-request:"+id,id,"Заявка на реєстрацію корабля","Після схвалення адміністратор збирає корабель VS-паличкою біля вказаного блока. Після надання фізики відкриється меню міста-власника та назви.",fields,s.now());
     }
-    static void village(FeudalService s,String townId,String name,String lord,String nation,String world,int x,int y,int z,int blocks)throws Exception {
-        // A founded town is registered as a settlement; the notice is informational and needs no approval.
-        var row=s.db.one("SELECT stage FROM political_states WHERE estate=?",townId);
-        String stage=row==null?"":PoliticalModel.Stage.valueOf(string(row,"stage")).label;
-        var fields=new LinkedHashMap<String,String>();fields.put("Село",name+" ("+townId+")");
-        fields.put("Голова",lord);fields.put("Держава",nation==null||nation.isBlank()?"—":nation);
-        fields.put("Координати",world+": X "+x+", Y "+y+", Z "+z);
-        fields.put("Ділянки",String.valueOf(blocks));fields.put("Статус",stage);
-        fields.put("Перегляд у грі","/t vassal info "+townId+"; /t state status "+townId);
-        new RegistrationOutbox(s.db).enqueue("VILLAGE","village:"+townId,townId,"Заявка на реєстрацію села","Нове село зареєстроване під час заснування. Адміністрація перевіряє межі, голову й підданство та за потреби змінює статус командами Minecraft.",fields,s.now());
-    }
     static void pending(PoliticsService politics,CityMarketService markets)throws Exception {
         // Catch up requests which already existed before installing/enabling the bot.
         for(var row:markets.db.query("SELECT m.id FROM cm_markets m JOIN estates e ON e.id=m.town WHERE m.state='REVIEW' AND e.active=TRUE"))market(markets,string(row,"id"));
