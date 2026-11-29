@@ -1,0 +1,48 @@
+name: Package verified Towny adapters
+on:
+  push:
+    branches: ['codex/install-forge-towny-core']
+    paths: ['.github/workflows/stage-towny-adapters.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    if: github.repository == '2sparta/Empirecraft' && github.ref == 'refs/heads/codex/install-forge-towny-core'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref }}
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /forge-migration/build_towny_consumers.py
+            /forge-migration/stage_towny_adapters.py
+            /bridge/src/main/java/ua/empirecraft/townymap/TownyAccess.java
+            /world-rules/src/main/java/ua/empirecraft/worldrules/TownyWilderness.java
+            /mods/empirecraft-towny-journeymap-*
+            /server/mods/empirecraft-towny-journeymap-*
+            /server/mods/empirecraft-world-rules-*
+            /server/libraries/
+            /modpack-lock.json
+            /validation/installed-releases-2026-11-01.json
+            /server/config/admanticheat/idfile/admanticheat_id_list.json
+            /ship-cannons/release.py
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build and stage matching pack files
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 forge-migration/build_towny_consumers.py
+          python3 forge-migration/stage_towny_adapters.py
+      - name: Commit only the verified adapters and their metadata
+        run: |
+          git add -- mods/empirecraft-towny-journeymap-1.14.1.jar* server/mods/empirecraft-towny-journeymap-1.14.1.jar* server/mods/empirecraft-world-rules-1.0.4.jar* modpack-lock.json validation/installed-releases-2026-11-01.json server/config/admanticheat/idfile/admanticheat_id_list.json
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Ship Forge adapters for JourneyMap and natural renewal'
+          git push origin "HEAD:$GITHUB_REF"
