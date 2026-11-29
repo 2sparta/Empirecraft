@@ -14,6 +14,7 @@ MODS = (
     "journeymap-forge-1.20.1-6.0.7.jar",
     "empirecraft-world-rules-1.0.4.jar",
     "combatlog-2.8.4-forge+1.20.1.jar",
+    "empirecraft-no-end-1.0.2.jar",
 )
 
 

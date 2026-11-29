@@ -30,6 +30,7 @@ jobs:
             /server/mods/journeymap-forge-1.20.1-6.0.7.jar
             /server/mods/combatlog-2.8.4-forge+1.20.1.jar
             /server/config/empirecraft_world_rules-common.toml
+            /server/mods/empirecraft-no-end-1.0.2.jar
             /server/unix_args.txt
             /server/libraries/
             /server/mods/empirecraft-towny-forge-*
