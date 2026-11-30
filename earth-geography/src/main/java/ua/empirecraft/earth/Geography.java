@@ -141,7 +141,16 @@ public final class Geography {
     public double x(double lon){return offsetX+lon*blocksPerDegree;}
     public double z(double lat){return offsetZ-lat*blocksPerDegree;}
     public boolean inside(Point p){return Math.abs(p.lon)<=180&&Math.abs(p.lat)<=90;}
-    public Feature at(String layer,Point p){if(!inside(p))return null;for(var f:features)if(f.layer.equals(layer)&&f.contains(p))return f;return null;}
+    public Feature at(String layer,Point p){
+        if(!inside(p))return null;
+        if("marine".equals(layer)){
+            // Sea basins are coarse rectangles; only name one where there is really water.
+            var world=WorldData.get();
+            if(world!=null&&!world.isWater(p.lon,p.lat))return null;
+        }
+        for(var f:features)if(f.layer.equals(layer)&&f.contains(p))return f;
+        return null;
+    }
     public Climate climate(Point p){
         if(!inside(p))return fallbackClimate(p);
         var f=climateRegion(p);
@@ -149,15 +158,70 @@ public final class Geography {
             f==null?"latitude_fallback":f.id,true);
     }
     private static Climate fallbackClimate(Point p){
+        var world=WorldData.get();
+        // The measured grid is land only; open water keeps the smooth latitude model.
+        if(world!=null&&!world.isWater(p.lon,p.lat)){
+            var g=world.climate(p.lon,p.lat);
+            if(g!=null)return new Climate(g.mean(),g.amplitude(),g.rain(),"latitude_fallback",true);
+        }
         double a=Math.abs(p.lat);
+        // Ice sheets see no measured data: below 60S the plateau runs far colder than its latitude alone.
+        double polar=p.lat<-60?Math.min(30,(a-60)*1.2):0;
         // Explicitly approximate fallback, not a measured Köppen or weather dataset.
-        return new Climate(Math.max(-28,27-a*.57),Math.min(24,a*.34),a<12?2200:a<25?1100:a<35?350:a<60?750:300,"latitude_fallback",true);
+        return new Climate(Math.max(-28,27-a*.57)-polar,Math.min(24,a*.34),a<12?2200:a<25?1100:a<35?350:a<60?750:300,"latitude_fallback",true);
     }
     public double temperature(double x,double y,double z,double month){var p=coordinates(x,z);return climate(p).temperature(month,p.lat)-Math.max(0,y-seaLevel)*metresPerBlock*.0065;}
     public static int localMonth(int civilMonth,double latitude){return Math.floorMod(civilMonth+(latitude<0?6:0),12);}
-    public String zone(Point p){var f=soilRegion(p);if(f!=null)return f.text("zone",f.id);double a=Math.abs(p.lat);return a<10?"rainforest":a<23?"savanna":a<35?"subtropical":a<55?"mixed_forest":a<65?"taiga":a<75?"tundra":"polar_desert";}
-    public String soil(Point p){var f=at("ecology",p);return f==null?"loam":f.text("tfc_soil","loam");}
-    public String soilClass(Point p){var f=soilRegion(p);return f==null?"unmapped":f.text("soil_class","unmapped");}
+    public String zone(Point p){var f=soilRegion(p);if(f!=null)return f.text("zone",f.id);return climateZone(p);}
+    public String soil(Point p){
+        var f=at("ecology",p);
+        if(f!=null)return f.text("tfc_soil","loam");
+        return switch(climateZone(p)){
+            case "desert","dry_steppe","taiga","tundra","polar_desert"->"sandy_loam";
+            case "rainforest"->"silty_loam";
+            default->"loam";
+        };
+    }
+    public String soilClass(Point p){var f=soilRegion(p);return f==null?climateSoilClass(p):f.text("soil_class","unmapped");}
+    // Measured climate (not a latitude band) decides the biome where no curated ecology polygon covers the ground.
+    public String climateZone(Point p){
+        var world=WorldData.get();
+        var g=world==null?null:world.climate(p.lon,p.lat);
+        if(world!=null){
+            var c=climate(p);
+            double warm=c.mean+c.amplitude, rain=c.rain;
+            double warmShare=g==null?0.55:g.warmShare();
+            // Subarctic ground is wet enough per heat unit that measured rain alone reads as steppe;
+            // cold continental cells (Yakutia, the Mackenzie basin) grow taiga and sparse forest.
+            if(warm<10)return rain<150?"polar_desert":"tundra";
+            if(c.mean<-5)return "taiga";
+            if(c.mean<-1)return rain<500?"taiga":"mixed_forest";
+            if(rain<200)return "desert";
+            if(rain<450)return "dry_steppe";
+            if(warmShare<0.40&&c.mean>8)return "mediterranean_scrub";   // dry summer
+            if(warmShare>0.72)return "savanna";                          // rain arrives with the warm half
+            if(c.mean>22&&rain>1800)return "rainforest";
+            if(warm>24)return "subtropical";
+            if(warm<14)return "taiga";
+            return "mixed_forest";
+        }
+        double a=Math.abs(p.lat);
+        return a<10?"rainforest":a<23?"savanna":a<35?"subtropical":a<55?"mixed_forest":a<65?"taiga":a<75?"tundra":"polar_desert";
+    }
+    private String climateSoilClass(Point p){
+        var zone=climateZone(p);
+        double rain=climate(p).rain;
+        return switch(zone){
+            case "desert"->rain<100?"arenosol":"calcisol";
+            case "dry_steppe"->"kastanozem";
+            case "taiga","tundra","polar_desert"->"podzol";
+            case "rainforest"->"ferralsol";
+            case "mediterranean_scrub"->"rendzina";
+            case "savanna"->"luvisol";
+            case "subtropical"->"luvisol";
+            default->"cambisol";
+        };
+    }
     // Blurred ecology lookup: weighted votes over a small disc so region edges grade
     // over roughly BLUR_RADIUS degrees (~BLUR_RADIUS*blocksPerDegree blocks) instead of
     // flipping at a polygon line. Null means "no clear winner" - the caller should fall
