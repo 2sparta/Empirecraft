@@ -52,6 +52,8 @@ jobs:
             /strategy-map/dist/recruits-1.20.1-1.15.2-empirecraft.1.jar
             /layered-armor/dist/
             /horse-genetics/dist/
+            /casting/dist/
+            /town-menu-art/dist/
             /disabled-mods/replaced-2026-11-01/
             /disabled-mods/startup-fixes-1/
             /modpack-lock.json
