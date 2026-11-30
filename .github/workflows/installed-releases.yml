@@ -54,6 +54,7 @@ jobs:
             /horse-genetics/dist/
             /casting/dist/
             /town-menu-art/dist/
+            /disabled-mods/
             /disabled-mods/replaced-2026-11-01/
             /disabled-mods/startup-fixes-1/
             /modpack-lock.json
