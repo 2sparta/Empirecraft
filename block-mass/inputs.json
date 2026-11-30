@@ -175,11 +175,6 @@
     "blockstate_assets": 26
   },
   {
-    "jar": "selling_bin-1.4.3-FORGE-1.20.1.jar",
-    "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
-    "blockstate_assets": 1
-  },
-  {
     "jar": "siege-machines-1.20.1-forge-1.39 (2).jar",
     "sha256": "acd8e84b4ce6bacebbc50036e4364b986e88214f38d0be526b8aef7aabe61210",
     "blockstate_assets": 1
