@@ -10,6 +10,7 @@ import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.IntInsnNode;
+import org.objectweb.asm.tree.JumpInsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
@@ -26,6 +27,7 @@ public final class PatchClasses {
     private static final String GFX = "net/minecraft/client/gui/GuiGraphics";
     private static final String FONT = "Lnet/minecraft/client/gui/Font;";
     private static final String SCREEN = MOD + "gui/screen/DyemakingScreen";
+    private static final String CLOTH = MOD + "gui/screen/ClothcraftingScreen";
     private static final String OUTPUT = "Lnet/minecraft/world/item/CreativeModeTab$Output;";
     private static final String PROTOCOL = "2";
     private static final String STATION = "weaversparadise.medieval.station";
@@ -134,6 +136,7 @@ public final class PatchClasses {
                 body.add(new InsnNode(ARETURN));
             }));
             patch(jar, out, "gui/screen/DyemakingScreen", PatchClasses::screen);
+            patch(jar, out, "gui/screen/ClothcraftingScreen", PatchClasses::clearIdleSequence);
             patch(jar, out, "compat/jei/DyemakingJEIRecipe", node -> replace(node, "makeDyeRecipes", "()Ljava/util/List;", body -> {
                 body.add(call(PATCH + "MedievalJei", "recipes", "()Ljava/util/List;"));
                 body.add(new InsnNode(ARETURN));
@@ -159,8 +162,36 @@ public final class PatchClasses {
         }
     }
 
-    private static void screen(ClassNode node) {
-        MethodNode setup = method(node, "<init>", "(L" + MOD + "gui/menu/DyemakingMenu;"
+    /// Drop the arrows typed during a game that ended early, so the next run starts empty.
+    static void clearIdleSequence(ClassNode node) {
+        MethodNode render = method(node, "m_88315_", "(L" + GFX + ";IIF)V");
+        AbstractInsnNode idle = null;
+        for (AbstractInsnNode insn : render.instructions) {
+            if (insn.getOpcode() == GETSTATIC && ((FieldInsnNode) insn).name.equals("gameStarted")) {
+                idle = insn.getNext();
+                break;
+            }
+        }
+        if (idle == null || idle.getOpcode() != IFEQ) {
+            throw new IllegalStateException("Missing minigame guard in " + render.name);
+        }
+        AbstractInsnNode body = ((JumpInsnNode) idle).label;
+        while (body.getOpcode() == -1) {
+            if (body.getNext() == null) {
+                throw new IllegalStateException("Empty minigame branch in " + render.name);
+            }
+            body = body.getNext();
+        }
+        InsnList reset = new InsnList();
+        for (String field : new String[] {"inputOne", "inputTwo", "inputThree", "inputFour", "inputFive"}) {
+            reset.add(new VarInsnNode(ALOAD, 0));
+            reset.add(new LdcInsnNode(""));
+            reset.add(new FieldInsnNode(PUTFIELD, CLOTH, field, "Ljava/lang/String;"));
+        }
+        render.instructions.insertBefore(body, reset);
+    }
+
+    private static void screen(ClassNode node) {        MethodNode setup = method(node, "<init>", "(L" + MOD + "gui/menu/DyemakingMenu;"
                 + "Lnet/minecraft/world/entity/player/Inventory;L" + COMPONENT + ";)V");
         for (var insn : setup.instructions) {
             if (insn instanceof IntInsnNode size && size.operand == 201) size.operand = 174;

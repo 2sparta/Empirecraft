@@ -956,8 +956,8 @@
     },
     {
       "id": "weaversparadise",
-      "version": "1.6.4.1-empirecraft.2",
-      "sha256": "cd7278b6b9b92caa3fe3da274311018150a030f6b17104716f9124c06fb44380",
+      "version": "1.6.4.1-empirecraft.3",
+      "sha256": "9654af9a39e5dd9e82f1aeeb12352ec0cb6cf04e75f9a0ddb2ecb5ad86915686",
       "filePresent": true
     },
     {
@@ -1005,5 +1005,5 @@
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
   "lastUpdated": 1795967074301,
-  "integrityHash": "425d07623b7ad3f7bb9021c98eefe0c26fab23137c7391bae8e0c6eb42a91a52"
+  "integrityHash": "564fd23770beb8bf00850cd8a4a295eeb82a6455db920c08996c98d6b4adb571"
 }
