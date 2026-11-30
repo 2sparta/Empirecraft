@@ -14,8 +14,8 @@ from medieval_assets import PALETTE
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
-JAR = REPO / "mods/weaversparadise-1.6.4.1-empirecraft.2.jar"
-SERVER_JAR = REPO / "server/mods/weaversparadise-1.6.4.1-empirecraft.2.jar"
+JAR = REPO / "mods/weaversparadise-1.6.4.1-empirecraft.3.jar"
+SERVER_JAR = REPO / "server/mods/weaversparadise-1.6.4.1-empirecraft.3.jar"
 CURIOS = REPO / "mods/curios-forge-5.14.1+1.20.1.jar"
 CURIOS_SERVER = REPO / "server/mods/curios-forge-5.14.1+1.20.1.jar"
 VORTY = REPO / "mods/vortylib-forge-1.20.1-1.2.5.2.jar"
@@ -68,7 +68,9 @@ def main():
         recipe_ingredients = set()
         for template in templates:
             recipe = json.loads(jar.read(f"data/weaversparadise/recipes/medieval/{template}.json"))
-            recipe_ingredients.add(tuple(sorted(item["item"] for item in recipe["ingredients"])))
+            ids = [part[0]["item"] if isinstance(part, list) else part["item"]
+                   for part in recipe["ingredients"]]
+            recipe_ingredients.add(tuple(sorted(ids)))
         check(len(recipe_ingredients) == 20, "template recipes have unambiguous ingredient combinations")
         bottles = json.loads(jar.read("data/weaversparadise/tags/items/dyemaking_bottles.json"))
         check("minecraft:glass_bottle" in bottles["values"] and
@@ -125,10 +127,10 @@ def main():
     check(integrity(adm) == adm["integrityHash"], "anti-cheat inventory checksum matches its entries")
     for group in (lock["mods"], adm["modIds"]):
         row = next(entry for entry in group if entry["id"] == "weaversparadise")
-        check(row["sha256"] == sha256 and row["version"] == "1.6.4.1-empirecraft.2",
+        check(row["sha256"] == sha256 and row["version"] == "1.6.4.1-empirecraft.3",
               "manifest and anti-cheat accept the installed release")
-    check(not (JAR.parent / "weaversparadise-1.6.4.1-empirecraft.1.jar").exists() and
-          not (SERVER_JAR.parent / "weaversparadise-1.6.4.1-empirecraft.1.jar").exists(),
+    check(not (JAR.parent / "weaversparadise-1.6.4.1-empirecraft.2.jar").exists() and
+          not (SERVER_JAR.parent / "weaversparadise-1.6.4.1-empirecraft.2.jar").exists(),
           "no duplicate previous release in the installed directories")
 
     sdk = {}

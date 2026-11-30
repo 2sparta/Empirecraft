@@ -15,6 +15,8 @@ LIBRARIES = REPO / "server/libraries"
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--with-flora", action="store_true")
+    parser.add_argument("--tfc-jar", type=Path, help="Use an upstream TFC jar for the standalone integration probe")
     parser.add_argument("--jdk", type=Path, help="JDK 17 directory")
     args = parser.parse_args()
     jdk = args.jdk or (Path(os.environ["JAVA_HOME"]) if "JAVA_HOME" in os.environ else None)
@@ -33,8 +35,23 @@ def main():
             "generate-structures=false\nview-distance=2\nsimulation-distance=2\nlevel-type=minecraft:flat\n"
             'generator-settings={"layers":[{"block":"minecraft:stone","height":64}],"biome":"minecraft:plains"}\n'
         )
-        for pattern in ("weaversparadise-*-empirecraft.2.jar", "curios-forge-*.jar", "vortylib-forge-*.jar", "Patchouli-*-FORGE.jar",
-                        "gardentrails-forge-*.jar"):
+        patterns = ("weaversparadise-*-empirecraft.3.jar", "curios-forge-*.jar", "vortylib-forge-*.jar",
+                    "Patchouli-*-FORGE.jar", "gardentrails-forge-*.jar")
+        if args.with_flora:
+            patterns += ("floraexpansion-*.jar",
+                         "empirecraft-seasonal-leaves-*.jar", "empirecraft-calendar-*.jar",
+                         "SereneSeasons-*.jar", "GlitchCore-*.jar",
+                         "moonlight-*.jar", "supplementaries-*.jar")
+            tfc = args.tfc_jar.resolve() if args.tfc_jar else next((REPO / "server/mods").glob("TerraFirmaCraft-Forge-*.jar"))
+            (mods / tfc.name).symlink_to(tfc)
+            if not args.tfc_jar:
+                patterns += (
+                    "empirecraft-tfc-integration-*.jar", "naturalist-*.jar", "geckolib-*.jar",
+                    "tfc_muskets-*.jar", "*Epic*Knight*.jar", "legendarysurvivaloverhaul-*.jar",
+                    "empirecraft-equine-*.jar", "DragNs_*.jar", "create-1*.jar",
+                    "BrewinAndChewin-*.jar", "letsdo-vinery-*.jar",
+                )
+        for pattern in patterns:
             file = next((REPO / "server/mods").glob(pattern))
             (mods / file.name).symlink_to(file)
         with zipfile.ZipFile(REPO / "pack-fixes/inputs/Empirecraft-Translations-uk-ru-1.2.0.zip") as archive:
@@ -64,6 +81,10 @@ def main():
                                      "nogui"], cwd=work, stdin=subprocess.DEVNULL,
                                     stdout=stdout, stderr=subprocess.STDOUT, timeout=180)
         output = log.read_text(errors="replace")
+        errors = [line for line in output.splitlines()
+                  if "ERROR" in line and any(name in line for name in ("floraexpansion", "linen", "SeasonalLitter"))]
+        if errors:
+            raise SystemExit("\n".join(errors))
         marker = next((line for line in output.splitlines() if line.startswith("WEAVERS_PROBE_PASS")), None)
         if result.returncode or not marker:
             raise SystemExit("\n".join(output.splitlines()[-70:]))

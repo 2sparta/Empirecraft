@@ -10,6 +10,7 @@ import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.IntInsnNode;
+import org.objectweb.asm.tree.InvokeDynamicInsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
@@ -27,7 +28,7 @@ public final class PatchClasses {
     private static final String FONT = "Lnet/minecraft/client/gui/Font;";
     private static final String SCREEN = MOD + "gui/screen/DyemakingScreen";
     private static final String OUTPUT = "Lnet/minecraft/world/item/CreativeModeTab$Output;";
-    private static final String PROTOCOL = "2";
+    private static final String PROTOCOL = "3";
     private static final String STATION = "weaversparadise.medieval.station";
 
     public static void main(String[] args) throws Exception {
@@ -48,8 +49,11 @@ public final class PatchClasses {
                 String type = "Lnet/minecraftforge/registries/DeferredRegister;";
                 registration.add(new FieldInsnNode(GETSTATIC, node.name, "ITEMS", type));
                 registration.add(call(PATCH + "MedievalDyes", "register", "(" + type + ")V"));
+                registration.add(new FieldInsnNode(GETSTATIC, node.name, "ITEMS", type));
+                registration.add(call(PATCH + "LinenItems", "register", "(" + type + ")V"));
                 insertBeforeReturn(init, registration);
             });
+            patch(jar, out, "init/WeaversParadiseClientRegistry", PatchClasses::linenRenderers);
             patch(jar, out, "data/initializers/BuiltInDyeTypes", node -> replace(node, "register", "()V", body -> {
                 body.add(call(PATCH + "ClientPalette", "register", "()V"));
                 body.add(new InsnNode(RETURN));
@@ -67,12 +71,22 @@ public final class PatchClasses {
                 }
                 throw new IllegalStateException("Missing creative dye palette");
             });
-            patch(jar, out, "init/WeaversParadiseCreativeTabs", node -> replace(node, "lambda$static$4",
+            patch(jar, out, "init/WeaversParadiseCreativeTabs", node -> {
+                for (int tab : new int[] {1, 7}) {
+                    MethodNode display = method(node, "lambda$static$" + tab,
+                            "(Lnet/minecraft/world/item/CreativeModeTab$ItemDisplayParameters;" + OUTPUT + ")V");
+                    InsnList linen = new InsnList();
+                    linen.add(new VarInsnNode(ALOAD, 1));
+                    linen.add(call(PATCH + "LinenItems", tab == 1 ? "addMaterials" : "addClothes", "(" + OUTPUT + ")V"));
+                    insertBeforeReturn(display, linen);
+                }
+                replace(node, "lambda$static$4",
                     "(Lnet/minecraft/world/item/CreativeModeTab$ItemDisplayParameters;" + OUTPUT + ")V", body -> {
                 body.add(new VarInsnNode(ALOAD, 1));
                 body.add(call(PATCH + "MedievalDyes", "fillCreativeTab", "(" + OUTPUT + ")V"));
                 body.add(new InsnNode(RETURN));
-            }));
+                });
+            });
             patch(jar, out, "items/dye/BottledDyeItem", node -> {
                 MethodNode name = new MethodNode(ACC_PUBLIC, "m_7626_", "(" + STACK + ")L" + COMPONENT + ";", null, null);
                 name.instructions.add(new VarInsnNode(ALOAD, 1));
@@ -156,6 +170,36 @@ public final class PatchClasses {
                     body.add(new InsnNode(RETURN));
                 });
             });
+        }
+    }
+
+    private static void linenRenderers(ClassNode node) {
+        MethodNode setup = method(node, "clientSetup", "(Lnet/minecraftforge/fml/event/lifecycle/FMLClientSetupEvent;)V");
+        String[][] pairs = {
+            {"SHIRT_COTTON", "shirt_linen"}, {"LONG_SLEEVE_COTTON", "long_sleeve_linen"},
+            {"PANTS_COTTON", "pants_linen"}, {"COTTON_SKIRT", "skirt_linen"},
+        };
+        for (String[] pair : pairs) {
+            FieldInsnNode cotton = null;
+            for (var instruction : setup.instructions) {
+                if (instruction instanceof FieldInsnNode field && field.name.equals(pair[0])) {
+                    cotton = field;
+                    break;
+                }
+            }
+            if (cotton == null) throw new IllegalStateException("Missing Curios registration for " + pair[0]);
+            AbstractInsnNode next = cotton.getNext();
+            while (!(next instanceof InvokeDynamicInsnNode)) next = next.getNext();
+            InvokeDynamicInsnNode factory = (InvokeDynamicInsnNode) next;
+            MethodInsnNode register = (MethodInsnNode) factory.getNext();
+            if (!register.owner.equals("top/theillusivec4/curios/api/client/CuriosRendererRegistry"))
+                throw new IllegalStateException("Missing Curios register call for " + pair[0]);
+            InsnList linen = new InsnList();
+            linen.add(new LdcInsnNode(pair[1]));
+            linen.add(call(PATCH + "LinenItems", "clothing", "(Ljava/lang/String;)Lnet/minecraft/world/item/Item;"));
+            linen.add(new InvokeDynamicInsnNode(factory.name, factory.desc, factory.bsm, factory.bsmArgs));
+            linen.add(call(register.owner, register.name, register.desc));
+            setup.instructions.insert(register, linen);
         }
     }
 
