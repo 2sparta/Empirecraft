@@ -40,7 +40,7 @@ def main():
             "generate-structures=false\nview-distance=2\nsimulation-distance=2\nlevel-type=minecraft:flat\n"
             'generator-settings={"layers":[{"block":"minecraft:stone","height":64}],"biome":"minecraft:plains"}\n'
         )
-        patterns = ("weaversparadise-*-empirecraft.3.jar", "curios-forge-*.jar", "vortylib-forge-*.jar",
+        patterns = ("weaversparadise-*-empirecraft.4.jar", "curios-forge-*.jar", "vortylib-forge-*.jar",
                     "Patchouli-*-FORGE.jar", "gardentrails-forge-*.jar")
         if args.with_flora:
             patterns += ("floraexpansion-*.jar",)

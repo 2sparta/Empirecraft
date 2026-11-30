@@ -13,10 +13,16 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import xox.labvorty.weaversparadise.init.WeaversParadiseItems;
+import static xox.labvorty.weaversparadise.gui.menu.DyemakingMenu.BOTTLE;
+import static xox.labvorty.weaversparadise.gui.menu.DyemakingMenu.FIRST_PIGMENT;
+import static xox.labvorty.weaversparadise.gui.menu.DyemakingMenu.LAST_PIGMENT;
+import static xox.labvorty.weaversparadise.gui.menu.DyemakingMenu.TEMPLATE;
 
 public final class MedievalDyes {
     public static final String MOD = "weaversparadise";
@@ -30,11 +36,14 @@ public final class MedievalDyes {
         public String translation() { return MOD + ".dye_text." + id; }
         public Item pigmentItem() { return vanilla(pigment + "_dye"); }
         public Item accentItem() { return vanilla(secondPigment + "_dye"); }
+        public Item pigmentForSlot(int slot) {
+            return pattern && slot > LAST_PIGMENT - 3 ? accentItem() : pigmentItem();
+        }
     }
 
     public static void register(DeferredRegister<Item> items) {
         for (PaletteEntry entry : PALETTE) {
-            TEMPLATES.put(entry.id(), items.register(entry.templateId(), () -> new Item(new Item.Properties())));
+            TEMPLATES.put(entry.id(), items.register(entry.templateId(), () -> new DyeTemplateItem(entry)));
         }
     }
 
@@ -45,14 +54,15 @@ public final class MedievalDyes {
         }
     }
 
-    public static boolean mayInsert(int slot, ItemStack stack) {
-        return switch (slot) {
-            case 1 -> isPigment(stack, false);
-            case 2 -> isPigment(stack, true);
-            case 11 -> isBottle(stack);
-            case 12 -> findTemplate(stack) != null;
-            default -> false;
-        };
+    public static boolean mayInsert(int slot, ItemStack stack, ItemStack template) {
+        if (slot == BOTTLE) return isBottle(stack);
+        if (slot == TEMPLATE) return findTemplate(stack) != null;
+        if (slot < FIRST_PIGMENT || slot > LAST_PIGMENT) return false;
+
+        PaletteEntry entry = findTemplate(template);
+        if (entry != null) return stack.m_150930_(entry.pigmentForSlot(slot));
+        return PALETTE.stream().anyMatch(dye -> stack.m_150930_(dye.pigmentItem())
+                || (dye.pattern() && stack.m_150930_(dye.accentItem())));
     }
 
     public static void finishLegacyMessage(Supplier<NetworkEvent.Context> context) {
@@ -74,15 +84,6 @@ public final class MedievalDyes {
             }
         }
         return null;
-    }
-
-    public static boolean isPigment(ItemStack stack, boolean accent) {
-        for (PaletteEntry entry : PALETTE) {
-            if (accent ? entry.pattern() && stack.m_150930_(entry.accentItem()) : stack.m_150930_(entry.pigmentItem())) {
-                return true;
-            }
-        }
-        return false;
     }
 
     public static boolean isBottle(ItemStack stack) {
@@ -119,5 +120,26 @@ public final class MedievalDyes {
         tag.m_128405_("colorRed" + suffix, (color >> 16) & 255);
         tag.m_128405_("colorGreen" + suffix, (color >> 8) & 255);
         tag.m_128405_("colorBlue" + suffix, color & 255);
+    }
+
+    private static final class DyeTemplateItem extends Item {
+        private final PaletteEntry entry;
+
+        private DyeTemplateItem(PaletteEntry entry) {
+            super(new Item.Properties());
+            this.entry = entry;
+        }
+
+        @Override
+        public void m_7373_(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+            Component base = entry.pigmentItem().m_41466_();
+            if (entry.pattern()) {
+                Component accent = entry.accentItem().m_41466_();
+                tooltip.add(Component.m_237110_(MOD + ".medieval.pattern_pigments", base, accent));
+            } else {
+                tooltip.add(Component.m_237110_(MOD + ".medieval.solid_pigments", base));
+            }
+            tooltip.add(Component.m_237115_(MOD + ".medieval.template_slot"));
+        }
     }
 }

@@ -13,6 +13,7 @@ import net.minecraftforge.event.AddPackFindersEvent;
 import ua.empirecraft.weavers.MedievalGuide;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
@@ -63,28 +64,55 @@ public class StationProbe {
             check(server.m_129894_().m_44043_(recipeId).isPresent(), "Crafting recipe " + entry.id());
             station.m_6836_(DyemakingMenu.TEMPLATE, MedievalDyes.template(entry));
             station.m_6836_(DyemakingMenu.BOTTLE, new ItemStack(MedievalDyes.vanilla("glass_bottle"), 2));
-            station.m_6836_(DyemakingMenu.PIGMENT, new ItemStack(entry.pigmentItem(), 2));
-            station.m_6836_(DyemakingMenu.ACCENT, ItemStack.f_41583_);
-            menu.m_38946_();
-            if (entry.pattern()) {
-                check(output.m_7993_().m_41619_(), "Pattern waits for accent");
-                station.m_6836_(DyemakingMenu.ACCENT, new ItemStack(entry.accentItem(), 2));
-                menu.m_38946_();
+            check(menu.get().size() == 12, "Station has template, nine pigments, bottle and result");
+            for (int i = 1; i < 9; i++) {
+                station.m_6836_(i, new ItemStack(i > 6 && entry.pattern() ? entry.accentItem() : entry.pigmentItem(), 2));
             }
+            station.m_6836_(9, ItemStack.f_41583_);
+            menu.m_38946_();
+            check(output.m_7993_().m_41619_(), "Eight occupied sockets give no result");
+            var incorrect = new ItemStack(MedievalDyes.vanilla("dirt"), 2);
+            check(!menu.get().get(9).m_5857_(incorrect) && !station.m_7155_(9, incorrect, Direction.UP),
+                    "Menu and hopper reject incorrect input");
+            if (entry.pattern()) {
+                station.m_6836_(9, new ItemStack(entry.pigmentItem(), 2));
+                menu.m_38946_();
+                check(output.m_7993_().m_41619_(), "Wrong colour in bottom row gives no result");
+            }
+            var correct = new ItemStack(entry.pattern() ? entry.accentItem() : entry.pigmentItem(), 2);
+            check(menu.get().get(9).m_5857_(correct) && station.m_7155_(9, correct, Direction.UP),
+                    "Menu and hopper agree on the correct input");
+            station.m_6836_(9, correct);
+            menu.m_38946_();
             other.m_38946_();
             check(output.m_7993_().m_41784_().m_128461_("dyeType").equals(entry.id()), "Preview " + entry.id());
             menu.m_150399_(outputSlot, 0, ClickType.PICKUP, player);
             check(menu.m_142621_().m_41784_().m_128451_("amount") == 10, "Bottle has ten uses");
-            check(station.m_8020_(DyemakingMenu.PIGMENT).m_41613_() == 1, "One pigment consumed");
-            if (entry.pattern()) check(station.m_8020_(DyemakingMenu.ACCENT).m_41613_() == 1, "Accent consumed");
+            for (int i = 1; i <= 9; i++) {
+                check(station.m_8020_(i).m_41613_() == 1, "One pigment consumed from each socket");
+            }
             check(station.m_8020_(DyemakingMenu.BOTTLE).m_41613_() == 1, "One bottle consumed");
             check(!other.m_7648_(player, outputSlot).m_41619_(), "Shift-click succeeds");
             check(station.m_8020_(DyemakingMenu.BOTTLE).m_41619_(), "Shift-click consumes a bottle");
+            for (int i = 1; i <= 9; i++) {
+                check(station.m_8020_(i).m_41619_(), "Shift-click consumes all nine pigments");
+            }
             check(menu.m_7648_(player, outputSlot).m_41619_(), "Stale preview cannot be taken");
             check(station.m_8020_(DyemakingMenu.TEMPLATE).m_41613_() == 1, "Template reusable");
             menu.m_142503_(ItemStack.f_41583_);
         }
-        System.out.println("WEAVERS_PROBE_PASS all 20 recipes, previews, normal pickup, shift-click and shared station");
+        var pattern = MedievalDyes.PALETTE.stream().filter(MedievalDyes.PaletteEntry::pattern).findFirst().orElseThrow();
+        station.m_6836_(DyemakingMenu.TEMPLATE, MedievalDyes.template(pattern));
+        player.m_150109_().m_6836_(9, new ItemStack(pattern.pigmentItem(), 6));
+        player.m_150109_().m_6836_(10, new ItemStack(pattern.accentItem(), 3));
+        check(!menu.m_7648_(player, outputSlot + 1).m_41619_(), "Shift-click fills base slots");
+        check(!menu.m_7648_(player, outputSlot + 2).m_41619_(), "Shift-click fills accent slots");
+        for (int i = 1; i <= 9; i++) {
+            var stack = station.m_8020_(i);
+            check(stack.m_41613_() == 1 && stack.m_150930_(i > 6 ? pattern.accentItem() : pattern.pigmentItem()),
+                    "Shift-click distributes one pigment to each correct socket");
+        }
+        System.out.println("WEAVERS_PROBE_PASS all 20 nine-pigment recipes, input transfer, pickup and shared station");
         server.m_7570_(false);
     }
 

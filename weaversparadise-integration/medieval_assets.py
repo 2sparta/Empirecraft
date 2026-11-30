@@ -14,29 +14,36 @@ PALETTE = json.loads((ROOT / "palette.json").read_text())
 LANGUAGES = ("en_us", "uk_ua", "ru_ru")
 HEADINGS = {
     "en_us": (
-        "Dyemaking Station", "Template · Dyes · Empty bottle", "The dyemaker's workshop",
-        "Craft a reusable template from paper, string, dye and the material shown in JEI. Open the Dyemaking Station and place the template in the first slot.",
-        "Put the base dye in the second slot. Heraldic designs also require the accent dye in the third slot. Put an empty glass bottle in the fourth slot and take the finished dye from the right.",
+        "Dyemaking Station", "The dyemaker's workshop",
+        "Craft a reusable template from paper, string, dye and the material shown in JEI. Open the Dyemaking Station and place the template in the drawer at the bottom right.",
+        "Fill all nine sockets in the mortar. For a solid dye, use the same dye in every socket. For a design, use the base dye in the top two rows and the accent dye in the bottom row. Place an empty bottle in the lower left socket and take the result at the upper right.",
         "The station consumes the bottle and dyes. The template stays in the station for the next batch. Each bottle contains ten applications. JEI lists the exact ingredients for every design.",
         "Colours and heraldry", "Applying dye", "Use the Dyeing Barrel to apply the bottled dye to clothing or a cape. Select the part you want to dye and take the result from the output.",
         "Solids", "Heraldic designs", "Template: {}", "Bottled dye: {}",
     ),
     "uk_ua": (
-        "Станція барвників", "Шаблон · Барвники · Пляшка", "Майстерня фарбаря",
-        "Зроби багаторазовий шаблон із паперу, нитки, барвника та матеріалу, вказаного в JEI. Відкрий станцію барвників і поклади шаблон у перший слот.",
-        "У другий слот поклади основний барвник, у третій — додатковий барвник для гербових візерунків. У четвертий слот поклади порожню скляну пляшечку. Готовий барвник з'явиться праворуч.",
+        "Станція барвників", "Майстерня фарбаря",
+        "Зроби багаторазовий шаблон із паперу, нитки, барвника та матеріалу, вказаного в JEI. Відкрий станцію барвників і поклади шаблон у шухляду праворуч унизу.",
+        "Заповни дев’ять гнізд ступки. Для однотонного барвника поклади однаковий пігмент у всі гнізда. Для візерунка заповни два верхні ряди основним пігментом, а нижній — акцентним. Постав порожню пляшечку в нижнє гніздо ліворуч і забери результат праворуч угорі.",
         "Станція витрачає пляшечку та барвники. Шаблон залишається в станції для наступної порції. Кожної пляшечки вистачає на десять фарбувань. Рецепти всіх варіантів є в JEI.",
         "Кольори й геральдика", "Фарбування тканини", "Використовуй фарбувальну бочку, щоб нанести барвник на одяг або плащ. Вибери частину виробу, яку хочеш пофарбувати, і забери готову річ.",
         "Однотонні барвники", "Гербові візерунки", "Шаблон «{}»", "Барвник «{}»",
     ),
     "ru_ru": (
-        "Станция красителей", "Шаблон · Красители · Бутылка", "Мастерская красильщика",
-        "Сделай многоразовый шаблон из бумаги, нити, красителя и материала, указанного в JEI. Открой станцию красителей и положи шаблон в первый слот.",
-        "Во второй слот положи основной краситель, а в третий — дополнительный краситель для гербовых узоров. В четвёртый слот положи пустую стеклянную бутылочку. Готовый краситель появится справа.",
+        "Станция красителей", "Мастерская красильщика",
+        "Сделай многоразовый шаблон из бумаги, нити, красителя и материала, указанного в JEI. Открой станцию красителей и положи шаблон в ящик справа внизу.",
+        "Заполни девять гнёзд ступки. Для однотонной краски положи одинаковый пигмент во все гнёзда. Для узора заполни два верхних ряда основным пигментом, а нижний — дополнительным. Поставь пустую бутылочку в нижнее гнездо слева и забери результат справа вверху.",
         "Станция расходует бутылочку и красители. Шаблон остаётся в станции для следующей порции. Каждой бутылочки хватает на десять окрашиваний. Рецепты всех вариантов есть в JEI.",
         "Цвета и геральдика", "Окрашивание ткани", "Используй красильную бочку, чтобы нанести краситель на одежду или плащ. Выбери часть изделия и забери готовую вещь.",
         "Однотонные красители", "Гербовые узоры", "Шаблон «{}»", "Краситель «{}»",
     ),
+}
+
+
+TEMPLATE_HINTS = {
+    "en_us": ("9 × %s", "Top two rows: 6 × %s. Bottom row: 3 × %s.", "Place the template in the station’s lower-right drawer."),
+    "uk_ua": ("9 × %s", "Два верхні ряди: 6 × %s. Нижній ряд: 3 × %s.", "Поклади шаблон у праву нижню шухляду станції."),
+    "ru_ru": ("9 × %s", "Два верхних ряда: 6 × %s. Нижний ряд: 3 × %s.", "Положи шаблон в правый нижний ящик станции."),
 }
 
 
@@ -107,50 +114,8 @@ def swatch(row):
     return image
 
 
-def station(size, offset=(0, 0)):
-    image = Image.new("RGBA", size)
-    draw = ImageDraw.Draw(image)
-    width, height = size
-    draw.rounded_rectangle((1, 1, width - 2, height - 2), radius=4, fill="#4B3325", outline="#2C1C15")
-    draw.rounded_rectangle((4, 4, width - 5, height - 5), radius=3, fill="#DFC79E", outline="#AC8057")
-    draw.line((8, 22, 167, 22), fill="#B78F63")
-
-    def slot(x, y, emblem=None):
-        x += offset[0]
-        y += offset[1]
-        draw.rectangle((x - 1, y - 1, x + 16, y + 16), fill="#7B563A")
-        draw.line((x - 1, y + 16, x + 16, y + 16), fill="#FAE6BE")
-        draw.line((x + 16, y - 1, x + 16, y + 16), fill="#FAE6BE")
-        draw.rectangle((x, y, x + 15, y + 15), fill="#AE8966")
-        if emblem == "template":
-            draw.rectangle((x + 4, y + 3, x + 11, y + 12), outline="#77563E")
-            draw.line((x + 6, y + 6, x + 9, y + 6), fill="#77563E")
-            draw.line((x + 6, y + 9, x + 9, y + 9), fill="#77563E")
-        elif emblem in ("pigment", "accent"):
-            draw.ellipse((x + 4, y + 6, x + 11, y + 12), outline="#77563E")
-            if emblem == "accent":
-                draw.line((x + 8, y + 2, x + 8, y + 6), fill="#77563E")
-                draw.line((x + 6, y + 4, x + 10, y + 4), fill="#77563E")
-        elif emblem == "bottle":
-            draw.polygon([(x + 6, y + 3), (x + 9, y + 3), (x + 9, y + 6), (x + 11, y + 8),
-                          (x + 11, y + 12), (x + 4, y + 12), (x + 4, y + 8), (x + 6, y + 6)], outline="#77563E")
-
-    for x, emblem in ((17, "template"), (44, "pigment"), (71, "accent"), (98, "bottle"), (141, None)):
-        slot(x, 40, emblem)
-    arrow_x, arrow_y = 120 + offset[0], 48 + offset[1]
-    draw.line((arrow_x, arrow_y, arrow_x + 14, arrow_y), fill="#816044", width=2)
-    draw.polygon(((arrow_x + 9, arrow_y - 5), (arrow_x + 15, arrow_y), (arrow_x + 9, arrow_y + 5)), fill="#816044")
-    if height > 78:
-        for row in range(3):
-            for col in range(9):
-                slot(8 + col * 18, 92 + row * 18)
-        for col in range(9):
-            slot(8 + col * 18, 150)
-    return image
-
-
 def patchouli(entries, locale, lang_index, headings):
-    title, _, basics_name, *rest = headings
+    title, basics_name, *rest = headings
     first, second, reusable, catalogue, barrel, application, solids, patterns, *_ = rest
     path = ASSETS + BOOK + locale + "/entries/dyemaking/"
     category = "weaversparadise:dyemaking"
@@ -207,11 +172,14 @@ def install_assets(entries):
         path = ASSETS + "lang/" + locale + ".json"
         lang = json.loads(entries.get(path, b"{}"))
         headings = HEADINGS[locale]
+        solid, pattern, location = TEMPLATE_HINTS[locale]
         lang.update({
+            "weaversparadise.medieval.solid_pigments": solid,
+            "weaversparadise.medieval.pattern_pigments": pattern,
+            "weaversparadise.medieval.template_slot": location,
             "block.weaversparadise.dyemaking_block": headings[0],
             "jei.weaversparadise.dyemaking": headings[0],
             "weaversparadise.medieval.station": headings[0],
-            "weaversparadise.medieval.hint": headings[1],
         })
         for row in PALETTE:
             name = row[index]
@@ -234,8 +202,6 @@ def install_assets(entries):
             name = path + "dyemaking/" + file + ".json"
             entries[guide + name] = entries[name]
 
-    entries[ASSETS + "textures/screens/dyemaking_ui.png"] = png(station((176, 174), (1, -1)))
-    entries[ASSETS + "textures/recipes/dyemaking.png"] = png(station((176, 78)))
     sources = textile_sources(entries)
     for name in sources:
         source = Image.open(io.BytesIO(entries[ASSETS + name])).convert("RGBA")

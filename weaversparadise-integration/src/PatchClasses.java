@@ -26,11 +26,9 @@ public final class PatchClasses {
     private static final String LOCATION = "Lnet/minecraft/resources/ResourceLocation;";
     private static final String STACK = "Lnet/minecraft/world/item/ItemStack;";
     private static final String GFX = "net/minecraft/client/gui/GuiGraphics";
-    private static final String FONT = "Lnet/minecraft/client/gui/Font;";
-    private static final String SCREEN = MOD + "gui/screen/DyemakingScreen";
     private static final String CLOTH = MOD + "gui/screen/ClothcraftingScreen";
     private static final String OUTPUT = "Lnet/minecraft/world/item/CreativeModeTab$Output;";
-    private static final String PROTOCOL = "3";
+    private static final String PROTOCOL = "4";
     private static final String STATION = "weaversparadise.medieval.station";
 
     public static void main(String[] args) throws Exception {
@@ -110,18 +108,8 @@ public final class PatchClasses {
                 forgetResult.add(new FieldInsnNode(GETSTATIC, "net/minecraft/world/item/ItemStack", "f_41583_", STACK));
                 forgetResult.add(new MethodInsnNode(INVOKEVIRTUAL, node.name, "m_6836_", "(I" + STACK + ")V", false));
                 insertBeforeReturn(read, forgetResult);
-                replace(node, "m_7155_", "(I" + STACK + "Lnet/minecraft/core/Direction;)Z", body -> {
-                    body.add(new VarInsnNode(ILOAD, 1));
-                    body.add(new VarInsnNode(ALOAD, 2));
-                    body.add(call(PATCH + "MedievalDyes", "mayInsert", "(I" + STACK + ")Z"));
-                    body.add(new InsnNode(IRETURN));
-                });
-                replace(node, "m_7013_", "(I" + STACK + ")Z", body -> {
-                    body.add(new VarInsnNode(ILOAD, 1));
-                    body.add(new VarInsnNode(ALOAD, 2));
-                    body.add(call(PATCH + "MedievalDyes", "mayInsert", "(I" + STACK + ")Z"));
-                    body.add(new InsnNode(IRETURN));
-                });
+                patchStationInput(node, "m_7155_", "(I" + STACK + "Lnet/minecraft/core/Direction;)Z");
+                patchStationInput(node, "m_7013_", "(I" + STACK + ")Z");
             });
             // Retain the discriminator used by the upstream channel. The menu handles production locally.
             patch(jar, out, "data/network/DyemakingNetworkMessage", node -> replace(node, "handler",
@@ -156,14 +144,6 @@ public final class PatchClasses {
                 body.add(new InsnNode(ARETURN));
             }));
             patch(jar, out, "compat/jei/DyemakingJEICategory", node -> {
-                for (var insn : method(node, "getHeight", "()I").instructions) {
-                    if (insn instanceof IntInsnNode size && size.operand == 121) size.operand = 78;
-                }
-                MethodNode image = node.methods.stream().filter(m -> m.name.equals("draw") && !m.desc.startsWith("(Ljava/lang/Object;"))
-                        .findFirst().orElseThrow();
-                for (var insn : image.instructions) {
-                    if (insn instanceof IntInsnNode size && size.operand == 111) size.operand = 78;
-                }
                 replace(node, "setRecipe", "(Lmezz/jei/api/gui/builder/IRecipeLayoutBuilder;L" + MOD
                         + "compat/jei/DyemakingJEIRecipe;Lmezz/jei/api/recipe/IFocusGroup;)V", body -> {
                     body.add(new VarInsnNode(ALOAD, 1));
@@ -237,36 +217,21 @@ public final class PatchClasses {
     }
 
     private static void screen(ClassNode node) {
-        MethodNode setup = method(node, "<init>", "(L" + MOD + "gui/menu/DyemakingMenu;"
-                + "Lnet/minecraft/world/entity/player/Inventory;L" + COMPONENT + ";)V");
-        for (var insn : setup.instructions) {
-            if (insn instanceof IntInsnNode size && size.operand == 201) size.operand = 174;
-        }
-        MethodNode background = method(node, "m_7286_", "(L" + GFX + ";FII)V");
-        for (var insn : background.instructions) {
-            if (insn instanceof IntInsnNode size && size.operand == 200) size.operand = 174;
-        }
-        replace(node, "m_280003_", "(L" + GFX + ";II)V", body -> {
-            label(body, STATION, 8, 8);
-            label(body, "weaversparadise.medieval.hint", 8, 66);
-            label(body, "container.inventory", 8, 81);
-            body.add(new InsnNode(RETURN));
-        });
+        // The original screen no longer needs the removed upstream menu's global state.
         node.methods.remove(method(node, "<clinit>", "()V"));
         node.fields.removeIf(field -> field.name.equals("guistate"));
     }
 
-    private static void label(InsnList body, String key, int x, int y) {
-        body.add(new VarInsnNode(ALOAD, 1));
-        body.add(new VarInsnNode(ALOAD, 0));
-        body.add(new FieldInsnNode(GETFIELD, SCREEN, "f_96547_", FONT));
-        translated(body, key);
-        body.add(new LdcInsnNode(x));
-        body.add(new LdcInsnNode(y));
-        body.add(new LdcInsnNode(0x4B3525));
-        body.add(new InsnNode(ICONST_0));
-        body.add(new MethodInsnNode(INVOKEVIRTUAL, GFX, "m_280614_", "(" + FONT + "L" + COMPONENT + ";IIIZ)I", false));
-        body.add(new InsnNode(POP));
+    private static void patchStationInput(ClassNode node, String name, String descriptor) {
+        replace(node, name, descriptor, body -> {
+            body.add(new VarInsnNode(ILOAD, 1));
+            body.add(new VarInsnNode(ALOAD, 2));
+            body.add(new VarInsnNode(ALOAD, 0));
+            body.add(new IntInsnNode(BIPUSH, 12));
+            body.add(new MethodInsnNode(INVOKEVIRTUAL, node.name, "m_8020_", "(I)" + STACK, false));
+            body.add(call(PATCH + "MedievalDyes", "mayInsert", "(I" + STACK + STACK + ")Z"));
+            body.add(new InsnNode(IRETURN));
+        });
     }
 
     private static void title(ClassNode node, String name) {
