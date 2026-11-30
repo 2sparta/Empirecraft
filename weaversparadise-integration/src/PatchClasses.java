@@ -176,6 +176,37 @@ public final class PatchClasses {
         }
     }
 
+    /// Wire the linen clothing renderers the same way upstream registers the cotton ones.
+    private static void linenRenderers(ClassNode node) {
+        MethodNode setup = method(node, "clientSetup", "(Lnet/minecraftforge/fml/event/lifecycle/FMLClientSetupEvent;)V");
+        String[][] pairs = {
+            {"SHIRT_COTTON", "shirt_linen"}, {"LONG_SLEEVE_COTTON", "long_sleeve_linen"},
+            {"PANTS_COTTON", "pants_linen"}, {"COTTON_SKIRT", "skirt_linen"},
+        };
+        for (String[] pair : pairs) {
+            FieldInsnNode cotton = null;
+            for (var instruction : setup.instructions) {
+                if (instruction instanceof FieldInsnNode field && field.name.equals(pair[0])) {
+                    cotton = field;
+                    break;
+                }
+            }
+            if (cotton == null) throw new IllegalStateException("Missing Curios registration for " + pair[0]);
+            AbstractInsnNode next = cotton.getNext();
+            while (!(next instanceof InvokeDynamicInsnNode)) next = next.getNext();
+            InvokeDynamicInsnNode factory = (InvokeDynamicInsnNode) next;
+            MethodInsnNode register = (MethodInsnNode) factory.getNext();
+            if (!register.owner.equals("top/theillusivec4/curios/api/client/CuriosRendererRegistry"))
+                throw new IllegalStateException("Missing Curios register call for " + pair[0]);
+            InsnList linen = new InsnList();
+            linen.add(new LdcInsnNode(pair[1]));
+            linen.add(call(PATCH + "LinenItems", "clothing", "(Ljava/lang/String;)Lnet/minecraft/world/item/Item;"));
+            linen.add(new InvokeDynamicInsnNode(factory.name, factory.desc, factory.bsm, factory.bsmArgs));
+            linen.add(call(register.owner, register.name, register.desc));
+            setup.instructions.insert(register, linen);
+        }
+    }
+
     /// Drop the arrows typed during a game that ended early, so the next run starts empty.
     static void clearIdleSequence(ClassNode node) {
         MethodNode render = method(node, "m_88315_", "(L" + GFX + ";IIF)V");
