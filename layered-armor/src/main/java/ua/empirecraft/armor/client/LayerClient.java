@@ -22,10 +22,15 @@ public final class LayerClient {
     @SubscribeEvent public static void inventory(ScreenEvent.Init.Post event) {
         if(event.getScreen() instanceof InventoryScreen screen) {
             var state=((LayerInventoryAccess)screen.getMenu()).empirecraft$layers();
-            event.addListener(Button.builder(Component.literal(state.expanded()?"«":"»"),button->toggle(screen,!state.expanded()))
+            event.addListener(Button.builder(Wardrobe.present()?ArmorLabels.button():Component.literal(state.expanded()?"«":"»"),button->{
+                    if(Wardrobe.present()){CuriosBridge.open(screen.getMenu());}
+                    else toggle(screen,!state.expanded());
+                })
                 .bounds(screen.getGuiLeft()+27,screen.getGuiTop()+7,12,12).tooltip(Tooltip.create(ArmorLabels.title())).build());
         }
     }
+    @SubscribeEvent public static void wardrobe(ScreenEvent.Render.Post event){WardrobePanel.render(event);}
+
     @SubscribeEvent public static void close(ScreenEvent.Closing event) {
         if(event.getScreen() instanceof InventoryScreen screen) {
             ((LayerInventoryAccess)screen.getMenu()).empirecraft$layers().expanded(false);

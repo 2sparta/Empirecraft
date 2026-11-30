@@ -1,5 +1,7 @@
 {
   "empirecraft.armor.title": "Слои брони",
+  "empirecraft.armor.button": "Одежда и броня",
+  "empirecraft.armor.conflict": "Снимите одежду с этой части тела, чтобы надеть туда броню.",
   "empirecraft.armor.layers": "Надетые слои:",
   "empirecraft.armor.order": "Сначала снимите внешнюю броню. Порядок: подкладка → кольчуга → панцирь.",
   "empirecraft.armor.rank.0": "Подкладка",

@@ -30,9 +30,10 @@ public final class LayeredArmor {
         NETWORK.registerMessage(0,Toggle.class,(packet,buffer)->buffer.writeBoolean(packet.expanded()),buffer->new Toggle(buffer.readBoolean()),(packet,context)->{
             var ctx=context.get();ctx.enqueueWork(()->{
                 var player=ctx.getSender();
-                if(player!=null&&player.isAlive()&&!player.isSpectator()&&player.containerMenu==player.inventoryMenu) {
-                    ((LayerInventoryAccess)player.inventoryMenu).empirecraft$layers().expanded(packet.expanded());
-                    player.inventoryMenu.broadcastChanges();
+                if(player!=null&&player.isAlive()&&!player.isSpectator()&&player.containerMenu instanceof LayerInventoryAccess access&&access.empirecraft$layers()!=null) {
+                    var menu=player.containerMenu;
+                    access.empirecraft$layers().expanded(packet.expanded()).ensureAttached();
+                    menu.broadcastChanges();
                 }
             });ctx.setPacketHandled(true);
         },Optional.of(NetworkDirection.PLAY_TO_SERVER));

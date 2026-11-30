@@ -155,9 +155,9 @@
       "version": "2.2.7"
     },
     "empirecraft_armor": {
-      "file": "empirecraft-layered-armor-1.0.4.jar",
-      "sha256": "c88216333b8f173c474c22dbf16116d27150c54b50f1a8fb2c205b4909dea747",
-      "version": "1.0.4"
+      "file": "empirecraft-layered-armor-1.0.5.jar",
+      "sha256": "8582a1a9cf3e50b8267c0acf776bd9c5b1af5b3f74471251e41f7c28225052e3",
+      "version": "1.0.5"
     },
     "empirecraft_calendar": {
       "file": "empirecraft-calendar-1.2.3.jar",

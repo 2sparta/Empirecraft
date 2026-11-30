@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "ua.empirecraft.armor.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "CurioMenuMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "client.CurioButtonMixin"
+  ]
+}

@@ -1,5 +1,7 @@
 {
   "empirecraft.armor.title": "Шари броні",
+  "empirecraft.armor.button": "Одяг і броня",
+  "empirecraft.armor.conflict": "Зніміть одяг із цієї частини тіла, щоб вдягти туди броню.",
   "empirecraft.armor.layers": "Одягнені шари:",
   "empirecraft.armor.order": "Спершу зніміть зовнішню броню. Порядок: підкладка → кольчуга → панцир.",
   "empirecraft.armor.rank.0": "Підкладка",

@@ -17,7 +17,7 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
     @Unique private LayerInventory empirecraft$state(){return ((LayerInventoryAccess)menu).empirecraft$layers();}
     @Inject(remap=false,method="init()V",at=@At("TAIL"))
     private void layout(CallbackInfo ci) {
-        if(!empirecraft$state().expanded())return;
+        if(Wardrobe.present()||!empirecraft$state().expanded())return;
         int before=leftPos;
         leftPos=Math.max(LayerInventory.WIDTH+2,(width-imageWidth+LayerInventory.WIDTH)/2);
         for(var child:children())if(child instanceof AbstractWidget widget)widget.setX(widget.getX()+leftPos-before);
