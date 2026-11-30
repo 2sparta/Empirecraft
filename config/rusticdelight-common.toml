@@ -8,10 +8,10 @@ enable_wandering_trader_trades = true
 enable_potions = false
 #Chance of generating clusters. Smaller value = more frequent. Provide zero to disable generation.
 #Range: > 0
-wild_cotton_chance = 32
+wild_cotton_chance = 0
 #Chance of generating clusters. Smaller value = more frequent. Provide zero to disable generation.
 #Range: > 0
 wild_bell_peppers_chance = 15
 #Chance of generating clusters. Smaller value = more frequent. Provide zero to disable generation.
 #Range: > 0
-wild_coffee_chance = 15
+wild_coffee_chance = 0

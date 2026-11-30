@@ -22,7 +22,7 @@ function ecFoodRewrite(value, aliases) {
     return ecFoodRewrite(value.ingredient, aliases)
   }
 
-  const rewritten = {}
+  var rewritten = {}
   Object.keys(value).forEach(key => { rewritten[key] = ecFoodRewrite(value[key], aliases) })
   return rewritten
 }
@@ -31,9 +31,9 @@ function ecFoodHasRetiredOutput(value, aliases) {
   if (!value || typeof value !== 'object') return false
   if (Array.isArray(value)) return value.some(entry => ecFoodHasRetiredOutput(entry, aliases))
   return Object.keys(value).some(key => {
-    const entry = value[key]
+    var entry = value[key]
     if (EC_FOOD_OUTPUTS.includes(key)) {
-      const result = JSON.stringify(entry)
+      var result = JSON.stringify(entry)
       return Object.keys(aliases).some(id => !id.startsWith('tfc:') && result.includes(JSON.stringify(id)))
     }
     return ecFoodHasRetiredOutput(entry, aliases)
@@ -41,22 +41,22 @@ function ecFoodHasRetiredOutput(value, aliases) {
 }
 
 ServerEvents.recipes(event => {
-  const aliases = global.empirecraftFoodAliases
-  const retired = global.empirecraftRetiredFoods
-  const ingredients = Object.keys(aliases).concat(retired).map(id => JSON.stringify(id))
-  const edits = {}
+  var aliases = global.empirecraftFoodAliases
+  var retired = global.empirecraftRetiredFoods
+  var ingredients = Object.keys(aliases).concat(retired).map(id => JSON.stringify(id))
+  var edits = {}
 
   function inspect(recipe) {
     if (recipe.removed) return
-    const id = String(recipe.getId())
+    var id = String(recipe.getId())
     if (EC_FOOD_DISABLED_RECIPES.includes(id)) {
       edits[id] = null
       return
     }
     recipe.serialize()
-    const text = recipe.json.toString()
+    var text = recipe.json.toString()
     if (!ingredients.some(ingredient => text.includes(ingredient))) return
-    const data = JSON.parse(text)
+    var data = JSON.parse(text)
     edits[id] = retired.some(item => text.includes(JSON.stringify(item))) || ecFoodHasRetiredOutput(data, aliases)
       ? null : ecFoodRewrite(data, aliases)
   }
@@ -72,7 +72,7 @@ ServerEvents.recipes(event => {
 })
 
 ServerEvents.tags('item', event => {
-  const aliases = global.empirecraftFoodAliases
+  var aliases = global.empirecraftFoodAliases
   Object.keys(aliases).concat(global.empirecraftRetiredFoods).forEach(id => {
     event.removeAllTagsFrom(id)
   })
@@ -97,11 +97,11 @@ ServerEvents.tags('item', event => {
 
 // Covers hard-coded harvest drops and previously saved item entities.
 EntityEvents.spawned('minecraft:item', event => {
-  const stack = event.entity.getItem()
-  const id = String(stack.id)
-  const canonical = global.empirecraftFoodAliases[id]
+  var stack = event.entity.getItem()
+  var id = String(stack.id)
+  var canonical = global.empirecraftFoodAliases[id]
   if (canonical) {
-    const replacement = Item.of(canonical, stack.count)
+    var replacement = Item.of(canonical, stack.count)
     if (!replacement.isEmpty()) event.entity.setItem(replacement)
   }
 })
