@@ -956,8 +956,8 @@
     },
     {
       "id": "weaversparadise",
-      "version": "1.6.4.1-empirecraft.2",
-      "sha256": "cd7278b6b9b92caa3fe3da274311018150a030f6b17104716f9124c06fb44380",
+      "version": "1.6.4.1-empirecraft.3",
+      "sha256": "24553caa6d91fe825dde5a4d2ab81a6ef1af0bffb73bfef2599c541f740a9726",
       "filePresent": true
     },
     {
@@ -970,6 +970,12 @@
       "id": "empirecraft_town_menus",
       "version": "1.2.0",
       "sha256": "47df437ae32b0a5c50e494a5123affdd4cc7f8deb22c3e24909498e2936e7fa0",
+      "filePresent": true
+    },
+    {
+      "id": "floraexpansion",
+      "version": "0.5-empirecraft.1",
+      "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
       "filePresent": true
     }
   ],
@@ -1005,5 +1011,5 @@
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
   "lastUpdated": 1795967074301,
-  "integrityHash": "425d07623b7ad3f7bb9021c98eefe0c26fab23137c7391bae8e0c6eb42a91a52"
+  "integrityHash": "7216668243172dd1506818c8beacf0d2064ba7de737585c831fd7a64843066fb"
 }
