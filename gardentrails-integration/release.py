@@ -160,9 +160,8 @@ def build(upstream, output, jdk):
     return report
 
 
-def install(jdk):
-    upstream = REPO / "mods" / UPSTREAM
-    output = upstream.with_name(NAME)
+def install(jdk, upstream):
+    output = REPO / "mods" / NAME
     report = build(upstream, output, jdk)
     content = output.read_bytes()
     sha = hashlib.sha256(content).hexdigest()
@@ -205,5 +204,7 @@ def install(jdk):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jdk", type=Path, required=True)
+    parser.add_argument("--upstream", type=Path, default=REPO / "mods" / UPSTREAM,
+                        help="Original, unmodified Garden Trails 0.1.14 jar")
     args = parser.parse_args()
-    install(args.jdk.resolve())
+    install(args.jdk.resolve(), args.upstream.resolve())
