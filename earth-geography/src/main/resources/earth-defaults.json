@@ -731,11 +731,11 @@
           ],
           [
             180,
-            -72
+            -84
           ],
           [
             -180,
-            -72
+            -84
           ],
           [
             -180,
@@ -5818,6 +5818,3004 @@
           "native_copper"
         ],
         "source": "curated_province_approximation"
+      }
+    },
+    {
+      "id": "dinaric_balkans",
+      "layer": "climate",
+      "label": "Динарські Балкани",
+      "priority": 16,
+      "rings": [
+        [
+          [
+            13.5,
+            41.5
+          ],
+          [
+            23.0,
+            41.5
+          ],
+          [
+            23.0,
+            46.2
+          ],
+          [
+            13.5,
+            46.2
+          ],
+          [
+            13.5,
+            41.5
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 11.2,
+        "amplitude_c": 10.4,
+        "annual_rain_mm": 869,
+        "monthly_rain_mm": [
+          59.156,
+          54.969,
+          65.094,
+          74.781,
+          88.781,
+          87.594,
+          69.75,
+          63.281,
+          77.5,
+          74.375,
+          79.344,
+          74.375
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "dinaric_balkans",
+      "layer": "ecology",
+      "label": "Динарські Балкани",
+      "priority": 16,
+      "rings": [
+        [
+          [
+            13.5,
+            41.5
+          ],
+          [
+            23.0,
+            41.5
+          ],
+          [
+            23.0,
+            46.2
+          ],
+          [
+            13.5,
+            46.2
+          ],
+          [
+            13.5,
+            41.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mixed_forest",
+        "soil_class": "cambisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "adriatic_coast",
+      "layer": "climate",
+      "label": "Адріатичне узбережжя",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            13.3,
+            39.5
+          ],
+          [
+            20.6,
+            39.5
+          ],
+          [
+            20.6,
+            45.6
+          ],
+          [
+            13.3,
+            45.6
+          ],
+          [
+            13.3,
+            39.5
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 14.2,
+        "amplitude_c": 9.0,
+        "annual_rain_mm": 994,
+        "monthly_rain_mm": [
+          97.062,
+          79.812,
+          81.812,
+          79.0,
+          69.062,
+          47.188,
+          36.938,
+          39.562,
+          87.562,
+          109.125,
+          146.0,
+          121.25
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "adriatic_coast",
+      "layer": "ecology",
+      "label": "Адріатичне узбережжя",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            13.3,
+            39.5
+          ],
+          [
+            20.6,
+            39.5
+          ],
+          [
+            20.6,
+            45.6
+          ],
+          [
+            13.3,
+            45.6
+          ],
+          [
+            13.3,
+            39.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mediterranean",
+        "soil_class": "rendzina",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "balkan_interior",
+      "layer": "climate",
+      "label": "Внутрішні Балкани",
+      "priority": 16,
+      "rings": [
+        [
+          [
+            21.5,
+            41.0
+          ],
+          [
+            28.5,
+            41.0
+          ],
+          [
+            28.5,
+            44.6
+          ],
+          [
+            21.5,
+            44.6
+          ],
+          [
+            21.5,
+            41.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 12.0,
+        "amplitude_c": 11.5,
+        "annual_rain_mm": 657,
+        "monthly_rain_mm": [
+          48.312,
+          43.875,
+          52.406,
+          51.906,
+          68.938,
+          73.0,
+          55.844,
+          43.344,
+          51.688,
+          54.75,
+          54.656,
+          58.469
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "balkan_interior",
+      "layer": "ecology",
+      "label": "Внутрішні Балкани",
+      "priority": 16,
+      "rings": [
+        [
+          [
+            21.5,
+            41.0
+          ],
+          [
+            28.5,
+            41.0
+          ],
+          [
+            28.5,
+            44.6
+          ],
+          [
+            21.5,
+            44.6
+          ],
+          [
+            21.5,
+            41.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mixed_forest",
+        "soil_class": "cambisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "aegean_coast",
+      "layer": "climate",
+      "label": "Егейське узбережжя",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            21.5,
+            35.5
+          ],
+          [
+            28.5,
+            35.5
+          ],
+          [
+            28.5,
+            41.0
+          ],
+          [
+            21.5,
+            41.0
+          ],
+          [
+            21.5,
+            35.5
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 15.5,
+        "amplitude_c": 9.4,
+        "annual_rain_mm": 671,
+        "monthly_rain_mm": [
+          95.219,
+          82.969,
+          67.875,
+          47.031,
+          36.844,
+          21.188,
+          12.344,
+          12.125,
+          37.531,
+          62.469,
+          86.156,
+          109.625
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "aegean_coast",
+      "layer": "ecology",
+      "label": "Егейське узбережжя",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            21.5,
+            35.5
+          ],
+          [
+            28.5,
+            35.5
+          ],
+          [
+            28.5,
+            41.0
+          ],
+          [
+            21.5,
+            41.0
+          ],
+          [
+            21.5,
+            35.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mediterranean",
+        "soil_class": "rendzina",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "anatolian_plateau",
+      "layer": "climate",
+      "label": "Анатолійське плато",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            29.0,
+            37.2
+          ],
+          [
+            41.0,
+            37.2
+          ],
+          [
+            41.0,
+            40.6
+          ],
+          [
+            29.0,
+            40.6
+          ],
+          [
+            29.0,
+            37.2
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 11.4,
+        "amplitude_c": 11.3,
+        "annual_rain_mm": 518,
+        "monthly_rain_mm": [
+          61.188,
+          51.75,
+          59.5,
+          55.0,
+          57.25,
+          37.062,
+          10.562,
+          9.75,
+          19.25,
+          40.562,
+          48.625,
+          67.812
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "anatolian_plateau",
+      "layer": "ecology",
+      "label": "Анатолійське плато",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            29.0,
+            37.2
+          ],
+          [
+            41.0,
+            37.2
+          ],
+          [
+            41.0,
+            40.6
+          ],
+          [
+            29.0,
+            40.6
+          ],
+          [
+            29.0,
+            37.2
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "dry_steppe",
+        "soil_class": "kastanozem",
+        "tfc_soil": "sandy_loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "pontic_littoral",
+      "layer": "climate",
+      "label": "Понтійське узбережжя",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            31.0,
+            40.6
+          ],
+          [
+            42.0,
+            40.6
+          ],
+          [
+            42.0,
+            42.4
+          ],
+          [
+            31.0,
+            42.4
+          ],
+          [
+            31.0,
+            40.6
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 10.1,
+        "amplitude_c": 9.7,
+        "annual_rain_mm": 933,
+        "monthly_rain_mm": [
+          88.0,
+          71.562,
+          80.312,
+          68.438,
+          75.25,
+          74.75,
+          52.75,
+          50.375,
+          72.688,
+          99.125,
+          93.5,
+          106.688
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "pontic_littoral",
+      "layer": "ecology",
+      "label": "Понтійське узбережжя",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            31.0,
+            40.6
+          ],
+          [
+            42.0,
+            40.6
+          ],
+          [
+            42.0,
+            42.4
+          ],
+          [
+            31.0,
+            42.4
+          ],
+          [
+            31.0,
+            40.6
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mixed_forest",
+        "soil_class": "cambisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "levant",
+      "layer": "climate",
+      "label": "Левант",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            34.2,
+            30.4
+          ],
+          [
+            36.6,
+            30.4
+          ],
+          [
+            36.6,
+            36.6
+          ],
+          [
+            34.2,
+            36.6
+          ],
+          [
+            34.2,
+            30.4
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 18.6,
+        "amplitude_c": 9.0,
+        "annual_rain_mm": 384,
+        "monthly_rain_mm": [
+          94.812,
+          80.438,
+          53.625,
+          16.438,
+          5.562,
+          0.312,
+          0.188,
+          0.188,
+          0.562,
+          10.812,
+          39.25,
+          82.062
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "levant",
+      "layer": "ecology",
+      "label": "Левант",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            34.2,
+            30.4
+          ],
+          [
+            36.6,
+            30.4
+          ],
+          [
+            36.6,
+            36.6
+          ],
+          [
+            34.2,
+            36.6
+          ],
+          [
+            34.2,
+            30.4
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "dry_steppe",
+        "soil_class": "kastanozem",
+        "tfc_soil": "sandy_loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "caucasus",
+      "layer": "ecology",
+      "label": "Кавказ",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            39.5,
+            40.8
+          ],
+          [
+            49.5,
+            40.8
+          ],
+          [
+            49.5,
+            44.0
+          ],
+          [
+            39.5,
+            44.0
+          ],
+          [
+            39.5,
+            40.8
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "montane_forest",
+        "soil_class": "brown_mountain_forest",
+        "tfc_soil": "loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "british_isles_oceanic",
+      "layer": "climate",
+      "label": "Океанічні Британські острови",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -11.0,
+            49.5
+          ],
+          [
+            2.0,
+            49.5
+          ],
+          [
+            2.0,
+            59.0
+          ],
+          [
+            -11.0,
+            59.0
+          ],
+          [
+            -11.0,
+            49.5
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 9.6,
+        "amplitude_c": 5.2,
+        "annual_rain_mm": 1062,
+        "monthly_rain_mm": [
+          105.875,
+          83.562,
+          79.75,
+          67.688,
+          69.812,
+          74.062,
+          76.688,
+          88.688,
+          87.938,
+          107.25,
+          109.875,
+          111.312
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "british_isles_oceanic",
+      "layer": "ecology",
+      "label": "Океанічні Британські острови",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -11.0,
+            49.5
+          ],
+          [
+            2.0,
+            49.5
+          ],
+          [
+            2.0,
+            59.0
+          ],
+          [
+            -11.0,
+            59.0
+          ],
+          [
+            -11.0,
+            49.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mixed_forest",
+        "soil_class": "cambisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "scottish_highlands",
+      "layer": "climate",
+      "label": "Шотландське нагір'я",
+      "priority": 17,
+      "rings": [
+        [
+          [
+            -8.0,
+            56.0
+          ],
+          [
+            -1.5,
+            56.0
+          ],
+          [
+            -1.5,
+            59.0
+          ],
+          [
+            -8.0,
+            59.0
+          ],
+          [
+            -8.0,
+            56.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 7.9,
+        "amplitude_c": 4.9,
+        "annual_rain_mm": 1478,
+        "monthly_rain_mm": [
+          160.5,
+          120.719,
+          121.562,
+          85.75,
+          88.688,
+          86.719,
+          95.469,
+          109.188,
+          129.469,
+          162.375,
+          155.688,
+          161.906
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "scottish_highlands",
+      "layer": "ecology",
+      "label": "Шотландське нагір'я",
+      "priority": 17,
+      "rings": [
+        [
+          [
+            -8.0,
+            56.0
+          ],
+          [
+            -1.5,
+            56.0
+          ],
+          [
+            -1.5,
+            59.0
+          ],
+          [
+            -8.0,
+            59.0
+          ],
+          [
+            -8.0,
+            56.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "montane_forest",
+        "soil_class": "podzol",
+        "tfc_soil": "sandy_loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "iberia_interior",
+      "layer": "climate",
+      "label": "Внутрішня Іберія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -9.5,
+            36.0
+          ],
+          [
+            3.0,
+            36.0
+          ],
+          [
+            3.0,
+            43.5
+          ],
+          [
+            -9.5,
+            43.5
+          ],
+          [
+            -9.5,
+            36.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 14.1,
+        "amplitude_c": 8.4,
+        "annual_rain_mm": 620,
+        "monthly_rain_mm": [
+          61.5,
+          55.562,
+          63.688,
+          58.688,
+          53.312,
+          31.375,
+          14.312,
+          16.5,
+          39.188,
+          74.25,
+          75.625,
+          75.75
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "iberia_interior",
+      "layer": "ecology",
+      "label": "Внутрішня Іберія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -9.5,
+            36.0
+          ],
+          [
+            3.0,
+            36.0
+          ],
+          [
+            3.0,
+            43.5
+          ],
+          [
+            -9.5,
+            43.5
+          ],
+          [
+            -9.5,
+            36.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mediterranean",
+        "soil_class": "rendzina",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "italy_peninsula",
+      "layer": "climate",
+      "label": "Апеннінський півострів",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            10.0,
+            36.5
+          ],
+          [
+            18.6,
+            36.5
+          ],
+          [
+            18.6,
+            44.2
+          ],
+          [
+            10.0,
+            44.2
+          ],
+          [
+            10.0,
+            36.5
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 14.3,
+        "amplitude_c": 8.8,
+        "annual_rain_mm": 774,
+        "monthly_rain_mm": [
+          69.594,
+          64.188,
+          66.0,
+          63.656,
+          53.938,
+          37.031,
+          28.469,
+          34.375,
+          74.812,
+          91.062,
+          107.656,
+          83.281
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "italy_peninsula",
+      "layer": "ecology",
+      "label": "Апеннінський півострів",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            10.0,
+            36.5
+          ],
+          [
+            18.6,
+            36.5
+          ],
+          [
+            18.6,
+            44.2
+          ],
+          [
+            10.0,
+            44.2
+          ],
+          [
+            10.0,
+            36.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mediterranean",
+        "soil_class": "rendzina",
+        "tfc_soil": "loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "maghreb_atlas",
+      "layer": "ecology",
+      "label": "Атлаські гори",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -10.0,
+            30.6
+          ],
+          [
+            7.4,
+            30.6
+          ],
+          [
+            7.4,
+            37.2
+          ],
+          [
+            -10.0,
+            37.2
+          ],
+          [
+            -10.0,
+            30.6
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mediterranean",
+        "soil_class": "rendzina",
+        "tfc_soil": "loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "andes_montane",
+      "layer": "ecology",
+      "label": "Андські гори",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -76.3,
+            -35.0
+          ],
+          [
+            -68.0,
+            -35.0
+          ],
+          [
+            -68.0,
+            5.0
+          ],
+          [
+            -76.3,
+            5.0
+          ],
+          [
+            -76.3,
+            -35.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "montane_forest",
+        "soil_class": "brown_mountain_forest",
+        "tfc_soil": "loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "patagonia",
+      "layer": "ecology",
+      "label": "Патагонія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -75.0,
+            -55.0
+          ],
+          [
+            -63.0,
+            -55.0
+          ],
+          [
+            -63.0,
+            -40.0
+          ],
+          [
+            -75.0,
+            -40.0
+          ],
+          [
+            -75.0,
+            -55.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "dry_steppe",
+        "soil_class": "kastanozem",
+        "tfc_soil": "sandy_loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "chaco",
+      "layer": "climate",
+      "label": "Гран-Чако",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -63.5,
+            -31.0
+          ],
+          [
+            -57.0,
+            -31.0
+          ],
+          [
+            -57.0,
+            -19.0
+          ],
+          [
+            -63.5,
+            -19.0
+          ],
+          [
+            -63.5,
+            -31.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 22.9,
+        "amplitude_c": 5.4,
+        "annual_rain_mm": 959,
+        "monthly_rain_mm": [
+          134.469,
+          122.0,
+          125.312,
+          90.562,
+          57.0,
+          28.375,
+          20.219,
+          18.562,
+          36.281,
+          85.0,
+          116.844,
+          124.625
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "chaco",
+      "layer": "ecology",
+      "label": "Гран-Чако",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -63.5,
+            -31.0
+          ],
+          [
+            -57.0,
+            -31.0
+          ],
+          [
+            -57.0,
+            -19.0
+          ],
+          [
+            -63.5,
+            -19.0
+          ],
+          [
+            -63.5,
+            -31.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "brazilian_highlands",
+      "layer": "climate",
+      "label": "Бразильське нагір'я",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -52.0,
+            -25.0
+          ],
+          [
+            -38.0,
+            -25.0
+          ],
+          [
+            -38.0,
+            -8.0
+          ],
+          [
+            -52.0,
+            -8.0
+          ],
+          [
+            -52.0,
+            -25.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 24.0,
+        "amplitude_c": 1.9,
+        "annual_rain_mm": 1243,
+        "monthly_rain_mm": [
+          218.781,
+          177.875,
+          160.125,
+          80.125,
+          33.438,
+          9.875,
+          6.438,
+          9.25,
+          35.844,
+          108.188,
+          190.031,
+          213.0
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "brazilian_highlands",
+      "layer": "ecology",
+      "label": "Бразильське нагір'я",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -52.0,
+            -25.0
+          ],
+          [
+            -38.0,
+            -25.0
+          ],
+          [
+            -38.0,
+            -8.0
+          ],
+          [
+            -52.0,
+            -8.0
+          ],
+          [
+            -52.0,
+            -25.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "llanos",
+      "layer": "climate",
+      "label": "Льянос",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -72.0,
+            2.0
+          ],
+          [
+            -62.0,
+            2.0
+          ],
+          [
+            -62.0,
+            10.0
+          ],
+          [
+            -72.0,
+            10.0
+          ],
+          [
+            -72.0,
+            2.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 25.9,
+        "amplitude_c": 0.8,
+        "annual_rain_mm": 2307,
+        "monthly_rain_mm": [
+          37.375,
+          36.0,
+          68.344,
+          187.0,
+          315.281,
+          367.438,
+          344.719,
+          296.656,
+          239.5,
+          188.562,
+          149.219,
+          76.719
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "llanos",
+      "layer": "ecology",
+      "label": "Льянос",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -72.0,
+            2.0
+          ],
+          [
+            -62.0,
+            2.0
+          ],
+          [
+            -62.0,
+            10.0
+          ],
+          [
+            -72.0,
+            10.0
+          ],
+          [
+            -72.0,
+            2.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "guyana_shield",
+      "layer": "climate",
+      "label": "Гвіанське нагір'я",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -62.0,
+            1.0
+          ],
+          [
+            -50.0,
+            1.0
+          ],
+          [
+            -50.0,
+            8.0
+          ],
+          [
+            -62.0,
+            8.0
+          ],
+          [
+            -62.0,
+            1.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 25.8,
+        "amplitude_c": 0.9,
+        "annual_rain_mm": 2148,
+        "monthly_rain_mm": [
+          160.188,
+          136.0,
+          160.625,
+          226.219,
+          339.75,
+          315.562,
+          251.875,
+          166.688,
+          90.062,
+          65.375,
+          89.094,
+          146.969
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "guyana_shield",
+      "layer": "ecology",
+      "label": "Гвіанське нагір'я",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -62.0,
+            1.0
+          ],
+          [
+            -50.0,
+            1.0
+          ],
+          [
+            -50.0,
+            8.0
+          ],
+          [
+            -62.0,
+            8.0
+          ],
+          [
+            -62.0,
+            1.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "rainforest",
+        "soil_class": "ferralsol",
+        "tfc_soil": "silty_loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "chilean_matorral",
+      "layer": "climate",
+      "label": "Чилійський маторраль",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -73.5,
+            -38.5
+          ],
+          [
+            -69.5,
+            -38.5
+          ],
+          [
+            -69.5,
+            -29.5
+          ],
+          [
+            -73.5,
+            -29.5
+          ],
+          [
+            -73.5,
+            -38.5
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 14.5,
+        "amplitude_c": 5.7,
+        "annual_rain_mm": 518,
+        "monthly_rain_mm": [
+          2.094,
+          3.312,
+          5.344,
+          24.906,
+          89.125,
+          137.875,
+          104.062,
+          83.469,
+          31.844,
+          20.75,
+          10.25,
+          4.969
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "chilean_matorral",
+      "layer": "ecology",
+      "label": "Чилійський маторраль",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -73.5,
+            -38.5
+          ],
+          [
+            -69.5,
+            -38.5
+          ],
+          [
+            -69.5,
+            -29.5
+          ],
+          [
+            -73.5,
+            -29.5
+          ],
+          [
+            -73.5,
+            -38.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mediterranean",
+        "soil_class": "rendzina",
+        "tfc_soil": "loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "east_africa_highlands",
+      "layer": "ecology",
+      "label": "Східноафриканське нагір'я",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            28.0,
+            -10.0
+          ],
+          [
+            42.0,
+            -10.0
+          ],
+          [
+            42.0,
+            12.0
+          ],
+          [
+            28.0,
+            12.0
+          ],
+          [
+            28.0,
+            -10.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "subtropical",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "southern_africa_savanna",
+      "layer": "climate",
+      "label": "Савани Південної Африки",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            12.0,
+            -30.0
+          ],
+          [
+            33.0,
+            -30.0
+          ],
+          [
+            33.0,
+            -18.0
+          ],
+          [
+            12.0,
+            -18.0
+          ],
+          [
+            12.0,
+            -30.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 20.9,
+        "amplitude_c": 5.6,
+        "annual_rain_mm": 406,
+        "monthly_rain_mm": [
+          91.969,
+          79.0,
+          60.875,
+          29.375,
+          6.5,
+          3.062,
+          1.25,
+          1.5,
+          4.312,
+          17.812,
+          45.781,
+          64.844
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "southern_africa_savanna",
+      "layer": "ecology",
+      "label": "Савани Південної Африки",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            12.0,
+            -30.0
+          ],
+          [
+            33.0,
+            -30.0
+          ],
+          [
+            33.0,
+            -18.0
+          ],
+          [
+            12.0,
+            -18.0
+          ],
+          [
+            12.0,
+            -30.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "dry_steppe",
+        "soil_class": "kastanozem",
+        "tfc_soil": "sandy_loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "madagascar",
+      "layer": "climate",
+      "label": "Мадагаскар",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            43.0,
+            -26.0
+          ],
+          [
+            51.0,
+            -26.0
+          ],
+          [
+            51.0,
+            -12.0
+          ],
+          [
+            43.0,
+            -12.0
+          ],
+          [
+            43.0,
+            -26.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 23.1,
+        "amplitude_c": 3.0,
+        "annual_rain_mm": 1370,
+        "monthly_rain_mm": [
+          364.625,
+          294.125,
+          227.375,
+          52.5,
+          15.625,
+          9.125,
+          6.0,
+          5.875,
+          11.25,
+          36.875,
+          109.625,
+          236.875
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "madagascar",
+      "layer": "ecology",
+      "label": "Мадагаскар",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            43.0,
+            -26.0
+          ],
+          [
+            51.0,
+            -26.0
+          ],
+          [
+            51.0,
+            -12.0
+          ],
+          [
+            43.0,
+            -12.0
+          ],
+          [
+            43.0,
+            -26.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "india_deccan",
+      "layer": "climate",
+      "label": "Декан",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            73.0,
+            8.0
+          ],
+          [
+            82.5,
+            8.0
+          ],
+          [
+            82.5,
+            24.0
+          ],
+          [
+            73.0,
+            24.0
+          ],
+          [
+            73.0,
+            8.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 26.7,
+        "amplitude_c": 5.4,
+        "annual_rain_mm": 964,
+        "monthly_rain_mm": [
+          5.906,
+          5.219,
+          10.656,
+          18.656,
+          31.0,
+          131.531,
+          257.0,
+          209.375,
+          178.062,
+          91.531,
+          18.406,
+          6.906
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "india_deccan",
+      "layer": "ecology",
+      "label": "Декан",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            73.0,
+            8.0
+          ],
+          [
+            82.5,
+            8.0
+          ],
+          [
+            82.5,
+            24.0
+          ],
+          [
+            73.0,
+            24.0
+          ],
+          [
+            73.0,
+            8.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "ganges_plain",
+      "layer": "ecology",
+      "label": "Індо-Гангська рівнина",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            75.0,
+            21.0
+          ],
+          [
+            92.0,
+            21.0
+          ],
+          [
+            92.0,
+            29.5
+          ],
+          [
+            75.0,
+            29.5
+          ],
+          [
+            75.0,
+            21.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "himalaya_montane",
+      "layer": "ecology",
+      "label": "Гімалаї",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            73.0,
+            27.0
+          ],
+          [
+            98.0,
+            27.0
+          ],
+          [
+            98.0,
+            36.0
+          ],
+          [
+            73.0,
+            36.0
+          ],
+          [
+            73.0,
+            27.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "montane_forest",
+        "soil_class": "brown_mountain_forest",
+        "tfc_soil": "loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "indochina_monsoon",
+      "layer": "climate",
+      "label": "Індокитай",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            95.0,
+            8.0
+          ],
+          [
+            110.0,
+            8.0
+          ],
+          [
+            110.0,
+            23.5
+          ],
+          [
+            95.0,
+            23.5
+          ],
+          [
+            95.0,
+            8.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 25.2,
+        "amplitude_c": 3.1,
+        "annual_rain_mm": 1622,
+        "monthly_rain_mm": [
+          10.625,
+          14.688,
+          40.438,
+          81.562,
+          191.25,
+          219.375,
+          292.688,
+          302.812,
+          253.188,
+          155.375,
+          44.688,
+          15.375
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "indochina_monsoon",
+      "layer": "ecology",
+      "label": "Індокитай",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            95.0,
+            8.0
+          ],
+          [
+            110.0,
+            8.0
+          ],
+          [
+            110.0,
+            23.5
+          ],
+          [
+            95.0,
+            23.5
+          ],
+          [
+            95.0,
+            8.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "indonesia_equatorial",
+      "layer": "climate",
+      "label": "Екваторіальна Індонезія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            95.0,
+            -10.0
+          ],
+          [
+            142.0,
+            -10.0
+          ],
+          [
+            142.0,
+            7.0
+          ],
+          [
+            95.0,
+            7.0
+          ],
+          [
+            95.0,
+            -10.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 25.8,
+        "amplitude_c": 0.5,
+        "annual_rain_mm": 2993,
+        "monthly_rain_mm": [
+          296.0,
+          267.062,
+          299.375,
+          290.844,
+          240.312,
+          201.656,
+          175.594,
+          175.688,
+          193.219,
+          246.156,
+          289.812,
+          317.031
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "indonesia_equatorial",
+      "layer": "ecology",
+      "label": "Екваторіальна Індонезія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            95.0,
+            -10.0
+          ],
+          [
+            142.0,
+            -10.0
+          ],
+          [
+            142.0,
+            7.0
+          ],
+          [
+            95.0,
+            7.0
+          ],
+          [
+            95.0,
+            -10.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "rainforest",
+        "soil_class": "ferralsol",
+        "tfc_soil": "silty_loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "china_loess",
+      "layer": "ecology",
+      "label": "Лесове плато Китаю",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            104.0,
+            32.0
+          ],
+          [
+            118.0,
+            32.0
+          ],
+          [
+            118.0,
+            40.5
+          ],
+          [
+            104.0,
+            40.5
+          ],
+          [
+            104.0,
+            32.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "dry_steppe",
+        "soil_class": "kastanozem",
+        "tfc_soil": "sandy_loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "yangtze_wet",
+      "layer": "climate",
+      "label": "Басейн Янцзи",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            104.0,
+            23.0
+          ],
+          [
+            122.0,
+            23.0
+          ],
+          [
+            122.0,
+            32.0
+          ],
+          [
+            104.0,
+            32.0
+          ],
+          [
+            104.0,
+            23.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 17.4,
+        "amplitude_c": 10.8,
+        "annual_rain_mm": 1496,
+        "monthly_rain_mm": [
+          54.875,
+          65.812,
+          108.312,
+          142.375,
+          208.688,
+          257.25,
+          195.062,
+          168.188,
+          114.375,
+          77.0,
+          61.188,
+          42.812
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "yangtze_wet",
+      "layer": "ecology",
+      "label": "Басейн Янцзи",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            104.0,
+            23.0
+          ],
+          [
+            122.0,
+            23.0
+          ],
+          [
+            122.0,
+            32.0
+          ],
+          [
+            104.0,
+            32.0
+          ],
+          [
+            104.0,
+            23.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "subtropical",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "japan_korea_oceanic",
+      "layer": "ecology",
+      "label": "Японія і Корея",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            126.0,
+            31.0
+          ],
+          [
+            142.0,
+            31.0
+          ],
+          [
+            142.0,
+            45.5
+          ],
+          [
+            126.0,
+            45.5
+          ],
+          [
+            126.0,
+            31.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mixed_forest",
+        "soil_class": "cambisol",
+        "tfc_soil": "loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "iranian_plateau",
+      "layer": "ecology",
+      "label": "Іранське нагір'я",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            44.0,
+            25.0
+          ],
+          [
+            62.0,
+            25.0
+          ],
+          [
+            62.0,
+            40.0
+          ],
+          [
+            44.0,
+            40.0
+          ],
+          [
+            44.0,
+            25.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "desert",
+        "soil_class": "calcisol",
+        "tfc_soil": "sandy_loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "mexico_plateau",
+      "layer": "ecology",
+      "label": "Мексиканське нагір'я",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -107.0,
+            17.0
+          ],
+          [
+            -97.0,
+            17.0
+          ],
+          [
+            -97.0,
+            26.5
+          ],
+          [
+            -107.0,
+            26.5
+          ],
+          [
+            -107.0,
+            17.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "central_america",
+      "layer": "climate",
+      "label": "Центральна Америка",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -95.0,
+            7.0
+          ],
+          [
+            -77.0,
+            7.0
+          ],
+          [
+            -77.0,
+            18.0
+          ],
+          [
+            -95.0,
+            18.0
+          ],
+          [
+            -95.0,
+            7.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 24.7,
+        "amplitude_c": 1.6,
+        "annual_rain_mm": 2109,
+        "monthly_rain_mm": [
+          82.125,
+          49.562,
+          43.875,
+          53.312,
+          185.812,
+          296.25,
+          261.625,
+          282.625,
+          287.125,
+          290.0,
+          168.562,
+          108.312
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "central_america",
+      "layer": "ecology",
+      "label": "Центральна Америка",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -95.0,
+            7.0
+          ],
+          [
+            -77.0,
+            7.0
+          ],
+          [
+            -77.0,
+            18.0
+          ],
+          [
+            -95.0,
+            18.0
+          ],
+          [
+            -95.0,
+            7.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "savanna",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "us_northeast",
+      "layer": "climate",
+      "label": "Північний схід США",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -82.0,
+            38.0
+          ],
+          [
+            -66.0,
+            38.0
+          ],
+          [
+            -66.0,
+            47.5
+          ],
+          [
+            -82.0,
+            47.5
+          ],
+          [
+            -82.0,
+            38.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 7.4,
+        "amplitude_c": 13.5,
+        "annual_rain_mm": 1082,
+        "monthly_rain_mm": [
+          78.406,
+          65.625,
+          79.844,
+          87.75,
+          93.219,
+          101.906,
+          106.062,
+          99.938,
+          98.438,
+          96.219,
+          87.219,
+          87.562
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "us_northeast",
+      "layer": "ecology",
+      "label": "Північний схід США",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -82.0,
+            38.0
+          ],
+          [
+            -66.0,
+            38.0
+          ],
+          [
+            -66.0,
+            47.5
+          ],
+          [
+            -82.0,
+            47.5
+          ],
+          [
+            -82.0,
+            38.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mixed_forest",
+        "soil_class": "cambisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "us_southeast",
+      "layer": "climate",
+      "label": "Південний схід США",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -95.0,
+            25.0
+          ],
+          [
+            -75.0,
+            25.0
+          ],
+          [
+            -75.0,
+            38.0
+          ],
+          [
+            -95.0,
+            38.0
+          ],
+          [
+            -95.0,
+            25.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 20.3,
+        "amplitude_c": 8.0,
+        "annual_rain_mm": 1409,
+        "monthly_rain_mm": [
+          101.5,
+          91.188,
+          97.062,
+          85.062,
+          104.625,
+          156.312,
+          175.938,
+          178.125,
+          149.688,
+          97.0,
+          81.062,
+          91.375
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "us_southeast",
+      "layer": "ecology",
+      "label": "Південний схід США",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -95.0,
+            25.0
+          ],
+          [
+            -75.0,
+            25.0
+          ],
+          [
+            -75.0,
+            38.0
+          ],
+          [
+            -95.0,
+            38.0
+          ],
+          [
+            -95.0,
+            25.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "subtropical",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "us_mountain_west",
+      "layer": "ecology",
+      "label": "Гори Заходу США",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -117.0,
+            34.5
+          ],
+          [
+            -104.0,
+            34.5
+          ],
+          [
+            -104.0,
+            49.0
+          ],
+          [
+            -117.0,
+            49.0
+          ],
+          [
+            -117.0,
+            34.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "montane_forest",
+        "soil_class": "brown_mountain_forest",
+        "tfc_soil": "loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "canada_prairies",
+      "layer": "climate",
+      "label": "Прерії Канади",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -115.0,
+            49.0
+          ],
+          [
+            -95.0,
+            49.0
+          ],
+          [
+            -95.0,
+            55.5
+          ],
+          [
+            -115.0,
+            55.5
+          ],
+          [
+            -115.0,
+            49.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 2.1,
+        "amplitude_c": 16.7,
+        "annual_rain_mm": 461,
+        "monthly_rain_mm": [
+          20.5,
+          15.062,
+          19.875,
+          26.312,
+          45.406,
+          79.719,
+          77.719,
+          61.344,
+          43.938,
+          28.594,
+          21.719,
+          20.406
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "canada_prairies",
+      "layer": "ecology",
+      "label": "Прерії Канади",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -115.0,
+            49.0
+          ],
+          [
+            -95.0,
+            49.0
+          ],
+          [
+            -95.0,
+            55.5
+          ],
+          [
+            -115.0,
+            55.5
+          ],
+          [
+            -115.0,
+            49.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "dry_steppe",
+        "soil_class": "kastanozem",
+        "tfc_soil": "sandy_loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "greenland_ice",
+      "layer": "ecology",
+      "label": "Крижаний щит Гренландії",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -73.0,
+            60.0
+          ],
+          [
+            -12.0,
+            60.0
+          ],
+          [
+            -12.0,
+            83.0
+          ],
+          [
+            -73.0,
+            83.0
+          ],
+          [
+            -73.0,
+            60.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "polar_desert",
+        "soil_class": "podzol",
+        "tfc_soil": "sandy_loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "iceland",
+      "layer": "climate",
+      "label": "Ісландія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -25.0,
+            63.0
+          ],
+          [
+            -13.0,
+            63.0
+          ],
+          [
+            -13.0,
+            67.0
+          ],
+          [
+            -25.0,
+            67.0
+          ],
+          [
+            -25.0,
+            63.0
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 1.6,
+        "amplitude_c": 6.1,
+        "annual_rain_mm": 1087,
+        "monthly_rain_mm": [
+          109.656,
+          108.812,
+          93.5,
+          62.594,
+          61.156,
+          61.906,
+          76.281,
+          89.031,
+          106.281,
+          105.125,
+          99.312,
+          113.062
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "iceland",
+      "layer": "ecology",
+      "label": "Ісландія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            -25.0,
+            63.0
+          ],
+          [
+            -13.0,
+            63.0
+          ],
+          [
+            -13.0,
+            67.0
+          ],
+          [
+            -25.0,
+            67.0
+          ],
+          [
+            -25.0,
+            63.0
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "tundra",
+        "soil_class": "podzol",
+        "tfc_soil": "sandy_loam",
+        "source": "curated_approximation"
+      }
+    },
+    {
+      "id": "new_zealand",
+      "layer": "climate",
+      "label": "Нова Зеландія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            166.0,
+            -47.5
+          ],
+          [
+            179.0,
+            -47.5
+          ],
+          [
+            179.0,
+            -34.0
+          ],
+          [
+            166.0,
+            -34.0
+          ],
+          [
+            166.0,
+            -47.5
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 10.3,
+        "amplitude_c": 4.8,
+        "annual_rain_mm": 1397,
+        "monthly_rain_mm": [
+          98.125,
+          92.5,
+          100.625,
+          109.688,
+          126.75,
+          141.062,
+          144.062,
+          137.5,
+          122.938,
+          110.375,
+          99.812,
+          113.375
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "new_zealand",
+      "layer": "ecology",
+      "label": "Нова Зеландія",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            166.0,
+            -47.5
+          ],
+          [
+            179.0,
+            -47.5
+          ],
+          [
+            179.0,
+            -34.0
+          ],
+          [
+            166.0,
+            -34.0
+          ],
+          [
+            166.0,
+            -47.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "mixed_forest",
+        "soil_class": "cambisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "australia_east_coast",
+      "layer": "ecology",
+      "label": "Східне узбережжя Австралії",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            145.0,
+            -38.5
+          ],
+          [
+            154.5,
+            -38.5
+          ],
+          [
+            154.5,
+            -15.0
+          ],
+          [
+            145.0,
+            -15.0
+          ],
+          [
+            145.0,
+            -38.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "subtropical",
+        "soil_class": "luvisol",
+        "tfc_soil": "loam",
+        "source": "beck_1991_2020_derived"
+      }
+    },
+    {
+      "id": "australia_southwest",
+      "layer": "climate",
+      "label": "Південний захід Австралії",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            114.0,
+            -35.5
+          ],
+          [
+            122.0,
+            -35.5
+          ],
+          [
+            122.0,
+            -29.5
+          ],
+          [
+            114.0,
+            -29.5
+          ],
+          [
+            114.0,
+            -35.5
+          ]
+        ]
+      ],
+      "values": {
+        "mean_c": 17.7,
+        "amplitude_c": 6.7,
+        "annual_rain_mm": 352,
+        "monthly_rain_mm": [
+          20.875,
+          20.875,
+          26.188,
+          23.75,
+          37.375,
+          44.438,
+          48.25,
+          44.062,
+          28.625,
+          21.625,
+          20.188,
+          15.562
+        ],
+        "source": "beck_1991_2020_median"
+      }
+    },
+    {
+      "id": "australia_southwest",
+      "layer": "ecology",
+      "label": "Південний захід Австралії",
+      "priority": 15,
+      "rings": [
+        [
+          [
+            114.0,
+            -35.5
+          ],
+          [
+            122.0,
+            -35.5
+          ],
+          [
+            122.0,
+            -29.5
+          ],
+          [
+            114.0,
+            -29.5
+          ],
+          [
+            114.0,
+            -35.5
+          ]
+        ]
+      ],
+      "values": {
+        "zone": "dry_steppe",
+        "soil_class": "kastanozem",
+        "tfc_soil": "sandy_loam",
+        "source": "beck_1991_2020_derived"
       }
     }
   ],
