@@ -14,6 +14,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from linen_assets import add_linen
 from medieval_assets import install_assets, java_source
 
 ROOT = Path(__file__).resolve().parent
@@ -100,7 +101,8 @@ def compile_station(entries, args):
         "com/mojang/brigadier/*/*.jar",
     )]
     jei = next((ROOT.parent / "mods").glob("jei-*-forge-*.jar"))
-    classpath = os.pathsep.join(map(str, [args.upstream, jei, *api_jars]))
+    mods = ROOT.parent / "mods"
+    classpath = os.pathsep.join(map(str, [args.upstream, jei, *mods.glob("curios-forge-*.jar"), *mods.glob("vortylib-forge-*.jar"), *api_jars]))
     with tempfile.TemporaryDirectory(prefix="weavers-build-") as temporary:
         temporary = Path(temporary)
         generated = temporary / "GeneratedPalette.java"
@@ -203,7 +205,7 @@ def main():
     audit = {
         "upstream": args.upstream.name,
         "upstream_sha256": upstream_sha,
-        "mod_version": "1.6.4.1-empirecraft.3",
+        "mod_version": "1.6.4.1-empirecraft.4",
         "removed_items": dict(sorted(REMOVED_ITEMS.items())),
         "removed_recipe_count": len(removed_recipes),
         "removed_recipes": sorted(removed_recipes, key=lambda row: row["path"]),
@@ -217,7 +219,7 @@ def main():
     args.audit.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n")
 
     manifest_path = "META-INF/mods.toml"
-    entries[manifest_path] = entries[manifest_path].replace(b'version="1.6.4.1"', b'version="1.6.4.1-empirecraft.3"')
+    entries[manifest_path] = entries[manifest_path].replace(b'version="1.6.4.1"', b'version="1.6.4.1-empirecraft.4"')
     entries["META-INF/empirecraft-weaversparadise.json"] = json.dumps({
         "based_on": args.upstream.name,
         "upstream_sha256": upstream_sha,
@@ -230,6 +232,7 @@ def main():
 
     compiled_station = compile_station(entries, args)
     install_assets(entries)
+    add_linen(entries)
     for name in list(entries):
         if name.startswith("xox/labvorty/weaversparadise/gui/menu/DyemakingMenu$"):
             if name not in compiled_station:

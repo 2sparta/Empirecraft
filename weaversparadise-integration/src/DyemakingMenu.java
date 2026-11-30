@@ -2,7 +2,6 @@ package xox.labvorty.weaversparadise.gui.menu;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -20,9 +19,10 @@ import xox.labvorty.weaversparadise.blocks.entities.DyemakingBlockEntity;
 import xox.labvorty.weaversparadise.init.WeaversParadiseMenus;
 
 public class DyemakingMenu extends AbstractContainerMenu implements java.util.function.Supplier<Map<Integer, Slot>> {
-    public static final int TEMPLATE = 12, PIGMENT = 1, ACCENT = 2, BOTTLE = 11;
-    public static final int OUTPUT_X = 141, TEMPLATE_X = 17, PIGMENT_X = 44, ACCENT_X = 71, BOTTLE_X = 98, SLOT_Y = 40;
-    private static final int STATION_SLOTS = 5, PLAYER_MAIN_END = STATION_SLOTS + 27;
+    public static final int FIRST_PIGMENT = 1, LAST_PIGMENT = 9, BOTTLE = 11, TEMPLATE = 12;
+    public static final int OUTPUT_X = 146, OUTPUT_Y = 34, BOTTLE_X = 21, BOTTLE_Y = 78,
+            TEMPLATE_X = 138, TEMPLATE_Y = 72;
+    private static final int STATION_SLOTS = LAST_PIGMENT + 3, PLAYER_MAIN_END = STATION_SLOTS + 27;
 
     public final Player entity;
     public final Level world;
@@ -43,11 +43,10 @@ public class DyemakingMenu extends AbstractContainerMenu implements java.util.fu
         inputs = !world.f_46443_ && world.m_7702_(pos) instanceof DyemakingBlockEntity station
                 ? station : new SimpleContainer(13);
 
-        addInput(TEMPLATE, TEMPLATE_X, stack -> MedievalDyes.findTemplate(stack) != null);
-        addInput(PIGMENT, PIGMENT_X, stack -> MedievalDyes.isPigment(stack, false));
-        addInput(ACCENT, ACCENT_X, stack -> MedievalDyes.isPigment(stack, true));
-        addInput(BOTTLE, BOTTLE_X, MedievalDyes::isBottle);
-        slots.put(0, m_38897_(new Slot(preview, 0, OUTPUT_X, SLOT_Y) {
+        addInput(TEMPLATE, TEMPLATE_X, TEMPLATE_Y);
+        for (int i = FIRST_PIGMENT; i <= LAST_PIGMENT; i++) addInput(i, pigmentX(i), pigmentY(i));
+        addInput(BOTTLE, BOTTLE_X, BOTTLE_Y);
+        slots.put(0, m_38897_(new Slot(preview, 0, OUTPUT_X, OUTPUT_Y) {
             @Override
             public boolean m_5857_(ItemStack stack) { return false; }
 
@@ -62,8 +61,7 @@ public class DyemakingMenu extends AbstractContainerMenu implements java.util.fu
                 if (world.f_46443_) return;
                 PaletteEntry entry = ready();
                 if (entry == null) return;
-                inputs.m_7407_(PIGMENT, 1);
-                if (entry.pattern()) inputs.m_7407_(ACCENT, 1);
+                for (int i = FIRST_PIGMENT; i <= LAST_PIGMENT; i++) inputs.m_7407_(i, 1);
                 inputs.m_7407_(BOTTLE, 1);
                 inputs.m_6596_();
                 refresh();
@@ -71,27 +69,34 @@ public class DyemakingMenu extends AbstractContainerMenu implements java.util.fu
         }));
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                m_38897_(new Slot(inventory, col + (row + 1) * 9, 8 + col * 18, 92 + row * 18));
+                m_38897_(new Slot(inventory, col + (row + 1) * 9, 8 + col * 18, 119 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            m_38897_(new Slot(inventory, col, 8 + col * 18, 150));
+            m_38897_(new Slot(inventory, col, 8 + col * 18, 177));
         }
         refresh();
     }
 
-    private void addInput(int index, int x, Predicate<ItemStack> filter) {
-        slots.put(index, m_38897_(new Slot(inputs, index, x, SLOT_Y) {
+    public static int pigmentX(int slot) { return 59 + (slot - FIRST_PIGMENT) % 3 * 18; }
+
+    public static int pigmentY(int slot) { return 13 + (slot - FIRST_PIGMENT) / 3 * 18; }
+
+    private void addInput(int index, int x, int y) {
+        slots.put(index, m_38897_(new Slot(inputs, index, x, y) {
             @Override
-            public boolean m_5857_(ItemStack stack) { return filter.test(stack); }
+            public boolean m_5857_(ItemStack stack) {
+                return MedievalDyes.mayInsert(index, stack, inputs.m_8020_(TEMPLATE));
+            }
         }));
     }
 
     private PaletteEntry ready() {
         PaletteEntry entry = MedievalDyes.findTemplate(inputs.m_8020_(TEMPLATE));
-        if (entry == null || !MedievalDyes.isBottle(inputs.m_8020_(BOTTLE))
-                || !inputs.m_8020_(PIGMENT).m_150930_(entry.pigmentItem())) return null;
-        if (entry.pattern() && !inputs.m_8020_(ACCENT).m_150930_(entry.accentItem())) return null;
+        if (entry == null || !MedievalDyes.isBottle(inputs.m_8020_(BOTTLE))) return null;
+        for (int i = FIRST_PIGMENT; i <= LAST_PIGMENT; i++) {
+            if (!inputs.m_8020_(i).m_150930_(entry.pigmentForSlot(i))) return null;
+        }
         return entry;
     }
 
@@ -130,7 +135,7 @@ public class DyemakingMenu extends AbstractContainerMenu implements java.util.fu
 
     @Override
     public ItemStack m_7648_(Player player, int index) {
-        if (index < 0 || index >= f_38839_.size()) return ItemStack.f_41583_;
+        if (index < 0 || index >= f_38839_.size() || !m_6875_(player)) return ItemStack.f_41583_;
         refresh();
         Slot slot = f_38839_.get(index);
         if (!slot.m_6657_() || !slot.m_8010_(player)) return ItemStack.f_41583_;
@@ -138,7 +143,7 @@ public class DyemakingMenu extends AbstractContainerMenu implements java.util.fu
         ItemStack original = stack.m_41777_();
         if (index < STATION_SLOTS) {
             if (!m_38903_(stack, STATION_SLOTS, f_38839_.size(), true)) return ItemStack.f_41583_;
-        } else if (!m_38903_(stack, 0, STATION_SLOTS - 1, false)) {
+        } else if (!moveToStation(stack)) {
             boolean moved = index < PLAYER_MAIN_END
                     ? m_38903_(stack, PLAYER_MAIN_END, f_38839_.size(), false)
                     : m_38903_(stack, STATION_SLOTS, PLAYER_MAIN_END, false);
@@ -149,6 +154,24 @@ public class DyemakingMenu extends AbstractContainerMenu implements java.util.fu
         if (stack.m_41613_() == original.m_41613_()) return ItemStack.f_41583_;
         slot.m_142406_(player, original);
         return original;
+    }
+
+    private boolean moveToStation(ItemStack stack) {
+        if (MedievalDyes.findTemplate(stack) != null || MedievalDyes.isBottle(stack)) {
+            return m_38903_(stack, 0, STATION_SLOTS - 1, false);
+        }
+        if (MedievalDyes.findTemplate(inputs.m_8020_(TEMPLATE)) == null) return false;
+
+        // Seed each eligible slot before merging excess into stacks for subsequent batches.
+        boolean moved = false;
+        for (int i = FIRST_PIGMENT; i <= LAST_PIGMENT && !stack.m_41619_(); i++) {
+            Slot slot = slots.get(i);
+            if (!slot.m_6657_() && slot.m_5857_(stack)) {
+                slot.m_5852_(stack.m_41620_(1));
+                moved = true;
+            }
+        }
+        return (!stack.m_41619_() && m_38903_(stack, FIRST_PIGMENT, LAST_PIGMENT + 1, false)) || moved;
     }
 
     @Override

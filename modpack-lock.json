@@ -2,9 +2,9 @@
   "minecraft": "1.20.1",
   "mohist": "71a84ff7",
   "forge": "47.4.23",
-  "client_jar_count": 136,
-  "server_jar_count": 144,
-  "updated_mod_count": 98,
+  "client_jar_count": 137,
+  "server_jar_count": 145,
+  "updated_mod_count": 99,
   "mods": [
     {
       "id": "accuratehitboxes",
@@ -2565,16 +2565,16 @@
     },
     {
       "id": "weaversparadise",
-      "file": "weaversparadise-1.6.4.1-empirecraft.3.jar",
-      "version": "1.6.4.1-empirecraft.3",
+      "file": "weaversparadise-1.6.4.1-empirecraft.4.jar",
+      "version": "1.6.4.1-empirecraft.4",
       "sides": [
         "client",
         "server"
       ],
-      "sha256": "9654af9a39e5dd9e82f1aeeb12352ec0cb6cf04e75f9a0ddb2ecb5ad86915686",
-      "sha512": "a8c7d527018811259cd3e9e21c79f20ea9a636fe5b6ed0c4a3792f54e8f1c3dd8b322fcef74054ed3144593bc85d0469dd4a656523ff78d5aafa42da8d938bcd",
-      "size": 9456358,
-      "git_sha": "eb51c59d333bd3abcce97edb6af22a7bcce7adfc",
+      "sha256": "19b9d9ff903f60e89605d565f18094dc590c865ba8e3d18645b8162df3c0c8db",
+      "sha512": "1a77873b8d4aba7d8130c657e5ae9922edc83d777e18f9e93d8fce53fa0b637ce311d33951ef8c8b56b3c5d2f8c5b2951f3f1c73e1e509410fc7947d6c607c30",
+      "size": 9496940,
+      "git_sha": "cee3225d0bf1de43675c55411d24087492a08ec6",
       "source": "installed:repository",
       "updated": true
     },
@@ -2640,6 +2640,21 @@
       "source": "gardentrails",
       "pin_reason": null,
       "git_sha": "45dc85102aecbf3b7da5f9c59b586b0f2546b86c"
+    },
+    {
+      "id": "floraexpansion",
+      "file": "floraexpansion-0.5-empirecraft.1-forge-mc1.20.1.jar",
+      "version": "0.5-empirecraft.1",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
+      "sha512": "c8eaab4ae88cc93f58bbc1e742b5a47c7e6c5c1f995bd1ceb17927b1c05e2b683dca1fe5b6b90c39150a154cb439859f3a5911ee565883cad4b365077ae8926f",
+      "size": 2685662,
+      "git_sha": "854bd9cc7e8a98cbecbc306613fde671a2dd7d37",
+      "source": "local:flora-integration",
+      "updated": true
     }
   ],
   "excluded": [

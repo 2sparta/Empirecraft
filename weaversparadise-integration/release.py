@@ -12,9 +12,9 @@ from runpy import run_path
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 MOD_ID = "weaversparadise"
-VERSION = "1.6.4.1-empirecraft.3"
+VERSION = "1.6.4.1-empirecraft.4"
 NAME = f"{MOD_ID}-{VERSION}.jar"
-PREVIOUS = "weaversparadise-1.6.4.1-empirecraft.2.jar"
+PREVIOUS = "weaversparadise-1.6.4.1-empirecraft.3.jar"
 UPSTREAM = ROOT / "upstream/weaversparadise_1.6.4.1.jar"
 
 
