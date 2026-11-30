@@ -118,9 +118,10 @@ def asset_patch(entries):
 def patch_classes(entries, upstream, jdk):
     libraries = REPO / "server/libraries"
     dependencies = [
-        *libraries.glob("net/minecraftforge/forge/*/*-server.jar"),
+        *sorted(libraries.glob("net/minecraftforge/forge/1.20.1-47.4.28/*.jar")),
         *libraries.glob("net/minecraft/server/*/*-srg.jar"),
-        *libraries.glob("net/minecraftforge/*/*/*.jar"),
+        *sorted(file for file in libraries.glob("net/minecraftforge/*/*/*.jar")
+                if file.parent.parent.name != "forge"),
         *libraries.glob("com/mojang/datafixerupper/*/*.jar"),
     ]
     asm = [next(libraries.glob(f"org/ow2/asm/{name}/9.9.1/*.jar")) for name in ("asm", "asm-tree")]

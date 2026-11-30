@@ -2,7 +2,9 @@ name: Package the Garden Trails update
 on:
   push:
     branches: [codex/trim-garden-trails]
-    paths: [.github/workflows/package-garden-once.yml]
+    paths:
+      - .github/workflows/package-garden-once.yml
+      - gardentrails-integration/smoke.py
 permissions:
   contents: write
 jobs:

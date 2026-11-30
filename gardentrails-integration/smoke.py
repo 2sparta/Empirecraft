@@ -12,7 +12,11 @@ from release import NAME, REPO, ROOT
 def smoke(jdk):
     libraries = REPO / "server/libraries"
     jar = REPO / "server/mods" / NAME
-    tool = lambda name: jdk / "bin" / name
+    forge = libraries / "net/minecraftforge/forge/1.20.1-47.4.28"
+
+    def tool(name):
+        return jdk / "bin" / name
+
     with TemporaryDirectory(prefix="garden-forge-") as scratch:
         run = Path(scratch)
         mods = run / "mods"
@@ -32,12 +36,15 @@ def smoke(jdk):
             '[[mods]]\nmodId="gardenprobe"\nversion="1.0"\n'
         )
         (classes / "pack.mcmeta").write_text('{"pack":{"description":"Garden Trails probe","pack_format":15}}\n')
-        classpath = os.pathsep.join(map(str, [jar, *[file for file in libraries.rglob("*.jar")
-                                if not file.name.endswith(("-slim.jar", "-unpacked.jar"))]]))
+        compile_jars = [jar, *sorted(forge.glob("*.jar"))]
+        compile_jars.extend(file for file in sorted(libraries.rglob("*.jar"))
+                            if "1.20.1-47.4.23" not in file.parts
+                            and file.parent != forge and not file.name.endswith(("-slim.jar", "-unpacked.jar")))
+        classpath = os.pathsep.join(map(str, compile_jars))
         subprocess.run([tool("javac"), "--release", "17", "-proc:none", "-cp", classpath,
                         "-d", classes, ROOT / "test/GardenProbe.java"], check=True)
         subprocess.run([tool("jar"), "--create", "--file", mods / "gardenprobe.jar", "-C", classes, "."], check=True)
-        args = next(libraries.glob("net/minecraftforge/forge/*/unix_args.txt"))
+        args = forge / "unix_args.txt"
         with (run / "server.log").open("w") as log:
             result = subprocess.run([tool("java"), "-XX:ActiveProcessorCount=2", "-Xmx2G", "@" + str(args), "nogui"],
                                     cwd=run, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, timeout=180)
