@@ -16,9 +16,14 @@ LIBRARIES = REPO / "server/libraries"
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--with-flora", action="store_true")
-    parser.add_argument("--tfc-jar", type=Path, help="Use an upstream TFC jar for the standalone integration probe")
+    parser.add_argument("--tfc-jar", type=Path, help="Upstream TFC 3.2.30 jar for the standalone Flora probe")
+    parser.add_argument("--with-seasons", action="store_true", help="Include Seasonal Leaves and its dependencies")
     parser.add_argument("--jdk", type=Path, help="JDK 17 directory")
     args = parser.parse_args()
+    if args.with_flora and not args.tfc_jar:
+        parser.error("--with-flora requires --tfc-jar")
+    if args.with_seasons and not args.with_flora:
+        parser.error("--with-seasons requires --with-flora")
     jdk = args.jdk or (Path(os.environ["JAVA_HOME"]) if "JAVA_HOME" in os.environ else None)
 
     def tool(name):
@@ -39,18 +44,11 @@ def main():
                     "Patchouli-*-FORGE.jar", "gardentrails-forge-*.jar")
         if args.with_flora:
             patterns += ("floraexpansion-*.jar",)
-            tfc = args.tfc_jar.resolve() if args.tfc_jar else next((REPO / "server/mods").glob("TerraFirmaCraft-Forge-*.jar"))
+            tfc = args.tfc_jar.resolve()
             (mods / tfc.name).symlink_to(tfc)
-            if not args.tfc_jar:
-                patterns += (
-                    "empirecraft-seasonal-leaves-*.jar", "empirecraft-calendar-*.jar",
-                    "moonlight-*.jar", "supplementaries-*.jar", "empirecraft-no-end-*.jar",
-                    "SereneSeasons-*.jar", "GlitchCore-*.jar",
-                    "empirecraft-tfc-integration-*.jar", "naturalist-*.jar", "geckolib-*.jar",
-                    "tfc_muskets-*.jar", "*Epic*Knight*.jar", "legendarysurvivaloverhaul-*.jar",
-                    "empirecraft-equine-*.jar", "DragNs_*.jar", "create-1*.jar",
-                    "BrewinAndChewin-*.jar", "letsdo-vinery-*.jar",
-                )
+        if args.with_seasons:
+            patterns += ("empirecraft-seasonal-leaves-*.jar", "empirecraft-calendar-*.jar",
+                         "SereneSeasons-*.jar", "GlitchCore-*.jar")
         for pattern in patterns:
             file = next((REPO / "server/mods").glob(pattern))
             (mods / file.name).symlink_to(file)
@@ -69,8 +67,11 @@ def main():
             *[jar for jar in LIBRARIES.rglob("*.jar")
               if not jar.name.endswith(("-slim.jar", "-unpacked.jar"))],
         ]))
+        sources = [str(ROOT / "test/StationProbe.java")]
+        if args.with_flora:
+            sources.append(str(ROOT / "test/FloraProbe.java"))
         subprocess.run([tool("javac"), "--release", "17", "-proc:none", "-classpath", classpath, "-d",
-                        str(classes), str(ROOT / "test/StationProbe.java")], check=True)
+                        str(classes), *sources], check=True)
         subprocess.run([tool("jar"), "--create", "--file", str(mods / "stationprobe.jar"),
                         "-C", str(classes), "."], check=True)
 
@@ -85,10 +86,10 @@ def main():
                   if "ERROR" in line and any(name in line for name in ("floraexpansion", "linen", "SeasonalLitter"))]
         if errors:
             raise SystemExit(output[-30000:])
-        marker = next((line for line in output.splitlines() if line.startswith("WEAVERS_PROBE_PASS")), None)
-        if result.returncode or not marker:
+        markers = [line for line in output.splitlines() if line.startswith("WEAVERS_PROBE_PASS")]
+        if result.returncode or len(markers) != (2 if args.with_flora else 1):
             raise SystemExit("\n".join(output.splitlines()[-70:]))
-        print(marker)
+        print("\n".join(markers))
 
 
 if __name__ == "__main__":
