@@ -2571,10 +2571,10 @@
         "client",
         "server"
       ],
-      "sha256": "24553caa6d91fe825dde5a4d2ab81a6ef1af0bffb73bfef2599c541f740a9726",
-      "sha512": "39e7dbe052fceffa6a9ae74c02b4a3994e504e8cb1747ba9ca26995c440587628185c6a432b6ee52e55ff29d15e071da8dc2bf382c3760bb63d580ae05e97227",
-      "size": 9481348,
-      "git_sha": "17ec9e4f30481ad817126bdd72e8042f7cc5d885",
+      "sha256": "9654af9a39e5dd9e82f1aeeb12352ec0cb6cf04e75f9a0ddb2ecb5ad86915686",
+      "sha512": "a8c7d527018811259cd3e9e21c79f20ea9a636fe5b6ed0c4a3792f54e8f1c3dd8b322fcef74054ed3144593bc85d0469dd4a656523ff78d5aafa42da8d938bcd",
+      "size": 9456358,
+      "git_sha": "eb51c59d333bd3abcce97edb6af22a7bcce7adfc",
       "source": "installed:repository",
       "updated": true
     },

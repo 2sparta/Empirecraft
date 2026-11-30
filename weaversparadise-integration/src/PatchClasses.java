@@ -11,6 +11,7 @@ import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.IntInsnNode;
 import org.objectweb.asm.tree.InvokeDynamicInsnNode;
+import org.objectweb.asm.tree.JumpInsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
@@ -27,6 +28,7 @@ public final class PatchClasses {
     private static final String GFX = "net/minecraft/client/gui/GuiGraphics";
     private static final String FONT = "Lnet/minecraft/client/gui/Font;";
     private static final String SCREEN = MOD + "gui/screen/DyemakingScreen";
+    private static final String CLOTH = MOD + "gui/screen/ClothcraftingScreen";
     private static final String OUTPUT = "Lnet/minecraft/world/item/CreativeModeTab$Output;";
     private static final String PROTOCOL = "3";
     private static final String STATION = "weaversparadise.medieval.station";
@@ -148,6 +150,7 @@ public final class PatchClasses {
                 body.add(new InsnNode(ARETURN));
             }));
             patch(jar, out, "gui/screen/DyemakingScreen", PatchClasses::screen);
+            patch(jar, out, "gui/screen/ClothcraftingScreen", PatchClasses::clearIdleSequence);
             patch(jar, out, "compat/jei/DyemakingJEIRecipe", node -> replace(node, "makeDyeRecipes", "()Ljava/util/List;", body -> {
                 body.add(call(PATCH + "MedievalJei", "recipes", "()Ljava/util/List;"));
                 body.add(new InsnNode(ARETURN));
@@ -173,34 +176,33 @@ public final class PatchClasses {
         }
     }
 
-    private static void linenRenderers(ClassNode node) {
-        MethodNode setup = method(node, "clientSetup", "(Lnet/minecraftforge/fml/event/lifecycle/FMLClientSetupEvent;)V");
-        String[][] pairs = {
-            {"SHIRT_COTTON", "shirt_linen"}, {"LONG_SLEEVE_COTTON", "long_sleeve_linen"},
-            {"PANTS_COTTON", "pants_linen"}, {"COTTON_SKIRT", "skirt_linen"},
-        };
-        for (String[] pair : pairs) {
-            FieldInsnNode cotton = null;
-            for (var instruction : setup.instructions) {
-                if (instruction instanceof FieldInsnNode field && field.name.equals(pair[0])) {
-                    cotton = field;
-                    break;
-                }
+    /// Drop the arrows typed during a game that ended early, so the next run starts empty.
+    static void clearIdleSequence(ClassNode node) {
+        MethodNode render = method(node, "m_88315_", "(L" + GFX + ";IIF)V");
+        AbstractInsnNode idle = null;
+        for (AbstractInsnNode insn : render.instructions) {
+            if (insn.getOpcode() == GETSTATIC && ((FieldInsnNode) insn).name.equals("gameStarted")) {
+                idle = insn.getNext();
+                break;
             }
-            if (cotton == null) throw new IllegalStateException("Missing Curios registration for " + pair[0]);
-            AbstractInsnNode next = cotton.getNext();
-            while (!(next instanceof InvokeDynamicInsnNode)) next = next.getNext();
-            InvokeDynamicInsnNode factory = (InvokeDynamicInsnNode) next;
-            MethodInsnNode register = (MethodInsnNode) factory.getNext();
-            if (!register.owner.equals("top/theillusivec4/curios/api/client/CuriosRendererRegistry"))
-                throw new IllegalStateException("Missing Curios register call for " + pair[0]);
-            InsnList linen = new InsnList();
-            linen.add(new LdcInsnNode(pair[1]));
-            linen.add(call(PATCH + "LinenItems", "clothing", "(Ljava/lang/String;)Lnet/minecraft/world/item/Item;"));
-            linen.add(new InvokeDynamicInsnNode(factory.name, factory.desc, factory.bsm, factory.bsmArgs));
-            linen.add(call(register.owner, register.name, register.desc));
-            setup.instructions.insert(register, linen);
         }
+        if (idle == null || idle.getOpcode() != IFEQ) {
+            throw new IllegalStateException("Missing minigame guard in " + render.name);
+        }
+        AbstractInsnNode body = ((JumpInsnNode) idle).label;
+        while (body.getOpcode() == -1) {
+            if (body.getNext() == null) {
+                throw new IllegalStateException("Empty minigame branch in " + render.name);
+            }
+            body = body.getNext();
+        }
+        InsnList reset = new InsnList();
+        for (String field : new String[] {"inputOne", "inputTwo", "inputThree", "inputFour", "inputFive"}) {
+            reset.add(new VarInsnNode(ALOAD, 0));
+            reset.add(new LdcInsnNode(""));
+            reset.add(new FieldInsnNode(PUTFIELD, CLOTH, field, "Ljava/lang/String;"));
+        }
+        render.instructions.insertBefore(body, reset);
     }
 
     private static void screen(ClassNode node) {
