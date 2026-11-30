@@ -17,10 +17,12 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
     @Unique private LayerInventory empirecraft$state(){return ((LayerInventoryAccess)menu).empirecraft$layers();}
     @Inject(remap=false,method="init()V",at=@At("TAIL"))
     private void layout(CallbackInfo ci) {
-        if(!empirecraft$state().expanded())return;
+        if(Wardrobe.present()||!empirecraft$state().expanded())return;
         int before=leftPos;
-        leftPos=Math.max(LayerInventory.WIDTH+2,(width-imageWidth+LayerInventory.WIDTH)/2);
-        for(var child:children())if(child instanceof AbstractWidget widget)widget.setX(widget.getX()+leftPos-before);
+        int centered=(width-imageWidth+LayerInventory.WIDTH)/2;
+        int minimum=LayerInventory.WIDTH+2;
+        leftPos=centered<minimum?minimum:centered;
+        PanelShift.shift(children(),leftPos-before);
     }
     @Inject(remap=false,method="render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",at=@At("HEAD"))
     private void recipeBook(GuiGraphics gui,int x,int y,float partial,CallbackInfo ci) {
@@ -46,7 +48,7 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
     }
     @Inject(remap=false,method="isHovering",at=@At("HEAD"),cancellable=true)
     private void inside(int left,int top,int mouseX,int mouseY,double x,double y,CallbackInfoReturnable<Boolean> cir) {
-        if(empirecraft$state().expanded()&&x>=leftPos-LayerInventory.WIDTH&&x<leftPos&&y>=topPos-14&&y<topPos+82)cir.setReturnValue(false);
+        if(empirecraft$state().expanded()&&x>=leftPos-LayerInventory.WIDTH&&x<leftPos&&y>=topPos-14&&y<topPos+82)cir.setReturnValue(PanelShift.FALSE);
     }
     @Inject(remap=false,method="render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",at=@At("TAIL"))
     private void tooltip(GuiGraphics gui,int x,int y,float partial,CallbackInfo ci) {

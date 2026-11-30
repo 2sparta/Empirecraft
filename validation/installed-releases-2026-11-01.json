@@ -131,8 +131,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "file": "empirecraft-layered-armor-1.0.4.jar",
-      "version": "1.0.4",
+      "file": "empirecraft-layered-armor-1.0.5.jar",
+      "version": "1.0.5",
       "sides": [
         "client",
         "server"
@@ -141,11 +141,11 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "c88216333b8f173c474c22dbf16116d27150c54b50f1a8fb2c205b4909dea747",
-      "sha512": "3e412ba261cb483781b6946650ca9dd12ca8c2d17d8dfacbda4fc320872fc405aca8453839d41532451c0cf27e1b4344f74be5041b6975ec7af178177d1657b3",
-      "size": 41223,
-      "git_sha": "f1369988c2223d1bb1e4e14eb6d5daa87e2646ff",
-      "artifact": "mods/empirecraft-layered-armor-1.0.4.jar"
+      "sha256": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57",
+      "sha512": "ce7f2b84e946add7ef1eb8c8044bf9582bcdd139782585589c55b2b2a98ceeb70c5210766c106a483554fc94a522ce4f907c032edc944f3b93085eba76c6ef9a",
+      "size": 51311,
+      "git_sha": "cd51c30d80c23282320e49484ffb656416675fa7",
+      "artifact": "mods/empirecraft-layered-armor-1.0.5.jar"
     },
     {
       "id": "legendarysurvivaloverhaul",
@@ -478,7 +478,7 @@
       "sha256": "91d39ecf047610faf5c80fe4c989c53d6c498f8cd7d55a18cd6a862a6039113b",
       "sha512": "bcf39762bd01333556438d6b279f4bb5f6cdb2f94ee8741dddbeb6f6c4cb5ec4f0ef0c6a3cb30c63db824e7a1da98cb1164af27ea0f2871947ecc6e2d2b844de",
       "git_sha": "915390374973b23664eee82d5ac10f4ac6c2292a",
-      "pin_reason": "Sample-consuming flintlock and wheellock research; Siegeworks Firearm Lock production chain.",
+      "pin_reason": "Gunsmith table with paid persistent workpieces, timed tool operations and reusable flintlock research; tiered gun recipes and dated names; firearm damage progression and armor specialization. Preserves equipment quality, layered armor compatibility, previous mining fixes and native content guards.",
       "artifact": "mods/empirecraft-forging-1.2.0.jar"
     },
     {
@@ -963,8 +963,8 @@
     "mods/empirecraft-interactions-1.1.0.jar",
     "server/mods/empirecraft-interactions-1.1.0.jar"
   ],
-  "client_jar_count": 135,
-  "server_jar_count": 143,
+  "client_jar_count": 137,
+  "server_jar_count": 145,
   "limitations": [
     "No production server deployment or graphical client login. Existing unrelated lock and ADM rows are preserved."
   ],
@@ -1037,6 +1037,8 @@
     "server/mods/recruits-1.20.1-1.15.2.jar": "strategy-map/native-inputs/recruits-1.20.1-1.15.2.jar",
     "mods/empirecraft-towny-journeymap-1.13.0.jar": "strategy-map/dist/empirecraft-towny-journeymap-1.13.0.jar",
     "server/mods/empirecraft-towny-journeymap-1.13.0.jar": "strategy-map/dist/empirecraft-towny-journeymap-1.13.0.jar",
+    "mods/empirecraft-tfc-integration-1.0.4.jar": "tfc-integration/archive/empirecraft-tfc-integration-1.0.4.jar",
+    "server/mods/empirecraft-tfc-integration-1.0.4.jar": "tfc-integration/archive/empirecraft-tfc-integration-1.0.4.jar",
     "mods/empirecraft-tfc-integration-1.0.5.jar": "disabled-mods/replaced-2026-11-01/mods/empirecraft-tfc-integration-1.0.5.jar",
     "server/mods/empirecraft-tfc-integration-1.0.5.jar": "disabled-mods/replaced-2026-11-01/mods/empirecraft-tfc-integration-1.0.5.jar",
     "server/plugins/empirecraft-feudal-1.20.0.jar": "strategy-map/dist/empirecraft-feudal-1.20.0.jar",
@@ -1057,6 +1059,24 @@
     "mods/recruits-1.20.1-1.15.2-empirecraft.1.jar": "strategy-map/dist/recruits-1.20.1-1.15.2-empirecraft.1.jar",
     "server/mods/recruits-1.20.1-1.15.2-empirecraft.1.jar": "strategy-map/dist/recruits-1.20.1-1.15.2-empirecraft.1.jar",
     "mods/empirecraft-interactions-1.1.0.jar": "disabled-mods/replaced-2026-11-01/mods/empirecraft-interactions-1.1.0.jar",
-    "server/mods/empirecraft-interactions-1.1.0.jar": "disabled-mods/replaced-2026-11-01/mods/empirecraft-interactions-1.1.0.jar"
+    "server/mods/empirecraft-interactions-1.1.0.jar": "disabled-mods/replaced-2026-11-01/mods/empirecraft-interactions-1.1.0.jar",
+    "mods/FarmersDelight-1.20.1-1.2.11a-empirecraft-no-end.1.jar": "disabled-mods/tea-2026-11-15/client/mods/FarmersDelight-1.20.1-1.2.11a-empirecraft-no-end.1.jar",
+    "server/mods/FarmersDelight-1.20.1-1.2.11a-empirecraft-no-end.1.jar": "disabled-mods/tea-2026-11-15/server/mods/FarmersDelight-1.20.1-1.2.11a-empirecraft-no-end.1.jar",
+    "mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.1.jar": "disabled-mods/kitchen-2026-11-16/mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.1.jar",
+    "server/mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.1.jar": "disabled-mods/kitchen-2026-11-16/mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.1.jar",
+    "mods/farmersrespite-1.20.1-2.1.2-empirecraft-recipes.1.jar": "disabled-mods/kitchen-2026-11-16/mods/farmersrespite-1.20.1-2.1.2-empirecraft-recipes.1.jar",
+    "server/mods/farmersrespite-1.20.1-2.1.2-empirecraft-recipes.1.jar": "disabled-mods/kitchen-2026-11-16/mods/farmersrespite-1.20.1-2.1.2-empirecraft-recipes.1.jar",
+    "mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.1.jar": "disabled-mods/kitchen-2026-11-16/mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.1.jar",
+    "server/mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.1.jar": "disabled-mods/kitchen-2026-11-16/mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.1.jar",
+    "mods/handson_delight-forge-1.20.1-1.5.0.jar": "disabled-mods/kitchen-2026-11-16/mods/handson_delight-forge-1.20.1-1.5.0.jar",
+    "server/mods/handson_delight-forge-1.20.1-1.5.0.jar": "disabled-mods/kitchen-2026-11-16/mods/handson_delight-forge-1.20.1-1.5.0.jar",
+    "mods/diegesis-forge-1.20.1-1.0.0-beta.10.jar": "disabled-mods/kitchen-2026-11-16/mods/diegesis-forge-1.20.1-1.0.0-beta.10.jar",
+    "server/mods/diegesis-forge-1.20.1-1.0.0-beta.10.jar": "disabled-mods/kitchen-2026-11-16/mods/diegesis-forge-1.20.1-1.0.0-beta.10.jar",
+    "mods/empirecraft-forging-1.1.4.jar": "forging-balance/dist/native-inputs/empirecraft-forging-1.1.4.jar",
+    "server/mods/empirecraft-forging-1.1.4.jar": "forging-balance/dist/native-inputs/empirecraft-forging-1.1.4.jar",
+    "mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.2.jar": "kitchen-fixes/dist/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.2.jar",
+    "server/mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.2.jar": "kitchen-fixes/dist/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.2.jar",
+    "mods/empirecraft-armory-1.0.0.jar": "armory/dist/empirecraft-armory-1.0.0.jar",
+    "server/mods/empirecraft-armory-1.0.0.jar": "armory/dist/empirecraft-armory-1.0.0.jar"
   }
 }

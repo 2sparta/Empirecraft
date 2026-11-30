@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
 """Prepare the pinned named Minecraft/Forge API without rebuilding or installing Sails."""
-import argparse,hashlib,io,json,os,shutil,subprocess,urllib.request,zipfile
+import argparse,hashlib,io,json,os,re,shutil,subprocess,urllib.request,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent/'sails'
 REPO=ROOT.parent
 VERSION='0.3.2-empirecraft.19'
 
 def run(args):subprocess.run(list(map(str,args)),check=True)
+def newest(jars):
+    def rank(version):
+        parts=[]
+        for segment in re.split(r'[.-]',version):
+            if not segment.isdigit():break
+            parts.append(int(segment))
+        return tuple(parts) or (0,)
+    best={}
+    for item in jars:
+        artifact=item.parent.parent.name
+        if artifact not in best or rank(item.parent.name)>rank(best[artifact].parent.name):best[artifact]=item
+    return sorted(best.values(),key=str)
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def jar(path,entries):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -48,7 +60,7 @@ def main():
     universal=need('forge-1.20.1-47.4.23-universal.jar')
     architectury=need('architectury-9.2.14-forge.jar',mods)
     kotlin=need('kotlinforforge-4.12.0-all*.jar',mods)
-    srgutils=need('srgutils-0.5.4.jar');asm=list((libraries/'org/ow2/asm').rglob('*.jar'))
+    srgutils=max(libraries.rglob('srgutils-*.jar'),key=lambda p:tuple(int(x) for x in p.stem.split('-')[1].split('.')));asm=list((libraries/'org/ow2/asm').rglob('*.jar'))
     if not asm:raise SystemExit('ASM runtime libraries are missing')
     java=Path(os.environ['JAVA_HOME'])/'bin/java' if os.environ.get('JAVA_HOME') else Path(shutil.which('java') or 'java')
     javac=Path(os.environ['JAVA_HOME'])/'bin/javac' if os.environ.get('JAVA_HOME') else shutil.which('javac')
@@ -76,8 +88,14 @@ def main():
     client_named=build/'client-named.jar'
     run([java,'-Xmx2G','-cp',remapper,'dev.architectury.tinyremapper.Main',build/'client-original.jar',client_named,build/'client-named.tiny','official','named','--ignoreConflicts'])
 
-    classpath=[build/'runtime-named.jar',build/'client-named.jar',build/'annotations.jar',kotlin,*sorted(libraries.rglob('*.jar')),*sorted(nested.glob('*.jar'))]
-    (build/'javac.args').write_text('-cp\n'+os.pathsep.join(map(str,classpath)))
+    classpath=[build/'runtime-named.jar',build/'client-named.jar',build/'annotations.jar',kotlin,*newest(libraries.rglob('*.jar')),*sorted(nested.glob('*.jar'))]
+    sanitized=(build/'libs');sanitized.mkdir(exist_ok=True)
+    clean=[]
+    for entry in classpath:
+        if ' ' in str(entry):
+            target=sanitized/entry.name.replace(' ','-');shutil.copyfile(entry,target);entry=target
+        clean.append(entry)
+    (build/'javac.args').write_text('-cp\n'+os.pathsep.join(map(str,clean)))
     print('ARMOR_SDK_READY', build)
 
 if __name__=='__main__':main()

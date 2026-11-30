@@ -1,4 +1,10 @@
 {
   "alexsmobs.sound.subtitle.roadrunner_hurt": "Дорожный бегун скрипит",
-  "block.alexsmobs.platypus_egg": "Утконос Яйцо"
+  "block.alexsmobs.platypus_egg": "Утконос Яйцо",
+  "entity.alexsmobs.seal": "Тюлень",
+  "item.alexsmobs.banner_pattern_australia_0": "Узор флага",
+  "item.alexsmobs.banner_pattern_australia_1": "Узор флага",
+  "item.alexsmobs.banner_pattern_bear": "Узор флага",
+  "item.alexsmobs.banner_pattern_brazil": "Узор флага",
+  "item.alexsmobs.banner_pattern_new_mexico": "Узор флага"
 }

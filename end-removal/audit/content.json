@@ -7668,10 +7668,6 @@
       "minecraft:bamboo_fence_gate",
       "minecraft:cherry_fence_gate",
       {
-        "id": "caupona:walnut_fence_gate",
-        "required": false
-      },
-      {
         "id": "copycats:copycat_fence_gate",
         "required": false
       },
@@ -7919,10 +7915,6 @@
     "blocks:minecraft:fences": [
       "#minecraft:wooden_fences",
       "minecraft:nether_brick_fence",
-      {
-        "id": "caupona:walnut_fence",
-        "required": false
-      },
       {
         "id": "copycats:copycat_fence",
         "required": false
@@ -52837,10 +52829,6 @@
       "#minecraft:banners",
       "#minecraft:pressure_plates",
       {
-        "id": "caupona:walnut_pressure_plate",
-        "required": false
-      },
-      {
         "id": "chipped:acacia_torch",
         "required": false
       },
@@ -52919,34 +52907,6 @@
       "minecraft:deepslate_tile_wall",
       "minecraft:deepslate_brick_wall",
       "minecraft:mud_brick_wall",
-      {
-        "id": "caupona:mixed_bricks_wall",
-        "required": false
-      },
-      {
-        "id": "caupona:opus_incertum_wall",
-        "required": false
-      },
-      {
-        "id": "caupona:opus_latericium_wall",
-        "required": false
-      },
-      {
-        "id": "caupona:opus_reticulatum_wall",
-        "required": false
-      },
-      {
-        "id": "caupona:felsic_tuff_bricks_wall",
-        "required": false
-      },
-      {
-        "id": "caupona:felsic_tuff_wall",
-        "required": false
-      },
-      {
-        "id": "caupona:polished_felsic_tuff_wall",
-        "required": false
-      },
       {
         "id": "chippedexttras:andesite_bricks_wall",
         "required": false

@@ -1,16 +1,16 @@
 {
-  "name": "Окрашивание ткани",
-  "icon": "weaversparadise:dyeing_barrel",
   "category": "weaversparadise:dyemaking",
-  "sortnum": 2,
+  "icon": "weaversparadise:dyeing_barrel",
+  "name": "Окрашивание ткани",
   "pages": [
     {
-      "type": "patchouli:crafting",
-      "recipe": "weaversparadise:misc/dyeing_barrel_recipe"
+      "recipe": "weaversparadise:misc/dyeing_barrel_recipe",
+      "type": "patchouli:crafting"
     },
     {
-      "type": "patchouli:text",
-      "text": "Используй красильную бочку, чтобы нанести краситель на одежду или плащ. Выбери часть изделия и забери готовую вещь."
+      "text": "Используй красильную бочку, чтобы нанести краситель на одежду или плащ. Выбери часть изделия и забери готовую вещь.",
+      "type": "patchouli:text"
     }
-  ]
+  ],
+  "sortnum": 2
 }

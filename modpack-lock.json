@@ -4,7 +4,7 @@
   "forge": "47.4.23",
   "client_jar_count": 137,
   "server_jar_count": 145,
-  "updated_mod_count": 99,
+  "updated_mod_count": 100,
   "mods": [
     {
       "id": "accuratehitboxes",
@@ -686,8 +686,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "file": "empirecraft-layered-armor-1.0.4.jar",
-      "version": "1.0.4",
+      "file": "empirecraft-layered-armor-1.0.5.jar",
+      "version": "1.0.5",
       "sides": [
         "client",
         "server"
@@ -696,10 +696,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "c88216333b8f173c474c22dbf16116d27150c54b50f1a8fb2c205b4909dea747",
-      "sha512": "3e412ba261cb483781b6946650ca9dd12ca8c2d17d8dfacbda4fc320872fc405aca8453839d41532451c0cf27e1b4344f74be5041b6975ec7af178177d1657b3",
-      "size": 41223,
-      "git_sha": "f1369988c2223d1bb1e4e14eb6d5daa87e2646ff"
+      "sha256": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57",
+      "sha512": "ce7f2b84e946add7ef1eb8c8044bf9582bcdd139782585589c55b2b2a98ceeb70c5210766c106a483554fc94a522ce4f907c032edc944f3b93085eba76c6ef9a",
+      "size": 51311,
+      "git_sha": "cd51c30d80c23282320e49484ffb656416675fa7"
     },
     {
       "id": "empirecraft_armory",
@@ -913,7 +913,7 @@
       "sha256": "91d39ecf047610faf5c80fe4c989c53d6c498f8cd7d55a18cd6a862a6039113b",
       "sha512": "bcf39762bd01333556438d6b279f4bb5f6cdb2f94ee8741dddbeb6f6c4cb5ec4f0ef0c6a3cb30c63db824e7a1da98cb1164af27ea0f2871947ecc6e2d2b844de",
       "git_sha": "915390374973b23664eee82d5ac10f4ac6c2292a",
-      "pin_reason": "Sample-consuming flintlock and wheellock research; Siegeworks Firearm Lock production chain."
+      "pin_reason": "Gunsmith table with paid persistent workpieces, timed tool operations and reusable flintlock research; tiered gun recipes and dated names; firearm damage progression and armor specialization. Preserves equipment quality, layered armor compatibility, previous mining fixes and native content guards."
     },
     {
       "id": "empirecraft_guidebook",
@@ -1148,6 +1148,37 @@
       "git_sha": "7c8cd371a75514104fae52daf6996d6949ef6d2e"
     },
     {
+      "id": "empirecraft_town_menus",
+      "source": "local:town-menus",
+      "added": true,
+      "updated": true,
+      "file": "empirecraft-town-menus-1.2.0.jar",
+      "version": "1.2.0",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "47df437ae32b0a5c50e494a5123affdd4cc7f8deb22c3e24909498e2936e7fa0",
+      "sha512": "b1518e369d83b640e74402c95e9a57025ef48b7f316f42a5a4b851d69bfe8e6ba491a72279584f45e695131576f033728947965524a1df9b41f6e7cca1b1f65b",
+      "size": 52096,
+      "git_sha": "42acc84ed573b551bd274a4c9a9853bea2e3a5f0"
+    },
+    {
+      "id": "empirecraft_towny",
+      "file": "empirecraft-towny-forge-0.6.0.jar",
+      "version": "0.6.0",
+      "sides": [
+        "server"
+      ],
+      "sha256": "8fc376a3730dabfe60fd4f2546a9f59ff7c9f80d6247dfc77398fc2b827fcd33",
+      "sha512": "5f13f3f87b886d511565aea4cecf117cf58af54dbc1994eb5709ff147c08e5d1eb15992d02f09ed4bcea2e33dc60f361b4af596e5072b37d042bb4b1c944002d",
+      "size": 3224802,
+      "git_sha": "daa58e32dc7be4ac924e5aa85f413c43296ec403",
+      "source": "local:forge-migration",
+      "added": true,
+      "updated": true
+    },
+    {
       "id": "empirecraft_townymap",
       "file": "empirecraft-towny-journeymap-1.14.1.jar",
       "sides": [
@@ -1356,6 +1387,21 @@
       "sha256": "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54"
     },
     {
+      "id": "floraexpansion",
+      "file": "floraexpansion-0.5-empirecraft.1-forge-mc1.20.1.jar",
+      "version": "0.5-empirecraft.1",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
+      "sha512": "c8eaab4ae88cc93f58bbc1e742b5a47c7e6c5c1f995bd1ceb17927b1c05e2b683dca1fe5b6b90c39150a154cb439859f3a5911ee565883cad4b365077ae8926f",
+      "size": 2685662,
+      "git_sha": "854bd9cc7e8a98cbecbc306613fde671a2dd7d37",
+      "source": "local:flora-integration",
+      "updated": true
+    },
+    {
       "id": "fruitsdelight",
       "file": "fruitsdelight-1.1.3-empirecraft-recipes.1.jar",
       "sides": [
@@ -1371,6 +1417,22 @@
       "size": 1768316,
       "pin_reason": "Native registration exclusions and bronze unification; native-content/ contains pinned inputs and validation.",
       "sha256": "69d4a1bb4b4792400b06375476b8a497af5ecad0dfc81db2012de146c9d133ff"
+    },
+    {
+      "id": "gardentrails",
+      "file": "gardentrails-forge-1.20.1-0.1.14.jar",
+      "version": "0.1.14",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849",
+      "sha512": "3a38fbb2b75b9d85f6d88a3abd8135d8cd4e672362aeb5399746411994ca66ec29c23fe01eae7cf89adffb81bb8cf0ae617ae30a9b347dbc88191a3fb8101341",
+      "size": 855451,
+      "source": "gardentrails",
+      "pin_reason": null,
+      "git_sha": "6c5fdfbdc887286d6733c935fe38e4c2561d9165",
+      "updated": true
     },
     {
       "id": "geckolib",
@@ -2190,26 +2252,6 @@
       "sha256": "8cb08b1ec4a0ab333d88f3ed5cf9e0302316e6a343c651616ed5731f48ba0423"
     },
     {
-      "id": "selling_bin",
-      "file": "selling_bin-1.4.3-FORGE-1.20.1.jar",
-      "version": "1.4.3-FORGE-1.20.1",
-      "sides": [
-        "client",
-        "server"
-      ],
-      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
-      "sha512": "6049adc2654806ed0e58afb8a8959c446a43c8f301b1db2728e12445dadf6feb4d6a1100b355ea33dce7fc1402e5e3231d1d5d8f80505ddf6d25531bd7948f5a",
-      "size": 2013025,
-      "git_sha": "73ecfb7b32e4e5fd56bc1d686fc79ef835c8d1ec",
-      "source": "local:starcatcher-upgrade",
-      "updated": true,
-      "modrinth_project": "niDbB1Li",
-      "modrinth_version": "nwMVjLFa",
-      "upstream_url": "https://cdn.modrinth.com/data/niDbB1Li/versions/nwMVjLFa/selling_bin-1.4.3-FORGE-1.20.1.jar",
-      "upstream_sha512": "9f339d22d5bc7ef21b2c7659fa2f94869736fbc6b7999c8fe78f4d6943eaf00030e5e117f5f8498cb863b0b0eb422e34e788c50a4e60208e59cd8b8d91948f47",
-      "pin_reason": "Official Forge 1.20.1 release, SHA-512 verified; preserves native content exclusions. Sources and reproducible upgrade: starcatcher-upgrade/."
-    },
-    {
       "id": "sereneseasons",
       "file": "SereneSeasons-forge-1.20.1-9.1.0.3.jar",
       "sides": [
@@ -2328,6 +2370,21 @@
       "modrinth_version": "5prntqi9",
       "upstream_url": "https://cdn.modrinth.com/data/h2jXvxNR/versions/5prntqi9/starcatcher-3.3.10-FORGE-1.20.1.jar",
       "upstream_sha512": "431c09508e2888d89b9a5d96452962070ad6cf210a943fda4bbb7db47060f1cf714d795f9b5fc2f4d6f8a58182ae5da6ae4b9357e1d0cd5862b14035e33bab9e"
+    },
+    {
+      "id": "starcatcher_delight",
+      "file": "starcatcher_delight-3.2.1-FORGE-1.20.1.jar",
+      "version": "3.2.1-FORGE-1.20.1",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "fe9d11d5063d514b2dc8a9bdae19326829bdcfcd741704fd0553c0afe94bf8a7",
+      "sha512": "1b93cf338cb680d4a747c38268d78bd752f9add1e94d607cdb0a3644cb64dd62229143386cb0228c8a919453e40707ef0977df06cfc4f08638d3d8073c463d38",
+      "size": 892523,
+      "git_sha": "a8545cc31cfe61ffe94ecc6cc302da77fa5ef2c2",
+      "source": "installed:repository",
+      "updated": true
     },
     {
       "id": "structure_layout_optimizer",
@@ -2594,67 +2651,6 @@
       "size": 5716165,
       "pin_reason": "Native registration exclusions and bronze unification; native-content/ contains pinned inputs and validation.",
       "sha256": "933f30375180c27a70a94aa59757ced14175bb9155a83e92c8151f8db229d442"
-    },
-    {
-      "id": "empirecraft_towny",
-      "file": "empirecraft-towny-forge-0.6.0.jar",
-      "version": "0.6.0",
-      "sides": [
-        "server"
-      ],
-      "sha256": "8fc376a3730dabfe60fd4f2546a9f59ff7c9f80d6247dfc77398fc2b827fcd33",
-      "sha512": "5f13f3f87b886d511565aea4cecf117cf58af54dbc1994eb5709ff147c08e5d1eb15992d02f09ed4bcea2e33dc60f361b4af596e5072b37d042bb4b1c944002d",
-      "size": 3224802,
-      "git_sha": "daa58e32dc7be4ac924e5aa85f413c43296ec403",
-      "source": "local:forge-migration",
-      "added": true,
-      "updated": true
-    },
-    {
-      "id": "empirecraft_town_menus",
-      "source": "local:town-menus",
-      "added": true,
-      "updated": true,
-      "file": "empirecraft-town-menus-1.2.0.jar",
-      "version": "1.2.0",
-      "sides": [
-        "client",
-        "server"
-      ],
-      "sha256": "47df437ae32b0a5c50e494a5123affdd4cc7f8deb22c3e24909498e2936e7fa0",
-      "sha512": "b1518e369d83b640e74402c95e9a57025ef48b7f316f42a5a4b851d69bfe8e6ba491a72279584f45e695131576f033728947965524a1df9b41f6e7cca1b1f65b",
-      "size": 52096,
-      "git_sha": "42acc84ed573b551bd274a4c9a9853bea2e3a5f0"
-    },
-    {
-      "id": "gardentrails",
-      "file": "gardentrails-forge-1.20.1-0.1.14.jar",
-      "version": "0.1.14",
-      "sides": [
-        "client",
-        "server"
-      ],
-      "sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849",
-      "sha512": "3a38fbb2b75b9d85f6d88a3abd8135d8cd4e672362aeb5399746411994ca66ec29c23fe01eae7cf89adffb81bb8cf0ae617ae30a9b347dbc88191a3fb8101341",
-      "size": 855451,
-      "source": "gardentrails",
-      "pin_reason": null,
-      "git_sha": "45dc85102aecbf3b7da5f9c59b586b0f2546b86c"
-    },
-    {
-      "id": "floraexpansion",
-      "file": "floraexpansion-0.5-empirecraft.1-forge-mc1.20.1.jar",
-      "version": "0.5-empirecraft.1",
-      "sides": [
-        "client",
-        "server"
-      ],
-      "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
-      "sha512": "c8eaab4ae88cc93f58bbc1e742b5a47c7e6c5c1f995bd1ceb17927b1c05e2b683dca1fe5b6b90c39150a154cb439859f3a5911ee565883cad4b365077ae8926f",
-      "size": 2685662,
-      "git_sha": "854bd9cc7e8a98cbecbc306613fde671a2dd7d37",
-      "source": "local:flora-integration",
-      "updated": true
     }
   ],
   "excluded": [

@@ -535,12 +535,6 @@
       "filePresent": true
     },
     {
-      "id": "selling_bin",
-      "version": "1.4.3-FORGE-1.20.1",
-      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
-      "filePresent": true
-    },
-    {
       "id": "sereneseasons",
       "version": "9.1.0.3",
       "sha256": "57c99eb15acce34bc768279faa3f1d5fbb29715fa507a7bd50944dc1b0d9e315",
@@ -758,8 +752,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "version": "1.0.4",
-      "sha256": "c88216333b8f173c474c22dbf16116d27150c54b50f1a8fb2c205b4909dea747",
+      "version": "1.0.5",
+      "sha256": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57",
       "filePresent": true
     },
     {
@@ -977,6 +971,18 @@
       "version": "0.5-empirecraft.1",
       "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
       "filePresent": true
+    },
+    {
+      "id": "gardentrails",
+      "version": "0.1.14",
+      "sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849",
+      "filePresent": true
+    },
+    {
+      "id": "starcatcher_delight",
+      "version": "3.2.1-FORGE-1.20.1",
+      "sha256": "fe9d11d5063d514b2dc8a9bdae19326829bdcfcd741704fd0553c0afe94bf8a7",
+      "filePresent": true
     }
   ],
   "resourcePackIds": [
@@ -1010,6 +1016,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1795967074301,
-  "integrityHash": "cf099f8c8ab8d5ebcb6b51c18dccfceae68f6e4a0cce9eebfed711000e3a1f4e"
+  "lastUpdated": 1796056244381,
+  "integrityHash": "3b8579478dc53013d546a106c89090f15ffcb8d6a9aff05cf08e7449f33477d8"
 }

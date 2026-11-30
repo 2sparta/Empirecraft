@@ -1,5 +1,5 @@
 {
-  "english_keys": 50244,
+  "english_keys": 51090,
   "limitations": [
     "Machine translation drafts were used for missing prose; manual review focuses on gameplay terms and formatting.",
     "Original proper names, identifiers, abbreviations and credits can remain in Latin script.",
@@ -532,15 +532,15 @@
       }
     },
     {
-      "english_keys": 6,
+      "english_keys": 8,
       "namespace": "empirecraft_armor",
       "ru_ru": {
-        "covered": 6,
+        "covered": 8,
         "missing": 0,
         "overlay_keys": 0
       },
       "uk_ua": {
-        "covered": 6,
+        "covered": 8,
         "missing": 0,
         "overlay_keys": 0
       }
@@ -854,6 +854,20 @@
       }
     },
     {
+      "english_keys": 393,
+      "namespace": "floraexpansion",
+      "ru_ru": {
+        "covered": 393,
+        "missing": 0,
+        "overlay_keys": 374
+      },
+      "uk_ua": {
+        "covered": 393,
+        "missing": 0,
+        "overlay_keys": 374
+      }
+    },
+    {
       "english_keys": 12,
       "namespace": "flywheel",
       "ru_ru": {
@@ -896,6 +910,20 @@
       }
     },
     {
+      "english_keys": 182,
+      "namespace": "gardentrails",
+      "ru_ru": {
+        "covered": 182,
+        "missing": 0,
+        "overlay_keys": 182
+      },
+      "uk_ua": {
+        "covered": 182,
+        "missing": 0,
+        "overlay_keys": 182
+      }
+    },
+    {
       "english_keys": 31,
       "namespace": "geckolib",
       "ru_ru": {
@@ -934,7 +962,7 @@
       "uk_ua": {
         "covered": 83,
         "missing": 0,
-        "overlay_keys": 8
+        "overlay_keys": 9
       }
     },
     {
@@ -1666,6 +1694,20 @@
       }
     },
     {
+      "english_keys": 192,
+      "namespace": "starcatcher_delight",
+      "ru_ru": {
+        "covered": 192,
+        "missing": 0,
+        "overlay_keys": 192
+      },
+      "uk_ua": {
+        "covered": 192,
+        "missing": 0,
+        "overlay_keys": 0
+      }
+    },
+    {
       "english_keys": 2,
       "namespace": "structure_layout_optimizer",
       "ru_ru": {
@@ -1904,15 +1946,15 @@
       }
     },
     {
-      "english_keys": 358,
+      "english_keys": 435,
       "namespace": "weaversparadise",
       "ru_ru": {
-        "covered": 358,
+        "covered": 435,
         "missing": 0,
         "overlay_keys": 0
       },
       "uk_ua": {
-        "covered": 358,
+        "covered": 435,
         "missing": 0,
         "overlay_keys": 0
       }
@@ -1932,11 +1974,11 @@
       }
     }
   ],
-  "namespaces_with_english": 137,
+  "namespaces_with_english": 140,
   "overlay_keys": {
-    "ru_ru": 23784,
-    "uk_ua": 32070
+    "ru_ru": 24532,
+    "uk_ua": 32627
   },
   "pack_format": 15,
-  "unique_jars_including_nested": 251
+  "unique_jars_including_nested": 252
 }

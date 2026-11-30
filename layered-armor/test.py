@@ -33,7 +33,17 @@ def main():
                 if name.endswith('.jar'):
                     (nested/Path(name).name).write_bytes(archive.read(name))
     jars=sorted(set((repo/'server').rglob('*.jar'))|set((build.SDK/'nested').glob('*.jar'))|set((repo/'tfc-integration/build/nested').glob('*.jar'))|set(nested.glob('*.jar')))
-    jars.sort(key=lambda p:(0 if '/org/ow2/asm/' in str(p) and '/9.7/' in str(p) else 1 if 'mixinextras' in p.name.lower() and ('0.4' in p.name or '0.5' in p.name) else 2 if p.name=='forge-1.20.1-47.4.23-server.jar' else 3,str(p)))
+    def order(path):
+        text=str(path)
+        if '/org/ow2/asm/' in text:
+            parts=text.split('/org/ow2/asm/')[1].split('/')
+            try: version=tuple(int(x) for x in parts[2].split('.'))
+            except (IndexError,ValueError): version=(0,)
+            return (0,tuple(-v for v in version),text)
+        if 'mixinextras' in path.name.lower() and ('0.4' in path.name or '0.5' in path.name): return (1,(),text)
+        if path.name=='forge-1.20.1-47.4.23-server.jar': return (2,(),text)
+        return (3,(),text)
+    jars.sort(key=order)
     cp=os.pathsep.join(map(str,[root/'dist'/build.NAME,build.SDK/'client-named.jar',*jars]))
     harness=repo/'seasonal-leaves/tests/guardtest'
     run([javac,'--release','17','-proc:none','-cp',cp,'-d',folder,harness/'OfflineMixinService.java',harness/'OfflineProperties.java',root/'tests/guardtest/ArmorMixinTest.java'],build.BUILD/'mixin-compile.log')

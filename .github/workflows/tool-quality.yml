@@ -18,6 +18,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /forging-balance/
+            /medieval-create/update_adm.py
             /native-content/
             /modpack-lock.json
             /seasonal-calendar/installed-mods.json

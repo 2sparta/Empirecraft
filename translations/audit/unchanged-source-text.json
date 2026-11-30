@@ -28,6 +28,9 @@
   "axiomata/ru_ru": {
     "itemGroup.axiomata": "Axiomata"
   },
+  "axiomata/uk_ua": {
+    "tooltip.axiomata.blueprint.author": "Drawn by %s"
+  },
   "betsyross/ru_ru": {
     "itemGroup.betsyross": "Betsy Ross"
   },
@@ -219,6 +222,25 @@
   "farmersrespite/uk_ua": {
     "farmersrespite.itemGroup.main": "Farmer's Respite"
   },
+  "floraexpansion/ru_ru": {
+    "floraexpansion.configuration.server.woodenBuckets.lavaMinTicks": "Lava Min Ticks"
+  },
+  "floraexpansion/uk_ua": {
+    "block.floraexpansion.cactus_fence": "Cactus Fence",
+    "block.floraexpansion.cactus_mosaic_slab": "Cactus Mosaic Slab",
+    "block.floraexpansion.cactus_planks": "Cactus Planks",
+    "block.floraexpansion.cactus_slab": "Cactus Slab",
+    "block.floraexpansion.cactus_spine": "Cactus Spine",
+    "entity.floraexpansion.spruce_cone": "Spruce Cone",
+    "floraexpansion.configuration.client.particles.flax": "Flax",
+    "item.floraexpansion.cactus_fence": "Cactus Fence",
+    "item.floraexpansion.cactus_juice": "Cactus Juice",
+    "item.floraexpansion.cactus_mosaic_slab": "Cactus Mosaic Slab",
+    "item.floraexpansion.cactus_planks": "Cactus Planks",
+    "item.floraexpansion.cactus_slab": "Cactus Slab",
+    "item.floraexpansion.cactus_spine": "Cactus Spine",
+    "item.floraexpansion.flax_bale": "Flax Bale"
+  },
   "fruitsdelight/ru_ru": {
     "itemGroup.fruitsdelight.fruits_delight": "Fruits Delight"
   },
@@ -228,11 +250,22 @@
   "galena_hats/uk_ua": {
     "galena_hats.hat_type.mehvahdjukaar": "MehVahdJukaar"
   },
+  "gardentrails/uk_ua": {
+    "block.gardentrails.cypress": "Cypress",
+    "block.gardentrails.sake_vat": "Sake Vat",
+    "item.gardentrails.sake": "Sake"
+  },
   "genshinstrument/ru_ru": {
     "genshinstrument.label.genshin_notation.djem_djem_drum.b": "B"
   },
   "genshinstrument/uk_ua": {
     "genshinstrument.label.genshin_notation.djem_djem_drum.b": "B"
+  },
+  "hamzabus_ottoman_mod/ru_ru": {
+    "painting.hamzabus_ottoman_mod.ottoman_empire_map.author": "HamzaBU"
+  },
+  "hamzabus_ottoman_mod/uk_ua": {
+    "painting.hamzabus_ottoman_mod.ottoman_empire_map.author": "HamzaBU"
   },
   "handcrafted/ru_ru": {
     "itemGroup.handcrafted.main": "Handcrafted",
@@ -762,6 +795,12 @@
     "stat.starcatcher.trash_caught": "Starcatcher - Trash Caught",
     "tag.starcatcher.starcaught_fishable": "Starcaught Fishable"
   },
+  "starcatcher_delight/ru_ru": {
+    "tooltip.starcatcher.epic": "Epic"
+  },
+  "starcatcher_delight/uk_ua": {
+    "itemGroup.starcatcher_delight.starcatcher_delight": "Starcatcher's Delight"
+  },
   "supplementaries/ru_ru": {
     "commands.supplementaries.registry.element": "%s : %s",
     "commands.supplementaries.registry.registry_key": "%s",
@@ -880,7 +919,8 @@
   "weaversparadise/ru_ru": {
     "block.weaversparadise.blahaj": "Blåhaj",
     "key.categories.weaversparadise": "Weavers Paradise",
-    "vortylib.tab.blahaj": "Blåhaj"
+    "vortylib.tab.blahaj": "Blåhaj",
+    "weaversparadise.medieval.solid_pigments": "9 × %s"
   },
   "weaversparadise/uk_ua": {
     "block.weaversparadise.blahaj": "Blåhaj",
@@ -888,6 +928,7 @@
     "vortylib.tab.blahaj": "Blåhaj",
     "vortylib.tab.flags": "Flags",
     "vortylib.tab.pigments": "Pigments",
-    "vortylib.tab.stencils": "Stencils"
+    "vortylib.tab.stencils": "Stencils",
+    "weaversparadise.medieval.solid_pigments": "9 × %s"
   }
 }

@@ -360,10 +360,10 @@
     "sha": "96b0422472c53a6de648f408e35a81e38087a7b7"
   },
   {
-    "name": "empirecraft-forging-1.1.5.jar",
-    "path": "server/mods/empirecraft-forging-1.1.5.jar",
-    "size": 94214,
-    "sha": "37569835c0ca5eff0936b896b91e532b0597765d"
+    "name": "empirecraft-forging-1.2.0.jar",
+    "sha": "915390374973b23664eee82d5ac10f4ac6c2292a",
+    "size": 73846,
+    "path": "server/mods/empirecraft-forging-1.2.0.jar"
   },
   {
     "name": "empirecraft-handbook-1.0.5.jar",
@@ -378,10 +378,10 @@
     "sha": "1bbf58c87c7c4a44c99d0af846a0de3d4f4b5a4c"
   },
   {
-    "name": "empirecraft-layered-armor-1.0.4.jar",
-    "path": "server/mods/empirecraft-layered-armor-1.0.4.jar",
-    "size": 41223,
-    "sha": "f1369988c2223d1bb1e4e14eb6d5daa87e2646ff"
+    "name": "empirecraft-layered-armor-1.0.5.jar",
+    "path": "server/mods/empirecraft-layered-armor-1.0.5.jar",
+    "size": 51311,
+    "sha": "cd51c30d80c23282320e49484ffb656416675fa7"
   },
   {
     "name": "empirecraft-locks-compat-1.0.0.jar",

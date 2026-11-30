@@ -7,6 +7,7 @@ import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -34,6 +35,18 @@ public final class LayerData {
             if(!item.isEmpty()&&slot(item)==slot(outer)&&pieces.size()<2)pieces.add(plain(item));
         }
         pieces.add(plain(outer));return pieces;
+    }
+    public static void releaseInner(Player player) {
+        for(EquipmentSlot slot:SLOTS) {
+            var worn=player.getItemBySlot(slot);if(!layered(worn))continue;
+            var all=pieces(worn);player.setItemSlot(slot,all.remove(all.size()-1));
+            for(var inner:all)if(!net.minecraft.world.item.enchantment.EnchantmentHelper.hasVanishingCurse(inner))player.drop(inner,true,false);
+        }
+    }
+    public static List<ItemStack> everyPiece(Iterable<ItemStack> equipment) {
+        var all=new ArrayList<ItemStack>();
+        for(ItemStack item:equipment)all.addAll(pieces(item));
+        return all;
     }
     public static ItemStack wrap(List<ItemStack> pieces) {
         if(pieces.isEmpty())return ItemStack.EMPTY;
