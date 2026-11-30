@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
 """Prepare the pinned named Minecraft/Forge API without rebuilding or installing Sails."""
-import argparse,hashlib,io,json,os,shutil,subprocess,urllib.request,zipfile
+import argparse,hashlib,io,json,os,re,shutil,subprocess,urllib.request,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent/'sails'
 REPO=ROOT.parent
 VERSION='0.3.2-empirecraft.19'
 
 def run(args):subprocess.run(list(map(str,args)),check=True)
+def newest(jars):
+    def rank(version):
+        parts=[]
+        for segment in re.split(r'[.-]',version):
+            if not segment.isdigit():break
+            parts.append(int(segment))
+        return tuple(parts) or (0,)
+    best={}
+    for item in jars:
+        artifact=item.parent.parent.name
+        if artifact not in best or rank(item.parent.name)>rank(best[artifact].parent.name):best[artifact]=item
+    return sorted(best.values(),key=str)
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def jar(path,entries):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -76,7 +88,7 @@ def main():
     client_named=build/'client-named.jar'
     run([java,'-Xmx2G','-cp',remapper,'dev.architectury.tinyremapper.Main',build/'client-original.jar',client_named,build/'client-named.tiny','official','named','--ignoreConflicts'])
 
-    classpath=[build/'runtime-named.jar',build/'client-named.jar',build/'annotations.jar',kotlin,*sorted(libraries.rglob('*.jar')),*sorted(nested.glob('*.jar'))]
+    classpath=[build/'runtime-named.jar',build/'client-named.jar',build/'annotations.jar',kotlin,*newest(libraries.rglob('*.jar')),*sorted(nested.glob('*.jar'))]
     sanitized=(build/'libs');sanitized.mkdir(exist_ok=True)
     clean=[]
     for entry in classpath:
