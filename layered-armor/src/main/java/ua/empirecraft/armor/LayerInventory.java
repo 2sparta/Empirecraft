@@ -1,7 +1,6 @@
 package ua.empirecraft.armor;
 
 import java.util.*;
-import java.util.function.Consumer;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
@@ -13,15 +12,14 @@ public final class LayerInventory {
     public static final int FIRST=46,COUNT=12,WIDTH=66;
     private final Player player;
     private final AbstractContainerMenu menu;
-    private final Consumer<Slot> adder;
     private final List<Slot> own=new ArrayList<>(COUNT);
     private int first=FIRST;
     private boolean syncing,expanded;
     private final SimpleContainer views=new SimpleContainer(COUNT) {
         @Override public void setChanged(){super.setChanged();if(!syncing&&player!=null&&!player.level().isClientSide)store();}
     };
-    public LayerInventory(Player player,AbstractContainerMenu menu,Consumer<Slot> add) {
-        this.player=player;this.menu=menu;this.adder=add;
+    public LayerInventory(Player player,AbstractContainerMenu menu) {
+        this.player=player;this.menu=menu;
         if(menu.slots.size()!=FIRST)throw new IllegalStateException("Unexpected player slot layout: "+menu.slots.size());
         int originX=Wardrobe.present()?WARDROBE_X:-58,originY=Wardrobe.present()?WARDROBE_Y:8;
         for(int rank=0;rank<3;rank++)for(int row=0;row<4;row++) {
@@ -37,7 +35,7 @@ public final class LayerInventory {
         attach();
         refresh();
     }
-    private void attach(){for(Slot slot:own)adder.accept(slot);first=menu.slots.indexOf(own.get(0));}
+    private void attach(){if(menu instanceof AddSlotAccess access)for(Slot slot:own)access.empirecraft$addSlot(slot);first=menu.slots.indexOf(own.get(0));}
     /** The wardrobe menu rebuilds its own slots on every scroll; put the armor views back at the end. */
     public LayerInventory ensureAttached(){if(!own.isEmpty()&&!menu.slots.contains(own.get(0))){attach();refresh();}return this;}
     /** Screen-space layout is fixed at construction; the wardrobe coordinates are shared with the panel. */

@@ -696,10 +696,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "8582a1a9cf3e50b8267c0acf776bd9c5b1af5b3f74471251e41f7c28225052e3",
-      "sha512": "cbbf3f183ee56ac0fd0b240e752fea03d9175e6a9dbb9fe1c6effb0687e0919dc43899ea22704ddcecd1b49f399204f68b9c6c4ba392305e8f97187623225ba6",
-      "size": 50652,
-      "git_sha": "8335246c73eba3b408fcf28817eb805620d4e042"
+      "sha256": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57",
+      "sha512": "ce7f2b84e946add7ef1eb8c8044bf9582bcdd139782585589c55b2b2a98ceeb70c5210766c106a483554fc94a522ce4f907c032edc944f3b93085eba76c6ef9a",
+      "size": 51311,
+      "git_sha": "cd51c30d80c23282320e49484ffb656416675fa7"
     },
     {
       "id": "empirecraft_armory",

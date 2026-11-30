@@ -10785,13 +10785,14 @@
     "ua/empirecraft/interactions/TableAccess.class": "2561f16a9dedc9eed2c565011431669471295ec28001a3e9a78469bdea07b4f5"
   },
   "empirecraft-layered-armor-1.0.5.jar": {
+    "ua/empirecraft/armor/AddSlotAccess.class": "2de1967fd04fd6e263d7fac0ea40bdf034bda0ef472692948f6ab9f66f2e7344",
     "ua/empirecraft/armor/ArmorUse.class": "bc111dfb048cb0404cb2829354fa7b92f9d2fe04af3f56e8c7fceca5383a09e5",
-    "ua/empirecraft/armor/ArmorWear.class": "8ce5a45b402c6b98f63f25c615064e2be3b3c67a3919a53cdbd9b0f947a8c5b5",
+    "ua/empirecraft/armor/ArmorWear.class": "4076acb76db43588d40e06e4582f9e709d62d8565647ee88fc4902c8da1b1d3d",
     "ua/empirecraft/armor/InventoryClicks.class": "b5ee4e376282fd666f83564a6cc53abcbcf6a18b47b13b2cba1f02f702196304",
-    "ua/empirecraft/armor/LayerData.class": "be52569aaff796463d4efa085a6e80e16fb4de6eeaf9cdcf6be965227ac71939",
-    "ua/empirecraft/armor/LayerInventory$1.class": "a9055cf9596f8a9e6b8b9589b994f5f32c453dda67550d0fb2560d39d940268d",
-    "ua/empirecraft/armor/LayerInventory$2.class": "9ce06e3c6968ccd47dfdc517850aab0f8573c70e5da14c52ae06c0894cb2451c",
-    "ua/empirecraft/armor/LayerInventory.class": "370ff3e660d69044bb334ced430b1862e662ed597e011e3ed63a54528f65b297",
+    "ua/empirecraft/armor/LayerData.class": "fb9de519cbf55d5dfbd86ae21a62e08e63ccc0c8fbccdae1e336ef963ba838e4",
+    "ua/empirecraft/armor/LayerInventory$1.class": "399b171a882aba0a7812b1028b614763f3433eeca7d1869bdc1c47cf813380ee",
+    "ua/empirecraft/armor/LayerInventory$2.class": "c4050c5e704fefbfb0cda37ec8be9d22cb637347344cebd273c0e8338a5559ab",
+    "ua/empirecraft/armor/LayerInventory.class": "18a13e3ce671a5d3e3fa86a93929c48c176d2ca2e92bc49d308983be6ecf4b2e",
     "ua/empirecraft/armor/LayerInventoryAccess.class": "ba7cd9967bcdd3bf9701ec69c530532994a34d55f2f78e33759d356e590a461b",
     "ua/empirecraft/armor/LayerMenu$1.class": "b530cac8dea8e5dd9e377d3fe92e20388d2199276b73c4508ebb49898a4bc839",
     "ua/empirecraft/armor/LayerMenu$2.class": "e1d2177915a44ef9022da89013abb9e9e93ea04b3eefd36c398b4d108ae673d4",
@@ -10805,14 +10806,15 @@
     "ua/empirecraft/armor/client/LayerClient$Registration.class": "4d62937a4b454be9ad04f673d09822f2345535a567aa5dd8639f58f6e263c02b",
     "ua/empirecraft/armor/client/LayerClient.class": "cc51cd1d26721b364a8ad58c94c408684d5c7a46bf7ecd5bb94d8e1f1bbd88ca",
     "ua/empirecraft/armor/client/LayerScreen.class": "cf203944cedfb2e995d9af4a457db957e04e1904164014ee4212eb8118124e11",
+    "ua/empirecraft/armor/client/PanelShift.class": "85238fd84c45b6f42393e6adfc04deafdc92c71392f548282bb69a3ebce176e8",
     "ua/empirecraft/armor/client/WardrobePanel.class": "51dd523d585f73e80d49987a7b5eacec6c79364c17ccd87536b5eaed7212acc2",
-    "ua/empirecraft/armor/mixin/ArmorDeathMixin.class": "362c4c39b05a24c3774c9f5d99ca35e545d917692e1ff0880adedae4b9c17aaf",
-    "ua/empirecraft/armor/mixin/ArmorWearMixin.class": "6a0ca631e635229ada121fdfcdcdc5753018a795f9a9a8ce2c4fc263242bb1a0",
+    "ua/empirecraft/armor/mixin/ArmorDeathMixin.class": "ede95bcd3a234e0130280aadc2f97d1f61a5ac0eae6cfa9eaaa061a2d086e84a",
+    "ua/empirecraft/armor/mixin/ArmorWearMixin.class": "3bcd5e999d14b306198fb5a7aa57fdb643f1ea605781fa9e06434a6c709214bc",
     "ua/empirecraft/armor/mixin/CurioMenuMixin.class": "f49fe9f10bb3b2e62b9f7da7a0d48d8448a98a904950f6ecd66f0612d0874217",
     "ua/empirecraft/armor/mixin/InventoryClickMixin.class": "4b0e1f3bc97296bd8eaf4840763310002de4e1b449df79629bea1852ad42bfad",
-    "ua/empirecraft/armor/mixin/InventoryMenuMixin.class": "7ba5daaabb5fef2e66cb43368864f6ec05804fc686556e2be83798c9ff7ab098",
-    "ua/empirecraft/armor/mixin/ProtectionMixin.class": "1a9766bc9f4626bc7d9502c77fd3838233a43d8fe873a1bfd8b8210a8ac2625e",
+    "ua/empirecraft/armor/mixin/InventoryMenuMixin.class": "70fc472f2916600db10c16fd539d5bff0cc941bc72555692b46178863b70bb66",
+    "ua/empirecraft/armor/mixin/ProtectionMixin.class": "57dc3d50d026f12fa56b9425aac7f925b397e85f64d692982ce408b8df498ef7",
     "ua/empirecraft/armor/mixin/client/CurioButtonMixin.class": "ece5d4dd0f9eb6feb05e6d8f2dc9088798ce898f05462d3e8c10b064dc4724c3",
-    "ua/empirecraft/armor/mixin/client/InventoryPanelMixin.class": "0e53472533906ef36ddbe0a19e4af741abcd552d4750cf82a3ea13c168e09202"
+    "ua/empirecraft/armor/mixin/client/InventoryPanelMixin.class": "4cda00b47c82badf9346d41bf7254818451f2ba60334708b6340f4eb8232b781"
   }
 }
