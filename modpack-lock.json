@@ -2252,6 +2252,26 @@
       "sha256": "8cb08b1ec4a0ab333d88f3ed5cf9e0302316e6a343c651616ed5731f48ba0423"
     },
     {
+      "id": "selling_bin",
+      "file": "selling_bin-1.4.3-FORGE-1.20.1.jar",
+      "version": "1.4.3-FORGE-1.20.1",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
+      "sha512": "6049adc2654806ed0e58afb8a8959c446a43c8f301b1db2728e12445dadf6feb4d6a1100b355ea33dce7fc1402e5e3231d1d5d8f80505ddf6d25531bd7948f5a",
+      "size": 2013025,
+      "git_sha": "73ecfb7b32e4e5fd56bc1d686fc79ef835c8d1ec",
+      "source": "local:starcatcher-upgrade",
+      "updated": true,
+      "modrinth_project": "niDbB1Li",
+      "modrinth_version": "nwMVjLFa",
+      "upstream_url": "https://cdn.modrinth.com/data/niDbB1Li/versions/nwMVjLFa/selling_bin-1.4.3-FORGE-1.20.1.jar",
+      "upstream_sha512": "9f339d22d5bc7ef21b2c7659fa2f94869736fbc6b7999c8fe78f4d6943eaf00030e5e117f5f8498cb863b0b0eb422e34e788c50a4e60208e59cd8b8d91948f47",
+      "pin_reason": "Official Forge 1.20.1 release, SHA-512 verified; preserves native content exclusions. Sources and reproducible upgrade: starcatcher-upgrade/."
+    },
+    {
       "id": "sereneseasons",
       "file": "SereneSeasons-forge-1.20.1-9.1.0.3.jar",
       "sides": [
@@ -2651,26 +2671,6 @@
       "size": 5716165,
       "pin_reason": "Native registration exclusions and bronze unification; native-content/ contains pinned inputs and validation.",
       "sha256": "933f30375180c27a70a94aa59757ced14175bb9155a83e92c8151f8db229d442"
-    },
-    {
-      "id": "selling_bin",
-      "file": "selling_bin-1.4.3-FORGE-1.20.1.jar",
-      "version": "1.4.3-FORGE-1.20.1",
-      "sides": [
-        "client",
-        "server"
-      ],
-      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
-      "sha512": "6049adc2654806ed0e58afb8a8959c446a43c8f301b1db2728e12445dadf6feb4d6a1100b355ea33dce7fc1402e5e3231d1d5d8f80505ddf6d25531bd7948f5a",
-      "size": 2013025,
-      "git_sha": "73ecfb7b32e4e5fd56bc1d686fc79ef835c8d1ec",
-      "source": "local:starcatcher-upgrade",
-      "updated": true,
-      "modrinth_project": "niDbB1Li",
-      "modrinth_version": "nwMVjLFa",
-      "upstream_url": "https://cdn.modrinth.com/data/niDbB1Li/versions/nwMVjLFa/selling_bin-1.4.3-FORGE-1.20.1.jar",
-      "upstream_sha512": "9f339d22d5bc7ef21b2c7659fa2f94869736fbc6b7999c8fe78f4d6943eaf00030e5e117f5f8498cb863b0b0eb422e34e788c50a4e60208e59cd8b8d91948f47",
-      "pin_reason": "Official Forge 1.20.1 release, SHA-512 verified; preserves native content exclusions. Sources and reproducible upgrade: starcatcher-upgrade/."
     }
   ],
   "excluded": [
