@@ -163,7 +163,7 @@ def data_patch(entries):
     config["mixins"] = ["SaltSpikeCauldronMixin", "BrineCauldronMixin", "SaltDepositFallingMixin"]
     entries["floraexpansion.mixins.json"] = encoded(config)
     entries["empirecraft.flora.mixins.json"] = encoded({
-        "required": True, "minVersion": "0.8", "package": "ua.empirecraft.flora",
+        "required": True, "minVersion": "0.8", "package": "ua.empirecraft.flora.mixin",
         "compatibilityLevel": "JAVA_17", "mixins": ["SeasonalLitter"],
     })
     manifest = "META-INF/MANIFEST.MF"

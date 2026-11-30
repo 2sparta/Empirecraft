@@ -20,6 +20,7 @@ jobs:
             /weaversparadise-integration/
             /ship-cannons/release.py
             /translations/pack/assets/weaversparadise/
+            /tfc-integration/src/main/resources/data/empirecraft_tfc/recipes/crafting/
             /server/libraries/
             /mods/weaversparadise-*.jar*
             /mods/TerraFirmaCraft-*.jar
@@ -43,6 +44,7 @@ jobs:
           curl -fsSL --retry 3 'https://mediafilez.forgecdn.net/files/9438/476/floraexpansion-0.5-forge-mc1.20.1.jar' -o "$RUNNER_TEMP/flora.jar"
           python3 flora-integration/install.py "$RUNNER_TEMP/flora.jar" --jdk "$JAVA_HOME"
           python3 weaversparadise-integration/test.py
+          python3 flora-integration/test.py
       - name: Commit the verified installable release
         run: |
           git config user.name 'github-actions[bot]'

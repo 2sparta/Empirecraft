@@ -1,4 +1,6 @@
-package ua.empirecraft.flora;
+package ua.empirecraft.flora.mixin;
+
+import ua.empirecraft.flora.PackRules;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

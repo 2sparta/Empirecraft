@@ -38,14 +38,14 @@ def main():
         patterns = ("weaversparadise-*-empirecraft.3.jar", "curios-forge-*.jar", "vortylib-forge-*.jar",
                     "Patchouli-*-FORGE.jar", "gardentrails-forge-*.jar")
         if args.with_flora:
-            patterns += ("floraexpansion-*.jar",
-                         "empirecraft-seasonal-leaves-*.jar", "empirecraft-calendar-*.jar",
-                         "SereneSeasons-*.jar", "GlitchCore-*.jar",
-                         "moonlight-*.jar", "supplementaries-*.jar")
+            patterns += ("floraexpansion-*.jar",)
             tfc = args.tfc_jar.resolve() if args.tfc_jar else next((REPO / "server/mods").glob("TerraFirmaCraft-Forge-*.jar"))
             (mods / tfc.name).symlink_to(tfc)
             if not args.tfc_jar:
                 patterns += (
+                    "empirecraft-seasonal-leaves-*.jar", "empirecraft-calendar-*.jar",
+                    "moonlight-*.jar", "supplementaries-*.jar", "empirecraft-no-end-*.jar",
+                    "SereneSeasons-*.jar", "GlitchCore-*.jar",
                     "empirecraft-tfc-integration-*.jar", "naturalist-*.jar", "geckolib-*.jar",
                     "tfc_muskets-*.jar", "*Epic*Knight*.jar", "legendarysurvivaloverhaul-*.jar",
                     "empirecraft-equine-*.jar", "DragNs_*.jar", "create-1*.jar",
@@ -84,7 +84,7 @@ def main():
         errors = [line for line in output.splitlines()
                   if "ERROR" in line and any(name in line for name in ("floraexpansion", "linen", "SeasonalLitter"))]
         if errors:
-            raise SystemExit("\n".join(errors))
+            raise SystemExit(output[-30000:])
         marker = next((line for line in output.splitlines() if line.startswith("WEAVERS_PROBE_PASS")), None)
         if result.returncode or not marker:
             raise SystemExit("\n".join(output.splitlines()[-70:]))
