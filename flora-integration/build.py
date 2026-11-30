@@ -11,9 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
-VERSION = "0.5-empirecraft.1"
+VERSION = "0.5-empirecraft.2"
 NAME = f"floraexpansion-{VERSION}-forge-mc1.20.1.jar"
 INPUT_SHA = "ad18ee4c3f99da77483aea0806a7781752a0b3e773ed72104b7ee90d68c24781"
+PREVIOUS_SHA = "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c"
 DATA = "data/floraexpansion/"
 RECIPE_DIR = DATA + "recipes/"
 RETAIN_RECIPES = {
@@ -196,40 +197,57 @@ def data_patch(entries):
         entries[f"assets/floraexpansion/lang/{locale}.json"] = encoded(lang)
 
 
-def compile_classes(entries, upstream, jdk):
-    libraries = REPO / "server/libraries"
+def compile_classes(entries, upstream, jdk, libraries, jam_only=False):
     asm = os.pathsep.join(str(next(libraries.glob(f"org/ow2/asm/{n}/9.9.1/*.jar"))) for n in ("asm", "asm-tree"))
-    tfc = next((REPO / "mods").glob("TerraFirmaCraft-Forge-*.jar"))
-    jars = [next(libraries.glob(pattern)) for pattern in (
-        "net/minecraftforge/forge/*/*-server.jar", "net/minecraft/server/*/*-srg.jar",
-        "net/minecraftforge/forge/*/*-universal.jar", "net/minecraftforge/eventbus/*/*.jar",
-        "net/minecraftforge/fmlloader/*/*.jar", "net/minecraftforge/fmlcore/*/*.jar",
-        "net/minecraftforge/javafmllanguage/*/*.jar", "net/minecraftforge/mergetool/*/*-api.jar",
-        "org/spongepowered/mixin/*/*.jar",
-    )]
     with tempfile.TemporaryDirectory(prefix="flora-java-") as temp:
         root = Path(temp)
         classes = root / "classes"
         patcher = root / "patcher"
-        subprocess.run([str(jdk / "bin/javac"), "--release", "17", "-proc:none",
-                        "-cp", os.pathsep.join(map(str, [upstream, tfc, *jars])), "-d", str(classes),
-                        str(ROOT / "src/PackRules.java"), str(ROOT / "src/SeasonalLitter.java")], check=True)
+        if not jam_only:
+            tfc = next((REPO / "mods").glob("TerraFirmaCraft-Forge-*.jar"))
+            jars = [next(libraries.glob(pattern)) for pattern in (
+                "net/minecraftforge/forge/*/*-server.jar", "net/minecraft/server/*/*-srg.jar",
+                "net/minecraftforge/forge/*/*-universal.jar", "net/minecraftforge/eventbus/*/*.jar",
+                "net/minecraftforge/fmlloader/*/*.jar", "net/minecraftforge/fmlcore/*/*.jar",
+                "net/minecraftforge/javafmllanguage/*/*.jar", "net/minecraftforge/mergetool/*/*-api.jar",
+                "org/spongepowered/mixin/*/*.jar",
+            )]
+            subprocess.run([str(jdk / "bin/javac"), "--release", "17", "-proc:none",
+                            "-cp", os.pathsep.join(map(str, [upstream, tfc, *jars])), "-d", str(classes),
+                            str(ROOT / "src/PackRules.java"), str(ROOT / "src/SeasonalLitter.java")], check=True)
         subprocess.run([str(jdk / "bin/javac"), "--release", "17", "-cp", asm, "-d", str(patcher),
                         str(ROOT / "src/PatchFlora.java")], check=True)
         subprocess.run([str(jdk / "bin/java"), "-cp", str(patcher) + os.pathsep + asm,
-                        "PatchFlora", str(upstream), str(classes)], check=True)
+                        "PatchFlora", str(upstream), str(classes), *(["--jam-only"] if jam_only else [])], check=True)
         entries.update({file.relative_to(classes).as_posix(): file.read_bytes() for file in classes.rglob("*.class")})
 
 
-def build(upstream, out, jdk):
-    assert hashlib.sha256(upstream.read_bytes()).hexdigest() == INPUT_SHA, f"Wrong Flora Expansion input: {upstream}"
+def build(upstream, out, jdk, libraries=REPO / "server/libraries"):
+    digest = hashlib.sha256(upstream.read_bytes()).hexdigest()
+    if digest not in (INPUT_SHA, PREVIOUS_SHA):
+        raise ValueError(f"Wrong Flora Expansion input: {upstream}")
     with zipfile.ZipFile(upstream) as jar:
         entries = {name: jar.read(name) for name in jar.namelist() if not name.endswith("/")}
     before = set(entries)
-    data_patch(entries)
-    compile_classes(entries, upstream, jdk)
+    previous = digest == PREVIOUS_SHA
+    previous_removals = json.loads(entries["META-INF/empirecraft-flora.json"])["removed"] if previous else []
+    if not previous:
+        data_patch(entries)
+    entries.pop(RECIPE_DIR + "apple_juice.json")
+    entries.pop(DATA + "tfc/food_items/apple_juice.json")
+    path = DATA + "tags/items/empirecraft_visible.json"
+    visible = json.loads(entries[path])
+    visible["values"].remove("floraexpansion:apple_juice")
+    entries[path] = encoded(visible)
+    path = "data/c/tags/items/hidden_from_recipe_viewers.json"
+    hidden = json.loads(entries[path])
+    hidden["values"].append({"id": "floraexpansion:apple_juice", "required": False})
+    entries[path] = encoded(hidden)
+    path = "META-INF/mods.toml"
+    entries[path] = entries[path].replace(b'version="0.5-empirecraft.1"', f'version="{VERSION}"'.encode())
+    compile_classes(entries, upstream, jdk, libraries, jam_only=previous)
     entries["META-INF/empirecraft-flora.json"] = encoded({
-        "upstream_sha256": INPUT_SHA, "removed": sorted(before - entries.keys()),
+        "upstream_sha256": INPUT_SHA, "removed": sorted(set(previous_removals) | (before - entries.keys())),
     })
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as jar:
@@ -246,5 +264,6 @@ if __name__ == "__main__":
     parser.add_argument("upstream", type=Path)
     parser.add_argument("--out", type=Path, default=REPO / "mods" / NAME)
     parser.add_argument("--jdk", type=Path, default=Path(os.environ.get("JAVA_HOME", "/usr/lib/jvm/default-java")))
+    parser.add_argument("--libraries", type=Path, default=REPO / "server/libraries")
     args = parser.parse_args()
-    build(args.upstream.resolve(), args.out.resolve(), args.jdk.resolve())
+    build(args.upstream.resolve(), args.out.resolve(), args.jdk.resolve(), args.libraries.resolve())

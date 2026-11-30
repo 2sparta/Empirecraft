@@ -968,8 +968,8 @@
     },
     {
       "id": "floraexpansion",
-      "version": "0.5-empirecraft.1",
-      "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
+      "version": "0.5-empirecraft.2",
+      "sha256": "b5b979b81e904c78a59073f0af8c8425eac567383acf60aed16c81aa5eb0e7b5",
       "filePresent": true
     },
     {
@@ -982,6 +982,12 @@
       "id": "starcatcher_delight",
       "version": "3.2.1-FORGE-1.20.1",
       "sha256": "fe9d11d5063d514b2dc8a9bdae19326829bdcfcd741704fd0553c0afe94bf8a7",
+      "filePresent": true
+    },
+    {
+      "id": "selling_bin",
+      "version": "1.4.3-FORGE-1.20.1",
+      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
       "filePresent": true
     }
   ],
@@ -1017,5 +1023,5 @@
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
   "lastUpdated": 1796056244381,
-  "integrityHash": "f42dadfde559b4984738b904f7cdeed549635813de57fc937a5bca7aefcb8785"
+  "integrityHash": "da0da30724303ae492a4cfb3a57b2559011d4f14363579f85b2b2ade92ab6e34"
 }
