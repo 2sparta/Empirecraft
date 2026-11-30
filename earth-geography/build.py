@@ -15,7 +15,7 @@ def main():
     b=R/'build';b.mkdir(exist_ok=True);sdk=a.sdk.resolve();libs=sorted((REPO/'server/libraries').rglob('*.jar'))
     api=b/'journeymap-api.jar'
     with zipfile.ZipFile(REPO/'mods/journeymap-forge-1.20.1-6.0.7.jar') as z:api.write_bytes(z.read('META-INF/jarjar/journeymap-api-forge-1.20.1-2.0.0.jar'))
-    deps=[REPO/'mods'/name for name in ['TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.4.jar','empirecraft-tfc-integration-1.0.9.jar','empirecraft-calendar-1.2.4.jar']]
+    deps=[REPO/'mods'/name for name in ['TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.4.jar','empirecraft-tfc-integration-1.0.11.jar','empirecraft-calendar-1.2.4.jar']]
     cp=[sdk/'runtime-named.jar',sdk/'client-named.jar',api,*deps,*libs]
     for path in cp:assert path.is_file(),path
     classes=b/'classes';shutil.rmtree(classes,ignore_errors=True);classes.mkdir()
