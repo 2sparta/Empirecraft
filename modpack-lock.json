@@ -1420,18 +1420,18 @@
     },
     {
       "id": "gardentrails",
-      "file": "gardentrails-forge-1.20.1-0.1.14.jar",
-      "version": "0.1.14",
+      "file": "gardentrails-forge-1.20.1-0.1.14-empirecraft.1.jar",
+      "version": "0.1.14-empirecraft.1",
       "sides": [
         "client",
         "server"
       ],
-      "sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849",
-      "sha512": "3a38fbb2b75b9d85f6d88a3abd8135d8cd4e672362aeb5399746411994ca66ec29c23fe01eae7cf89adffb81bb8cf0ae617ae30a9b347dbc88191a3fb8101341",
-      "size": 855451,
-      "source": "gardentrails",
-      "pin_reason": null,
-      "git_sha": "6c5fdfbdc887286d6733c935fe38e4c2561d9165",
+      "sha256": "d6689a92275b3ee83a5477b7b68e10b99daf46b74f3edf1f822d69d3075c1872",
+      "sha512": "1aaa299cec622dc26c375f246faa0e1939a76e7abdf8324bf322e2f56fc1162e8bd8110233e4c38d74ab5909f642a59aff5a17430613cc5104f50e69e1da7c19",
+      "size": 804811,
+      "source": "local:gardentrails-integration",
+      "pin_reason": "Garden Trails gameplay and localization adapted for Empirecraft",
+      "git_sha": "cbdd61cfa6012dfc44f041bf97c98b5accc7bce0",
       "updated": true
     },
     {
