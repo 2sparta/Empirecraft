@@ -306,10 +306,10 @@
     "sha": "d5d4473df5015a98ee5b14043fd77782da87680c"
   },
   {
-    "name": "empirecraft-forging-1.1.5.jar",
-    "path": "mods/empirecraft-forging-1.1.5.jar",
-    "size": 94214,
-    "sha": "37569835c0ca5eff0936b896b91e532b0597765d"
+    "name": "empirecraft-forging-1.2.0.jar",
+    "sha": "915390374973b23664eee82d5ac10f4ac6c2292a",
+    "size": 73846,
+    "path": "mods/empirecraft-forging-1.2.0.jar"
   },
   {
     "name": "empirecraft-handbook-1.0.5.jar",

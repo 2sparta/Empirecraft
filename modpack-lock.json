@@ -913,7 +913,7 @@
       "sha256": "91d39ecf047610faf5c80fe4c989c53d6c498f8cd7d55a18cd6a862a6039113b",
       "sha512": "bcf39762bd01333556438d6b279f4bb5f6cdb2f94ee8741dddbeb6f6c4cb5ec4f0ef0c6a3cb30c63db824e7a1da98cb1164af27ea0f2871947ecc6e2d2b844de",
       "git_sha": "915390374973b23664eee82d5ac10f4ac6c2292a",
-      "pin_reason": "Sample-consuming flintlock and wheellock research; Siegeworks Firearm Lock production chain."
+      "pin_reason": "Gunsmith table with paid persistent workpieces, timed tool operations and reusable flintlock research; tiered gun recipes and dated names; firearm damage progression and armor specialization. Preserves equipment quality, layered armor compatibility, previous mining fixes and native content guards."
     },
     {
       "id": "empirecraft_guidebook",
@@ -2252,26 +2252,6 @@
       "sha256": "8cb08b1ec4a0ab333d88f3ed5cf9e0302316e6a343c651616ed5731f48ba0423"
     },
     {
-      "id": "selling_bin",
-      "file": "selling_bin-1.4.3-FORGE-1.20.1.jar",
-      "version": "1.4.3-FORGE-1.20.1",
-      "sides": [
-        "client",
-        "server"
-      ],
-      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
-      "sha512": "6049adc2654806ed0e58afb8a8959c446a43c8f301b1db2728e12445dadf6feb4d6a1100b355ea33dce7fc1402e5e3231d1d5d8f80505ddf6d25531bd7948f5a",
-      "size": 2013025,
-      "git_sha": "73ecfb7b32e4e5fd56bc1d686fc79ef835c8d1ec",
-      "source": "local:starcatcher-upgrade",
-      "updated": true,
-      "modrinth_project": "niDbB1Li",
-      "modrinth_version": "nwMVjLFa",
-      "upstream_url": "https://cdn.modrinth.com/data/niDbB1Li/versions/nwMVjLFa/selling_bin-1.4.3-FORGE-1.20.1.jar",
-      "upstream_sha512": "9f339d22d5bc7ef21b2c7659fa2f94869736fbc6b7999c8fe78f4d6943eaf00030e5e117f5f8498cb863b0b0eb422e34e788c50a4e60208e59cd8b8d91948f47",
-      "pin_reason": "Official Forge 1.20.1 release, SHA-512 verified; preserves native content exclusions. Sources and reproducible upgrade: starcatcher-upgrade/."
-    },
-    {
       "id": "sereneseasons",
       "file": "SereneSeasons-forge-1.20.1-9.1.0.3.jar",
       "sides": [
@@ -2390,6 +2370,21 @@
       "modrinth_version": "5prntqi9",
       "upstream_url": "https://cdn.modrinth.com/data/h2jXvxNR/versions/5prntqi9/starcatcher-3.3.10-FORGE-1.20.1.jar",
       "upstream_sha512": "431c09508e2888d89b9a5d96452962070ad6cf210a943fda4bbb7db47060f1cf714d795f9b5fc2f4d6f8a58182ae5da6ae4b9357e1d0cd5862b14035e33bab9e"
+    },
+    {
+      "id": "starcatcher_delight",
+      "file": "starcatcher_delight-3.2.1-FORGE-1.20.1.jar",
+      "version": "3.2.1-FORGE-1.20.1",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "fe9d11d5063d514b2dc8a9bdae19326829bdcfcd741704fd0553c0afe94bf8a7",
+      "sha512": "1b93cf338cb680d4a747c38268d78bd752f9add1e94d607cdb0a3644cb64dd62229143386cb0228c8a919453e40707ef0977df06cfc4f08638d3d8073c463d38",
+      "size": 892523,
+      "git_sha": "a8545cc31cfe61ffe94ecc6cc302da77fa5ef2c2",
+      "source": "installed:repository",
+      "updated": true
     },
     {
       "id": "structure_layout_optimizer",

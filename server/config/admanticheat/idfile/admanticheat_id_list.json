@@ -535,12 +535,6 @@
       "filePresent": true
     },
     {
-      "id": "selling_bin",
-      "version": "1.4.3-FORGE-1.20.1",
-      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
-      "filePresent": true
-    },
-    {
       "id": "sereneseasons",
       "version": "9.1.0.3",
       "sha256": "57c99eb15acce34bc768279faa3f1d5fbb29715fa507a7bd50944dc1b0d9e315",
@@ -983,6 +977,12 @@
       "version": "0.1.14",
       "sha256": "6c1502e7a5f752eb07aa1b9bd409512142e95012ff569128625f9b142f5d0849",
       "filePresent": true
+    },
+    {
+      "id": "starcatcher_delight",
+      "version": "3.2.1-FORGE-1.20.1",
+      "sha256": "fe9d11d5063d514b2dc8a9bdae19326829bdcfcd741704fd0553c0afe94bf8a7",
+      "filePresent": true
     }
   ],
   "resourcePackIds": [
@@ -1016,6 +1016,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1796054762963,
-  "integrityHash": "c58426bfec2ad6fd042a027d4d57cc6415252b6ea42928935d7d49a795afc416"
+  "lastUpdated": 1796056244381,
+  "integrityHash": "3b8579478dc53013d546a106c89090f15ffcb8d6a9aff05cf08e7449f33477d8"
 }

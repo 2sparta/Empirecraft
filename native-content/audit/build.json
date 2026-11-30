@@ -52,34 +52,6 @@
     "sha256": "4f4bc11582522db74247b8d572fa058e10c36748693c66f56c426d7046cb78b6",
     "size": 582965
   },
-  "mods/realistic_horse_genetics-1.20.1-13.5.jar": {
-    "deleted": [
-      "assets/horse_colors/models/item/netherite_horse_armor.json",
-      "assets/horse_colors/textures/entity/horse/face/blaze.png",
-      "assets/horse_colors/textures/entity/horse/face/broad_blaze.png",
-      "assets/horse_colors/textures/item/netherite_horse_armor.png",
-      "data/horse_colors/recipes/netherite_horse_armor_smithing.json"
-    ],
-    "rewritten": [
-      "assets/horse_colors/lang/ar_sa.json",
-      "assets/horse_colors/lang/da_dk.json",
-      "assets/horse_colors/lang/de_de.json",
-      "assets/horse_colors/lang/en_gb.json",
-      "assets/horse_colors/lang/en_us.json",
-      "assets/horse_colors/lang/es_es.json",
-      "assets/horse_colors/lang/fr_fr.json",
-      "assets/horse_colors/lang/ja_jp.json",
-      "assets/horse_colors/lang/nl_nl.json",
-      "assets/horse_colors/lang/pl_pl.json",
-      "assets/horse_colors/lang/pt_br.json",
-      "assets/horse_colors/lang/ru_ru.json",
-      "assets/horse_colors/lang/uk_ua.json",
-      "assets/horse_colors/lang/zh_cn.json"
-    ],
-    "boundaries": 3,
-    "sha256": "2681b3f916db400306c4e9348ec0a5669d5bb214facd6406228c11532ea9e0fa",
-    "size": 1116226
-  },
   "mods/nirvana-forge-1.2.5 (1).jar": {
     "deleted": [],
     "rewritten": [],
@@ -1953,34 +1925,6 @@
     "boundaries": 3,
     "sha256": "4f4bc11582522db74247b8d572fa058e10c36748693c66f56c426d7046cb78b6",
     "size": 582965
-  },
-  "server/mods/realistic_horse_genetics-1.20.1-13.5.jar": {
-    "deleted": [
-      "assets/horse_colors/models/item/netherite_horse_armor.json",
-      "assets/horse_colors/textures/entity/horse/face/blaze.png",
-      "assets/horse_colors/textures/entity/horse/face/broad_blaze.png",
-      "assets/horse_colors/textures/item/netherite_horse_armor.png",
-      "data/horse_colors/recipes/netherite_horse_armor_smithing.json"
-    ],
-    "rewritten": [
-      "assets/horse_colors/lang/ar_sa.json",
-      "assets/horse_colors/lang/da_dk.json",
-      "assets/horse_colors/lang/de_de.json",
-      "assets/horse_colors/lang/en_gb.json",
-      "assets/horse_colors/lang/en_us.json",
-      "assets/horse_colors/lang/es_es.json",
-      "assets/horse_colors/lang/fr_fr.json",
-      "assets/horse_colors/lang/ja_jp.json",
-      "assets/horse_colors/lang/nl_nl.json",
-      "assets/horse_colors/lang/pl_pl.json",
-      "assets/horse_colors/lang/pt_br.json",
-      "assets/horse_colors/lang/ru_ru.json",
-      "assets/horse_colors/lang/uk_ua.json",
-      "assets/horse_colors/lang/zh_cn.json"
-    ],
-    "boundaries": 3,
-    "sha256": "2681b3f916db400306c4e9348ec0a5669d5bb214facd6406228c11532ea9e0fa",
-    "size": 1116226
   },
   "server/mods/nirvana-forge-1.2.5 (1).jar": {
     "deleted": [],

@@ -66031,208 +66031,69 @@
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/en_us/entries/dyemaking/dye_types.json": {
-    "name": "Dye Types",
-    "icon": "weaversparadise:dye_core",
+    "name": "Colours and heraldry",
+    "icon": "weaversparadise:dye_template_crimson_cross",
     "category": "weaversparadise:dyemaking",
-    "sortnum": 3,
+    "sortnum": 1,
     "pages": [
       {
         "type": "patchouli:text",
-        "text": "Getting tired of just using colors? Well, Dye Types is just what you need! Most of them change item rendering fully, by modifying rendering and this entry will explain most of them.$(br2)Some Dye Types use $(l:weaversparadise:dyemaking/learning_the_basics#double_dye)secondary colors$()"
+        "text": "Natural Linen$(br)Iron Black$(br)Walnut Brown$(br)Golden Ochre$(br)Madder Red",
+        "title": "Solids"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Default",
-        "item": "weaversparadise:dye_core",
-        "text": "Default rendering, only uses one color. As basic as it can get, does not require anything"
+        "type": "patchouli:text",
+        "text": "Kermes Crimson$(br)Woad Blue$(br)Sage Green$(br)Heather Purple$(br)Baked Clay"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Pride",
-        "item": "weaversparadise:flag_agender,weaversparadise:flag_aroace,weaversparadise:flag_aromantic,weaversparadise:flag_asexual,weaversparadise:flag_bisexual,weaversparadise:flag_demiboy,weaversparadise:flag_demigender,weaversparadise:flag_demigirl,weaversparadise:flag_gay,weaversparadise:flag_genderfluid,weaversparadise:flag_genderqueer,weaversparadise:flag_intersex,weaversparadise:flag_lesbian,weaversparadise:flag_nonbinary,weaversparadise:flag_pansexual,weaversparadise:flag_pride,weaversparadise:flag_trans",
-        "text": "$(bold)Double color:$() No$(br2)Uses pride flag mask over default texture."
+        "type": "patchouli:text",
+        "text": "Crimson Cross$(br)Golden Saltire$(br)Abbey Checks$(br)Harbour Stripes$(br)Guild Lozenges",
+        "title": "Heraldic designs"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Redstone",
-        "item": "minecraft:redstone",
-        "text": "$(bold)Double color:$() No$(br2)Has power 0-15 which determines its color (#640000-#FF0000). Cannot use provided colors, can only be red."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Glowstone",
-        "item": "minecraft:glowstone_dust",
-        "text": "$(bold)Double color:$() No$(br2)Dye that uses provided color but always has max amount of light, and thus it glows in the dark."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Lamp",
-        "item": "minecraft:redstone_lamp",
-        "text": "$(bold)Double color:$() No$(br2)Works similarly to glowstone, but it's power can be set using redstone. Crafted by either applying glowstone to a Redstone Dye Core or applying redstone to a Glowstone Dye Core."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Sculk",
-        "item": "minecraft:sculk",
-        "text": "$(bold)Double color:$() No$(br2)Cannot use provided colors. Pulses when sounds are triggered near player."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Colored Sculk",
-        "item": "minecraft:echo_shard",
-        "text": "$(bold)Double color:$() Yes$(br2)Uses provided colors. Works same as Sculk."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Hunger",
-        "item": "minecraft:rotten_flesh",
-        "text": "$(bold)Double color:$() Yes$(br2)Uses provided colors to show how hungry player is, by interpolating from first color to the second one."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Health",
-        "item": "minecraft:glistering_melon_slice",
-        "text": "$(bold)Double color:$() Yes$(br2)Uses provided colors to show how much health entity has, by interpolating from first color to the second one."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Day Time",
-        "item": "minecraft:sunflower",
-        "text": "$(bold)Double color:$() No$(br2)Cannot use provided colors. Interpolates colors to show what time of day it is."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Colored Day Time",
-        "item": "minecraft:clock",
-        "text": "$(bold)Double color:$() Yes$(br2)Uses provided colors. Interpolates colors to show what time of day it is."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Rainbow",
-        "item": "weaversparadise:chromatic_bloom_fruit",
-        "text": "$(bold)Double color:$() No$(br2)Cannot use provided colors. Shifts colors using time granting a rgb effect."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Biome",
-        "item": "minecraft:moss_block",
-        "text": "$(bold)Double color:$() No$(br2)Cannot use provided colors. Uses foliage colors."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Ender",
-        "item": "minecraft:ender_eye",
-        "text": "$(bold)Double color:$() No$(br2)Cannot use provided colors. Renders same as End Portal."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Speed",
-        "item": "minecraft:sugar",
-        "text": "$(bold)Double color:$() Yes$(br2)Uses provided colors. Interpolates from first color into second color using speed."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Height (Bedrock)",
-        "item": "minecraft:phantom_membrane",
-        "text": "$(bold)Double color:$() Yes$(br2)Uses provided colors. Interpolates from first color into second color using distance from bedrock."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Height (Sea)",
-        "item": "minecraft:prismarine_crystals",
-        "text": "$(bold)Double color:$() Yes$(br2)Uses provided colors. Interpolates from first color into second color using distance from sea level (usually y:63)."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Invisible",
-        "item": "minecraft:air",
-        "text": "$(bold)Double color:$() No$(br2)Cannot use provided colors. Renders nothing."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Static",
-        "item": "minecraft:powder_snow_bucket",
-        "text": "$(bold)Double color:$() No$(br2)Cannot use provided colors. Render as static noise."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Crystal",
-        "item": "minecraft:amethyst_shard",
-        "text": "$(bold)Double color:$() No$(br2)Uses provided colors. Renderer shifts pixels using Voronoi Noise"
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Negative",
-        "item": "minecraft:barrier",
-        "text": "$(bold)Double color:$() No$(br2)Uses provided colors. Applies negative after light."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "True Negative",
-        "item": "minecraft:barrier",
-        "text": "$(bold)Double color:$() No$(br2)Uses provided colors. Applies negative before light."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Nebula",
-        "item": "minecraft:dragon_breath",
-        "text": "$(bold)Double color:$() No$(br2)Cannot use provided colors. Renders purple nebula."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Polychromatic",
-        "item": "weaversparadise:chromatic_dust",
-        "text": "$(bold)Double color:$() No$(br2)Uses provided colors. Determines color hue shift using camera angle and position."
+        "type": "patchouli:text",
+        "text": "Forest Chevrons$(br)Quartered Arms$(br)River Bend$(br)Copper Braid$(br)Pilgrim's Border"
       }
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/en_us/entries/dyemaking/dyeing.json": {
-    "name": "Dyeing",
-    "icon": "weaversparadise:dyeing_barrel_block",
+    "name": "Applying dye",
+    "icon": "weaversparadise:dyeing_barrel",
     "category": "weaversparadise:dyemaking",
     "sortnum": 2,
     "pages": [
       {
         "type": "patchouli:crafting",
-        "title": "Dyeing",
-        "recipe": "weaversparadise:dyeing_barrel_recipe",
-        "text": "Dyeing any item is not that simple, for that you will have to craft a Dyeing Barrel. Some items only accept one Bottled Dye, while others, that have multiple parts, can accept two. Stencils allow you to use 2 separate dyes on single item/side."
+        "recipe": "weaversparadise:misc/dyeing_barrel_recipe"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Stencils",
-        "item": "weaversparadise:base_stencil,weaversparadise:half_stencil,weaversparadise:checkers_stencil,weaversparadise:checkers_small_stencil,weaversparadise:lines_vertical_stencil,weaversparadise:lines_small_stencil,weaversparadise:lines_big_stencil,weaversparadise:cross_stencil,weaversparadise:paws_stencil,weaversparadise:star_stencil,weaversparadise:dirt_stencil,weaversparadise:flower_stencil",
-        "text": "Stencils is a way to customize your clothing even more! They are crafted from base stencil put into a Stonecutter"
+        "type": "patchouli:text",
+        "text": "Use the Dyeing Barrel to apply the bottled dye to clothing or a cape. Select the part you want to dye and take the result from the output."
       }
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/en_us/entries/dyemaking/learning_the_basics.json": {
-    "name": "Learning the Basics",
-    "icon": "weaversparadise:mortar_and_pestle",
+    "name": "The dyemaker's workshop",
+    "icon": "weaversparadise:dyemaking_block",
     "category": "weaversparadise:dyemaking",
-    "sortnum": 1,
+    "sortnum": 0,
     "pages": [
       {
         "type": "patchouli:crafting",
-        "recipe": "weaversparadise:dyemaking_table_recipe",
-        "title": "Learning the Basics",
-        "text": "To start working with dyes you will have to craft a Dyemaking Table, and get your hands on 2 Glass Bottles"
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:pestle_recipe",
-        "recipe2": "weaversparadise:mortar_and_pestle_recipe"
+        "recipe": "weaversparadise:misc/dyemaking_table_recipe",
+        "title": "Dyemaking Station"
       },
       {
         "type": "patchouli:text",
-        "text": "Basic Bottled Dye is made from just three ingredients: a Water Bottle, an empty Glass Bottle, and any dyes or pigments. To create more specialized dyes, add a Dye Core during crafting to determine the $(l:weaversparadise:dyemaking/dye_types)Dye Type$()."
+        "text": "Craft a reusable template from paper, string, dye and the material shown in JEI. Open the Dyemaking Station and place the template in the drawer at the bottom right."
       },
       {
-        "type": "patchouli:spotlight",
-        "item": "weaversparadise:dye_core",
-        "title": "Double Colors",
-        "anchor": "double_dye",
-        "text": "Some Dye Types require a secondary color. To add one, place the Bottled Dye back into the Dyemaking Table in the Water Bottle slot, then add the second dyes to complete the recipe."
+        "type": "patchouli:text",
+        "text": "Fill all nine sockets in the mortar. For a solid dye, use the same dye in every socket. For a design, use the base dye in the top two rows and the accent dye in the bottom row. Place an empty bottle in the lower left socket and take the result at the upper right."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "The station consumes the bottle and dyes. The template stays in the station for the next batch. Each bottle contains ten applications. JEI lists the exact ingredients for every design."
       }
     ]
   },
@@ -66338,6 +66199,17 @@
         "title": "Quality",
         "anchor": "quality",
         "text": "Quality of fabric only affects how durable the clothing crafted from it will be. Base item durability is 100, material types get bonus durability as follows:$(br)$(bold)Cotton$() - 20 durability per half a star$(br)$(bold)Silk$() - 15 durability per half a star$(br)$(bold)Wool$() - 25 durability per half a star$(br)$(bold)Jeans$() - 25 durability per half a star"
+      }
+    ]
+  },
+  "assets/weaversparadise/patchouli_books/weavers_manual/en_us/entries/getting_started/linen.json": {
+    "name": "Linen weaving",
+    "icon": "weaversparadise:linen_spool",
+    "category": "weaversparadise:getting_started",
+    "pages": [
+      {
+        "type": "patchouli:text",
+        "text": "Harvest ripe flax for fibre. On the crafting table four fibres make two linen threads. Spin two threads onto an empty spool, then weave six spools at the Clothcrafting Station. The station returns six empty spools."
       }
     ]
   },
@@ -66491,219 +66363,6 @@
         "title": "Recipes",
         "recipe": "weaversparadise:player_plushie_rename_token_recipe",
         "recipe2": "weaversparadise:plushie_renaming_recipe"
-      }
-    ]
-  },
-  "assets/weaversparadise/patchouli_books/weavers_manual/en_us/entries/other/pride_flags.json": {
-    "name": "Pride Flags",
-    "icon": "weaversparadise:flag_pride",
-    "category": "weaversparadise:interesting_stuff",
-    "pages": [
-      {
-        "type": "patchouli:text",
-        "text": "Pride flags was a simple feature that was added in early versions for recipe use, but later was also adapted to be able to be placed in world"
-      },
-      {
-        "type": "patchouli:empty",
-        "draw_filler": false
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity",
-        "scale": "0.5",
-        "name": "Default",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_base_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"agender\"}",
-        "scale": "0.5",
-        "name": "Agender",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_agender_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"aroace\"}",
-        "scale": "0.5",
-        "name": "Aroace",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_aroace_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"aromantic\"}",
-        "scale": "0.5",
-        "name": "Aromantic",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_aromantic_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"asexual\"}",
-        "scale": "0.5",
-        "name": "Asexual",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_asexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"bisexual\"}",
-        "scale": "0.5",
-        "name": "Bisexual",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_bisexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demiboy\"}",
-        "scale": "0.5",
-        "name": "Demiboy",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demiboy_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demigender\"}",
-        "scale": "0.5",
-        "name": "Demigender",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demigender_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demigirl\"}",
-        "scale": "0.5",
-        "name": "Demigirl",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demigirl_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"gay\"}",
-        "scale": "0.5",
-        "name": "Vincian",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_gay_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"genderfluid\"}",
-        "scale": "0.5",
-        "name": "Genderfluid",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_genderfluid_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"genderqueer\"}",
-        "scale": "0.5",
-        "name": "Genderqueer",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_genderqueer_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"intersex\"}",
-        "scale": "0.5",
-        "name": "Intersex",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_intersex_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"lesbian\"}",
-        "scale": "0.5",
-        "name": "Lesbian",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_lesbian_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"nonbinary\"}",
-        "scale": "0.5",
-        "name": "Non-Binary",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_nonbinary_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"pansexual\"}",
-        "scale": "0.5",
-        "name": "Pansexual",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_pansexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"pride\"}",
-        "scale": "0.5",
-        "name": "Pride",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_pride_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"trans\"}",
-        "scale": "0.5",
-        "name": "Transgender",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_trans_recipe"
       }
     ]
   },
@@ -67014,208 +66673,69 @@
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/ru_ru/entries/dyemaking/dye_types.json": {
-    "name": "Типы Красителей",
-    "icon": "weaversparadise:dye_core",
+    "name": "Цвета и геральдика",
+    "icon": "weaversparadise:dye_template_crimson_cross",
     "category": "weaversparadise:dyemaking",
-    "sortnum": 3,
+    "sortnum": 1,
     "pages": [
       {
         "type": "patchouli:text",
-        "text": "Устали от обычных цветов? Тогда Типы Красителей как раз то, что нужно! Большинство из них полностью меняют отображение предмета, изменяя рендеринг, и эта запись объяснит большую часть типов.$(br2)Некоторые Типы Красителей используют $(l:weaversparadise:dyemaking/learning_the_basics#double_dye)вторичные цвета$()"
+        "text": "Небелёный лён$(br)Кузнечная чернь$(br)Ореховый коричневый$(br)Золотая охра$(br)Мареновый красный",
+        "title": "Однотонные красители"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Стандартный",
-        "item": "weaversparadise:dye_core",
-        "text": "Стандартный рендеринг, использует только один цвет."
+        "type": "patchouli:text",
+        "text": "Кермесовый багрянец$(br)Вайдовый синий$(br)Шалфейный зелёный$(br)Вересовый пурпур$(br)Обожжённая глина"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Гордость",
-        "item": "weaversparadise:flag_agender,weaversparadise:flag_aroace,weaversparadise:flag_aromantic,weaversparadise:flag_asexual,weaversparadise:flag_bisexual,weaversparadise:flag_demiboy,weaversparadise:flag_demigender,weaversparadise:flag_demigirl,weaversparadise:flag_gay,weaversparadise:flag_genderfluid,weaversparadise:flag_genderqueer,weaversparadise:flag_intersex,weaversparadise:flag_lesbian,weaversparadise:flag_nonbinary,weaversparadise:flag_pansexual,weaversparadise:flag_pride,weaversparadise:flag_trans",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует прайд флаг как маску и накладывает цвет на текстуру одежды."
+        "type": "patchouli:text",
+        "text": "Багряный крест$(br)Золотой косой крест$(br)Монастырская шахматка$(br)Портовые полосы$(br)Цеховые ромбы",
+        "title": "Гербовые узоры"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Редстоун",
-        "item": "minecraft:redstone",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Имеет силу от 0 до 15 которая обозначает его цвет (#640000-#FF0000). Не может использовать цвета, всегда красный."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Светокамень",
-        "item": "minecraft:glowstone_dust",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Тип красителя который использует цвет но всегда имеет максимальный цвет, и поэтому светится в темноте."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Лампа",
-        "item": "minecraft:redstone_lamp",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Работает схоже с светокаменным, но его силу можно настроить используя редстоун. Создаётся либо применяя редстоун к Ядру Красителя с типом Светокамень, либо применяя светокамень к Ядру Красителя с типом Редстоун."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Скалк",
-        "item": "minecraft:sculk",
-        "text": "$(bold)Двойной Цвет:$() Нет$(br2)Не может использовать цвета. Пульсирует когда возле игрока воспроизводится звук."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Цветной Скалк",
-        "item": "minecraft:echo_shard",
-        "text": "$(bold)Двойной Цвет:$() Да$(br2)Работает схоже с типом Скалк но использует цвета."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Голод",
-        "item": "minecraft:rotten_flesh",
-        "text": "$(bold)Двойной Цвет:$() Да$(br2)Использует цвета чтобы показать насколько игрок голодный, используя интерполяцию от первого до второго цвета."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Здоровье",
-        "item": "minecraft:glistering_melon_slice",
-        "text": "$(bold)Двойной Цвет:$() Да$(br2)Использует цвета чтобы показать сколько здоровья у игрока, используя интерполяцию от первого до второго цвета."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Время Дня",
-        "item": "minecraft:sunflower",
-        "text": "$(bold)Двойной Цвет:$() Нет$(br2)Не может использовать цвета. Использует интерполяцию между неизменными цветами чтобы показать время дня."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Цветное Время Дня",
-        "item": "minecraft:clock",
-        "text": "$(bold)Двойной Цвет:$() Да$(br2)Использует цвета чтобы показать время дня, используя интерполяцию от первого до второго цвета."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Радуга",
-        "item": "weaversparadise:chromatic_bloom_fruit",
-        "text": "$(bold)Двойной Цвет:$() Нет$(br2)Не может использовать цвета. Использует игровое время чтобы выбрать один из цветов RGB спектра."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Биом",
-        "item": "minecraft:moss_block",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Использует цвета листвы."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Эндер",
-        "item": "minecraft:ender_eye",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Отображается так же, как портал в Энд."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Скорость",
-        "item": "minecraft:sugar",
-        "text": "$(bold)Двойной цвет:$() Да$(br2)Использует выбранные цвета. Интерполирует первый цвет во второй в зависимости от скорости."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Высота (бедрок)",
-        "item": "minecraft:phantom_membrane",
-        "text": "$(bold)Двойной цвет:$() Да$(br2)Использует выбранные цвета. Интерполирует первый цвет во второй в зависимости от расстояния до бедрока."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Высота (море)",
-        "item": "minecraft:prismarine_crystals",
-        "text": "$(bold)Двойной цвет:$() Да$(br2)Использует выбранные цвета. Интерполирует первый цвет во второй в зависимости от расстояния до уровня моря (обычно y:63)."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Невидимый",
-        "item": "minecraft:air",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Ничего не отображает."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Статика",
-        "item": "minecraft:powder_snow_bucket",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Отображается как статический шум."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Кристалл",
-        "item": "minecraft:amethyst_shard",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует выбранные цвета. Рендерер смещает пиксели с помощью шума Вороного."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Негатив",
-        "item": "minecraft:barrier",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует выбранные цвета. Применяет негатив после освещения."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Истинный негатив",
-        "item": "minecraft:barrier",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует выбранные цвета. Применяет негатив до освещения."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Туманность",
-        "item": "minecraft:dragon_breath",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Не может использовать выбранные цвета. Отображает фиолетовую туманность."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Полихроматический",
-        "item": "weaversparadise:chromatic_dust",
-        "text": "$(bold)Двойной цвет:$() Нет$(br2)Использует выбранные цвета. Определяет сдвиг оттенка по углу и позиции камеры."
+        "type": "patchouli:text",
+        "text": "Лесные шевроны$(br)Четверочастный герб$(br)Речная перевязь$(br)Медная плетёнка$(br)Кайма паломника"
       }
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/ru_ru/entries/dyemaking/dyeing.json": {
-    "name": "Покраска",
-    "icon": "weaversparadise:dyeing_barrel_block",
+    "name": "Окрашивание ткани",
+    "icon": "weaversparadise:dyeing_barrel",
     "category": "weaversparadise:dyemaking",
     "sortnum": 2,
     "pages": [
       {
         "type": "patchouli:crafting",
-        "title": "Покраска",
-        "recipe": "weaversparadise:dyeing_barrel_recipe",
-        "text": "Покраска предметов не так проста на первый взгляд, для того чтобы начать ей заниматся вам нужна Покрасочная Бочка. Некоторые предметы можно покрасить только одним Бутилированным Красителем, тогда как другие предметы с несколькими частями, двумя. Трафареты позволяют использовать 2 Бутилированных Красителя на одной стороне/предмете."
+        "recipe": "weaversparadise:misc/dyeing_barrel_recipe"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Трафареты",
-        "item": "weaversparadise:base_stencil,weaversparadise:half_stencil,weaversparadise:checkers_stencil,weaversparadise:checkers_small_stencil,weaversparadise:lines_vertical_stencil,weaversparadise:lines_small_stencil,weaversparadise:lines_big_stencil,weaversparadise:cross_stencil,weaversparadise:paws_stencil,weaversparadise:star_stencil,weaversparadise:dirt_stencil,weaversparadise:flower_stencil",
-        "text": "Трафареты позволяют кастомизировать вашу одежду ещё больше! Чтобы их создать вам нужно положить основу для трафарета в Камнерез"
+        "type": "patchouli:text",
+        "text": "Используй красильную бочку, чтобы нанести краситель на одежду или плащ. Выбери часть изделия и забери готовую вещь."
       }
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/ru_ru/entries/dyemaking/learning_the_basics.json": {
-    "name": "Начнём с основ",
-    "icon": "weaversparadise:mortar_and_pestle",
+    "name": "Мастерская красильщика",
+    "icon": "weaversparadise:dyemaking_block",
     "category": "weaversparadise:dyemaking",
-    "sortnum": 1,
+    "sortnum": 0,
     "pages": [
       {
         "type": "patchouli:crafting",
-        "recipe": "weaversparadise:dyemaking_table_recipe",
-        "title": "Начнём с основ",
-        "text": "Для начала работы с красителями понадобится Станция Изготовления Красителей и 2 Бутылочки"
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:pestle_recipe",
-        "recipe2": "weaversparadise:mortar_and_pestle_recipe"
+        "recipe": "weaversparadise:misc/dyemaking_table_recipe",
+        "title": "Станция красителей"
       },
       {
         "type": "patchouli:text",
-        "text": "Стандартный Бутилированный Краситель создаётся из: Бутылочки с водой, Бутылочки, и любых красителей и/или пигментов. Чтобы создать более специализированные красители, добавьте Ядро Красителя во время создания которое обозначит $(l:weaversparadise:dyemaking/dye_types)Тип Красителя$()."
+        "text": "Сделай многоразовый шаблон из бумаги, нити, красителя и материала, указанного в JEI. Открой станцию красителей и положи шаблон в ящик справа внизу."
       },
       {
-        "type": "patchouli:spotlight",
-        "item": "weaversparadise:dye_core",
-        "title": "Двойные Цвета",
-        "anchor": "double_dye",
-        "text": "Некоторые Типы Красителей требуют второй цвет. Чтобы добавить второй цвет к существующему Бутилированному Красителю, положите его в Станция Изготовления Красителей в слот для Бутылочки с водой, и добавьте второй краситель или пигмент."
+        "type": "patchouli:text",
+        "text": "Заполни девять гнёзд ступки. Для однотонной краски положи одинаковый пигмент во все гнёзда. Для узора заполни два верхних ряда основным пигментом, а нижний — дополнительным. Поставь пустую бутылочку в нижнее гнездо слева и забери результат справа вверху."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Станция расходует бутылочку и красители. Шаблон остаётся в станции для следующей порции. Каждой бутылочки хватает на десять окрашиваний. Рецепты всех вариантов есть в JEI."
       }
     ]
   },
@@ -67321,6 +66841,17 @@
         "title": "Качество",
         "anchor": "quality",
         "text": "Качество ткани влияет только на то насколько прочным будет предмет одежды созданный из данной ткани. Стандартная прочность предметов одежды 100, типы материалов получают такой бонус:$(br)$(bold)Хлопок$() - 20 прочности за пол звезды$(br)$(bold)Шёлк$() - 15 прочности за пол звезды$(br)$(bold)Шерсть$() - 25 прочности за пол звезды$(br)$(bold)Джинс$() - 25 прочности за пол звезды"
+      }
+    ]
+  },
+  "assets/weaversparadise/patchouli_books/weavers_manual/ru_ru/entries/getting_started/linen.json": {
+    "name": "Льняное ткачество",
+    "icon": "weaversparadise:linen_spool",
+    "category": "weaversparadise:getting_started",
+    "pages": [
+      {
+        "type": "patchouli:text",
+        "text": "Собери волокно со спелого льна. На верстаке из четырёх волокон получаются две льняные нити. На прялке намотай две нити на пустую катушку, а шесть катушек сотки на ткацкой станции. Она вернёт шесть пустых катушек."
       }
     ]
   },
@@ -67474,219 +67005,6 @@
         "title": "Рецепты",
         "recipe": "weaversparadise:player_plushie_rename_token_recipe",
         "recipe2": "weaversparadise:plushie_renaming_recipe"
-      }
-    ]
-  },
-  "assets/weaversparadise/patchouli_books/weavers_manual/ru_ru/entries/other/pride_flags.json": {
-    "name": "Прайд-флаги",
-    "icon": "weaversparadise:flag_pride",
-    "category": "weaversparadise:interesting_stuff",
-    "pages": [
-      {
-        "type": "patchouli:text",
-        "text": "Прайд-флаги были простой функцией, добавленной в ранних версиях для рецептов, но позже их также адаптировали для размещения в мире."
-      },
-      {
-        "type": "patchouli:empty",
-        "draw_filler": false
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity",
-        "scale": "0.5",
-        "name": "Обычный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_base_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"agender\"}",
-        "scale": "0.5",
-        "name": "Агендерный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_agender_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"aroace\"}",
-        "scale": "0.5",
-        "name": "Ароэйс",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_aroace_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"aromantic\"}",
-        "scale": "0.5",
-        "name": "Аромантический",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_aromantic_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"asexual\"}",
-        "scale": "0.5",
-        "name": "Асексуальный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_asexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"bisexual\"}",
-        "scale": "0.5",
-        "name": "Бисексуальный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_bisexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demiboy\"}",
-        "scale": "0.5",
-        "name": "Демибой",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demiboy_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demigender\"}",
-        "scale": "0.5",
-        "name": "Демигендерный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demigender_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demigirl\"}",
-        "scale": "0.5",
-        "name": "Демигёрл",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demigirl_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"gay\"}",
-        "scale": "0.5",
-        "name": "Винцианский",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_gay_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"genderfluid\"}",
-        "scale": "0.5",
-        "name": "Гендерфлюидный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_genderfluid_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"genderqueer\"}",
-        "scale": "0.5",
-        "name": "Гендерквирный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_genderqueer_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"intersex\"}",
-        "scale": "0.5",
-        "name": "Интерсекс",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_intersex_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"lesbian\"}",
-        "scale": "0.5",
-        "name": "Лесбийский",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_lesbian_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"nonbinary\"}",
-        "scale": "0.5",
-        "name": "Небинарный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_nonbinary_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"pansexual\"}",
-        "scale": "0.5",
-        "name": "Пансексуальный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_pansexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"pride\"}",
-        "scale": "0.5",
-        "name": "Прайд",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_pride_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"trans\"}",
-        "scale": "0.5",
-        "name": "Трансгендерный",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_trans_recipe"
       }
     ]
   },
@@ -67997,208 +67315,69 @@
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/uk_ua/entries/dyemaking/dye_types.json": {
-    "name": "Типи барвників",
-    "icon": "weaversparadise:dye_core",
+    "name": "Кольори й геральдика",
+    "icon": "weaversparadise:dye_template_crimson_cross",
     "category": "weaversparadise:dyemaking",
-    "sortnum": 3,
+    "sortnum": 1,
     "pages": [
       {
         "type": "patchouli:text",
-        "text": "Набридло користуватися лише кольорами? Тоді типи барвників саме те, що потрібно! Більшість із них повністю змінюють відображення предмета, змінюючи рендеринг, і цей запис пояснить більшість із них.$(br2)Деякі типи барвників використовують $(l:weaversparadise:dyemaking/learning_the_basics#double_dye)вторинні кольори$()"
+        "text": "Небілений льон$(br)Ковальська чорнота$(br)Горіховий коричневий$(br)Золота вохра$(br)Мареновий червоний",
+        "title": "Однотонні барвники"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Звичайний",
-        "item": "weaversparadise:dye_core",
-        "text": "Звичайне відображення, використовує лише один колір. Найпростіший варіант, нічого не потребує."
+        "type": "patchouli:text",
+        "text": "Кермесовий багрянець$(br)Вайдовий синій$(br)Шавлієвий зелений$(br)Вересовий пурпур$(br)Випалена глина"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Прайд",
-        "item": "weaversparadise:flag_agender,weaversparadise:flag_aroace,weaversparadise:flag_aromantic,weaversparadise:flag_asexual,weaversparadise:flag_bisexual,weaversparadise:flag_demiboy,weaversparadise:flag_demigender,weaversparadise:flag_demigirl,weaversparadise:flag_gay,weaversparadise:flag_genderfluid,weaversparadise:flag_genderqueer,weaversparadise:flag_intersex,weaversparadise:flag_lesbian,weaversparadise:flag_nonbinary,weaversparadise:flag_pansexual,weaversparadise:flag_pride,weaversparadise:flag_trans",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує маску прайд-прапора поверх стандартної текстури."
+        "type": "patchouli:text",
+        "text": "Багряний хрест$(br)Золотий косий хрест$(br)Монастирська шахівниця$(br)Портові смуги$(br)Цехові ромби",
+        "title": "Гербові візерунки"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Редстоун",
-        "item": "minecraft:redstone",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Має силу 0-15, яка визначає його колір (#640000-#FF0000). Не може використовувати вибрані кольори, може бути лише червоним."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Світлокамінь",
-        "item": "minecraft:glowstone_dust",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Барвник, що використовує вибраний колір, але завжди має максимальну кількість світла, тому світиться в темряві."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Лампа",
-        "item": "minecraft:redstone_lamp",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Працює подібно до світлокаменю, але його силу можна налаштовувати редстоуном. Створюється або нанесенням світлокаменю на редстоунове ядро барвника, або нанесенням редстоуну на світлокам’яне ядро барвника."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Скалк",
-        "item": "minecraft:sculk",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Пульсує, коли поруч із гравцем спрацьовують звуки."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Кольоровий скалк",
-        "item": "minecraft:echo_shard",
-        "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Працює так само, як скалк."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Голод",
-        "item": "minecraft:rotten_flesh",
-        "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори, щоб показати, наскільки гравець голодний, інтерполюючи від першого кольору до другого."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Здоров’я",
-        "item": "minecraft:glistering_melon_slice",
-        "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори, щоб показати, скільки здоров’я має істота, інтерполюючи від першого кольору до другого."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Час доби",
-        "item": "minecraft:sunflower",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Інтерполює кольори, щоб показати час доби."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Кольоровий час доби",
-        "item": "minecraft:clock",
-        "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Інтерполює кольори, щоб показати час доби."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Веселка",
-        "item": "weaversparadise:chromatic_bloom_fruit",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Зсуває кольори з часом, створюючи RGB-ефект."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Біом",
-        "item": "minecraft:moss_block",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Використовує кольори листя."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Ендер",
-        "item": "minecraft:ender_eye",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Відображається так само, як портал в Енд."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Швидкість",
-        "item": "minecraft:sugar",
-        "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Інтерполює перший колір у другий залежно від швидкості."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Висота (бедрок)",
-        "item": "minecraft:phantom_membrane",
-        "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Інтерполює перший колір у другий залежно від відстані до бедроку."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Висота (море)",
-        "item": "minecraft:prismarine_crystals",
-        "text": "$(bold)Подвійний колір:$() Так$(br2)Використовує вибрані кольори. Інтерполює перший колір у другий залежно від відстані до рівня моря (зазвичай y:63)."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Невидимий",
-        "item": "minecraft:air",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Нічого не відображає."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Статика",
-        "item": "minecraft:powder_snow_bucket",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Відображається як статичний шум."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Кристал",
-        "item": "minecraft:amethyst_shard",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує вибрані кольори. Рендерер зміщує пікселі за допомогою шуму Вороного."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Негатив",
-        "item": "minecraft:barrier",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує вибрані кольори. Застосовує негатив після освітлення."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Справжній негатив",
-        "item": "minecraft:barrier",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує вибрані кольори. Застосовує негатив до освітлення."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Туманність",
-        "item": "minecraft:dragon_breath",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Не може використовувати вибрані кольори. Відображає фіолетову туманність."
-      },
-      {
-        "type": "patchouli:spotlight",
-        "title": "Поліхроматичний",
-        "item": "weaversparadise:chromatic_dust",
-        "text": "$(bold)Подвійний колір:$() Ні$(br2)Використовує вибрані кольори. Визначає зсув відтінку за кутом і позицією камери."
+        "type": "patchouli:text",
+        "text": "Лісові шеврони$(br)Чотиридільний герб$(br)Річкова перев'язь$(br)Мідна плетінка$(br)Кайма паломника"
       }
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/uk_ua/entries/dyemaking/dyeing.json": {
-    "name": "Фарбування",
-    "icon": "weaversparadise:dyeing_barrel_block",
+    "name": "Фарбування тканини",
+    "icon": "weaversparadise:dyeing_barrel",
     "category": "weaversparadise:dyemaking",
     "sortnum": 2,
     "pages": [
       {
         "type": "patchouli:crafting",
-        "title": "Фарбування",
-        "recipe": "weaversparadise:dyeing_barrel_recipe",
-        "text": "Фарбувати будь-який предмет не так просто: для цього потрібно створити фарбувальну бочку. Деякі предмети приймають лише один пляшковий барвник, тоді як інші, що мають кілька частин, можуть приймати два. Трафарети дозволяють використовувати 2 окремі барвники на одному предметі або боці."
+        "recipe": "weaversparadise:misc/dyeing_barrel_recipe"
       },
       {
-        "type": "patchouli:spotlight",
-        "title": "Трафарети",
-        "item": "weaversparadise:base_stencil,weaversparadise:half_stencil,weaversparadise:checkers_stencil,weaversparadise:checkers_small_stencil,weaversparadise:lines_vertical_stencil,weaversparadise:lines_small_stencil,weaversparadise:lines_big_stencil,weaversparadise:cross_stencil,weaversparadise:paws_stencil,weaversparadise:star_stencil,weaversparadise:dirt_stencil,weaversparadise:flower_stencil",
-        "text": "Трафарети дають змогу ще сильніше налаштовувати ваш одяг! Їх створюють з базового трафарета, покладеного в каменеріз."
+        "type": "patchouli:text",
+        "text": "Використовуй фарбувальну бочку, щоб нанести барвник на одяг або плащ. Вибери частину виробу, яку хочеш пофарбувати, і забери готову річ."
       }
     ]
   },
   "assets/weaversparadise/patchouli_books/weavers_manual/uk_ua/entries/dyemaking/learning_the_basics.json": {
-    "name": "Вивчення основ",
-    "icon": "weaversparadise:mortar_and_pestle",
+    "name": "Майстерня фарбаря",
+    "icon": "weaversparadise:dyemaking_block",
     "category": "weaversparadise:dyemaking",
-    "sortnum": 1,
+    "sortnum": 0,
     "pages": [
       {
         "type": "patchouli:crafting",
-        "recipe": "weaversparadise:dyemaking_table_recipe",
-        "title": "Вивчення основ",
-        "text": "Щоб почати працювати з барвниками, вам потрібно створити стіл виготовлення барвників і дістати 2 скляні пляшки."
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:pestle_recipe",
-        "recipe2": "weaversparadise:mortar_and_pestle_recipe"
+        "recipe": "weaversparadise:misc/dyemaking_table_recipe",
+        "title": "Станція барвників"
       },
       {
         "type": "patchouli:text",
-        "text": "Базовий пляшковий барвник створюється лише з трьох інгредієнтів: пляшки води, порожньої скляної пляшки та будь-яких барвників або пігментів. Щоб створити спеціалізованіші барвники, додайте ядро барвника під час крафту, щоб визначити $(l:weaversparadise:dyemaking/dye_types)тип барвника$()."
+        "text": "Зроби багаторазовий шаблон із паперу, нитки, барвника та матеріалу, вказаного в JEI. Відкрий станцію барвників і поклади шаблон у шухляду праворуч унизу."
       },
       {
-        "type": "patchouli:spotlight",
-        "item": "weaversparadise:dye_core",
-        "title": "Подвійні кольори",
-        "anchor": "double_dye",
-        "text": "Деяким типам барвників потрібен вторинний колір. Щоб додати його, покладіть пляшковий барвник назад у стіл виготовлення барвників у слот пляшки води, а потім додайте другі барвники, щоб завершити рецепт."
+        "type": "patchouli:text",
+        "text": "Заповни дев’ять гнізд ступки. Для однотонного барвника поклади однаковий пігмент у всі гнізда. Для візерунка заповни два верхні ряди основним пігментом, а нижній — акцентним. Постав порожню пляшечку в нижнє гніздо ліворуч і забери результат праворуч угорі."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Станція витрачає пляшечку та барвники. Шаблон залишається в станції для наступної порції. Кожної пляшечки вистачає на десять фарбувань. Рецепти всіх варіантів є в JEI."
       }
     ]
   },
@@ -68304,6 +67483,17 @@
         "title": "Якість",
         "anchor": "quality",
         "text": "Якість тканини впливає лише на те, наскільки міцним буде одяг, створений із неї. Базова міцність предмета дорівнює 100, а типи матеріалів дають такий бонус:$(br)$(bold)Бавовна$() - 20 міцності за пів зірки$(br)$(bold)Шовк$() - 15 міцності за пів зірки$(br)$(bold)Вовна$() - 25 міцності за пів зірки$(br)$(bold)Джинс$() - 25 міцності за пів зірки"
+      }
+    ]
+  },
+  "assets/weaversparadise/patchouli_books/weavers_manual/uk_ua/entries/getting_started/linen.json": {
+    "name": "Лляне ткацтво",
+    "icon": "weaversparadise:linen_spool",
+    "category": "weaversparadise:getting_started",
+    "pages": [
+      {
+        "type": "patchouli:text",
+        "text": "Збери волокно зі стиглого льону. На верстаку чотири волокна дають дві лляні нитки. На прядці намотай дві нитки на порожню котушку, а шість котушок витчи на станції ткацтва. Вона поверне шість порожніх котушок."
       }
     ]
   },
@@ -68457,219 +67647,6 @@
         "title": "Рецепти",
         "recipe": "weaversparadise:player_plushie_rename_token_recipe",
         "recipe2": "weaversparadise:plushie_renaming_recipe"
-      }
-    ]
-  },
-  "assets/weaversparadise/patchouli_books/weavers_manual/uk_ua/entries/other/pride_flags.json": {
-    "name": "Прайд-прапори",
-    "icon": "weaversparadise:flag_pride",
-    "category": "weaversparadise:interesting_stuff",
-    "pages": [
-      {
-        "type": "patchouli:text",
-        "text": "Прайд-прапори були простою функцією, доданою в ранніх версіях для рецептів, але пізніше їх також адаптували для розміщення у світі."
-      },
-      {
-        "type": "patchouli:empty",
-        "draw_filler": false
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity",
-        "scale": "0.5",
-        "name": "Звичайний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_base_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"agender\"}",
-        "scale": "0.5",
-        "name": "Агендерний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_agender_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"aroace\"}",
-        "scale": "0.5",
-        "name": "Ароейс",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_aroace_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"aromantic\"}",
-        "scale": "0.5",
-        "name": "Аромантичний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_aromantic_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"asexual\"}",
-        "scale": "0.5",
-        "name": "Асексуальний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_asexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"bisexual\"}",
-        "scale": "0.5",
-        "name": "Бісексуальний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_bisexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demiboy\"}",
-        "scale": "0.5",
-        "name": "Демібой",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demiboy_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demigender\"}",
-        "scale": "0.5",
-        "name": "Демігендерний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demigender_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"demigirl\"}",
-        "scale": "0.5",
-        "name": "Деміґьорл",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_demigirl_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"gay\"}",
-        "scale": "0.5",
-        "name": "Вінціанський",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_gay_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"genderfluid\"}",
-        "scale": "0.5",
-        "name": "Гендерфлюїдний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_genderfluid_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"genderqueer\"}",
-        "scale": "0.5",
-        "name": "Гендерквірний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_genderqueer_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"intersex\"}",
-        "scale": "0.5",
-        "name": "Інтерсекс",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_intersex_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"lesbian\"}",
-        "scale": "0.5",
-        "name": "Лесбійський",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_lesbian_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"nonbinary\"}",
-        "scale": "0.5",
-        "name": "Небінарний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_nonbinary_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"pansexual\"}",
-        "scale": "0.5",
-        "name": "Пансексуальний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_pansexual_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"pride\"}",
-        "scale": "0.5",
-        "name": "Прайд",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_pride_recipe"
-      },
-      {
-        "type": "patchouli:entity",
-        "entity": "weaversparadise:hanging_flag_entity{variant:\"trans\"}",
-        "scale": "0.5",
-        "name": "Трансгендерний",
-        "offset": -0.25
-      },
-      {
-        "type": "patchouli:crafting",
-        "recipe": "weaversparadise:flag_trans_recipe"
       }
     ]
   }

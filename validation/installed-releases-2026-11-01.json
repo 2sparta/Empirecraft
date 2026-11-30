@@ -478,7 +478,7 @@
       "sha256": "91d39ecf047610faf5c80fe4c989c53d6c498f8cd7d55a18cd6a862a6039113b",
       "sha512": "bcf39762bd01333556438d6b279f4bb5f6cdb2f94ee8741dddbeb6f6c4cb5ec4f0ef0c6a3cb30c63db824e7a1da98cb1164af27ea0f2871947ecc6e2d2b844de",
       "git_sha": "915390374973b23664eee82d5ac10f4ac6c2292a",
-      "pin_reason": "Sample-consuming flintlock and wheellock research; Siegeworks Firearm Lock production chain.",
+      "pin_reason": "Gunsmith table with paid persistent workpieces, timed tool operations and reusable flintlock research; tiered gun recipes and dated names; firearm damage progression and armor specialization. Preserves equipment quality, layered armor compatibility, previous mining fixes and native content guards.",
       "artifact": "mods/empirecraft-forging-1.2.0.jar"
     },
     {

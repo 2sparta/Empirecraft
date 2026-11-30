@@ -1,5 +1,7 @@
 {
   "en_us": {
+    "empirecraft.armor.button": "Outfit and armor",
+    "empirecraft.armor.conflict": "Take off the clothing on this body part before putting on armor there.",
     "empirecraft.armor.layers": "Equipped layers:",
     "empirecraft.armor.order": "Remove outer armor first. Order: padding → mail → outer armor.",
     "empirecraft.armor.rank.0": "Padding",
@@ -8,6 +10,8 @@
     "empirecraft.armor.title": "Armor layers"
   },
   "ru_ru": {
+    "empirecraft.armor.button": "Одежда и броня",
+    "empirecraft.armor.conflict": "Снимите одежду с этой части тела, чтобы надеть туда броню.",
     "empirecraft.armor.layers": "Надетые слои:",
     "empirecraft.armor.order": "Сначала снимите внешнюю броню. Порядок: подкладка → кольчуга → панцирь.",
     "empirecraft.armor.rank.0": "Подкладка",
@@ -16,6 +20,8 @@
     "empirecraft.armor.title": "Слои брони"
   },
   "uk_ua": {
+    "empirecraft.armor.button": "Одяг і броня",
+    "empirecraft.armor.conflict": "Зніміть одяг із цієї частини тіла, щоб вдягти туди броню.",
     "empirecraft.armor.layers": "Одягнені шари:",
     "empirecraft.armor.order": "Спершу зніміть зовнішню броню. Порядок: підкладка → кольчуга → панцир.",
     "empirecraft.armor.rank.0": "Підкладка",

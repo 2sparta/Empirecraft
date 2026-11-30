@@ -1,7 +1,9 @@
 {
   "item.hamzabus_ottoman_mod.bu_bayrak.desc": "Османська імперія - Бу-Байрак",
   "item.hamzabus_ottoman_mod.ceddin_deden.desc": "Османська імперія - Ceddin Deden ",
-  "painting.hamzabus_ottoman_mod.ottoman_empire_map.author": "ХамзаБУ",
+  "item.hamzabus_ottoman_mod.steel_ingot": "Сталевий зливок",
+  "item.hamzabus_ottoman_mod.steel_nugget": "Сталевий самородок",
+  "painting.hamzabus_ottoman_mod.ottoman_empire_map.author": "HamzaBU",
   "painting.hamzabus_ottoman_mod.ottoman_empire_map.title": "Карта Османської імперії - 1520",
   "subtitles.bubayrak": "Османська армія маршує...",
   "subtitles.ceddindeddin": "Османська армія ",
