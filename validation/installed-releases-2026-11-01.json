@@ -131,8 +131,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "file": "empirecraft-layered-armor-1.0.5.jar",
-      "version": "1.0.5",
+      "file": "empirecraft-layered-armor-1.0.6.jar",
+      "version": "1.0.6",
       "sides": [
         "client",
         "server"
@@ -141,11 +141,11 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57",
-      "sha512": "ce7f2b84e946add7ef1eb8c8044bf9582bcdd139782585589c55b2b2a98ceeb70c5210766c106a483554fc94a522ce4f907c032edc944f3b93085eba76c6ef9a",
-      "size": 51311,
-      "git_sha": "cd51c30d80c23282320e49484ffb656416675fa7",
-      "artifact": "mods/empirecraft-layered-armor-1.0.5.jar"
+      "sha256": "f6a88a8068ac456a2bd706a1dc33e75b2b62156fba30296bcaf0e1aa4dc34e4c",
+      "sha512": "8f24e7ccf0a7af97a159490bbdf43ac3bf36eb2a2009c9f414294e11b09338078c582dc8c31f895f5cbdc27283a416fc3806a12ea0d5a464997381867efb2e24",
+      "size": 51169,
+      "git_sha": "e2b5ca2d93d648bd2fc04da021fa81c4f07ba032",
+      "artifact": "mods/empirecraft-layered-armor-1.0.6.jar"
     },
     {
       "id": "legendarysurvivaloverhaul",

@@ -3,8 +3,8 @@
 import argparse,hashlib,io,json,zipfile
 from pathlib import Path
 import build
-ROOT=build.ROOT;REPO=build.REPO;NAME=build.NAME;OLD='empirecraft-layered-armor-1.0.4.jar'
-VERSION='1.0.5'
+ROOT=build.ROOT;REPO=build.REPO;NAME=build.NAME;OLD='empirecraft-layered-armor-1.0.5.jar'
+VERSION='1.0.6'
 def encode(d):return json.dumps(d,ensure_ascii=False,indent=2)+'\n'
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--apply',action='store_true');args=parser.parse_args()

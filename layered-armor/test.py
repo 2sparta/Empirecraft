@@ -25,14 +25,17 @@ def main():
         cp=os.pathsep.join(map(str,[build.SDK/'tiny-remapper.jar',build.SDK/'mapping-io.jar',*asm]))
         run([java,'-Xmx1G','-cp',cp,'dev.architectury.tinyremapper.Main',inputs[0],api,inputs[1],'named','srg',inputs[2],'--ignoreConflicts'],build.BUILD/'client-api.log')
         stamp.write_text(json.dumps(identity,indent=2)+'\n')
-    import zipfile
+    import io,zipfile
     nested=build.BUILD/'test-nested';nested.mkdir(exist_ok=True)
-    for source in (repo/'tfc-integration/build/nested').glob('mixinextras-*.jar'):
-        with zipfile.ZipFile(source) as archive:
+    vs=next((repo/'mods').glob('valkyrienskies-*.jar'))
+    curios=next((repo/'mods').glob('curios-forge-*.jar'))
+    with zipfile.ZipFile(vs) as outer:
+        extras,= [name for name in outer.namelist() if Path(name).name.startswith('mixinextras-forge-') and name.endswith('.jar')]
+        with zipfile.ZipFile(io.BytesIO(outer.read(extras))) as archive:
             for name in archive.namelist():
                 if name.endswith('.jar'):
                     (nested/Path(name).name).write_bytes(archive.read(name))
-    jars=sorted(set((repo/'server').rglob('*.jar'))|set((build.SDK/'nested').glob('*.jar'))|set((repo/'tfc-integration/build/nested').glob('*.jar'))|set(nested.glob('*.jar')))
+    jars=sorted(set((repo/'server/libraries').rglob('*.jar'))|set(nested.glob('*.jar')))
     def order(path):
         text=str(path)
         if '/org/ow2/asm/' in text:
@@ -44,11 +47,11 @@ def main():
         if path.name=='forge-1.20.1-47.4.23-server.jar': return (2,(),text)
         return (3,(),text)
     jars.sort(key=order)
-    cp=os.pathsep.join(map(str,[root/'dist'/build.NAME,build.SDK/'client-named.jar',*jars]))
+    cp=os.pathsep.join(map(str,[root/'dist'/build.NAME,api,build.SDK/'runtime-srg.jar',curios,*jars]))
     harness=repo/'seasonal-leaves/tests/guardtest'
     run([javac,'--release','17','-proc:none','-cp',cp,'-d',folder,harness/'OfflineMixinService.java',harness/'OfflineProperties.java',root/'tests/guardtest/ArmorMixinTest.java'],build.BUILD/'mixin-compile.log')
     services=folder/'META-INF/services';services.mkdir(parents=True,exist_ok=True)
     (services/'org.spongepowered.asm.service.IMixinService').write_text('guardtest.OfflineMixinService\n')
     (services/'org.spongepowered.asm.service.IGlobalPropertyService').write_text('guardtest.OfflineProperties\n')
-    run([java,'-ea','-cp',str(folder)+os.pathsep+cp,'guardtest.ArmorMixinTest'],build.BUILD/'mixins.log')
+    run([java,'-ea','-cp',str(folder)+os.pathsep+cp,'guardtest.ArmorMixinTest',root/'dist'/build.NAME],build.BUILD/'mixins.log')
 if __name__=='__main__':main()

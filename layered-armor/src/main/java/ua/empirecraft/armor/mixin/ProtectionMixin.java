@@ -9,6 +9,6 @@ import org.spongepowered.asm.mixin.injection.*;
 import ua.empirecraft.armor.LayerData;
 @Mixin(value=LivingEntity.class,remap=false)
 public abstract class ProtectionMixin {
-    @Redirect(remap=false,method="getDamageAfterMagicAbsorb",at=@At(value="INVOKE",target="Lnet/minecraft/world/item/enchantment/EnchantmentHelper;getDamageProtection(Ljava/lang/Iterable;Lnet/minecraft/world/damagesource/DamageSource;)I"))
+    @Redirect(remap=false,method="m_6515_",at=@At(value="INVOKE",target="Lnet/minecraft/world/item/enchantment/EnchantmentHelper;m_44856_(Ljava/lang/Iterable;Lnet/minecraft/world/damagesource/DamageSource;)I"))
     private int allProtection(Iterable<ItemStack> equipment,DamageSource source){return EnchantmentHelper.getDamageProtection(LayerData.everyPiece(equipment),source);}
 }

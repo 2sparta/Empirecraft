@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="MIT"
 [[mods]]
 modId="empirecraft_armor"
-version="1.0.5"
+version="1.0.6"
 displayName="Empirecraft Layered Armor"
 description='''Wear padded armor, mail and outer armor sequentially with independent durability and a synchronized inventory view.'''
 [[dependencies.empirecraft_armor]]
@@ -22,5 +22,5 @@ side="BOTH"
 modId="curios"
 mandatory=false
 versionRange="[5,)"
-ordering="AFTER"
+ordering="NONE"
 side="BOTH"
