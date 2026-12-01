@@ -6,5 +6,6 @@
   "empirecraft.armor.order": "Remove outer armor first. Order: padding → mail → outer armor.",
   "empirecraft.armor.rank.0": "Padding",
   "empirecraft.armor.rank.1": "Mail",
-  "empirecraft.armor.rank.2": "Outer"
+  "empirecraft.armor.rank.2": "Outer",
+  "empirecraft.armor.curios": "Rings, amulets and clothing"
 }

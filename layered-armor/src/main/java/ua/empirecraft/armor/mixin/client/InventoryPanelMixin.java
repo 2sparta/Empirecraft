@@ -24,11 +24,6 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
         leftPos=centered<minimum?minimum:centered;
         PanelShift.shift(children(),leftPos-before);
     }
-    @Inject(remap=false,method="m_88315_(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",at=@At("HEAD"))
-    private void recipeBook(GuiGraphics gui,int x,int y,float partial,CallbackInfo ci) {
-        var screen=(InventoryScreen)(Object)this;
-        if(empirecraft$state().expanded()&&screen.getRecipeBookComponent().isVisible())LayerClient.toggle(screen,false);
-    }
     @Inject(remap=false,method="m_7286_(Lnet/minecraft/client/gui/GuiGraphics;FII)V",at=@At("TAIL"))
     private void panel(GuiGraphics gui,float partial,int x,int y,CallbackInfo ci) {
         if(!empirecraft$state().expanded())return;

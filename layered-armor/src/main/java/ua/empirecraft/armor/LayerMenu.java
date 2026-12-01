@@ -2,15 +2,20 @@ package ua.empirecraft.armor;
 
 import java.util.*;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
-/** A synchronized view of worn items, refreshed before each click and broadcast to avoid stale copies. */
+/** The wardrobe: layered armor slots and the worn curio slots in one window. */
 public final class LayerMenu extends AbstractContainerMenu {
+    public static final int WIDTH=190,HEIGHT=242;
+    public static final int LAYER_X0=30,LAYER_Y0=30,LAYER_STEP_X=22,LAYER_STEP_Y=22;
+    public static final int INV_X0=14,INV_Y0=160,INV_STEP=18,HOTBAR_Y=218;
+    public static final int LAYER_SLOTS=12;
+
     private final Player player;private boolean syncing;
+    public final List<String> curioIdentifiers=new ArrayList<>();
     private final SimpleContainer layers=new SimpleContainer(12) {
         @Override public void setChanged(){super.setChanged();if(!syncing&&player!=null&&!player.level().isClientSide)store();}
     };
@@ -24,16 +29,19 @@ public final class LayerMenu extends AbstractContainerMenu {
         refresh();
         for(int rank=0;rank<3;rank++)for(int column=0;column<4;column++) {
             final int layer=rank,col=column;
-            addSlot(new Slot(layers,rank*4+column,66+column*23,36+rank*22) {
+            addSlot(new Slot(layers,rank*4+column,LAYER_X0+col*LAYER_STEP_X,LAYER_Y0+rank*LAYER_STEP_Y) {
                 private boolean uncovered(){for(int above=layer+1;above<3;above++)if(!layers.getItem(above*4+col).isEmpty())return false;return true;}
                 @Override public boolean mayPlace(ItemStack item){return uncovered()&&!LayerData.layered(item)&&LayerData.slot(item)==LayerData.SLOTS.get(col)&&LayerData.rank(item)==layer;}
                 @Override public boolean mayPickup(Player actor){return uncovered()&&(actor.isCreative()||!EnchantmentHelper.hasBindingCurse(getItem()));}
                 @Override public int getMaxStackSize(){return 1;}
             });
         }
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,col+row*9+9,8+col*18,106+row*18));
-        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,164));
+        if(Wardrobe.present())for(var slot:WardrobeSlots.build(player,curioIdentifiers))addSlot(slot);
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,col+row*9+9,INV_X0+col*INV_STEP,INV_Y0+row*INV_STEP));
+        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,INV_X0+col*INV_STEP,HOTBAR_Y));
     }
+    public int curioStart(){return LAYER_SLOTS;}
+    public int inventoryStart(){return slots.size()-36;}
     private void refresh() {
         if(player.level().isClientSide)return;
         syncing=true;try {
@@ -55,9 +63,10 @@ public final class LayerMenu extends AbstractContainerMenu {
     @Override public boolean stillValid(Player actor){return actor==player&&actor.isAlive()&&!actor.isRemoved();}
     @Override public ItemStack quickMoveStack(Player actor,int index) {
         if(index<0||index>=slots.size())return ItemStack.EMPTY;
+        int inventoryStart=inventoryStart();
         Slot slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(actor))return ItemStack.EMPTY;
         ItemStack item=slot.getItem(),before=item.copy();
-        if(index<12){if(!moveItemStackTo(item,12,48,true))return ItemStack.EMPTY;}
+        if(index<inventoryStart){if(!moveItemStackTo(item,inventoryStart,slots.size(),true))return ItemStack.EMPTY;}
         else {
             int col=LayerData.SLOTS.indexOf(LayerData.slot(item)),rank=LayerData.rank(item);
             if(col<0||rank<0||!moveItemStackTo(item,rank*4+col,rank*4+col+1,false))return ItemStack.EMPTY;

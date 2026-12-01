@@ -25,6 +25,7 @@ public final class LayeredArmor {
     public static final RegistryObject<MenuType<LayerMenu>> MENU=MENUS.register("layers",()->IForgeMenuType.create((id,inv,data)->new LayerMenu(id,inv)));
     public static final SimpleChannel NETWORK=NetworkRegistry.newSimpleChannel(new ResourceLocation(ID,"main"),()->"2","2"::equals,"2"::equals);
     public record Toggle(boolean expanded) {}
+    public record Open() {}
     public LayeredArmor() {
         MENUS.register(FMLJavaModLoadingContext.get().getModEventBus());MinecraftForge.EVENT_BUS.register(this);
         NETWORK.registerMessage(0,Toggle.class,(packet,buffer)->buffer.writeBoolean(packet.expanded()),buffer->new Toggle(buffer.readBoolean()),(packet,context)->{
@@ -35,6 +36,13 @@ public final class LayeredArmor {
                     access.empirecraft$layers().expanded(packet.expanded()).ensureAttached();
                     menu.broadcastChanges();
                 }
+            });ctx.setPacketHandled(true);
+        },Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        NETWORK.registerMessage(1,Open.class,(packet,buffer)->{},buffer->new Open(),(packet,context)->{
+            var ctx=context.get();ctx.enqueueWork(()->{
+                var player=ctx.getSender();
+                if(player!=null&&player.isAlive()&&!player.isSpectator())
+                    player.openMenu(new SimpleMenuProvider((id,inventory,actor)->new LayerMenu(id,inventory),Component.translatable("empirecraft.armor.title")));
             });ctx.setPacketHandled(true);
         },Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
