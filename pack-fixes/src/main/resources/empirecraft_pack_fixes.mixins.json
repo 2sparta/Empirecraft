@@ -8,7 +8,8 @@
     "client.PonderSceneSafetyMixin",
     "client.CreateDescriptionSafetyMixin",
     "client.CreateJeiEmptyFilterMixin",
-    "client.CreativeTabStackGuardMixin"
+    "client.CreativeTabStackGuardMixin",
+    "client.FancyTabResolveMixin"
   ],
   "mixins": [
     "NavalFlagVisibilityMixin",
