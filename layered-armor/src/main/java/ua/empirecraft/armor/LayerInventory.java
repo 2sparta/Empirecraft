@@ -39,7 +39,7 @@ public final class LayerInventory {
     /** The wardrobe menu rebuilds its own slots on every scroll; put the armor views back at the end. */
     public LayerInventory ensureAttached(){if(!own.isEmpty()&&!menu.slots.contains(own.get(0))){attach();refresh();}return this;}
     /** Screen-space layout is fixed at construction; the wardrobe coordinates are shared with the panel. */
-    public static final int WARDROBE_X=182,WARDROBE_Y=22;
+    public static final int WARDROBE_X=-90,WARDROBE_Y=20;
     public int first(){return first;}
     public boolean owns(Slot slot){return own.contains(slot);}
     public boolean expanded(){return expanded;}

@@ -10,6 +10,8 @@
     "defaultRequire": 0
   },
   "client": [
-    "client.CurioButtonMixin"
+    "client.CurioButtonMixin",
+    "client.CuriosRenderButtonMixin",
+    "client.CurioLayerFilterMixin"
   ]
 }

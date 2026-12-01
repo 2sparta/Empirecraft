@@ -80,4 +80,40 @@ public final class Wardrobe {
         }catch(ReflectiveOperationException ignored){}
         return false;
     }
+    private static final Map<String,net.minecraft.world.entity.EquipmentSlot> BODY_OF=new HashMap<>();
+    private static final Set<String> LOW_LAYER=new HashSet<>(List.of("ring","bracelet","charm","necklace","amulet"));
+    static {
+        for(String id:List.of("head","headwear","hat"))BODY_OF.put(id,net.minecraft.world.entity.EquipmentSlot.HEAD);
+        for(String id:List.of("upperwear","chest"))BODY_OF.put(id,net.minecraft.world.entity.EquipmentSlot.CHEST);
+        for(String id:List.of("pants","legwear","legs"))BODY_OF.put(id,net.minecraft.world.entity.EquipmentSlot.LEGS);
+        for(String id:List.of("feet","shoes","boots"))BODY_OF.put(id,net.minecraft.world.entity.EquipmentSlot.FEET);
+    }
+    /** True when the curio in this slot is covered by a higher layer and must not be drawn. */
+    public static boolean covered(Player player,String id) {
+        if(player==null||id==null)return false;
+        String key=id.toLowerCase(Locale.ROOT);
+        var body=BODY_OF.get(key);
+        if(body!=null&&!player.getItemBySlot(body).isEmpty())return true;
+        if(!LOW_LAYER.contains(key))return false;
+        return worn(player,"hands")||!player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND).isEmpty();
+    }
+    private static boolean worn(Player player,String... slots) {
+        if(!present())return false;
+        bind();
+        if(curiosInventory==null)return false;
+        try {
+            var inventory=resolve(curiosInventory.invoke(null,player));
+            if(inventory instanceof Optional<?> found&&found.isPresent()) {
+                for(String slot:slots) {
+                    var handler=resolve(handlerStacks.invoke(found.get(),slot));
+                    if(handler instanceof Optional<?> entry&&entry.isPresent()) {
+                        var stacksHandle=stacks.invoke(entry.get());
+                        int count=(int)slotCount.invoke(entry.get());
+                        for(int i=0;i<count;i++)if(!((ItemStack)stackInSlot.invoke(stacksHandle,i)).isEmpty())return true;
+                    }
+                }
+            }
+        }catch(ReflectiveOperationException ignored){}
+        return false;
+    }
 }

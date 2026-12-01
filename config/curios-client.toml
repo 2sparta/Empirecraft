@@ -1,0 +1,4 @@
+[client]
+	renderCurios = true
+	enableButton = false
+	buttonXOffset = 0

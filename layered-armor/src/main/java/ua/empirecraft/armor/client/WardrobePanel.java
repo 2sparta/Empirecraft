@@ -20,7 +20,7 @@ public final class WardrobePanel {
         LayerInventory layers=access.empirecraft$layers();
         if(layers==null)return;
         layers.expanded(true).ensureAttached();
-        int panelX=container.getGuiLeft()+176+4,panelY=container.getGuiTop()+6;
+        int panelX=container.getGuiLeft()-92,panelY=container.getGuiTop()+4;
         if(panelX<0||panelY<0)return;
         GuiGraphics gui=event.getGuiGraphics();
         gui.fill(panelX-1,panelY-1,panelX+LayerInventory.WIDTH+1,panelY+90,0xff373737);
