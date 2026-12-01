@@ -703,12 +703,12 @@
     },
     {
       "id": "empirecraft_armory",
-      "file": "empirecraft-armory-1.3.0.jar",
-      "version": "1.3.0",
-      "sha256": "3e274ccb4ee4635deac6686c1ebe45045a7fdd8d6d73a192153bd9791f05e4f4",
-      "sha512": "fa1ecfb860b3c2b8b04b47469813153e7e0bafc5ab3172da21794b5e10a8b7ae137f46071e400aa805b99278649bd54ca9b6f1b6482a94a52ea969932d08006a",
-      "size": 367838,
-      "git_sha": "40f73b9ef9107f8e1f4934ba200e8d87a4ce6d93",
+      "file": "empirecraft-armory-1.3.1.jar",
+      "version": "1.3.1",
+      "sha256": "76701c48b6c713bc3df99e67eac25a905dfc5d5a1a92c8fb77e0f42a7c9042ae",
+      "sha512": "7ccdc66882a561ac22da9c84ecd7897e2c08bc3db1a5ae5d10fac7988dbbd9d22c589634345570f3ce6e604ed187a86895cc317436a6d7240b1ea23f404d81e3",
+      "size": 386234,
+      "git_sha": "a4d126076cea5cfbede0d5af7289b5384ede6cb9",
       "sides": [
         "client",
         "server"

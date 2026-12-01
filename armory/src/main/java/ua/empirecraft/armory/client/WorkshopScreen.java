@@ -42,7 +42,7 @@ public final class WorkshopScreen extends AbstractContainerScreen<WorkshopMenu> 
     private int currentStage(){return Math.min(3,Math.max(0,menu.stage()));}
     private AssemblyRecipe recipe(){int i=menu.selected();return i>=0&&i<recipes.size()?recipes.get(i):null;}
     private List<AssemblyRecipe> filtered(){String q=search==null?"":search.getValue().toLowerCase(Locale.ROOT).strip();if(!q.equals(filterKey)){filterKey=q;filteredCache=recipes.stream().filter(r->r.result.getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)||r.profile.construction().contains(q)||r.profile.metal().contains(q)).toList();}return filteredCache;}
-    public AssemblyPlan visiblePlan(){return cachedPlan;}
+    public AssemblyPlan visiblePlan(){if(cachedPlan==null){var r=recipe();if(r!=null)cachedPlan=AssemblyPlan.inspect(r,viewStage,i->menu.slots.get(i).getItem());}return cachedPlan;}
     private void refresh(){
         if(search==null)return;
         if(lastStage!=menu.stage()||lastSelected!=menu.selected()){viewStage=currentStage();materialPage=0;lastStage=menu.stage();lastSelected=menu.selected();}
