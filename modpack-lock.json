@@ -2290,7 +2290,7 @@
     },
     {
       "id": "siegeworks",
-      "file": "siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.3.jar",
+      "file": "siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.4.jar",
       "version": "0.1.0-beta.11",
       "sides": [
         "client",
@@ -2299,10 +2299,10 @@
       "added": true,
       "updated": true,
       "source": "local:siegeworks",
-      "sha256": "bfcbcc1ca4935385bab56be8bfad8380e9a968074f814a5acb1d3e573e5a3ab7",
-      "sha512": "f0e8fd4cb3fb8105a0c33df79de7e6bf1ff93261c4438adbbd12d6fd1c1c71dad936b6db66e1574f56a0852e5324cc7f05927588aff4a78da8070d2525ea55b8",
-      "size": 3470587,
-      "git_sha": "5f85f80d7ea3facb6d92384e7a9485491fac8311",
+      "sha256": "0d85fe51b34ea4f3fdcb23833bc7de5938ce34388c23ed8fd8dae026f4cddbe1",
+      "sha512": "bc25b25f411d78ab6f91a6860bc3648a1b910d05ce43ce52f45d5727ca4c9150a0d305035ca2f404ce3677720233b888fe8b380c2916b91caadf02bf3144f0a7",
+      "size": 3510479,
+      "git_sha": "55e93f02f02302e90993d39b65366ee36e8ec15b",
       "pin_reason": "Paired Siegeworks integration: steel construction, current-world Towny protection, Recruits 1.15.2 and Valkyrien Skies deck/projectile compatibility."
     },
     {

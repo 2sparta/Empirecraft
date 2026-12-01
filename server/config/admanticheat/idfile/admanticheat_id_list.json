@@ -819,7 +819,7 @@
     {
       "id": "siegeworks",
       "version": "0.1.0-beta.11",
-      "sha256": "bfcbcc1ca4935385bab56be8bfad8380e9a968074f814a5acb1d3e573e5a3ab7",
+      "sha256": "0d85fe51b34ea4f3fdcb23833bc7de5938ce34388c23ed8fd8dae026f4cddbe1",
       "filePresent": true
     },
     {
@@ -1022,6 +1022,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1796153089582,
-  "integrityHash": "b0551fb0db774a6bff384e7d79894996dd9dd873bc9c2b11dd2ac3cbd84e9add"
+  "lastUpdated": 1796156552615,
+  "integrityHash": "37440121f949f665424a9cf1f2c8357c7ac27f039d2842438263130134a6b23c"
 }

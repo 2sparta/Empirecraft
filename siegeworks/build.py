@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 ROOT=Path(__file__).resolve().parent;REPO=ROOT.parent
 SDK=Path('../work/armor/sdk');JDK=Path('/usr/lib/jvm/java-21-openjdk-amd64');REF=Path('/tmp/ec')
-NAME='siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.1.jar'
+NAME='siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.4.jar'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def archive(p,files):
  p.parent.mkdir(parents=True,exist_ok=True)
@@ -33,7 +33,7 @@ def main():
  with zipfile.ZipFile(ROOT/'upstream/siegeworks-forge-0.1.0-beta.11-1.20.1.jar') as z:files={n:z.read(n) for n in z.namelist() if not n.endswith('/')}
  with zipfile.ZipFile(output) as z:files.update({n:z.read(n) for n in z.namelist() if n.endswith('.class')})
  files.update({f.relative_to(ROOT/'generated-data').as_posix():f.read_bytes() for f in (ROOT/'generated-data').rglob('*') if f.is_file()})
- files['empirecraft_siegeworks.mixins.json']=(json.dumps(dict(required=True,minVersion='0.8',package='ua.empirecraft.siegeworks.mixin',compatibilityLevel='JAVA_17',mixins=['ProtectedBlocks','Debris','ExplosionFinal'],injectors={'defaultRequire':1}))).encode()
+ files['empirecraft_siegeworks.mixins.json']=(json.dumps(dict(required=True,minVersion='0.8',package='ua.empirecraft.siegeworks.mixin',compatibilityLevel='JAVA_17',mixins=['ProtectedBlocks','Debris','ExplosionFinal','LadderRestCache'],injectors={'defaultRequire':1}))).encode()
  manifest=files['META-INF/MANIFEST.MF'].decode();manifest=manifest.replace('MixinConfigs: ','MixinConfigs: empirecraft_siegeworks.mixins.json,');files['META-INF/MANIFEST.MF']=manifest.encode()
  assert all(sha(ROOT/n)==digest for n,digest in fingerprint.items()),'Build source changed during compilation'
  target=ROOT/'dist'/NAME;archive(target,files);target.with_suffix('.jar.sha256').write_text(sha(target)+'  '+NAME+'\n')
