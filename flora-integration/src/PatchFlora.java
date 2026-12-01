@@ -26,6 +26,8 @@ public final class PatchFlora {
     public static void main(String[] args) throws Exception {
         try (JarFile source = new JarFile(args[0])) {
             Path out = Path.of(args[1]);
+            patch(source, out, "common/block/JarBlock", PatchFlora::removeDuplicateJams);
+            if (args.length == 3 && args[2].equals("--jam-only")) return;
             patch(source, out, "common/block/FlaxBlock", node -> guard(
                     method(node, "m_213898_", "(" + STATE + LEVEL + POS + "Lnet/minecraft/util/RandomSource;)V"),
                     "mayGrow", "(" + STATE + LEVEL + POS + ")Z", RETURN, 1, 2, 3));
@@ -77,6 +79,29 @@ public final class PatchFlora {
                 event.instructions.insert(checks);
             });
         }
+    }
+
+    private static void removeDuplicateJams(ClassNode node) {
+        var jam = method(node, "jamForFruit",
+                "(Lnet/minecraft/world/item/ItemStack;)L" + BASE + "common/block/JamJarBlock;");
+        int removed = 0;
+        for (var insn : jam.instructions.toArray()) {
+            if (!(insn instanceof org.objectweb.asm.tree.FieldInsnNode field)
+                    || field.getOpcode() != GETSTATIC
+                    || !field.owner.equals(BASE + "common/registry/ModBlocks")
+                    || !java.util.Set.of("APPLE_JAM", "BLUEBERRY_JAM").contains(field.name)) continue;
+            var next = field.getNext();
+            if (!(next instanceof MethodInsnNode get) || !get.name.equals("get")
+                    || next.getNext().getOpcode() != CHECKCAST
+                    || next.getNext().getNext().getOpcode() != ARETURN) {
+                throw new IllegalStateException("Unexpected jam branch for " + field.name);
+            }
+            jam.instructions.remove(next.getNext());
+            jam.instructions.remove(next);
+            jam.instructions.set(field, new InsnNode(ACONST_NULL));
+            removed++;
+        }
+        if (removed != 2) throw new IllegalStateException("Expected to disable both duplicate jams");
     }
 
     private static void guard(MethodNode method, String name, String signature, int result, int... parameters) {

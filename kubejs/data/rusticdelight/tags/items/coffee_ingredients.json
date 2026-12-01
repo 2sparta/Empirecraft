@@ -1,7 +1,6 @@
 {
   "replace": true,
   "values": [
-    "farmersrespite:coffee_beans",
-    "rusticdelight:roasted_coffee_beans"
+    "farmersrespite:coffee_beans"
   ]
 }

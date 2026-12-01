@@ -2,9 +2,9 @@
   "minecraft": "1.20.1",
   "mohist": "71a84ff7",
   "forge": "47.4.23",
-  "client_jar_count": 137,
-  "server_jar_count": 145,
-  "updated_mod_count": 100,
+  "client_jar_count": 138,
+  "server_jar_count": 146,
+  "updated_mod_count": 101,
   "mods": [
     {
       "id": "accuratehitboxes",
@@ -1388,16 +1388,16 @@
     },
     {
       "id": "floraexpansion",
-      "file": "floraexpansion-0.5-empirecraft.1-forge-mc1.20.1.jar",
-      "version": "0.5-empirecraft.1",
+      "file": "floraexpansion-0.5-empirecraft.2-forge-mc1.20.1.jar",
+      "version": "0.5-empirecraft.2",
       "sides": [
         "client",
         "server"
       ],
-      "sha256": "b65f68fd57762556a80c71114fb4c9d16ea5a4a0b70b7e366d5a960e2032499c",
-      "sha512": "c8eaab4ae88cc93f58bbc1e742b5a47c7e6c5c1f995bd1ceb17927b1c05e2b683dca1fe5b6b90c39150a154cb439859f3a5911ee565883cad4b365077ae8926f",
-      "size": 2685662,
-      "git_sha": "854bd9cc7e8a98cbecbc306613fde671a2dd7d37",
+      "sha256": "b5b979b81e904c78a59073f0af8c8425eac567383acf60aed16c81aa5eb0e7b5",
+      "sha512": "b91b7f2747a58745341582a19d0fb400272232ee053057bd0676b37506cf702602f470adb3d9f1ecfbc3aa31a8c61fbcb9f0cfd6ada82e47a8961cb3dafb0840",
+      "size": 2685021,
+      "git_sha": "6bd0f45cbd28820db9ab29e8c40125212a85cc82",
       "source": "local:flora-integration",
       "updated": true
     },
@@ -2250,6 +2250,26 @@
       "size": 562461,
       "pin_reason": "New releases remove registered content present in the existing world.",
       "sha256": "8cb08b1ec4a0ab333d88f3ed5cf9e0302316e6a343c651616ed5731f48ba0423"
+    },
+    {
+      "id": "selling_bin",
+      "file": "selling_bin-1.4.3-FORGE-1.20.1.jar",
+      "version": "1.4.3-FORGE-1.20.1",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
+      "sha512": "6049adc2654806ed0e58afb8a8959c446a43c8f301b1db2728e12445dadf6feb4d6a1100b355ea33dce7fc1402e5e3231d1d5d8f80505ddf6d25531bd7948f5a",
+      "size": 2013025,
+      "git_sha": "73ecfb7b32e4e5fd56bc1d686fc79ef835c8d1ec",
+      "source": "local:starcatcher-upgrade",
+      "updated": true,
+      "modrinth_project": "niDbB1Li",
+      "modrinth_version": "nwMVjLFa",
+      "upstream_url": "https://cdn.modrinth.com/data/niDbB1Li/versions/nwMVjLFa/selling_bin-1.4.3-FORGE-1.20.1.jar",
+      "upstream_sha512": "9f339d22d5bc7ef21b2c7659fa2f94869736fbc6b7999c8fe78f4d6943eaf00030e5e117f5f8498cb863b0b0eb422e34e788c50a4e60208e59cd8b8d91948f47",
+      "pin_reason": "Official Forge 1.20.1 release, SHA-512 verified; preserves native content exclusions. Sources and reproducible upgrade: starcatcher-upgrade/."
     },
     {
       "id": "sereneseasons",
