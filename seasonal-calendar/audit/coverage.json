@@ -131,8 +131,8 @@
     "voicechat-forge-1.20.1-2.6.22.jar": "727d31c11905be6af05686c619dd62a1ed4e451c47670cf5e9804c1ac8871386",
     "vs_sails-1.20.1-0.3.2-empirecraft.19.2-forge.jar": "df9ed447b36b629fe6e64b04785d828435f7d7a565cc24621e9d6eed7b66dbd5",
     "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar": "933f30375180c27a70a94aa59757ced14175bb9155a83e92c8151f8db229d442",
-    "empirecraft-layered-armor-1.0.5.jar": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57",
-    "empirecraft-forging-1.2.0.jar": "91d39ecf047610faf5c80fe4c989c53d6c498f8cd7d55a18cd6a862a6039113b"
+    "empirecraft-forging-1.2.0.jar": "91d39ecf047610faf5c80fe4c989c53d6c498f8cd7d55a18cd6a862a6039113b",
+    "empirecraft-layered-armor-1.0.6.jar": "f6a88a8068ac456a2bd706a1dc33e75b2b62156fba30296bcaf0e1aa4dc34e4c"
   },
   "plants": {
     "caupona:fig_fruits": {

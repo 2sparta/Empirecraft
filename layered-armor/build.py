@@ -4,7 +4,7 @@ import hashlib,json,os,shlex,shutil,subprocess,zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent;REPO=ROOT.parent;BUILD=REPO/'work/armor/build';SDK=Path(os.environ.get('EMPIRECRAFT_ARMOR_SDK',str(REPO/'work/armor/sdk')))
-NAME='empirecraft-layered-armor-1.0.5.jar'
+NAME='empirecraft-layered-armor-1.0.6.jar'
 MIXIN_CONFIG='empirecraft_armor.mixins.json'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def archive(path,entries):
@@ -28,7 +28,7 @@ def main():
     subprocess.run([str(java),'-Xmx1G','-cp',remapper,'dev.architectury.tinyremapper.Main',str(BUILD/'mod-named.jar'),str(BUILD/'mod-srg.jar'),str(SDK/'named-srg.tiny'),'named','srg',*cp,'--ignoreConflicts'],check=True)
     with zipfile.ZipFile(BUILD/'mod-srg.jar') as z:entries={n:z.read(n) for n in z.namelist() if n.endswith('.class')}
     resources=ROOT/'src/main/resources';entries.update({p.relative_to(resources).as_posix():p.read_bytes() for p in resources.rglob('*') if p.is_file()})
-    entries['META-INF/MANIFEST.MF']=('Manifest-Version: 1.0\nMixinConfigs: '+MIXIN_CONFIG+' empirecraft_armor.wardrobe.mixins.json\n\n').encode()
+    entries['META-INF/MANIFEST.MF']=('Manifest-Version: 1.0\nMixinConfigs: '+MIXIN_CONFIG+',empirecraft_armor.wardrobe.mixins.json\n\n').encode()
     entries['LICENSE']=(ROOT/'LICENSE').read_bytes()
     target=ROOT/'dist'/NAME;archive(target,entries);target.with_suffix('.jar.sha256').write_text(sha(target)+'  '+NAME+'\n')
     print('LAYERED_ARMOR_BUILD_PASS',NAME,sha(target))

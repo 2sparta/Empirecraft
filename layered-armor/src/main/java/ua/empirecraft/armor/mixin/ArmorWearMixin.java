@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.empirecraft.armor.*;
 @Mixin(value=Inventory.class,remap=false)
 public abstract class ArmorWearMixin {
-    @Inject(remap=false,method="hurtArmor",at=@At("HEAD")) private void innerWear(DamageSource source,float damage,int[] slots,CallbackInfo ci) {
+    @Inject(remap=false,method="m_150072_",at=@At("HEAD")) private void innerWear(DamageSource source,float damage,int[] slots,CallbackInfo ci) {
         ArmorWear.clearPrevious();if(damage<=0)return;
         Player player=((Inventory)(Object)this).player;
         Inventory inventory=(Inventory)(Object)this;
@@ -21,7 +21,7 @@ public abstract class ArmorWearMixin {
             }
         }
     }
-    @Inject(remap=false,method="hurtArmor",at=@At("RETURN")) private void retainInner(DamageSource source,float damage,int[] slots,CallbackInfo ci) {
+    @Inject(remap=false,method="m_150072_",at=@At("RETURN")) private void retainInner(DamageSource source,float damage,int[] slots,CallbackInfo ci) {
         Inventory inventory=(Inventory)(Object)this;
         NonNullList<ItemStack> armor=inventory.armor;
         if(ArmorWear.anyPrevious())ArmorWear.restore(armor);

@@ -378,10 +378,10 @@
     "sha": "1bbf58c87c7c4a44c99d0af846a0de3d4f4b5a4c"
   },
   {
-    "name": "empirecraft-layered-armor-1.0.5.jar",
-    "path": "server/mods/empirecraft-layered-armor-1.0.5.jar",
-    "size": 51311,
-    "sha": "cd51c30d80c23282320e49484ffb656416675fa7"
+    "name": "empirecraft-layered-armor-1.0.6.jar",
+    "path": "server/mods/empirecraft-layered-armor-1.0.6.jar",
+    "size": 51169,
+    "sha": "e2b5ca2d93d648bd2fc04da021fa81c4f07ba032"
   },
   {
     "name": "empirecraft-locks-compat-1.0.0.jar",

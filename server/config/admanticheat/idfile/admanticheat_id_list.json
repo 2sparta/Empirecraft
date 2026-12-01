@@ -752,8 +752,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "version": "1.0.5",
-      "sha256": "ac3b53a8ea062ce618a53efb80b06a0e2bdaa6e11dac7ea9672cd7ee12d0cf57",
+      "version": "1.0.6",
+      "sha256": "f6a88a8068ac456a2bd706a1dc33e75b2b62156fba30296bcaf0e1aa4dc34e4c",
       "filePresent": true
     },
     {
@@ -1023,5 +1023,5 @@
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
   "lastUpdated": 1796056244381,
-  "integrityHash": "da0da30724303ae492a4cfb3a57b2559011d4f14363579f85b2b2ade92ab6e34"
+  "integrityHash": "e4fca94f420307d75ec101e017a78a1a7d3fd876328ae0a1ef0db1dd169af987"
 }
