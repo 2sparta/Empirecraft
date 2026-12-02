@@ -15,7 +15,7 @@ def install():
         if not target.exists():target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/'defaults/legendarysurvivaloverhaul-common.toml',target)
     path=REPO/'modpack-lock.json';lock=json.loads(path.read_text());rows={r['id']:r for r in lock['mods']}
     if 'legendarysurvivaloverhaul' not in rows:
-        row=dict(id='legendarysurvivaloverhaul',file=build.NAME,version='1.20.1-2.4.7-empirecraft.1',sides=['client','server'],added=True,updated=True,source='local:survival-overhaul',pin_reason='Vanilla health; health/limb capabilities, medical content and potion registrations removed. Physical inner armor linings, nonduplicating canteen boiling, embedded UK/RU and actual pack consumable thirst profiles. Exact sources and native checks in survival-overhaul/.');lock['mods'].append(row)
+        row=dict(id='legendarysurvivaloverhaul',file=build.NAME,version='1.20.1-2.4.7-empirecraft.3',sides=['client','server'],added=True,updated=True,source='local:survival-overhaul',pin_reason='Vanilla health; health/limb capabilities, medical content and potion registrations removed. Physical inner armor linings, nonduplicating canteen boiling, embedded UK/RU and actual pack consumable thirst profiles. Exact sources and native checks in survival-overhaul/.');lock['mods'].append(row)
     write(path,lock)
     manifest_path=REPO/'validation/installed-releases-2026-11-01.json';manifest=json.loads(manifest_path.read_text())
     if not any(row['id']=='legendarysurvivaloverhaul' for row in manifest['releases']):manifest['releases'].append(dict(next(row for row in lock['mods'] if row['id']=='legendarysurvivaloverhaul'),artifact='survival-overhaul/dist/'+build.NAME))

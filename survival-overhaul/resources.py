@@ -18,8 +18,8 @@ def adapt(files):
         if name.startswith('data/') and name.endswith('.json'):
             text=files[name].decode()
             if any(f'{MID}:{item}"' in text for item in retired):files.pop(name)
-    metadata=files['META-INF/mods.toml'].decode().replace('version="1.20.1-2.4.7"','version="1.20.1-2.4.7-empirecraft.1"')
-    metadata+='\n[[dependencies.legendarysurvivaloverhaul]]\nmodId="empirecraft_armor"\nmandatory=true\nversionRange="[1.0.0,1.1)"\nordering="AFTER"\nside="BOTH"\n';files['META-INF/mods.toml']=metadata.encode()
+    metadata=files['META-INF/mods.toml'].decode().replace('version="1.20.1-2.4.7"','version="1.20.1-2.4.7-empirecraft.3"')
+    metadata+='\n[[dependencies.legendarysurvivaloverhaul]]\nmodId="empirecraft_armor"\nmandatory=true\nversionRange="[1.0.0,2.0)"\nordering="AFTER"\nside="BOTH"\n';files['META-INF/mods.toml']=metadata.encode()
     recipes={
         'heating_coat_1':craft(f'{MID}:heating_coat_1',['farmersdelight:canvas','#minecraft:wool','minecraft:string']),
         'cooling_coat_1':craft(f'{MID}:cooling_coat_1',['farmersdelight:canvas','supplementaries:flax','minecraft:string']),

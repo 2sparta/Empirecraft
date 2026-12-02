@@ -701,8 +701,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "file": "empirecraft-layered-armor-1.0.9.jar",
-      "version": "1.0.9",
+      "file": "empirecraft-layered-armor-1.1.0.jar",
+      "version": "1.1.0",
       "sides": [
         "client",
         "server"
@@ -711,10 +711,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "eb9bdb58a78e0c14f581de5c892e6ee1688021fb065c2ee478bbedf3fda320c3",
-      "sha512": "6eeadab55b9a9987246abc255d11bb9dfb43205dc81bbfc76d205e89a5cdf64eff1e94b78061a8531bbc161d20da4287de79390dc03e6fca29b75d26a2ee6d76",
-      "size": 55101,
-      "git_sha": "f2710c8df60feba422a12088c6f00db21de9c7f7"
+      "sha256": "a3867548706890343f82b1171240aa2690ad5b2db5ce7211c1db1590df3132a0",
+      "sha512": "f14406d736045230bcb6864e905e8477cd3632aa23ca9d19bf68053442aa09633b1eb2ad23fac879bb2229b8751a9669716ce66d2fbc5cd2d574de8e6fbae609",
+      "size": 49204,
+      "git_sha": "9d72b4cd99fe1ad0c91fa0c429a0a462be091149"
     },
     {
       "id": "empirecraft_armory",
@@ -1762,8 +1762,8 @@
     },
     {
       "id": "legendarysurvivaloverhaul",
-      "file": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.2.jar",
-      "version": "1.20.1-2.4.7-empirecraft.2",
+      "file": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar",
+      "version": "1.20.1-2.4.7-empirecraft.3",
       "sides": [
         "client",
         "server"
@@ -1772,10 +1772,10 @@
       "updated": true,
       "source": "local:kitchen-fixes",
       "pin_reason": "Paired kitchen and native stone-regrowth fixes layered over previous native exclusions. Exact inputs, overlays, tests and limits: kitchen-fixes/.",
-      "sha256": "a1947087f084df26e7bc0573654f1417d0666d4793517ea0c24b16ccc099c42a",
-      "sha512": "7ddec9c4fa05f1e5071401e40784f9e65c4d04ab826cc70d44139ab94024aea29b88cb118d9f191713b66595b5fbaa4236f2386641dc209234def3285a1ede44",
-      "size": 3422329,
-      "git_sha": "222d264c8dac91b276d250bd0a7305bc8dde0157"
+      "sha256": "7d748b98ca85740469e0fe39e079d3caa3ab7857a7ed082b913c1b8d5c04a58c",
+      "sha512": "69de6443a733669bc29431f223f3554634447a597df13826a9ff58f6af73b2b74f96da21353fd585360d0a9c79aa2512758fcfe531d424b7f6ec43d40a6be0f5",
+      "size": 3419625,
+      "git_sha": "8aef661d7993e13401cc6a2b127c63c3a24a4c12"
     },
     {
       "id": "libtooltips",
