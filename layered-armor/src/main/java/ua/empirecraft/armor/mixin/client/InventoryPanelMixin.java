@@ -71,9 +71,8 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
             gui.fill(sx,sy,sx+1,sy+16,0xff2b2b2b);
         }
         int curiosTop=topPos+LayerInventory.ORIGIN_Y+3*LayerInventory.STEP+6;
-        int inset=CuriosPanel.inset();
         for(int i=0;i<empirecraft$curiosRows()*CuriosPanel.COLUMNS;i++) {
-            int sx=leftPos+LayerInventory.ORIGIN_X+inset+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
+            int sx=leftPos+LayerInventory.ORIGIN_X+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
             gui.fill(sx-1,sy-1,sx+17,sy+17,0xff8b8b8b);
             gui.fill(sx,sy,sx+16,sy+16,0xff373737);
             gui.fill(sx,sy,sx+16,sy+1,0xff2b2b2b);
@@ -93,17 +92,16 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
             RenderSystem.disableBlend();
         }
         int curiosTop=topPos+LayerInventory.ORIGIN_Y+3*LayerInventory.STEP+6;
-        int inset=CuriosPanel.inset();
         CuriosPanel.Entry[] entries=CuriosPanel.of(empirecraft$player());
         for(int i=0;i<entries.length;i++) {
             CuriosPanel.Entry entry=entries[i];
-            int sx=leftPos+LayerInventory.ORIGIN_X+inset+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
+            int sx=leftPos+LayerInventory.ORIGIN_X+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
             if(entry.stack.isEmpty())CuriosPanel.drawIcon(gui,sx,sy,entry.id);
             else gui.renderFakeItem(entry.stack,sx,sy);
         }
         int hoverIndex=-1;
         for(int i=0;i<entries.length;i++) {
-            int sx=leftPos+LayerInventory.ORIGIN_X+inset+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
+            int sx=leftPos+LayerInventory.ORIGIN_X+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
             if(x>=sx&&x<sx+16&&y>=sy&&y<sy+16)hoverIndex=i;
         }
         if(hoverIndex>=0)gui.renderTooltip(font,CuriosPanel.label(entries[hoverIndex].id),x,y);

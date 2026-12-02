@@ -11,11 +11,13 @@ import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import ua.empirecraft.armor.Wardrobe;
 
-/** The curio slots this pack actually uses, laid out like the normal Curios panel: two columns. */
+/** Curio slots this pack actually fills, laid out like the Curios panel. */
 public final class CuriosPanel {
-    public static final int COLUMNS=2;
-    private static final String[] LAYOUT={"head","necklace","back","body","bracelet","hands","ring","belt","charm"};
-    private static final Map<String,ResourceLocation> EMPTY=new HashMap<>();
+    public static final int COLUMNS=4;
+    /** Order follows the normal Curios menu; clothes come after their jewellery equivalents. */
+    private static final String[] LAYOUT={"head","necklace","back","cape","body","upperwear","pants","legwear",
+        "bracelet","hands","gloves","ring","belt","charm","armor_cosmetics"};
+    private static final Map<String,ResourceLocation> ICONS=new HashMap<>();
     /** One panel cell: the curio type and the stack worn there. */
     public static final class Entry {
         public final String id;
@@ -36,18 +38,18 @@ public final class CuriosPanel {
         }
         return out.toArray(new Entry[0]);
     }
-    public static int rows(int count){return (count+1)/2;}
+    public static int rows(int count){return (count+COLUMNS-1)/COLUMNS;}
     /** Panel height with the curio section attached; Math lives here so the mixin body stays metadata-clean. */
-    public static int panelBottom(int rows){return Math.max(68,10+3*18+6+rows*18+2);}
-    /** Left inset that centres the two-column block under the four-column layer grid. */
-    public static int inset(){return 18;}
+    public static int panelBottom(int rows){return 10+3*18+6+rows*18+2;}
     public static Component label(String id){return Component.translatable("curios.identifier.".concat(id));}
-    /** Empty slot as Curios draws it: its own 16x16 glyph texture. */
+    /** Empty slot as Curios draws it, using the icon registered for the slot type. */
     public static void drawIcon(GuiGraphics gui,int x,int y,String id) {
-        ResourceLocation tex=EMPTY.get(id);
+        ResourceLocation tex=ICONS.get(id);
         if(tex==null) {
-            tex=new ResourceLocation("curios","textures/slot/empty_".concat(id).concat("_slot.png"));
-            EMPTY.put(id,tex);
+            ResourceLocation icon=CuriosApi.getSlotIcon(id);
+            if(icon==null)return;
+            tex=new ResourceLocation(icon.getNamespace(),"textures/".concat(icon.getPath()).concat(".png"));
+            ICONS.put(id,tex);
         }
         gui.blit(tex,x,y,0,0,16,16,16,16);
     }
