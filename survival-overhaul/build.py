@@ -3,7 +3,7 @@
 import hashlib,json,os,shlex,shutil,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent;REPO=ROOT.parent;BUILD=ROOT/'build';SDK=REPO/'sails/build'
-NAME='legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.1.jar'
+NAME='legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def archive(path,files):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -17,7 +17,7 @@ def main():
     named=BUILD/'lso-named.jar'
     if not named.exists():subprocess.run([str(java),'-Xmx1G','-cp',remapper,'dev.architectury.tinyremapper.Main',str(source),str(named),str(SDK/'named-srg.tiny'),'srg','named',str(SDK/'runtime-srg.jar'),'--ignoreConflicts'],check=True)
     flags=shlex.split((SDK/'javac.args').read_text());api=flags[flags.index('-cp')+1]
-    cp=os.pathsep.join(map(str,[SDK/'runtime-named.jar',SDK/'client-named.jar',named,REPO/'mods/empirecraft-layered-armor-1.0.0.jar']))+os.pathsep+api
+    cp=os.pathsep.join(map(str,[SDK/'runtime-named.jar',SDK/'client-named.jar',named,REPO/'mods/empirecraft-layered-armor-1.1.0.jar']))+os.pathsep+api
     classes=BUILD/'classes';shutil.rmtree(classes,ignore_errors=True);classes.mkdir()
     arguments=['--release','17','-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(classes),*map(str,sorted((ROOT/'src/main/java').rglob('*.java')))];argfile=BUILD/'compile.args';argfile.write_text('\n'.join('"'+s.replace('\\','\\\\').replace('"','\\"')+'"' for s in arguments))
     subprocess.run([str(javac),'@'+str(argfile)],check=True)

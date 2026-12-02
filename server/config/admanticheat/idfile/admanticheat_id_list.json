@@ -752,14 +752,14 @@
     },
     {
       "id": "empirecraft_armor",
-      "version": "1.0.9",
-      "sha256": "eb9bdb58a78e0c14f581de5c892e6ee1688021fb065c2ee478bbedf3fda320c3",
+      "version": "1.1.0",
+      "sha256": "a3867548706890343f82b1171240aa2690ad5b2db5ce7211c1db1590df3132a0",
       "filePresent": true
     },
     {
       "id": "legendarysurvivaloverhaul",
-      "version": "1.20.1-2.4.7-empirecraft.2",
-      "sha256": "a1947087f084df26e7bc0573654f1417d0666d4793517ea0c24b16ccc099c42a",
+      "version": "1.20.1-2.4.7-empirecraft.3",
+      "sha256": "7d748b98ca85740469e0fe39e079d3caa3ab7857a7ed082b913c1b8d5c04a58c",
       "filePresent": true
     },
     {
@@ -1022,6 +1022,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1796207253449,
-  "integrityHash": "78c44f973e299e2bc15f38e5fc5948d5fc1077b39f48d8ad0cd82a0ecb6dddf7"
+  "lastUpdated": 1796215766826,
+  "integrityHash": "27ffef24faf49fa4d56d194356776928df69910ae9f8b77adf20ae15fade3365"
 }

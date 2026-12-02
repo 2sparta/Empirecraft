@@ -54,12 +54,6 @@
     "sha": "99fc910248a7bd3b4f5cf643b1d281914cac9231"
   },
   {
-    "name": "Medieval Decoration v.1.2 1.20.1.jar",
-    "path": "mods/Medieval Decoration v.1.2 1.20.1.jar",
-    "size": 263637,
-    "sha": "49b3f45a3aedeb18367f199b57c2fb3173f06fa9"
-  },
-  {
     "name": "OELib-forge-1.20.1-0.2.4.1.jar",
     "path": "mods/OELib-forge-1.20.1-0.2.4.1.jar",
     "size": 873384,
@@ -84,16 +78,16 @@
     "sha": "0a80446dd10d08f9e350377f0df07bdefecab2ea"
   },
   {
-    "name": "TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.3.jar",
-    "path": "mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.3.jar",
-    "size": 45985324,
-    "sha": "4ef4658ab8cdd426242a1ca068d20acc4504628c"
+    "name": "TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.4.jar",
+    "path": "mods/TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.4.jar",
+    "size": 45736853,
+    "sha": "24a62654aca5a65d0c4dd2701fb701a7e7e7f093"
   },
   {
     "name": "TownyRecruits.jar",
     "path": "mods/TownyRecruits.jar",
-    "size": 694308,
-    "sha": "3ed1756ca87bb840d49ac0184625f0df352a9955"
+    "size": 717395,
+    "sha": "9c8bd9cf163d7d1cb1bf0894a58cba8d572d4ecf"
   },
   {
     "name": "TreeChop-1.20.1-forge-0.19.0-fixed.jar",
@@ -180,16 +174,22 @@
     "sha": "f7d68f3623efe99798845eb4cbe9a8fa7958609a"
   },
   {
-    "name": "chineseweapons-forge-1.20.1-1.2.1.6-empirecraft.1.jar",
-    "path": "mods/chineseweapons-forge-1.20.1-1.2.1.6-empirecraft.1.jar",
-    "size": 1924959,
-    "sha": "c944c5feb6bb162567bfb7693ad02e5fc6865ce8"
+    "name": "chineseweapons-forge-1.20.1-1.2.1.6-empirecraft.2.jar",
+    "path": "mods/chineseweapons-forge-1.20.1-1.2.1.6-empirecraft.2.jar",
+    "size": 1920550,
+    "sha": "b4e637752817f2d7cbac5d53eda0c282f8eedcec"
   },
   {
     "name": "chipped-forge-1.20.1-3.0.7-empirecraft.3.jar",
     "path": "mods/chipped-forge-1.20.1-3.0.7-empirecraft.3.jar",
     "size": 12995558,
     "sha": "8b7e1eae869aac76c523a6a7343d11fe8f652277"
+  },
+  {
+    "name": "citadel-2.6.3-1.20.1.jar",
+    "path": "mods/citadel-2.6.3-1.20.1.jar",
+    "size": 3185275,
+    "sha": "f26a2720a00169d362cc8e4755b45cc5a4692e51"
   },
   {
     "name": "cloth-config-11.1.136-forge.jar",
@@ -240,6 +240,12 @@
     "sha": "561e8317b7df980a0a8d6824ac65fbc96f8c9ce5"
   },
   {
+    "name": "curios-forge-5.14.1+1.20.1.jar",
+    "path": "mods/curios-forge-5.14.1+1.20.1.jar",
+    "size": 398066,
+    "sha": "2d639274b95497dff2909278c84c5d4676720f68"
+  },
+  {
     "name": "dawnoftimebuilder-forge-1.20.1-1.5.42.jar",
     "path": "mods/dawnoftimebuilder-forge-1.20.1-1.5.42.jar",
     "size": 2844717,
@@ -256,6 +262,12 @@
     "path": "mods/diegesis-forge-1.20.1-1.0.0-beta.11-empirecraft.1.jar",
     "size": 964910,
     "sha": "dd0aa70b145a3b1474ed871b1da2fdd97349a5c6"
+  },
+  {
+    "name": "downedstate-1.0.0.jar",
+    "path": "mods/downedstate-1.0.0.jar",
+    "size": 706474,
+    "sha": "d9f8d65d06ef8284abe2f7ef7d5c43f8c95a68a4"
   },
   {
     "name": "dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar",
@@ -276,10 +288,10 @@
     "sha": "e71d8cb8c1799bba8d78e7d722893dcde2a31fb9"
   },
   {
-    "name": "empirecraft-armory-1.2.0.jar",
-    "path": "mods/empirecraft-armory-1.2.0.jar",
-    "size": 381275,
-    "sha": "3b26b2c3c05e7fad58ec0bffaa03896f244244c1"
+    "name": "empirecraft-armory-1.3.1.jar",
+    "path": "mods/empirecraft-armory-1.3.1.jar",
+    "size": 386234,
+    "sha": "a4d126076cea5cfbede0d5af7289b5384ede6cb9"
   },
   {
     "name": "empirecraft-calendar-1.2.4.jar",
@@ -288,16 +300,28 @@
     "sha": "d07b8810cdef32645dad0fe4c211c65132f30aee"
   },
   {
-    "name": "empirecraft-casting-1.3.2.jar",
-    "path": "mods/empirecraft-casting-1.3.2.jar",
-    "size": 205113,
-    "sha": "0b15c77bd9826d1819d11f8d303ed8080d20c31f"
+    "name": "empirecraft-casting-1.4.0.jar",
+    "path": "mods/empirecraft-casting-1.4.0.jar",
+    "size": 192028,
+    "sha": "ce6ee2a978ea1a61d4e5ec21d7f2945453c86b82"
   },
   {
-    "name": "empirecraft-engagement-1.1.1.jar",
-    "path": "mods/empirecraft-engagement-1.1.1.jar",
-    "size": 124624,
-    "sha": "26b9150c7003ca657cac06b7e75cee099d6fda58"
+    "name": "empirecraft-client-debug-1.0.0.jar",
+    "path": "mods/empirecraft-client-debug-1.0.0.jar",
+    "size": 31129,
+    "sha": "bf7f094f9b4586b20873124ac71de108843f868e"
+  },
+  {
+    "name": "empirecraft-earth-0.1.3.jar",
+    "path": "mods/empirecraft-earth-0.1.3.jar",
+    "size": 60497,
+    "sha": "e95aa6adea9735a7c3309aab8db912a9dcd740d0"
+  },
+  {
+    "name": "empirecraft-engagement-1.1.2.jar",
+    "path": "mods/empirecraft-engagement-1.1.2.jar",
+    "size": 124626,
+    "sha": "fa82d9ed5a409eeaebe88c06b8c3a69ce21b9782"
   },
   {
     "name": "empirecraft-equine-genetics-1.0.0.jar",
@@ -307,45 +331,57 @@
   },
   {
     "name": "empirecraft-forging-1.2.0.jar",
-    "sha": "915390374973b23664eee82d5ac10f4ac6c2292a",
+    "path": "mods/empirecraft-forging-1.2.0.jar",
     "size": 73846,
-    "path": "mods/empirecraft-forging-1.2.0.jar"
+    "sha": "915390374973b23664eee82d5ac10f4ac6c2292a"
   },
   {
-    "name": "empirecraft-handbook-1.0.5.jar",
-    "path": "mods/empirecraft-handbook-1.0.5.jar",
-    "size": 661052,
-    "sha": "a16f690a49cee020c35a505f418804e39c160af8"
+    "name": "empirecraft-handbook-1.0.9.jar",
+    "path": "mods/empirecraft-handbook-1.0.9.jar",
+    "size": 754045,
+    "sha": "dcf798a988a7c2a6417c131439795197f459e3e6"
   },
   {
-    "name": "empirecraft-interactions-1.1.0.jar",
-    "path": "mods/empirecraft-interactions-1.1.0.jar",
-    "size": 38191,
-    "sha": "11b177faa3185aeb63cc48568f8459929be212ab"
+    "name": "empirecraft-immersive-crafts-1.0.0.jar",
+    "path": "mods/empirecraft-immersive-crafts-1.0.0.jar",
+    "size": 11820,
+    "sha": "1183440ab678c21928915b46a51b8722da8790b9"
   },
   {
-    "name": "empirecraft-layered-armor-1.0.6.jar",
-    "path": "mods/empirecraft-layered-armor-1.0.6.jar",
-    "size": 51169,
-    "sha": "e2b5ca2d93d648bd2fc04da021fa81c4f07ba032"
+    "name": "empirecraft-interactions-1.2.1.jar",
+    "path": "mods/empirecraft-interactions-1.2.1.jar",
+    "size": 59677,
+    "sha": "cd762edd2c143b7124b23658895938e4734bae95"
   },
   {
-    "name": "empirecraft-menu-art-1.0.0.jar",
-    "path": "mods/empirecraft-menu-art-1.0.0.jar",
-    "size": 47620,
-    "sha": "a95aafe1542f6844771d0d1972878a416e64a4a3"
+    "name": "empirecraft-layered-armor-1.1.0.jar",
+    "path": "mods/empirecraft-layered-armor-1.1.0.jar",
+    "size": 49204,
+    "sha": "9d72b4cd99fe1ad0c91fa0c429a0a462be091149"
   },
   {
-    "name": "empirecraft-no-end-1.0.1.jar",
-    "path": "mods/empirecraft-no-end-1.0.1.jar",
-    "size": 202606,
-    "sha": "4ced0d8e929338f59824361daca3de96f32c1dd7"
+    "name": "empirecraft-menu-art-1.1.0.jar",
+    "path": "mods/empirecraft-menu-art-1.1.0.jar",
+    "size": 92052,
+    "sha": "63ab619df4ca626d37575b6c57815feb51b2b14c"
   },
   {
-    "name": "empirecraft-pack-fixes-1.0.2.jar",
-    "path": "mods/empirecraft-pack-fixes-1.0.2.jar",
-    "size": 823625,
-    "sha": "2e9b17cc62d4b3d529e6f6c6a40f212a913236e4"
+    "name": "empirecraft-no-end-1.0.2.jar",
+    "path": "mods/empirecraft-no-end-1.0.2.jar",
+    "size": 202629,
+    "sha": "fc8da6f2559fb71be75593bd5a82677156c1cffd"
+  },
+  {
+    "name": "empirecraft-pack-fixes-1.0.3.jar",
+    "path": "mods/empirecraft-pack-fixes-1.0.3.jar",
+    "size": 1872795,
+    "sha": "7841331b651b8d43cc2f6e2d9e8b576b08d4c625"
+  },
+  {
+    "name": "empirecraft-provenance-1.0.0.jar",
+    "path": "mods/empirecraft-provenance-1.0.0.jar",
+    "size": 8442,
+    "sha": "884e7025647e0a4d09f95a566ca22cac4fb044f3"
   },
   {
     "name": "empirecraft-seasonal-leaves-1.3.4.jar",
@@ -360,16 +396,16 @@
     "sha": "b88e439681b8ba3934b34e7708bf16e9e2153990"
   },
   {
-    "name": "empirecraft-ship-physics-1.2.2.jar",
-    "path": "mods/empirecraft-ship-physics-1.2.2.jar",
-    "size": 141784,
-    "sha": "7e130e4d27de013c6640f1b4c64392dfc2fbeabc"
+    "name": "empirecraft-ship-physics-1.2.3.jar",
+    "path": "mods/empirecraft-ship-physics-1.2.3.jar",
+    "size": 142573,
+    "sha": "abc2dfa4eb3b6da5225bb5df7182eb669f13123f"
   },
   {
-    "name": "empirecraft-tfc-integration-1.0.6.jar",
-    "path": "mods/empirecraft-tfc-integration-1.0.6.jar",
-    "size": 221363,
-    "sha": "1abab2614e6621c723cb6ebe636450c143b2f29c"
+    "name": "empirecraft-tfc-integration-1.0.11.jar",
+    "path": "mods/empirecraft-tfc-integration-1.0.11.jar",
+    "size": 317729,
+    "sha": "ac611a4708ea1f676574f5b96538d02690ea6e49"
   },
   {
     "name": "empirecraft-titles-resources-1.0.0.jar",
@@ -378,16 +414,28 @@
     "sha": "7c8cd371a75514104fae52daf6996d6949ef6d2e"
   },
   {
-    "name": "empirecraft-towny-journeymap-1.14.0.jar",
-    "path": "mods/empirecraft-towny-journeymap-1.14.0.jar",
-    "size": 317068,
-    "sha": "15136f5f3ab6e1a0d69bdc12975c66f8d5bb43f3"
+    "name": "empirecraft-town-menus-1.2.0.jar",
+    "path": "mods/empirecraft-town-menus-1.2.0.jar",
+    "size": 52096,
+    "sha": "42acc84ed573b551bd274a4c9a9853bea2e3a5f0"
+  },
+  {
+    "name": "empirecraft-towny-journeymap-1.14.1.jar",
+    "path": "mods/empirecraft-towny-journeymap-1.14.1.jar",
+    "size": 371866,
+    "sha": "1cfbf47c0a7403056eff433ba6588e7982b1d0a6"
   },
   {
     "name": "empirecraft-wildlife-1.0.1.jar",
     "path": "mods/empirecraft-wildlife-1.0.1.jar",
-    "size": 33237,
-    "sha": "1efb92b4452927c13e06c1c1f518b588154a7247"
+    "size": 37988,
+    "sha": "7029cacece15cb2f867e79c676cb2dc0f80a14f5"
+  },
+  {
+    "name": "empirecraft-workshop-1.0.0.jar",
+    "path": "mods/empirecraft-workshop-1.0.0.jar",
+    "size": 27495,
+    "sha": "d1bfba3e927a528e3aeb312bd1c45b72283e32f8"
   },
   {
     "name": "entityculling-forge-1.11.3-mc1.20.1.jar",
@@ -422,8 +470,8 @@
   {
     "name": "fancytabsections-6.2.3-FORGE-1.20.1.jar",
     "path": "mods/fancytabsections-6.2.3-FORGE-1.20.1.jar",
-    "size": 102680,
-    "sha": "1c6e93e05b69f4f3068e6ab77ad3aef481a1fd3b"
+    "size": 103440,
+    "sha": "c198cc4508c4f928ba5ccd932a1e94819e5c8c3f"
   },
   {
     "name": "farmersrespite-1.20.1-2.1.2-empirecraft-recipes.2.jar",
@@ -438,10 +486,22 @@
     "sha": "340ebab9296645570d0c7f31c7ec495fde00d0cc"
   },
   {
+    "name": "floraexpansion-0.5-empirecraft.2-forge-mc1.20.1.jar",
+    "path": "mods/floraexpansion-0.5-empirecraft.2-forge-mc1.20.1.jar",
+    "size": 2685021,
+    "sha": "6bd0f45cbd28820db9ab29e8c40125212a85cc82"
+  },
+  {
     "name": "fruitsdelight-1.1.3-empirecraft-recipes.1.jar",
     "path": "mods/fruitsdelight-1.1.3-empirecraft-recipes.1.jar",
     "size": 1768316,
     "sha": "906d7598450ba3f44bdb68760a7f551439389f49"
+  },
+  {
+    "name": "gardentrails-forge-1.20.1-0.1.14-empirecraft.1.jar",
+    "path": "mods/gardentrails-forge-1.20.1-0.1.14-empirecraft.1.jar",
+    "size": 804811,
+    "sha": "cbdd61cfa6012dfc44f041bf97c98b5accc7bce0"
   },
   {
     "name": "geckolib-forge-1.20.1-4.8.4.jar",
@@ -456,10 +516,10 @@
     "sha": "998b353f7f260691d2b63c49b06bbe32d2190109"
   },
   {
-    "name": "hamzabus_ottoman_mod-1.0.4-forge-empirecraft.1.jar",
-    "path": "mods/hamzabus_ottoman_mod-1.0.4-forge-empirecraft.1.jar",
-    "size": 6419898,
-    "sha": "793c3e8cf37d2d84b0d4f74552c203512ab79cef"
+    "name": "hamzabus_ottoman_mod-1.0.4-forge-empirecraft.2.jar",
+    "path": "mods/hamzabus_ottoman_mod-1.0.4-forge-empirecraft.2.jar",
+    "size": 6419548,
+    "sha": "f2f648785887eee1f82c66b048e049a4911b60ae"
   },
   {
     "name": "handcrafted-forge-1.20.1-3.0.6.jar",
@@ -480,6 +540,18 @@
     "sha": "2fb1034b9032055a05a2989abef834a1516afd6c"
   },
   {
+    "name": "immersive-smithing-1.3.1.jar",
+    "path": "mods/immersive-smithing-1.3.1.jar",
+    "size": 2102263,
+    "sha": "8b48e6829b2020759bf5c4af6df58da681bdfd65"
+  },
+  {
+    "name": "immersive_jewelry_1.3.1.jar",
+    "path": "mods/immersive_jewelry_1.3.1.jar",
+    "size": 1818579,
+    "sha": "685d8d6dc6de40ba09900c7b48e35483b0f10870"
+  },
+  {
     "name": "immersive_melodies-0.8.0+1.20.1-forge.jar",
     "path": "mods/immersive_melodies-0.8.0+1.20.1-forge.jar",
     "size": 5557511,
@@ -490,6 +562,12 @@
     "path": "mods/immersive_paintings-0.6.13+1.20.1-forge.jar",
     "size": 4856103,
     "sha": "7a79c4fa24a22e06f059c9d2eec8934844f19537"
+  },
+  {
+    "name": "immersive_tanning_1.3.0.jar",
+    "path": "mods/immersive_tanning_1.3.0.jar",
+    "size": 1011356,
+    "sha": "ebec48c9b60d1bf53a905c3aed80a2dcf24a7a1a"
   },
   {
     "name": "jei-1.20.1-forge-15.56.0.205.jar",
@@ -522,10 +600,10 @@
     "sha": "2c9aac4ffd072b9d4f9af4aa328468f596f4abb1"
   },
   {
-    "name": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.2.jar",
-    "path": "mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.2.jar",
-    "size": 3422329,
-    "sha": "222d264c8dac91b276d250bd0a7305bc8dde0157"
+    "name": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar",
+    "path": "mods/legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar",
+    "size": 3419625,
+    "sha": "8aef661d7993e13401cc6a2b127c63c3a24a4c12"
   },
   {
     "name": "letsdo-API-forge-1.2.15-forge.jar",
@@ -606,10 +684,10 @@
     "sha": "525934cd42e469ab32daa0a4d994b5a89a81f2ee"
   },
   {
-    "name": "overgeared-forge-1.20.1-1.6.36-empirecraft.1.jar",
-    "path": "mods/overgeared-forge-1.20.1-1.6.36-empirecraft.1.jar",
-    "size": 1582118,
-    "sha": "87b0d18f158c44839e4d6baa62f32e2d99fdc076"
+    "name": "packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+    "path": "mods/packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+    "size": 188661,
+    "sha": "3109db1433f8b7f9e42339394cb7df05379992f8"
   },
   {
     "name": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
@@ -624,10 +702,10 @@
     "sha": "24bc2e0482e29a1f2391415cefaaa124d5924427"
   },
   {
-    "name": "recruits-1.20.1-1.15.2.jar",
-    "path": "mods/recruits-1.20.1-1.15.2.jar",
-    "size": 2811101,
-    "sha": "ea2de57b6ff4cc68d18468d8c832157e2e9ff975"
+    "name": "recruits-1.20.1-1.15.2-empirecraft.2.jar",
+    "path": "mods/recruits-1.20.1-1.15.2-empirecraft.2.jar",
+    "size": 2518767,
+    "sha": "0e4ee5b6635ae858d4f6b6461f0524909b42357d"
   },
   {
     "name": "resourcefullib-forge-1.20.1-2.1.29.jar",
@@ -660,10 +738,10 @@
     "sha": "73ecfb7b32e4e5fd56bc1d686fc79ef835c8d1ec"
   },
   {
-    "name": "siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.1.jar",
-    "path": "mods/siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.1.jar",
-    "size": 3448721,
-    "sha": "a6188f70134d326eda33f651ad66b54d05f59b29"
+    "name": "siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.4.jar",
+    "path": "mods/siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.4.jar",
+    "size": 3510479,
+    "sha": "55e93f02f02302e90993d39b65366ee36e8ec15b"
   },
   {
     "name": "sound-physics-remastered-forge-1.20.1-1.5.1.jar",
@@ -672,16 +750,22 @@
     "sha": "f90d30cd48dcbdb9ee5d71def2e06fc2d99fc7de"
   },
   {
-    "name": "spawn-4.0.8-1.20.1-empirecraft.1.jar",
-    "path": "mods/spawn-4.0.8-1.20.1-empirecraft.1.jar",
-    "size": 83410059,
-    "sha": "1c513f1fa49dc7ffb75d783ee658f063686345c4"
+    "name": "spawn-4.0.8-1.20.1-empirecraft.2.jar",
+    "path": "mods/spawn-4.0.8-1.20.1-empirecraft.2.jar",
+    "size": 83407155,
+    "sha": "834b88a652b9b954562191ef5095009c90907d94"
   },
   {
     "name": "starcatcher-3.3.10-FORGE-1.20.1.jar",
     "path": "mods/starcatcher-3.3.10-FORGE-1.20.1.jar",
     "size": 6837142,
     "sha": "8c48dec8a26fc38ea4c1b48e2eac23045f7e0979"
+  },
+  {
+    "name": "starcatcher_delight-3.2.1-FORGE-1.20.1.jar",
+    "path": "mods/starcatcher_delight-3.2.1-FORGE-1.20.1.jar",
+    "size": 892523,
+    "sha": "a8545cc31cfe61ffe94ecc6cc302da77fa5ef2c2"
   },
   {
     "name": "supplementaries-1.20-3.1.44-forge-empirecraft-recipes.1.jar",
@@ -702,10 +786,10 @@
     "sha": "565bb203f4905acf7fab266d82a67adb39e46c8b"
   },
   {
-    "name": "trmt-0.5.1b-1.20.1-forge.jar",
-    "path": "mods/trmt-0.5.1b-1.20.1-forge.jar",
-    "size": 133648,
-    "sha": "31658f9490bc9f0272d9cb5d6e6853281a8b0e65"
+    "name": "trmt-0.5.1b-1.20.1-forge-empirecraft.3.jar",
+    "path": "mods/trmt-0.5.1b-1.20.1-forge-empirecraft.3.jar",
+    "size": 473787,
+    "sha": "79662350b2200df11b3cd1b01e49812c7bcc7874"
   },
   {
     "name": "valkyrienskies-120-2.4.11-empirecraft.1.jar",
@@ -720,10 +804,22 @@
     "sha": "96470658d16bededc55fbed1e380fcc3d13dc895"
   },
   {
-    "name": "vs_sails-1.20.1-0.3.2-empirecraft.19.2-forge.jar",
-    "path": "mods/vs_sails-1.20.1-0.3.2-empirecraft.19.2-forge.jar",
-    "size": 1410453,
-    "sha": "1decf6b864027975e9a4a8e6f3e8e7b7b74bf632"
+    "name": "vortylib-forge-1.20.1-1.2.5.2.jar",
+    "path": "mods/vortylib-forge-1.20.1-1.2.5.2.jar",
+    "size": 748210,
+    "sha": "4469244601bdebbbdb83dbf0ed9d0917290c0c79"
+  },
+  {
+    "name": "vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar",
+    "path": "mods/vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar",
+    "size": 1412147,
+    "sha": "79189d34b8ebe018d65e007da4bb988de2bda28c"
+  },
+  {
+    "name": "weaversparadise-1.6.4.1-empirecraft.4.jar",
+    "path": "mods/weaversparadise-1.6.4.1-empirecraft.4.jar",
+    "size": 9496940,
+    "sha": "cee3225d0bf1de43675c55411d24087492a08ec6"
   },
   {
     "name": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
