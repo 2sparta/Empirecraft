@@ -20,7 +20,7 @@ public final class LayerClient {
         if(state==null)return;
         boolean open=state.expanded();
         event.addListener(Button.builder(Component.literal(open?"»":"«"),button->toggle(screen,state))
-            .bounds(screen.getGuiLeft()+screen.getXSize()-15,screen.getGuiTop()+5,13,13)
+            .bounds(screen.getGuiLeft()+26,screen.getGuiTop()+8,13,13)
             .tooltip(Tooltip.create(ArmorLabels.button())).build());
     }
     private static void toggle(InventoryScreen screen,LayerInventory state) {

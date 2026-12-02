@@ -37,12 +37,22 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
     private void panel(GuiGraphics gui,float partial,int x,int y,CallbackInfo ci) {
         if(!empirecraft$open())return;
         int left=leftPos-LayerInventory.WIDTH,right=leftPos-2,top=topPos+LayerInventory.PANEL_TOP,bottom=topPos+LayerInventory.PANEL_BOTTOM;
-        gui.fill(left,top,right,bottom,0xff2b2b2b);
-        gui.fill(left+1,top+1,right-1,bottom-1,0xffc6c6c6);
-        gui.fill(left+1,top+1,right-1,top+2,0xffffffff);
+        gui.fill(left-1,top-1,right+1,bottom+1,0xff000000);
+        gui.fill(left,top,right,bottom,0xffc6c6c6);
+        gui.fill(left,top,left+1,bottom,0xffffffff);
+        gui.fill(left,top,right,top+1,0xffffffff);
+        gui.fill(left,bottom-1,right,bottom,0xff555555);
+        gui.fill(right-1,top,right,bottom,0xff555555);
+        for(int rank=0;rank<3;rank++)for(int body=0;body<4;body++) {
+            int sx=leftPos+LayerInventory.ORIGIN_X+body*LayerInventory.STEP,sy=topPos+LayerInventory.ORIGIN_Y+rank*LayerInventory.STEP;
+            gui.fill(sx-1,sy-1,sx+17,sy+17,0xff8b8b8b);
+            gui.fill(sx,sy,sx+16,sy+16,0xff373737);
+            gui.fill(sx,sy,sx+16,sy+1,0xff2b2b2b);
+            gui.fill(sx,sy,sx+1,sy+16,0xff2b2b2b);
+        }
         for(int rank=0;rank<3;rank++) {
             int band=topPos+LayerInventory.ORIGIN_Y+rank*LayerInventory.STEP;
-            gui.fill(left+1,band-2,left+3,band+LayerInventory.STEP-2,empirecraft$colour(rank));
+            gui.fill(left+2,band-3,left+5,band+LayerInventory.STEP-3,empirecraft$colour(rank));
         }
     }
     @Inject(remap=false,method="m_88315_(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",at=@At("TAIL"))
