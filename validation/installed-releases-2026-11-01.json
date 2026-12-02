@@ -141,10 +141,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "a3867548706890343f82b1171240aa2690ad5b2db5ce7211c1db1590df3132a0",
-      "sha512": "f14406d736045230bcb6864e905e8477cd3632aa23ca9d19bf68053442aa09633b1eb2ad23fac879bb2229b8751a9669716ce66d2fbc5cd2d574de8e6fbae609",
-      "size": 49204,
-      "git_sha": "9d72b4cd99fe1ad0c91fa0c429a0a462be091149",
+      "sha256": "a66c3237d6fa78cc3763882c7327b0c8572f1c64e10b36b0fa45742509151747",
+      "sha512": "b13c0a465aeacd03ca8d97edefc95c4e37a70fd0d1f28b011007bbec81e91f6442fd8a7710a70259fbb282e9ff8c8a181c39892c67fc79ca36dc2012b4cccfff",
+      "size": 61854,
+      "git_sha": "41d92da7ebed01a0c41235f1c9ee6dab6ce108ee",
       "artifact": "mods/empirecraft-layered-armor-1.1.0.jar"
     },
     {
