@@ -752,8 +752,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "version": "1.0.8",
-      "sha256": "c39536044158ba352313bb72b17fa01c3438e4ba2bb9ca264ae818da9ac025e6",
+      "version": "1.0.9",
+      "sha256": "eb9bdb58a78e0c14f581de5c892e6ee1688021fb065c2ee478bbedf3fda320c3",
       "filePresent": true
     },
     {
@@ -889,12 +889,6 @@
       "filePresent": true
     },
     {
-      "id": "knockedback",
-      "version": "1.6.2-empirecraft.2",
-      "sha256": "885cd3a7e7b67266e6adea9d3a0e011a2d75d139ef563640f9bb0a6e21d368ef",
-      "filePresent": true
-    },
-    {
       "id": "empirecraft_workshop",
       "version": "1.0.0",
       "sha256": "643e79c1b055f1d9b903a28903d51287a0a9034fd739eb998b0335a44e157229",
@@ -989,6 +983,12 @@
       "version": "1.4.3-FORGE-1.20.1",
       "sha256": "71c026910d3e7a2987840bcd78c83241d884616a2fc43664a92d30ec74d1584c",
       "filePresent": true
+    },
+    {
+      "id": "downedstate",
+      "version": "1.0.0",
+      "sha256": "b65f3c398b1a0b2274ac2c32241393cff3930507b1b17801fdfede65099ca9b3",
+      "filePresent": true
     }
   ],
   "resourcePackIds": [
@@ -1022,6 +1022,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1796156552615,
-  "integrityHash": "37440121f949f665424a9cf1f2c8357c7ac27f039d2842438263130134a6b23c"
+  "lastUpdated": 1796207253449,
+  "integrityHash": "78c44f973e299e2bc15f38e5fc5948d5fc1077b39f48d8ad0cd82a0ecb6dddf7"
 }

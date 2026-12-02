@@ -588,6 +588,21 @@
       "sha256": "d08b99df112cfffb46e289635c79d4ac8397223320abd6469b47e202e23fa28c"
     },
     {
+      "id": "downedstate",
+      "file": "downedstate-1.0.0.jar",
+      "version": "1.0.0",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "b65f3c398b1a0b2274ac2c32241393cff3930507b1b17801fdfede65099ca9b3",
+      "sha512": "c2a402a2aaed46cd279ebd9fa35c789d8581cd477b9d8ece75a59f14a05902c5d1ead384f65eba20dc612c1ab8241a22d8f2bd123d283474320a5c7f2c37959f",
+      "size": 706474,
+      "source": "installed:repository",
+      "updated": true,
+      "git_sha": "d9f8d65d06ef8284abe2f7ef7d5c43f8c95a68a4"
+    },
+    {
       "id": "dragnlivestock",
       "file": "DragNs_Livestock_Overhaul-1.20.1-3.9.4.jar",
       "version": "3.9",
@@ -686,8 +701,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "file": "empirecraft-layered-armor-1.0.8.jar",
-      "version": "1.0.8",
+      "file": "empirecraft-layered-armor-1.0.9.jar",
+      "version": "1.0.9",
       "sides": [
         "client",
         "server"
@@ -696,10 +711,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "c39536044158ba352313bb72b17fa01c3438e4ba2bb9ca264ae818da9ac025e6",
-      "sha512": "f6f4bda6ad27fd0b237d194aa5cefa11d3a36a14fe5a210c8187a54cc6879a1ced198f766254b1e90b7bb5ffea7518794fdeb4fe6b2ab8cdbe376613511fdbfc",
-      "size": 55056,
-      "git_sha": "82a559171d43d56dff526cc0601b69e358c0d0e8"
+      "sha256": "eb9bdb58a78e0c14f581de5c892e6ee1688021fb065c2ee478bbedf3fda320c3",
+      "sha512": "6eeadab55b9a9987246abc255d11bb9dfb43205dc81bbfc76d205e89a5cdf64eff1e94b78061a8531bbc161d20da4287de79390dc03e6fca29b75d26a2ee6d76",
+      "size": 55101,
+      "git_sha": "f2710c8df60feba422a12088c6f00db21de9c7f7"
     },
     {
       "id": "empirecraft_armory",
@@ -1694,21 +1709,6 @@
       "size": 4282087,
       "pin_reason": "Native registration exclusions and bronze unification; native-content/ contains pinned inputs and validation.",
       "sha256": "8c042f4ef2a55a147ccba81f0fe520b98a408cff40c8c396129e39341ce1ec62"
-    },
-    {
-      "id": "knockedback",
-      "file": "knockedback-1.6.2-empirecraft.2.jar",
-      "version": "1.6.2-empirecraft.2",
-      "sides": [
-        "client",
-        "server"
-      ],
-      "sha256": "885cd3a7e7b67266e6adea9d3a0e011a2d75d139ef563640f9bb0a6e21d368ef",
-      "sha512": "4901bb1de921f54ea7fc73fc7a14ec3da743b4a140328ecbbe0b507d811b57316e3038b6af6c5c6eec5da99c2482f3b5c00af3eebe1af8748b8053f4ca4c27f8",
-      "size": 112540,
-      "git_sha": "ddbbe223e2d565954e79067cb9522f9e80764863",
-      "source": "installed:repository",
-      "updated": true
     },
     {
       "id": "konkrete",
