@@ -17,13 +17,18 @@ public final class LayerData {
     public static final List<EquipmentSlot> SLOTS=List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET);
     private LayerData() {}
     public static EquipmentSlot slot(ItemStack stack) { return stack.getItem() instanceof ArmorItem armor?armor.getEquipmentSlot():null; }
+    /** Body column 0..3 (head, chest, legs, feet) for an item, or -1 when it is not wearable armor. */
+    public static int row(ItemStack stack) { EquipmentSlot slot=slot(stack);return slot==null?-1:SLOTS.indexOf(slot); }
     public static int rank(ItemStack stack) {
         if(slot(stack)==null)return -1;
         for(int rank=0;rank<3;rank++)if(stack.is(TagKey.create(Registries.ITEM,new ResourceLocation("empirecraft_armor",List.of("padded","mail","outer").get(rank)))))return rank;
         String id=Objects.toString(ForgeRegistries.ITEMS.getKey(stack.getItem()),""),name=id.substring(id.indexOf(':')+1);
-        if(name.contains("gambeson")||name.contains("padded")||name.contains("quilted")||name.contains("arming_")
-                ||id.startsWith("minecraft:leather_"))return 0;
-        if(name.contains("chain")||name.contains("hauberk")||name.contains("haubergeon")||name.contains("mail_")||name.endsWith("_mail")||name.contains("coif"))return 1;
+        if(name.contains("gambeson")||name.contains("padded")||name.contains("padding")||name.contains("quilted")
+                ||name.contains("arming_")||name.contains("cloth")||name.contains("linen")||name.contains("cotton")
+                ||name.contains("wool")||name.contains("mitten")||name.contains("_mitt")||name.contains("hide")
+                ||name.contains("fur_")||name.contains("leather")||id.startsWith("minecraft:leather_"))return 0;
+        if(name.contains("chain")||name.contains("hauberk")||name.contains("haubergeon")||name.contains("mail_")
+                ||name.endsWith("_mail")||name.contains("coif")||name.contains("scale")||name.contains("lamellar"))return 1;
         return 2;
     }
     public static boolean layered(ItemStack stack) { return stack.hasTag()&&stack.getTag().contains(KEY,Tag.TAG_LIST)&&!stack.getTag().getList(KEY,Tag.TAG_COMPOUND).isEmpty(); }
@@ -57,8 +62,32 @@ public final class LayerData {
         return outer;
     }
     public static boolean canAdd(ItemStack worn,ItemStack incoming) {
-        return !worn.isEmpty()&&slot(worn)!=null&&slot(worn)==slot(incoming)&&!layered(incoming)
-            &&pieces(worn).size()<3&&rank(incoming)>rank(worn);
+        return add(worn,incoming)!=null;
+    }
+    /** Worn plus incoming sorted by layer; null when the two cannot sit together. */
+    public static List<ItemStack> add(ItemStack worn,ItemStack incoming) {
+        if(worn.isEmpty()||slot(worn)==null||slot(worn)!=slot(incoming)||layered(incoming))return null;
+        var all=pieces(worn);
+        if(all.size()>=3)return null;
+        int rank=rank(incoming);
+        for(var piece:all)if(rank(piece)==rank)return null;
+        all.add(plain(incoming));
+        sort(all);
+        return all;
+    }
+    /** Replaces the piece of the same layer; the displaced piece lands in {@code displaced[0]}. */
+    public static List<ItemStack> swap(ItemStack worn,ItemStack incoming,ItemStack[] displaced) {
+        if(worn.isEmpty()||slot(worn)==null||slot(worn)!=slot(incoming)||layered(incoming))return null;
+        var all=pieces(worn);int rank=rank(incoming);
+        for(int i=0;i<all.size();i++)if(rank(all.get(i))==rank) {
+            displaced[0]=all.get(i);all.set(i,plain(incoming));
+            sort(all);
+            return all;
+        }
+        return null;
+    }
+    public static void sort(List<ItemStack> pieces) {
+        pieces.sort((left,right)->rank(left)-rank(right));
     }
     public static UUID modifier(EquipmentSlot slot,int layer,UUID original) {
         return UUID.nameUUIDFromBytes(("empirecraft.armor.layer/"+slot.name()+"/"+layer+"/"+original).getBytes(StandardCharsets.UTF_8));

@@ -56,6 +56,8 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
     @Inject(remap=false,method="m_7286_(Lnet/minecraft/client/gui/GuiGraphics;FII)V",at=@At("TAIL"))
     private void panel(GuiGraphics gui,float partial,int x,int y,CallbackInfo ci) {
         if(!empirecraft$open())return;
+        LayerInventory layers=empirecraft$state();
+        if(layers!=null)layers.refresh();
         int left=leftPos-LayerInventory.WIDTH,right=leftPos-2,top=topPos+LayerInventory.PANEL_TOP,bottom=topPos+empirecraft$panelBottom();
         gui.fill(left-1,top-1,right+1,bottom+1,0xff000000);
         gui.fill(left,top,right,bottom,0xffc6c6c6);
@@ -71,7 +73,8 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
             gui.fill(sx,sy,sx+1,sy+16,0xff2b2b2b);
         }
         int curiosTop=topPos+LayerInventory.ORIGIN_Y+3*LayerInventory.STEP+6;
-        for(int i=0;i<empirecraft$curiosRows()*CuriosPanel.COLUMNS;i++) {
+        int cells=CuriosPanel.of(empirecraft$player()).length;
+        for(int i=0;i<cells;i++) {
             int sx=leftPos+LayerInventory.ORIGIN_X+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
             gui.fill(sx-1,sy-1,sx+17,sy+17,0xff8b8b8b);
             gui.fill(sx,sy,sx+16,sy+16,0xff373737);

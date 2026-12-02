@@ -18,6 +18,8 @@ public final class CuriosPanel {
     private static final String[] LAYOUT={"head","necklace","back","cape","body","upperwear","pants","legwear",
         "bracelet","hands","gloves","ring","belt","charm","armor_cosmetics"};
     private static final Map<String,ResourceLocation> ICONS=new HashMap<>();
+    private static Entry[] cached=new Entry[0];
+    private static long stamp=-1;
     /** One panel cell: the curio type and the stack worn there. */
     public static final class Entry {
         public final String id;
@@ -25,10 +27,19 @@ public final class CuriosPanel {
         Entry(String id,ItemStack stack){this.id=id;this.stack=stack;}
     }
     private CuriosPanel() {}
-    /** Array, not List: the offline mixin harness reads helper signatures and cannot resolve JDK metadata. */
+    /** Rebuilt once per player tick: the panel asks for it several times per frame. */
     public static Entry[] of(Player player) {
+        if(player==null)return cached=new Entry[0];
+        long now=player.tickCount;
+        if(now==stamp)return cached;
+        stamp=now;
+        return cached=read(player);
+    }
+    public static void invalidate(){stamp=-1;}
+    /** Array, not List: the offline mixin harness reads helper signatures and cannot resolve JDK metadata. */
+    private static Entry[] read(Player player) {
         List<Entry> out=new ArrayList<>();
-        if(player==null||!Wardrobe.present())return new Entry[0];
+        if(!Wardrobe.present())return new Entry[0];
         ICuriosItemHandler handler=CuriosApi.getCuriosInventory(player).resolve().orElse(null);
         if(handler==null)return new Entry[0];
         for(String id:LAYOUT) {
