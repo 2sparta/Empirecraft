@@ -5,12 +5,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ua.empirecraft.armor.client.CuriosTab;
 
-/** One wardrobe button: the armor button opens the Curios screen, so Curios' own button is not added. */
+/** The Curios tab would hang over the opened layer panel, so it stays hidden until the panel is folded away. */
 @Mixin(targets="top.theillusivec4.curios.client.gui.GuiEventHandler",remap=false)
 public abstract class CurioButtonMixin {
-    @Inject(method="onInventoryGuiInit",at=@At("HEAD"),cancellable=true,remap=false)
-    private void empirecraft$noSecondButton(ScreenEvent.Init.Post event,CallbackInfo ci) {
-        if(event.getScreen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen)ci.cancel();
+    @Inject(method="onInventoryGuiInit",at=@At("RETURN"),remap=false)
+    private void empirecraft$keepClearOfPanel(ScreenEvent.Init.Post event,CallbackInfo ci) {
+        CuriosTab.align(event.getScreen());
     }
 }

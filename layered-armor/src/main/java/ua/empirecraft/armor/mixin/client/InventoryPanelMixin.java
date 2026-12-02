@@ -1,23 +1,32 @@
 package ua.empirecraft.armor.mixin.client;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.inventory.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 import ua.empirecraft.armor.*;
 import ua.empirecraft.armor.client.*;
+/** Opens the armor layer grid as a side panel of the normal inventory instead of a separate menu. */
 @Mixin(value=InventoryScreen.class,remap=false)
 public abstract class InventoryPanelMixin extends AbstractContainerScreen<InventoryMenu> {
+    @Unique private static final float[][] EMPIRECRAFT$TINT={{1f,.78f,.58f},{.78f,.82f,.88f},{.66f,.8f,1f}};
+    @Unique private static ItemStack[] EMPIRECRAFT$ICONS;
     protected InventoryPanelMixin(InventoryMenu menu,Inventory inventory,Component title){super(menu,inventory,title);}
     @Unique private LayerInventory empirecraft$state(){return ((LayerInventoryAccess)menu).empirecraft$layers();}
+    @Unique private boolean empirecraft$open(){LayerInventory state=empirecraft$state();return state!=null&&state.expanded();}
+    @Unique private static ItemStack[] empirecraft$icons(){
+        if(EMPIRECRAFT$ICONS==null)EMPIRECRAFT$ICONS=new ItemStack[]{new ItemStack(Items.IRON_HELMET),new ItemStack(Items.IRON_CHESTPLATE),new ItemStack(Items.IRON_LEGGINGS),new ItemStack(Items.IRON_BOOTS)};
+        return EMPIRECRAFT$ICONS;
+    }
     @Inject(remap=false,method="m_7856_()V",at=@At("TAIL"))
     private void layout(CallbackInfo ci) {
-        if(Wardrobe.present()||!empirecraft$state().expanded())return;
+        if(!empirecraft$open())return;
         int before=leftPos;
         int centered=(width-imageWidth+LayerInventory.WIDTH)/2;
         int minimum=LayerInventory.WIDTH+2;
@@ -26,29 +35,41 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
     }
     @Inject(remap=false,method="m_7286_(Lnet/minecraft/client/gui/GuiGraphics;FII)V",at=@At("TAIL"))
     private void panel(GuiGraphics gui,float partial,int x,int y,CallbackInfo ci) {
-        if(!empirecraft$state().expanded())return;
-        gui.fill(leftPos-LayerInventory.WIDTH,topPos-14,leftPos-3,topPos+82,0xff373737);
-        gui.fill(leftPos-LayerInventory.WIDTH+1,topPos-13,leftPos-4,topPos+81,0xffc6c6c6);
-        Item[] icons={Items.LEATHER_CHESTPLATE,Items.CHAINMAIL_CHESTPLATE,Items.IRON_CHESTPLATE};
+        if(!empirecraft$open())return;
+        int left=leftPos-LayerInventory.WIDTH,right=leftPos-2,top=topPos+LayerInventory.PANEL_TOP,bottom=topPos+LayerInventory.PANEL_BOTTOM;
+        gui.fill(left,top,right,bottom,0xff2b2b2b);
+        gui.fill(left+1,top+1,right-1,bottom-1,0xffc6c6c6);
+        gui.fill(left+1,top+1,right-1,top+2,0xffffffff);
         for(int rank=0;rank<3;rank++) {
-            int sx=leftPos-58+rank*18;
-            gui.renderItem(new ItemStack(icons[rank]),sx,topPos-12);
-            for(int row=0;row<4;row++) {
-                int sy=topPos+8+row*18;
-                gui.fill(sx-1,sy-1,sx+17,sy+17,0xff373737);
-                gui.fill(sx,sy,sx+17,sy+17,0xffffffff);
-                gui.fill(sx,sy,sx+16,sy+16,0xff8b8b8b);
-            }
+            int band=topPos+LayerInventory.ORIGIN_Y+rank*LayerInventory.STEP;
+            gui.fill(left+1,band-2,left+3,band+LayerInventory.STEP-2,empirecraft$colour(rank));
         }
+    }
+    @Inject(remap=false,method="m_88315_(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",at=@At("TAIL"))
+    private void ghosts(GuiGraphics gui,int x,int y,float partial,CallbackInfo ci) {
+        if(!empirecraft$open())return;
+        for(int rank=0;rank<3;rank++)for(int body=0;body<4;body++) {
+            Slot slot=menu.getSlot(LayerInventory.FIRST+rank*4+body);
+            if(slot==null||!slot.isActive()||slot.hasItem())continue;
+            float[] tint=EMPIRECRAFT$TINT[rank];
+            RenderSystem.enableBlend();
+            RenderSystem.setShaderColor(tint[0],tint[1],tint[2],.32f);
+            gui.renderFakeItem(empirecraft$icons()[body],leftPos+LayerInventory.ORIGIN_X+body*LayerInventory.STEP,topPos+LayerInventory.ORIGIN_Y+rank*LayerInventory.STEP);
+            RenderSystem.setShaderColor(1f,1f,1f,1f);
+            RenderSystem.disableBlend();
+        }
+        Slot hovered=hoveredSlot;
+        if(hovered!=null&&hovered.index>=LayerInventory.FIRST&&hovered.index<LayerInventory.FIRST+LayerInventory.COUNT) {
+            int index=hovered.index-LayerInventory.FIRST;
+            gui.renderTooltip(font,ArmorLabels.slot(index/4,index%4),x,y);
+        }
+    }
+    @Unique private static int empirecraft$colour(int rank) {
+        float[] tint=EMPIRECRAFT$TINT[rank];
+        return 0xff000000|((int)(tint[0]*255)<<16)|((int)(tint[1]*255)<<8)|(int)(tint[2]*255);
     }
     @Inject(remap=false,method="m_6774_(IIIIDD)Z",at=@At("HEAD"),cancellable=true)
     private void inside(int left,int top,int mouseX,int mouseY,double x,double y,CallbackInfoReturnable<Boolean> cir) {
-        if(empirecraft$state().expanded()&&x>=leftPos-LayerInventory.WIDTH&&x<leftPos&&y>=topPos-14&&y<topPos+82)cir.setReturnValue(PanelShift.FALSE);
-    }
-    @Inject(remap=false,method="m_88315_(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",at=@At("TAIL"))
-    private void tooltip(GuiGraphics gui,int x,int y,float partial,CallbackInfo ci) {
-        if(!empirecraft$state().expanded())return;
-        for(int rank=0;rank<3;rank++)if(x>=leftPos-58+rank*18&&x<leftPos-42+rank*18&&y>=topPos-12&&y<topPos+4)
-            gui.renderTooltip(font,ArmorLabels.rank(rank),x,y);
+        if(empirecraft$open()&&x>=leftPos-LayerInventory.WIDTH&&x<leftPos&&y>=topPos+LayerInventory.PANEL_TOP&&y<topPos+LayerInventory.PANEL_BOTTOM)cir.setReturnValue(PanelShift.FALSE);
     }
 }

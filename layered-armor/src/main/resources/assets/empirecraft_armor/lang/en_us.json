@@ -7,5 +7,9 @@
   "empirecraft.armor.rank.0": "Padding",
   "empirecraft.armor.rank.1": "Mail",
   "empirecraft.armor.rank.2": "Outer",
+  "empirecraft.armor.body.0": "Helmet",
+  "empirecraft.armor.body.1": "Chestplate",
+  "empirecraft.armor.body.2": "Leggings",
+  "empirecraft.armor.body.3": "Boots",
   "empirecraft.armor.curios": "Rings, amulets and clothing"
 }
