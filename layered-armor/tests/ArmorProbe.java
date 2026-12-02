@@ -43,7 +43,8 @@ public final class ArmorProbe {
             @Override public void write(io.netty.channel.ChannelHandlerContext context,Object message,io.netty.channel.ChannelPromise promise){io.netty.util.ReferenceCountUtil.release(message);promise.trySuccess();}
             @Override public void flush(io.netty.channel.ChannelHandlerContext context){}
         });
-        var connection=new Connection(PacketFlow.SERVERBOUND);connection.channel=channel;
+        var connection=new Connection(PacketFlow.SERVERBOUND);
+        var channelField=Connection.class.getDeclaredField("channel");channelField.setAccessible(true);channelField.set(connection,channel);
         channel.attr(Connection.ATTRIBUTE_PROTOCOL).set(ConnectionProtocol.PLAY);
         player.connection=new ServerGamePacketListenerImpl(server,connection,player);
         player.setGameMode(GameType.SURVIVAL);player.setNoGravity(true);player.moveTo(0,90,0);level.addNewPlayer(player);
