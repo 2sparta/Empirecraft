@@ -46,7 +46,11 @@ public final class InventoryClicks {
                 return true;
             }
             if(LayerData.layered(item))return false;
-            Slot armor=menu.getSlot(36+row);
+            Slot armor=null;
+            for(Slot candidate:menu.slots) {
+                if(candidate.container==player.getInventory()&&candidate.getContainerSlot()==39-row){armor=candidate;break;}
+            }
+            if(armor==null)return false;
             ItemStack displaced=equip(armor,item,player,menu);
             if(!displaced.isEmpty()) {
                 if(moving.getItem().isEmpty())moving.set(displaced);

@@ -107,6 +107,17 @@ public final class ArmorProbe {
         check(!menu.getSlot(54).isActive()&&p.getItemBySlot(EquipmentSlot.HEAD).is(Items.CHAINMAIL_HELMET),"closing the panel hides layer slots without touching equipment");
         clear(p);
     }
+    private void quickMove(ServerPlayer p) {
+        clear(p);
+        p.getInventory().setItem(11,new ItemStack(Items.IRON_CHESTPLATE));
+        p.inventoryMenu.clicked(11,0,ClickType.QUICK_MOVE,p);
+        check(p.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE),"shift click on a chestplate wears it into the chest slot");
+        check(p.getInventory().getItem(11).isEmpty(),"shift click does not duplicate the chestplate in the inventory");
+        p.getInventory().setItem(11,new ItemStack(Items.DIAMOND_CHESTPLATE));
+        p.inventoryMenu.clicked(11,0,ClickType.QUICK_MOVE,p);
+        check(LayerData.pieces(p.getItemBySlot(EquipmentSlot.CHEST)).size()==2&&p.getInventory().getItem(11).isEmpty(),"shift click stacks a second chestplate as an outer layer");
+        clear(p);
+    }
     private void durability(ServerPlayer p) throws Exception {
         clear(p);p.setItemSlot(EquipmentSlot.HEAD,three());
         p.getInventory().hurtArmor(level.damageSources().generic(),8,new int[]{3});
@@ -217,7 +228,7 @@ public final class ArmorProbe {
         server=event.getServer();level=server.overworld();
         try {
             level.getChunk(0,0);level.setBlockAndUpdate(new BlockPos(0,89,0),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
-            var p=player("LayerProbe");baseArmor();recipes();calendar();clicks(p);menu(p);inlineAndUse(p);durability(p);death();
+            var p=player("LayerProbe");baseArmor();recipes();calendar();clicks(p);quickMove(p);menu(p);inlineAndUse(p);durability(p);death();
         }catch(Throwable error){error.printStackTrace();if(error instanceof net.minecraft.ReportedException report)System.out.println(report.getReport().getFriendlyReport());System.out.println("LAYERED_ARMOR_NATIVE_FAIL "+error);server.halt(false);}
     }
     private void tick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
