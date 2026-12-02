@@ -14,7 +14,17 @@ public final class ArmorUse {
     public static void use(PlayerInteractEvent.RightClickItem event) {
         Player player=event.getEntity();InteractionHand hand=event.getHand();
         ItemStack incoming=player.getItemInHand(hand);var body=LayerData.slot(incoming);
-        if(body==null)return;
+        if(body==null) {
+            if(!CuriosWear.wearable(incoming))return;
+            boolean wornNow=player.level().isClientSide||CuriosWear.put(player,incoming);
+            if(!player.level().isClientSide) {
+                if(wornNow)player.awardStat(Stats.ITEM_USED.get(incoming.getItem()));
+                else player.displayClientMessage(Component.translatable("empirecraft.armor.order"),true);
+            }
+            event.setCanceled(true);
+            event.setCancellationResult(wornNow?InteractionResult.sidedSuccess(player.level().isClientSide):InteractionResult.FAIL);
+            return;
+        }
         var usedItem=incoming.getItem();ItemStack worn=player.getItemBySlot(body);
         boolean accepted=false;
         if(worn.isEmpty()) {

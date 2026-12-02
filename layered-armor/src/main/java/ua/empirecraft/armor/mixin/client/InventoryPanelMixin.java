@@ -35,9 +35,21 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
         return EMPIRECRAFT$GHOSTS;
     }
     @Unique private net.minecraft.world.entity.player.Player empirecraft$player(){return this.minecraft!=null?this.minecraft.player:null;}
+    @Unique private PanelCurios empirecraft$curios(){return menu instanceof PanelCuriosAccess access?access.empirecraft$curios():null;}
     @Unique private int empirecraft$curiosRows(){
-        int count=CuriosPanel.of(empirecraft$player()).length;
-        return count==0?0:CuriosPanel.rows(count);
+        PanelCurios panel=empirecraft$curios();
+        int count=panel==null?0:panel.size();
+        return count==0?0:PanelCurios.rows(count);
+    }
+    /** The panel covers the whole strip, but its own slots must stay hoverable and clickable. */
+    @Unique private boolean empirecraft$overSlot(double x,double y){
+        for(int i=0;i<menu.slots.size();i++) {
+            Slot slot=menu.slots.get(i);
+            if(!slot.isActive())continue;
+            double sx=leftPos+slot.x,sy=topPos+slot.y;
+            if(x>=sx&&x<sx+16&&y>=sy&&y<sy+16)return true;
+        }
+        return false;
     }
     @Unique private int empirecraft$panelBottom(){
         int rows=empirecraft$curiosRows();
@@ -72,10 +84,10 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
             gui.fill(sx,sy,sx+16,sy+1,0xff2b2b2b);
             gui.fill(sx,sy,sx+1,sy+16,0xff2b2b2b);
         }
-        int curiosTop=topPos+LayerInventory.ORIGIN_Y+3*LayerInventory.STEP+6;
-        int cells=CuriosPanel.of(empirecraft$player()).length;
+        PanelCurios panel=empirecraft$curios();
+        int cells=panel==null?0:panel.size();
         for(int i=0;i<cells;i++) {
-            int sx=leftPos+LayerInventory.ORIGIN_X+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
+            int sx=leftPos+PanelCurios.x(i),sy=topPos+PanelCurios.y(i);
             gui.fill(sx-1,sy-1,sx+17,sy+17,0xff8b8b8b);
             gui.fill(sx,sy,sx+16,sy+16,0xff373737);
             gui.fill(sx,sy,sx+16,sy+1,0xff2b2b2b);
@@ -94,20 +106,16 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
             RenderSystem.setShaderColor(1f,1f,1f,1f);
             RenderSystem.disableBlend();
         }
-        int curiosTop=topPos+LayerInventory.ORIGIN_Y+3*LayerInventory.STEP+6;
-        CuriosPanel.Entry[] entries=CuriosPanel.of(empirecraft$player());
-        for(int i=0;i<entries.length;i++) {
-            CuriosPanel.Entry entry=entries[i];
-            int sx=leftPos+LayerInventory.ORIGIN_X+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
-            if(entry.stack.isEmpty())CuriosPanel.drawIcon(gui,sx,sy,entry.id);
-            else gui.renderFakeItem(entry.stack,sx,sy);
-        }
+        PanelCurios panel=empirecraft$curios();
+        int cells=panel==null?0:panel.size();
         int hoverIndex=-1;
-        for(int i=0;i<entries.length;i++) {
-            int sx=leftPos+LayerInventory.ORIGIN_X+(i%CuriosPanel.COLUMNS)*LayerInventory.STEP,sy=curiosTop+(i/CuriosPanel.COLUMNS)*LayerInventory.STEP;
-            if(x>=sx&&x<sx+16&&y>=sy&&y<sy+16)hoverIndex=i;
+        for(int i=0;i<cells;i++) {
+            Slot cell=panel.cell(i);
+            int sx=leftPos+cell.x,sy=topPos+cell.y;
+            if(!cell.hasItem())CuriosPanel.drawIcon(gui,sx,sy,((top.theillusivec4.curios.common.inventory.CurioSlot)cell).getIdentifier());
+            if(x>=sx&&x<sx+16&&y>=sy&&y<sy+16&&!cell.hasItem())hoverIndex=i;
         }
-        if(hoverIndex>=0)gui.renderTooltip(font,CuriosPanel.label(entries[hoverIndex].id),x,y);
+        if(hoverIndex>=0)gui.renderTooltip(font,CuriosPanel.label(((top.theillusivec4.curios.common.inventory.CurioSlot)panel.cell(hoverIndex)).getIdentifier()),x,y);
         Slot hovered=hoveredSlot;
         if(hovered!=null&&hovered.index>=LayerInventory.FIRST&&hovered.index<LayerInventory.FIRST+LayerInventory.COUNT) {
             int index=hovered.index-LayerInventory.FIRST;
@@ -116,6 +124,6 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
     }
     @Inject(remap=false,method="m_6774_(IIIIDD)Z",at=@At("HEAD"),cancellable=true)
     private void inside(int left,int top,int mouseX,int mouseY,double x,double y,CallbackInfoReturnable<Boolean> cir) {
-        if(empirecraft$open()&&x>=leftPos-LayerInventory.WIDTH&&x<leftPos&&y>=topPos+LayerInventory.PANEL_TOP&&y<topPos+empirecraft$panelBottom())cir.setReturnValue(PanelShift.FALSE);
+        if(empirecraft$open()&&!empirecraft$overSlot(x,y)&&x>=leftPos-LayerInventory.WIDTH&&x<leftPos&&y>=topPos+LayerInventory.PANEL_TOP&&y<topPos+empirecraft$panelBottom())cir.setReturnValue(PanelShift.FALSE);
     }
 }

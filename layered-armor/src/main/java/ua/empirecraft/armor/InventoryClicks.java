@@ -39,7 +39,13 @@ public final class InventoryClicks {
             if(moving.container!=player.getInventory()||moving.getContainerSlot()>=36)return false;
             ItemStack item=moving.getItem();
             int row=LayerData.row(item);
-            if(row<0||LayerData.layered(item))return false;
+            if(row<0) {
+                if(!CuriosWear.put(player,item))return false;
+                if(item.isEmpty())moving.set(ItemStack.EMPTY);
+                menu.broadcastChanges();
+                return true;
+            }
+            if(LayerData.layered(item))return false;
             Slot armor=menu.getSlot(36+row);
             ItemStack displaced=equip(armor,item,player,menu);
             if(!displaced.isEmpty()) {

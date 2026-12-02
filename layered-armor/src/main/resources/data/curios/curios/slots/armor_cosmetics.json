@@ -1,0 +1,7 @@
+{
+  "order": 210,
+  "icon": "empirecraft_armor:slot/empty_armor_cosmetics_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}
