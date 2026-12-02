@@ -7,22 +7,31 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-/** The hand and ordinary armor slot obey the same outer-first rule. */
+import java.util.*;
+/** The hand and ordinary armor slot obey the same layer rule: a piece goes on its own layer. */
 public final class ArmorUse {
     private ArmorUse(){}
     public static void use(PlayerInteractEvent.RightClickItem event) {
         Player player=event.getEntity();InteractionHand hand=event.getHand();
         ItemStack incoming=player.getItemInHand(hand);var body=LayerData.slot(incoming);
         if(body==null)return;
-        var usedItem=incoming.getItem();ItemStack worn=player.getItemBySlot(body);if(worn.isEmpty())return;
+        var usedItem=incoming.getItem();ItemStack worn=player.getItemBySlot(body);
         boolean accepted=false;
-        if(LayerData.canAdd(worn,incoming)) {
-            var pieces=LayerData.pieces(worn);pieces.add(LayerData.plain(incoming));
-            player.setItemSlot(body,LayerData.wrap(pieces));incoming.shrink(1);accepted=true;
-        }else if(!LayerData.layered(incoming)&&incoming.getCount()==1&&LayerData.rank(incoming)==LayerData.rank(worn)
-                &&(player.isCreative()||!EnchantmentHelper.hasBindingCurse(worn))) {
-            var pieces=LayerData.pieces(worn);var previous=pieces.set(pieces.size()-1,LayerData.plain(incoming));
-            player.setItemSlot(body,LayerData.wrap(pieces));player.setItemInHand(hand,previous);accepted=true;
+        if(worn.isEmpty()) {
+            player.setItemSlot(body,LayerData.plain(incoming).copyWithCount(1));incoming.shrink(1);accepted=true;
+        }else {
+            ItemStack displaced=ItemStack.EMPTY;
+            List<ItemStack> merged=LayerData.add(worn,incoming);
+            if(merged==null) {
+                ItemStack[] out=new ItemStack[1];
+                merged=LayerData.swap(worn,incoming,out);
+                if(merged!=null&&(player.isCreative()||!EnchantmentHelper.hasBindingCurse(out[0])))displaced=out[0];
+                else merged=null;
+            }
+            if(merged!=null) {
+                player.setItemSlot(body,LayerData.wrap(merged));incoming.shrink(1);accepted=true;
+                if(!displaced.isEmpty())player.setItemInHand(hand,displaced);
+            }
         }
         if(!player.level().isClientSide) {
             if(accepted){player.awardStat(Stats.ITEM_USED.get(usedItem));player.inventoryMenu.broadcastChanges();}
