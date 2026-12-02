@@ -1,0 +1,7 @@
+{
+  "order": 90,
+  "icon": "empirecraft_armor:slot/empty_cape_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}

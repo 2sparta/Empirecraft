@@ -1,0 +1,7 @@
+{
+  "order": 55,
+  "icon": "empirecraft_armor:slot/empty_choker_trinket_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}
