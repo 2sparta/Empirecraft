@@ -6,5 +6,9 @@
   "empirecraft.armor.order": "Спершу зніміть зовнішню броню. Порядок: підкладка → кольчуга → панцир.",
   "empirecraft.armor.rank.0": "Підкладка",
   "empirecraft.armor.rank.1": "Кольчуга",
-  "empirecraft.armor.rank.2": "Панцир"
+  "empirecraft.armor.rank.2": "Панцир",
+  "empirecraft.armor.body.0": "Шолом",
+  "empirecraft.armor.body.1": "Нагрудник",
+  "empirecraft.armor.body.2": "Наголінники",
+  "empirecraft.armor.body.3": "Чоботи"
 }

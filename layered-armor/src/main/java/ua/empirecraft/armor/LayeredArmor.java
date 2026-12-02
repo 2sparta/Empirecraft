@@ -4,47 +4,44 @@ import java.util.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.*;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.network.*;
 import net.minecraftforge.network.simple.SimpleChannel;
-import net.minecraftforge.registries.*;
+import ua.empirecraft.armor.client.LayerClient;
 
 @Mod(LayeredArmor.ID)
 public final class LayeredArmor {
     public static final String ID="empirecraft_armor";
-    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(ForgeRegistries.MENU_TYPES,ID);
-    public static final RegistryObject<MenuType<LayerMenu>> MENU=MENUS.register("layers",()->IForgeMenuType.create((id,inv,data)->new LayerMenu(id,inv)));
-    public static final SimpleChannel NETWORK=NetworkRegistry.newSimpleChannel(new ResourceLocation(ID,"main"),()->"2","2"::equals,"2"::equals);
+    public static final SimpleChannel NETWORK=NetworkRegistry.newSimpleChannel(new ResourceLocation(ID,"main"),()->"3","3"::equals,"3"::equals);
     public record Toggle(boolean expanded) {}
-    public record Open() {}
+    /** Server answer so the side panel always mirrors the menu the server actually accepts clicks for. */
+    public record State(boolean expanded) {}
     public LayeredArmor() {
-        MENUS.register(FMLJavaModLoadingContext.get().getModEventBus());MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(this);
         NETWORK.registerMessage(0,Toggle.class,(packet,buffer)->buffer.writeBoolean(packet.expanded()),buffer->new Toggle(buffer.readBoolean()),(packet,context)->{
             var ctx=context.get();ctx.enqueueWork(()->{
-                var player=ctx.getSender();
+                var player=ctx.getSender();boolean now=false;
                 if(player!=null&&player.isAlive()&&!player.isSpectator()&&player.containerMenu instanceof LayerInventoryAccess access&&access.empirecraft$layers()!=null) {
                     var menu=player.containerMenu;
                     access.empirecraft$layers().expanded(packet.expanded()).ensureAttached();
                     menu.broadcastChanges();
+                    now=access.empirecraft$layers().expanded();
                 }
+                if(player!=null)NETWORK.send(PacketDistributor.PLAYER.with(()->player),new State(now));
             });ctx.setPacketHandled(true);
         },Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        NETWORK.registerMessage(1,Open.class,(packet,buffer)->{},buffer->new Open(),(packet,context)->{
-            var ctx=context.get();ctx.enqueueWork(()->{
-                var player=ctx.getSender();
-                if(player!=null&&player.isAlive()&&!player.isSpectator())
-                    player.openMenu(new SimpleMenuProvider((id,inventory,actor)->new LayerMenu(id,inventory),Component.translatable("empirecraft.armor.title")));
-            });ctx.setPacketHandled(true);
-        },Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        NETWORK.registerMessage(1,State.class,(packet,buffer)->buffer.writeBoolean(packet.expanded()),buffer->new State(buffer.readBoolean()),(packet,context)->{
+            var ctx=context.get();
+            ctx.enqueueWork(()->DistExecutor.unsafeRunWhenOn(Dist.CLIENT,()->()->LayerClient.receive(packet.expanded())));
+            ctx.setPacketHandled(true);
+        },Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
     @SubscribeEvent(priority=EventPriority.HIGH) public void use(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem event){ArmorUse.use(event);}
     @SubscribeEvent(priority=EventPriority.LOWEST) public void attributes(ItemAttributeModifierEvent event) {

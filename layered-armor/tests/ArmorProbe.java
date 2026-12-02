@@ -93,15 +93,17 @@ public final class ArmorProbe {
         clear(p);
     }
     private void menu(ServerPlayer p) {
-        clear(p);p.setItemSlot(EquipmentSlot.HEAD,three());AbstractContainerMenu menu=new LayerMenu(7,p.getInventory());
-        check(menu.getSlot(0).getItem().is(Items.LEATHER_HELMET)&&menu.getSlot(4).getItem().is(Items.CHAINMAIL_HELMET)&&menu.getSlot(8).getItem().is(Items.IRON_HELMET),"expanded menu shows each real layer separately");
-        check(!menu.getSlot(0).mayPickup(p)&&!menu.getSlot(4).mayPickup(p)&&menu.getSlot(8).mayPickup(p),"expanded menu enforces outer-first removal");
-        menu.clicked(8,0,ClickType.PICKUP,p);
-        check(p.getItemBySlot(EquipmentSlot.HEAD).is(Items.CHAINMAIL_HELMET)&&menu.getCarried().is(Items.IRON_HELMET),"expanded slot extraction changes the real equipment atomically");
+        clear(p);p.setItemSlot(EquipmentSlot.HEAD,three());
+        var menu=p.inventoryMenu;var state=((LayerInventoryAccess)menu).empirecraft$layers();state.expanded(true);menu.broadcastChanges();
+        check(menu.getSlot(46).getItem().is(Items.LEATHER_HELMET)&&menu.getSlot(50).getItem().is(Items.CHAINMAIL_HELMET)&&menu.getSlot(54).getItem().is(Items.IRON_HELMET),"expanded panel shows each real layer separately");
+        check(!menu.getSlot(46).mayPickup(p)&&!menu.getSlot(50).mayPickup(p)&&menu.getSlot(54).mayPickup(p),"expanded panel enforces outer-first removal");
+        menu.clicked(54,0,ClickType.PICKUP,p);
+        check(p.getItemBySlot(EquipmentSlot.HEAD).is(Items.CHAINMAIL_HELMET)&&menu.getCarried().is(Items.IRON_HELMET),"panel slot extraction changes the real equipment atomically");
         menu.setCarried(ItemStack.EMPTY);p.getItemBySlot(EquipmentSlot.HEAD).setDamageValue(7);menu.broadcastChanges();
-        check(menu.getSlot(4).getItem().getDamageValue()==7,"open menu refreshes combat damage instead of restoring stale snapshots");
-        menu.clicked(4,0,ClickType.PICKUP,p);check(menu.getCarried().getDamageValue()==7,"taking damaged mail cannot duplicate its old durability");
-        menu.removed(p);check(java.util.stream.IntStream.range(0,36).anyMatch(i->p.getInventory().getItem(i).is(Items.CHAINMAIL_HELMET)),"closing the expanded view returns the carried layer to inventory");
+        check(menu.getSlot(50).getItem().getDamageValue()==7,"open panel refreshes combat damage instead of restoring stale snapshots");
+        menu.clicked(50,0,ClickType.PICKUP,p);check(menu.getCarried().getDamageValue()==7,"taking damaged mail cannot duplicate its old durability");
+        menu.setCarried(ItemStack.EMPTY);state.expanded(false);menu.broadcastChanges();
+        check(!menu.getSlot(54).isActive()&&p.getItemBySlot(EquipmentSlot.HEAD).is(Items.CHAINMAIL_HELMET),"closing the panel hides layer slots without touching equipment");
         clear(p);
     }
     private void durability(ServerPlayer p) throws Exception {

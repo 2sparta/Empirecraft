@@ -9,7 +9,9 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 /** Twelve synchronized views of actual equipped pieces; no second persistent inventory. */
 public final class LayerInventory {
-    public static final int FIRST=46,COUNT=12,WIDTH=66;
+    public static final int FIRST=46,COUNT=12,WIDTH=76;
+    /** Panel geometry: four body columns, three layer rows, anchored to the inventory's left edge. */
+    public static final int ORIGIN_X=-72,ORIGIN_Y=10,STEP=18;
     private final Player player;
     private final AbstractContainerMenu menu;
     private final List<Slot> own=new ArrayList<>(COUNT);
@@ -21,10 +23,9 @@ public final class LayerInventory {
     public LayerInventory(Player player,AbstractContainerMenu menu) {
         this.player=player;this.menu=menu;
         if(menu.slots.size()!=FIRST)throw new IllegalStateException("Unexpected player slot layout: "+menu.slots.size());
-        int originX=Wardrobe.present()?WARDROBE_X:-58,originY=Wardrobe.present()?WARDROBE_Y:8;
         for(int rank=0;rank<3;rank++)for(int row=0;row<4;row++) {
             final int layer=rank,body=row;
-            own.add(new Slot(views,rank*4+row,originX+rank*18,originY+row*18) {
+            own.add(new Slot(views,rank*4+row,ORIGIN_X+row*STEP,ORIGIN_Y+rank*STEP) {
                 private boolean uncovered(){for(int above=layer+1;above<3;above++)if(!views.getItem(above*4+body).isEmpty())return false;return true;}
                 @Override public boolean isActive(){return expanded;}
                 @Override public boolean mayPlace(ItemStack item){return expanded&&uncovered()&&!Wardrobe.outfitWorn(player,body)&&!LayerData.layered(item)&&LayerData.slot(item)==LayerData.SLOTS.get(body)&&LayerData.rank(item)==layer;}
@@ -38,8 +39,8 @@ public final class LayerInventory {
     private void attach(){if(menu instanceof AddSlotAccess access)for(Slot slot:own)access.empirecraft$addSlot(slot);first=menu.slots.indexOf(own.get(0));}
     /** The wardrobe menu rebuilds its own slots on every scroll; put the armor views back at the end. */
     public LayerInventory ensureAttached(){if(!own.isEmpty()&&!menu.slots.contains(own.get(0))){attach();refresh();}return this;}
-    /** Screen-space layout is fixed at construction; the wardrobe coordinates are shared with the panel. */
-    public static final int WARDROBE_X=-90,WARDROBE_Y=20;
+    /** Panel coordinates are shared with the inventory screen that draws them. */
+    public static final int PANEL_TOP=2,PANEL_BOTTOM=68;
     public int first(){return first;}
     public boolean owns(Slot slot){return own.contains(slot);}
     public boolean expanded(){return expanded;}
