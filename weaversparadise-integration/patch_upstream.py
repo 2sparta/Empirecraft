@@ -32,6 +32,7 @@ MODERN = {
     "cotton_crop_top_long_sleeved": "crop top is modern fashion",
     "overalls": "dungarees are 19th-century workwear",
     "ushanka": "ear-flap fur hat is a 20th-century military item",
+    "cap": "baseball-style cap is 20th-century sportswear",
     "thigh_highs_cotton": "modern hosiery",
     "thigh_highs_silk": "modern hosiery",
     "thigh_highs_wool": "modern hosiery",

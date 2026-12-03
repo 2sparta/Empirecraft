@@ -34,21 +34,25 @@ public final class CuriosWear {
         }
         return false;
     }
-    /** Shirts used to sit in their own curio slot; move them onto the chest padding layer instead. */
-    public static void drainUpperwear(Player player) {
+    /** Pieces that used to sit in their own curio cell move onto the matching padding layer. */
+    public static void drainPaddingCells(Player player) {
         if(player.level().isClientSide)return;
         ICuriosItemHandler handler=CuriosApi.getCuriosInventory(player).resolve().orElse(null);
         if(handler==null)return;
-        ICurioStacksHandler stacks=handler.getStacksHandler("upperwear").orElse(null);
+        drain(player,handler,"upperwear",net.minecraft.world.entity.EquipmentSlot.CHEST);
+        drain(player,handler,"head",net.minecraft.world.entity.EquipmentSlot.HEAD);
+    }
+    private static void drain(Player player,ICuriosItemHandler handler,String id,net.minecraft.world.entity.EquipmentSlot body) {
+        ICurioStacksHandler stacks=handler.getStacksHandler(id).orElse(null);
         if(stacks==null)return;
         for(int index=0;index<stacks.getSlots();index++) {
             ItemStack clothing=stacks.getStacks().getStackInSlot(index);
             if(clothing.isEmpty())continue;
-            ItemStack worn=player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+            ItemStack worn=player.getItemBySlot(body);
             List<ItemStack> merged=worn.isEmpty()?List.of(LayerData.plain(clothing).copyWithCount(1)):LayerData.add(worn,clothing);
             if(merged==null)continue;
-            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,LayerData.wrap(merged));
-            CuriosApi.getCuriosHelper().setEquippedCurio(player,"upperwear",index,ItemStack.EMPTY);
+            player.setItemSlot(body,LayerData.wrap(merged));
+            CuriosApi.getCuriosHelper().setEquippedCurio(player,id,index,ItemStack.EMPTY);
         }
     }
 }

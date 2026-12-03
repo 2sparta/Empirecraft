@@ -32,7 +32,8 @@ public final class LayerInventory {
             own.add(new Slot(views,rank*4+row,ORIGIN_X+row*STEP,ORIGIN_Y+rank*STEP) {
                 @Override public boolean isActive(){return expanded;}
                 @Override public boolean mayPlace(ItemStack item){return expanded&&LayerData.slot(item)!=null&&LayerData.slot(item)==LayerData.SLOTS.get(body)&&!LayerData.layered(item)&&!Wardrobe.outfitWorn(player,body);}
-                @Override public boolean mayPickup(Player actor){return expanded&&(actor.isCreative()||!EnchantmentHelper.hasBindingCurse(getItem()));}
+                @Override public boolean mayPickup(Player actor){return expanded&&(actor.isCreative()||(!EnchantmentHelper.hasBindingCurse(getItem())&&isOuter()));}
+                private boolean isOuter(){var all=LayerData.pieces(player.getItemBySlot(LayerData.SLOTS.get(body)));return all.isEmpty()||LayerData.rank(all.get(all.size()-1))==layer;}
                 @Override public int getMaxStackSize(){return 1;}
             });
         }
@@ -52,11 +53,13 @@ public final class LayerInventory {
         if(syncing)return;
         syncing=true;
         try {
-            for(int row=0;row<4;row++)for(int rank=0;rank<3;rank++) {
-                ItemStack wanted=ItemStack.EMPTY;
-                var equipped=player.getItemBySlot(LayerData.SLOTS.get(row));
-                for(var piece:LayerData.pieces(equipped))if(LayerData.rank(piece)==rank){wanted=piece;break;}
-                if(!ItemStack.matches(views.getItem(rank*4+row),wanted))views.setItem(rank*4+row,wanted);
+            for(int row=0;row<4;row++) {
+                var pieces=LayerData.pieces(player.getItemBySlot(LayerData.SLOTS.get(row)));
+                LayerData.sort(pieces);
+                for(int rank=0;rank<3;rank++) {
+                    ItemStack wanted=rank<pieces.size()?pieces.get(rank).copy():ItemStack.EMPTY;
+                    if(!ItemStack.matches(views.getItem(rank*4+row),wanted))views.setItem(rank*4+row,wanted);
+                }
             }
         }finally{syncing=false;}
     }
@@ -64,52 +67,66 @@ public final class LayerInventory {
         if(!expanded||player.level().isClientSide)return;
         for(int row=0;row<4;row++) {
             var pieces=new ArrayList<ItemStack>();
-            for(int rank=0;rank<3;rank++)if(!views.getItem(rank*4+row).isEmpty())pieces.add(views.getItem(rank*4+row));
-            if(pieces.isEmpty()) {
-                if(!player.getItemBySlot(LayerData.SLOTS.get(row)).isEmpty())player.setItemSlot(LayerData.SLOTS.get(row),ItemStack.EMPTY);
-                continue;
+            for(int rank=0;rank<3;rank++) {
+                ItemStack cell=views.getItem(rank*4+row);
+                if(cell.isEmpty())continue;
+                boolean clash=pieces.stream().anyMatch(p->LayerData.rank(p)==LayerData.rank(cell));
+                if(clash)player.getInventory().placeItemBackInInventory(cell.copy());
+                else pieces.add(cell.copy());
             }
             LayerData.sort(pieces);
-            player.setItemSlot(LayerData.SLOTS.get(row),LayerData.wrap(pieces));
+            player.setItemSlot(LayerData.SLOTS.get(row),pieces.isEmpty()?ItemStack.EMPTY:LayerData.wrap(pieces));
         }
     }
+    private void remove(int row,int rank) {
+        var pieces=LayerData.pieces(player.getItemBySlot(LayerData.SLOTS.get(row)));
+        for(int i=0;i<pieces.size();i++)if(LayerData.rank(pieces.get(i))==rank){pieces.remove(i);break;}
+        LayerData.sort(pieces);
+        player.setItemSlot(LayerData.SLOTS.get(row),pieces.isEmpty()?ItemStack.EMPTY:LayerData.wrap(pieces));
+    }
     /** Panel clicks write straight into the worn stack, so a piece lands on its own layer. */
-    public boolean click(int index,ClickType type,Player actor) {
+    public boolean click(int index,int button,ClickType type,Player actor) {
         if(index<first||index>=first+COUNT)return false;
         if(!expanded)return true;
+        // Dragging and mass-pickup write several snapshots at once and bypass the layer order.
+        if(type==ClickType.PICKUP_ALL||type==ClickType.QUICK_CRAFT)return true;
         Slot slot=menu.getSlot(index);
-        ItemStack carried=menu.getCarried();
-        if(type==ClickType.QUICK_MOVE) {
-            if(slot.hasItem()&&slot.mayPickup(actor)&&actor.getInventory().add(slot.getItem().copy())) {
-                slot.set(ItemStack.EMPTY);menu.broadcastChanges();
-            }
-            return true;
-        }
-        if(type==ClickType.PICKUP&&!carried.isEmpty()&&LayerData.slot(carried)!=null&&!LayerData.layered(carried)) {
-            int row=(slot.index-first)%4;
-            ItemStack worn=player.getItemBySlot(LayerData.SLOTS.get(row));
-            ItemStack[] displaced=null;
-            List<ItemStack> merged=worn.isEmpty()?null:LayerData.add(worn,carried);
-            if(merged==null&&!worn.isEmpty()) {
-                displaced=new ItemStack[1];
-                merged=LayerData.swap(worn,carried,displaced);
-                if(merged==null)return true;
-            }
-            if(merged==null) {
-                if(!slot.mayPlace(carried))return true;
-                merged=new ArrayList<>();
-                merged.add(LayerData.plain(carried));
-            }
-            player.setItemSlot(LayerData.SLOTS.get(row),LayerData.wrap(merged));
-            carried.shrink(1);
-            if(displaced!=null&&!displaced[0].isEmpty()) {
-                if(carried.isEmpty())menu.setCarried(displaced[0]);
-                else if(!actor.getInventory().add(displaced[0]))actor.drop(displaced[0],false);
-            }
+        int row=(slot.index-first)%4;
+        net.minecraft.world.entity.EquipmentSlot body=LayerData.SLOTS.get(row);
+        ItemStack piece=slot.getItem();
+        ItemStack incoming;
+        if(type==ClickType.SWAP) {
+            if(button<0||button>8||button==40)return true;
+            incoming=actor.getInventory().getItem(button).copy();
+        } else if(type==ClickType.PICKUP) incoming=menu.getCarried();
+        else incoming=ItemStack.EMPTY;
+        if(type==ClickType.THROW||type==ClickType.QUICK_MOVE||(type==ClickType.PICKUP&&incoming.isEmpty())) {
+            if(piece.isEmpty()||!slot.mayPickup(actor))return true;
+            if(type==ClickType.THROW)actor.drop(piece.copy(),false);
+            else if(!actor.getInventory().add(piece.copy()))return true;
+            remove(row,LayerData.rank(piece));
             refresh();menu.broadcastChanges();
             return true;
         }
-        // Mass collection/drag may bypass the outer-first pickup rule or write several snapshots.
-        return type==ClickType.PICKUP_ALL||type==ClickType.QUICK_CRAFT;
+        if(incoming.isEmpty()||LayerData.slot(incoming)==null||LayerData.layered(incoming))return true;
+        if(!slot.mayPlace(incoming))return true;
+        ItemStack worn=player.getItemBySlot(body);
+        ItemStack[] displaced=new ItemStack[1];
+        List<ItemStack> merged=worn.isEmpty()?null:LayerData.add(worn,incoming);
+        if(merged==null&&!worn.isEmpty())merged=LayerData.swap(worn,incoming,displaced);
+        if(merged==null) {
+            merged=new ArrayList<>();
+            merged.add(LayerData.plain(incoming).copyWithCount(1));
+        }
+        player.setItemSlot(body,LayerData.wrap(merged));
+        incoming.shrink(1);
+        if(type==ClickType.SWAP) {
+            if(displaced[0]!=null&&!displaced[0].isEmpty())actor.getInventory().setItem(button,displaced[0]);
+        } else if(displaced[0]!=null&&!displaced[0].isEmpty()) {
+            if(menu.getCarried().isEmpty()&&incoming.isEmpty())menu.setCarried(displaced[0]);
+            else if(!actor.getInventory().add(displaced[0]))actor.drop(displaced[0],false);
+        }
+        refresh();menu.broadcastChanges();
+        return true;
     }
 }

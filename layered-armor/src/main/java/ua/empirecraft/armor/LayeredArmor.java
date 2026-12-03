@@ -45,7 +45,7 @@ public final class LayeredArmor {
     }
     @SubscribeEvent(priority=EventPriority.HIGH) public void use(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem event){ArmorUse.use(event);}
     @SubscribeEvent public void tick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
-        if(event.phase==net.minecraftforge.event.TickEvent.Phase.END&&event.player.tickCount%20==0)CuriosWear.drainUpperwear(event.player);
+        if(event.phase==net.minecraftforge.event.TickEvent.Phase.END&&event.player.tickCount%20==0)CuriosWear.drainPaddingCells(event.player);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public void attributes(ItemAttributeModifierEvent event) {
         var stack=event.getItemStack();if(!LayerData.layered(stack)||event.getSlotType()!=LayerData.slot(stack))return;
