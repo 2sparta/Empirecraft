@@ -15,12 +15,19 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class LayerData {
     public static final String KEY="EmpirecraftArmorLayers";
     public static final List<EquipmentSlot> SLOTS=List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET);
+    /** Clothes carry no armour, so their body slot comes from the Curios tag instead. */
+    private static final TagKey<Item> UPPERWEAR=TagKey.create(Registries.ITEM,new ResourceLocation("curios","upperwear"));
     private LayerData() {}
-    public static EquipmentSlot slot(ItemStack stack) { return stack.getItem() instanceof ArmorItem armor?armor.getEquipmentSlot():null; }
+    public static EquipmentSlot slot(ItemStack stack) {
+        if(stack.getItem() instanceof ArmorItem armor)return armor.getEquipmentSlot();
+        if(stack.is(UPPERWEAR))return EquipmentSlot.CHEST;
+        return null;
+    }
     /** Body column 0..3 (head, chest, legs, feet) for an item, or -1 when it is not wearable armor. */
     public static int row(ItemStack stack) { EquipmentSlot slot=slot(stack);return slot==null?-1:SLOTS.indexOf(slot); }
     public static int rank(ItemStack stack) {
         if(slot(stack)==null)return -1;
+        if(stack.is(UPPERWEAR))return 0;
         for(int rank=0;rank<3;rank++)if(stack.is(TagKey.create(Registries.ITEM,new ResourceLocation("empirecraft_armor",List.of("padded","mail","outer").get(rank)))))return rank;
         String id=Objects.toString(ForgeRegistries.ITEMS.getKey(stack.getItem()),""),name=id.substring(id.indexOf(':')+1);
         if(name.contains("gambeson")||name.contains("padded")||name.contains("padding")||name.contains("quilted")

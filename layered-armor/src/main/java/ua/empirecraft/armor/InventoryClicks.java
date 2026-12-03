@@ -33,9 +33,24 @@ public final class InventoryClicks {
     }
     public static boolean handle(AbstractContainerMenu menu,int index,int button,ClickType type,Player player) {
         if(menu!=player.inventoryMenu||index<0||index>=menu.slots.size())return false;
+        Slot clicked=menu.getSlot(index);
+        // A curio cell: shift+click takes the piece off and puts it back into the inventory.
+        if(type==ClickType.QUICK_MOVE||type==ClickType.THROW) {
+            PanelCurios panel=menu instanceof PanelCuriosAccess access?access.empirecraft$curios():null;
+            if(panel!=null&&panel.owns(clicked)) {
+                ItemStack worn=clicked.getItem();
+                if(worn.isEmpty()||!clicked.mayPickup(player))return true;
+                ItemStack copy=worn.copy();
+                if(type==ClickType.THROW)player.drop(copy,true);
+                else if(!player.getInventory().add(copy))return true;
+                clicked.set(ItemStack.EMPTY);
+                menu.broadcastChanges();
+                return true;
+            }
+        }
         // Shift+click equips into the matching layer of the matching body slot.
         if(type==ClickType.QUICK_MOVE) {
-            Slot moving=menu.getSlot(index);
+            Slot moving=clicked;
             if(moving.container!=player.getInventory()||moving.getContainerSlot()>=36)return false;
             ItemStack item=moving.getItem();
             int row=LayerData.row(item);
