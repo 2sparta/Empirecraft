@@ -11,7 +11,7 @@ public abstract class InventoryClickMixin {
     private void armorLayers(int slot,int button,ClickType click,Player player,CallbackInfo ci){
         LayerInventory layers=((Object)this instanceof LayerInventoryAccess access)?access.empirecraft$layers():null;
         if(Wardrobe.blockOutfit((AbstractContainerMenu)(Object)this,slot,click,player)){if(player!=null)player.displayClientMessage(Wardrobe.conflict(),true);ci.cancel();return;}
-        if((layers!=null&&layers.click(slot,click,player))||InventoryClicks.handle((AbstractContainerMenu)(Object)this,slot,button,click,player))ci.cancel();
+        if((layers!=null&&layers.click(slot,button,click,player))||InventoryClicks.handle((AbstractContainerMenu)(Object)this,slot,button,click,player))ci.cancel();
     }
     @Inject(remap=false,method="m_6199_",at=@At("HEAD"))
     private void refreshLayers(CallbackInfo ci){if((Object)this instanceof LayerInventoryAccess access&&access.empirecraft$layers()!=null)access.empirecraft$layers().refresh();}

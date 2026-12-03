@@ -1,8 +1,9 @@
 {
   "upstream": "weaversparadise_1.6.4.1.jar",
   "upstream_sha256": "1bea59f00fa1628db2184e3f5aa10c34861bcea2c3a9bd5029d1a2c3727b62ed",
-  "mod_version": "1.6.4.1-empirecraft.4",
+  "mod_version": "1.6.4.1-empirecraft.5",
   "removed_items": {
+    "cap": "baseball-style cap is 20th-century sportswear",
     "chromatic_bloom_fruit": "fantasy plant",
     "chromatic_dust": "fantasy reagent",
     "cotton_crop_top_long_sleeved": "crop top is modern fashion",
@@ -44,7 +45,7 @@
     "witchroot_fruit_cooked": "fantasy plant",
     "wool_hoodie": "hooded sweatshirt is 20th-century sportswear"
   },
-  "removed_recipe_count": 102,
+  "removed_recipe_count": 103,
   "removed_recipes": [
     {
       "path": "data/weaversparadise/recipes/dye_core/dye_core_agender_recipe.json",
@@ -663,6 +664,13 @@
       "reason": "fantasy plant"
     },
     {
+      "path": "data/weaversparadise/recipes/quality/clothing/craft/cap_recipe.json",
+      "produces": [
+        "cap"
+      ],
+      "reason": "baseball-style cap is 20th-century sportswear"
+    },
+    {
       "path": "data/weaversparadise/recipes/quality/clothing/craft/crop_top_long_sleeved_cotton_recipe.json",
       "produces": [
         "cotton_crop_top_long_sleeved"
@@ -778,7 +786,7 @@
       "reason": "silk spools must be spun from boiled silkworm silk, not spider string"
     }
   ],
-  "kept_recipe_count": 136,
+  "kept_recipe_count": 135,
   "kept_plushies": [
     "player_plushie",
     "player_plushie_rename_token"

@@ -1,26 +1,26 @@
 {
-  "category": "weaversparadise:dyemaking",
-  "icon": "weaversparadise:dye_template_crimson_cross",
   "name": "Кольори й геральдика",
+  "icon": "weaversparadise:dye_template_crimson_cross",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 1,
   "pages": [
     {
+      "type": "patchouli:text",
       "text": "Небілений льон$(br)Ковальська чорнота$(br)Горіховий коричневий$(br)Золота вохра$(br)Мареновий червоний",
-      "title": "Однотонні барвники",
-      "type": "patchouli:text"
+      "title": "Однотонні барвники"
     },
     {
-      "text": "Кермесовий багрянець$(br)Вайдовий синій$(br)Шавлієвий зелений$(br)Вересовий пурпур$(br)Випалена глина",
-      "type": "patchouli:text"
+      "type": "patchouli:text",
+      "text": "Кермесовий багрянець$(br)Вайдовий синій$(br)Шавлієвий зелений$(br)Вересовий пурпур$(br)Випалена глина"
     },
     {
+      "type": "patchouli:text",
       "text": "Багряний хрест$(br)Золотий косий хрест$(br)Монастирська шахівниця$(br)Портові смуги$(br)Цехові ромби",
-      "title": "Гербові візерунки",
-      "type": "patchouli:text"
+      "title": "Гербові візерунки"
     },
     {
-      "text": "Лісові шеврони$(br)Чотиридільний герб$(br)Річкова перев'язь$(br)Мідна плетінка$(br)Кайма паломника",
-      "type": "patchouli:text"
+      "type": "patchouli:text",
+      "text": "Лісові шеврони$(br)Чотиридільний герб$(br)Річкова перев'язь$(br)Мідна плетінка$(br)Кайма паломника"
     }
-  ],
-  "sortnum": 1
+  ]
 }

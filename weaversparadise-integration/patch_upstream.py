@@ -32,6 +32,7 @@ MODERN = {
     "cotton_crop_top_long_sleeved": "crop top is modern fashion",
     "overalls": "dungarees are 19th-century workwear",
     "ushanka": "ear-flap fur hat is a 20th-century military item",
+    "cap": "baseball-style cap is 20th-century sportswear",
     "thigh_highs_cotton": "modern hosiery",
     "thigh_highs_silk": "modern hosiery",
     "thigh_highs_wool": "modern hosiery",
@@ -205,7 +206,7 @@ def main():
     audit = {
         "upstream": args.upstream.name,
         "upstream_sha256": upstream_sha,
-        "mod_version": "1.6.4.1-empirecraft.4",
+        "mod_version": args.out.name.split("-", 1)[1][:-4],
         "removed_items": dict(sorted(REMOVED_ITEMS.items())),
         "removed_recipe_count": len(removed_recipes),
         "removed_recipes": sorted(removed_recipes, key=lambda row: row["path"]),
@@ -219,7 +220,7 @@ def main():
     args.audit.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n")
 
     manifest_path = "META-INF/mods.toml"
-    entries[manifest_path] = entries[manifest_path].replace(b'version="1.6.4.1"', b'version="1.6.4.1-empirecraft.4"')
+    entries[manifest_path] = entries[manifest_path].replace(b'version="1.6.4.1"', b'version="'+args.out.name.split("-",2)[2][:-4].encode()+b'"')
     entries["META-INF/empirecraft-weaversparadise.json"] = json.dumps({
         "based_on": args.upstream.name,
         "upstream_sha256": upstream_sha,

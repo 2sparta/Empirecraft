@@ -1,26 +1,26 @@
 {
-  "category": "weaversparadise:dyemaking",
-  "icon": "weaversparadise:dye_template_crimson_cross",
   "name": "Цвета и геральдика",
+  "icon": "weaversparadise:dye_template_crimson_cross",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 1,
   "pages": [
     {
+      "type": "patchouli:text",
       "text": "Небелёный лён$(br)Кузнечная чернь$(br)Ореховый коричневый$(br)Золотая охра$(br)Мареновый красный",
-      "title": "Однотонные красители",
-      "type": "patchouli:text"
+      "title": "Однотонные красители"
     },
     {
-      "text": "Кермесовый багрянец$(br)Вайдовый синий$(br)Шалфейный зелёный$(br)Вересовый пурпур$(br)Обожжённая глина",
-      "type": "patchouli:text"
+      "type": "patchouli:text",
+      "text": "Кермесовый багрянец$(br)Вайдовый синий$(br)Шалфейный зелёный$(br)Вересовый пурпур$(br)Обожжённая глина"
     },
     {
+      "type": "patchouli:text",
       "text": "Багряный крест$(br)Золотой косой крест$(br)Монастырская шахматка$(br)Портовые полосы$(br)Цеховые ромбы",
-      "title": "Гербовые узоры",
-      "type": "patchouli:text"
+      "title": "Гербовые узоры"
     },
     {
-      "text": "Лесные шевроны$(br)Четверочастный герб$(br)Речная перевязь$(br)Медная плетёнка$(br)Кайма паломника",
-      "type": "patchouli:text"
+      "type": "patchouli:text",
+      "text": "Лесные шевроны$(br)Четверочастный герб$(br)Речная перевязь$(br)Медная плетёнка$(br)Кайма паломника"
     }
-  ],
-  "sortnum": 1
+  ]
 }
