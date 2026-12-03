@@ -1,16 +1,16 @@
 {
-  "category": "weaversparadise:dyemaking",
-  "icon": "weaversparadise:dyeing_barrel",
   "name": "Фарбування тканини",
+  "icon": "weaversparadise:dyeing_barrel",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 2,
   "pages": [
     {
-      "recipe": "weaversparadise:misc/dyeing_barrel_recipe",
-      "type": "patchouli:crafting"
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/dyeing_barrel_recipe"
     },
     {
-      "text": "Використовуй фарбувальну бочку, щоб нанести барвник на одяг або плащ. Вибери частину виробу, яку хочеш пофарбувати, і забери готову річ.",
-      "type": "patchouli:text"
+      "type": "patchouli:text",
+      "text": "Використовуй фарбувальну бочку, щоб нанести барвник на одяг або плащ. Вибери частину виробу, яку хочеш пофарбувати, і забери готову річ."
     }
-  ],
-  "sortnum": 2
+  ]
 }

@@ -711,10 +711,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "635eecc233bda68f38824cb529c40e0f9751a69690f87b72830f02a06753e746",
-      "sha512": "c6cdf0810a39f0fe7e01f1542d420f23d592584095a2ac635b28c1f66841e5bfbe04b1edcf86e08664412a504b660e643bd72d0f8222b75096bbc3020ac22a05",
-      "size": 64909,
-      "git_sha": "474f3ae7083194d611c2aa603de499780d436fae"
+      "sha256": "03c4c2fda6174df2b975f37a077f7c13e71a7e2ce49273547d4dec089b3b2d2b",
+      "sha512": "8da19c54b9869bbeb57e27b116a0c8bf085fc8de190b0deb607441fe8f6d9f8b2ed3d5d5a608e995ad84c3d3b1c2e503aef4b910c0b29bb10096ba2044d15f02",
+      "size": 68505,
+      "git_sha": "cd63c32c03bc30d159df39dcdb6fe9ae7ae30a6d"
     },
     {
       "id": "empirecraft_armory",
@@ -2642,16 +2642,16 @@
     },
     {
       "id": "weaversparadise",
-      "file": "weaversparadise-1.6.4.1-empirecraft.4.jar",
-      "version": "1.6.4.1-empirecraft.4",
+      "file": "weaversparadise-1.6.4.1-empirecraft.5.jar",
+      "version": "1.6.4.1-empirecraft.5",
       "sides": [
         "client",
         "server"
       ],
-      "sha256": "19b9d9ff903f60e89605d565f18094dc590c865ba8e3d18645b8162df3c0c8db",
-      "sha512": "1a77873b8d4aba7d8130c657e5ae9922edc83d777e18f9e93d8fce53fa0b637ce311d33951ef8c8b56b3c5d2f8c5b2951f3f1c73e1e509410fc7947d6c607c30",
-      "size": 9496940,
-      "git_sha": "cee3225d0bf1de43675c55411d24087492a08ec6",
+      "sha256": "2cf5689ac4ef8e9d2a42b0c89793e0a0afb134d218324f03b78450206f95e083",
+      "sha512": "ffaf6cf3b8c427d9f092b6a43cb5ae2d82d0034d74573c7be48211013588aeaeab8537cd7eb11462aff65b650b7fc56caae6c0db9664a0161ca22f8cab2a3563",
+      "size": 9496617,
+      "git_sha": "88b2062c2c5737d7ee8cc3352071c957fae8224c",
       "source": "installed:repository",
       "updated": true
     },

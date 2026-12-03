@@ -753,7 +753,7 @@
     {
       "id": "empirecraft_armor",
       "version": "1.1.0",
-      "sha256": "635eecc233bda68f38824cb529c40e0f9751a69690f87b72830f02a06753e746",
+      "sha256": "03c4c2fda6174df2b975f37a077f7c13e71a7e2ce49273547d4dec089b3b2d2b",
       "filePresent": true
     },
     {
@@ -944,8 +944,8 @@
     },
     {
       "id": "weaversparadise",
-      "version": "1.6.4.1-empirecraft.4",
-      "sha256": "19b9d9ff903f60e89605d565f18094dc590c865ba8e3d18645b8162df3c0c8db",
+      "version": "1.6.4.1-empirecraft.5",
+      "sha256": "2cf5689ac4ef8e9d2a42b0c89793e0a0afb134d218324f03b78450206f95e083",
       "filePresent": true
     },
     {
@@ -1022,6 +1022,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1796281115180,
-  "integrityHash": "faae5cad17a84b6f3088f23d421097a9040bb3c09a3358bdb39229e68db9a2dc"
+  "lastUpdated": 1796291912959,
+  "integrityHash": "a6a2f752f687d76b863000594aed39118f12256b28b6c54310ee037b314d3916"
 }
