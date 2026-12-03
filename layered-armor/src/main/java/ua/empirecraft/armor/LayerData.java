@@ -19,18 +19,22 @@ public final class LayerData {
     private static final TagKey<Item> UPPERWEAR=TagKey.create(Registries.ITEM,new ResourceLocation("curios","upperwear"));
     /** Hats go on the head padding layer; there is no separate head cell. */
     private static final TagKey<Item> HEADWEAR=TagKey.create(Registries.ITEM,new ResourceLocation("curios","head"));
+    /** Trousers and legwear (stockings, boots) wear as the padding of the leg layer. */
+    private static final TagKey<Item> PANTS=TagKey.create(Registries.ITEM,new ResourceLocation("curios","pants"));
+    private static final TagKey<Item> LEGWEAR=TagKey.create(Registries.ITEM,new ResourceLocation("curios","legwear"));
     private LayerData() {}
     public static EquipmentSlot slot(ItemStack stack) {
         if(stack.getItem() instanceof ArmorItem armor)return armor.getEquipmentSlot();
         if(stack.is(UPPERWEAR))return EquipmentSlot.CHEST;
         if(stack.is(HEADWEAR))return EquipmentSlot.HEAD;
+        if(stack.is(PANTS)||stack.is(LEGWEAR))return EquipmentSlot.LEGS;
         return null;
     }
     /** Body column 0..3 (head, chest, legs, feet) for an item, or -1 when it is not wearable armor. */
     public static int row(ItemStack stack) { EquipmentSlot slot=slot(stack);return slot==null?-1:SLOTS.indexOf(slot); }
     public static int rank(ItemStack stack) {
         if(slot(stack)==null)return -1;
-        if(stack.is(UPPERWEAR)||stack.is(HEADWEAR))return 0;
+        if(stack.is(UPPERWEAR)||stack.is(HEADWEAR)||stack.is(PANTS)||stack.is(LEGWEAR))return 0;
         for(int rank=0;rank<3;rank++)if(stack.is(TagKey.create(Registries.ITEM,new ResourceLocation("empirecraft_armor",List.of("padded","mail","outer").get(rank)))))return rank;
         String id=Objects.toString(ForgeRegistries.ITEMS.getKey(stack.getItem()),""),name=id.substring(id.indexOf(':')+1);
         if(name.contains("gambeson")||name.contains("padded")||name.contains("padding")||name.contains("quilted")
