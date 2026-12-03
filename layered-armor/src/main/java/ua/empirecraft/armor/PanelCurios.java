@@ -3,6 +3,7 @@ package ua.empirecraft.armor;
 import java.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
@@ -50,6 +51,7 @@ public final class PanelCurios {
         return this;
     }
     public int size(){refresh();return cells.size();}
+    public boolean owns(Slot slot){return cells.contains(slot);}
     public CurioSlot cell(int index){return cells.get(index);}
     public static int x(int cell){return LayerInventory.ORIGIN_X+(cell%COLUMNS)*LayerInventory.STEP;}
     public static int y(int cell){return TOP+(cell/COLUMNS)*LayerInventory.STEP;}
