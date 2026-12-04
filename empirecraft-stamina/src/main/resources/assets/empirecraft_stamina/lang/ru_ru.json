@@ -5,5 +5,8 @@
   "message.empirecraft_stamina.visor_up": "Забрало поднято",
   "message.empirecraft_stamina.visor_down": "Забрало опущено",
   "message.empirecraft_stamina.visor_none": "У этого шлема нет забрала",
-  "hud.empirecraft_stamina.open_visor": "Откройте забрало"
+  "hud.empirecraft_stamina.open_visor": "Откройте забрало",
+  "hud.empirecraft_stamina.no_server_state": "Стамина: сервер не передаёт состояние — мод не установлен на сервере",
+  "tooltip.empirecraft_stamina.weight": "Вес: %s",
+  "tooltip.empirecraft_stamina.legs": "Стамина: бег тратит +%s%%"
 }

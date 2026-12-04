@@ -25,6 +25,8 @@ public final class LayeredArmor {
     public record State(boolean expanded) {}
     public LayeredArmor() {
         MinecraftForge.EVENT_BUS.register(this);
+        net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
+                .addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(MittenCurios::register));
         NETWORK.registerMessage(0,Toggle.class,(packet,buffer)->buffer.writeBoolean(packet.expanded()),buffer->new Toggle(buffer.readBoolean()),(packet,context)->{
             var ctx=context.get();ctx.enqueueWork(()->{
                 var player=ctx.getSender();boolean now=false;

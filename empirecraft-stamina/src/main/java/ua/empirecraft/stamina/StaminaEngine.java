@@ -1,6 +1,8 @@
 package ua.empirecraft.stamina;
 
 import java.util.UUID;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -28,7 +30,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /** The tick that turns movement, blows and weather into a breath bar. */
-@Mod.EventBusSubscriber(modid = StaminaMod.ID)
 public final class StaminaEngine {
     private static final UUID SPEED_ID = UUID.fromString("6f1a55a8-4e0e-4a5f-9d1e-0a1b6f0c1d01");
     private static final UUID ATTACK_SPEED_ID = UUID.fromString("6f1a55a8-4e0e-4a5f-9d1e-0a1b6f0c1d02");
@@ -127,7 +128,7 @@ public final class StaminaEngine {
         }
 
         applyPenalties(player);
-        if (player.tickCount % 5 == 0) Net.sync((ServerPlayer) player);
+        if (player.tickCount % 2 == 0) Net.sync((ServerPlayer) player);
     }
 
     /** Visor, heat, cold and hunger all slow the breath back down. */
@@ -198,6 +199,23 @@ public final class StaminaEngine {
             StaminaData.addFatigue(player, StaminaConfig.FATIGUE_HIT.get() * 0.5);
         } else if (event.isCancelable()) {
             event.setCanceled(true);
+        }
+    }
+
+    /** A piece shows its weight; leggings also show what it costs to run in them. */
+    @SubscribeEvent
+    public static void tooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent event) {
+        net.minecraft.world.item.ItemStack stack = event.getItemStack();
+        if (!(stack.getItem() instanceof net.minecraft.world.item.ArmorItem armor)) return;
+        EquipmentSlot slot = armor.getEquipmentSlot();
+        double weight = Weight.piece(stack, slot);
+        if (weight <= 0.0) return;
+        event.getToolTip().add(Component.translatable("tooltip.empirecraft_stamina.weight",
+                String.format(java.util.Locale.ROOT, "%.1f", weight)).withStyle(ChatFormatting.GRAY));
+        if (slot == EquipmentSlot.LEGS) {
+            double share = weight / Math.max(1.0, StaminaConfig.WEIGHT_DIVISOR.get());
+            event.getToolTip().add(Component.translatable("tooltip.empirecraft_stamina.legs",
+                    Long.toString(Math.round(share * 100.0))).withStyle(ChatFormatting.DARK_GREEN));
         }
     }
 
@@ -273,5 +291,5 @@ public final class StaminaEngine {
         }
     }
 
-    private StaminaEngine() {}
+    public StaminaEngine() {}
 }

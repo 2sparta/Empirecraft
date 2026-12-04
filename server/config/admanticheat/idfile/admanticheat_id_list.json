@@ -752,8 +752,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "version": "1.2.0",
-      "sha256": "65c8680f8c273710f8c44bc48b11af4333702c1351cf01f63277081d1f30195a",
+      "version": "1.2.1",
+      "sha256": "f64d4c566bd1d75823ff7b248d2ce34f32908b43dc398e40343d977240dde547",
       "filePresent": true
     },
     {
@@ -998,8 +998,8 @@
     },
     {
       "id": "empirecraft_stamina",
-      "version": "1.3.0",
-      "sha256": "fa8fe1ce6fb3b6644c2f35cfecaf3b96b5539849d7080d432a63efa9d6d6f66e",
+      "version": "1.4.0",
+      "sha256": "187081b05d82fbf0220a74a9d9c2183b6f27e318d7c7efe5492d80a35b7367c8",
       "filePresent": true
     },
     {
@@ -1046,6 +1046,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1796377543961,
-  "integrityHash": "98e9d925b9f0c600704cbaa5cbf4ca9471367aa9a555d68427bfadff1c7764db"
+  "lastUpdated": 1796380198399,
+  "integrityHash": "1a413ebc71a33c19282c428e6bfebbfdb1d22c8f7f593e7b63ef9cc4b03dcaf7"
 }

@@ -23,6 +23,9 @@ public final class StaminaMod {
         modBus.addListener(this::setup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, StaminaConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(this);
+        // Registered by hand: annotation scanning has silently skipped this class before,
+        // which left every movement and blow free.
+        MinecraftForge.EVENT_BUS.register(new StaminaEngine());
     }
 
     private void setup(FMLCommonSetupEvent event) {

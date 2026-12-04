@@ -11,7 +11,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.event.RenderGuiEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -26,6 +26,7 @@ public final class StaminaClient {
     private static KeyMapping visorKey;
     private static KeyMapping jogKey;
     private static boolean sprintRebound;
+    private static int unsyncedTicks;
 
     @Mod.EventBusSubscriber(modid = StaminaMod.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
     public static final class ModBus {
@@ -67,26 +68,39 @@ public final class StaminaClient {
             if (minecraft.player == null) return;
             if (visorKey != null && visorKey.consumeClick()) Net.CHANNEL.sendToServer(new Net.ToggleVisor());
             if (jogKey != null && jogKey.consumeClick()) Net.CHANNEL.sendToServer(new Net.ToggleJog());
+            if (!Net.ClientState.synced) {
+                if (++unsyncedTicks == 200) {
+                    minecraft.player.displayClientMessage(
+                            Component.translatable("hud.empirecraft_stamina.no_server_state").withStyle(ChatFormatting.RED), false);
+                }
+            } else {
+                unsyncedTicks = 0;
+            }
         }
 
         @SubscribeEvent
-        public static void visor(RenderGuiEvent.Post event) {
-            Minecraft minecraft = Minecraft.getInstance();
-            if (minecraft.player == null) return;
-            // A closed visor keeps its sight slit while the HUD is hidden with F1.
-            ResourceLocation texture = Visor.overlay(minecraft.player.getItemBySlot(EquipmentSlot.HEAD));
-            if (texture == null) return;
-            GuiGraphics graphics = event.getGuiGraphics();
-            int width = minecraft.getWindow().getGuiScaledWidth();
-            int height = minecraft.getWindow().getGuiScaledHeight();
-            graphics.blit(texture, 0, 0, -90, 0, 0, width, height, width, height);
+        public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+            Net.ClientState.synced = false;
+            unsyncedTicks = 0;
         }
+    }
+
+    /** Drawn from the Gui mixin so a closed visor survives F1. */
+    public static void visorOverlay(GuiGraphics graphics) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || minecraft.screen != null) return;
+        ResourceLocation texture = Visor.overlay(minecraft.player.getItemBySlot(EquipmentSlot.HEAD));
+        if (texture == null) return;
+        int width = minecraft.getWindow().getGuiScaledWidth();
+        int height = minecraft.getWindow().getGuiScaledHeight();
+        graphics.blit(texture, 0, 0, -90, 0, 0, width, height, width, height);
     }
 
     private static void drawBar(net.minecraftforge.client.gui.overlay.ForgeGui forgeGui, GuiGraphics graphics, float partialTick, int screenWidth, int screenHeight) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.options.hideGui) return;
         if (!StaminaConfig.HUD_ENABLED.get()) return;
+        if (!Net.ClientState.synced) return;
         if (StaminaConfig.HUD_HIDE_CREATIVE.get() && minecraft.player.isCreative()) return;
 
         double max = StaminaConfig.max();

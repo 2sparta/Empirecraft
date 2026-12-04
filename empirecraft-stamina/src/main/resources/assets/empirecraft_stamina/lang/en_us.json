@@ -5,5 +5,8 @@
   "message.empirecraft_stamina.visor_up": "Visor raised",
   "message.empirecraft_stamina.visor_down": "Visor lowered",
   "message.empirecraft_stamina.visor_none": "This helmet has no visor to move",
-  "hud.empirecraft_stamina.open_visor": "Open the visor"
+  "hud.empirecraft_stamina.open_visor": "Open the visor",
+  "hud.empirecraft_stamina.no_server_state": "Stamina: no state from the server — the mod is missing on the server",
+  "tooltip.empirecraft_stamina.weight": "Weight: %s",
+  "tooltip.empirecraft_stamina.legs": "Stamina: running costs +%s%%"
 }
