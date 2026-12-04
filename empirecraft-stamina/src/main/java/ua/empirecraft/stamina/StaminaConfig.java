@@ -52,6 +52,7 @@ public final class StaminaConfig {
     public static final ForgeConfigSpec.DoubleValue EXHAUST_DAMAGE;
     public static final ForgeConfigSpec.DoubleValue WINDED_SPEED;
     public static final ForgeConfigSpec.DoubleValue JOG_SPEED_BONUS;
+    public static final ForgeConfigSpec.DoubleValue SPRINT_SPEED_BONUS;
     public static final ForgeConfigSpec.BooleanValue HUD_ENABLED;
     public static final ForgeConfigSpec.BooleanValue HUD_HIDE_CREATIVE;
     public static final ForgeConfigSpec.BooleanValue MUFFLE_ENABLED;
@@ -76,6 +77,7 @@ public final class StaminaConfig {
         SNEAK_COST = b.defineInRange("sneak_cost", 0.8, 0.0, 100.0);
         CLIMB_COST = b.defineInRange("climb_cost", 1.5, 0.0, 100.0);
         JOG_SPEED_BONUS = b.comment("Extra movement speed of the trot, as a share of the base value").defineInRange("jog_speed_bonus", 0.18, 0.0, 1.0);
+        SPRINT_SPEED_BONUS = b.comment("Extra movement speed while sprinting, on top of the vanilla sprint").defineInRange("sprint_speed_bonus", 0.25, 0.0, 1.0);
         b.pop();
 
         b.comment("Recovery per second").push("recovery");

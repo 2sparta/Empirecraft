@@ -11,5 +11,6 @@
   "empirecraft.armor.body.1": "Нагрудник",
   "empirecraft.armor.body.2": "Поножи",
   "empirecraft.armor.body.3": "Ботинки",
-  "empirecraft.armor.curios": "Кольца, амулеты и одежда"
+  "empirecraft.armor.curios": "Кольца, амулеты и одежда",
+  "curios.identifier.mittens": "Митенки"
 }

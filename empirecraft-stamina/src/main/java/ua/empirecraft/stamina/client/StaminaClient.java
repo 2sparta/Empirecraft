@@ -11,8 +11,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -57,6 +56,13 @@ public final class StaminaClient {
                     minecraft.options.keySprint.setKey(InputConstants.Type.KEYSYM.getOrCreate(82));
                     minecraft.options.save();
                 }
+                // A saved trot binding on the sprint key would shadow sprinting entirely.
+                if (jogKey != null && jogKey.getKey().equals(minecraft.options.keySprint.getKey())) {
+                    jogKey.setKey(InputConstants.Type.KEYSYM.getOrCreate(
+                            minecraft.options.keySprint.getKey().getValue() == 341 ? 82 : 341));
+                    KeyMapping.resetMapping();
+                    minecraft.options.save();
+                }
             }
             if (minecraft.player == null) return;
             if (visorKey != null && visorKey.consumeClick()) Net.CHANNEL.sendToServer(new Net.ToggleVisor());
@@ -64,15 +70,15 @@ public final class StaminaClient {
         }
 
         @SubscribeEvent
-        public static void visor(RenderGuiOverlayEvent.Post event) {
-            if (event.getOverlay() != VanillaGuiOverlay.VIGNETTE.type()) return;
+        public static void visor(RenderGuiEvent.Post event) {
             Minecraft minecraft = Minecraft.getInstance();
-            if (minecraft.player == null || minecraft.options.hideGui) return;
+            if (minecraft.player == null) return;
+            // A closed visor keeps its sight slit while the HUD is hidden with F1.
             ResourceLocation texture = Visor.overlay(minecraft.player.getItemBySlot(EquipmentSlot.HEAD));
             if (texture == null) return;
             GuiGraphics graphics = event.getGuiGraphics();
-            int width = event.getWindow().getGuiScaledWidth();
-            int height = event.getWindow().getGuiScaledHeight();
+            int width = minecraft.getWindow().getGuiScaledWidth();
+            int height = minecraft.getWindow().getGuiScaledHeight();
             graphics.blit(texture, 0, 0, -90, 0, 0, width, height, width, height);
         }
     }
@@ -93,6 +99,8 @@ public final class StaminaClient {
         int barHeight = 5;
         int x = screenWidth / 2 - 91;
         int y = screenHeight - 49;
+        // the vanilla armour row lives on that line, so the bar steps above it
+        if (minecraft.player.getArmorValue() > 0) y -= 10;
         boolean settled = stamina >= max - 0.5 && fatigue < 0.5;
         int alpha = settled ? 0x60 : 0xE8;
 

@@ -27,7 +27,7 @@ public final class LayerData {
         if(stack.getItem() instanceof ArmorItem armor)return armor.getEquipmentSlot();
         if(stack.is(UPPERWEAR))return EquipmentSlot.CHEST;
         if(stack.is(HEADWEAR))return EquipmentSlot.HEAD;
-        if(stack.is(PANTS)||stack.is(LEGWEAR))return EquipmentSlot.LEGS;
+        if(stack.is(PANTS))return EquipmentSlot.LEGS;
         return null;
     }
     /** Body column 0..3 (head, chest, legs, feet) for an item, or -1 when it is not wearable armor. */

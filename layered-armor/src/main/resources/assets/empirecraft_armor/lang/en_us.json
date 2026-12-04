@@ -11,5 +11,6 @@
   "empirecraft.armor.body.1": "Chestplate",
   "empirecraft.armor.body.2": "Leggings",
   "empirecraft.armor.body.3": "Boots",
-  "empirecraft.armor.curios": "Rings, amulets and clothing"
+  "empirecraft.armor.curios": "Rings, amulets and clothing",
+  "curios.identifier.mittens": "Mittens"
 }

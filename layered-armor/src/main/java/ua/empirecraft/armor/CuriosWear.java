@@ -42,7 +42,6 @@ public final class CuriosWear {
         drain(player,handler,"upperwear",net.minecraft.world.entity.EquipmentSlot.CHEST);
         drain(player,handler,"head",net.minecraft.world.entity.EquipmentSlot.HEAD);
         drain(player,handler,"pants",net.minecraft.world.entity.EquipmentSlot.LEGS);
-        drain(player,handler,"legwear",net.minecraft.world.entity.EquipmentSlot.LEGS);
         dedupe(player,handler);
     }
     /** Clothing and gloves are single pieces; rings and trinkets may legitimately repeat. */

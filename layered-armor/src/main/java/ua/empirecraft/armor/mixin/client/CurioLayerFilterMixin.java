@@ -1,6 +1,10 @@
 package ua.empirecraft.armor.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.core.NonNullList;
@@ -36,8 +40,14 @@ public abstract class CurioLayerFilterMixin {
         final Player player=entity instanceof Player p?p:null;
         final RenderLayerParent<?,?> parent=renderLayerParent;
         pose.pushPose();
-        CuriosApi.getCuriosInventory(entity).ifPresent(handler->handler.getCurios().forEach((id,stacks)->{
-            if(Wardrobe.covered(player,id))return;
+        List<Map.Entry<String, top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler>> sections=new ArrayList<>();
+        CuriosApi.getCuriosInventory(entity).ifPresent(handler->handler.getCurios().forEach((id,stacks)->sections.add(Map.entry(id,stacks))));
+        // Mittens go on first so gloves, drawn later, cover them.
+        sections.sort(Comparator.comparingInt(entry->layerRank(entry.getKey())));
+        for(Map.Entry<String, top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler> section:sections) {
+            String id=section.getKey();
+            if(Wardrobe.covered(player,id))continue;
+            top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler stacks=section.getValue();
             IDynamicStackHandler equipped=stacks.getStacks();
             IDynamicStackHandler cosmetic=stacks.getCosmeticStacks();
             NonNullList<Boolean> renderStates=stacks.getRenders();
@@ -55,8 +65,17 @@ public abstract class CurioLayerFilterMixin {
                 CuriosRendererRegistry.getRenderer(stack.getItem()).ifPresent(renderer->
                     empirecraft$render(renderer,shown,context,pose,parent,buffer,light,limbSwing,limbSwingAmount,partialTicks,ageInTicks,netHeadYaw,headPitch));
             }
-        }));
+        }
         pose.popPose();
+    }
+
+    /** Lower ranks are drawn first; a later layer hides the one underneath it. */
+    private static int layerRank(String id) {
+        return switch(id) {
+            case "mittens" -> 0;
+            case "gloves" -> 100;
+            default -> 50;
+        };
     }
 
     @SuppressWarnings({"rawtypes","unchecked"})
