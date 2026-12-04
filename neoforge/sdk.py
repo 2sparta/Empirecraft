@@ -63,6 +63,10 @@ def main():
     jars = sorted(str(path) for path in (root / "libraries").rglob("*.jar"))
     if not jars:
         sys.exit("no jars in libraries/")
+    # NeoForge patches Minecraft classes in place (LevelChunk implements attachments, ItemStack
+    # gains data components). Its jar has to win over the plain Minecraft one on the classpath.
+    patched = [jar for jar in jars if f"neoforge-{options.version}-server.jar" in jar]
+    jars = patched + [jar for jar in jars if jar not in patched]
     build = HERE / "build"
     build.mkdir(exist_ok=True)
     classpath = build / "classpath.txt"

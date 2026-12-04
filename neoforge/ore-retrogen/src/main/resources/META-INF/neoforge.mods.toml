@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_ore_retrogen"
+version="1.1.0"
+displayName="Empirecraft Ore Retrogen"
+description='''Adds the pack's sulfur, zinc and quartz to chunks generated before those ores existed.'''
+[[dependencies.empirecraft_ore_retrogen]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
