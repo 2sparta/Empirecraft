@@ -53,6 +53,13 @@ import java.util.Optional;
  * reserved components are fitted here after the quench. All of it goes through {@link AnvilActions}.
  */
 public class SmithsAnvilBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<SmithsAnvilBlock> CODEC = simpleCodec(SmithsAnvilBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
     /** Round stump (a core and two side blocks), foot, waist, working face and horn (1.2 geometry; one box for the horn). */
@@ -120,7 +127,7 @@ public class SmithsAnvilBlock extends BaseEntityBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         ItemStack held = player.getItemInHand(hand);
         if (player.isSecondaryUseActive() && held.getItem() instanceof BlockItem) return InteractionResult.PASS;

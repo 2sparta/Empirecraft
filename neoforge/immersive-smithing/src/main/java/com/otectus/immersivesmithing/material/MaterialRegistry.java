@@ -115,7 +115,7 @@ public final class MaterialRegistry {
                     .toList();
             for (TagKey<Item> ingotTag : ingotTags) {
                 String metal = ingotTag.location().getPath().substring("ingots/".length());
-                ResourceLocation familyId = new ResourceLocation("forge", metal);
+                ResourceLocation familyId = ResourceLocation.fromNamespaceAndPath("forge", metal);
                 if (metal.isEmpty() || exclusions.contains(metal) || blacklist.contains(familyId.toString())) continue;
                 List<Item> ingots = items(ingotTag);
                 if (ingots.isEmpty()) continue;

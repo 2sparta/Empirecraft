@@ -58,9 +58,10 @@ public record MakersMark(String smithName, UUID smithId, boolean signed) {
     public static void sign(ItemStack stack, String title, List<String> inscription) {
         SmithingQuality quality = QualityData.get(stack).map(QualityData::quality).orElse(SmithingQuality.STANDARD);
         if (title.isEmpty()) {
-            stack.resetHoverName();
+            stack.remove(DataComponents.CUSTOM_NAME);
         } else {
-            stack.setHoverName(Component.literal(title).withStyle(s -> s.withItalic(false).withColor(quality.color())));
+            stack.set(DataComponents.CUSTOM_NAME,
+                    Component.literal(title).withStyle(s -> s.withItalic(false).withColor(quality.color())));
         }
         if (inscription.isEmpty()) {
             stack.remove(DataComponents.LORE);
@@ -84,7 +85,7 @@ public record MakersMark(String smithName, UUID smithId, boolean signed) {
             root.putBoolean(SIGNED, mark.get().signed());
         });
         if (!mark.get().signed()) return;
-        if (from.has(DataComponents.CUSTOM_NAME)) to.setHoverName(from.getHoverName());
+        if (from.has(DataComponents.CUSTOM_NAME)) to.set(DataComponents.CUSTOM_NAME, from.getHoverName());
         ItemLore lore = from.get(DataComponents.LORE);
         if (lore != null) to.set(DataComponents.LORE, lore);
     }
@@ -96,15 +97,10 @@ public record MakersMark(String smithName, UUID smithId, boolean signed) {
 
     public static List<String> inscription(ItemStack stack) {
         List<String> lines = new ArrayList<>();
-        CompoundTag display = StackData.root(stack, ItemStack.TAG_DISPLAY);
-        if (display == null || !display.contains(ItemStack.TAG_LORE, Tag.TAG_LIST)) return lines;
-        for (Tag t : display.getList(ItemStack.TAG_LORE, Tag.TAG_STRING)) {
-            try {
-                Component c = Component.Serializer.fromJson(t.getAsString());
-                lines.add(c == null ? "" : c.getString());
-            } catch (RuntimeException e) {
-                lines.add("");
-            }
+        ItemLore lore = stack.get(DataComponents.LORE);
+        if (lore == null) return lines;
+        for (Component c : lore.lines()) {
+            lines.add(c.getString());
         }
         return lines;
     }

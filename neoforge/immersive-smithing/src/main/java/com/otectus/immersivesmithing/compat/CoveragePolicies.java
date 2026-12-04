@@ -75,7 +75,7 @@ public final class CoveragePolicies extends SimpleJsonResourceReloadListener {
                     JsonObject p = GsonHelper.convertToJsonObject(e, "policy");
                     Policy policy = new Policy(CoverageDisposition.byId(GsonHelper.getAsString(p, "disposition")),
                             GsonHelper.getAsString(p, "reason"),
-                            p.has("state_of") ? new ResourceLocation(GsonHelper.getAsString(p, "state_of")) : null);
+                            p.has("state_of") ? ResourceLocation.parse(GsonHelper.getAsString(p, "state_of")) : null);
                     for (JsonElement item : GsonHelper.getAsJsonArray(p, "items")) list.add(new Rule(item.getAsString(), policy));
                 }
             } catch (RuntimeException e) {
@@ -94,7 +94,7 @@ public final class CoveragePolicies extends SimpleJsonResourceReloadListener {
         for (Rule rule : rules) {
             if (rule.target().equals(id)) return Optional.of(rule.policy());
             if (byTag == null && rule.target().startsWith("#")
-                    && item.builtInRegistryHolder().is(ItemTags.create(new ResourceLocation(rule.target().substring(1))))) {
+                    && item.builtInRegistryHolder().is(ItemTags.create(ResourceLocation.parse(rule.target().substring(1))))) {
                 byTag = rule.policy();
             }
         }
@@ -106,7 +106,7 @@ public final class CoveragePolicies extends SimpleJsonResourceReloadListener {
         Map<Item, Policy> out = new LinkedHashMap<>();
         for (Rule rule : rules) {
             if (rule.target().startsWith("#")) {
-                BuiltInRegistries.ITEM.getTag(ItemTags.create(new ResourceLocation(rule.target().substring(1))))
+                BuiltInRegistries.ITEM.getTag(ItemTags.create(ResourceLocation.parse(rule.target().substring(1))))
                         .ifPresent(set -> set.stream().map(Holder::value).forEach(i -> out.putIfAbsent(i, rule.policy())));
             } else {
                 ResourceLocation id = ResourceLocation.tryParse(rule.target());

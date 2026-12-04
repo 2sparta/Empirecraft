@@ -73,6 +73,13 @@ import java.util.Optional;
  * {@link ForgeActions}, the same code the focused scene uses.
  */
 public class SmithsForgeBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<SmithsForgeBlock> CODEC = simpleCodec(SmithsForgeBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final BooleanProperty READY = BooleanProperty.create("ready");
@@ -176,7 +183,7 @@ public class SmithsForgeBlock extends BaseEntityBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         ItemStack held = player.getItemInHand(hand);
         if (player.isSecondaryUseActive() && held.getItem() instanceof BlockItem) return InteractionResult.PASS;
@@ -322,7 +329,8 @@ public class SmithsForgeBlock extends BaseEntityBlock {
             return;
         }
         if (held.isDamageableItem()) {
-            held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+            held.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND
+                    ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
         } else if (!player.getAbilities().instabuild) {
             held.shrink(1);
         }

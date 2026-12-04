@@ -47,7 +47,6 @@ public record WorkActionPacket(BlockPos pos, int instance, int action, int seque
     }
 
     public void handle(IPayloadContext ctx) {
-        ServerPlayer player = ctx.player();
-        if (player != null) SmithingActionService.handle(player, this);
+        if (ctx.player() instanceof ServerPlayer player) SmithingActionService.handle(player, this);
     }
 }

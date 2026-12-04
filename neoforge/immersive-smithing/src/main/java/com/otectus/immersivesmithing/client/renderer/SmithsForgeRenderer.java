@@ -46,9 +46,9 @@ import java.util.List;
  * rim with the pinned drawing beside it, and the reserved components on the right rim. Staged, bounded, no entities.
  */
 public class SmithsForgeRenderer implements BlockEntityRenderer<SmithsForgeBlockEntity> {
-    private static final ResourceLocation LAVA = new ResourceLocation("block/lava_still");
+    private static final ResourceLocation LAVA = ResourceLocation.parse("block/lava_still");
     private static final ResourceLocation MOLTEN = ImmersiveSmithing.id("block/molten_metal");
-    private static final ResourceLocation PAPER = new ResourceLocation("block/white_wool");
+    private static final ResourceLocation PAPER = ResourceLocation.parse("block/white_wool");
     private static final float[][] PILE = {
             {0.42F, 0.62F, 0F}, {0.62F, 0.62F, 0F}, {0.42F, 0.72F, 90F},
             {0.62F, 0.72F, 90F}, {0.42F, 0.62F, 0F}, {0.62F, 0.72F, 0F}

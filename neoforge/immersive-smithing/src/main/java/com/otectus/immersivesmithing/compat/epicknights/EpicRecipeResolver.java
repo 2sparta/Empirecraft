@@ -82,7 +82,7 @@ public final class EpicRecipeResolver {
                     if (source instanceof SmithingTransformRecipe upgrade) {
                         // Only the established genuine netherite policy may replace a smithing template.
                         if (SourceRecipes.kind(source) != SourceRecipes.Kind.SMITHING_UPGRADE
-                                || !template.family().equals(new ResourceLocation("minecraft", "netherite"))
+                                || !template.family().equals(ResourceLocation.withDefaultNamespace("netherite"))
                                 || !upgrade.isAdditionIngredient(new ItemStack(Items.NETHERITE_INGOT))
                                 || !upgrade.isTemplateIngredient(new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE))) {
                             keep(source, template, "native template transformation; base, addition and template retained");

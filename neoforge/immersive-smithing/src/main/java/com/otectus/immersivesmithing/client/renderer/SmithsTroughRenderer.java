@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * only; these tongs are a drawn tool, not an item.
  */
 public class SmithsTroughRenderer implements BlockEntityRenderer<SmithsTroughBlockEntity> {
-    private static final ResourceLocation WATER = new ResourceLocation("block/water_still");
+    private static final ResourceLocation WATER = ResourceLocation.parse("block/water_still");
 
     public SmithsTroughRenderer(BlockEntityRendererProvider.Context context) {
     }

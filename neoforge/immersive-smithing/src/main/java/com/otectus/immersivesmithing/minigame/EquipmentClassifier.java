@@ -26,6 +26,7 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.TridentItem;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.Tags;
 
 /** Decides which equipment is smithable and which anvil pattern family an item uses. */
@@ -114,9 +115,9 @@ public final class EquipmentClassifier {
                 || stack.is(Tags.Items.ARMORS)
                 || stack.is(ItemTags.TOOLS)
                 || stack.is(ItemTags.SWORDS)
-                || stack.canPerformAction(Parse.PICKAXE_DIG)
-                || stack.canPerformAction(Parse.AXE_DIG)
-                || stack.canPerformAction(Parse.SHOVEL_DIG);
+                || stack.canPerformAction(ItemAbilities.PICKAXE_DIG)
+                || stack.canPerformAction(ItemAbilities.AXE_DIG)
+                || stack.canPerformAction(ItemAbilities.SHOVEL_DIG);
     }
 
     /** {@link #whyNotCandidate} for items that are no equipment at all (they stack or never wear): not worth a report line. */
@@ -164,26 +165,30 @@ public final class EquipmentClassifier {
 
     /** Main-hand attack damage the item itself grants. Read without firing ItemAttributeModifierEvent (safe inside it). */
     public static boolean hasOwnAttackDamage(ItemStack stack) {
-        try {
-            return stack.getItem().getAttributeModifiers(EquipmentSlot.MAINHAND, stack).get(Attributes.ATTACK_DAMAGE).stream()
-                    .anyMatch(m -> m.getAmount() > 0);
-        } catch (RuntimeException e) {
-            return false;
-        }
+        return attributeAmount(stack, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE) > 0;
     }
 
     public static EquipmentSlot armorSlot(ItemStack stack) {
         if (stack.getItem() instanceof ArmorItem armor) return armor.getEquipmentSlot();
         Equipable equipable = Equipable.get(stack);
         if (equipable != null && equipable.getEquipmentSlot().getType() == EquipmentSlot.Type.ARMOR
-                && !stack.getAttributeModifiers(equipable.getEquipmentSlot()).get(Attributes.ARMOR).isEmpty()) {
+                && attributeAmount(stack, equipable.getEquipmentSlot(), Attributes.ARMOR) > 0) {
             return equipable.getEquipmentSlot();
         }
         return null;
     }
 
     private static boolean hasAttackDamage(ItemStack stack) {
-        return !stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE).isEmpty();
+        return attributeAmount(stack, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE) != 0;
+    }
+
+    /** Sum of one attribute's modifiers the stack carries for a slot, read from its data components. */
+    private static double attributeAmount(ItemStack stack, EquipmentSlot slot, net.minecraft.world.entity.ai.attributes.Attribute attribute) {
+        double[] total = {0};
+        stack.forEachModifier(slot, (holder, modifier) -> {
+            if (holder.value() == attribute) total[0] += modifier.amount();
+        });
+        return total[0];
     }
 
     private EquipmentClassifier() {}

@@ -36,15 +36,15 @@ import java.util.UUID;
  */
 @EventBusSubscriber(modid = ImmersiveSmithing.MOD_ID)
 public final class QualityHooks {
-    private static final Map<EquipmentSlot, UUID> ATTACK_IDS = ids("attack_damage");
-    private static final Map<EquipmentSlot, UUID> ARMOR_IDS = ids("armor");
-    private static final Map<EquipmentSlot, UUID> TOUGHNESS_IDS = ids("armor_toughness");
-    private static final String MODIFIER_NAME = "Smithing quality";
+    private static final Map<EquipmentSlot, net.minecraft.resources.ResourceLocation> ATTACK_IDS = ids("attack_damage");
+    private static final Map<EquipmentSlot, net.minecraft.resources.ResourceLocation> ARMOR_IDS = ids("armor");
+    private static final Map<EquipmentSlot, net.minecraft.resources.ResourceLocation> TOUGHNESS_IDS = ids("armor_toughness");
 
-    private static Map<EquipmentSlot, UUID> ids(String attribute) {
-        Map<EquipmentSlot, UUID> map = new EnumMap<>(EquipmentSlot.class);
+    private static Map<EquipmentSlot, net.minecraft.resources.ResourceLocation> ids(String attribute) {
+        Map<EquipmentSlot, net.minecraft.resources.ResourceLocation> map = new EnumMap<>(EquipmentSlot.class);
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            map.put(slot, UUID.nameUUIDFromBytes(("immersive_smithing:" + attribute + ":" + slot.getName()).getBytes(StandardCharsets.UTF_8)));
+            map.put(slot, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("immersive_smithing",
+                    attribute + "_" + slot.getSerializedName()));
         }
         return map;
     }
@@ -75,17 +75,18 @@ public final class QualityHooks {
                 return; // shields are efficacy-neutral unless a handler says otherwise
             }
 
-            EquipmentSlot slot = event.getSlotType();
-            Multimap<Attribute, AttributeModifier> original = event.getOriginalModifiers();
+            EquipmentSlot slot = net.minecraft.world.entity.LivingEntity.getEquipmentSlotForItem(stack);
+            net.minecraft.world.entity.EquipmentSlotGroup group = net.minecraft.world.entity.EquipmentSlotGroup.bySlot(slot);
+            java.util.List<net.minecraft.world.item.component.ItemAttributeModifiers.Entry> original = event.getModifiers();
 
             double armor = additions(original, Attributes.ARMOR);
             if (armor > 0) {
-                event.addModifier(Attributes.ARMOR, new AttributeModifier(ARMOR_IDS.get(slot), MODIFIER_NAME,
-                        armor * (efficacy - 1.0), AttributeModifier.Operation.ADDITION));
+                event.addModifier(Attributes.ARMOR, new AttributeModifier(ARMOR_IDS.get(slot),
+                        armor * (efficacy - 1.0), AttributeModifier.Operation.ADD_VALUE), group);
                 double toughness = additions(original, Attributes.ARMOR_TOUGHNESS);
                 if (toughness > 0 && ServerConfig.get(ServerConfig.SCALE_ARMOR_TOUGHNESS)) {
-                    event.addModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(TOUGHNESS_IDS.get(slot), MODIFIER_NAME,
-                            toughness * (efficacy - 1.0), AttributeModifier.Operation.ADDITION));
+                    event.addModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(TOUGHNESS_IDS.get(slot),
+                            toughness * (efficacy - 1.0), AttributeModifier.Operation.ADD_VALUE), group);
                 }
             }
 
@@ -95,8 +96,8 @@ public final class QualityHooks {
                     double multiplier = isMiningTool(stack) ? QualityCalculator.toolAttackMultiplier(efficacy) : efficacy;
                     // Scale the full displayed damage (the player's base 1.0 plus the item's bonus).
                     double delta = (damage + 1.0) * (multiplier - 1.0);
-                    event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(ATTACK_IDS.get(slot), MODIFIER_NAME,
-                            delta, AttributeModifier.Operation.ADDITION));
+                    event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(ATTACK_IDS.get(slot),
+                            delta, AttributeModifier.Operation.ADD_VALUE), group);
                 }
             }
         } catch (RuntimeException e) {
@@ -146,20 +147,21 @@ public final class QualityHooks {
         return applied;
     }
 
-    private static double additions(Multimap<Attribute, AttributeModifier> modifiers, Attribute attribute) {
+    private static double additions(java.util.List<net.minecraft.world.item.component.ItemAttributeModifiers.Entry> modifiers, net.minecraft.core.Holder<Attribute> attribute) {
         double sum = 0;
-        for (AttributeModifier m : modifiers.get(attribute)) {
-            if (m.getOperation() == AttributeModifier.Operation.ADDITION) sum += m.getAmount();
+        for (net.minecraft.world.item.component.ItemAttributeModifiers.Entry entry : modifiers) {
+            if (entry.attribute().value() == attribute.value()
+                    && entry.modifier().operation() == AttributeModifier.Operation.ADD_VALUE) sum += entry.modifier().amount();
         }
         return sum;
     }
 
     public static boolean isMiningTool(ItemStack stack) {
         return stack.getItem() instanceof DiggerItem
-                || stack.canPerformAction(Parse.PICKAXE_DIG)
-                || stack.canPerformAction(Parse.AXE_DIG)
-                || stack.canPerformAction(Parse.SHOVEL_DIG)
-                || stack.canPerformAction(Parse.HOE_DIG);
+                || stack.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.PICKAXE_DIG)
+                || stack.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.AXE_DIG)
+                || stack.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHOVEL_DIG)
+                || stack.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.HOE_DIG);
     }
 
     /** Shields stay efficacy-neutral; a weapon that can also block is still a weapon (see EquipmentClassifier). */

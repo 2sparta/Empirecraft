@@ -128,7 +128,7 @@ public final class ComponentGraph {
     public Map<Item, MaterialRegistry.Entry> integralSources() {
         Map<Item, MaterialRegistry.Entry> out = new HashMap<>();
         for (String name : new TreeSet<>(COMPONENTS)) {
-            ResourceLocation id = new ResourceLocation(name);
+            ResourceLocation id = ResourceLocation.parse(name);
             if (!BuiltInRegistries.ITEM.containsKey(id)) continue;
             Item item = BuiltInRegistries.ITEM.get(id);
             item(item).filter(value -> value.metal().integral() && value.metal().floor() > 0 && value.auxiliary().isEmpty())

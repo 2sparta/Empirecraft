@@ -209,8 +209,8 @@ public class SmithsAnvilBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         if (workpiece != null) tag.put("Workpiece", WorkpieceCodec.save(workpiece));
         else if (workpieceRaw != null) tag.put("Workpiece", workpieceRaw);
         if (!output.isEmpty()) {
@@ -223,8 +223,8 @@ public class SmithsAnvilBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         workpiece = null;
         workpieceRaw = null;
         if (tag.contains("Workpiece", Tag.TAG_COMPOUND)) {
@@ -255,9 +255,9 @@ public class SmithsAnvilBlockEntity extends BlockEntity {
      * tongs stayed drawn on every client until the chunk was sent again.
      */
     @Override
-    public CompoundTag getUpdateTag() {
-        CompoundTag tag = super.getUpdateTag();
-        saveAdditional(tag);
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
         tag.putBoolean("Occupied", isOccupied());
         return tag;
     }

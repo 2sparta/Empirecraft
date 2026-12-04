@@ -38,8 +38,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.ForgeHooks;
-import net.neoforged.neoforge.common.capabilities.Capability;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -336,7 +336,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         if (stack.isEmpty()) return false;
         if (stack.is(Items.LAVA_BUCKET)) return true;
         if (stack.hasCraftingRemainingItem()) return false;
-        if (ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) <= 0) return false;
+        if (stack.getBurnTime(RecipeType.SMELTING) <= 0) return false;
         return stack.is(ModTags.FORGE_FUELS) || ServerConfig.get(ServerConfig.ACCEPT_ANY_FURNACE_FUEL);
     }
 
@@ -556,7 +556,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         if (burnTicks <= 0) {
             if (!fuel.isEmpty() && fuelAllowed(required, fuel)) {
                 double multiplier = ServerConfig.get(ServerConfig.FUEL_CONSUMPTION_MULTIPLIER);
-                int ticks = (int) Math.max(1, ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING) / multiplier);
+                int ticks = (int) Math.max(1, fuel.getBurnTime(RecipeType.SMELTING) / multiplier);
                 burningFuel = fuel.copyWithCount(1);
                 fuel.shrink(1);
                 if (fuel.isEmpty()) fuel = ItemStack.EMPTY;
@@ -755,14 +755,14 @@ public class SmithsForgeBlockEntity extends BlockEntity {
     // ---------------------------------------------------------------- persistence
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         writeState(tag, true);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         family = tag.contains("Family") ? ResourceLocation.tryParse(tag.getString("Family")) : null;
         familyTint = tag.contains("Tint") ? tag.getInt("Tint") : MaterialFamily.DEFAULT_TINT;
         deposits.clear();
@@ -806,7 +806,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         // refunded at the forge exactly once, as it always was. It is never mistaken for a committed billet.
         ListTag esc = tag.getList("Escrow", Tag.TAG_COMPOUND);
         for (int i = 0; i < esc.size(); i++) {
-            ItemStack stack = ItemStack.of(esc.getCompound(i));
+            ItemStack stack = ItemStack.parseOptional(net.minecraft.core.RegistryAccess.EMPTY, esc.getCompound(i));
             if (!stack.isEmpty()) legacyEscrow.add(stack);
         }
     }
@@ -817,7 +817,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         ListTag list = new ListTag();
         for (Deposit d : deposits) {
             CompoundTag c = new CompoundTag();
-            c.put("Stack", d.stack().save(new CompoundTag()));
+            c.put("Stack", Parse.save(d.stack()));
             c.putInt("Units", d.unitsEach());
             list.add(c);
         }
@@ -849,8 +849,8 @@ public class SmithsForgeBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        CompoundTag tag = super.getUpdateTag();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
         writeState(tag, false);
         return tag;
     }
@@ -864,7 +864,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
     @Override
     public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket packet) {
         CompoundTag tag = packet.getTag();
-        if (tag != null) load(tag);
+        if (tag != null) loadAdditional(tag, level == null ? net.minecraft.core.RegistryAccess.EMPTY : level.registryAccess());
     }
 
     private void changed(boolean sync) {

@@ -5,7 +5,7 @@ import com.otectus.immersivesmithing.compat.epicknights.ArtilleryThrow;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.entity.IEntityAdditionalSpawnData;
+import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Pseudo
 @Mixin(targets = {"net.mcreator.artilleryaddon.entity.JavelinProectileEntity", "net.mcreator.artilleryaddon.entity.ThrowingCrossProEntity"}, remap = false)
-public abstract class ArtilleryThrownEntityMixin implements IEntityAdditionalSpawnData {
+public abstract class ArtilleryThrownEntityMixin implements IEntityWithComplexSpawn {
     @Inject(method = {"getPickupItem", "m_7941_"}, at = @At("HEAD"), cancellable = true)
     private void immersive_smithing$recoverStack(CallbackInfoReturnable<ItemStack> ci) {
         ItemStack stored = ArtilleryThrow.stored((Entity)(Object)this);

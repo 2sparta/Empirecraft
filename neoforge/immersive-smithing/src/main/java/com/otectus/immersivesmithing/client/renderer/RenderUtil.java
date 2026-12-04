@@ -45,10 +45,10 @@ public final class RenderUtil {
         float u1 = sprite.getU(x1 * 16);
         float v0 = sprite.getV(z0 * 16);
         float v1 = sprite.getV(z1 * 16);
-        buffer.vertex(m, x0, y, z0).color(r, g, b, a).uv(u0, v0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0, 1, 0).endVertex();
-        buffer.vertex(m, x0, y, z1).color(r, g, b, a).uv(u0, v1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0, 1, 0).endVertex();
-        buffer.vertex(m, x1, y, z1).color(r, g, b, a).uv(u1, v1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0, 1, 0).endVertex();
-        buffer.vertex(m, x1, y, z0).color(r, g, b, a).uv(u1, v0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0, 1, 0).endVertex();
+        buffer.addVertex(m, x0, y, z0).setColor(r, g, b, a).setUv(u0, v0).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(n, 0, 1, 0);
+        buffer.addVertex(m, x0, y, z1).setColor(r, g, b, a).setUv(u0, v1).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(n, 0, 1, 0);
+        buffer.addVertex(m, x1, y, z1).setColor(r, g, b, a).setUv(u1, v1).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(n, 0, 1, 0);
+        buffer.addVertex(m, x1, y, z0).setColor(r, g, b, a).setUv(u1, v0).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(n, 0, 1, 0);
     }
 
     private RenderUtil() {}

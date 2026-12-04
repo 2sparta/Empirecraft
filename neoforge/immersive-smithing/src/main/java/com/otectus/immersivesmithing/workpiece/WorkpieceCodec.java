@@ -46,7 +46,7 @@ public final class WorkpieceCodec {
     public static CompoundTag save(WorkpieceData data) {
         CompoundTag tag = new CompoundTag();
         tag.putInt("Version", VERSION);
-        tag.put("TargetStack", data.target().save(new CompoundTag()));
+        tag.put("TargetStack", Parse.save(data.target()));
         tag.putString("RecipeId", data.recipeId().toString());
         tag.putString("MaterialFamily", data.family().toString());
         tag.putInt("MetalUnits", data.metalUnits());

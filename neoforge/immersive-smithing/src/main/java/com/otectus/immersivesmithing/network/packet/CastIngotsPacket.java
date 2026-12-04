@@ -35,7 +35,6 @@ public record CastIngotsPacket(int sessionId, int sequence, ResourceLocation ite
     }
 
     public void handle(IPayloadContext ctx) {
-        ServerPlayer player = ctx.player();
-        if (player != null) SessionManager.castIngots(player, sessionId, sequence, item, count);
+        if (ctx.player() instanceof ServerPlayer player) SessionManager.castIngots(player, sessionId, sequence, item, count);
     }
 }

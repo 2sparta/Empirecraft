@@ -10,7 +10,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 
 /** Sparks, steam and similar effects, spawned client-side so each player's particle settings apply. */
-public record StationEffectPacket(BlockPos pos, int type, float strength)  implements CustomPacketPayload {
+public record StationEffectPacket(BlockPos pos, int effectType, float strength)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<StationEffectPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "station_effect"));
     public static final StreamCodec<FriendlyByteBuf, StationEffectPacket> STREAM_CODEC = CustomPacketPayload.codec(StationEffectPacket::encode, StationEffectPacket::decode);
 
@@ -22,7 +22,7 @@ public record StationEffectPacket(BlockPos pos, int type, float strength)  imple
 
     public void encode(FriendlyByteBuf buf) {
         buf.writeBlockPos(pos);
-        buf.writeVarInt(type);
+        buf.writeVarInt(effectType);
         buf.writeFloat(strength);
     }
 

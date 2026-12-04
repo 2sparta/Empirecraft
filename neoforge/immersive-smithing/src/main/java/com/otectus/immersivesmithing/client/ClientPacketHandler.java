@@ -48,7 +48,7 @@ public final class ClientPacketHandler {
     }
 
     public static void stationEffect(StationEffectPacket packet) {
-        ClientEffects.spawn(packet.pos(), packet.type(), packet.strength());
+        ClientEffects.spawn(packet.pos(), packet.effectType(), packet.strength());
     }
 
     public static void focus(FocusPacket packet) {

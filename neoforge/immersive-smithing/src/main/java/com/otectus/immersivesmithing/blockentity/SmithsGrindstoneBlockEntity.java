@@ -170,8 +170,8 @@ public class SmithsGrindstoneBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         if (!piece.isEmpty()) tag.put("Piece", Parse.save(piece));
         tag.putBoolean("Efficacy", efficacy);
         tag.putLong("Clock", clock);
@@ -179,8 +179,8 @@ public class SmithsGrindstoneBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         piece = tag.contains("Piece", Tag.TAG_COMPOUND) ? Parse.item(tag.getCompound("Piece")) : ItemStack.EMPTY;
         efficacy = tag.getBoolean("Efficacy");
         clock = Math.max(0, tag.getLong("Clock"));
@@ -190,9 +190,9 @@ public class SmithsGrindstoneBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        CompoundTag tag = super.getUpdateTag();
-        saveAdditional(tag);
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
         if (contact != null) tag.putUUID("Contact", contact);
         tag.putInt("ContactTicks", contactTicks);
         tag.putBoolean("Occupied", !piece.isEmpty());

@@ -30,7 +30,6 @@ public record SelectForgeRecipePacket(int sessionId, ResourceLocation recipeId) 
     }
 
     public void handle(IPayloadContext ctx) {
-        ServerPlayer player = ctx.player();
-        if (player != null) SessionManager.selectRecipe(player, sessionId, recipeId);
+        if (ctx.player() instanceof ServerPlayer player) SessionManager.selectRecipe(player, sessionId, recipeId);
     }
 }

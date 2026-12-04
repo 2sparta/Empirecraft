@@ -14,7 +14,6 @@ public final class EpicMixinPlugin implements IMixinConfigPlugin {
     private static final Map<String, String[]> TARGETS = Map.of(
             "EpicHeraldryNameMixin", new String[]{"magistuarmory", "10.15"},
             "EpicDecorationNameMixin", new String[]{"magistuarmory", "10.15"},
-            "QuickSwapPacketMixin", new String[]{"quick_swap", "0.1.0"},
             "ThirtyYearsWarGunMixin", new String[]{"thirtyyearswar", "1.3"},
             "FletcheryShotMixin", new String[]{"fletchery", "0.7"},
             "ArtilleryShotMixin", new String[]{"artillery_addon", "1.16.2"},

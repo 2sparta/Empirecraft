@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.common.capabilities.Capability;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -278,8 +278,8 @@ public class SmithsTroughBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         writeState(tag, true);
     }
 
@@ -296,8 +296,8 @@ public class SmithsTroughBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         water = Math.max(0, tag.getInt("Water"));
         reservedWater = Math.max(0, Math.min(water, tag.getInt("Reserved")));
         quench = null;
@@ -316,8 +316,8 @@ public class SmithsTroughBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        CompoundTag tag = super.getUpdateTag();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
         writeState(tag, false);
         tag.putInt("Capacity", capacity());
         return tag;
@@ -325,7 +325,7 @@ public class SmithsTroughBlockEntity extends BlockEntity {
 
     @Override
     public void handleUpdateTag(CompoundTag tag) {
-        load(tag);
+        loadAdditional(tag, level == null ? net.minecraft.core.RegistryAccess.EMPTY : level.registryAccess());
         clientCapacity = tag.getInt("Capacity");
     }
 

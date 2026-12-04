@@ -41,7 +41,7 @@ public class SmithingRecipeSerializer implements RecipeSerializer<SmithingRecipe
 
     @Override
     public SmithingRecipe fromJson(ResourceLocation id, JsonObject json) {
-        ResourceLocation family = new ResourceLocation(GsonHelper.getAsString(json, "material"));
+        ResourceLocation family = ResourceLocation.parse(GsonHelper.getAsString(json, "material"));
         int units = epicPolicy(json) ? 1 : GsonHelper.getAsInt(json, "metal_units");
         if (units <= 0) throw new JsonParseException("metal_units must be positive");
         List<AuxiliaryIngredient> aux = new ArrayList<>();
@@ -53,14 +53,14 @@ public class SmithingRecipeSerializer implements RecipeSerializer<SmithingRecipe
         ItemStack result = CraftingHelper.getItemStack(GsonHelper.getAsJsonObject(json, "result"), true);
         if (result.isEmpty()) throw new JsonParseException("Smithing recipe result is empty");
         ResourceLocation forgePattern = json.has("forge_pattern")
-                ? new ResourceLocation(GsonHelper.getAsString(json, "forge_pattern")) : ForgePattern.STANDARD;
+                ? ResourceLocation.parse(GsonHelper.getAsString(json, "forge_pattern")) : ForgePattern.STANDARD;
         ResourceLocation anvilPattern = json.has("anvil_pattern")
-                ? new ResourceLocation(GsonHelper.getAsString(json, "anvil_pattern")) : null;
+                ? ResourceLocation.parse(GsonHelper.getAsString(json, "anvil_pattern")) : null;
         return new SmithingRecipe(id, family, units, aux, result, forgePattern, anvilPattern, false, null)
                 .keepBaseData(GsonHelper.getAsBoolean(json, "keep_base_data", true))
                 .resolveEpicSource(epicPolicy(json))
                 .sources(ids(json, "replaces"), ids(json, "derived_from"))
-                .processProfile(json.has("process_profile") ? new ResourceLocation(GsonHelper.getAsString(json, "process_profile")) : null);
+                .processProfile(json.has("process_profile") ? ResourceLocation.parse(GsonHelper.getAsString(json, "process_profile")) : null);
     }
 
     private static boolean epicPolicy(JsonObject json) {
@@ -74,7 +74,7 @@ public class SmithingRecipeSerializer implements RecipeSerializer<SmithingRecipe
     private static List<ResourceLocation> ids(JsonObject json, String key) {
         if (!json.has(key)) return List.of();
         List<ResourceLocation> out = new ArrayList<>();
-        for (JsonElement e : GsonHelper.getAsJsonArray(json, key)) out.add(new ResourceLocation(GsonHelper.convertToString(e, key)));
+        for (JsonElement e : GsonHelper.getAsJsonArray(json, key)) out.add(ResourceLocation.parse(GsonHelper.convertToString(e, key)));
         return out;
     }
 

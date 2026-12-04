@@ -29,7 +29,6 @@ public record CancelSessionPacket(int sessionId)  implements CustomPacketPayload
     }
 
     public void handle(IPayloadContext ctx) {
-        ServerPlayer player = ctx.player();
-        if (player != null) SessionManager.cancelFromClient(player, sessionId);
+        if (ctx.player() instanceof ServerPlayer player) SessionManager.cancelFromClient(player, sessionId);
     }
 }

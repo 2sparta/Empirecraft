@@ -28,8 +28,8 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> SMITHS_GRINDSTONE = ITEMS.register("smiths_grindstone",
             () -> new StationBlockItem(ModBlocks.SMITHS_GRINDSTONE.get(), new Item.Properties(), 13));
 
-    public static final Map<SmithingTier, DeferredHolder<SmithingTongsItem, SmithingTongsItem>> TONGS = new EnumMap<>(SmithingTier.class);
-    public static final Map<SmithingTier, DeferredHolder<SmithingHammerItem, SmithingHammerItem>> HAMMERS = new EnumMap<>(SmithingTier.class);
+    public static final Map<SmithingTier, DeferredHolder<Item, SmithingTongsItem>> TONGS = new EnumMap<>(SmithingTier.class);
+    public static final Map<SmithingTier, DeferredHolder<Item, SmithingHammerItem>> HAMMERS = new EnumMap<>(SmithingTier.class);
 
     static {
         for (SmithingTier tier : SmithingTier.values()) {
@@ -40,9 +40,9 @@ public final class ModItems {
         }
     }
 
-    public static final DeferredHolder<SmithingGuideItem, SmithingGuideItem> SMITHING_GUIDE = ITEMS.register("smithing_guide",
+    public static final DeferredHolder<Item, SmithingGuideItem> SMITHING_GUIDE = ITEMS.register("smithing_guide",
             () -> new SmithingGuideItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<HotWorkpieceItem, HotWorkpieceItem> HOT_WORKPIECE = ITEMS.register("hot_workpiece",
+    public static final DeferredHolder<Item, HotWorkpieceItem> HOT_WORKPIECE = ITEMS.register("hot_workpiece",
             () -> new HotWorkpieceItem(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.UNCOMMON)));
 
     public static SmithingTongsItem tongs(SmithingTier tier) {

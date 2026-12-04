@@ -11,12 +11,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RenderGuiOverlayEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
-import net.neoforged.neoforge.client.gui.overlay.VanillaGuiOverlay;
-import net.neoforged.neoforge.event.TickEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.event.tick.ClientTickEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 
@@ -33,8 +33,7 @@ public final class WorkClientEvents {
     }
 
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public static void onClientTick(ClientTickEvent.Post event) {
         FocusController.tick();
         WorldViewInput.tick();
         WorkEffects.tick();
@@ -57,8 +56,8 @@ public final class WorkClientEvents {
     }
 
     @SubscribeEvent
-    public static void onOverlay(RenderGuiOverlayEvent.Pre event) {
-        if (FocusController.overridesView() && event.getOverlay().id().equals(VanillaGuiOverlay.CROSSHAIR.id())) event.setCanceled(true);
+    public static void onOverlay(RenderGuiLayerEvent.Pre event) {
+        if (FocusController.overridesView() && event.getName().equals(VanillaGuiLayers.CROSSHAIR)) event.setCanceled(true);
     }
 
     @SubscribeEvent

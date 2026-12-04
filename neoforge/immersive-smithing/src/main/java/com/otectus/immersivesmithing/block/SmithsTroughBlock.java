@@ -7,7 +7,7 @@ import com.otectus.immersivesmithing.quality.MakersMark;
 import com.otectus.immersivesmithing.quality.SigningService;
 import net.minecraft.world.SimpleContainer;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 import com.otectus.immersivesmithing.blockentity.SmithsTroughBlockEntity;
 import com.otectus.immersivesmithing.item.SmithingTongsItem;
 import com.otectus.immersivesmithing.quality.QualityData;
@@ -62,6 +62,13 @@ import java.util.Optional;
  * trough holds it in between ({@link TroughActions}).
  */
 public class SmithsTroughBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<SmithsTroughBlock> CODEC = simpleCodec(SmithsTroughBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     /** Floor on its feet, staves and ends round an open basin (1.2 geometry; the straps are painted). */
     private static final StationShape SHAPE = new StationShape(Shapes.or(
@@ -123,7 +130,7 @@ public class SmithsTroughBlock extends BaseEntityBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         ItemStack held = player.getItemInHand(hand);
         if (player.isSecondaryUseActive() && held.getItem() instanceof BlockItem) return InteractionResult.PASS;

@@ -23,7 +23,7 @@ public final class ArtilleryThrow {
         ProjectileEfficacy.epicSnapshot(projectile, use.stack());
     }
     public static ItemStack stored(Entity projectile) {
-        return ItemStack.of(projectile.getPersistentData().getCompound(STACK));
+        return com.otectus.immersivesmithing.util.Parse.item(projectile.getPersistentData().getCompound(STACK));
     }
     private ArtilleryThrow() {}
 }

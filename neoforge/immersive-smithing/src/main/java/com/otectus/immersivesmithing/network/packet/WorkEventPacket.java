@@ -14,7 +14,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * all come from this one event, at the contact point in station-local coordinates. {@code actor} and {@code sequence} let
  * the acting client match it to the tool motion it already predicted, so it never plays a second impact.
  */
-public record WorkEventPacket(BlockPos pos, int type, int actor, int sequence, float x, float y, float z, float strength, int data)  implements CustomPacketPayload {
+public record WorkEventPacket(BlockPos pos, int kind, int actor, int sequence, float x, float y, float z, float strength, int data)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<WorkEventPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "work_event"));
     public static final StreamCodec<FriendlyByteBuf, WorkEventPacket> STREAM_CODEC = CustomPacketPayload.codec(WorkEventPacket::encode, WorkEventPacket::decode);
 
@@ -26,7 +26,7 @@ public record WorkEventPacket(BlockPos pos, int type, int actor, int sequence, f
 
     public void encode(FriendlyByteBuf buf) {
         buf.writeBlockPos(pos);
-        buf.writeByte(type);
+        buf.writeByte(kind);
         buf.writeVarInt(actor);
         buf.writeVarInt(sequence);
         buf.writeFloat(x);

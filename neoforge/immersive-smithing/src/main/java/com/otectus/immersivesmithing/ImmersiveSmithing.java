@@ -24,7 +24,6 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.slf4j.Logger;
 
@@ -52,6 +51,7 @@ public class ImmersiveSmithing {
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
 
         modBus.addListener(ModNetwork::register);
+        modBus.addListener(ServerConfigSource::onModConfig);
         modBus.addListener(ImmersiveSmithing::onConfigReloading);
         if (FMLEnvironment.dist.isClient()) { ClientSetup.init(modBus); }
     }
@@ -74,6 +74,6 @@ public class ImmersiveSmithing {
     }
 
     public static ResourceLocation id(String path) {
-        return new ResourceLocation(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 }

@@ -14,7 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.overlay.ForgeGui;
-import net.neoforged.neoforge.client.gui.overlay.VanillaGuiOverlay;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 
@@ -61,7 +61,7 @@ public final class StationNotices {
     }
 
     static void register(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiOverlay.RECORD_OVERLAY.id(), "station_notices", StationNotices::render);
+        event.registerAbove(VanillaGuiLayers.RECORD_OVERLAY, "station_notices", StationNotices::render);
     }
 
     private static void render(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {

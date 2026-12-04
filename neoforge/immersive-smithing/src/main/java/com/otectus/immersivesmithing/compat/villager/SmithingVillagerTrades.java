@@ -73,7 +73,7 @@ public final class SmithingVillagerTrades {
 
     /** A forged offer for another mod's item, added only when that mod (the item's namespace) is loaded. */
     private static void modded(Int2ObjectMap<List<VillagerTrades.ItemListing>> trades, int level, String itemId, int emeralds, int xp) {
-        ResourceLocation id = new ResourceLocation(itemId);
+        ResourceLocation id = ResourceLocation.parse(itemId);
         if (!ModList.get().isLoaded(id.getNamespace()) || !BuiltInRegistries.ITEM.containsKey(id)) return;
         Item item = BuiltInRegistries.ITEM.get(id);
         if (item == null || item == Items.AIR) return;

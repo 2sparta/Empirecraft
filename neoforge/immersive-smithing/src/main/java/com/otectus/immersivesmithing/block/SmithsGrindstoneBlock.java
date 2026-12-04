@@ -43,6 +43,13 @@ import org.jetbrains.annotations.Nullable;
  * their block entity the first time they are used. Scores are capped at 100 and Faulty items cannot be refined.
  */
 public class SmithsGrindstoneBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<SmithsGrindstoneBlock> CODEC = simpleCodec(SmithsGrindstoneBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     /** Base plank, two uprights, the wheel and its axle (1.2 geometry). */
     private static final StationShape SHAPE = new StationShape(Shapes.or(
@@ -118,7 +125,7 @@ public class SmithsGrindstoneBlock extends BaseEntityBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         ItemStack held = player.getItemInHand(hand);
         if (player.isSecondaryUseActive() && held.getItem() instanceof BlockItem) return InteractionResult.PASS;

@@ -8,3 +8,8 @@ dependencies { }
 jar { from('src/main/resources') { } }
 
 tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs', '5000'] }
+
+dependencies {
+    compileOnly files('/vercel/sandbox/repo/121-neoforge/mods/Jade-1.21.1-NeoForge-15.10.6.jar')
+    compileOnly files('/vercel/sandbox/repo/121-neoforge/mods/jei-1.21.1-neoforge-19.76.1.484.jar')
+}

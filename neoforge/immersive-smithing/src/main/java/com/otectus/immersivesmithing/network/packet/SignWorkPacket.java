@@ -47,7 +47,6 @@ public record SignWorkPacket(int slot, net.minecraft.world.item.ItemStack expect
     }
 
     public void handle(IPayloadContext ctx) {
-        ServerPlayer player = ctx.player();
-        if (player != null) SigningService.sign(player, slot, expected, title, inscription);
+        if (ctx.player() instanceof ServerPlayer player) SigningService.sign(player, slot, expected, title, inscription);
     }
 }

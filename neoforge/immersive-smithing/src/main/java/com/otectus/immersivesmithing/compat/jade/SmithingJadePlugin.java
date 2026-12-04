@@ -88,7 +88,7 @@ public class SmithingJadePlugin implements IWailaPlugin {
             if (!fuel.isEmpty()) data.put("Fuel", Parse.save(fuel));
             if (forge.plan() != null && accessor.getLevel() != null) {
                 accessor.getLevel().getRecipeManager().byKey(forge.plan()).ifPresent(r ->
-                        data.put("Plan", r.getResultItem(accessor.getLevel().registryAccess()).save(new CompoundTag())));
+                        data.put("Plan", Parse.save(r.getResultItem(accessor.getLevel().registryAccess()))));
             }
             var job = forge.job();
             if (job != null) {
@@ -97,7 +97,7 @@ public class SmithingJadePlugin implements IWailaPlugin {
             }
             var rest = forge.rest();
             if (rest != null) {
-                data.put("Rest", rest.target().save(new CompoundTag()));
+                data.put("Rest", Parse.save(rest.target()));
                 data.putString("RestHeat", rest.process().thermal.band(com.otectus.immersivesmithing.work.ThermalRules.coolest(rest.process().heat)).key());
             }
         }
@@ -162,11 +162,11 @@ public class SmithingJadePlugin implements IWailaPlugin {
         public void appendServerData(CompoundTag data, BlockAccessor accessor) {
             if (!(accessor.getBlockEntity() instanceof SmithsAnvilBlockEntity anvil)) return;
             data.putBoolean("Locked", anvil.isLocked());
-            if (anvil.hasOutput()) data.put("Output", anvil.output().save(new CompoundTag()));
+            if (anvil.hasOutput()) data.put("Output", Parse.save(anvil.output()));
             WorkpieceData workpiece = anvil.workpiece();
             if (workpiece == null) return;
             var p = workpiece.process();
-            data.put("Target", workpiece.target().save(new CompoundTag()));
+            data.put("Target", Parse.save(workpiece.target()));
             data.putString("Stage", p.stage.key());
             data.putInt("Progress", p.progress() / 10);
             data.putString("Heat", p.thermal.band(com.otectus.immersivesmithing.work.ThermalRules.coolest(anvil.currentHeat())).key());
@@ -211,7 +211,7 @@ public class SmithingJadePlugin implements IWailaPlugin {
             data.putInt("WaterCapacity", trough.capacity());
             WorkpieceData piece = trough.quenchPiece();
             if (piece != null) {
-                data.put("Quenching", piece.target().save(new CompoundTag()));
+                data.put("Quenching", Parse.save(piece.target()));
                 data.putInt("QuenchProgress", Math.min(100, com.otectus.immersivesmithing.work.QuenchRules.progress(piece.process(), trough.quenchDuration()) / 10));
             }
         }

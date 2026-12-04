@@ -92,32 +92,32 @@ public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component famil
     static void writeEntries(FriendlyByteBuf buf, List<Entry> entries) {
         buf.writeCollection(entries, (b, e) -> {
             b.writeResourceLocation(e.recipeId());
-            b.writeItem(e.result());
+            Buf.writeItem(b, e.result());
             b.writeVarInt(e.metalUnits());
-            b.writeCollection(e.auxiliary(), FriendlyByteBuf::writeItem);
+            b.writeCollection(e.auxiliary(), Buf::writeItem);
             b.writeByte(e.flags());
             b.writeVarInt(e.shortfall());
-            b.writeComponent(e.reason());
-            b.writeCollection(e.alternatives(), (out, choices) -> out.writeCollection(choices, FriendlyByteBuf::writeItem));
+            Buf.writeComponent(b, e.reason());
+            b.writeCollection(e.alternatives(), (out, choices) -> out.writeCollection(choices, Buf::writeItem));
             b.writeBoolean(e.upgrade());
         });
     }
 
     static List<Entry> readEntries(FriendlyByteBuf buf) {
-        return buf.readList(b -> new Entry(b.readResourceLocation(), b.readItem(), b.readVarInt(), b.readList(FriendlyByteBuf::readItem),
-                b.readByte(), b.readVarInt(), b.readComponent(), b.readList(in -> in.readList(FriendlyByteBuf::readItem)), b.readBoolean()));
+        return buf.readList(b -> new Entry(b.readResourceLocation(), Buf.readItem(b), b.readVarInt(), b.readList(Buf::readItem),
+                b.readByte(), b.readVarInt(), Buf.readComponent(b), b.readList(in -> in.readList(Buf::readItem)), b.readBoolean()));
     }
 
     static void writeCastOptions(FriendlyByteBuf buf, List<CastOption> options) {
         buf.writeCollection(options, (b, o) -> {
-            b.writeItem(o.item());
+            Buf.writeItem(b, o.item());
             b.writeVarInt(o.unitsEach());
             b.writeVarInt(o.max());
         });
     }
 
     static List<CastOption> readCastOptions(FriendlyByteBuf buf) {
-        return buf.readList(b -> new CastOption(b.readItem(), b.readVarInt(), b.readVarInt()));
+        return buf.readList(b -> new CastOption(Buf.readItem(b), b.readVarInt(), b.readVarInt()));
     }
 
     public void handle(IPayloadContext ctx) {

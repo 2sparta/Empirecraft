@@ -17,12 +17,12 @@ import java.util.List;
  * texture of this mod. Text follows vanilla containers: dark grey labels on the light panel, black ink in the book.
  */
 public final class VanillaGui {
-    public static final ResourceLocation PANEL = new ResourceLocation("textures/gui/demo_background.png");
-    public static final ResourceLocation SLOTS = new ResourceLocation("textures/gui/container/generic_54.png");
-    public static final ResourceLocation WIDGETS = new ResourceLocation("textures/gui/widgets.png");
-    public static final ResourceLocation SCROLLER = new ResourceLocation("textures/gui/container/creative_inventory/tabs.png");
-    public static final ResourceLocation BOOK = new ResourceLocation("textures/gui/book.png");
-    public static final ResourceLocation FURNACE = new ResourceLocation("textures/gui/container/furnace.png");
+    public static final ResourceLocation PANEL = ResourceLocation.parse("textures/gui/demo_background.png");
+    public static final ResourceLocation SLOTS = ResourceLocation.parse("textures/gui/container/generic_54.png");
+    public static final ResourceLocation WIDGETS = ResourceLocation.parse("textures/gui/widgets.png");
+    public static final ResourceLocation SCROLLER = ResourceLocation.parse("textures/gui/container/creative_inventory/tabs.png");
+    public static final ResourceLocation BOOK = ResourceLocation.parse("textures/gui/book.png");
+    public static final ResourceLocation FURNACE = ResourceLocation.parse("textures/gui/container/furnace.png");
 
     /** Container titles and labels (vanilla {@code 0x404040}). */
     public static final int LABEL = 0xFF404040;

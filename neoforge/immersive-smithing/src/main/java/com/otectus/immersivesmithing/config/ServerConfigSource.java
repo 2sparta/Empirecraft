@@ -9,7 +9,7 @@ import com.electronwill.nightconfig.toml.TomlParser;
 import com.electronwill.nightconfig.toml.TomlWriter;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.fml.config.ConfigTracker;
+import net.neoforged.fml.config.IConfigSpec;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLPaths;
 import org.jetbrains.annotations.Nullable;
@@ -135,7 +135,7 @@ public final class ServerConfigSource {
             } else {
                 validate(path);
                 file.load();
-                ServerConfig.SPEC.setConfig(file);
+                bindSpec(file);
             }
             reloadError = null;
             return new ReloadResult(path, null);
@@ -174,7 +174,9 @@ public final class ServerConfigSource {
         CommentedFileConfig test = testWorld;
         if (test != null) return test;
         ModConfig world = worldConfig();
-        return world != null ? world.getConfigData() : null;
+        if (world == null) return null;
+        IConfigSpec.ILoadedConfig loaded = world.getLoadedConfig();
+        return loaded == null ? null : loaded.config();
     }
 
     /** The effective configuration as TOML text, for remote clients; null when nothing is loaded. */
@@ -226,12 +228,12 @@ public final class ServerConfigSource {
         sharedPath = snapshot.sharedPath();
         startError = snapshot.startError();
         reloadError = snapshot.reloadError();
-        ServerConfig.SPEC.setConfig(snapshot.active());
+        bindSpec(snapshot.active());
     }
 
     /** Binds a configuration that is no file (a test's in-memory copy) without changing the source. */
     public static synchronized void bindDetached(CommentedConfig config) {
-        ServerConfig.SPEC.setConfig(config);
+        bindSpec(config);
         bound = config;
     }
 
@@ -242,7 +244,7 @@ public final class ServerConfigSource {
     public static synchronized Status bindForTest(Path sharedFile, Path worldFile) {
         CommentedFileConfig world = fileConfig(worldFile);
         world.load();
-        ServerConfig.SPEC.setConfig(world);
+        bindSpec(world);
         bound = null;
         testWorld = world;
         return select(sharedFile, false);
@@ -258,7 +260,7 @@ public final class ServerConfigSource {
     // ------------------------------------------------------------------ files
 
     private static void bind(CommentedFileConfig config) {
-        ServerConfig.SPEC.setConfig(config);
+        bindSpec(config);
         bound = config;
     }
 
@@ -306,14 +308,43 @@ public final class ServerConfigSource {
         return path + (line > 0 ? " (line " + line + ")" : "") + " cannot be read: " + what;
     }
 
+    /**
+     * Binds a configuration to the spec. NeoForge 21.1 dropped {@code ModConfig#setConfig}; the spec takes a loaded
+     * configuration through {@link IConfigSpec#acceptConfig}, which corrects it and clears the value caches the same way.
+     */
+    private static void bindSpec(CommentedConfig config) {
+        ServerConfig.SPEC.acceptConfig(new BoundConfig(config));
+    }
+
+    /** A {@link IConfigSpec.ILoadedConfig} over a configuration this class owns. */
+    private record BoundConfig(CommentedConfig config) implements IConfigSpec.ILoadedConfig {
+        @Override
+        public CommentedConfig config() {
+            return config;
+        }
+
+        @Override
+        public void save() {
+            if (config instanceof CommentedFileConfig file && !file.isClosed()) file.save();
+        }
+    }
+
+    /** The mod's own server config, captured when FML fires {@link net.neoforged.fml.event.config.ModConfigEvent}. */
+    @Nullable
+    private static volatile ModConfig serverModConfig;
+
+    /** Records the mod's server config when FML loads or reloads it. */
+    public static void onModConfig(net.neoforged.fml.event.config.ModConfigEvent event) {
+        ModConfig config = event.getConfig();
+        if (config.getType() == ModConfig.Type.SERVER && config.getModId().equals(ImmersiveSmithing.MOD_ID)) {
+            serverModConfig = config;
+        }
+    }
+
     @Nullable
     private static ModConfig worldConfig() {
-        var configs = ConfigTracker.INSTANCE.configSets().get(ModConfig.Type.SERVER);
-        if (configs == null) return null;
-        for (ModConfig config : configs) {
-            if (config.getModId().equals(ImmersiveSmithing.MOD_ID)) return config;
-        }
-        return null;
+        ModConfig config = serverModConfig;
+        return config == null || !config.getSpec().equals(ServerConfig.SPEC) ? null : config;
     }
 
     @Nullable
@@ -321,7 +352,7 @@ public final class ServerConfigSource {
         CommentedFileConfig test = testWorld;
         if (test != null) return test.getNioPath();
         ModConfig world = worldConfig();
-        if (world == null || world.getConfigData() == null) return null;
+        if (world == null || world.getLoadedConfig() == null) return null;
         try {
             return world.getFullPath();
         } catch (RuntimeException e) {
