@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent;REPO=ROOT.parent
 BUILD=REPO/'work/stamina/build';SDK=Path(os.environ.get('EMPIRECRAFT_ARMOR_SDK',str(REPO/'work/armor/sdk')))
-NAME='empirecraft-stamina-1.1.0.jar'
+NAME='empirecraft-stamina-1.2.0.jar'
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
