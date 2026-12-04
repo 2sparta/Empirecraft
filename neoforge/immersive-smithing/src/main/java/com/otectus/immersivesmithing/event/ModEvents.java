@@ -16,5 +16,16 @@ public final class ModEvents {
         ImmersiveSmithingAPI.processIMC(event);
     }
 
+    /** Automation access to the forge and trough, replacing the Forge capability providers. */
+    @SubscribeEvent
+    public static void onRegisterCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                com.otectus.immersivesmithing.registry.ModBlockEntities.SMITHS_FORGE.get(),
+                (be, side) -> be.itemHandler(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                com.otectus.immersivesmithing.registry.ModBlockEntities.SMITHS_TROUGH.get(),
+                (be, side) -> be.fluidHandler());
+    }
+
     private ModEvents() {}
 }

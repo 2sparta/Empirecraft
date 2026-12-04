@@ -39,8 +39,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ForgeHooks;
 import net.neoforged.neoforge.common.capabilities.Capability;
-import net.neoforged.neoforge.common.capabilities.ForgeCapabilities;
-import net.neoforged.neoforge.common.util.LazyOptional;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -120,8 +118,8 @@ public class SmithsForgeBlockEntity extends BlockEntity {
     @Nullable
     private UUID sessionOwner;
 
-    private final LazyOptional<IItemHandler> metalInput = LazyOptional.of(() -> new InputHandler(true));
-    private final LazyOptional<IItemHandler> fuelInput = LazyOptional.of(() -> new InputHandler(false));
+    private final IItemHandler metalInput = new InputHandler(true);
+    private final IItemHandler fuelInput = new InputHandler(false);
 
     public SmithsForgeBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SMITHS_FORGE.get(), pos, state);
@@ -887,14 +885,13 @@ public class SmithsForgeBlockEntity extends BlockEntity {
 
     // ---------------------------------------------------------------- automation
 
-    @Override
-    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if (cap == ForgeCapabilities.ITEM_HANDLER && side != null && ServerConfig.get(ServerConfig.ENABLE_AUTOMATION)) {
-            String face = relativeFace(side);
-            if (ServerConfig.list(ServerConfig.FORGE_METAL_FACES).contains(face)) return metalInput.cast();
-            if (ServerConfig.list(ServerConfig.FORGE_FUEL_FACES).contains(face)) return fuelInput.cast();
-        }
-        return super.getCapability(cap, side);
+    /** Capability for automation; NeoForge asks per face, so the configured faces decide which handler answers. */
+    public IItemHandler itemHandler(@Nullable Direction side) {
+        if (side == null || !ServerConfig.get(ServerConfig.ENABLE_AUTOMATION)) return null;
+        String face = relativeFace(side);
+        if (ServerConfig.list(ServerConfig.FORGE_METAL_FACES).contains(face)) return metalInput;
+        if (ServerConfig.list(ServerConfig.FORGE_FUEL_FACES).contains(face)) return fuelInput;
+        return null;
     }
 
     /** The face name as seen on a north-facing forge, so config is independent of placement. */
@@ -903,13 +900,6 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         Direction facing = getBlockState().hasProperty(SmithsForgeBlock.FACING) ? getBlockState().getValue(SmithsForgeBlock.FACING) : Direction.NORTH;
         int turns = (side.get2DDataValue() - facing.get2DDataValue() + 4) % 4;
         return Direction.from2DDataValue(Direction.NORTH.get2DDataValue() + turns).getName();
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        metalInput.invalidate();
-        fuelInput.invalidate();
     }
 
     /** Insert-only handler. Automation can load metal or fuel but never extract, plan, commit or work a billet. */

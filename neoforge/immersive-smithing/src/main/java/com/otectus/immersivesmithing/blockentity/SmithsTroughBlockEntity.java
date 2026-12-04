@@ -31,8 +31,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.capabilities.Capability;
-import net.neoforged.neoforge.common.capabilities.ForgeCapabilities;
-import net.neoforged.neoforge.common.util.LazyOptional;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -62,7 +60,7 @@ public class SmithsTroughBlockEntity extends BlockEntity {
     private int instanceId = new java.util.Random().nextInt();
     private int clientCapacity;
 
-    private final LazyOptional<IFluidHandler> fluidInput = LazyOptional.of(WaterInput::new);
+    private final IFluidHandler fluidInput = new WaterInput();
 
     public SmithsTroughBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SMITHS_TROUGH.get(), pos, state);
@@ -355,19 +353,10 @@ public class SmithsTroughBlockEntity extends BlockEntity {
         }
     }
 
-    @Override
-    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if (cap == ForgeCapabilities.FLUID_HANDLER && ServerConfig.get(ServerConfig.ENABLE_AUTOMATION)
-                && ServerConfig.get(ServerConfig.TROUGH_FLUID_INPUT)) {
-            return fluidInput.cast();
-        }
-        return super.getCapability(cap, side);
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        fluidInput.invalidate();
+    /** Capability for automation, gated by the same two switches the old capability hook used. */
+    public IFluidHandler fluidHandler() {
+        return ServerConfig.get(ServerConfig.ENABLE_AUTOMATION) && ServerConfig.get(ServerConfig.TROUGH_FLUID_INPUT)
+                ? fluidInput : null;
     }
 
     private final class WaterInput implements IFluidHandler {
