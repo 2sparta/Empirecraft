@@ -963,8 +963,8 @@
     "mods/empirecraft-interactions-1.1.0.jar",
     "server/mods/empirecraft-interactions-1.1.0.jar"
   ],
-  "client_jar_count": 138,
-  "server_jar_count": 146,
+  "client_jar_count": 142,
+  "server_jar_count": 149,
   "limitations": [
     "No production server deployment or graphical client login. Existing unrelated lock and ADM rows are preserved."
   ],

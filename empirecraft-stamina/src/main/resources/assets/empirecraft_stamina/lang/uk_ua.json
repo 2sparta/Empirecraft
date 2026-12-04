@@ -1,0 +1,9 @@
+{
+  "key.categories.empirecraft_stamina": "Витривалість Empirecraft",
+  "key.empirecraft_stamina.visor": "Підняти / опустити забрало",
+  "key.empirecraft_stamina.jog": "Трусця",
+  "message.empirecraft_stamina.visor_up": "Забрало піднято",
+  "message.empirecraft_stamina.visor_down": "Забрало опущено",
+  "message.empirecraft_stamina.visor_none": "У цього шолома немає забрала",
+  "hud.empirecraft_stamina.open_visor": "Відкрийте забрало"
+}

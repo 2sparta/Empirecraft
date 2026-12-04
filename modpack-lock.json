@@ -2,9 +2,9 @@
   "minecraft": "1.20.1",
   "mohist": "71a84ff7",
   "forge": "47.4.23",
-  "client_jar_count": 138,
-  "server_jar_count": 146,
-  "updated_mod_count": 101,
+  "client_jar_count": 142,
+  "server_jar_count": 149,
+  "updated_mod_count": 105,
   "mods": [
     {
       "id": "accuratehitboxes",
@@ -1129,6 +1129,21 @@
       "pin_reason": "Material-specific positional impact and fracture sounds after protection checks, with per-ship cooldown; retained radial damage and native contact fixes. Install with Sails 18."
     },
     {
+      "id": "empirecraft_stamina",
+      "file": "empirecraft-stamina-1.0.0.jar",
+      "version": "1.0.0",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "187b32ff8d6405452487a7d3c2f884939679e958f5f5c32fab0c0aa2f69b3de9",
+      "sha512": "86ea80d04457c0cf0b3973881163ed3733b9d7592a4cfb5a3607d206865914ecdcd45f1a29ff044f0ab57f0ae414173412121e092be9a03dd3f6c6f04a04ada9",
+      "size": 480707,
+      "git_sha": "587a7f6bdb6bc023c181a861fff52e893e9c618e",
+      "source": "installed:repository",
+      "updated": true
+    },
+    {
       "id": "empirecraft_tfc",
       "file": "empirecraft-tfc-integration-1.0.11.jar",
       "version": "1.0.11",
@@ -1295,6 +1310,21 @@
       "pin_reason": "User-supplied MIT Epic Death Screen 1.1.0 beta 2, client only. Reviewed Empirecraft overlay adds 39 mod damage types, 20 entity profiles, falling coconuts, 16 original sound cues and complete Ukrainian/Russian phrases and subtitles. Reproducible source and executed checks in death-screen/."
     },
     {
+      "id": "epicknights_open_helms",
+      "file": "epicknights_open_helms-1.3-forge-1.20.1.jar",
+      "version": "1.3",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "52af6a987c7870ac252abf321a4955a40b50f64d2207fda42c76e11175bee6ca",
+      "sha512": "b26b47eaf5dd644d9e6e59b1f83d92a175dd426470e194cfafe67c5ccc72132087c3d4f9d1147707141cce16c7140da8703b320881acc283773e239d5d683c14",
+      "size": 2407974,
+      "git_sha": "82ed1bcc47ea37fc7513cd857c84b0115b6f1fd4",
+      "source": "installed:repository",
+      "updated": true
+    },
+    {
       "id": "etched",
       "file": "etched-3.0.4.jar",
       "sides": [
@@ -1414,6 +1444,20 @@
       "size": 2685021,
       "git_sha": "6bd0f45cbd28820db9ab29e8c40125212a85cc82",
       "source": "local:flora-integration",
+      "updated": true
+    },
+    {
+      "id": "foxrallsvisors",
+      "file": "foxrallsvisors-1.0.6.jar",
+      "version": "1.0.0",
+      "sides": [
+        "client"
+      ],
+      "sha256": "9466232b4bdbc8f8d2773d7d1c71d0188fc541437b6c479ba8ca914a49a23a7b",
+      "sha512": "585311aa9beff369ec44f26ead483fb070871ad397a5e88aff9b4d8fe05d9cc5faf0b050565de869a3c94f7546c541adb270d7c4c47999572cdbb088bc470761",
+      "size": 3592674,
+      "git_sha": "17b13c3d4b060e82e9517b50d3c0870cf20b9dd1",
+      "source": "installed:repository",
       "updated": true
     },
     {
@@ -2129,6 +2173,21 @@
       "size": 3513042,
       "pin_reason": null,
       "sha256": "ab1dcac6005ab6b49078cf1838ac8cb9a89f8cccdebf4bf900b15bbb6a58b216"
+    },
+    {
+      "id": "quick_swap",
+      "file": "Swappable Helms 1.0.jar",
+      "version": "0.1.0",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "sha256": "44bc365d8cf928e800aebdfa1c4d597c190da9024f083a56ce2c08bcf9d4bd49",
+      "sha512": "22996bec4bc583f75b1395b625f8521cb98aa71bead26f02e8a1b9b5f33b37589ee5c14ed89175e0cd6cf8195835cef94d8b6e619c2d5012ea323851bd119497",
+      "size": 17152,
+      "git_sha": "440301b506eb61a4b6c3f1def87b6a88ef69d66f",
+      "source": "installed:repository",
+      "updated": true
     },
     {
       "id": "quickskin",

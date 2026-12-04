@@ -989,6 +989,30 @@
       "version": "1.0.0",
       "sha256": "b65f3c398b1a0b2274ac2c32241393cff3930507b1b17801fdfede65099ca9b3",
       "filePresent": true
+    },
+    {
+      "id": "quick_swap",
+      "version": "0.1.0",
+      "sha256": "44bc365d8cf928e800aebdfa1c4d597c190da9024f083a56ce2c08bcf9d4bd49",
+      "filePresent": true
+    },
+    {
+      "id": "empirecraft_stamina",
+      "version": "1.0.0",
+      "sha256": "187b32ff8d6405452487a7d3c2f884939679e958f5f5c32fab0c0aa2f69b3de9",
+      "filePresent": true
+    },
+    {
+      "id": "epicknights_open_helms",
+      "version": "1.3",
+      "sha256": "52af6a987c7870ac252abf321a4955a40b50f64d2207fda42c76e11175bee6ca",
+      "filePresent": true
+    },
+    {
+      "id": "foxrallsvisors",
+      "version": "1.0.0",
+      "sha256": "9466232b4bdbc8f8d2773d7d1c71d0188fc541437b6c479ba8ca914a49a23a7b",
+      "filePresent": true
     }
   ],
   "resourcePackIds": [
@@ -1022,6 +1046,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1796332751355,
-  "integrityHash": "6905cde866efd6743795b345316f2bf1881004ad1e78b7461699b4948ed47584"
+  "lastUpdated": 1796369465195,
+  "integrityHash": "c13457332187f9a545a786a76a05b4b00a6cb8119a44d850564a5f84ab20d3be"
 }
