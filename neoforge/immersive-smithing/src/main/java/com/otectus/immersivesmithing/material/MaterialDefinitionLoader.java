@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.material;
 
+import com.otectus.immersivesmithing.util.Conditions;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -12,7 +13,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.common.crafting.CraftingHelper;
-import net.neoforged.neoforge.common.crafting.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -46,7 +47,7 @@ public class MaterialDefinitionLoader extends SimpleJsonResourceReloadListener {
         for (Map.Entry<ResourceLocation, JsonElement> entry : new TreeMap<>(files).entrySet()) {
             try {
                 JsonObject json = GsonHelper.convertToJsonObject(entry.getValue(), "material");
-                if (!CraftingHelper.processConditions(json, "conditions", context)) continue;
+                if (!Conditions.test(json, "conditions", context)) continue;
                 MaterialDefinition def = MaterialDefinition.fromJson(json);
                 byFamily.merge(def.family(), def, MaterialDefinition::merge);
                 // Optional heat behaviour; a bad block is reported and ignored, the metal itself still loads.

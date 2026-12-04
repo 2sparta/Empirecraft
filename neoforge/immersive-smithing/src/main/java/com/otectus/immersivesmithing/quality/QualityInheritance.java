@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.quality;
 
+import com.otectus.immersivesmithing.util.StackData;
 import com.otectus.immersivesmithing.config.ServerConfig;
 import com.otectus.immersivesmithing.material.RecyclingData;
 import com.otectus.immersivesmithing.minigame.EquipmentClassifier;
@@ -35,7 +36,7 @@ public final class QualityInheritance {
                 && com.otectus.immersivesmithing.compat.epicknights.EpicEquipment.role(source) != decoration) return false;
         com.otectus.immersivesmithing.recipe.UpgradeStackData.transfer(source, result);
         // Includes fractional durability carry, signing rights, title and inscription, not just the two scores.
-        result.getOrCreateTag().put(QualityData.ROOT, source.getTagElement(QualityData.ROOT).copy());
+        result.getOrCreateTag().put(QualityData.ROOT, StackData.root(source, QualityData.ROOT).copy());
         RecyclingData.inherit(result, inputs);
         return true;
     }

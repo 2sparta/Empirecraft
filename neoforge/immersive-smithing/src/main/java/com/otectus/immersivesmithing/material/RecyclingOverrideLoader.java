@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.material;
 
+import com.otectus.immersivesmithing.util.Conditions;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -12,7 +13,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.common.crafting.CraftingHelper;
-import net.neoforged.neoforge.common.crafting.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +41,7 @@ public class RecyclingOverrideLoader extends SimpleJsonResourceReloadListener {
         for (Map.Entry<ResourceLocation, JsonElement> entry : new TreeMap<>(files).entrySet()) {
             try {
                 JsonObject json = GsonHelper.convertToJsonObject(entry.getValue(), "recycling override");
-                if (!CraftingHelper.processConditions(json, "conditions", context)) continue;
+                if (!Conditions.test(json, "conditions", context)) continue;
                 list.add(RecyclingOverride.fromJson(json));
             } catch (RuntimeException e) {
                 ImmersiveSmithing.LOGGER.error("Skipping malformed recycling override {}: {}", entry.getKey(), e.getMessage());

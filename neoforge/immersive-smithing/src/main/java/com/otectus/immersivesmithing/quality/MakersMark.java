@@ -96,7 +96,7 @@ public record MakersMark(String smithName, UUID smithId, boolean signed) {
 
     public static List<String> inscription(ItemStack stack) {
         List<String> lines = new ArrayList<>();
-        CompoundTag display = stack.getTagElement(ItemStack.TAG_DISPLAY);
+        CompoundTag display = StackData.root(stack, ItemStack.TAG_DISPLAY);
         if (display == null || !display.contains(ItemStack.TAG_LORE, Tag.TAG_LIST)) return lines;
         for (Tag t : display.getList(ItemStack.TAG_LORE, Tag.TAG_STRING)) {
             try {

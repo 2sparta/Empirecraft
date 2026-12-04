@@ -42,7 +42,7 @@ public final class ClientSetup {
     }
 
     /** The World-view work status, drawn under the crosshair while looking at a station with work on it. */
-    private static void onRegisterOverlays(net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent event) {
+    private static void onRegisterOverlays(net.neoforged.neoforge.client.event.net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
         event.registerAbove(net.neoforged.neoforge.client.gui.overlay.VanillaGuiOverlay.CROSSHAIR.id(), "work_status",
                 (gui, graphics, partialTick, width, height) -> WorkClientEvents.renderWorldStatus(graphics, width, height));
     }

@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.recipe;
 
+import com.otectus.immersivesmithing.util.Conditions;
 import com.otectus.immersivesmithing.recipe.SmithingData;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -11,7 +12,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.common.crafting.CraftingHelper;
-import net.neoforged.neoforge.common.crafting.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -33,7 +34,7 @@ public final class SourceRecipePolicies extends SimpleJsonResourceReloadListener
         for (var file : new TreeMap<>(files).entrySet()) {
             try {
                 JsonObject json = GsonHelper.convertToJsonObject(file.getValue(), "source recipe policy");
-                if (!CraftingHelper.processConditions(json, "conditions", context)) continue;
+                if (!Conditions.test(json, "conditions", context)) continue;
                 // Resource ID is the source ID, so normal resource-pack priority resolves overrides atomically.
                 String operation = GsonHelper.getAsString(json, "operation");
                 if (!operation.equals("native") && !operation.equals("forge")) {

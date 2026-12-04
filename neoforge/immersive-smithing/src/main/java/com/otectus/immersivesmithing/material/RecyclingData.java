@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.material;
 
+import com.otectus.immersivesmithing.util.StackData;
 import com.otectus.immersivesmithing.quality.QualityData;
 import com.otectus.immersivesmithing.recipe.SmithingData;
 import net.minecraft.nbt.CompoundTag;
@@ -21,14 +22,14 @@ public final class RecyclingData {
     }
 
     private static boolean hasRecord(ItemStack stack) {
-        CompoundTag root = stack.getTagElement(QualityData.ROOT);
+        CompoundTag root = StackData.root(stack, QualityData.ROOT);
         return root != null && (root.contains(FAMILY) || root.contains(UNITS));
     }
 
     /** Old/found pieces retain their normal value. A recorded cap can only reduce it, before efficiency is applied. */
     static Optional<RecyclingValue> limit(ItemStack stack, RecyclingValue value) {
         if (!hasRecord(stack)) return Optional.of(value);
-        CompoundTag root = stack.getTagElement(QualityData.ROOT);
+        CompoundTag root = StackData.root(stack, QualityData.ROOT);
         // Unknown or changed composition is not permission to refund a different metal.
         if (!value.family().toString().equals(root.getString(FAMILY))) return Optional.empty();
         int units = Math.min(value.units(), Math.max(0, root.getInt(UNITS)));

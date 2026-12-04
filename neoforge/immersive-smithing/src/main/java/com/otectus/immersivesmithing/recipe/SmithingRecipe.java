@@ -177,7 +177,7 @@ public class SmithingRecipe implements Recipe<Container> {
     }
 
     @Override
-    public ItemStack getResultItem(RegistryAccess access) {
+    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider access) {
         return result;
     }
 

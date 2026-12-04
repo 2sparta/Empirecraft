@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.compat;
 
+import com.otectus.immersivesmithing.util.Conditions;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -16,7 +17,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.crafting.CraftingHelper;
-import net.neoforged.neoforge.common.crafting.ICondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -66,7 +67,7 @@ public final class CoveragePolicies extends SimpleJsonResourceReloadListener {
         for (Map.Entry<ResourceLocation, JsonElement> entry : new TreeMap<>(files).entrySet()) {
             try {
                 JsonObject json = GsonHelper.convertToJsonObject(entry.getValue(), "coverage policy");
-                if (!CraftingHelper.processConditions(json, "conditions", context)) continue;
+                if (!Conditions.test(json, "conditions", context)) continue;
                 if (json.has("mod") && json.has("tested_version")) {
                     versions.put(GsonHelper.getAsString(json, "mod"), GsonHelper.getAsString(json, "tested_version"));
                 }
