@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.workpiece;
 
+import com.otectus.immersivesmithing.util.Parse;
 import com.otectus.immersivesmithing.util.StackData;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import com.otectus.immersivesmithing.minigame.EquipmentClassifier;
@@ -69,7 +70,7 @@ public final class WorkpieceCodec {
             int version = tag.contains("Version", Tag.TAG_INT) ? tag.getInt("Version") : 1;
             if (version > VERSION) return new Read(null, "saved by a newer version (workpiece schema " + version + ")", false);
             if (!tag.contains("TargetStack", Tag.TAG_COMPOUND)) return new Read(null, "no target item", false);
-            ItemStack target = ItemStack.of(tag.getCompound("TargetStack"));
+            ItemStack target = Parse.item(tag.getCompound("TargetStack"));
             if (target.isEmpty()) {
                 return new Read(null, "its item " + tag.getCompound("TargetStack").getString("id") + " no longer exists", false);
             }

@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.blockentity;
 
+import com.otectus.immersivesmithing.util.Parse;
 import com.otectus.immersivesmithing.config.ServerConfig;
 import com.otectus.immersivesmithing.registry.ModBlockEntities;
 import com.otectus.immersivesmithing.work.GrindstoneActions;
@@ -171,7 +172,7 @@ public class SmithsGrindstoneBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        if (!piece.isEmpty()) tag.put("Piece", piece.save(new CompoundTag()));
+        if (!piece.isEmpty()) tag.put("Piece", Parse.save(piece));
         tag.putBoolean("Efficacy", efficacy);
         tag.putLong("Clock", clock);
         tag.putInt("Instance", instanceId);
@@ -180,7 +181,7 @@ public class SmithsGrindstoneBlockEntity extends BlockEntity {
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        piece = tag.contains("Piece", Tag.TAG_COMPOUND) ? ItemStack.of(tag.getCompound("Piece")) : ItemStack.EMPTY;
+        piece = tag.contains("Piece", Tag.TAG_COMPOUND) ? Parse.item(tag.getCompound("Piece")) : ItemStack.EMPTY;
         efficacy = tag.getBoolean("Efficacy");
         clock = Math.max(0, tag.getLong("Clock"));
         if (tag.contains("Instance", Tag.TAG_INT)) instanceId = tag.getInt("Instance");

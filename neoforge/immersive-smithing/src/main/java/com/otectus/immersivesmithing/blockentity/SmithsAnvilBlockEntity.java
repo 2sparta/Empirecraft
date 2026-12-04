@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.blockentity;
 
+import com.otectus.immersivesmithing.util.Parse;
 import com.otectus.immersivesmithing.minigame.SessionManager;
 import com.otectus.immersivesmithing.registry.ModBlockEntities;
 import com.otectus.immersivesmithing.registry.ModItems;
@@ -213,7 +214,7 @@ public class SmithsAnvilBlockEntity extends BlockEntity {
         if (workpiece != null) tag.put("Workpiece", WorkpieceCodec.save(workpiece));
         else if (workpieceRaw != null) tag.put("Workpiece", workpieceRaw);
         if (!output.isEmpty()) {
-            tag.put("Output", output.save(new CompoundTag()));
+            tag.put("Output", Parse.save(output));
             if (outputVisual != null) tag.putString("OutputVisual", outputVisual.toString());
             tag.putBoolean("OutputFlipped", outputFlipped);
         }
@@ -240,7 +241,7 @@ public class SmithsAnvilBlockEntity extends BlockEntity {
                 workpieceRaw = tag.getCompound("Workpiece").copy();
             }
         }
-        output = tag.contains("Output", Tag.TAG_COMPOUND) ? ItemStack.of(tag.getCompound("Output")) : ItemStack.EMPTY;
+        output = tag.contains("Output", Tag.TAG_COMPOUND) ? Parse.item(tag.getCompound("Output")) : ItemStack.EMPTY;
         String visual = tag.getString("OutputVisual");
         outputVisual = output.isEmpty() || visual.isBlank() ? null : ResourceLocation.tryParse(visual);
         outputFlipped = !output.isEmpty() && tag.getBoolean("OutputFlipped");

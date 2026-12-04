@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.blockentity;
 
+import com.otectus.immersivesmithing.util.Parse;
 import com.otectus.immersivesmithing.api.ImmersiveSmithingAPI;
 import com.otectus.immersivesmithing.block.SmithsForgeBlock;
 import com.otectus.immersivesmithing.config.ServerConfig;
@@ -285,7 +286,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         if (!simulate) {
             ItemStack added = stack.copyWithCount(fit);
             Deposit last = deposits.isEmpty() ? null : deposits.get(deposits.size() - 1);
-            if (last != null && last.unitsEach() == r.unitsEach() && ItemStack.isSameItemSameTags(last.stack(), added)
+            if (last != null && last.unitsEach() == r.unitsEach() && Parse.sameItem(last.stack(), added)
                     && last.stack().getCount() + fit <= last.stack().getMaxStackSize()) {
                 last.stack().grow(fit);
             } else {
@@ -343,7 +344,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         if (isLocked()) return fail(error, Result.LOCKED);
         if (!isFuel(stack) || stack.is(Items.LAVA_BUCKET)) return fail(error, Result.NOT_FUEL);
         if (lavaTicks > 0) return fail(error, Result.LAVA_PRESENT);
-        if (!fuel.isEmpty() && !ItemStack.isSameItemSameTags(fuel, stack)) return fail(error, Result.DIFFERENT_FUEL);
+        if (!fuel.isEmpty() && !Parse.sameItem(fuel, stack)) return fail(error, Result.DIFFERENT_FUEL);
         int fit = Math.min(Math.min(max, stack.getCount()), stack.getMaxStackSize() - fuel.getCount());
         if (fit <= 0) return fail(error, Result.FULL);
         if (!simulate) {
@@ -768,14 +769,14 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         ListTag list = tag.getList("Deposits", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
             CompoundTag d = list.getCompound(i);
-            ItemStack stack = ItemStack.of(d.getCompound("Stack"));
+            ItemStack stack = Parse.item(d.getCompound("Stack"));
             int units = d.getInt("Units");
             if (!stack.isEmpty() && units > 0) deposits.add(new Deposit(stack, units));
         }
         moltenUnits = Math.max(0, tag.getInt("Molten"));
         meltTicks = tag.getInt("MeltTicks");
-        fuel = ItemStack.of(tag.getCompound("Fuel"));
-        burningFuel = ItemStack.of(tag.getCompound("Burning"));
+        fuel = Parse.item(tag.getCompound("Fuel"));
+        burningFuel = Parse.item(tag.getCompound("Burning"));
         burnTicks = tag.getInt("BurnTicks");
         burnTicksTotal = tag.getInt("BurnTotal");
         lavaTicks = tag.getInt("Lava");
@@ -823,8 +824,8 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         tag.put("Deposits", list);
         tag.putInt("Molten", moltenUnits);
         tag.putInt("MeltTicks", meltTicks);
-        tag.put("Fuel", fuel.save(new CompoundTag()));
-        tag.put("Burning", burningFuel.save(new CompoundTag()));
+        tag.put("Fuel", Parse.save(fuel));
+        tag.put("Burning", Parse.save(burningFuel));
         tag.putInt("BurnTicks", burnTicks);
         tag.putInt("BurnTotal", burnTicksTotal);
         tag.putInt("Lava", lavaTicks);
@@ -841,7 +842,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         else if (restRaw != null && full) tag.put("Rest", restRaw);
         if (full && !legacyEscrow.isEmpty()) {
             ListTag esc = new ListTag();
-            for (ItemStack stack : legacyEscrow) esc.add(stack.save(new CompoundTag()));
+            for (ItemStack stack : legacyEscrow) esc.add(Parse.save(stack));
             tag.put("Escrow", esc);
         }
         if (!full) tag.putBoolean("Partial", true);

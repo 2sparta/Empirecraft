@@ -84,14 +84,14 @@ public record MakersMark(String smithName, UUID smithId, boolean signed) {
             root.putBoolean(SIGNED, mark.get().signed());
         });
         if (!mark.get().signed()) return;
-        if (from.hasCustomHoverName()) to.setHoverName(from.getHoverName());
+        if (from.has(DataComponents.CUSTOM_NAME)) to.setHoverName(from.getHoverName());
         ItemLore lore = from.get(DataComponents.LORE);
         if (lore != null) to.set(DataComponents.LORE, lore);
     }
 
     /** The current title (empty when the item shows its own name) and inscription lines, for editing. */
     public static String title(ItemStack stack) {
-        return stack.hasCustomHoverName() ? stack.getHoverName().getString() : "";
+        return stack.has(DataComponents.CUSTOM_NAME) ? stack.getHoverName().getString() : "";
     }
 
     public static List<String> inscription(ItemStack stack) {

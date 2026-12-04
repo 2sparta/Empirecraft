@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.compat.epicknights;
 
+import net.minecraft.core.component.DataComponents;
 import com.otectus.immersivesmithing.recipe.SmithingData;
 import com.otectus.immersivesmithing.material.MaterialRegistry;
 import com.otectus.immersivesmithing.recipe.SourceRecipes;
@@ -104,7 +105,7 @@ public final class ComponentGraph {
             for (Recipe<?> recipe : recipes) {
                 if (SourceRecipes.kind(recipe) != SourceRecipes.Kind.PLAIN_CRAFTING) return failed(item, "nonstandard component serializer: " + SmithingData.idOf(recipe));
                 ItemStack output = recipe.getResultItem(access);
-                if (output.getCount() <= 0 || output.getCount() > output.getMaxStackSize() || output.hasTag()) {
+                if (output.getCount() <= 0 || output.getCount() > output.getMaxStackSize() || output.has(DataComponents.CUSTOM_DATA)) {
                     return failed(item, "invalid count or stateful component output: " + SmithingData.idOf(recipe));
                 }
                 Value next = construction(recipe.getIngredients()).orElse(null);
@@ -143,7 +144,7 @@ public final class ComponentGraph {
         if (alternatives.length == 0 || alternatives.length > 1024) return Optional.empty();
         Value same = null;
         for (ItemStack stack : alternatives) {
-            if (stack.hasTag() || stack.hasCraftingRemainingItem()) return Optional.empty();
+            if (stack.has(DataComponents.CUSTOM_DATA) || stack.hasCraftingRemainingItem()) return Optional.empty();
             Value value = item(stack.getItem()).orElse(null);
             if (value == null || (same != null && !same.signature().equals(value.signature()))) return Optional.empty();
             same = value;

@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.quality;
 
+import com.otectus.immersivesmithing.util.Parse;
 import com.otectus.immersivesmithing.util.StackData;
 import net.neoforged.fml.common.EventBusSubscriber;
 import com.google.common.collect.Multimap;
@@ -16,7 +17,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
-import net.neoforged.neoforge.common.ToolActions;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.bus.api.EventPriority;
@@ -156,10 +156,10 @@ public final class QualityHooks {
 
     public static boolean isMiningTool(ItemStack stack) {
         return stack.getItem() instanceof DiggerItem
-                || stack.canPerformAction(ToolActions.PICKAXE_DIG)
-                || stack.canPerformAction(ToolActions.AXE_DIG)
-                || stack.canPerformAction(ToolActions.SHOVEL_DIG)
-                || stack.canPerformAction(ToolActions.HOE_DIG);
+                || stack.canPerformAction(Parse.PICKAXE_DIG)
+                || stack.canPerformAction(Parse.AXE_DIG)
+                || stack.canPerformAction(Parse.SHOVEL_DIG)
+                || stack.canPerformAction(Parse.HOE_DIG);
     }
 
     /** Shields stay efficacy-neutral; a weapon that can also block is still a weapon (see EquipmentClassifier). */

@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.mixin;
 
+import net.minecraft.core.component.DataComponents;
 import com.otectus.immersivesmithing.compat.Integrations;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +17,7 @@ import java.util.List;
 public abstract class EpicDecorationNameMixin {
     @Inject(method = "takeApart", at = @At("RETURN"))
     private static void immersiveSmithing$personalName(ItemStack input, CallbackInfoReturnable<List<ItemStack>> cir) {
-        if (!input.hasCustomHoverName() || !Integrations.enabled(BuiltInRegistries.ITEM.getKey(input.getItem()).getNamespace())) return;
+        if (!input.has(DataComponents.CUSTOM_NAME) || !Integrations.enabled(BuiltInRegistries.ITEM.getKey(input.getItem()).getNamespace())) return;
         for (ItemStack result : cir.getReturnValue()) if (result.is(input.getItem())) result.setHoverName(input.getHoverName().copy());
     }
 }

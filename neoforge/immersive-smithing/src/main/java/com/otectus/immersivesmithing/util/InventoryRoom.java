@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.util;
 
+import com.otectus.immersivesmithing.util.Parse;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
@@ -17,7 +18,7 @@ public final class InventoryRoom {
         long room = 0;
         for (ItemStack stack : inventory.items) {
             if (stack.isEmpty()) room += limit;
-            else if (stack.isStackable() && ItemStack.isSameItemSameTags(stack, item)) room += Math.max(0, Math.min(stack.getMaxStackSize(), limit) - stack.getCount());
+            else if (stack.isStackable() && Parse.sameItem(stack, item)) room += Math.max(0, Math.min(stack.getMaxStackSize(), limit) - stack.getCount());
         }
         return (int) Math.min(Integer.MAX_VALUE, room);
     }

@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.mixin;
 
+import net.minecraft.core.component.DataComponents;
 import com.otectus.immersivesmithing.compat.Integrations;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,7 +23,7 @@ public abstract class EpicHeraldryNameMixin {
         if (result.isEmpty() || !Integrations.enabled(BuiltInRegistries.ITEM.getKey(result.getItem()).getNamespace())) return;
         for (int slot = 0; slot < input.getContainerSize(); slot++) {
             ItemStack base = input.getItem(slot);
-            if (base.is(result.getItem()) && base.hasCustomHoverName()) {
+            if (base.is(result.getItem()) && base.has(DataComponents.CUSTOM_NAME)) {
                 result.setHoverName(base.getHoverName().copy());
                 return;
             }

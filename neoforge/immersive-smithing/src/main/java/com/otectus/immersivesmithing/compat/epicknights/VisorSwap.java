@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.compat.epicknights;
 
+import net.minecraft.core.component.DataComponents;
 import com.google.common.collect.BiMap;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import com.otectus.immersivesmithing.recipe.UpgradeStackData;
@@ -24,7 +25,7 @@ public final class VisorSwap {
         ItemStack target = new ItemStack(BuiltInRegistries.ITEM.get(targetId));
         if (!(target.getItem() instanceof ArmorItem targetArmor) || targetArmor.getEquipmentSlot() != EquipmentSlot.HEAD) return;
         // This is the addon's equivalent-state operation, not a structural upgrade. Its native contract copies NBT.
-        if (source.hasTag()) target.setTag(source.getTag().copy());
+        if (source.has(DataComponents.CUSTOM_DATA)) target.setTag(source.getTag().copy());
         UpgradeStackData.transferWear(source, target);
         sender.setItemSlot(EquipmentSlot.HEAD, target);
     }

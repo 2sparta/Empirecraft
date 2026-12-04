@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.minigame;
 
+import com.otectus.immersivesmithing.util.Parse;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import com.otectus.immersivesmithing.api.IEquipmentClassifier;
 import com.otectus.immersivesmithing.api.ImmersiveSmithingAPI;
@@ -25,7 +26,6 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.TridentItem;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.ToolActions;
 
 /** Decides which equipment is smithable and which anvil pattern family an item uses. */
 public final class EquipmentClassifier {
@@ -74,11 +74,17 @@ public final class EquipmentClassifier {
             };
         }
         if (isShield(stack)) return SHIELD;
-        if (stack.canPerformAction(ToolActions.SWORD_DIG)) return SWORD;
-        if (stack.canPerformAction(ToolActions.PICKAXE_DIG)) return PICKAXE;
-        if (stack.canPerformAction(ToolActions.AXE_DIG)) return AXE;
-        if (stack.canPerformAction(ToolActions.SHOVEL_DIG)) return SHOVEL;
-        if (stack.canPerformAction(ToolActions.HOE_DIG)) return HOE;
+        // 1.21 dropped ToolActions; the dig tier and tier tags carry the same information.
+        if (stack.is(ItemTags.SWORDS) || stack.is(net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "tools/sword")))) return SWORD;
+        if (stack.is(net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "tools/pickaxe")))) return PICKAXE;
+        if (stack.is(net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "tools/axe")))) return AXE;
+        if (stack.is(net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "tools/shovel")))) return SHOVEL;
+        if (stack.is(net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "tools/hoe")))) return HOE;
         if (item instanceof DiggerItem || item instanceof ShearsItem || stack.is(Tags.Items.TOOLS)) return GENERIC_TOOL;
         if (item instanceof TieredItem || hasAttackDamage(stack)) return GENERIC_WEAPON;
         if (stack.is(Tags.Items.ARMORS)) return GENERIC_ARMOR;
@@ -106,10 +112,10 @@ public final class EquipmentClassifier {
                 || stack.is(Tags.Items.TOOLS)
                 || stack.is(Tags.Items.ARMORS)
                 || stack.is(ItemTags.TOOLS)
-                || stack.canPerformAction(ToolActions.SWORD_DIG)
-                || stack.canPerformAction(ToolActions.PICKAXE_DIG)
-                || stack.canPerformAction(ToolActions.AXE_DIG)
-                || stack.canPerformAction(ToolActions.SHOVEL_DIG);
+                || stack.canPerformAction(Parse.SWORD_DIG)
+                || stack.canPerformAction(Parse.PICKAXE_DIG)
+                || stack.canPerformAction(Parse.AXE_DIG)
+                || stack.canPerformAction(Parse.SHOVEL_DIG);
     }
 
     /** {@link #whyNotCandidate} for items that are no equipment at all (they stack or never wear): not worth a report line. */

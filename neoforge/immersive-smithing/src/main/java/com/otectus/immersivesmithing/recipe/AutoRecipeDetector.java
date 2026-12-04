@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.recipe;
 
+import net.minecraft.core.component.DataComponents;
 import com.otectus.immersivesmithing.recipe.SmithingData;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import com.otectus.immersivesmithing.compat.Integrations;
@@ -823,7 +824,7 @@ public final class AutoRecipeDetector {
     private static String key(ItemStack[] items) {
         TreeSet<String> ids = new TreeSet<>();
         for (ItemStack s : items) {
-            ids.add(BuiltInRegistries.ITEM.getKey(s.getItem()) + (s.hasTag() ? String.valueOf(s.getTag()) : ""));
+            ids.add(BuiltInRegistries.ITEM.getKey(s.getItem()) + (s.has(DataComponents.CUSTOM_DATA) ? String.valueOf(s.getTag()) : ""));
         }
         return String.join(",", ids);
     }
