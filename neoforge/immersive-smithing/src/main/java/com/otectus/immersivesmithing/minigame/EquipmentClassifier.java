@@ -10,6 +10,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Equipable;
@@ -102,8 +103,8 @@ public final class EquipmentClassifier {
         Item item = stack.getItem();
         if (stack.getMaxStackSize() != 1 || !stack.isDamageableItem()) return false;
         if (item instanceof ProjectileWeaponItem || item instanceof FishingRodItem || item instanceof TridentItem) return false;
-        if (stack.is(Tags.Items.TOOLS_BOWS) || stack.is(Tags.Items.TOOLS_CROSSBOWS)
-                || stack.is(Tags.Items.TOOLS_FISHING_RODS) || stack.is(Tags.Items.TOOLS_TRIDENTS)) return false;
+        if (stack.is(Tags.Items.TOOLS_BOW) || stack.is(Tags.Items.TOOLS_CROSSBOW)
+                || stack.is(Tags.Items.TOOLS_FISHING_ROD) || stack.is(Tags.Items.TOOLS_SPEAR)) return false;
         if (isShield(stack)) return !stack.is(ModTags.NON_SMITHABLE_SHIELDS);
         return item instanceof TieredItem
                 || item instanceof DiggerItem
@@ -112,7 +113,7 @@ public final class EquipmentClassifier {
                 || stack.is(Tags.Items.TOOLS)
                 || stack.is(Tags.Items.ARMORS)
                 || stack.is(ItemTags.TOOLS)
-                || stack.canPerformAction(Parse.SWORD_DIG)
+                || stack.is(ItemTags.SWORDS)
                 || stack.canPerformAction(Parse.PICKAXE_DIG)
                 || stack.canPerformAction(Parse.AXE_DIG)
                 || stack.canPerformAction(Parse.SHOVEL_DIG);
@@ -131,8 +132,8 @@ public final class EquipmentClassifier {
         Item item = stack.getItem();
         if (stack.getMaxStackSize() != 1 || !stack.isDamageableItem()) return NOT_EQUIPMENT;
         if (item instanceof ProjectileWeaponItem || item instanceof FishingRodItem || item instanceof TridentItem
-                || stack.is(Tags.Items.TOOLS_BOWS) || stack.is(Tags.Items.TOOLS_CROSSBOWS)
-                || stack.is(Tags.Items.TOOLS_FISHING_RODS) || stack.is(Tags.Items.TOOLS_TRIDENTS)) {
+                || stack.is(Tags.Items.TOOLS_BOW) || stack.is(Tags.Items.TOOLS_CROSSBOW)
+                || stack.is(Tags.Items.TOOLS_FISHING_ROD) || stack.is(Tags.Items.TOOLS_SPEAR)) {
             return "bows, crossbows, fishing rods and tridents are forged only when tagged #" + ModTags.SMITHABLE_EQUIPMENT.location();
         }
         if (isShield(stack)) return "tagged #" + ModTags.NON_SMITHABLE_SHIELDS.location();
@@ -157,8 +158,8 @@ public final class EquipmentClassifier {
         var role = com.otectus.immersivesmithing.compat.epicknights.EpicEquipment.role(stack);
         if (role == com.otectus.immersivesmithing.compat.epicknights.EpicEquipment.Role.WEAPON) return false;
         if (role == com.otectus.immersivesmithing.compat.epicknights.EpicEquipment.Role.SHIELD) return true;
-        if (stack.getItem() instanceof ShieldItem || stack.is(Tags.Items.TOOLS_SHIELDS) || stack.is(ModTags.SMITHABLE_SHIELDS)) return true;
-        return stack.canPerformAction(ToolActions.SHIELD_BLOCK) && !hasOwnAttackDamage(stack);
+        if (stack.getItem() instanceof ShieldItem || stack.is(Tags.Items.TOOLS_SHIELD) || stack.is(ModTags.SMITHABLE_SHIELDS)) return true;
+        return stack.is(Items.SHIELD) || (stack.is(Tags.Items.TOOLS_SHIELD) && !hasOwnAttackDamage(stack));
     }
 
     /** Main-hand attack damage the item itself grants. Read without firing ItemAttributeModifierEvent (safe inside it). */
