@@ -1,0 +1,9 @@
+{
+  "key.categories.empirecraft_stamina": "Empirecraft Stamina",
+  "key.empirecraft_stamina.visor": "Raise / lower visor",
+  "key.empirecraft_stamina.jog": "Trot",
+  "message.empirecraft_stamina.visor_up": "Visor raised",
+  "message.empirecraft_stamina.visor_down": "Visor lowered",
+  "message.empirecraft_stamina.visor_none": "This helmet has no visor to move",
+  "hud.empirecraft_stamina.open_visor": "Open the visor"
+}
