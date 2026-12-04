@@ -41,6 +41,29 @@ public final class CuriosWear {
         if(handler==null)return;
         drain(player,handler,"upperwear",net.minecraft.world.entity.EquipmentSlot.CHEST);
         drain(player,handler,"head",net.minecraft.world.entity.EquipmentSlot.HEAD);
+        drain(player,handler,"pants",net.minecraft.world.entity.EquipmentSlot.LEGS);
+        drain(player,handler,"legwear",net.minecraft.world.entity.EquipmentSlot.LEGS);
+        dedupe(player,handler);
+    }
+    /** Clothing and gloves are single pieces; rings and trinkets may legitimately repeat. */
+    private static boolean singlePiece(ItemStack stack) {
+        return LayerData.slot(stack)!=null||CuriosApi.getCuriosHelper().getCurioTags(stack.getItem()).contains("gloves");
+    }
+    /** A clothing piece may sit in one cell only; the extra copy goes back to the inventory. */
+    private static void dedupe(Player player,ICuriosItemHandler handler) {
+        Set<ItemStack> seen=new HashSet<>();
+        for(String id:CuriosLayout.TYPES) {
+            ICurioStacksHandler stacks=handler.getStacksHandler(id).orElse(null);
+            if(stacks==null)continue;
+            for(int index=0;index<stacks.getSlots();index++) {
+                ItemStack worn=stacks.getStacks().getStackInSlot(index);
+                if(worn.isEmpty())continue;
+                if(!singlePiece(worn))continue;
+                if(seen.add(worn.copy()))continue;
+                CuriosApi.getCuriosHelper().setEquippedCurio(player,id,index,ItemStack.EMPTY);
+                player.getInventory().placeItemBackInInventory(worn.copy());
+            }
+        }
     }
     private static void drain(Player player,ICuriosItemHandler handler,String id,net.minecraft.world.entity.EquipmentSlot body) {
         ICurioStacksHandler stacks=handler.getStacksHandler(id).orElse(null);
