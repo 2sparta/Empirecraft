@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_flora"
+version="1.0.0"
+displayName="Empirecraft Flora Rules"
+description='''Pack rules on Flora Expansion: climate-gated flax, claim-safe basket harvesting, trimmed creative tab, flax seeds at the wandering trader.'''
+[[mixins]]
+config="empirecraft_flora.mixins.json"
+[[dependencies.empirecraft_flora]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.empirecraft_flora]]
+modId="floraexpansion"
+type="required"
+versionRange="[0.5,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.empirecraft_flora]]
+modId="tfc"
+type="required"
+versionRange="[4.2,)"
+ordering="AFTER"
+side="BOTH"
