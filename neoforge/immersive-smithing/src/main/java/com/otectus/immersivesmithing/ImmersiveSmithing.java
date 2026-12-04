@@ -40,13 +40,13 @@ public class ImmersiveSmithing {
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModRecipeTypes.RECIPE_TYPES.register(modBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modBus);
+        ModRecipeSerializers.CONDITIONS.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModParticles.PARTICLES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         ModLootModifiers.LOOT_MODIFIERS.register(modBus);
 
         // Used by built-in data before any datapack loads, so it is registered with the mod.
-        net.neoforged.neoforge.common.crafting.CraftingHelper.register(com.otectus.immersivesmithing.compat.ModVersionCondition.Serializer.INSTANCE);
 
         container.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
