@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_world_rules"
+version="1.0.0"
+displayName="Empirecraft World Rules"
+description='''Pack-wide content rules for 1.21.1: no enchanting or brewing, no Create doors, retired trade templates pruned, seed stock at the wandering trader.'''
+[[mixins]]
+config="empirecraft_world_rules.mixins.json"
+[[dependencies.empirecraft_world_rules]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
