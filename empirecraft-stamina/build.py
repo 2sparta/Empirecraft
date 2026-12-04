@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent;REPO=ROOT.parent
 BUILD=REPO/'work/stamina/build';SDK=Path(os.environ.get('EMPIRECRAFT_ARMOR_SDK',str(REPO/'work/armor/sdk')))
-NAME='empirecraft-stamina-1.0.0.jar'
+NAME='empirecraft-stamina-1.1.0.jar'
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -19,6 +19,7 @@ def main():
     BUILD.mkdir(parents=True,exist_ok=True);classes=BUILD/'mod-classes';shutil.rmtree(classes,ignore_errors=True);classes.mkdir()
     java=Path(os.environ.get('JAVA_HOME','/usr'))/'bin/java'
     flags=shlex.split((SDK/'javac.args').read_text());sdkcp=flags[flags.index('-cp')+1].split(os.pathsep)
+    sdkcp+= [str(p) for p in sorted((REPO/'mods').glob('voicechat-forge-*.jar'))]
     args=['--release','17','-proc:none','-encoding','UTF-8','-cp',os.pathsep.join(sdkcp),'-d',str(classes),*map(str,sorted((ROOT/'src/main/java').rglob('*.java')))]
     argfile=BUILD/'mod-javac.args';argfile.write_text('\n'.join('"'+s.replace('\\','\\\\').replace('"','\\"')+'"' for s in args))
     subprocess.run([str(java),'com.sun.tools.javac.Main','@'+str(argfile)],check=True)
@@ -29,6 +30,7 @@ def main():
     subprocess.run([str(java),'-Xmx1G','-cp',remapper,'dev.architectury.tinyremapper.Main',str(BUILD/'mod-named.jar'),str(BUILD/'mod-srg.jar'),str(SDK/'named-srg.tiny'),'named','srg',*sdkcp,'--ignoreConflicts'],check=True)
     with zipfile.ZipFile(BUILD/'mod-srg.jar') as z:entries={n:z.read(n) for n in z.namelist() if n.endswith('.class')}
     resources=ROOT/'src/main/resources';entries.update({p.relative_to(resources).as_posix():p.read_bytes() for p in resources.rglob('*') if p.is_file()})
+    entries['META-INF/MANIFEST.MF']=b'Manifest-Version: 1.0\nMixinConfigs: empirecraft_stamina.mixins.json\n\n'
     entries['LICENSE']=(ROOT/'LICENSE').read_bytes()
     target=ROOT/'dist'/NAME;archive(target,entries);target.with_suffix('.jar.sha256').write_text(sha(target)+'  '+NAME+'\n')
     print('STAMINA_BUILD_PASS',NAME,target.stat().st_size,sha(target))

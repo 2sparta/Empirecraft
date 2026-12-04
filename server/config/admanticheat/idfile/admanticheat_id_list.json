@@ -998,8 +998,8 @@
     },
     {
       "id": "empirecraft_stamina",
-      "version": "1.0.0",
-      "sha256": "187b32ff8d6405452487a7d3c2f884939679e958f5f5c32fab0c0aa2f69b3de9",
+      "version": "1.1.0",
+      "sha256": "1c6df373e698fe382908306754368ee0c16acfd938561313f9c3926d9a6b2ddc",
       "filePresent": true
     },
     {
@@ -1046,6 +1046,6 @@
   "ramInfo": "Unknown (MC API)",
   "gpuInfo": "Unknown (MC API)",
   "anticheatVersion": "1.9.3",
-  "lastUpdated": 1796369465195,
-  "integrityHash": "c13457332187f9a545a786a76a05b4b00a6cb8119a44d850564a5f84ab20d3be"
+  "lastUpdated": 1796372028015,
+  "integrityHash": "27064b851f8a4f78caf7b9b3cb3f2f9cc06e5d4565900bda22a0636cc9591580"
 }
