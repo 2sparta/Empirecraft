@@ -5,5 +5,8 @@
   "message.empirecraft_stamina.visor_up": "Забрало піднято",
   "message.empirecraft_stamina.visor_down": "Забрало опущено",
   "message.empirecraft_stamina.visor_none": "У цього шолома немає забрала",
-  "hud.empirecraft_stamina.open_visor": "Відкрийте забрало"
+  "hud.empirecraft_stamina.open_visor": "Відкрийте забрало",
+  "hud.empirecraft_stamina.no_server_state": "Стамина: сервер не передає стан — мод не встановлено на сервері",
+  "tooltip.empirecraft_stamina.weight": "Вага: %s",
+  "tooltip.empirecraft_stamina.legs": "Стамина: біг витрачає +%s%%"
 }
