@@ -701,8 +701,8 @@
     },
     {
       "id": "empirecraft_armor",
-      "file": "empirecraft-layered-armor-1.1.0.jar",
-      "version": "1.1.0",
+      "file": "empirecraft-layered-armor-1.2.0.jar",
+      "version": "1.2.0",
       "sides": [
         "client",
         "server"
@@ -711,10 +711,10 @@
       "added": true,
       "updated": true,
       "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "6bc4e2821e0d7ee24fa53d353fc56b2da8517bb1ddca6c096c2e3c24f6e9e408",
-      "sha512": "c1b07b72aaefde6fe0b88faff91447eb0786714bdac33ee435f59570e7534aeb114146ae4cdbe83d258bbe6a9b0c7276f0265b10c6cbb27f0ad5674757a3a896",
-      "size": 68954,
-      "git_sha": "ac1b0aa42558c4df0e59952cc15553cd6d8448f8"
+      "sha256": "65c8680f8c273710f8c44bc48b11af4333702c1351cf01f63277081d1f30195a",
+      "sha512": "cda5f41aea4073adcbb6056eed35dda4d577cc3f53f4b3954b2087d30c1bcecb23a0b4a61bc86c0f1e368c377f11b63eacd5f43e5a337557effc1fa221b62bf3",
+      "size": 70972,
+      "git_sha": "ee922092e5824dbb6108b2dbc49f1d731fa2d481"
     },
     {
       "id": "empirecraft_armory",
@@ -1130,16 +1130,16 @@
     },
     {
       "id": "empirecraft_stamina",
-      "file": "empirecraft-stamina-1.2.0.jar",
-      "version": "1.2.0",
+      "file": "empirecraft-stamina-1.3.0.jar",
+      "version": "1.3.0",
       "sides": [
         "client",
         "server"
       ],
-      "sha256": "7b675efb1c44bc7a59ca051c0779e8cd8c35a3741fa8c5433f8a4eab9461ace9",
-      "sha512": "618c3e48d92447935b75d04770ea0264ad0c6b7bf69e83b9730d9aadff8def48bec3ae72d29bd09fe2c1fbd248d9f017105b11c4914dacf470941f707f9cba3e",
-      "size": 486611,
-      "git_sha": "f01af6fb57c7269ce42fb2e48b4c15217d1d13e0",
+      "sha256": "fa8fe1ce6fb3b6644c2f35cfecaf3b96b5539849d7080d432a63efa9d6d6f66e",
+      "sha512": "21fcc04cf3de7beb9b7438827ffef1d2f7b177fa03c1086254cd7a5cace2e93a56f5cbe2f2e38f99fadc55d73f5d65eff38d0e4ad35fb3aff3a8ad28c28d02da",
+      "size": 486824,
+      "git_sha": "37f752d85b41a5035d3a1544e5bd835b0051bd55",
       "source": "installed:repository",
       "updated": true
     },

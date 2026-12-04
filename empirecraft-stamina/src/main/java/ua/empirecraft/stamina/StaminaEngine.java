@@ -33,6 +33,7 @@ public final class StaminaEngine {
     private static final UUID SPEED_ID = UUID.fromString("6f1a55a8-4e0e-4a5f-9d1e-0a1b6f0c1d01");
     private static final UUID ATTACK_SPEED_ID = UUID.fromString("6f1a55a8-4e0e-4a5f-9d1e-0a1b6f0c1d02");
     private static final UUID JOG_ID = UUID.fromString("6f1a55a8-4e0e-4a5f-9d1e-0a1b6f0c1d03");
+    private static final UUID SPRINT_ID = UUID.fromString("6f1a55a8-4e0e-4a5f-9d1e-0a1b6f0c1d04");
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
@@ -68,6 +69,11 @@ public final class StaminaEngine {
         boolean sneaking = player.isCrouching() && moving;
         boolean swimming = player.isInWater() && (player.isSwimming() || moving);
         boolean climbing = player.onClimbable() && moving;
+        // Sprint outranks the trot: the two never add up into one faster gait.
+        if (sprinting && StaminaData.jog(player)) {
+            StaminaData.jog(player, false);
+            applyPenalties(player);
+        }
 
         double load = Weight.load(player);
         double weight = Weight.costMultiplier(player);
@@ -115,7 +121,7 @@ public final class StaminaEngine {
             StaminaData.stamina(player, StaminaData.ceiling(player));
         }
 
-        if (StaminaData.winded(player) && (sprinting || jogging)) {
+        if (StaminaData.exhausted(player) && (sprinting || jogging)) {
             player.setSprinting(false);
             StaminaData.jog(player, false);
         }
@@ -157,15 +163,20 @@ public final class StaminaEngine {
         if (speed != null) {
             speed.removeModifier(SPEED_ID);
             speed.removeModifier(JOG_ID);
+            speed.removeModifier(SPRINT_ID);
             if (exhausted) {
                 speed.addTransientModifier(new AttributeModifier(SPEED_ID, "empirecraft_stamina_exhausted",
                         StaminaConfig.EXHAUST_SPEED.get() - 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
             } else if (winded) {
                 speed.addTransientModifier(new AttributeModifier(SPEED_ID, "empirecraft_stamina_winded",
                         StaminaConfig.WINDED_SPEED.get() - 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
-            } else if (jog) {
+            } else if (jog && !player.isSprinting()) {
                 speed.addTransientModifier(new AttributeModifier(JOG_ID, "empirecraft_stamina_jog",
                         StaminaConfig.JOG_SPEED_BONUS.get(), AttributeModifier.Operation.MULTIPLY_BASE));
+            }
+            if (player.isSprinting() && !exhausted) {
+                speed.addTransientModifier(new AttributeModifier(SPRINT_ID, "empirecraft_stamina_sprint",
+                        StaminaConfig.SPRINT_SPEED_BONUS.get(), AttributeModifier.Operation.MULTIPLY_BASE));
             }
         }
         AttributeInstance attack = player.getAttribute(Attributes.ATTACK_SPEED);

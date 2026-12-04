@@ -15,7 +15,7 @@ public final class Wardrobe {
     private static final Map<Integer,List<String>> OUTFITS=Map.of(
         0,List.of("head"),
         1,List.of("upperwear"),
-        2,List.of("pants","legwear"));
+        2,List.of("pants"));
     private static Method curiosInventory,handlerStacks,stacks,stackInSlot,slotCount,identifier;
     private static boolean ready;
     private Wardrobe() {}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "remove": [
+    "weaversparadise:hand_warmers_cotton",
+    "weaversparadise:hand_warmers_silk",
+    "weaversparadise:hand_warmers_wool"
+  ]
+}
