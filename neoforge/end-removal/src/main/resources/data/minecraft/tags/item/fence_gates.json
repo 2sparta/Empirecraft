@@ -1,0 +1,240 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:acacia_fence_gate",
+    "minecraft:birch_fence_gate",
+    "minecraft:dark_oak_fence_gate",
+    "minecraft:jungle_fence_gate",
+    "minecraft:oak_fence_gate",
+    "minecraft:spruce_fence_gate",
+    "minecraft:crimson_fence_gate",
+    "minecraft:warped_fence_gate",
+    "minecraft:mangrove_fence_gate",
+    "minecraft:bamboo_fence_gate",
+    "minecraft:cherry_fence_gate",
+    {
+      "id": "ecologics:coconut_fence_gate",
+      "required": false
+    },
+    {
+      "id": "ecologics:walnut_fence_gate",
+      "required": false
+    },
+    {
+      "id": "ecologics:azalea_fence_gate",
+      "required": false
+    },
+    {
+      "id": "ecologics:flowering_azalea_fence_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:oak_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:oak_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:spruce_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:spruce_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:birch_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:birch_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:jungle_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:jungle_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:acacia_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:acacia_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:dark_oak_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:dark_oak_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:crimson_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:crimson_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:warped_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:warped_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mangrove_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mangrove_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:cherry_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:cherry_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_pyramid_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:stone_brick_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:andesite_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:diorite_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:granite_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:sandstone_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:red_sandstone_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:blackstone_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:blackstone_brick_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:nether_brick_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:quartz_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:deepslate_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:deepslate_brick_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mud_brick_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:prismarine_railing_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:majestic_metal_fence_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:curved_metal_fence_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mesh_metal_fence_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:panelled_metal_fence_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bastion_metal_fence_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:oak_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:spruce_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:birch_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:jungle_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:acacia_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:dark_oak_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:crimson_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:warped_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mangrove_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:cherry_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_curved_gate",
+      "required": false
+    }
+  ]
+}

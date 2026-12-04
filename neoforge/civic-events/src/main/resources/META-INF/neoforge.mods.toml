@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_civic"
+version="1.1.0"
+displayName="Empirecraft Civic Fishing"
+description='''Feeds city fishing tournament results into the server bridge plugin.'''
+[[mixins]]
+config="empirecraft-civic.mixins.json"
+[[dependencies.empirecraft_civic]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.empirecraft_civic]]
+modId="starcatcher"
+type="required"
+versionRange="[4.4,)"
+ordering="AFTER"
+side="BOTH"

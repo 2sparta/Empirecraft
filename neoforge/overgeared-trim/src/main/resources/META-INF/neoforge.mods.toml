@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_overgeared_trim"
+version="1.1.0"
+displayName="Empirecraft Overgeared Trim"
+description='''Drops Overgeared recipes that reference content removed by Empirecraft.'''
+[[mixins]]
+config="overgeared-empirecraft.mixins.json"
+[[dependencies.empirecraft_overgeared_trim]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.empirecraft_overgeared_trim]]
+modId="overgeared"
+type="required"
+versionRange="[1.21,)"
+ordering="AFTER"
+side="BOTH"
