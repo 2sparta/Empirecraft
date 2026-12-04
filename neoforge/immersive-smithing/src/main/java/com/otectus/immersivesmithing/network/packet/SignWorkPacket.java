@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.network.packet;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.quality.SigningService;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -29,7 +30,7 @@ public record SignWorkPacket(int slot, net.minecraft.world.item.ItemStack expect
 
     public void encode(FriendlyByteBuf buf) {
         buf.writeVarInt(slot);
-        buf.writeItem(expected);
+        Buf.writeItem(buf, expected);
         buf.writeUtf(title, WIRE_LIMIT);
         buf.writeVarInt(Math.min(inscription.size(), 8));
         for (int i = 0; i < Math.min(inscription.size(), 8); i++) buf.writeUtf(inscription.get(i), WIRE_LIMIT);
@@ -37,7 +38,7 @@ public record SignWorkPacket(int slot, net.minecraft.world.item.ItemStack expect
 
     public static SignWorkPacket decode(FriendlyByteBuf buf) {
         int slot = buf.readVarInt();
-        net.minecraft.world.item.ItemStack expected = buf.readItem();
+        net.minecraft.world.item.ItemStack expected = Buf.readItem(buf);
         String title = buf.readUtf(WIRE_LIMIT);
         int n = Math.min(buf.readVarInt(), 8);
         List<String> lines = new ArrayList<>(n);

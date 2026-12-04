@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.mixin;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.compat.epicknights.ArtilleryThrow;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
@@ -19,8 +20,8 @@ public abstract class ArtilleryThrownEntityMixin implements IEntityAdditionalSpa
         ItemStack stored = ArtilleryThrow.stored((Entity)(Object)this);
         if (!stored.isEmpty()) ci.setReturnValue(stored);
     }
-    @Override public void writeSpawnData(FriendlyByteBuf buffer) { buffer.writeItem(ArtilleryThrow.stored((Entity)(Object)this)); }
+    @Override public void writeSpawnData(FriendlyByteBuf buffer) { Buf.writeItem(buffer, ArtilleryThrow.stored((Entity)(Object)this)); }
     @Override public void readSpawnData(FriendlyByteBuf buffer) {
-        ((Entity)(Object)this).getPersistentData().put(ArtilleryThrow.STACK, buffer.readItem().save(new net.minecraft.nbt.CompoundTag()));
+        ((Entity)(Object)this).getPersistentData().put(ArtilleryThrow.STACK, Buf.readItem(buffer).save(new net.minecraft.nbt.CompoundTag()));
     }
 }

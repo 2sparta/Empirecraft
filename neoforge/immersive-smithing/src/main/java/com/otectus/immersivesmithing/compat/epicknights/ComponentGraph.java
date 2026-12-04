@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.compat.epicknights;
 
+import com.otectus.immersivesmithing.recipe.SmithingData;
 import com.otectus.immersivesmithing.material.MaterialRegistry;
 import com.otectus.immersivesmithing.recipe.SourceRecipes;
 import net.minecraft.core.RegistryAccess;
@@ -73,7 +74,7 @@ public final class ComponentGraph {
     public ComponentGraph(Collection<Recipe<?>> recipes, RegistryAccess access, MaterialRegistry materials) {
         this.access = access;
         this.materials = materials;
-        recipes.stream().sorted(Comparator.comparing(r -> r.getId().toString())).forEach(recipe -> {
+        recipes.stream().sorted(Comparator.comparing(r -> SmithingData.idOf(r).toString())).forEach(recipe -> {
             try {
                 ItemStack result = recipe.getResultItem(access);
                 if (!result.isEmpty() && isComponent(result.getItem())) sources.computeIfAbsent(result.getItem(), k -> new ArrayList<>()).add(recipe);
@@ -101,15 +102,15 @@ public final class ComponentGraph {
             if (recipes.isEmpty()) return failed(item, "no active component recipe");
             Value value = null;
             for (Recipe<?> recipe : recipes) {
-                if (SourceRecipes.kind(recipe) != SourceRecipes.Kind.PLAIN_CRAFTING) return failed(item, "nonstandard component serializer: " + recipe.getId());
+                if (SourceRecipes.kind(recipe) != SourceRecipes.Kind.PLAIN_CRAFTING) return failed(item, "nonstandard component serializer: " + SmithingData.idOf(recipe));
                 ItemStack output = recipe.getResultItem(access);
                 if (output.getCount() <= 0 || output.getCount() > output.getMaxStackSize() || output.hasTag()) {
-                    return failed(item, "invalid count or stateful component output: " + recipe.getId());
+                    return failed(item, "invalid count or stateful component output: " + SmithingData.idOf(recipe));
                 }
                 Value next = construction(recipe.getIngredients()).orElse(null);
-                if (next == null) return failed(item, "ambiguous or unknown component ingredients: " + recipe.getId());
+                if (next == null) return failed(item, "ambiguous or unknown component ingredients: " + SmithingData.idOf(recipe));
                 next = next.divide(output.getCount());
-                if (value != null && !value.signature().equals(next.signature())) return failed(item, "component routes disagree: " + recipe.getId());
+                if (value != null && !value.signature().equals(next.signature())) return failed(item, "component routes disagree: " + SmithingData.idOf(recipe));
                 value = next;
             }
             result = Optional.ofNullable(value);

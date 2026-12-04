@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.quality;
 
+import com.otectus.immersivesmithing.util.StackData;
 import net.neoforged.fml.common.EventBusSubscriber;
 import com.google.common.collect.Multimap;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
@@ -132,7 +133,7 @@ public final class QualityHooks {
      */
     public static int adjustDamage(ItemStack stack, int amount) {
         if (amount <= 0) return amount;
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = StackData.tag(stack);
         if (tag == null || !tag.contains(QualityData.ROOT)) return amount;
         Optional<QualityData> data = QualityData.get(stack);
         if (data.isEmpty() || ImmersiveSmithingAPI.isExcluded(stack) || com.otectus.immersivesmithing.compat.epicknights.ExternalWorkflow.owns(stack)) return amount;

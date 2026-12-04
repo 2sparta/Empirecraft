@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.network.packet;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -69,7 +70,7 @@ public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component famil
     public void encode(FriendlyByteBuf buf) {
         buf.writeVarInt(sessionId);
         buf.writeBlockPos(pos);
-        buf.writeComponent(familyName);
+        Buf.writeComponent(buf, familyName);
         buf.writeVarInt(moltenUnits);
         buf.writeBoolean(plan != null);
         if (plan != null) buf.writeResourceLocation(plan);
@@ -80,7 +81,7 @@ public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component famil
     public static OpenForgeScreenPacket decode(FriendlyByteBuf buf) {
         int id = buf.readVarInt();
         BlockPos pos = buf.readBlockPos();
-        Component name = buf.readComponent();
+        Component name = Buf.readComponent(buf);
         int molten = buf.readVarInt();
         ResourceLocation plan = buf.readBoolean() ? buf.readResourceLocation() : null;
         List<Entry> entries = readEntries(buf);

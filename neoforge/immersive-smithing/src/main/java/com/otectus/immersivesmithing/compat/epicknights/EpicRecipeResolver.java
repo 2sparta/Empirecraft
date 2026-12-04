@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.compat.epicknights;
 
+import com.otectus.immersivesmithing.recipe.SmithingData;
 import com.otectus.immersivesmithing.compat.Integrations;
 import com.otectus.immersivesmithing.material.MaterialRegistry;
 import com.otectus.immersivesmithing.minigame.EquipmentClassifier;
@@ -51,7 +52,7 @@ public final class EpicRecipeResolver {
                 if (!result.isEmpty()) byResult.computeIfAbsent(result.getItem(), key -> new ArrayList<>()).add(source);
             } catch (RuntimeException ignored) { /* Preserve invalid upstream recipes; they establish no replacement. */ }
         }
-        byResult.values().forEach(list -> list.sort(Comparator.comparing(r -> r.getId().toString())));
+        byResult.values().forEach(list -> list.sort(Comparator.comparing(r -> SmithingData.idOf(r).toString())));
         AutoRecipeDetector.UpgradeContext upgrades = new AutoRecipeDetector.UpgradeContext(sources, access, materials, smithable);
         for (SmithingRecipe template : templates) {
             if (!template.resolvesEpicSource()) continue;
@@ -66,9 +67,9 @@ public final class EpicRecipeResolver {
             List<Recipe<?>> nativeRecipes = byResult.getOrDefault(template.resultItem(), List.of());
             if (nativeRecipes.isEmpty()) report.invalidRecipe(template, "none of the native recipes it follows is loaded", null);
             for (Recipe<?> source : nativeRecipes) {
-                if (claimed.contains(source.getId())) continue;
-                if (SourceRecipePolicies.preserves(source.getId())) {
-                    keep(source, template, SourceRecipePolicies.reason(source.getId()));
+                if (claimed.contains(SmithingData.idOf(source))) continue;
+                if (SourceRecipePolicies.preserves(SmithingData.idOf(source))) {
+                    keep(source, template, SourceRecipePolicies.reason(SmithingData.idOf(source)));
                     continue;
                 }
                 try {
@@ -100,7 +101,7 @@ public final class EpicRecipeResolver {
                     }
                     if (resolved != null) {
                         out.add(resolved);
-                        claimed.add(source.getId());
+                        claimed.add(SmithingData.idOf(source));
                     }
                 } catch (RuntimeException failure) {
                     keep(source, template, "source analysis refused: " + failure.getMessage());
@@ -155,7 +156,7 @@ public final class EpicRecipeResolver {
         }
         SmithingRecipe recipe = recipe(template, source, added.ceil(), auxiliary, result);
         plans.put(recipe.getId(), new Plan(recipe, added, base));
-        report.note("Epic source " + source.getId() + ": " + (base == null ? "FORGE_BASE" : "FORGE_UPGRADE")
+        report.note("Epic source " + SmithingData.idOf(source) + ": " + (base == null ? "FORGE_BASE" : "FORGE_UPGRADE")
                 + ", added " + added + " " + template.family() + ", charge " + added.ceil()
                 + (base == null ? "" : ", consumed base " + base.toJson()));
         return recipe;
@@ -173,14 +174,14 @@ public final class EpicRecipeResolver {
 
     private SmithingRecipe recipe(SmithingRecipe template, Recipe<?> source, int units, List<AuxiliaryIngredient> auxiliary, ItemStack result) {
         ResourceLocation id = new ResourceLocation(template.getId().getNamespace(), template.getId().getPath()
-                + "/from/" + source.getId().getNamespace() + "/" + source.getId().getPath());
+                + "/from/" + SmithingData.idOf(source).getNamespace() + "/" + SmithingData.idOf(source).getPath());
         return new SmithingRecipe(id, template.family(), units, auxiliary, result.copy(), template.forgePattern(),
-                template.explicitAnvilPattern(), false, source.getId()).sources(List.of(source.getId()), List.of())
+                template.explicitAnvilPattern(), false, SmithingData.idOf(source)).sources(List.of(SmithingData.idOf(source)), List.of())
                 .keepBaseData(true).policyTemplate(template.getId()).processProfile(template.processProfile());
     }
 
     private void keep(Recipe<?> source, SmithingRecipe template, String reason) {
-        report.retained(source.getId(), template.resultItem(), reason);
+        report.retained(SmithingData.idOf(source), template.resultItem(), reason);
         // An unproven cheaper native route must not inherit the cost of a more expensive forge route.
         // Only plain, single-output recipes have semantics we can value. Unknown/custom/batched routes
         // establish a zero bound; a pack may provide an explicit, reviewed recycling override.

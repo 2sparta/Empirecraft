@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.recipe;
 
+import com.otectus.immersivesmithing.recipe.SmithingData;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import com.otectus.immersivesmithing.compat.Integrations;
 import com.otectus.immersivesmithing.material.MaterialFamily;
@@ -157,7 +158,7 @@ public final class AutoRecipeDetector {
         for (Recipe<?> r : source) {
             if (r instanceof CraftingRecipe crafting && r.getType() == RecipeType.CRAFTING) recipes.add(crafting);
         }
-        recipes.sort(Comparator.comparing(r -> r.getId().toString()));
+        recipes.sort(Comparator.comparing(r -> SmithingData.idOf(r).toString()));
         for (CraftingRecipe recipe : recipes) {
             try {
                 if (recipe.isSpecial()) continue;
@@ -166,13 +167,13 @@ public final class AutoRecipeDetector {
                 SourceRecipes.Kind kind = SourceRecipes.kind(recipe);
                 if (!kind.isAdaptable()) {
                     if (EquipmentClassifier.isCandidate(result)) {
-                        report.retained(recipe.getId(), result.getItem(), "custom recipe type " + SourceRecipes.describe(recipe) + " is never converted");
+                        report.retained(SmithingData.idOf(recipe), result.getItem(), "custom recipe type " + SourceRecipes.describe(recipe) + " is never converted");
                     }
                     continue;
                 }
-                out.put(recipe.getId(), analyze(recipe.getId(), recipe.getIngredients(), result, materials).withKind(kind));
+                out.put(SmithingData.idOf(recipe), analyze(SmithingData.idOf(recipe), recipe.getIngredients(), result, materials).withKind(kind));
             } catch (RuntimeException e) {
-                ImmersiveSmithing.LOGGER.debug("Could not analyse recipe {}: {}", recipe.getId(), e.toString());
+                ImmersiveSmithing.LOGGER.debug("Could not analyse recipe {}: {}", SmithingData.idOf(recipe), e.toString());
             }
         }
         return out;
@@ -434,7 +435,7 @@ public final class AutoRecipeDetector {
             for (Recipe<?> r : source) {
                 if (r instanceof CraftingRecipe c && r.getType() == RecipeType.CRAFTING) crafting.add(c);
             }
-            crafting.sort(Comparator.comparing(r -> r.getId().toString()));
+            crafting.sort(Comparator.comparing(r -> SmithingData.idOf(r).toString()));
             for (CraftingRecipe r : crafting) {
                 try {
                     if (r.isSpecial() || !SourceRecipes.kind(r).isCrafting()) continue;
@@ -469,13 +470,13 @@ public final class AutoRecipeDetector {
             try {
                 ItemStack result = t.getResultItem(context.access);
                 if (!result.isEmpty() && EquipmentClassifier.isCandidate(result)) {
-                    report.retained(t.getId(), result.getItem(), "custom smithing recipe " + SourceRecipes.describe(t) + " is never converted");
+                    report.retained(SmithingData.idOf(t), result.getItem(), "custom smithing recipe " + SourceRecipes.describe(t) + " is never converted");
                 }
             } catch (RuntimeException ignored) {
                 // a broken third-party recipe is not reported
             }
         }
-        upgrades.sort(Comparator.comparing(r -> r.getId().toString()));
+        upgrades.sort(Comparator.comparing(r -> SmithingData.idOf(r).toString()));
         Map<Item, SmithingRecipe> generated = new LinkedHashMap<>();
         Set<Item> notConsidered = new HashSet<>();
         for (SmithingTransformRecipe upgrade : upgrades) {
@@ -491,41 +492,41 @@ public final class AutoRecipeDetector {
             if (notCandidate != null) {
                 if (!notCandidate.equals(EquipmentClassifier.NOT_EQUIPMENT) && !additionFamilies(upgrade, context.materials).isEmpty()
                         && notConsidered.add(item)) {
-                    report.notConsidered(item, upgrade.getId(), notCandidate, EquipmentClassifier.candidacySelector(result));
+                    report.notConsidered(item, SmithingData.idOf(upgrade), notCandidate, EquipmentClassifier.candidacySelector(result));
                 }
                 continue;
             }
             if (context.smithable.containsKey(item)) {
-                skippedSilently(report, item, upgrade.getId(), context.smithable.get(item).getId(), "a forge recipe already makes this item");
+                skippedSilently(report, item, SmithingData.idOf(upgrade), context.smithable.get(item).getId(), "a forge recipe already makes this item");
                 continue;
             }
             if (generated.containsKey(item)) {
-                skippedSilently(report, item, upgrade.getId(), generated.get(item).getId(), "another upgrade already makes it");
+                skippedSilently(report, item, SmithingData.idOf(upgrade), generated.get(item).getId(), "another upgrade already makes it");
                 continue;
             }
-            if (scope.skipsRecipe(upgrade.getId())) {
-                report.skippedEquipment(item, upgrade.getId(), "recipe blacklisted by config", scope.recipeSelector(upgrade.getId()));
+            if (scope.skipsRecipe(SmithingData.idOf(upgrade))) {
+                report.skippedEquipment(item, SmithingData.idOf(upgrade), "recipe blacklisted by config", scope.recipeSelector(SmithingData.idOf(upgrade)));
                 continue;
             }
             if (scope.skipsItem(item)) {
-                report.skippedEquipment(item, upgrade.getId(), scope.skipReason(item), scope.itemSelector(item));
+                report.skippedEquipment(item, SmithingData.idOf(upgrade), scope.skipReason(item), scope.itemSelector(item));
                 continue;
             }
             if (scope.isCurated(item)) {
-                skippedSilently(report, item, upgrade.getId(), null, "curated integration: forged only from its bundled recipes");
+                skippedSilently(report, item, SmithingData.idOf(upgrade), null, "curated integration: forged only from its bundled recipes");
                 continue;
             }
             String[] withheld = scope.withholds(item);
             try {
                 if (withheld != null) {
-                    report.skippedEquipment(item, upgrade.getId(), withheld[0], withheld[1]);
+                    report.skippedEquipment(item, SmithingData.idOf(upgrade), withheld[0], withheld[1]);
                     upgradeRecipe(upgrade, result, context, new CompatibilityReport()).ifPresent(r -> context.recyclingOnly.putIfAbsent(item, r));
                     continue;
                 }
                 upgradeRecipe(upgrade, result, context, report).ifPresent(r -> {
                     String blacklisted = scope.blacklisted(r.getId());
                     if (blacklisted != null) {
-                        report.skippedEquipment(item, upgrade.getId(), "smithing recipe " + r.getId() + " is switched off by config", blacklisted);
+                        report.skippedEquipment(item, SmithingData.idOf(upgrade), "smithing recipe " + r.getId() + " is switched off by config", blacklisted);
                         context.recyclingOnly.putIfAbsent(item, r);
                         return;
                     }
@@ -533,7 +534,7 @@ public final class AutoRecipeDetector {
                     report.autoRecipe(r);
                 });
             } catch (RuntimeException e) {
-                report.skippedEquipment(item, upgrade.getId(), "upgrade analysis failed: " + e);
+                report.skippedEquipment(item, SmithingData.idOf(upgrade), "upgrade analysis failed: " + e);
             }
         }
         return new ArrayList<>(generated.values());
@@ -555,11 +556,11 @@ public final class AutoRecipeDetector {
         }
         if (families.isEmpty()) {
             // Not a metal upgrade (a gem or a component as the addition): the smithing table keeps it.
-            report.skippedEquipment(item, upgrade.getId(), "upgrade addition is no known metal family");
+            report.skippedEquipment(item, SmithingData.idOf(upgrade), "upgrade addition is no known metal family");
             return java.util.Optional.empty();
         }
         if (families.size() != 1 || units.size() != 1) {
-            report.skippedEquipment(item, upgrade.getId(), "upgrade addition is not a single metal family");
+            report.skippedEquipment(item, SmithingData.idOf(upgrade), "upgrade addition is not a single metal family");
             return java.util.Optional.empty();
         }
         ResourceLocation family = families.iterator().next();
@@ -570,7 +571,7 @@ public final class AutoRecipeDetector {
             if (upgrade.isBaseIngredient(candidate)) bases.add(candidate);
         }
         if (bases.isEmpty()) {
-            report.skippedEquipment(item, upgrade.getId(), "upgrade has no base item");
+            report.skippedEquipment(item, SmithingData.idOf(upgrade), "upgrade has no base item");
             return java.util.Optional.empty();
         }
         ItemStack base = bases.get(0);
@@ -603,7 +604,7 @@ public final class AutoRecipeDetector {
         ResourceLocation id = ImmersiveSmithing.id("auto/" + itemId.getNamespace() + "/" + itemId.getPath());
         // A smithing-table upgrade hands the base piece's data to the result; a reworked base does the same here.
         return java.util.Optional.of(new SmithingRecipe(id, family, metalUnits, auxiliary, result.copy(), ForgePattern.STANDARD, null, true,
-                upgrade.getId()).keepBaseData(true));
+                SmithingData.idOf(upgrade)).keepBaseData(true));
     }
 
     public static UpgradePolicy policy(MaterialRegistry materials, ResourceLocation family) {

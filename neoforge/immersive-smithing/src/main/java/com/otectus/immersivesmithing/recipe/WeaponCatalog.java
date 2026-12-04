@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.recipe;
 
+import com.otectus.immersivesmithing.recipe.SmithingData;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -77,7 +78,7 @@ public final class WeaponCatalog {
                 if (!result.isEmpty()) sources.computeIfAbsent(result.getItem(), key -> new ArrayList<>()).add(recipe);
             } catch (RuntimeException ignored) { /* Invalid native results are not an acquisition proof. */ }
         }
-        sources.values().forEach(list -> list.sort(Comparator.comparing(r -> r.getId().toString())));
+        sources.values().forEach(list -> list.sort(Comparator.comparing(r -> SmithingData.idOf(r).toString())));
         for (Item item : registered) {
             ItemStack stack = new ItemStack(item);
             items.add(entry(stack, data, access, sources.getOrDefault(item, List.of())));
@@ -130,7 +131,7 @@ public final class WeaponCatalog {
         JsonArray natives = new JsonArray();
         for (Recipe<?> r : sources) {
             JsonObject n = new JsonObject();
-            n.addProperty("recipe", r.getId().toString());
+            n.addProperty("recipe", SmithingData.idOf(r).toString());
             ResourceLocation serializer = SourceRecipes.serializerId(r);
             n.addProperty("type", serializer != null ? serializer.toString() : "?");
             JsonArray ingredients = new JsonArray();
@@ -139,8 +140,8 @@ public final class WeaponCatalog {
             n.addProperty("result_count", r.getResultItem(access).getCount());
             n.addProperty("result_nbt", r.getResultItem(access).save(new net.minecraft.nbt.CompoundTag()).toString());
             String state;
-            if (data.suppressedRecipes().containsKey(r.getId())) state = "disabled: replaced by the forge recipe";
-            else if (data.retainedRecipes().containsKey(r.getId())) state = "kept: " + data.retainedRecipes().get(r.getId());
+            if (data.suppressedRecipes().containsKey(SmithingData.idOf(r))) state = "disabled: replaced by the forge recipe";
+            else if (data.retainedRecipes().containsKey(SmithingData.idOf(r))) state = "kept: " + data.retainedRecipes().get(SmithingData.idOf(r));
             else state = "untouched";
             n.addProperty("state", state);
             natives.add(n);
@@ -195,24 +196,24 @@ public final class WeaponCatalog {
         }
         Optional<CoveragePolicies.Policy> policy = CoveragePolicies.policy(item);
         if (policy.isPresent()) return pair(policy.get().disposition(), policy.get().reason());
-        if (!sources.isEmpty() && sources.stream().allMatch(r -> data.retainedRecipes().containsKey(r.getId()))) {
+        if (!sources.isEmpty() && sources.stream().allMatch(r -> data.retainedRecipes().containsKey(SmithingData.idOf(r)))) {
             return pair(CoverageDisposition.NATIVE_TRANSFORMATION, sources.stream()
-                    .map(r -> r.getId() + ": " + data.retainedRecipes().get(r.getId())).collect(java.util.stream.Collectors.joining("; ")));
+                    .map(r -> SmithingData.idOf(r) + ": " + data.retainedRecipes().get(SmithingData.idOf(r))).collect(java.util.stream.Collectors.joining("; ")));
         }
         if (Integrations.forNamespace(namespace).map(Integrations.Integration::curated).orElse(false)) {
             return pair(CoverageDisposition.MISSING_SUPPORT, "no forge recipe and no reviewed decision for this version of the mod");
         }
         // Automatic detection: explain from the native recipes.
-        boolean kept = sources.stream().anyMatch(r -> data.retainedRecipes().containsKey(r.getId()));
-        boolean untouched = sources.stream().anyMatch(r -> !data.retainedRecipes().containsKey(r.getId())
-                && !data.suppressedRecipes().containsKey(r.getId()));
+        boolean kept = sources.stream().anyMatch(r -> data.retainedRecipes().containsKey(SmithingData.idOf(r)));
+        boolean untouched = sources.stream().anyMatch(r -> !data.retainedRecipes().containsKey(SmithingData.idOf(r))
+                && !data.suppressedRecipes().containsKey(SmithingData.idOf(r)));
         if (sources.isEmpty()) {
             return QualityEligibility.canCarryQuality(stack) ? pair(CoverageDisposition.PROTECTED_LOOT, "loot or unique: graded when found, never forged")
                     : pair(CoverageDisposition.NON_EQUIPMENT, "no recipe: obtained by other means");
         }
         if (kept) return pair(CoverageDisposition.NATIVE_TRANSFORMATION, "made by the mod's own recipe, kept: "
-                + sources.stream().filter(r -> data.retainedRecipes().containsKey(r.getId())).findFirst()
-                        .map(r -> data.retainedRecipes().get(r.getId())).orElse(""));
+                + sources.stream().filter(r -> data.retainedRecipes().containsKey(SmithingData.idOf(r))).findFirst()
+                        .map(r -> data.retainedRecipes().get(SmithingData.idOf(r))).orElse(""));
         if (untouched) return pair(CoverageDisposition.NATIVE_NONMETAL_RECIPE, "crafted as the mod ships it");
         return pair(CoverageDisposition.MISSING_SUPPORT, "its native recipes are disabled but nothing forges it");
     }

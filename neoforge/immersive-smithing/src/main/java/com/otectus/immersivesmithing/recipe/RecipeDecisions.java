@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.recipe;
 
+import com.otectus.immersivesmithing.recipe.SmithingData;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -71,7 +72,7 @@ public final class RecipeDecisions {
     void sources(Collection<Recipe<?>> recipes) {
         for (Recipe<?> r : recipes) {
             ResourceLocation serializer = SourceRecipes.serializerId(r);
-            types.put(r.getId(), serializer != null ? serializer.toString() : "?");
+            types.put(SmithingData.idOf(r), serializer != null ? serializer.toString() : "?");
         }
     }
 

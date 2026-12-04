@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.network.packet;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -24,12 +25,12 @@ public record StationNoticePacket(Component message, boolean failure)  implement
 
 
     public void encode(FriendlyByteBuf buf) {
-        buf.writeComponent(message);
+        Buf.writeComponent(buf, message);
         buf.writeBoolean(failure);
     }
 
     public static StationNoticePacket decode(FriendlyByteBuf buf) {
-        return new StationNoticePacket(buf.readComponent(), buf.readBoolean());
+        return new StationNoticePacket(Buf.readComponent(buf), buf.readBoolean());
     }
 
     public void handle(IPayloadContext ctx) {

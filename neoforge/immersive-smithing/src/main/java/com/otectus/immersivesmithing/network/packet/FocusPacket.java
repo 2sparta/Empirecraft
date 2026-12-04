@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.network.packet;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -26,11 +27,11 @@ public record FocusPacket(boolean open, BlockPos pos, int station, int nonce, Co
         buf.writeBlockPos(pos);
         buf.writeByte(station);
         buf.writeInt(nonce);
-        buf.writeComponent(reason);
+        Buf.writeComponent(buf, reason);
     }
 
     public static FocusPacket decode(FriendlyByteBuf buf) {
-        return new FocusPacket(buf.readBoolean(), buf.readBlockPos(), buf.readUnsignedByte(), buf.readInt(), buf.readComponent());
+        return new FocusPacket(buf.readBoolean(), buf.readBlockPos(), buf.readUnsignedByte(), buf.readInt(), Buf.readComponent(buf));
     }
 
     public void handle(IPayloadContext ctx) {

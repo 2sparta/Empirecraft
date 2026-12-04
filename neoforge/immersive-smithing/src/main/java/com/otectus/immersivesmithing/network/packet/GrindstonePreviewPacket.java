@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.network.packet;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.GrindstonePreviews;
 import com.otectus.immersivesmithing.quality.GrindstonePreview;
 import net.minecraft.network.FriendlyByteBuf;
@@ -23,14 +24,14 @@ public record GrindstonePreviewPacket(GrindstonePreview preview)  implements Cus
         buf.writeResourceLocation(preview.dimension());
         buf.writeBlockPos(preview.pos());
         // Match inventory synchronization, including other mods' share-tag/capability handling.
-        buf.writeItem(preview.piece());
+        Buf.writeItem(buf, preview.piece());
         buf.writeVarInt(preview.durabilityCost());
         buf.writeVarInt(preview.efficacyCost());
     }
 
     public static GrindstonePreviewPacket decode(FriendlyByteBuf buf) {
         return new GrindstonePreviewPacket(new GrindstonePreview(buf.readResourceLocation(), buf.readBlockPos(),
-                buf.readItem(), buf.readVarInt(), buf.readVarInt()));
+                Buf.readItem(buf), buf.readVarInt(), buf.readVarInt()));
     }
 
     public void handle(IPayloadContext ctx) {

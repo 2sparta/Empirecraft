@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.recipe;
 
+import com.otectus.immersivesmithing.recipe.SmithingData;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import com.otectus.immersivesmithing.api.ISmithingMaterialProvider;
 import com.otectus.immersivesmithing.api.ISmithingRecipeProvider;
@@ -167,16 +168,16 @@ public final class SmithingData {
         List<SmithingRecipe> explicit = new ArrayList<>();
         Set<ResourceLocation> loadedIds = new HashSet<>();
         for (Recipe<?> r : all) {
-            loadedIds.add(r.getId());
+            loadedIds.add(SmithingData.idOf(r));
             if (r instanceof SmithingRecipe s) explicit.add(s);
             // A built-in crafting recipe (the bokken) follows its integration's switch like the forge recipes do.
-            else if (Integrations.compatRecipeDisabled(r.getId()) != null) {
-                removed.add(r.getId());
-                String reason = Integrations.compatRecipeDisabled(r.getId());
-                report.invalidRecipe(r.getId(), reason);
+            else if (Integrations.compatRecipeDisabled(SmithingData.idOf(r)) != null) {
+                removed.add(SmithingData.idOf(r));
+                String reason = Integrations.compatRecipeDisabled(SmithingData.idOf(r));
+                report.invalidRecipe(SmithingData.idOf(r), reason);
                 ItemStack result = resultOf(r, access);
-                if (!result.isEmpty()) report.decision(result.getItem(), r.getId(), RecipeDecisions.Origin.EXPLICIT, RecipeDecisions.Outcome.INACTIVE,
-                        null, reason, Integrations.configKey(Integrations.compatModOf(r.getId())));
+                if (!result.isEmpty()) report.decision(result.getItem(), SmithingData.idOf(r), RecipeDecisions.Origin.EXPLICIT, RecipeDecisions.Outcome.INACTIVE,
+                        null, reason, Integrations.configKey(Integrations.compatModOf(SmithingData.idOf(r))));
             }
         }
         for (ISmithingRecipeProvider provider : ImmersiveSmithingAPI.recipeProviders()) {
@@ -294,8 +295,8 @@ public final class SmithingData {
             boolean smithingTable = ServerConfig.get(ServerConfig.SUPPRESS_SMITHING_TABLE_UPGRADES);
             for (Recipe<?> r : all) {
                 if (r instanceof SmithingRecipe) continue;
-                if (scope.skipsRecipe(r.getId())) {
-                    keptBySelector(report, r, access, "recipe blacklisted by config: never disabled", scope.recipeSelector(r.getId()));
+                if (scope.skipsRecipe(SmithingData.idOf(r))) {
+                    keptBySelector(report, r, access, "recipe blacklisted by config: never disabled", scope.recipeSelector(SmithingData.idOf(r)));
                     continue;
                 }
                 ItemStack result;
@@ -308,7 +309,7 @@ public final class SmithingData {
                 List<SmithingRecipe> forge = forgeByResult.get(result.getItem());
                 if (forge == null) {
                     // Diamond, wooden, leather and other work no forge recipe makes: left exactly as it is.
-                    if (isNativeEquipmentRecipe(r, result) && !report.isRetained(r.getId())) report.untouched(r.getId(), result.getItem());
+                    if (isNativeEquipmentRecipe(r, result) && !report.isRetained(SmithingData.idOf(r))) report.untouched(SmithingData.idOf(r), result.getItem());
                     continue;
                 }
                 if (scope.skipsItem(result.getItem())) {
@@ -320,7 +321,7 @@ public final class SmithingData {
                 if (named != null) {
                     if (r.getType() != RecipeType.CRAFTING && r.getType() != RecipeType.SMITHING) continue;
                     SourceRecipes.Kind kind = SourceRecipes.kind(r);
-                    if (!named.contains(r.getId())) {
+                    if (!named.contains(SmithingData.idOf(r))) {
                         kept = "not one of the native recipes the built-in forge recipe replaces (kept by design)";
                     } else if (r.getType() == RecipeType.CRAFTING && !kind.isCrafting()) {
                         kept = "custom recipe type " + SourceRecipes.describe(r) + " is never disabled";
@@ -330,18 +331,18 @@ public final class SmithingData {
                         kept = "smithing-table upgrades are kept by the config";
                     }
                     if (kept != null) {
-                        report.retained(r.getId(), result.getItem(), kept,
+                        report.retained(SmithingData.idOf(r), result.getItem(), kept,
                                 kept.startsWith("smithing-table upgrades") ? "recipes.suppressSmithingTableUpgrades = false" : null);
                     } else {
-                        suppressed.put(r.getId(), result.getItem());
-                        report.suppressed(r.getId(), result.getItem(), forge.stream().filter(f -> f.replaces().contains(r.getId()) || r.getId().equals(f.sourceRecipe()))
+                        suppressed.put(SmithingData.idOf(r), result.getItem());
+                        report.suppressed(SmithingData.idOf(r), result.getItem(), forge.stream().filter(f -> f.replaces().contains(SmithingData.idOf(r)) || SmithingData.idOf(r).equals(f.sourceRecipe()))
                                 .map(SmithingRecipe::getId).findFirst().orElse(null));
                     }
                     continue;
                 }
                 // An unlinked explicit recipe is an additional route, never permission to remove another one.
                 if (isNativeEquipmentRecipe(r, result)) {
-                    report.retained(r.getId(), result.getItem(), "no validated forge recipe names this exact source ID");
+                    report.retained(SmithingData.idOf(r), result.getItem(), "no validated forge recipe names this exact source ID");
                 }
             }
         } else {
@@ -352,7 +353,7 @@ public final class SmithingData {
                 if (r instanceof SmithingRecipe) continue;
                 ItemStack result = resultOf(r, access);
                 if (result.isEmpty() || !forgeByResult.containsKey(result.getItem()) || !isNativeEquipmentRecipe(r, result)) continue;
-                report.decision(result.getItem(), r.getId(), RecipeDecisions.Origin.NATIVE, RecipeDecisions.Outcome.KEPT, null,
+                report.decision(result.getItem(), SmithingData.idOf(r), RecipeDecisions.Origin.NATIVE, RecipeDecisions.Outcome.KEPT, null,
                         "native recipes are kept by the config", selector);
             }
         }
@@ -377,7 +378,7 @@ public final class SmithingData {
         // Stage the authoritative manager contents, including providers. Publish only after every index is built.
         Map<ResourceLocation, Recipe<?>> next = new LinkedHashMap<>();
         for (Recipe<?> r : all) {
-            if (!(r instanceof SmithingRecipe) && !removed.contains(r.getId()) && !suppressed.containsKey(r.getId())) next.put(r.getId(), r);
+            if (!(r instanceof SmithingRecipe) && !removed.contains(SmithingData.idOf(r)) && !suppressed.containsKey(SmithingData.idOf(r))) next.put(SmithingData.idOf(r), r);
         }
         active.forEach(r -> next.put(r.getId(), r));
 
@@ -445,8 +446,24 @@ public final class SmithingData {
      * The recipes to build from: the manager's own list after a datapack load, or the snapshot of that list when the
      * manager still holds what the previous rebuild wrote into it. Generated recipes are never part of the source.
      */
+    /** 1.21.1 keeps recipe ids in RecipeHolder, not in Recipe; this map pairs each value with its id. */
+    private static final java.util.Map<Recipe<?>, ResourceLocation> RECIPE_IDS =
+            java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<>());
+
+    /** The id a recipe was loaded under, or the smithing recipe's own id. */
+    public static ResourceLocation idOf(Recipe<?> recipe) {
+        if (recipe instanceof SmithingRecipe smithing) return smithing.getId();
+        ResourceLocation id = RECIPE_IDS.get(recipe);
+        return id != null ? id : ResourceLocation.fromNamespaceAndPath(ImmersiveSmithing.MOD_ID, "unknown_recipe");
+    }
+
     private static List<Recipe<?>> sourceRecipes(RecipeManager manager) {
-        Collection<Recipe<?>> currentRecipes = manager.getRecipes();
+        Collection<net.minecraft.world.item.crafting.RecipeHolder<?>> holders = manager.getRecipes();
+        for (net.minecraft.world.item.crafting.RecipeHolder<?> holder : holders) {
+            RECIPE_IDS.put(holder.value(), holder.id());
+        }
+        Collection<Recipe<?>> currentRecipes = new ArrayList<>(holders.size());
+        holders.forEach(holder -> currentRecipes.add(holder.value()));
         boolean ownOutput = !lastWritten.isEmpty() && currentRecipes.size() == lastWritten.size();
         if (ownOutput) {
             for (Recipe<?> r : currentRecipes) {
@@ -476,7 +493,7 @@ public final class SmithingData {
     private static void keptBySelector(CompatibilityReport report, Recipe<?> r, RegistryAccess access, String reason, String selector) {
         ItemStack result = resultOf(r, access);
         if (result.isEmpty() || !isNativeEquipmentRecipe(r, result)) return;
-        report.decision(result.getItem(), r.getId(), RecipeDecisions.Origin.NATIVE, RecipeDecisions.Outcome.KEPT, null, reason, selector);
+        report.decision(result.getItem(), SmithingData.idOf(r), RecipeDecisions.Origin.NATIVE, RecipeDecisions.Outcome.KEPT, null, reason, selector);
     }
 
     private static ItemStack resultOf(Recipe<?> r, RegistryAccess access) {
@@ -505,7 +522,7 @@ public final class SmithingData {
         for (Recipe<?> r : all) {
             if (r instanceof SmithingTransformRecipe t && SourceRecipes.kind(r) == SourceRecipes.Kind.SMITHING_UPGRADE) upgrades.add(t);
         }
-        upgrades.sort(Comparator.comparing(r -> r.getId().toString()));
+        upgrades.sort(Comparator.comparing(r -> SmithingData.idOf(r).toString()));
         List<ItemStack> unstackables = null;
         for (SmithingTransformRecipe t : upgrades) {
             ItemStack result;

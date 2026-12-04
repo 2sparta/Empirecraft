@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.network.packet;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -22,11 +23,11 @@ public record CloseSessionPacket(int sessionId, Component reason)  implements Cu
 
     public void encode(FriendlyByteBuf buf) {
         buf.writeVarInt(sessionId);
-        buf.writeComponent(reason);
+        Buf.writeComponent(buf, reason);
     }
 
     public static CloseSessionPacket decode(FriendlyByteBuf buf) {
-        return new CloseSessionPacket(buf.readVarInt(), buf.readComponent());
+        return new CloseSessionPacket(buf.readVarInt(), Buf.readComponent(buf));
     }
 
     public void handle(IPayloadContext ctx) {

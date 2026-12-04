@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.network.packet;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -25,11 +26,11 @@ public record OpenMakersMarkPacket(int slot, ItemStack piece)  implements Custom
 
     public void encode(FriendlyByteBuf buf) {
         buf.writeVarInt(slot);
-        buf.writeItem(piece);
+        Buf.writeItem(buf, piece);
     }
 
     public static OpenMakersMarkPacket decode(FriendlyByteBuf buf) {
-        return new OpenMakersMarkPacket(buf.readVarInt(), buf.readItem());
+        return new OpenMakersMarkPacket(buf.readVarInt(), Buf.readItem(buf));
     }
 
     public void handle(IPayloadContext ctx) {

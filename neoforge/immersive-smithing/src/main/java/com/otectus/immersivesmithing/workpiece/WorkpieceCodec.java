@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.workpiece;
 
+import com.otectus.immersivesmithing.util.StackData;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import com.otectus.immersivesmithing.minigame.EquipmentClassifier;
 import com.otectus.immersivesmithing.work.ProcessState;
@@ -114,7 +115,7 @@ public final class WorkpieceCodec {
     /** The raw payload carried by tongs or a Hot Workpiece item, readable or not. */
     @Nullable
     public static CompoundTag rawHeld(ItemStack holder) {
-        CompoundTag tag = holder.getTag();
+        CompoundTag tag = StackData.tag(holder);
         if (tag == null || !tag.contains(ROOT, Tag.TAG_COMPOUND)) return null;
         CompoundTag root = tag.getCompound(ROOT);
         return root.contains(HELD, Tag.TAG_COMPOUND) ? root.getCompound(HELD) : null;
@@ -138,20 +139,20 @@ public final class WorkpieceCodec {
     }
 
     public static void setHeld(ItemStack holder, WorkpieceData data) {
-        holder.getOrCreateTagElement(ROOT).put(HELD, save(data));
+        StackData.update(holder, ROOT, r -> r.put(HELD, save(data)));
     }
 
     /** Puts an undecodable payload back exactly as it was. */
     public static void setRawHeld(ItemStack holder, CompoundTag raw) {
-        holder.getOrCreateTagElement(ROOT).put(HELD, raw.copy());
+        StackData.update(holder, ROOT, r -> r.put(HELD, raw.copy()));
     }
 
     public static void clearHeld(ItemStack holder) {
-        CompoundTag tag = holder.getTag();
+        CompoundTag tag = StackData.tag(holder);
         if (tag == null || !tag.contains(ROOT, Tag.TAG_COMPOUND)) return;
         CompoundTag root = tag.getCompound(ROOT);
         root.remove(HELD);
-        if (root.isEmpty()) holder.removeTagKey(ROOT);
+        if (root.isEmpty()) StackData.remove(holder, ROOT);
     }
 
     private WorkpieceCodec() {}

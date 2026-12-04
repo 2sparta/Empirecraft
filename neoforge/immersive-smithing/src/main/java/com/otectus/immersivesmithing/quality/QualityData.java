@@ -1,9 +1,9 @@
 package com.otectus.immersivesmithing.quality;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import com.otectus.immersivesmithing.util.StackData;
 
 import java.util.Optional;
 
@@ -46,29 +46,29 @@ public record QualityData(int forgeScore, int anvilScore, boolean faulty) {
     }
 
     public static boolean has(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        return tag != null && tag.contains(ROOT, Tag.TAG_COMPOUND) && tag.getCompound(ROOT).getBoolean("Forged");
+        return StackData.has(stack, ROOT) && StackData.root(stack, ROOT).getBoolean("Forged");
     }
 
     public static Optional<QualityData> get(ItemStack stack) {
         if (!has(stack)) return Optional.empty();
-        CompoundTag root = stack.getTag().getCompound(ROOT);
+        CompoundTag root = StackData.root(stack, ROOT);
         return Optional.of(new QualityData(root.getInt("ForgeScore"), root.getInt("AnvilScore"), root.getBoolean("Faulty")));
     }
 
     /** Writes this quality onto the stack, keeping any durability carry already accumulated. */
     public void apply(ItemStack stack) {
-        CompoundTag root = stack.getOrCreateTagElement(ROOT);
-        root.putInt("Version", VERSION);
-        root.putBoolean("Forged", true);
-        root.putInt("ForgeScore", forgeScore);
-        root.putInt("AnvilScore", anvilScore);
-        root.putBoolean("Faulty", faulty);
-        root.putString("Quality", quality().id());
+        StackData.update(stack, ROOT, root -> {
+            root.putInt("Version", VERSION);
+            root.putBoolean("Forged", true);
+            root.putInt("ForgeScore", forgeScore);
+            root.putInt("AnvilScore", anvilScore);
+            root.putBoolean("Faulty", faulty);
+            root.putString("Quality", quality().id());
+        });
     }
 
     /** Removes quality (used when equipment is melted down). */
     public static void clear(ItemStack stack) {
-        stack.removeTagKey(ROOT);
+        StackData.remove(stack, ROOT);
     }
 }

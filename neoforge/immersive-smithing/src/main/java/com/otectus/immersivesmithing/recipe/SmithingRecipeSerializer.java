@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.recipe;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
@@ -84,7 +85,7 @@ public class SmithingRecipeSerializer implements RecipeSerializer<SmithingRecipe
         int auxCount = buf.readVarInt();
         List<AuxiliaryIngredient> aux = new ArrayList<>(auxCount);
         for (int i = 0; i < auxCount; i++) aux.add(AuxiliaryIngredient.read(buf));
-        ItemStack result = buf.readItem();
+        ItemStack result = Buf.readItem(buf);
         ResourceLocation forgePattern = buf.readResourceLocation();
         ResourceLocation anvilPattern = buf.readBoolean() ? buf.readResourceLocation() : null;
         boolean auto = buf.readBoolean();
@@ -93,13 +94,13 @@ public class SmithingRecipeSerializer implements RecipeSerializer<SmithingRecipe
         recipe.keepBaseData(buf.readBoolean()).recoverableUnits(buf.readVarInt()).addedContentUnits(buf.readVarInt());
         recipe.processProfile(buf.readBoolean() ? buf.readResourceLocation() : null);
 
-        Component familyName = buf.readComponent();
+        Component familyName = Buf.readComponent(buf);
         int slots = buf.readVarInt();
         List<List<ItemStack>> display = new ArrayList<>(slots);
         for (int i = 0; i < slots; i++) {
             int n = buf.readVarInt();
             List<ItemStack> alternatives = new ArrayList<>(n);
-            for (int j = 0; j < n; j++) alternatives.add(buf.readItem());
+            for (int j = 0; j < n; j++) alternatives.add(Buf.readItem(buf));
             display.add(List.copyOf(alternatives));
         }
         ResourceLocation resolved = buf.readResourceLocation();
@@ -113,7 +114,7 @@ public class SmithingRecipeSerializer implements RecipeSerializer<SmithingRecipe
         buf.writeVarInt(recipe.metalUnits());
         buf.writeVarInt(recipe.auxiliary().size());
         recipe.auxiliary().forEach(a -> a.write(buf));
-        buf.writeItem(recipe.result());
+        Buf.writeItem(buf, recipe.result());
         buf.writeResourceLocation(recipe.forgePattern());
         buf.writeBoolean(recipe.explicitAnvilPattern() != null);
         if (recipe.explicitAnvilPattern() != null) buf.writeResourceLocation(recipe.explicitAnvilPattern());
@@ -126,7 +127,7 @@ public class SmithingRecipeSerializer implements RecipeSerializer<SmithingRecipe
         buf.writeBoolean(recipe.processProfile() != null);
         if (recipe.processProfile() != null) buf.writeResourceLocation(recipe.processProfile());
 
-        buf.writeComponent(recipe.familyName());
+        Buf.writeComponent(buf, recipe.familyName());
         buf.writeVarInt(recipe.metalDisplay().size());
         for (List<ItemStack> alternatives : recipe.metalDisplay()) {
             buf.writeVarInt(alternatives.size());

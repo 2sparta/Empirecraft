@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.network.packet;
 
+import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -30,17 +31,17 @@ public record CastResultPacket(int sessionId, int sequence, ItemStack cast, int 
     public void encode(FriendlyByteBuf buf) {
         buf.writeVarInt(sessionId);
         buf.writeVarInt(sequence);
-        buf.writeItem(cast);
+        Buf.writeItem(buf, cast);
         buf.writeVarInt(moltenUnits);
         OpenForgeScreenPacket.writeEntries(buf, entries);
         OpenForgeScreenPacket.writeCastOptions(buf, castOptions);
-        buf.writeComponent(message);
+        Buf.writeComponent(buf, message);
         buf.writeBoolean(closed);
     }
 
     public static CastResultPacket decode(FriendlyByteBuf buf) {
-        return new CastResultPacket(buf.readVarInt(), buf.readVarInt(), buf.readItem(), buf.readVarInt(),
-                OpenForgeScreenPacket.readEntries(buf), OpenForgeScreenPacket.readCastOptions(buf), buf.readComponent(), buf.readBoolean());
+        return new CastResultPacket(buf.readVarInt(), buf.readVarInt(), Buf.readItem(buf), buf.readVarInt(),
+                OpenForgeScreenPacket.readEntries(buf), OpenForgeScreenPacket.readCastOptions(buf), Buf.readComponent(buf), buf.readBoolean());
     }
 
     public void handle(IPayloadContext ctx) {

@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.recipe;
 
+import com.otectus.immersivesmithing.util.StackData;
 import com.otectus.immersivesmithing.quality.QualityData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -12,24 +13,25 @@ import java.util.List;
 /** Structural upgrades transfer reviewed personal/equipment fields; target defaults and capabilities stay authoritative. */
 public final class UpgradeStackData {
     public static void transfer(ItemStack base, ItemStack target) {
-        CompoundTag source = base.getTag();
+        CompoundTag source = StackData.tag(base);
         if (source == null) return;
-        CompoundTag own = target.getOrCreateTag();
-        for (String key : List.of("RepairCost", "Trim", "HideFlags", "CustomModelData", "Unbreakable", "ArmorDecoration")) {
-            if (source.contains(key) && !own.contains(key)) own.put(key, source.get(key).copy());
-        }
-        mergeFields(source, own, "display", List.of("Name", "Lore", "color"));
-        // Heraldry uses vanilla banner state. Never transfer block inventories or arbitrary block-entity payloads.
-        mergeFields(source, own, "BlockEntityTag", List.of("Patterns", "Base"));
+        StackData.updateTag(target, own -> {
+            for (String key : List.of("RepairCost", "Trim", "HideFlags", "CustomModelData", "Unbreakable", "ArmorDecoration")) {
+                if (source.contains(key) && !own.contains(key)) own.put(key, source.get(key).copy());
+            }
+            mergeFields(source, own, "display", List.of("Name", "Lore", "color"));
+            // Heraldry uses vanilla banner state. Never transfer block inventories or arbitrary block-entity payloads.
+            mergeFields(source, own, "BlockEntityTag", List.of("Patterns", "Base"));
+        });
         var enchantments = new HashMap<>(EnchantmentHelper.getEnchantments(base));
         EnchantmentHelper.getEnchantments(target).forEach((enchantment, level) -> enchantments.merge(enchantment, level, Math::max));
         if (!enchantments.isEmpty()) EnchantmentHelper.setEnchantments(enchantments, target);
         transferWear(base, target);
         // A structural upgrade receives new scores and maker at quenching, but cannot erase fractional wear.
-        CompoundTag quality = base.getTagElement(QualityData.ROOT);
+        CompoundTag quality = StackData.root(base, QualityData.ROOT);
         if (quality != null && quality.contains(QualityData.CARRY, Tag.TAG_ANY_NUMERIC)) {
             double carry = quality.getDouble(QualityData.CARRY);
-            if (Double.isFinite(carry) && carry >= 0 && carry < 1) target.getOrCreateTagElement(QualityData.ROOT).putDouble(QualityData.CARRY, carry);
+            if (Double.isFinite(carry) && carry >= 0 && carry < 1) StackData.update(target, QualityData.ROOT, r -> r.putDouble(QualityData.CARRY, carry));
         }
     }
 

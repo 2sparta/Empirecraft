@@ -1,5 +1,6 @@
 package com.otectus.immersivesmithing.compat.epicknights;
 
+import com.otectus.immersivesmithing.util.StackData;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -8,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 /** Loaded ammunition belongs to the weapon. Destructive operations require it to be fired/unloaded natively first. */
 public final class LoadedEquipment {
     public static boolean hasPayload(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = StackData.tag(stack);
         if (tag == null) return false;
         String mod = BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace();
         return switch (mod) {
