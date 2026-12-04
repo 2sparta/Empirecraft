@@ -1,0 +1,7 @@
+{
+  "workshop.casting.diameter": "Diameter",
+  "workshop.casting.need_fuel": "The batch needs fuel and metal",
+  "workshop.casting.progress": "Casting %s%%",
+  "workshop.casting.collect": "Collect",
+  "workshop.casting.start": "Cast"
+}

@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_workshop"
+version="1.0.0"
+displayName="Empirecraft Workshop Balance"
+description='''Fueled persistent Siegeworks casting and direct diameter entry.'''
+[[mixins]]
+config="empirecraft_workshop.mixins.json"
+[[dependencies.empirecraft_workshop]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.empirecraft_workshop]]
+modId="siegeworks"
+type="required"
+versionRange="[0.1.0-beta.11,)"
+ordering="AFTER"
+side="BOTH"
