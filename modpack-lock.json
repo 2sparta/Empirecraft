@@ -1130,16 +1130,16 @@
     },
     {
       "id": "empirecraft_stamina",
-      "file": "empirecraft-stamina-1.0.0.jar",
-      "version": "1.0.0",
+      "file": "empirecraft-stamina-1.1.0.jar",
+      "version": "1.1.0",
       "sides": [
         "client",
         "server"
       ],
-      "sha256": "187b32ff8d6405452487a7d3c2f884939679e958f5f5c32fab0c0aa2f69b3de9",
-      "sha512": "86ea80d04457c0cf0b3973881163ed3733b9d7592a4cfb5a3607d206865914ecdcd45f1a29ff044f0ab57f0ae414173412121e092be9a03dd3f6c6f04a04ada9",
-      "size": 480707,
-      "git_sha": "587a7f6bdb6bc023c181a861fff52e893e9c618e",
+      "sha256": "1c6df373e698fe382908306754368ee0c16acfd938561313f9c3926d9a6b2ddc",
+      "sha512": "538a09571fa0fc4fc5da8f21e43cf6797088fd8b569c9bdbba1d5a5ed3c101f93d27c25a116ac00473c1003f297004a8feb88bcdf911f856366b8dd8f485a6d5",
+      "size": 486250,
+      "git_sha": "206ad503c3237d1bdec58ecbfe4e4945ccad4eba",
       "source": "installed:repository",
       "updated": true
     },

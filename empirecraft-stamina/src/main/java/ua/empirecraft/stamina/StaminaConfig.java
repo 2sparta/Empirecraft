@@ -54,6 +54,12 @@ public final class StaminaConfig {
     public static final ForgeConfigSpec.DoubleValue JOG_SPEED_BONUS;
     public static final ForgeConfigSpec.BooleanValue HUD_ENABLED;
     public static final ForgeConfigSpec.BooleanValue HUD_HIDE_CREATIVE;
+    public static final ForgeConfigSpec.BooleanValue MUFFLE_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue MUFFLE_CLOSED_VOLUME;
+    public static final ForgeConfigSpec.DoubleValue MUFFLE_CLOSED_REAR;
+    public static final ForgeConfigSpec.DoubleValue MUFFLE_CLOSED_PITCH;
+    public static final ForgeConfigSpec.DoubleValue MUFFLE_OPEN_VOLUME;
+    public static final ForgeConfigSpec.DoubleValue MUFFLE_OPEN_REAR;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -128,6 +134,15 @@ public final class StaminaConfig {
         b.comment("Interface").push("hud");
         HUD_ENABLED = b.define("hud_enabled", true);
         HUD_HIDE_CREATIVE = b.define("hud_hide_creative", true);
+        b.pop();
+
+        b.comment("A helmet dulls the world: a closed visor muffles everything, an open one mostly the sounds behind").push("hearing");
+        MUFFLE_ENABLED = b.define("muffle_enabled", true);
+        MUFFLE_CLOSED_VOLUME = b.comment("Share of the sound that still gets through, front, visor down").defineInRange("closed_volume", 0.55, 0.0, 1.0);
+        MUFFLE_CLOSED_REAR = b.defineInRange("closed_rear", 0.35, 0.0, 1.0);
+        MUFFLE_CLOSED_PITCH = b.comment("Lower pitch reads as a duller, closer sound").defineInRange("closed_pitch", 0.96, 0.5, 1.0);
+        MUFFLE_OPEN_VOLUME = b.comment("Front, visor up: barely touched").defineInRange("open_volume", 0.9, 0.0, 1.0);
+        MUFFLE_OPEN_REAR = b.comment("Behind, visor up: noticeably worse").defineInRange("open_rear", 0.6, 0.0, 1.0);
         b.pop();
         SPEC = b.build();
     }
