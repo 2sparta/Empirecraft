@@ -1,0 +1,7 @@
+{
+  "workshop.casting.diameter": "Діаметр",
+  "workshop.casting.need_fuel": "Для партії потрібні паливо та метал",
+  "workshop.casting.progress": "Виливка %s%%",
+  "workshop.casting.collect": "Забрати",
+  "workshop.casting.start": "Вилити"
+}

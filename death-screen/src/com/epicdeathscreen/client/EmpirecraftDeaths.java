@@ -38,6 +38,9 @@ public final class EmpirecraftDeaths {
         }
         return ClientFiles.phrase(language, theme, damage, entity, player, attacker);
     }
+    public static String cueOr(String fallback, String cue) {
+        return cue == null || cue.isEmpty() ? fallback : cue;
+    }
     public static SceneCue start(String cue) {
         float gain = ClientFiles.settings().staticVolume();
         if (cue == null || cue.isEmpty() || gain <= 0) return null;

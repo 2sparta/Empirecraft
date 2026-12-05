@@ -1,0 +1,7 @@
+{
+  "workshop.casting.diameter": "Диаметр",
+  "workshop.casting.need_fuel": "Для партии нужны топливо и металл",
+  "workshop.casting.progress": "Отливка %s%%",
+  "workshop.casting.collect": "Забрать",
+  "workshop.casting.start": "Отлить"
+}

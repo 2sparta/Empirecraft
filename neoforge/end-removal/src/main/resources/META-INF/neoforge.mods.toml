@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_no_end"
+version="1.1.0"
+displayName="Empirecraft: No End"
+description='''Removes the End dimension, its blocks and its mobs, and swaps legacy End items for their replacements.'''
+[[mixins]]
+config="empirecraft_no_end.mixins.json"
+[[dependencies.empirecraft_no_end]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"

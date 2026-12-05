@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_locks"
+version="1.0.0"
+displayName="Empirecraft Locks"
+description='''Steel-only locks: the pack keeps just the steel line and the keys, and a locked chest refuses hoppers.'''
+[[mixins]]
+config="locks.mixins.json"
+[[dependencies.empirecraft_locks]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.empirecraft_locks]]
+modId="locks"
+type="required"
+versionRange="[1.8.3,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.empirecraft_locks]]
+modId="tfc"
+type="optional"
+versionRange="[4.2,)"
+ordering="AFTER"
+side="BOTH"

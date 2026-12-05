@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_content_trim"
+version="1.1.0"
+displayName="Empirecraft Content Trim"
+description='''Blocks removed mobs and drops content that no longer exists in the pack.'''
+[[dependencies.empirecraft_content_trim]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"

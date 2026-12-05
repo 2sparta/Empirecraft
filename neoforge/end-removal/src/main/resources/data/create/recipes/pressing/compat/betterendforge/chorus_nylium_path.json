@@ -1,0 +1,18 @@
+{
+  "type": "create:pressing",
+  "conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "betterendforge:chorus_nylium"
+    }
+  ],
+  "results": [
+    {
+      "item": "betterendforge:chorus_nylium_path"
+    }
+  ]
+}
