@@ -41526,6 +41526,120 @@
       }
     ]
   },
+  "assets/empirecraft_guidebook/patchouli_books/handbook/en_us/entries/metals/armorer_workshop.json": {
+    "name": "The armorer workshop",
+    "icon": "empirecraft_armory:armorer_table",
+    "category": "empirecraft_guidebook:metals",
+    "sortnum": 30,
+    "read_by_default": true,
+    "pages": [
+      {
+        "type": "patchouli:text",
+        "text": "Forge protective components on the Overgeared anvil, then assemble them at an Armorer Workbench. Search for the target armor and click a stage to inspect counted requirements, then click a component for its JEI recipe. Materials go into the twelve supply slots."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Craft pattern blanks from paper and planks, select their shape in a stonecutter, then put a reusable pattern beside heated metal in the anvil grid. Armor quality blueprints use the normal blueprint slot. Components take three or four gentle hits."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Steel and black-steel components require hardening at 800–1050 C using a neighboring water cauldron, then reheating to 250–450 C and tempering. Use a TFC forge to heat components. Dropping an item in water still cools it but does not perform the controlled hardening operation."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Assembly has four stages: foundation/lining, main sections, remaining/articulated sections, then fasteners. Each operation takes two seconds with the operator nearby. A removable unfinished workpiece stores the selected recipe and every installed component."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Final armor quality is capped by its weakest protective component. Rivets and lining cannot improve it. Rework a hot component using a usable smithing hammer and a better armor blueprint in the supply slots. Each operation gains one quality tier, costs hammer durability and resets heat treatment; it grants no blueprint research."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Repair damaged armor in the workpiece slot using one matching tempered component and two rivets in the supply slots. Durability restored is proportional to the component metal cost. The weakest matching installed component is replaced and overall quality is recalculated. Existing armor, names, enchantments and the layered armor system are preserved."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Iron/steel mail sections reuse Epic Knights mail; lamellar sections reuse rows. Create can press rivets and cut buckles in batches. Cosmetic restyling with the same protection retains its existing routes. JEI lists all assembly components and native recipes for preparing them."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Ottoman armor uses this workbench too: the shishak needs treated steel sections and gold decoration; kaftans, yeleks and hats use textile sections plus their original fabrics and felt. Dyeing a yelek preserves its name, enchantments, wear and installed parts. Forge Ottoman weapons and the kalkan using normal Overgeared steel. The kalkan uses held directional"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "blocking without shield knockback; the topuz has no separate armor-destruction bonus."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "PR 149 specializations apply: plate takes −15% bullet, −30% cutting/arrow and +20% blunt damage; padded clothing takes +30%, −10% and −20%, respectively. These are full-set values before normal armor protection. Slot weights are helmet 20%, chest 40%, legs 30%, boots 10%. Ottoman sabres count as cutting weapons and the topuz as blunt."
+      }
+    ]
+  },
+  "assets/empirecraft_guidebook/patchouli_books/handbook/uk_ua/entries/metals/armorer_workshop.json": {
+    "name": "Майстерня обладунків",
+    "icon": "empirecraft_armory:armorer_table",
+    "category": "empirecraft_guidebook:metals",
+    "sortnum": 30,
+    "read_by_default": true,
+    "pages": [
+      {
+        "type": "patchouli:text",
+        "text": "Нову броню складають на столі складання обладунків: оберіть виріб у списку, натисніть номер етапу для переліку деталей і кількостей; натискання на деталь відкриває її рецепт у JEI. Пошук працює за назвою предмета. Ковадло Overgeared виготовляє деталі; стіл збирає їх у готовий обладунок."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Зробіть заготовки оправок із паперу та дощок. На каменерізі оберіть потрібну форму. Оправка лежить у сітці ковадла разом із металом і не витрачається; креслення якості броні кладеться у звичайний слот креслення. Злитки повинні мати робочу температуру TFC. Потрібні 3–4 прості удари."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Великі пластини мають форму нагрудника, спини, шолома, ніг тощо. Кольчужні секції із заліза/сталі виготовляються з наявних полотен Epic Knights; ламелярні секції — з рядів пластинок. Кільця, малі пластини й смужки шкіри зберігають свої виробничі маршрути."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Сталеві деталі та чорна сталь потребують термообробки. Покладіть одну деталь у комірку T стола на вкладці «Обробка». При 800–1050 °C натисніть «Гартувати»: сусідній казан із водою витратить один рівень. Потім нагрійте деталь до 250–450 °C та натисніть «Відпуск». Для нагрівання використовуйте горн TFC. Просто кинути предмет у воду означає охолодити його, але"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "не виконати контрольоване загартування."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Чотири етапи: основа й підкладка; головні захисні секції; рухомі та додаткові частини; заклепки, пряжка й шкіряні кріплення. Матеріали кладіть у 12 комірок запасу. Натискайте «Зібрати етап» після підготовки. Робота триває дві секунди поблизу гравця."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Незавершений обладунок можна забрати, покласти у скриню й перенести до іншого столу. Він містить установлені частини. Ламання столу викидає його та інвентар. Надлишок матеріалів не витрачається. Готова річ з’являється у вихідній комірці під коміркою T."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Якість готової броні обмежена найгіршою захисною деталлю. Пряжки, заклепки та підкладка не підвищують її. Для виправлення деталі потрібні робоча температура, молот і краще креслення броні серед запасів. «Докувати» піднімає якість на один ступінь до межі креслення, витрачає міцність молота та скидає термообробку. Ця операція не розвиває креслення."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Для ремонту покладіть пошкоджену броню у комірку W на вкладці «Ремонт». Додайте сумісну готову деталь та дві заклепки до запасів, натисніть «Ремонт». Відновлення міцності пропорційне частці металу в цій деталі. Замінюється відповідна деталь найгіршої якості; повторно обчислюється якість цілого виробу."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Старі обладунки залишаються придатними. При першому ремонті їхні деталі отримують початкову якість наявної речі. Чари та назва зберігаються. Декоративне перефарбування, геральдика та перероблення з тим самим захистом залишаються рідними. Система шарів не змінюється."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Create готує матеріали великими партіями: прес робить заклепки із залізних самородків, пилка — пряжки із залізних листів. Пластини, кільця й ламелярні ряди надалі використовують чинні рецепти збірки. Остаточна якість залежить від захисних деталей, а не від автоматизованих кріплень."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Османські обладунки також складають тут. Шишак потребує сталевих деталей, термообробки й золотого оздоблення. Кафтан, жилети та шапки використовують тканинні секції, оригінальні тканини й повсть. Перефарбування жилета зберігає назву, чари, міцність і встановлені деталі. Зброю та калкан кують на ковадлі зі звичайної сталі Overgeared."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Спеціалізація PR 149 діє і для османського спорядження. Для повного комплекту лат: кулі −15%, різальні удари/стріли −30%, ударні +20%; для м’якого одягу: кулі +30%, різальні/стріли −10%, ударні −20%. Внесок шолома — 20%, нагрудника — 40%, поножів — 30%, чобіт — 10%. Це зміна вхідного урону до звичайного захисту броні. Топуз використовує загальну ударну"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "спеціалізацію без окремого нищення броні; калкан блокує спереду при утриманні ПКМ і не відкидає нападника."
+      }
+    ]
+  },
   "assets/empirecraft_guidebook/patchouli_books/handbook/en_us/entries/food/shared_ingredients.json": {
     "name": "Flour and dough",
     "icon": "tfc:food/maize_flour",

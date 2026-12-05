@@ -13,7 +13,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 @Mixin(value = RecipeManager.class, remap = false)
 public abstract class RecipeReloadMixin {
-    @Inject(method = "m_5787_(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("HEAD"))
+    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("HEAD"))
     private void empirecraft$equipmentRecipes(Map<ResourceLocation, JsonElement> recipes, ResourceManager manager, ProfilerFiller profiler, CallbackInfo ci) {
         EquipmentRecipes.rewrite(recipes);
     }

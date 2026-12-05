@@ -1,7 +1,7 @@
 package com.otectus.immersivesmithing.network.packet;
 
 import com.otectus.immersivesmithing.minigame.SessionManager;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /** The recipe the smith picked. Only ids the server offered for this session are accepted. */
 public record SelectForgeRecipePacket(int sessionId, ResourceLocation recipeId)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<SelectForgeRecipePacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "select_forge_recipe"));
-    public static final StreamCodec<FriendlyByteBuf, SelectForgeRecipePacket> STREAM_CODEC = CustomPacketPayload.codec(SelectForgeRecipePacket::encode, SelectForgeRecipePacket::decode);
+    public static final StreamCodec<RegistryFriendlyByteBuf, SelectForgeRecipePacket> STREAM_CODEC = CustomPacketPayload.codec(SelectForgeRecipePacket::encode, SelectForgeRecipePacket::decode);
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
@@ -20,12 +20,12 @@ public record SelectForgeRecipePacket(int sessionId, ResourceLocation recipeId) 
     }
 
 
-    public void encode(FriendlyByteBuf buf) {
+    public void encode(RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(sessionId);
         buf.writeResourceLocation(recipeId);
     }
 
-    public static SelectForgeRecipePacket decode(FriendlyByteBuf buf) {
+    public static SelectForgeRecipePacket decode(RegistryFriendlyByteBuf buf) {
         return new SelectForgeRecipePacket(buf.readVarInt(), buf.readResourceLocation());
     }
 

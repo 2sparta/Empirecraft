@@ -3,7 +3,7 @@ package com.otectus.immersivesmithing.network.packet;
 import com.otectus.immersivesmithing.work.SmithingActionService;
 import com.otectus.immersivesmithing.work.WorkAction;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +18,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 public record WorkActionPacket(BlockPos pos, int instance, int action, int sequence, int target, float u, float v, int flags)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<WorkActionPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "work_action"));
-    public static final StreamCodec<FriendlyByteBuf, WorkActionPacket> STREAM_CODEC = CustomPacketPayload.codec(WorkActionPacket::encode, WorkActionPacket::decode);
+    public static final StreamCodec<RegistryFriendlyByteBuf, WorkActionPacket> STREAM_CODEC = CustomPacketPayload.codec(WorkActionPacket::encode, WorkActionPacket::decode);
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
@@ -30,7 +30,7 @@ public record WorkActionPacket(BlockPos pos, int instance, int action, int seque
         this(pos, instance, action.ordinal(), sequence, target, u, v, flags);
     }
 
-    public void encode(FriendlyByteBuf buf) {
+    public void encode(RegistryFriendlyByteBuf buf) {
         buf.writeBlockPos(pos);
         buf.writeInt(instance);
         buf.writeByte(action);
@@ -41,7 +41,7 @@ public record WorkActionPacket(BlockPos pos, int instance, int action, int seque
         buf.writeByte(flags);
     }
 
-    public static WorkActionPacket decode(FriendlyByteBuf buf) {
+    public static WorkActionPacket decode(RegistryFriendlyByteBuf buf) {
         return new WorkActionPacket(buf.readBlockPos(), buf.readInt(), buf.readUnsignedByte(), buf.readVarInt(),
                 Math.min(buf.readVarInt(), 64) - 1, buf.readFloat(), buf.readFloat(), buf.readUnsignedByte());
     }

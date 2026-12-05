@@ -1,0 +1,28 @@
+{
+  "type": "immersive_smithing:smithing",
+  "material": "forge:steel",
+  "source_policy": "epic_knights",
+  "result": {
+    "id": "magistuarmory:chainmail_chestplate"
+  },
+  "forge_pattern": "immersive_smithing:standard",
+  "anvil_pattern": "immersive_smithing:chestplate",
+  "replaces": [
+    "magistuarmory:chainmail_chestplate"
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "magistuarmory"
+    },
+    {
+      "type": "immersive_smithing:mod_version",
+      "modid": "magistuarmory",
+      "versions": "[10.15]"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "magistuarmory:chainmail_chestplate"
+    }
+  ]
+}

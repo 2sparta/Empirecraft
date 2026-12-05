@@ -425,7 +425,8 @@ public final class AutoRecipeDetector {
 
         public UpgradeContext(net.minecraft.world.item.crafting.RecipeManager manager, RegistryAccess access, MaterialRegistry materials,
                               Map<Item, SmithingRecipe> smithable) {
-            this(manager.getRecipes(), access, materials, smithable);
+            this(new ArrayList<Recipe<?>>(manager.getRecipes().stream()
+                    .map(net.minecraft.world.item.crafting.RecipeHolder::value).toList()), access, materials, smithable);
         }
 
         public UpgradeContext(Collection<Recipe<?>> source, RegistryAccess access, MaterialRegistry materials, Map<Item, SmithingRecipe> smithable) {
@@ -824,7 +825,7 @@ public final class AutoRecipeDetector {
     private static String key(ItemStack[] items) {
         TreeSet<String> ids = new TreeSet<>();
         for (ItemStack s : items) {
-            ids.add(BuiltInRegistries.ITEM.getKey(s.getItem()) + (s.has(DataComponents.CUSTOM_DATA) ? String.valueOf(s.getTag()) : ""));
+            ids.add(BuiltInRegistries.ITEM.getKey(s.getItem()) + (s.has(DataComponents.CUSTOM_DATA) ? String.valueOf(s.get(DataComponents.CUSTOM_DATA)) : ""));
         }
         return String.join(",", ids);
     }

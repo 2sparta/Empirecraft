@@ -1,10 +1,10 @@
 {
   "conditions": [
     {
-      "type": "forge:not",
+      "type": "neoforge:not",
       "value": {
-        "type": "forge:tag_empty",
-        "tag": "forge:ingots/bronze"
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/bronze"
       }
     }
   ],
@@ -12,23 +12,23 @@
   "display_name": "material.forge.bronze",
   "sources": [
     {
-      "tag": "forge:ingots/bronze",
+      "tag": "c:ingots/bronze",
       "units": 9
     },
     {
-      "tag": "forge:nuggets/bronze",
+      "tag": "c:nuggets/bronze",
       "units": 1
     },
     {
-      "tag": "forge:storage_blocks/bronze",
+      "tag": "c:storage_blocks/bronze",
       "units": 81
     },
     {
-      "tag": "forge:raw_materials/bronze",
+      "tag": "c:raw_materials/bronze",
       "units": 9
     },
     {
-      "tag": "forge:storage_blocks/raw_bronze",
+      "tag": "c:storage_blocks/raw_bronze",
       "units": 81
     }
   ],

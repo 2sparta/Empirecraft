@@ -1,0 +1,23 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "  Z",
+    "mm ",
+    "pm "
+  ],
+  "key": {
+    "m": {
+      "tag": "c:ingots/copper"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "tfc:metal/javelin_head/copper"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:copper_ahlspiess",
+    "count": 1
+  }
+}

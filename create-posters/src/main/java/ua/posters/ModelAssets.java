@@ -1,53 +1,242 @@
 package ua.posters;
-import java.io.*;import java.nio.file.*;import java.util.*;
-import javax.imageio.ImageIO;import java.awt.image.BufferedImage;
-import com.google.gson.*;
-import net.minecraftforge.fml.ModList;
-/** Read installed mod assets at runtime. Models/textures are not copied into this addon. */
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Map.Entry;
+import javax.imageio.ImageIO;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforgespi.language.IModFileInfo;
+
 public final class ModelAssets {
-    @FunctionalInterface public interface Source {byte[] read(String namespace,String path)throws IOException;}
-    public record Texture(int rgb,Mesh.Mask mask){
-        /** A Java model atlas combines unrelated materials; use each face's own colour and contrast. */
-        public Texture region(double u0,double v0,double u1,double v1){
-            if(mask==null)return this;int w=mask.width(),h=mask.height();
-            int x0=Math.max(0,(int)Math.floor(Math.min(u0,u1)*w)),x1=Math.min(w,(int)Math.ceil(Math.max(u0,u1)*w));
-            int y0=Math.max(0,(int)Math.floor(Math.min(v0,v1)*h)),y1=Math.min(h,(int)Math.ceil(Math.max(v0,v1)*h));
-            long r=0,g=0,b=0,n=0;for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++){int c=mask.argb()[x+y*w];if((c>>>24)<128)continue;r+=(c>>16)&255;g+=(c>>8)&255;b+=c&255;n++;}
-            if(n==0)return this;int color=((int)(r/n)<<16)|((int)(g/n)<<8)|(int)(b/n);
-            return new Texture(color,new Mesh.Mask(w,h,mask.argb(),mask.details(),Mesh.Mask.luma(color)));
-        }
-    }
-    private final Source source;
-    private final Map<String,Optional<JsonObject>> json=new LinkedHashMap<>(512,.75f,true){protected boolean removeEldestEntry(Map.Entry<String,Optional<JsonObject>> e){return size()>1024;}};
-    private final Map<String,Optional<Texture>> textures=new LinkedHashMap<>(64,.75f,true){protected boolean removeEldestEntry(Map.Entry<String,Optional<Texture>> e){return size()>64;}};
-    public ModelAssets(Source source){this.source=source;}
-    public static ModelAssets installed(){return new ModelAssets((namespace,path)->{
-        try{var list=ModList.get();var file=list==null?null:list.getModFileById(namespace);
-            if(file!=null){Path p=file.getFile().findResource(path);if(Files.isRegularFile(p)&&Files.size(p)<=4*1024*1024)return Files.readAllBytes(p);}
-        }catch(RuntimeException ignored){}
-        try(var in=ModelAssets.class.getClassLoader().getResourceAsStream(path)){if(in==null)return null;return in.readNBytes(4*1024*1024+1);}
-    });}
-    public byte[] resource(String namespace,String path){try{if(path.contains("..")||path.startsWith("/"))return null;byte[] b=source.read(namespace,path);return b==null||b.length>4*1024*1024?null:b;}catch(IOException|RuntimeException ex){return null;}}
-    public static String id(String value){if(!value.contains(":"))value="minecraft:"+value;if(!value.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")||value.contains(".."))throw new IllegalArgumentException("model id");return value;}
-    public JsonObject json(String id,String directory){
-        id=id(id);String key=directory+"/"+id;var old=json.get(key);if(old!=null)return old.orElse(null);JsonObject obj=null;
-        byte[] b=resource(id.split(":",2)[0],"assets/"+id.split(":",2)[0]+"/"+directory+"/"+id.split(":",2)[1]+".json");
-        try{if(b!=null&&b.length<=2*1024*1024){JsonElement e=JsonParser.parseString(new String(b,java.nio.charset.StandardCharsets.UTF_8));if(e.isJsonObject())obj=e.getAsJsonObject();}}catch(RuntimeException ignored){}
-        json.put(key,Optional.ofNullable(obj));return obj;
-    }
-    public Texture texture(String name){
-        if(name==null)return null;name=id(name);var old=textures.get(name);if(old!=null)return old.orElse(null);Texture value=null;
-        byte[] b=resource(name.split(":",2)[0],"assets/"+name.split(":",2)[0]+"/textures/"+name.split(":",2)[1]+".png");
-        try{if(b!=null&&b.length>=24){int w=readInt(b,16),h=readInt(b,20);if(w>0&&h>0&&w<=2048&&h<=2048&&(long)w*h<=4_194_304){
-            BufferedImage image=ImageIO.read(new ByteArrayInputStream(b));if(image!=null){int originalW=image.getWidth(),originalH=image.getHeight();w=Math.min(128,originalW);h=Math.min(128,originalH);int[] colors=new int[w*h];for(int y=0;y<h;y++)for(int x=0;x<w;x++)colors[x+y*w]=image.getRGB(x*originalW/w,y*originalH/h);long r=0,g=0,bl=0,n=0;
-                for(int c:colors){if((c>>>24)<128)continue;r+=(c>>16)&255;g+=(c>>8)&255;bl+=c&255;n++;}
-                int rgb=n==0?0x898989:((int)(r/n)<<16)|((int)(g/n)<<8)|(int)(bl/n);value=new Texture(rgb,new Mesh.Mask(w,h,colors,true,Mesh.Mask.luma(rgb)));
+   private final ModelAssets.Source source;
+   private final Map<String, Optional<JsonObject>> json = new LinkedHashMap<String, Optional<JsonObject>>(512, 0.75F, true) {
+      @Override
+      protected boolean removeEldestEntry(Entry<String, Optional<JsonObject>> var1) {
+         return this.size() > 1024;
+      }
+   };
+   private final Map<String, Optional<ModelAssets.Texture>> textures = new LinkedHashMap<String, Optional<ModelAssets.Texture>>(64, 0.75F, true) {
+      @Override
+      protected boolean removeEldestEntry(Entry<String, Optional<ModelAssets.Texture>> var1) {
+         return this.size() > 64;
+      }
+   };
+
+   public ModelAssets(ModelAssets.Source var1) {
+      this.source = var1;
+   }
+
+   public static ModelAssets installed() {
+      return new ModelAssets((var0, var1) -> {
+         try {
+            ModList var2 = ModList.get();
+            IModFileInfo var3 = var2 == null ? null : var2.getModFileById(var0);
+            if (var3 != null) {
+               Path var4 = var3.getFile().findResource(new String[]{var1});
+               if (Files.isRegularFile(var4) && Files.size(var4) <= 4194304L) {
+                  return Files.readAllBytes(var4);
+               }
             }
-        }}}catch(IOException|RuntimeException|LinkageError ignored){}
-        textures.put(name,Optional.ofNullable(value));
-        while(maskPixels()>8_388_608){var it=textures.entrySet().iterator();it.next();it.remove();}
-        return value;
-    }
-    private long maskPixels(){long n=0;for(var value:textures.values())if(value.isPresent()&&value.get().mask()!=null)n+=(long)value.get().mask().width()*value.get().mask().height();return n;}
-    private static int readInt(byte[] b,int at){return (b[at]&255)<<24|(b[at+1]&255)<<16|(b[at+2]&255)<<8|(b[at+3]&255);}
+         } catch (RuntimeException var6) {
+         }
+
+         byte[] var9;
+         try (InputStream var8 = ModelAssets.class.getClassLoader().getResourceAsStream(var1)) {
+            if (var8 == null) {
+               return null;
+            }
+
+            var9 = var8.readNBytes(4194305);
+         }
+
+         return var9;
+      });
+   }
+
+   public byte[] resource(String var1, String var2) {
+      try {
+         if (!var2.contains("..") && !var2.startsWith("/")) {
+            byte[] var3 = this.source.read(var1, var2);
+            return var3 != null && var3.length <= 4194304 ? var3 : null;
+         } else {
+            return null;
+         }
+      } catch (RuntimeException | IOException var4) {
+         return null;
+      }
+   }
+
+   public static String id(String var0) {
+      if (!var0.contains(":")) {
+         var0 = "minecraft:" + var0;
+      }
+
+      if (var0.matches("[a-z0-9_.-]+:[a-z0-9_./-]+") && !var0.contains("..")) {
+         return var0;
+      } else {
+         throw new IllegalArgumentException("model id");
+      }
+   }
+
+   public JsonObject json(String var1, String var2) {
+      var1 = id(var1);
+      String var3 = var2 + "/" + var1;
+      Optional var4 = this.json.get(var3);
+      if (var4 != null) {
+         return (JsonObject)var4.orElse(null);
+      } else {
+         JsonObject var5 = null;
+         byte[] var6 = this.resource(var1.split(":", 2)[0], "assets/" + var1.split(":", 2)[0] + "/" + var2 + "/" + var1.split(":", 2)[1] + ".json");
+
+         try {
+            if (var6 != null && var6.length <= 2097152) {
+               JsonElement var7 = JsonParser.parseString(new String(var6, StandardCharsets.UTF_8));
+               if (var7.isJsonObject()) {
+                  var5 = var7.getAsJsonObject();
+               }
+            }
+         } catch (RuntimeException var8) {
+         }
+
+         this.json.put(var3, Optional.ofNullable(var5));
+         return var5;
+      }
+   }
+
+   public ModelAssets.Texture texture(String var1) {
+      if (var1 == null) {
+         return null;
+      } else {
+         var1 = id(var1);
+         Optional var2 = this.textures.get(var1);
+         if (var2 != null) {
+            return (ModelAssets.Texture)var2.orElse(null);
+         } else {
+            ModelAssets.Texture var3 = null;
+            byte[] var4 = this.resource(var1.split(":", 2)[0], "assets/" + var1.split(":", 2)[0] + "/textures/" + var1.split(":", 2)[1] + ".png");
+
+            try {
+               if (var4 != null && var4.length >= 24) {
+                  int var5 = readInt(var4, 16);
+                  int var6 = readInt(var4, 20);
+                  if (var5 > 0 && var6 > 0 && var5 <= 2048 && var6 <= 2048 && (long)var5 * (long)var6 <= 4194304L) {
+                     BufferedImage var7 = ImageIO.read(new ByteArrayInputStream(var4));
+                     if (var7 != null) {
+                        int var8 = var7.getWidth();
+                        int var9 = var7.getHeight();
+                        var5 = Math.min(128, var8);
+                        var6 = Math.min(128, var9);
+                        int[] var10 = new int[var5 * var6];
+
+                        for (int var11 = 0; var11 < var6; var11++) {
+                           for (int var12 = 0; var12 < var5; var12++) {
+                              var10[var12 + var11 * var5] = var7.getRGB(var12 * var8 / var5, var11 * var9 / var6);
+                           }
+                        }
+
+                        long var28 = 0L;
+                        long var13 = 0L;
+                        long var15 = 0L;
+                        long var17 = 0L;
+
+                        for (int var22 : var10) {
+                           if (var22 >>> 24 >= 128) {
+                              var28 += (long)(var22 >> 16 & 0xFF);
+                              var13 += (long)(var22 >> 8 & 0xFF);
+                              var15 += (long)(var22 & 0xFF);
+                              var17++;
+                           }
+                        }
+
+                        int var29 = var17 == 0L ? 9013641 : (int)(var28 / var17) << 16 | (int)(var13 / var17) << 8 | (int)(var15 / var17);
+                        var3 = new ModelAssets.Texture(var29, new Mesh.Mask(var5, var6, var10, true, Mesh.Mask.luma(var29)));
+                     }
+                  }
+               }
+            } catch (RuntimeException | LinkageError | IOException var23) {
+            }
+
+            this.textures.put(var1, Optional.ofNullable(var3));
+
+            while (this.maskPixels() > 8388608L) {
+               Iterator var26 = this.textures.entrySet().iterator();
+               var26.next();
+               var26.remove();
+            }
+
+            return var3;
+         }
+      }
+   }
+
+   private long maskPixels() {
+      long var1 = 0L;
+
+      for (Optional var4 : this.textures.values()) {
+         if (var4.isPresent() && ((ModelAssets.Texture)var4.get()).mask() != null) {
+            var1 += (long)((ModelAssets.Texture)var4.get()).mask().width() * (long)((ModelAssets.Texture)var4.get()).mask().height();
+         }
+      }
+
+      return var1;
+   }
+
+   private static int readInt(byte[] var0, int var1) {
+      return (var0[var1] & 0xFF) << 24 | (var0[var1 + 1] & 0xFF) << 16 | (var0[var1 + 2] & 0xFF) << 8 | var0[var1 + 3] & 0xFF;
+   }
+
+   @FunctionalInterface
+   public interface Source {
+      byte[] read(String var1, String var2) throws IOException;
+   }
+
+   public static record Texture(int rgb, Mesh.Mask mask) {
+      public ModelAssets.Texture region(double var1, double var3, double var5, double var7) {
+         if (this.mask == null) {
+            return this;
+         } else {
+            int var9 = this.mask.width();
+            int var10 = this.mask.height();
+            int var11 = Math.max(0, (int)Math.floor(Math.min(var1, var5) * (double)var9));
+            int var12 = Math.min(var9, (int)Math.ceil(Math.max(var1, var5) * (double)var9));
+            int var13 = Math.max(0, (int)Math.floor(Math.min(var3, var7) * (double)var10));
+            int var14 = Math.min(var10, (int)Math.ceil(Math.max(var3, var7) * (double)var10));
+            long var15 = 0L;
+            long var17 = 0L;
+            long var19 = 0L;
+            long var21 = 0L;
+
+            for (int var23 = var13; var23 < var14; var23++) {
+               for (int var24 = var11; var24 < var12; var24++) {
+                  int var25 = this.mask.argb()[var24 + var23 * var9];
+                  if (var25 >>> 24 >= 128) {
+                     var15 += (long)(var25 >> 16 & 0xFF);
+                     var17 += (long)(var25 >> 8 & 0xFF);
+                     var19 += (long)(var25 & 0xFF);
+                     var21++;
+                  }
+               }
+            }
+
+            if (var21 == 0L) {
+               return this;
+            } else {
+               int var26 = (int)(var15 / var21) << 16 | (int)(var17 / var21) << 8 | (int)(var19 / var21);
+               return new ModelAssets.Texture(var26, new Mesh.Mask(var9, var10, this.mask.argb(), this.mask.details(), Mesh.Mask.luma(var26)));
+            }
+         }
+      }
+   }
 }

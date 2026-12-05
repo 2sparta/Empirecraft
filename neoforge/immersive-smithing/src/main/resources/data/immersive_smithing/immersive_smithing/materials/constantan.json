@@ -1,10 +1,10 @@
 {
   "conditions": [
     {
-      "type": "forge:not",
+      "type": "neoforge:not",
       "value": {
-        "type": "forge:tag_empty",
-        "tag": "forge:ingots/constantan"
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/constantan"
       }
     }
   ],
@@ -12,23 +12,23 @@
   "display_name": "material.forge.constantan",
   "sources": [
     {
-      "tag": "forge:ingots/constantan",
+      "tag": "c:ingots/constantan",
       "units": 9
     },
     {
-      "tag": "forge:nuggets/constantan",
+      "tag": "c:nuggets/constantan",
       "units": 1
     },
     {
-      "tag": "forge:storage_blocks/constantan",
+      "tag": "c:storage_blocks/constantan",
       "units": 81
     },
     {
-      "tag": "forge:raw_materials/constantan",
+      "tag": "c:raw_materials/constantan",
       "units": 9
     },
     {
-      "tag": "forge:storage_blocks/raw_constantan",
+      "tag": "c:storage_blocks/raw_constantan",
       "units": 81
     }
   ],

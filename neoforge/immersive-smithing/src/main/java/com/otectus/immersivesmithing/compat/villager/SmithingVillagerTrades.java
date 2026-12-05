@@ -67,7 +67,8 @@ public final class SmithingVillagerTrades {
     private static VillagerTrades.ItemListing sell(Supplier<? extends Item> item, int emeralds, int maxUses, int xp) {
         return (trader, random) -> {
             if (!ServerConfig.get(ServerConfig.ENABLE_VILLAGER_TRADES)) return null;
-            return new MerchantOffer(new ItemStack(Items.EMERALD, emeralds), new ItemStack(item.get()), maxUses, xp, 0.05F);
+            return new MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, emeralds),
+                    new ItemStack(item.get()), maxUses, xp, 0.05F);
         };
     }
 
@@ -85,7 +86,7 @@ public final class SmithingVillagerTrades {
             if (!ServerConfig.get(ServerConfig.ENABLE_VILLAGER_TRADES)) return null;
             ItemStack stack = new ItemStack(item.get());
             randomQuality(random).apply(stack);
-            return new MerchantOffer(new ItemStack(Items.EMERALD, emeralds), stack, 3, xp, 0.2F);
+            return new MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, emeralds), stack, 3, xp, 0.2F);
         };
     }
 

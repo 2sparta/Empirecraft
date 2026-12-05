@@ -1,19 +1,72 @@
 package ua.posters;
-import java.util.*;import java.util.function.ToIntFunction;
+
 import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlock;
-import net.minecraft.nbt.CompoundTag;import net.minecraft.world.level.block.state.BlockState;
-/** Optional Copycats+ API linkage is isolated here; the addon does not require Copycats+. */
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.ToIntFunction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.state.BlockState;
+
 public final class CopycatBridge {
-    public static List<Projection.Box> parts(BlockState state,List<Projection.Box> boxes,Map<String,CompoundTag> materials,ToIntFunction<CompoundTag> colors,int fallback){
-        if(!(state.m_60734_() instanceof IMultiStateCopycatBlock block))return recolor(boxes,materials.get("default"),colors,fallback);
-        var scale=block.vectorScale(state);int sx=scale.m_123341_(),sy=scale.m_123342_(),sz=scale.m_123343_();
-        if(sx<1||sy<1||sz<1||sx>16||sy>16||sz>16)return recolor(boxes,materials.get("default"),colors,fallback);
-        List<Projection.Box> out=new ArrayList<>();var properties=block.storageProperties();if(properties.size()>64)throw new IllegalArgumentException("copycat parts");
-        for(String key:properties){if(!block.partExists(state,key))continue;var v=block.getVectorFromProperty(state,key);int x=v.m_123341_(),y=v.m_123342_(),z=v.m_123343_();if(x<0||x>=sx||y<0||y>=sy||z<0||z>=sz)continue;
-            CompoundTag material=materials.getOrDefault(key,materials.get("default"));int color=material==null?fallback:colors.applyAsInt(material);
-            out.addAll(Mesh.clip(boxes,x/(double)sx,y/(double)sy,z/(double)sz,(x+1)/(double)sx,(y+1)/(double)sy,(z+1)/(double)sz,color));
-        }
-        return out.isEmpty()?recolor(boxes,materials.get("default"),colors,fallback):out;
-    }
-    private static List<Projection.Box> recolor(List<Projection.Box> boxes,CompoundTag material,ToIntFunction<CompoundTag> colors,int fallback){int color=material==null?fallback:colors.applyAsInt(material);return boxes.stream().map(b->new Projection.Box(b.x0(),b.y0(),b.z0(),b.x1(),b.y1(),b.z1(),b.part(),color)).toList();}
+   public CopycatBridge() {
+   }
+
+   public static List<Projection.Box> parts(
+      BlockState var0, List<Projection.Box> var1, Map<String, CompoundTag> var2, ToIntFunction<CompoundTag> var3, int var4
+   ) {
+      if (var0.getBlock() instanceof IMultiStateCopycatBlock var5) {
+         Vec3i var20 = var5.vectorScale(var0);
+         int var7 = var20.getX();
+         int var8 = var20.getY();
+         int var9 = var20.getZ();
+         if (var7 >= 1 && var8 >= 1 && var9 >= 1 && var7 <= 16 && var8 <= 16 && var9 <= 16) {
+            ArrayList var10 = new ArrayList();
+            java.util.Set<String> var11 = var5.storageProperties();
+            if (var11.size() > 64) {
+               throw new IllegalArgumentException("copycat parts");
+            } else {
+               for (String var13 : var11) {
+                  if (var5.partExists(var0, var13)) {
+                     Vec3i var14 = var5.getVectorFromProperty(var0, var13);
+                     int var15 = var14.getX();
+                     int var16 = var14.getY();
+                     int var17 = var14.getZ();
+                     if (var15 >= 0 && var15 < var7 && var16 >= 0 && var16 < var8 && var17 >= 0 && var17 < var9) {
+                        CompoundTag var18 = (CompoundTag)var2.getOrDefault(var13, (CompoundTag)var2.get("default"));
+                        int var19 = var18 == null ? var4 : var3.applyAsInt(var18);
+                        var10.addAll(
+                           Mesh.clip(
+                              var1,
+                              (double)var15 / (double)var7,
+                              (double)var16 / (double)var8,
+                              (double)var17 / (double)var9,
+                              (double)(var15 + 1) / (double)var7,
+                              (double)(var16 + 1) / (double)var8,
+                              (double)(var17 + 1) / (double)var9,
+                              var19
+                           )
+                        );
+                     }
+                  }
+               }
+
+               return (List<Projection.Box>)(var10.isEmpty() ? recolor(var1, (CompoundTag)var2.get("default"), var3, var4) : var10);
+            }
+         } else {
+            return recolor(var1, (CompoundTag)var2.get("default"), var3, var4);
+         }
+      } else {
+         return recolor(var1, (CompoundTag)var2.get("default"), var3, var4);
+      }
+   }
+
+   private static List<Projection.Box> recolor(List<Projection.Box> var0, CompoundTag var1, ToIntFunction<CompoundTag> var2, int var3) {
+      int var4 = var1 == null ? var3 : var2.applyAsInt(var1);
+      return var0.stream()
+         .map(var1x -> new Projection.Box(var1x.x0(), var1x.y0(), var1x.z0(), var1x.x1(), var1x.y1(), var1x.z1(), var1x.part(), var4))
+         .toList();
+   }
 }

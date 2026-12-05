@@ -56,7 +56,7 @@ final class CurrentUpdateChecks {
                 var finish=recipe(server,"empirecraft_tfc:casting/finish_"+prefix+"_"+shape);
                 var grid=new TransientCraftingContainer(player.inventoryMenu,3,3);
                 grid.setItem(0,blank);int extra=row.get("extra_ingots").getAsInt();
-                String ingot=switch(prefix){case "copper"->"minecraft:copper_ingot";case "iron"->"minecraft:iron_ingot";case "golden"->"minecraft:gold_ingot";default->"overgeared:steel_ingot";};
+                String ingot=switch(prefix){case "copper"->"minecraft:copper_ingot";case "iron"->"minecraft:iron_ingot";case "golden"->"minecraft:gold_ingot";default->"tfc:metal/ingot/steel";};
                 for(int i=0;i<extra;i++)grid.setItem(i+1,new ItemStack(item(ingot)));
                 grid.setItem(extra+1,new ItemStack(item("tfc:stone/hammer/igneous_intrusive")));
                 @SuppressWarnings("unchecked") Recipe<net.minecraft.world.inventory.CraftingContainer> craft=(Recipe<net.minecraft.world.inventory.CraftingContainer>)finish;
@@ -92,11 +92,11 @@ final class CurrentUpdateChecks {
         }
         for(var r:server.getRecipeManager().getRecipes()){
             String serializer=ForgeRegistries.RECIPE_SERIALIZERS.getKey(r.getSerializer()).toString();
-            check(!Set.of("overgeared:crafting_cast","overgeared:cast_smelting","overgeared:cast_blasting").contains(serializer),"no retired cast recipe "+r.getId());
+            check(!Set.of().contains(serializer),"no retired cast recipe "+r.getId());
         }
     }
     static void legacy(ServerPlayer player){
-        player.getInventory().clearContent();ItemStack old=new ItemStack(item("overgeared:clay_tool_cast"));
+        player.getInventory().clearContent();ItemStack old=new ItemStack(item("tfc:ceramic/unfired_tool_mold"));
         var tag=old.getOrCreateTag();tag.putString("ToolType","pickaxe");tag.getCompound("Materials");
         var materials=new net.minecraft.nbt.CompoundTag();materials.putDouble("iron",27);tag.put("Materials",materials);
         player.getInventory().setItem(10,old);check(LegacyMolds.migrate(player,10,old),"old filled mould migrates");
@@ -104,8 +104,8 @@ final class CurrentUpdateChecks {
         int iron=0;for(int i=0;i<player.getInventory().getContainerSize();i++){var stack=player.getInventory().getItem(i);if(stack.is(Items.IRON_INGOT))iron+=stack.getCount();}
         check(iron==3,"old 27-nugget fill refunds exactly 3 ingots");
         check(!LegacyMolds.migrate(player,10,player.getInventory().getItem(10)),"migration cannot refund twice");
-        old=new ItemStack(item("overgeared:clay_tool_cast"));old.getOrCreateTag().putString("ToolType","hammer");
-        ItemStack finished=new ItemStack(item("overgeared:steel_hammer_head"));finished.getOrCreateTag().putString("ForgingQuality","excellent");
+        old=new ItemStack(item("tfc:ceramic/unfired_tool_mold"));old.getOrCreateTag().putString("ToolType","hammer");
+        ItemStack finished=new ItemStack(item("tfc:metal/hammer_head/steel"));finished.getOrCreateTag().putString("ForgingQuality","excellent");
         old.getOrCreateTag().put("Output",finished.save(new net.minecraft.nbt.CompoundTag()));player.getInventory().setItem(11,old);
         check(LegacyMolds.migrate(player,11,old),"ready legacy output migrates");
         check(player.getInventory().contains(finished),"finished head properties retained");

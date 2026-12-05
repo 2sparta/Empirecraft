@@ -16,9 +16,10 @@ public final class RecyclingData {
     private static final String UNITS = "RecyclingUnits";
 
     public static void record(ItemStack stack, ResourceLocation family, int units) {
-        CompoundTag root = stack.getOrCreateTagElement(QualityData.ROOT);
-        root.putString(FAMILY, family.toString());
-        root.putInt(UNITS, Math.max(0, units));
+        StackData.update(stack, QualityData.ROOT, root -> {
+            root.putString(FAMILY, family.toString());
+            root.putInt(UNITS, Math.max(0, units));
+        });
     }
 
     private static boolean hasRecord(ItemStack stack) {

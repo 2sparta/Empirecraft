@@ -1,0 +1,21 @@
+{
+  "type": "immersive_tanning:hide_mounting",
+  "size": "large",
+  "ingredient": [
+    {
+      "item": "tfc:large_raw_hide"
+    },
+    {
+      "item": "tfc:large_soaked_hide"
+    },
+    {
+      "item": "tfc:large_scraped_hide"
+    },
+    {
+      "item": "tfc:large_prepared_hide"
+    },
+    {
+      "item": "tfc:large_sheepskin_hide"
+    }
+  ]
+}

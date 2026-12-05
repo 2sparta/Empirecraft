@@ -2,7 +2,7 @@ package com.otectus.immersivesmithing.network.packet;
 
 import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 public record OpenMakersMarkPacket(int slot, ItemStack piece)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<OpenMakersMarkPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "open_makers_mark"));
-    public static final StreamCodec<FriendlyByteBuf, OpenMakersMarkPacket> STREAM_CODEC = CustomPacketPayload.codec(OpenMakersMarkPacket::encode, OpenMakersMarkPacket::decode);
+    public static final StreamCodec<RegistryFriendlyByteBuf, OpenMakersMarkPacket> STREAM_CODEC = CustomPacketPayload.codec(OpenMakersMarkPacket::encode, OpenMakersMarkPacket::decode);
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
@@ -24,12 +24,12 @@ public record OpenMakersMarkPacket(int slot, ItemStack piece)  implements Custom
     }
 
 
-    public void encode(FriendlyByteBuf buf) {
+    public void encode(RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(slot);
         Buf.writeItem(buf, piece);
     }
 
-    public static OpenMakersMarkPacket decode(FriendlyByteBuf buf) {
+    public static OpenMakersMarkPacket decode(RegistryFriendlyByteBuf buf) {
         return new OpenMakersMarkPacket(buf.readVarInt(), Buf.readItem(buf));
     }
 

@@ -1,35 +1,81 @@
 package ua.posters;
 
 import java.util.List;
-import net.minecraft.core.*;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.*;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 public final class PosterItem extends Item {
-    public PosterItem(Properties p){super(p);}
-    @Override public InteractionResult m_6225_(UseOnContext c){
-        Player p=c.m_43723_();Level level=c.m_43725_();Direction face=c.m_43719_();ItemStack s=c.m_43722_();
-        if(face.m_122434_()==Direction.Axis.Y)return InteractionResult.FAIL;
-        BlockPos pos=c.m_8083_().m_121945_(face);
-        if(p==null||!p.m_36204_(pos,face,s))return InteractionResult.FAIL;
-        CompoundTag data=s.m_41784_().m_128469_("Drawing");if(!DrawingData.valid(data))return InteractionResult.FAIL;
-        if(level.f_46443_)return InteractionResult.SUCCESS;
-        PosterEntity poster=new PosterEntity(level,pos,face,data);
-        if(!poster.m_7088_()){p.m_5661_(Component.m_237110_("message.create_posters.wall",DrawingData.options(data).width(),DrawingData.options(data).height()),true);return InteractionResult.FAIL;}
-        if(!level.m_7967_(poster))return InteractionResult.FAIL;
-        level.m_142346_(p,GameEvent.f_157810_,pos);
-        if(!p.m_150110_().f_35937_)s.m_41774_(1);
-        return InteractionResult.CONSUME;
-    }
-    @Override public void m_7373_(ItemStack stack,Level level,List<Component> lines,TooltipFlag flag){
-        CompoundTag d=stack.m_41784_().m_128469_("Drawing");
-        if(DrawingData.headerValid(d)){lines.add(Component.m_237113_(d.m_128461_("Title")));lines.add(Component.m_237110_("tooltip.create_posters.views",d.m_128437_("Views",10).size()));}
-        lines.add(Component.m_237110_("tooltip.create_posters.wall",DrawingData.options(d).width(),DrawingData.options(d).height()));
-    }
+   public PosterItem(Item.Properties properties) {
+      super(properties);
+   }
+
+   @Override
+   public InteractionResult useOn(UseOnContext context) {
+      Player player = context.getPlayer();
+      Level level = context.getLevel();
+      Direction face = context.getClickedFace();
+      ItemStack stack = context.getItemInHand();
+      if (face.getAxis().isVertical()) {
+         return InteractionResult.FAIL;
+      }
+      BlockPos pos = context.getClickedPos().relative(face);
+      if (player == null || !player.mayUseItemAt(pos, face, stack)) {
+         return InteractionResult.FAIL;
+      }
+      CompoundTag drawing = drawing(stack);
+      if (!DrawingData.valid(drawing)) {
+         return InteractionResult.FAIL;
+      }
+      if (level.isClientSide) {
+         return InteractionResult.SUCCESS;
+      }
+      PosterEntity poster = new PosterEntity(level, pos, face, drawing);
+      if (!poster.survives()) {
+         player.displayClientMessage(Component.translatable("message.create_posters.wall",
+            DrawingData.options(drawing).width(), DrawingData.options(drawing).height()), true);
+         return InteractionResult.FAIL;
+      }
+      if (!level.addFreshEntity(poster)) {
+         return InteractionResult.FAIL;
+      }
+      level.gameEvent(player, GameEvent.ENTITY_PLACE, pos);
+      if (!player.getAbilities().instabuild) {
+         stack.shrink(1);
+      }
+      return InteractionResult.SUCCESS;
+   }
+
+   public static CompoundTag drawing(ItemStack stack) {
+      return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound("Drawing");
+   }
+
+   public static void setDrawing(ItemStack stack, CompoundTag drawing) {
+      CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+      tag.put("Drawing", drawing);
+      stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+   }
+
+   @Override
+   public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+      CompoundTag drawing = drawing(stack);
+      if (DrawingData.headerValid(drawing)) {
+         tooltip.add(Component.literal(drawing.getString("Title")).withStyle(ChatFormatting.WHITE));
+         tooltip.add(Component.translatable("tooltip.create_posters.views", drawing.getList("Views", 10).size()).withStyle(ChatFormatting.GRAY));
+      }
+      tooltip.add(Component.translatable("tooltip.create_posters.wall",
+         DrawingData.options(drawing).width(), DrawingData.options(drawing).height()).withStyle(ChatFormatting.DARK_GRAY));
+   }
 }

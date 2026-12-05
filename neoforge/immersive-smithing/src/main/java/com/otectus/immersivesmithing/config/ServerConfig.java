@@ -133,9 +133,9 @@ public final class ServerConfig {
                 .define("suppressSmithingTableUpgrades", true);
         AUTO_DETECT_EQUIPMENT = b.comment("Generate smithing recipes by analysing crafting recipes of weapons, tools, armor and metal shields.")
                 .define("autoDetectEquipment", true);
-        AUTO_DETECT_MODDED_METALS = b.comment("Create material families from forge:ingots/<metal> tags that no datapack defines.")
+        AUTO_DETECT_MODDED_METALS = b.comment("Create material families from c:ingots/<metal> tags that no datapack defines (ids keep the forge: namespace the datapacks use).")
                 .define("autoDetectModdedMetals", true);
-        AUTO_METAL_EXCLUSIONS = b.comment("forge:ingots/<name> tags that are never turned into material families.")
+        AUTO_METAL_EXCLUSIONS = b.comment("Metals (as in c:ingots/<name>) that are never turned into material families.")
                 .defineListAllowEmpty("autoMetalExclusions", List.of("brick", "nether_brick"), o -> o instanceof String);
         RECIPE_BLACKLIST = b.comment("Native recipe ids (crafting or smithing table, e.g. minecraft:iron_sword) that automatic detection never",
                         "converts and that are never disabled. Another recipe for the same item may still be converted; this one stays.")

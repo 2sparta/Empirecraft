@@ -1,6 +1,5 @@
 package com.otectus.immersivesmithing.compat.spartanweaponry;
 
-import com.oblivioussp.spartanweaponry.entity.projectile.ThrowingWeaponEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
@@ -15,6 +14,12 @@ public final class SpartanCompat {
 
     /** The weapon a thrown Spartan projectile (javelin, tomahawk, throwing knife, boomerang) carries, or empty. */
     public static ItemStack thrownWeapon(Entity entity) {
-        return entity instanceof ThrowingWeaponEntity thrown ? thrown.getWeaponItem() : ItemStack.EMPTY;
+        if (entity == null) return ItemStack.EMPTY;
+        try {
+            Object weapon = entity.getClass().getMethod("getWeaponItem").invoke(entity);
+            return weapon instanceof ItemStack stack ? stack : ItemStack.EMPTY;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return ItemStack.EMPTY;
+        }
     }
 }

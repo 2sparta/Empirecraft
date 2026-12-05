@@ -10,10 +10,10 @@ import ua.empirecraft.forging.RangedQuality;
 
 @Mixin(targets = {"com.TBK.medieval_boomsticks.common.items.RechargeItem"}, remap = false)
 public abstract class CrossbowQualityMixin {
-    @Redirect(method = "m_40894_", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;m_7967_(Lnet/minecraft/world/entity/Entity;)Z"))
+    @Redirect(method = "shootProjectile", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
     private static boolean empirecraft$crossbowQuality(Level level, Entity projectile, Level originalLevel, LivingEntity shooter,
         InteractionHand hand, ItemStack weapon, ItemStack ammo, float pitch, boolean creative, float speed, float spread, float angle) {
         RangedQuality.mark(projectile, weapon);
-        return level.m_7967_(projectile);
+        return level.addFreshEntity(projectile);
     }
 }

@@ -1,7 +1,7 @@
 package com.otectus.immersivesmithing.network.packet;
 
 import com.otectus.immersivesmithing.minigame.SessionManager;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 public record CastIngotsPacket(int sessionId, int sequence, ResourceLocation item, int count)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<CastIngotsPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "cast_ingots"));
-    public static final StreamCodec<FriendlyByteBuf, CastIngotsPacket> STREAM_CODEC = CustomPacketPayload.codec(CastIngotsPacket::encode, CastIngotsPacket::decode);
+    public static final StreamCodec<RegistryFriendlyByteBuf, CastIngotsPacket> STREAM_CODEC = CustomPacketPayload.codec(CastIngotsPacket::encode, CastIngotsPacket::decode);
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
@@ -23,14 +23,14 @@ public record CastIngotsPacket(int sessionId, int sequence, ResourceLocation ite
     }
 
 
-    public void encode(FriendlyByteBuf buf) {
+    public void encode(RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(sessionId);
         buf.writeVarInt(sequence);
         buf.writeResourceLocation(item);
         buf.writeVarInt(Math.max(0, count));
     }
 
-    public static CastIngotsPacket decode(FriendlyByteBuf buf) {
+    public static CastIngotsPacket decode(RegistryFriendlyByteBuf buf) {
         return new CastIngotsPacket(buf.readVarInt(), buf.readVarInt(), buf.readResourceLocation(), buf.readVarInt());
     }
 

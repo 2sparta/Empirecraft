@@ -30,7 +30,7 @@ public class HotWorkpieceItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         var data = WorkpieceCodec.getHeld(stack);
         if (data.isPresent()) SmithingTongsItem.appendWorkpiece(data.get(), tooltip);
         else if (WorkpieceCodec.isHolding(stack)) tooltip.add(Component.translatable("tooltip.immersive_smithing.workpiece.unreadable").withStyle(ChatFormatting.RED));

@@ -18,6 +18,6 @@ public abstract class EpicDecorationNameMixin {
     @Inject(method = "takeApart", at = @At("RETURN"))
     private static void immersiveSmithing$personalName(ItemStack input, CallbackInfoReturnable<List<ItemStack>> cir) {
         if (!input.has(DataComponents.CUSTOM_NAME) || !Integrations.enabled(BuiltInRegistries.ITEM.getKey(input.getItem()).getNamespace())) return;
-        for (ItemStack result : cir.getReturnValue()) if (result.is(input.getItem())) result.setHoverName(input.getHoverName().copy());
+        for (ItemStack result : cir.getReturnValue()) if (result.is(input.getItem())) result.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, input.getHoverName().copy());
     }
 }

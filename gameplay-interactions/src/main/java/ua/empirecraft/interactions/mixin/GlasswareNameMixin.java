@@ -12,9 +12,9 @@ import ua.empirecraft.interactions.Glassware;
 
 @Mixin(value = FluidContainerItem.class, remap = false)
 public abstract class GlasswareNameMixin {
-    @Inject(method = "m_7626_", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "getName", at = @At("HEAD"), cancellable = true)
     private void empirecraft$boiledName(ItemStack stack, CallbackInfoReturnable<Component> result) {
-        if (Glassware.isBoiled(Glassware.contents(stack))) {
+        if (Glassware.isBoiled(stack)) {
             var name = ((Item) (Object) this).getDescriptionId(stack);
             result.setReturnValue(Component.translatable(name + ".filled",
                 Component.translatable("item.legendarysurvivaloverhaul.purified_water_bottle")));

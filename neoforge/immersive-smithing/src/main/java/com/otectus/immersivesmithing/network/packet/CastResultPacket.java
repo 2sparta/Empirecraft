@@ -2,7 +2,7 @@ package com.otectus.immersivesmithing.network.packet;
 
 import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -20,7 +20,7 @@ import java.util.List;
 public record CastResultPacket(int sessionId, int sequence, ItemStack cast, int moltenUnits, List<OpenForgeScreenPacket.Entry> entries,
                                List<OpenForgeScreenPacket.CastOption> castOptions, Component message, boolean closed)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<CastResultPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "cast_result"));
-    public static final StreamCodec<FriendlyByteBuf, CastResultPacket> STREAM_CODEC = CustomPacketPayload.codec(CastResultPacket::encode, CastResultPacket::decode);
+    public static final StreamCodec<RegistryFriendlyByteBuf, CastResultPacket> STREAM_CODEC = CustomPacketPayload.codec(CastResultPacket::encode, CastResultPacket::decode);
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
@@ -28,7 +28,7 @@ public record CastResultPacket(int sessionId, int sequence, ItemStack cast, int 
     }
 
 
-    public void encode(FriendlyByteBuf buf) {
+    public void encode(RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(sessionId);
         buf.writeVarInt(sequence);
         Buf.writeItem(buf, cast);
@@ -39,7 +39,7 @@ public record CastResultPacket(int sessionId, int sequence, ItemStack cast, int 
         buf.writeBoolean(closed);
     }
 
-    public static CastResultPacket decode(FriendlyByteBuf buf) {
+    public static CastResultPacket decode(RegistryFriendlyByteBuf buf) {
         return new CastResultPacket(buf.readVarInt(), buf.readVarInt(), Buf.readItem(buf), buf.readVarInt(),
                 OpenForgeScreenPacket.readEntries(buf), OpenForgeScreenPacket.readCastOptions(buf), Buf.readComponent(buf), buf.readBoolean());
     }

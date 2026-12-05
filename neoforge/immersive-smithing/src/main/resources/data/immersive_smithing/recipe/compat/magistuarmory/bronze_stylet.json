@@ -1,0 +1,28 @@
+{
+  "type": "immersive_smithing:smithing",
+  "material": "forge:bronze",
+  "source_policy": "epic_knights",
+  "result": {
+    "id": "magistuarmory:bronze_stylet"
+  },
+  "forge_pattern": "immersive_smithing:standard",
+  "anvil_pattern": "immersive_smithing:dagger",
+  "replaces": [
+    "magistuarmory:bronze_stylet"
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "magistuarmory"
+    },
+    {
+      "type": "immersive_smithing:mod_version",
+      "modid": "magistuarmory",
+      "versions": "[10.15]"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "magistuarmory:bronze_stylet"
+    }
+  ]
+}

@@ -312,20 +312,39 @@ public final class ServerConfigSource {
      * Binds a configuration to the spec. NeoForge 21.1 dropped {@code ModConfig#setConfig}; the spec takes a loaded
      * configuration through {@link IConfigSpec#acceptConfig}, which corrects it and clears the value caches the same way.
      */
-    private static void bindSpec(CommentedConfig config) {
-        ServerConfig.SPEC.acceptConfig(new BoundConfig(config));
+    /** Client only: applies the effective configuration a remote server sent. */
+    public static void applySynced(byte[] toml) {
+        bindSpec(decode(toml));
     }
 
-    /** A {@link IConfigSpec.ILoadedConfig} over a configuration this class owns. */
-    private record BoundConfig(CommentedConfig config) implements IConfigSpec.ILoadedConfig {
-        @Override
-        public CommentedConfig config() {
-            return config;
-        }
+    /** Client only: drops the synced values so the defaults apply again. */
+    public static void clearSynced() {
+        bindSpec(CommentedConfig.inMemory());
+    }
 
-        @Override
-        public void save() {
-            if (config instanceof CommentedFileConfig file && !file.isClosed()) file.save();
+    private static void bindSpec(CommentedConfig config) {
+        try {
+            Path path = config instanceof CommentedFileConfig file ? file.getNioPath() : null;
+            ServerConfig.SPEC.acceptConfig((IConfigSpec.ILoadedConfig) LOADED_CONFIG.newInstance(config, path, null));
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Could not bind the server configuration", e);
+        }
+    }
+
+    /**
+     * NeoForge's own {@link IConfigSpec.ILoadedConfig} over a configuration this class owns. The type is sealed to
+     * its package-private record, so it can only be made this way.
+     */
+    private static final java.lang.reflect.Constructor<?> LOADED_CONFIG = loadedConfigConstructor();
+
+    private static java.lang.reflect.Constructor<?> loadedConfigConstructor() {
+        try {
+            var constructor = Class.forName("net.neoforged.fml.config.LoadedConfig")
+                    .getDeclaredConstructor(CommentedConfig.class, Path.class, ModConfig.class);
+            constructor.setAccessible(true);
+            return constructor;
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("NeoForge LoadedConfig is unavailable", e);
         }
     }
 

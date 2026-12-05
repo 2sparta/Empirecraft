@@ -6,15 +6,15 @@ import com.otectus.immersivesmithing.minigame.EquipmentClassifier;
 import com.otectus.immersivesmithing.registry.ModItems;
 import com.otectus.immersivesmithing.registry.ModRecipeSerializers;
 import com.otectus.immersivesmithing.registry.ModRecipeTypes;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -28,7 +28,7 @@ import java.util.List;
  * which forge and anvil patterns it uses. Explicit recipes come from datapacks; automatic ones are generated
  * from crafting recipes at reload and inserted into the recipe manager so clients (and JEI) receive them too.
  */
-public class SmithingRecipe implements Recipe<Container> {
+public class SmithingRecipe implements Recipe<RecipeInput> {
     private final ResourceLocation id;
     private final ResourceLocation family;
     private final int metalUnits;
@@ -162,12 +162,12 @@ public class SmithingRecipe implements Recipe<Container> {
     }
 
     @Override
-    public boolean matches(Container container, Level level) {
+    public boolean matches(RecipeInput input, Level level) {
         return false;
     }
 
     @Override
-    public ItemStack assemble(Container container, RegistryAccess access) {
+    public ItemStack assemble(RecipeInput input, HolderLookup.Provider access) {
         return result.copy();
     }
 
@@ -203,7 +203,6 @@ public class SmithingRecipe implements Recipe<Container> {
         return new ItemStack(ModItems.SMITHS_FORGE.get());
     }
 
-    @Override
     public ResourceLocation getId() {
         return id;
     }

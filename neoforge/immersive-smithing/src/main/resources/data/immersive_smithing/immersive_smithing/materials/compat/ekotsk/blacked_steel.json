@@ -1,14 +1,14 @@
 {
   "conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "ekotsk"
     },
     {
-      "type": "forge:not",
+      "type": "neoforge:not",
       "value": {
-        "type": "forge:tag_empty",
-        "tag": "forge:ingots/blacked_steel"
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/blacked_steel"
       }
     }
   ],
@@ -16,15 +16,15 @@
   "display_name": "material.forge.blacked_steel",
   "sources": [
     {
-      "tag": "forge:ingots/blacked_steel",
+      "tag": "c:ingots/blacked_steel",
       "units": 9
     },
     {
-      "tag": "forge:nuggets/blacked_steel",
+      "tag": "c:nuggets/blacked_steel",
       "units": 1
     },
     {
-      "tag": "forge:storage_blocks/blacked_steel",
+      "tag": "c:storage_blocks/blacked_steel",
       "units": 81
     }
   ],

@@ -1,10 +1,10 @@
 {
   "conditions": [
     {
-      "type": "forge:not",
+      "type": "neoforge:not",
       "value": {
-        "type": "forge:tag_empty",
-        "tag": "forge:ingots/nickel"
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/nickel"
       }
     }
   ],
@@ -12,23 +12,23 @@
   "display_name": "material.forge.nickel",
   "sources": [
     {
-      "tag": "forge:ingots/nickel",
+      "tag": "c:ingots/nickel",
       "units": 9
     },
     {
-      "tag": "forge:nuggets/nickel",
+      "tag": "c:nuggets/nickel",
       "units": 1
     },
     {
-      "tag": "forge:storage_blocks/nickel",
+      "tag": "c:storage_blocks/nickel",
       "units": 81
     },
     {
-      "tag": "forge:raw_materials/nickel",
+      "tag": "c:raw_materials/nickel",
       "units": 9
     },
     {
-      "tag": "forge:storage_blocks/raw_nickel",
+      "tag": "c:storage_blocks/raw_nickel",
       "units": 81
     }
   ],

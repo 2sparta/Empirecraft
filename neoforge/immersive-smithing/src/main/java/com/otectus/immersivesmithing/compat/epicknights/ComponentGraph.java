@@ -175,7 +175,8 @@ public final class ComponentGraph {
     }
 
     public static void add(Map<String, Part> auxiliary, Ingredient ingredient, Fraction count) {
-        String key = ingredient.toJson().toString();
+        String key = net.neoforged.neoforge.common.crafting.CraftingHelper.makeIngredientCodec(false)
+                .encodeStart(com.mojang.serialization.JsonOps.INSTANCE, ingredient).getOrThrow().toString();
         auxiliary.merge(key, new Part(ingredient, count), (a, b) -> new Part(a.ingredient(), a.count().add(b.count())));
     }
 

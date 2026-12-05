@@ -1,0 +1,18 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "H",
+    "S"
+  ],
+  "key": {
+    "H": {
+      "item": "tfc:metal/knife_blade/bronze"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "tfc:metal/knife/bronze"
+  }
+}

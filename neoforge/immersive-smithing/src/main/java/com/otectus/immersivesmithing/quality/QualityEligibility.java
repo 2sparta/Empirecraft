@@ -29,7 +29,7 @@ public final class QualityEligibility {
     public static boolean canCarryQuality(ItemStack stack, Level level) {
         if (!level.isClientSide) return canCarryQuality(stack);
         boolean forged = level.getRecipeManager().getAllRecipesFor(ModRecipeTypes.SMITHING.get()).stream()
-                .anyMatch(r -> r.resultItem() == stack.getItem());
+                .anyMatch(r -> r.value().resultItem() == stack.getItem());
         return canCarryQuality(stack, forged);
     }
 

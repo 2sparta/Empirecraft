@@ -1,0 +1,38 @@
+{
+  "en_us": {
+    "hud.empirecraft_stamina.no_server_state": "Stamina: no state from the server — the mod is missing on the server",
+    "hud.empirecraft_stamina.open_visor": "Open the visor",
+    "key.categories.empirecraft_stamina": "Empirecraft Stamina",
+    "key.empirecraft_stamina.jog": "Trot",
+    "key.empirecraft_stamina.visor": "Raise / lower visor",
+    "message.empirecraft_stamina.visor_down": "Visor lowered",
+    "message.empirecraft_stamina.visor_none": "This helmet has no visor to move",
+    "message.empirecraft_stamina.visor_up": "Visor raised",
+    "tooltip.empirecraft_stamina.legs": "Stamina: running costs +%s%%",
+    "tooltip.empirecraft_stamina.weight": "Weight: %s"
+  },
+  "ru_ru": {
+    "hud.empirecraft_stamina.no_server_state": "Стамина: сервер не передаёт состояние — мод не установлен на сервере",
+    "hud.empirecraft_stamina.open_visor": "Откройте забрало",
+    "key.categories.empirecraft_stamina": "Выносливость Empirecraft",
+    "key.empirecraft_stamina.jog": "Трусца",
+    "key.empirecraft_stamina.visor": "Поднять / опустить забрало",
+    "message.empirecraft_stamina.visor_down": "Забрало опущено",
+    "message.empirecraft_stamina.visor_none": "У этого шлема нет забрала",
+    "message.empirecraft_stamina.visor_up": "Забрало поднято",
+    "tooltip.empirecraft_stamina.legs": "Стамина: бег тратит +%s%%",
+    "tooltip.empirecraft_stamina.weight": "Вес: %s"
+  },
+  "uk_ua": {
+    "hud.empirecraft_stamina.no_server_state": "Стамина: сервер не передає стан — мод не встановлено на сервері",
+    "hud.empirecraft_stamina.open_visor": "Відкрийте забрало",
+    "key.categories.empirecraft_stamina": "Витривалість Empirecraft",
+    "key.empirecraft_stamina.jog": "Трусця",
+    "key.empirecraft_stamina.visor": "Підняти / опустити забрало",
+    "message.empirecraft_stamina.visor_down": "Забрало опущено",
+    "message.empirecraft_stamina.visor_none": "У цього шолома немає забрала",
+    "message.empirecraft_stamina.visor_up": "Забрало піднято",
+    "tooltip.empirecraft_stamina.legs": "Стамина: біг витрачає +%s%%",
+    "tooltip.empirecraft_stamina.weight": "Вага: %s"
+  }
+}

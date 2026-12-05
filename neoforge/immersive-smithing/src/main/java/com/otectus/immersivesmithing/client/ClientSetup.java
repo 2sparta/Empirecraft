@@ -33,8 +33,8 @@ public final class ClientSetup {
         modBus.addListener(com.otectus.immersivesmithing.client.work.WorkKeys::register);
         modBus.addListener(ClientSetup::onRegisterReloadListeners);
         modBus.addListener(ClientSetup::onRegisterOverlays);
-        MinecraftForge.EVENT_BUS.addListener(ClientConfigSync::onLoggingOut);
-        MinecraftForge.EVENT_BUS.register(WorkClientEvents.class);
+        NeoForge.EVENT_BUS.addListener(ClientConfigSync::onLoggingOut);
+        NeoForge.EVENT_BUS.register(WorkClientEvents.class);
     }
 
     private static void onRegisterReloadListeners(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
@@ -43,8 +43,8 @@ public final class ClientSetup {
 
     /** The World-view work status, drawn under the crosshair while looking at a station with work on it. */
     private static void onRegisterOverlays(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
-        event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR, "work_status",
-                (gui, graphics, partialTick, width, height) -> WorkClientEvents.renderWorldStatus(graphics, width, height));
+        event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR, ImmersiveSmithing.id("work_status"),
+                (graphics, delta) -> WorkClientEvents.renderWorldStatus(graphics, graphics.guiWidth(), graphics.guiHeight()));
     }
 
     private static void onRegisterModels(ModelEvent.RegisterAdditional event) {

@@ -1,7 +1,6 @@
 package com.otectus.immersivesmithing.client;
 
 import com.otectus.immersivesmithing.ImmersiveSmithing;
-import com.otectus.immersivesmithing.config.ServerConfig;
 import com.otectus.immersivesmithing.config.ServerConfigSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
@@ -19,7 +18,7 @@ public final class ClientConfigSync {
     public static void apply(byte[] toml) {
         if (Minecraft.getInstance().isLocalServer()) return;
         try {
-            ServerConfig.SPEC.setConfig(ServerConfigSource.decode(toml));
+            ServerConfigSource.applySynced(toml);
         } catch (RuntimeException e) {
             ImmersiveSmithing.LOGGER.error("Could not apply the server's Immersive Smithing configuration", e);
         }
@@ -29,7 +28,7 @@ public final class ClientConfigSync {
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         Connection connection = event.getConnection();
         boolean remote = connection != null ? !connection.isMemoryConnection() : !Minecraft.getInstance().isLocalServer();
-        if (remote) ServerConfig.SPEC.setConfig(null);
+        if (remote) ServerConfigSource.clearSynced();
     }
 
     private ClientConfigSync() {}

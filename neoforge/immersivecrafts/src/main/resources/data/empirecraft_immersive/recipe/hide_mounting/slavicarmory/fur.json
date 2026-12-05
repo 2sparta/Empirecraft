@@ -1,0 +1,10 @@
+{
+  "type": "immersive_tanning:hide_mounting",
+  "size": "medium",
+  "trait": "immersive_tanning:insulating",
+  "ingredient": [
+    {
+      "item": "slavicarmory:fur"
+    }
+  ]
+}

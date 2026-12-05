@@ -1,7 +1,7 @@
 {
   "conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "irons_spellbooks"
     }
   ],
@@ -9,11 +9,11 @@
   "display_name": "material.forge.mithril",
   "sources": [
     {
-      "tag": "forge:ingots/mithril",
+      "tag": "c:ingots/mithril",
       "units": 9
     },
     {
-      "tag": "forge:storage_blocks/mithril",
+      "tag": "c:storage_blocks/mithril",
       "units": 81
     }
   ],

@@ -36,7 +36,8 @@ public final class QualityInheritance {
                 && com.otectus.immersivesmithing.compat.epicknights.EpicEquipment.role(source) != decoration) return false;
         com.otectus.immersivesmithing.recipe.UpgradeStackData.transfer(source, result);
         // Includes fractional durability carry, signing rights, title and inscription, not just the two scores.
-        result.getOrCreateTag().put(QualityData.ROOT, StackData.root(source, QualityData.ROOT).copy());
+        net.minecraft.nbt.CompoundTag inherited = StackData.root(source, QualityData.ROOT).copy();
+        StackData.update(result, QualityData.ROOT, root -> root.merge(inherited));
         RecyclingData.inherit(result, inputs);
         return true;
     }

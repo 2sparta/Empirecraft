@@ -3,7 +3,7 @@ package ua.empirecraft.interactions;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -15,8 +15,8 @@ public final class DisabledAlexBlocks {
     static void load() {
         var blocks = new HashSet<Block>();
         for (String name : IDS) {
-            var key = new ResourceLocation("alexsmobs", name);
-            if (ForgeRegistries.BLOCKS.containsKey(key)) blocks.add(ForgeRegistries.BLOCKS.getValue(key));
+            var key = ResourceLocation.fromNamespaceAndPath("alexsmobs", name);
+            if (BuiltInRegistries.BLOCK.containsKey(key)) blocks.add(BuiltInRegistries.BLOCK.get(key));
         }
         disabled = Set.copyOf(blocks);
     }

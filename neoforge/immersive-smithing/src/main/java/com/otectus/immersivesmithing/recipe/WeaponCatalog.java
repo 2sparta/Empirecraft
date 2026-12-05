@@ -55,7 +55,7 @@ public final class WeaponCatalog {
         Integrations.forNamespace(namespace).ifPresent(i -> root.addProperty("integration", i.id()));
         // The other mods change routes (a tin supplier, Swappable Helms): the catalog is only comparable within one set.
         JsonArray loaded = new JsonArray();
-        ModList.get().getMods().stream().map(m -> m.getModId()).filter(id -> !List.of("minecraft", "forge", "immersive_smithing").contains(id))
+        ModList.get().getMods().stream().map(m -> m.getModId()).filter(id -> !List.of("minecraft", "neoforge", "forge", "immersive_smithing").contains(id))
                 .sorted().forEach(loaded::add);
         root.add("loaded_mods", loaded);
         JsonObject versions = new JsonObject();
@@ -97,7 +97,8 @@ public final class WeaponCatalog {
     static boolean isEquipment(ItemStack stack) {
         if (EquipmentClassifier.isCandidate(stack)) return true;
         if (stack.getMaxStackSize() != 1) return false;
-        return stack.isDamageableItem() || !stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE).isEmpty();
+        return stack.isDamageableItem() || stack.getAttributeModifiers().modifiers().stream()
+                .anyMatch(modifier -> modifier.attribute() == Attributes.ATTACK_DAMAGE);
     }
 
     private static JsonObject entry(ItemStack stack, SmithingData data, RegistryAccess access, List<Recipe<?>> sources) {
@@ -135,10 +136,10 @@ public final class WeaponCatalog {
             ResourceLocation serializer = SourceRecipes.serializerId(r);
             n.addProperty("type", serializer != null ? serializer.toString() : "?");
             JsonArray ingredients = new JsonArray();
-            r.getIngredients().forEach(ingredient -> ingredients.add(ingredient.toJson()));
+            r.getIngredients().forEach(ingredient -> ingredients.add(ingredientJson(ingredient)));
             n.add("ingredients", ingredients);
             n.addProperty("result_count", r.getResultItem(access).getCount());
-            n.addProperty("result_nbt", r.getResultItem(access).save(new net.minecraft.nbt.CompoundTag()).toString());
+            n.addProperty("result_nbt", r.getResultItem(access).save(access).toString());
             String state;
             if (data.suppressedRecipes().containsKey(SmithingData.idOf(r))) state = "disabled: replaced by the forge recipe";
             else if (data.retainedRecipes().containsKey(SmithingData.idOf(r))) state = "kept: " + data.retainedRecipes().get(SmithingData.idOf(r));
@@ -240,7 +241,13 @@ public final class WeaponCatalog {
      * the description does not change when another mod adds items to the tag.
      */
     static String describe(AuxiliaryIngredient aux) {
-        return aux.count() + "x " + describe(aux.ingredient().toJson()) + (aux.consumesEquipment() ? " (reworked)" : "");
+        return aux.count() + "x " + describe(ingredientJson(aux.ingredient())) + (aux.consumesEquipment() ? " (reworked)" : "");
+    }
+
+    private static com.google.gson.JsonElement ingredientJson(net.minecraft.world.item.crafting.Ingredient ingredient) {
+        return net.neoforged.neoforge.common.crafting.CraftingHelper.makeIngredientCodec(false)
+                .encodeStart(com.mojang.serialization.JsonOps.INSTANCE, ingredient)
+                .result().orElseGet(() -> new com.google.gson.JsonPrimitive("?"));
     }
 
     private static String describe(com.google.gson.JsonElement json) {

@@ -22,7 +22,7 @@ public class StationBlockItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.immersive_smithing.guide_link", GuideData.chapterTitle(guideChapter))
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));

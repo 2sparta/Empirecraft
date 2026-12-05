@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import ua.empirecraft.tfc.RegionalSoilPalette.Soil;
 
 final class CropProfiles {
@@ -46,7 +46,7 @@ final class CropProfiles {
     }
 
     private static Profile resolve(Block block) {
-        var id = ForgeRegistries.BLOCKS.getKey(block);
+        var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
         if (id == null || id.getNamespace().equals("tfc")) return null;
         Profile profile = PROFILES.get(id);
         if (profile != null) return profile;
@@ -70,7 +70,7 @@ final class CropProfiles {
                 var profile = new Profile(NutrientType.valueOf(row.get("nutrient").getAsString()),
                     Set.copyOf(preferred), Set.copyOf(tolerated));
                 for (var value : row.getAsJsonArray("blocks")) {
-                    var id = new ResourceLocation(value.getAsString());
+                    var id = ResourceLocation.parse(value.getAsString());
                     if (result.put(id, profile) != null) throw new IllegalArgumentException("Duplicate crop " + id);
                 }
             }

@@ -75,7 +75,7 @@ public final class QualityHooks {
                 return; // shields are efficacy-neutral unless a handler says otherwise
             }
 
-            EquipmentSlot slot = net.minecraft.world.entity.LivingEntity.getEquipmentSlotForItem(stack);
+            EquipmentSlot slot = stack.getEquipmentSlot();
             net.minecraft.world.entity.EquipmentSlotGroup group = net.minecraft.world.entity.EquipmentSlotGroup.bySlot(slot);
             java.util.List<net.minecraft.world.item.component.ItemAttributeModifiers.Entry> original = event.getModifiers();
 

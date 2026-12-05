@@ -183,17 +183,17 @@ public class SmithsForgeBlock extends BaseEntityBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+    public net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         ItemStack held = player.getItemInHand(hand);
-        if (player.isSecondaryUseActive() && held.getItem() instanceof BlockItem) return InteractionResult.PASS;
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (player.isSecondaryUseActive() && held.getItem() instanceof BlockItem) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (level.isClientSide) return net.minecraft.world.ItemInteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof SmithsForgeBlockEntity forge) || !(player instanceof ServerPlayer sp)) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         net.minecraft.world.phys.Vec3 local = StationLayout.toLocal(pos, state.getValue(FACING), hit.getLocation());
         interact(sp, forge, held, hand, local);
-        return InteractionResult.CONSUME;
+        return net.minecraft.world.ItemInteractionResult.CONSUME;
     }
 
     private void interact(ServerPlayer player, SmithsForgeBlockEntity forge, ItemStack held, InteractionHand hand, net.minecraft.world.phys.Vec3 local) {

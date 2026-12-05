@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import net.minecraftforge.network.NetworkHooks;
 import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
 
 public final class CastingBlock extends BaseEntityBlock {
@@ -32,12 +31,13 @@ public final class CastingBlock extends BaseEntityBlock {
     }
     @Override public BlockState rotate(BlockState state,Rotation rotation){return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));}
     @Override public BlockState mirror(BlockState state,Mirror mirror){return state.rotate(mirror.getRotation(state.getValue(FACING)));}
+    @Override protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec(){return simpleCodec(CastingBlock::new);}
     @Override public RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Block.box(0,0,0,16,13,16);}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new CastingBlockEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,Casting.ENTITY.get(),CastingBlockEntity::serverTick);}
-    @Override public InteractionResult use(BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
-        if(!level.isClientSide&&level.getBlockEntity(pos) instanceof CastingBlockEntity table)NetworkHooks.openScreen((ServerPlayer)player,table,pos);
+    @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+        if(!level.isClientSide&&level.getBlockEntity(pos) instanceof CastingBlockEntity table)((ServerPlayer)player).openMenu(table,pos);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
     @Override public void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){

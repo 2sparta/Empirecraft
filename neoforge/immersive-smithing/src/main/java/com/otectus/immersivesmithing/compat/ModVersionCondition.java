@@ -23,6 +23,11 @@ public record ModVersionCondition(String modid, String versions) implements ICon
     ).apply(instance, ModVersionCondition::new));
 
     @Override
+    public MapCodec<? extends ICondition> codec() {
+        return CODEC;
+    }
+
+    @Override
     public boolean test(IContext context) {
         return ModList.get().getModContainerById(modid).map(c -> {
             try {

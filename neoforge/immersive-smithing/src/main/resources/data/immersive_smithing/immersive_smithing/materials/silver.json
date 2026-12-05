@@ -1,10 +1,10 @@
 {
   "conditions": [
     {
-      "type": "forge:not",
+      "type": "neoforge:not",
       "value": {
-        "type": "forge:tag_empty",
-        "tag": "forge:ingots/silver"
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
       }
     }
   ],
@@ -12,23 +12,23 @@
   "display_name": "material.forge.silver",
   "sources": [
     {
-      "tag": "forge:ingots/silver",
+      "tag": "c:ingots/silver",
       "units": 9
     },
     {
-      "tag": "forge:nuggets/silver",
+      "tag": "c:nuggets/silver",
       "units": 1
     },
     {
-      "tag": "forge:storage_blocks/silver",
+      "tag": "c:storage_blocks/silver",
       "units": 81
     },
     {
-      "tag": "forge:raw_materials/silver",
+      "tag": "c:raw_materials/silver",
       "units": 9
     },
     {
-      "tag": "forge:storage_blocks/raw_silver",
+      "tag": "c:storage_blocks/raw_silver",
       "units": 81
     }
   ],

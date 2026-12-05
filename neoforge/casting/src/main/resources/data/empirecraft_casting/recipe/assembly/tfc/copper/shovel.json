@@ -1,0 +1,18 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "H",
+    "S"
+  ],
+  "key": {
+    "H": {
+      "item": "tfc:metal/shovel_head/copper"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "tfc:metal/shovel/copper"
+  }
+}

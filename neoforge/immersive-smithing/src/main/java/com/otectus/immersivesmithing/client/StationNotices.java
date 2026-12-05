@@ -12,8 +12,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.overlay.ForgeGui;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -61,10 +60,12 @@ public final class StationNotices {
     }
 
     static void register(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.RECORD_OVERLAY, "station_notices", StationNotices::render);
+        event.registerAbove(VanillaGuiLayers.OVERLAY_MESSAGE, ImmersiveSmithing.id("station_notices"), StationNotices::render);
     }
 
-    private static void render(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
+    private static void render(GuiGraphics g, net.minecraft.client.DeltaTracker delta) {
+        int width = g.guiWidth();
+        int height = g.guiHeight();
         if (NOTICES.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         long now = Util.getMillis();
@@ -84,7 +85,7 @@ public final class StationNotices {
         int wrap = Math.max(80, Math.min(areaRight - areaLeft - 16, 340));
         // Above the action bar and whatever the HUD stacked above the hotbar (health, armour, air, mounts).
         boolean focused = com.otectus.immersivesmithing.client.work.FocusController.active();
-        int bottom = height - Math.max(focused ? 58 : 70, Math.max(gui.leftHeight, gui.rightHeight) + 24);
+        int bottom = height - (focused ? 58 : 70);
         if (focused) bottom = Math.min(bottom, com.otectus.immersivesmithing.client.work.WorkHud.noticeBottom(width, height));
         List<Notice> newestFirst = new ArrayList<>(NOTICES);
         java.util.Collections.reverse(newestFirst);

@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:bucket",
+    "tfc:wooden_bucket",
+    "tfc:ceramic/jug",
+    "#tfc:glass_bottles"
+  ]
+}

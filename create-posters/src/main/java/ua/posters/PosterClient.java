@@ -1,28 +1,50 @@
 package ua.posters;
 
+import com.simibubi.create.content.schematics.table.SchematicTableScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import com.simibubi.create.content.schematics.table.SchematicTableScreen;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.*;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
-@Mod.EventBusSubscriber(modid=CreatePosters.ID,value=Dist.CLIENT)
+@EventBusSubscriber(modid = CreatePosters.ID, value = Dist.CLIENT)
 public final class PosterClient {
-    @SubscribeEvent public static void screen(ScreenEvent.Init.Post e){
-        if(e.getScreen() instanceof SchematicTableScreen screen){
-            int x=screen.getGuiLeft(),y=screen.getGuiTop()-23;
-            if(y<2){x=Math.min(screen.f_96543_-87,screen.getGuiLeft()+screen.getXSize()-85);y=2;}
-            e.addListener(Button.m_253074_(Component.m_237115_("gui.create_posters.tab"),b->
-                Minecraft.m_91087_().m_91152_(new PosterScreen(screen))).m_252987_(x,y,85,20).m_253136_());
-        }
-    }
-    public static void result(PosterNetwork.Result r){if(Minecraft.m_91087_().f_91080_ instanceof PosterScreen s)s.result(r);}
-    @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e){PosterTextures.clear();}
-    @Mod.EventBusSubscriber(modid=CreatePosters.ID,value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
-    public static final class Registration {
-        @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(CreatePosters.POSTER.get(),PosterRenderer::new);}
-    }
+   private PosterClient() {}
+
+   @SubscribeEvent
+   public static void screen(ScreenEvent.Init.Post event) {
+      if (!(event.getScreen() instanceof SchematicTableScreen table)) {
+         return;
+      }
+      int x = table.getGuiLeft();
+      int y = table.getGuiTop() - 23;
+      if (y < 2) {
+         x = Math.min(table.width - 87, table.getGuiLeft() + table.getXSize() - 85);
+         y = 2;
+      }
+      event.addListener(
+         Button.builder(Component.translatable("gui.create_posters.tab"),
+               pressed -> Minecraft.getInstance().setScreen(new PosterScreen(table)))
+            .bounds(x, y, 85, 20).build());
+   }
+
+   public static void result(PosterNetwork.Result result) {
+      if (Minecraft.getInstance().screen instanceof PosterScreen screen) {
+         screen.result(result);
+      }
+   }
+
+   @SubscribeEvent
+   public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+      PosterTextures.clear();
+   }
+
+   @SubscribeEvent
+   public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+      event.registerEntityRenderer(CreatePosters.POSTER.get(), PosterRenderer::new);
+   }
 }

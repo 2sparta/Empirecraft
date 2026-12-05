@@ -204,7 +204,7 @@ public class SmithsForgeRenderer implements BlockEntityRenderer<SmithsForgeBlock
         pose.popPose();
         if (forge.plan() == null || forge.getLevel() == null) return;
         ItemStack planned = forge.getLevel().getRecipeManager().byKey(forge.plan())
-                .map(r -> r.getResultItem(forge.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+                .map(r -> r.value().getResultItem(forge.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
         if (planned.isEmpty()) return;
         // The pinned drawing: a sheet on the left rim with the piece drawn on it.
         RenderUtil.horizontalQuad(pose, buffers.getBuffer(RenderType.entitySolid(TextureAtlas.LOCATION_BLOCKS)), RenderUtil.sprite(PAPER),

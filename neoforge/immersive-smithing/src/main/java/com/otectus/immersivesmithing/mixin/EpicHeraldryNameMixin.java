@@ -24,7 +24,7 @@ public abstract class EpicHeraldryNameMixin {
         for (int slot = 0; slot < input.getContainerSize(); slot++) {
             ItemStack base = input.getItem(slot);
             if (base.is(result.getItem()) && base.has(DataComponents.CUSTOM_NAME)) {
-                result.setHoverName(base.getHoverName().copy());
+                result.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, base.getHoverName().copy());
                 return;
             }
         }

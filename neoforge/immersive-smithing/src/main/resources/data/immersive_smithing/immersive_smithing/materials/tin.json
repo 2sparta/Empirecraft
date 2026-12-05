@@ -1,10 +1,10 @@
 {
   "conditions": [
     {
-      "type": "forge:not",
+      "type": "neoforge:not",
       "value": {
-        "type": "forge:tag_empty",
-        "tag": "forge:ingots/tin"
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tin"
       }
     }
   ],
@@ -12,23 +12,23 @@
   "display_name": "material.forge.tin",
   "sources": [
     {
-      "tag": "forge:ingots/tin",
+      "tag": "c:ingots/tin",
       "units": 9
     },
     {
-      "tag": "forge:nuggets/tin",
+      "tag": "c:nuggets/tin",
       "units": 1
     },
     {
-      "tag": "forge:storage_blocks/tin",
+      "tag": "c:storage_blocks/tin",
       "units": 81
     },
     {
-      "tag": "forge:raw_materials/tin",
+      "tag": "c:raw_materials/tin",
       "units": 9
     },
     {
-      "tag": "forge:storage_blocks/raw_tin",
+      "tag": "c:storage_blocks/raw_tin",
       "units": 81
     }
   ],

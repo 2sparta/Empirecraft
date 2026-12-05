@@ -11,7 +11,7 @@ import ua.empirecraft.tfc.Chernozem;
 
 @Mixin(value = BlockEntityType.class, remap = false)
 public abstract class ChernozemFarmlandMixin {
-    @Inject(method = "m_155262_", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "isValid", at = @At("HEAD"), cancellable = true)
     private void empirecraft$validateFarmland(BlockState state, CallbackInfoReturnable<Boolean> result) {
         if (Chernozem.isFarmland(state.getBlock()) && (Object)this == TFCBlockEntities.FARMLAND.get()) {
             result.setReturnValue(true);

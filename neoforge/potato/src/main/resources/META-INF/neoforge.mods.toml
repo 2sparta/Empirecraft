@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/2sparta/EmpirecraftPack/issues"
+[[mods]]
+modId="empirecraft_potato"
+version="1.0.0"
+displayName="Empirecraft Potato Mode"
+displayTest="IGNORE_ALL_VERSION"
+description='''Optional client graphics preset for low-end computers. Enabled on installation. Preserves distance, entities, particles, animation, input, audio and gameplay. Removing the addon restores the player's own options.'''
+
+[[mixins]]
+config="empirecraft-potato.mixins.json"
+
+[[dependencies.empirecraft_potato]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.empirecraft_potato]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="CLIENT"

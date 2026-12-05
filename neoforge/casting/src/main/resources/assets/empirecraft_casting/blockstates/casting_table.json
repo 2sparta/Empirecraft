@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,lit=false,mold=false": {
+      "model": "empirecraft_casting:block/casting_table_empty",
+      "y": 0
+    },
+    "facing=north,lit=true,mold=false": {
+      "model": "empirecraft_casting:block/casting_table_empty",
+      "y": 0
+    },
+    "facing=north,lit=false,mold=true": {
+      "model": "empirecraft_casting:block/casting_table_mold",
+      "y": 0
+    },
+    "facing=north,lit=true,mold=true": {
+      "model": "empirecraft_casting:block/casting_table_active",
+      "y": 0
+    },
+    "facing=east,lit=false,mold=false": {
+      "model": "empirecraft_casting:block/casting_table_empty",
+      "y": 90
+    },
+    "facing=east,lit=true,mold=false": {
+      "model": "empirecraft_casting:block/casting_table_empty",
+      "y": 90
+    },
+    "facing=east,lit=false,mold=true": {
+      "model": "empirecraft_casting:block/casting_table_mold",
+      "y": 90
+    },
+    "facing=east,lit=true,mold=true": {
+      "model": "empirecraft_casting:block/casting_table_active",
+      "y": 90
+    },
+    "facing=south,lit=false,mold=false": {
+      "model": "empirecraft_casting:block/casting_table_empty",
+      "y": 180
+    },
+    "facing=south,lit=true,mold=false": {
+      "model": "empirecraft_casting:block/casting_table_empty",
+      "y": 180
+    },
+    "facing=south,lit=false,mold=true": {
+      "model": "empirecraft_casting:block/casting_table_mold",
+      "y": 180
+    },
+    "facing=south,lit=true,mold=true": {
+      "model": "empirecraft_casting:block/casting_table_active",
+      "y": 180
+    },
+    "facing=west,lit=false,mold=false": {
+      "model": "empirecraft_casting:block/casting_table_empty",
+      "y": 270
+    },
+    "facing=west,lit=true,mold=false": {
+      "model": "empirecraft_casting:block/casting_table_empty",
+      "y": 270
+    },
+    "facing=west,lit=false,mold=true": {
+      "model": "empirecraft_casting:block/casting_table_mold",
+      "y": 270
+    },
+    "facing=west,lit=true,mold=true": {
+      "model": "empirecraft_casting:block/casting_table_active",
+      "y": 270
+    }
+  }
+}

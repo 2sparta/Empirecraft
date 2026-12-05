@@ -35,8 +35,7 @@ public final class RenderUtil {
     /** An upward-facing quad at height {@code y}, spanning x0..x1 and z0..z1 in block units. */
     public static void horizontalQuad(PoseStack pose, VertexConsumer buffer, TextureAtlasSprite sprite,
                                       float x0, float z0, float x1, float z1, float y, int argb, int light) {
-        Matrix4f m = pose.last().pose();
-        Matrix3f n = pose.last().normal();
+        PoseStack.Pose p = pose.last();
         int a = (argb >>> 24) & 0xFF;
         int r = (argb >> 16) & 0xFF;
         int g = (argb >> 8) & 0xFF;
@@ -45,10 +44,10 @@ public final class RenderUtil {
         float u1 = sprite.getU(x1 * 16);
         float v0 = sprite.getV(z0 * 16);
         float v1 = sprite.getV(z1 * 16);
-        buffer.addVertex(m, x0, y, z0).setColor(r, g, b, a).setUv(u0, v0).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(n, 0, 1, 0);
-        buffer.addVertex(m, x0, y, z1).setColor(r, g, b, a).setUv(u0, v1).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(n, 0, 1, 0);
-        buffer.addVertex(m, x1, y, z1).setColor(r, g, b, a).setUv(u1, v1).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(n, 0, 1, 0);
-        buffer.addVertex(m, x1, y, z0).setColor(r, g, b, a).setUv(u1, v0).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(n, 0, 1, 0);
+        buffer.addVertex(p, x0, y, z0).setColor(r, g, b, a).setUv(u0, v0).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(0F, 1F, 0F);
+        buffer.addVertex(p, x0, y, z1).setColor(r, g, b, a).setUv(u0, v1).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(0F, 1F, 0F);
+        buffer.addVertex(p, x1, y, z1).setColor(r, g, b, a).setUv(u1, v1).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(0F, 1F, 0F);
+        buffer.addVertex(p, x1, y, z0).setColor(r, g, b, a).setUv(u1, v0).setUv1(OverlayTexture.NO_OVERLAY, OverlayTexture.NO_OVERLAY).setUv2(light & 0xFFFF, light >> 16).setNormal(0F, 1F, 0F);
     }
 
     private RenderUtil() {}

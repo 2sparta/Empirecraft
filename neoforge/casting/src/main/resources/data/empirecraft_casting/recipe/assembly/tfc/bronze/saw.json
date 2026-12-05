@@ -1,0 +1,25 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "HI",
+    "S "
+  ],
+  "key": {
+    "H": {
+      "item": "tfc:metal/saw_blade/bronze"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "I": {
+      "type": "tfc:heatable",
+      "ingredient": {
+        "item": "createbigcannons:bronze_ingot"
+      },
+      "min_temp": 570
+    }
+  },
+  "result": {
+    "item": "tfc:metal/saw/bronze"
+  }
+}

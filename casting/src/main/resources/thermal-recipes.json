@@ -1,0 +1,35 @@
+{
+  "empirecraft_casting:arquebus/matchlock": {
+    "type": "overgeared:forging",
+    "category": "tool_heads",
+    "tier": "stone",
+    "pattern": [
+      "NSN",
+      " I ",
+      " R "
+    ],
+    "key": {
+      "N": {
+        "item": "minecraft:iron_nugget"
+      },
+      "S": {
+        "item": "minecraft:string"
+      },
+      "I": {
+        "item": "create:iron_sheet"
+      },
+      "R": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "empirecraft_casting:matchlock"
+    },
+    "hammering": 3,
+    "has_quality": false,
+    "needs_minigame": false,
+    "requires_blueprint": false,
+    "quality_difficulty": "none",
+    "need_quenching": false
+  }
+}

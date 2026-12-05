@@ -1,0 +1,10 @@
+{
+  "type": "immersive_tanning:hide_mounting",
+  "size": "small",
+  "trait": "immersive_tanning:insulating",
+  "ingredient": [
+    {
+      "item": "naturalist:fur"
+    }
+  ]
+}

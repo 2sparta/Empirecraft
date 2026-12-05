@@ -16,8 +16,8 @@ import java.util.Set;
 
 /**
  * What a family's molten metal can be cast back into, resolved at every rebuild. Ingots are sources worth exactly one
- * ingot (9 units) that come from a {@code #forge:ingots/...} rule or are in {@code forge:ingots}; nuggets are 1-unit
- * sources from {@code #forge:nuggets/...} or in {@code forge:nuggets}. Raw ore, plates and other 9-unit items never
+ * ingot (9 units) that come from a {@code #c:ingots/...} rule or are in {@code c:ingots}; nuggets are 1-unit
+ * sources from {@code #c:nuggets/...} or in {@code c:nuggets}. Raw ore, plates and other 9-unit items never
  * qualify, so a family listed item by item (Cataclysm's metals) names its ingot in the material file's {@code casting}
  * entry. Several candidates are offered in a fixed order: the file's override, then {@code casting.preferredNamespaces},
  * then the family's own namespace, then the item id. The pool keeps the family only, never which mod's ingot went in.
@@ -59,12 +59,11 @@ public record CastOutputs(List<Output> ingots, List<Output> nuggets) {
 
     private static List<Output> candidates(ResourceLocation family, List<MaterialFamily.Source> sources, int units, Kind kind,
                                            @Nullable ResourceLocation override, List<String> preferred, CompatibilityReport report) {
-        String prefix = kind == Kind.INGOT ? "#forge:ingots/" : "#forge:nuggets/";
         Set<Item> found = new LinkedHashSet<>();
         Item chosen = null;
         for (MaterialFamily.Source source : sources) {
             if (source.units() != units) continue;
-            boolean tagged = source.rule().startsWith(prefix) || source.item().builtInRegistryHolder()
+            boolean tagged = isTagRule(source.rule(), kind) || source.item().builtInRegistryHolder()
                     .is(kind == Kind.INGOT ? Tags.Items.INGOTS : Tags.Items.NUGGETS);
             if (override != null && override.equals(BuiltInRegistries.ITEM.getKey(source.item()))) chosen = source.item();
             else if (tagged) found.add(source.item());
@@ -81,6 +80,14 @@ public record CastOutputs(List<Output> ingots, List<Output> nuggets) {
         if (chosen != null) out.add(new Output(chosen, units, kind));
         for (Item item : ordered) out.add(new Output(item, units, kind));
         return List.copyOf(out);
+    }
+
+    /** A rule names an ingot/nugget tag in any namespace: the conventional {@code c:} tags and older {@code forge:} alike. */
+    private static boolean isTagRule(String rule, Kind kind) {
+        if (!rule.startsWith("#")) return false;
+        int colon = rule.indexOf(':');
+        if (colon < 0) return false;
+        return rule.startsWith(kind == Kind.INGOT ? "ingots/" : "nuggets/", colon + 1);
     }
 
     /** Position among the preferred namespaces, then the family's own namespace, then everything else. */

@@ -1,10 +1,10 @@
 {
   "conditions": [
     {
-      "type": "forge:not",
+      "type": "neoforge:not",
       "value": {
-        "type": "forge:tag_empty",
-        "tag": "forge:ingots/steel"
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/steel"
       }
     }
   ],
@@ -12,23 +12,23 @@
   "display_name": "material.forge.steel",
   "sources": [
     {
-      "tag": "forge:ingots/steel",
+      "tag": "c:ingots/steel",
       "units": 9
     },
     {
-      "tag": "forge:nuggets/steel",
+      "tag": "c:nuggets/steel",
       "units": 1
     },
     {
-      "tag": "forge:storage_blocks/steel",
+      "tag": "c:storage_blocks/steel",
       "units": 81
     },
     {
-      "tag": "forge:raw_materials/steel",
+      "tag": "c:raw_materials/steel",
       "units": 9
     },
     {
-      "tag": "forge:storage_blocks/raw_steel",
+      "tag": "c:storage_blocks/raw_steel",
       "units": 81
     }
   ],

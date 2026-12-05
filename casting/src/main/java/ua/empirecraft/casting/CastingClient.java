@@ -1,12 +1,13 @@
 package ua.empirecraft.casting;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.client.gui.screens.MenuScreens;
 
-@Mod.EventBusSubscriber(modid=Casting.ID,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+@EventBusSubscriber(modid=Casting.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class CastingClient {
-    @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(()->MenuScreens.register(Casting.MENU.get(),CastingScreen::new));}
+    @SubscribeEvent public static void setup(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event){event.register(Casting.MENU.get(),CastingScreen::new);}
 }

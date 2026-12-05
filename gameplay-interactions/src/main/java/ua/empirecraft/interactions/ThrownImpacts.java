@@ -4,16 +4,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import ua.empirecraft.claimguard.WeaponGuard;
+
 
 public final class ThrownImpacts {
-    private static final boolean MOHIST = bukkit();
     private ThrownImpacts() {}
-
-    private static boolean bukkit() {
-        try { Class.forName("org.bukkit.Bukkit", false, ThrownImpacts.class.getClassLoader()); return true; }
-        catch (ClassNotFoundException missing) { return false; }
-    }
 
     public static boolean tracked(Entity entity) {
         return entity instanceof AbstractArrow && switch (entity.getClass().getName()) {
@@ -35,7 +29,7 @@ public final class ThrownImpacts {
             if (player instanceof ServerPlayer serverPlayer && !serverPlayer.getServer().isPvpAllowed()) return false;
         }
         if (target.isInvulnerableTo(arrow.damageSources().trident(arrow, owner == null ? arrow : owner))) return false;
-        return target.level().isClientSide || !MOHIST || WeaponGuard.damage(arrow, target);
+        return true;
     }
 
     public static boolean selfImpact(Entity projectile, Player defender, Player attacker) {

@@ -50,11 +50,7 @@ public class SmithsAnvilBlockEntity extends BlockEntity {
         super(ModBlockEntities.SMITHS_ANVIL.get(), pos, state);
     }
 
-    /** The visible workpiece/pile can rise above the block; retain normal frustum culling. */
-    @Override
-    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
-        return new net.minecraft.world.phys.AABB(worldPosition).inflate(0.25, 0, 0.25).expandTowards(0, 0.5, 0);
-    }
+    /** The visible workpiece/pile can rise above the block; the renderer carries the enlarged bounds. */
 
     @Nullable
     public WorkpieceData workpiece() {
@@ -265,13 +261,6 @@ public class SmithsAnvilBlockEntity extends BlockEntity {
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    /** Loads every update, including an empty one, so the client can never keep a workpiece the server no longer has. */
-    @Override
-    public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket packet) {
-        CompoundTag tag = packet.getTag();
-        load(tag != null ? tag : new CompoundTag());
     }
 
     public void sync() {

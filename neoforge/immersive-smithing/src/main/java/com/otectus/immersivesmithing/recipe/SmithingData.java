@@ -1,6 +1,7 @@
 package com.otectus.immersivesmithing.recipe;
 
 import com.otectus.immersivesmithing.recipe.SmithingData;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import com.otectus.immersivesmithing.ImmersiveSmithing;
 import com.otectus.immersivesmithing.api.ISmithingMaterialProvider;
 import com.otectus.immersivesmithing.api.ISmithingRecipeProvider;
@@ -433,9 +434,11 @@ public final class SmithingData {
 
         report.logInactiveBuiltIn();
         SmithingData data = new SmithingData(materials, active, recycling, excluded, suppressed, report.retainedById(), all, report);
-        manager.replaceRecipes(next.values());
+        List<RecipeHolder<?>> holders = new ArrayList<>(next.size());
+        next.forEach((id, recipe) -> holders.add(new RecipeHolder<>(id, recipe)));
+        manager.replaceRecipes(holders);
         Set<Recipe<?>> written = Collections.newSetFromMap(new IdentityHashMap<>());
-        written.addAll(manager.getRecipes());
+        holders.forEach(holder -> written.add(holder.value()));
         lastWritten = written;
         current = data;
         dirty = false;

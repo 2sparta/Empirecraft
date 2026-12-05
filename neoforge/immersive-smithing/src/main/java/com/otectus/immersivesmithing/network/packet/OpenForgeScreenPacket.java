@@ -3,7 +3,7 @@ package com.otectus.immersivesmithing.network.packet;
 import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.client.ClientPacketHandler;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.chat.Component;
@@ -21,7 +21,7 @@ import java.util.List;
 public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component familyName, int moltenUnits,
                                     @org.jetbrains.annotations.Nullable ResourceLocation plan, List<Entry> entries, List<CastOption> castOptions)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<OpenForgeScreenPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "open_forge_screen"));
-    public static final StreamCodec<FriendlyByteBuf, OpenForgeScreenPacket> STREAM_CODEC = CustomPacketPayload.codec(OpenForgeScreenPacket::encode, OpenForgeScreenPacket::decode);
+    public static final StreamCodec<RegistryFriendlyByteBuf, OpenForgeScreenPacket> STREAM_CODEC = CustomPacketPayload.codec(OpenForgeScreenPacket::encode, OpenForgeScreenPacket::decode);
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
@@ -67,7 +67,7 @@ public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component famil
     /** A cast output: the item, the units one costs, and how many the smith can cast right now (metal and inventory room). */
     public record CastOption(ItemStack item, int unitsEach, int max) {}
 
-    public void encode(FriendlyByteBuf buf) {
+    public void encode(RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(sessionId);
         buf.writeBlockPos(pos);
         Buf.writeComponent(buf, familyName);
@@ -78,7 +78,7 @@ public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component famil
         writeCastOptions(buf, castOptions);
     }
 
-    public static OpenForgeScreenPacket decode(FriendlyByteBuf buf) {
+    public static OpenForgeScreenPacket decode(RegistryFriendlyByteBuf buf) {
         int id = buf.readVarInt();
         BlockPos pos = buf.readBlockPos();
         Component name = Buf.readComponent(buf);
@@ -89,7 +89,7 @@ public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component famil
         return new OpenForgeScreenPacket(id, pos, name, molten, plan, entries, casts);
     }
 
-    static void writeEntries(FriendlyByteBuf buf, List<Entry> entries) {
+    static void writeEntries(RegistryFriendlyByteBuf buf, List<Entry> entries) {
         buf.writeCollection(entries, (b, e) -> {
             b.writeResourceLocation(e.recipeId());
             Buf.writeItem(b, e.result());
@@ -103,12 +103,12 @@ public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component famil
         });
     }
 
-    static List<Entry> readEntries(FriendlyByteBuf buf) {
+    static List<Entry> readEntries(RegistryFriendlyByteBuf buf) {
         return buf.readList(b -> new Entry(b.readResourceLocation(), Buf.readItem(b), b.readVarInt(), b.readList(Buf::readItem),
                 b.readByte(), b.readVarInt(), Buf.readComponent(b), b.readList(in -> in.readList(Buf::readItem)), b.readBoolean()));
     }
 
-    static void writeCastOptions(FriendlyByteBuf buf, List<CastOption> options) {
+    static void writeCastOptions(RegistryFriendlyByteBuf buf, List<CastOption> options) {
         buf.writeCollection(options, (b, o) -> {
             Buf.writeItem(b, o.item());
             b.writeVarInt(o.unitsEach());
@@ -116,7 +116,7 @@ public record OpenForgeScreenPacket(int sessionId, BlockPos pos, Component famil
         });
     }
 
-    static List<CastOption> readCastOptions(FriendlyByteBuf buf) {
+    static List<CastOption> readCastOptions(RegistryFriendlyByteBuf buf) {
         return buf.readList(b -> new CastOption(Buf.readItem(b), b.readVarInt(), b.readVarInt()));
     }
 

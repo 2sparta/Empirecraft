@@ -23,9 +23,16 @@ public final class UpgradeStackData {
             // Heraldry uses vanilla banner state. Never transfer block inventories or arbitrary block-entity payloads.
             mergeFields(source, own, "BlockEntityTag", List.of("Patterns", "Base"));
         });
-        var enchantments = new HashMap<>(EnchantmentHelper.getEnchantments(base));
-        EnchantmentHelper.getEnchantments(target).forEach((enchantment, level) -> enchantments.merge(enchantment, level, Math::max));
-        if (!enchantments.isEmpty()) EnchantmentHelper.setEnchantments(enchantments, target);
+        var enchantments = new java.util.HashMap<net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>, Integer>();
+        net.minecraft.world.item.enchantment.ItemEnchantments baseEnchantments = base.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+        net.minecraft.world.item.enchantment.ItemEnchantments targetEnchantments = target.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+        targetEnchantments.entrySet().forEach(entry -> enchantments.merge(entry.getKey(), entry.getIntValue(), Math::max));
+        baseEnchantments.entrySet().forEach(entry -> enchantments.merge(entry.getKey(), entry.getIntValue(), Math::max));
+        if (!enchantments.isEmpty()) {
+            net.minecraft.world.item.enchantment.ItemEnchantments.Mutable merged = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+            enchantments.forEach((enchantment, level) -> merged.set(enchantment, level));
+            target.set(net.minecraft.core.component.DataComponents.ENCHANTMENTS, merged.toImmutable());
+        }
         transferWear(base, target);
         // A structural upgrade receives new scores and maker at quenching, but cannot erase fractional wear.
         CompoundTag quality = StackData.root(base, QualityData.ROOT);

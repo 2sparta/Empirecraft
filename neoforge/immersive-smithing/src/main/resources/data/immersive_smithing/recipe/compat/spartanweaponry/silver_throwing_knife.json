@@ -1,0 +1,41 @@
+{
+  "type": "immersive_smithing:smithing",
+  "material": "forge:silver",
+  "metal_units": 9,
+  "auxiliary": [
+    {
+      "ingredient": {
+        "tag": "spartanweaponry:handles"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "spartanweaponry:silver_throwing_knife"
+  },
+  "forge_pattern": "immersive_smithing:standard",
+  "anvil_pattern": "immersive_smithing:throwing_knife",
+  "replaces": [
+    "spartanweaponry:silver_throwing_knife"
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spartanweaponry"
+    },
+    {
+      "type": "spartanweaponry:type_disabled",
+      "disabled": [
+        "throwing_knife",
+        "silver"
+      ]
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ]
+}

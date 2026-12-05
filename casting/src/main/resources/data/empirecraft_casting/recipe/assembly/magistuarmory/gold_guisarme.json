@@ -1,0 +1,22 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "Zt",
+    "p "
+  ],
+  "key": {
+    "t": {
+      "item": "magistuarmory:gold_shortsword"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "empirecraft_casting:gold_javelin_head"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:gold_guisarme",
+    "count": 1
+  }
+}

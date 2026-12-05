@@ -1,0 +1,23 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "  Z",
+    " s ",
+    "p  "
+  ],
+  "key": {
+    "s": {
+      "tag": "c:rods/wooden"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "tfc:metal/javelin_head/copper"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:copper_pike",
+    "count": 1
+  }
+}

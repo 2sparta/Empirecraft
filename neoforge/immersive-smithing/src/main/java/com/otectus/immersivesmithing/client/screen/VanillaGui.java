@@ -44,7 +44,32 @@ public final class VanillaGui {
 
     /** A vanilla container panel of any size: the standard bevelled light grey frame. */
     public static void panel(GuiGraphics g, int x, int y, int w, int h) {
-        g.blitNineSliced(PANEL, x, y, w, h, 4, 248, 166, 0, 0);
+        nineSlice(g, PANEL, x, y, w, h, 0, 0, w, h, 4, 4);
+    }
+
+    /** Draws a texture region as a 3x3 grid whose corners keep their size and whose edges and centre stretch. */
+    public static void nineSlice(GuiGraphics g, ResourceLocation texture, int x, int y, int w, int h,
+                                 int u, int v, int uWidth, int vHeight, int sliceX, int sliceY) {
+        int sx = Math.min(sliceX, Math.min(w / 2, uWidth / 2));
+        int sy = Math.min(sliceY, Math.min(h / 2, vHeight / 2));
+        if (sx <= 0 || sy <= 0) {
+            g.blit(texture, x, y, w, h, u, v, uWidth, vHeight, 256, 256);
+            return;
+        }
+        int[] xs = {x, x + sx, x + w - sx};
+        int[] ws = {sx, w - 2 * sx, sx};
+        int[] us = {u, u + sx, u + uWidth - sx};
+        int[] uws = {sx, uWidth - 2 * sx, sx};
+        int[] ys = {y, y + sy, y + h - sy};
+        int[] hs = {sy, h - 2 * sy, sy};
+        int[] vs = {v, v + sy, v + vHeight - sy};
+        int[] vhs = {sy, vHeight - 2 * sy, sy};
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                if (ws[col] <= 0 || hs[row] <= 0) continue;
+                g.blit(texture, xs[col], ys[row], ws[col], hs[row], us[col], vs[row], uws[col], vhs[row], 256, 256);
+            }
+        }
     }
 
     /** A recessed field in the colours of a vanilla slot (dark top-left edge, white bottom-right edge). */
@@ -70,7 +95,7 @@ public final class VanillaGui {
     /** A list row drawn as a vanilla button: disabled, normal, or highlighted (hovered or keyboard-selected). */
     public static void row(GuiGraphics g, int x, int y, int w, int h, boolean active, boolean highlighted) {
         int v = !active ? 46 : highlighted ? 86 : 66;
-        g.blitNineSliced(WIDGETS, x, y, w, h, 20, 4, 200, 20, 0, v);
+        nineSlice(g, WIDGETS, x, y, w, h, 0, v, 200, 20, 20, 4);
     }
 
     /** A vanilla scroll bar: a recessed track and the creative inventory's scroller handle. */

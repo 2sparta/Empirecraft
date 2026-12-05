@@ -253,7 +253,8 @@ public class GuideScreen extends WorkshopScreen {
     }
 
     @Override
-    public void tick() { search.tick(); }
+    public void tick() {
+    }
 
     @Override
     protected void renderPanel(GuiGraphics g, int mx, int my, float partialTick) {

@@ -126,11 +126,7 @@ public class SmithsForgeBlockEntity extends BlockEntity {
         super(ModBlockEntities.SMITHS_FORGE.get(), pos, state);
     }
 
-    /** The book, drawing and supply bundle rise above the rim; retain normal frustum culling. */
-    @Override
-    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
-        return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(0, 0.5, 0);
-    }
+    /** The book, drawing and supply bundle rise above the rim; the renderer carries the enlarged bounds. */
 
     // ---------------------------------------------------------------- queries
 
@@ -858,13 +854,6 @@ public class SmithsForgeBlockEntity extends BlockEntity {
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    /** Every update replaces the client copy, so a cancelled job or a taken piece never lingers on screen. */
-    @Override
-    public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket packet) {
-        CompoundTag tag = packet.getTag();
-        if (tag != null) loadAdditional(tag, level == null ? net.minecraft.core.RegistryAccess.EMPTY : level.registryAccess());
     }
 
     private void changed(boolean sync) {

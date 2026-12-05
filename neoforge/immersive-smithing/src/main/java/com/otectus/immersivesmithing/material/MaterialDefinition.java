@@ -64,7 +64,9 @@ public record MaterialDefinition(
                 String s = el.getAsString();
                 name = Component.translatableWithFallback(s, s);
             } else {
-                name = Component.Serializer.fromJson(el);
+                name = net.minecraft.network.chat.ComponentSerialization.CODEC
+                        .parse(com.mojang.serialization.JsonOps.INSTANCE, el)
+                        .getOrThrow(error -> new JsonParseException("Invalid display_name: " + error));
             }
         }
         List<SourceDefinition> sources = new ArrayList<>();

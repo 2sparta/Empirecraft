@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:cooked_cod",
+    "tfc:food/cooked_cod"
+  ]
+}

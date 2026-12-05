@@ -101,7 +101,9 @@ public final class CommonEvents {
 
     /** A connection that does not share this server's JVM (a dedicated server's players, LAN guests). */
     private static boolean isRemote(ServerPlayer player) {
-        return !(player instanceof FakePlayer) && player.connection != null && !player.connection.connection.isMemoryConnection();
+        return !(player instanceof FakePlayer)
+                && player instanceof net.minecraft.server.level.ServerPlayer server
+                && !server.connection.getConnection().isMemoryConnection();
     }
 
     /** A shared config that could not be read: the host of an integrated server is told, in red, which file and why. */
@@ -136,7 +138,7 @@ public final class CommonEvents {
     /** Jade 11 cannot request data for a block without a block entity. Send the looked-at grindstone's quote ourselves. */
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.entity instanceof ServerPlayer player)
+        if (!(event.getEntity() instanceof ServerPlayer player)
                 || player instanceof FakePlayer || player.tickCount % 10 != 0) return;
         if (player.pick(ServerConfig.get(ServerConfig.MAX_STATION_DISTANCE), 1F, false) instanceof BlockHitResult hit) {
             GrindstonePreview.forPlayer(player, hit.getBlockPos()).ifPresent(preview ->
@@ -179,7 +181,7 @@ public final class CommonEvents {
         if (!(block instanceof SmithsForgeBlock || block instanceof SmithsAnvilBlock || block instanceof SmithsTroughBlock
                 || block instanceof SmithsGrindstoneBlock)) return;
         ItemStack held = event.getItemStack();
-        if (!held.isEmpty() && !(held.getItem() instanceof BlockItem)) event.setUseBlock(Event.Result.ALLOW);
+        if (!held.isEmpty() && !(held.getItem() instanceof BlockItem)) event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
     }
 
     /**
@@ -213,7 +215,7 @@ public final class CommonEvents {
     /** The first smithing advancement hands out the Smithing Guide, once per player. */
     @SubscribeEvent
     public static void onAdvancement(AdvancementEvent.AdvancementEarnEvent event) {
-        if (!event.getAdvancement().getId().equals(ImmersiveSmithing.id("the_trade"))) return;
+        if (!event.getAdvancement().id().equals(ImmersiveSmithing.id("the_trade"))) return;
         if (!(event.getEntity() instanceof ServerPlayer player) || !ServerConfig.get(ServerConfig.GRANT_GUIDE_BOOK_AUTOMATICALLY)) return;
         CompoundTag persisted = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         if (persisted.getBoolean(GUIDE_GRANTED)) return;

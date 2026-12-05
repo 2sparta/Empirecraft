@@ -66,11 +66,6 @@ public class SmithsTroughBlockEntity extends BlockEntity {
         super(ModBlockEntities.SMITHS_TROUGH.get(), pos, state);
     }
 
-    @Override
-    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
-        return new net.minecraft.world.phys.AABB(worldPosition).inflate(0.2, 0, 0.2).expandTowards(0, 0.8, 0);
-    }
-
     public int water() {
         return water;
     }
@@ -312,6 +307,7 @@ public class SmithsTroughBlockEntity extends BlockEntity {
         quencher = tag.hasUUID("Quencher") ? tag.getUUID("Quencher") : null;
         clock = Math.max(0, tag.getLong("Clock"));
         if (tag.contains("Instance", Tag.TAG_INT)) instanceId = tag.getInt("Instance");
+        if (tag.contains("Capacity", Tag.TAG_INT)) clientCapacity = tag.getInt("Capacity");
         if (quench == null && quenchRaw == null) reservedWater = 0;
     }
 
@@ -323,12 +319,6 @@ public class SmithsTroughBlockEntity extends BlockEntity {
         return tag;
     }
 
-    @Override
-    public void handleUpdateTag(CompoundTag tag) {
-        loadAdditional(tag, level == null ? net.minecraft.core.RegistryAccess.EMPTY : level.registryAccess());
-        clientCapacity = tag.getInt("Capacity");
-    }
-
     /** Fill fraction for rendering; uses the capacity sent by the server. */
     public float clientFillFraction() {
         int cap = clientCapacity > 0 ? clientCapacity : capacity();
@@ -338,12 +328,6 @@ public class SmithsTroughBlockEntity extends BlockEntity {
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket pkt) {
-        CompoundTag tag = pkt.getTag();
-        if (tag != null) handleUpdateTag(tag);
     }
 
     public void sync() {

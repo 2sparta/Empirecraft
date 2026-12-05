@@ -1,0 +1,21 @@
+{
+  "type": "immersive_tanning:hide_mounting",
+  "size": "medium",
+  "ingredient": [
+    {
+      "item": "tfc:medium_raw_hide"
+    },
+    {
+      "item": "tfc:medium_soaked_hide"
+    },
+    {
+      "item": "tfc:medium_scraped_hide"
+    },
+    {
+      "item": "tfc:medium_prepared_hide"
+    },
+    {
+      "item": "tfc:medium_sheepskin_hide"
+    }
+  ]
+}

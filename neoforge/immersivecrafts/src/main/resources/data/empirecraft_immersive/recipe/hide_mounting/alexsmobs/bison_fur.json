@@ -1,0 +1,10 @@
+{
+  "type": "immersive_tanning:hide_mounting",
+  "size": "large",
+  "trait": "immersive_tanning:insulating",
+  "ingredient": [
+    {
+      "item": "alexsmobs:bison_fur"
+    }
+  ]
+}

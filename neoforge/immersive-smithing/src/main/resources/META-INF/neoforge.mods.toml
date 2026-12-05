@@ -1,0 +1,37 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0"
+issueTrackerURL="https://github.com/otectus/ImmersiveSmithing/issues"
+
+[[mods]]
+modId="immersive_smithing"
+version="1.3.1-empirecraft.1"
+displayName="Immersive Smithing"
+authors="otectus"
+description='''
+Metal equipment is forged, not crafted. Melt metal in the Smith's Forge, shape it on the Smith's Anvil and quench it in the Smith's Trough. Your skill in two short minigames decides the durability and efficacy of what you make.
+'''
+
+[[mixins]]
+config="immersive_smithing.mixins.json"
+
+[[dependencies.immersive_smithing]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.immersive_smithing]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.immersive_smithing]]
+modId="jei"
+type="optional"
+versionRange="[19.0,)"
+ordering="NONE"
+side="BOTH"

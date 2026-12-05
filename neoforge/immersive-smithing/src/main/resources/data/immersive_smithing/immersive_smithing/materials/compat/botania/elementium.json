@@ -1,7 +1,7 @@
 {
   "conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "botania"
     }
   ],
@@ -9,15 +9,15 @@
   "display_name": "material.forge.elementium",
   "sources": [
     {
-      "tag": "forge:ingots/elementium",
+      "tag": "c:ingots/elementium",
       "units": 9
     },
     {
-      "tag": "forge:nuggets/elementium",
+      "tag": "c:nuggets/elementium",
       "units": 1
     },
     {
-      "tag": "forge:storage_blocks/elementium",
+      "tag": "c:storage_blocks/elementium",
       "units": 81
     }
   ],

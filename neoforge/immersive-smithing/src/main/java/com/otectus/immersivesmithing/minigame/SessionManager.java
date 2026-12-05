@@ -394,7 +394,7 @@ public final class SessionManager {
         return Component.translatable("message.immersive_smithing." + key);
     }
 
-    private static void send(ServerPlayer player, Object packet) {
+    private static void send(ServerPlayer player, net.minecraft.network.protocol.common.custom.CustomPacketPayload packet) {
         if (player instanceof net.neoforged.neoforge.common.util.FakePlayer || player.connection == null) return;
         PacketDistributor.sendToPlayer(player, packet);
     }

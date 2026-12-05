@@ -19,7 +19,7 @@ public final class ArtilleryThrow {
     public static void snapshot(Entity projectile) {
         Use use = CURRENT.get();
         if (use == null || projectile.level().isClientSide()) return;
-        projectile.getPersistentData().put(STACK, use.stack().copyWithCount(1).save(new net.minecraft.nbt.CompoundTag()));
+        projectile.getPersistentData().put(STACK, use.stack().copyWithCount(1).save(projectile.level().registryAccess()));
         ProjectileEfficacy.epicSnapshot(projectile, use.stack());
     }
     public static ItemStack stored(Entity projectile) {

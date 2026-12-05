@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT (code); DejaVu font license (font subset)"
+[[mods]]
+modId="create_posters"
+version="1.5.0"
+displayName="Create: Drafting Posters"
+authors="Create Posters contributors"
+description='''
+Turn Create schematics into wall-hung engineering posters. Choose several orthographic views at the existing Schematic Table; faded material washes, weighted linework, larger sheets, physical print scales and installed-mod visual models.
+'''
+[[dependencies.create_posters]]
+modId="neoforge"
+mandatory=true
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.create_posters]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.create_posters]]
+modId="create"
+mandatory=true
+versionRange="[6.0,6.1)"
+ordering="AFTER"
+side="BOTH"

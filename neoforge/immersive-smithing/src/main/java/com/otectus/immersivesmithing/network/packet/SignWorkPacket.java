@@ -2,7 +2,7 @@ package com.otectus.immersivesmithing.network.packet;
 
 import com.otectus.immersivesmithing.util.Buf;
 import com.otectus.immersivesmithing.quality.SigningService;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -19,7 +19,7 @@ import java.util.List;
  */
 public record SignWorkPacket(int slot, net.minecraft.world.item.ItemStack expected, String title, List<String> inscription)  implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<SignWorkPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("immersive_smithing", "sign_work"));
-    public static final StreamCodec<FriendlyByteBuf, SignWorkPacket> STREAM_CODEC = CustomPacketPayload.codec(SignWorkPacket::encode, SignWorkPacket::decode);
+    public static final StreamCodec<RegistryFriendlyByteBuf, SignWorkPacket> STREAM_CODEC = CustomPacketPayload.codec(SignWorkPacket::encode, SignWorkPacket::decode);
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
@@ -28,7 +28,7 @@ public record SignWorkPacket(int slot, net.minecraft.world.item.ItemStack expect
 
     private static final int WIRE_LIMIT = 256;
 
-    public void encode(FriendlyByteBuf buf) {
+    public void encode(RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(slot);
         Buf.writeItem(buf, expected);
         buf.writeUtf(title, WIRE_LIMIT);
@@ -36,7 +36,7 @@ public record SignWorkPacket(int slot, net.minecraft.world.item.ItemStack expect
         for (int i = 0; i < Math.min(inscription.size(), 8); i++) buf.writeUtf(inscription.get(i), WIRE_LIMIT);
     }
 
-    public static SignWorkPacket decode(FriendlyByteBuf buf) {
+    public static SignWorkPacket decode(RegistryFriendlyByteBuf buf) {
         int slot = buf.readVarInt();
         net.minecraft.world.item.ItemStack expected = Buf.readItem(buf);
         String title = buf.readUtf(WIRE_LIMIT);

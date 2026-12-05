@@ -2,7 +2,11 @@ package com.otectus.immersivesmithing.recipe;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import net.minecraft.network.FriendlyByteBuf;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.JsonOps;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -16,26 +20,33 @@ import net.neoforged.neoforge.common.crafting.CraftingHelper;
  */
 public record AuxiliaryIngredient(Ingredient ingredient, int count, boolean consumesEquipment) {
 
+    private static final Codec<Ingredient> INGREDIENT_CODEC = CraftingHelper.makeIngredientCodec(false);
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, AuxiliaryIngredient> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, AuxiliaryIngredient::ingredient,
+            ByteBufCodecs.VAR_INT, AuxiliaryIngredient::count,
+            ByteBufCodecs.BOOL, AuxiliaryIngredient::consumesEquipment,
+            AuxiliaryIngredient::new);
+
     public AuxiliaryIngredient(Ingredient ingredient, int count) {
         this(ingredient, count, false);
     }
 
     public static AuxiliaryIngredient fromJson(JsonObject json) {
-        Ingredient ingredient = CraftingHelper.getIngredient(json.get("ingredient"), false);
+        Ingredient ingredient = INGREDIENT_CODEC.parse(JsonOps.INSTANCE, json.get("ingredient"))
+                .getOrThrow(error -> new JsonParseException("Invalid auxiliary ingredient: " + error));
         int count = GsonHelper.getAsInt(json, "count", 1);
         if (count <= 0) throw new JsonParseException("Auxiliary count must be positive");
         boolean equipment = GsonHelper.getAsBoolean(json, "consume_equipment", false);
         return new AuxiliaryIngredient(ingredient, count, equipment);
     }
 
-    public void write(FriendlyByteBuf buf) {
-        ingredient.toNetwork(buf);
-        buf.writeVarInt(count);
-        buf.writeBoolean(consumesEquipment);
+    public void write(RegistryFriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
     }
 
-    public static AuxiliaryIngredient read(FriendlyByteBuf buf) {
-        return new AuxiliaryIngredient(Ingredient.fromNetwork(buf), buf.readVarInt(), buf.readBoolean());
+    public static AuxiliaryIngredient read(RegistryFriendlyByteBuf buf) {
+        return STREAM_CODEC.decode(buf);
     }
 
     /** A representative stack for display, with this ingredient's count. */

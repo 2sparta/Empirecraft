@@ -1,58 +1,59 @@
 package ua.empirecraft.interactions;
 
-import com.google.gson.JsonObject;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.Container;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CookingBookCategory;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
-public final class BoilGlassWaterRecipe extends SmeltingRecipe {
+/**
+ * A smelting recipe that only accepts fresh, unboiled water in a TFC glass bottle and hands back
+ * the same bottle marked as boiled.
+ */
+public final class BoilGlassWaterRecipe implements Recipe<SingleRecipeInput> {
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, "empirecraft_interactions");
-    private static final RegistryObject<RecipeSerializer<?>> SERIALIZER = SERIALIZERS.register("boil_glass_water", Serializer::new);
+        DeferredRegister.create(Registries.RECIPE_SERIALIZER, "empirecraft_interactions");
+    private static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BoilGlassWaterRecipe>> SERIALIZER =
+        SERIALIZERS.register("boil_glass_water", Serializer::new);
+
+    private final SmeltingRecipe base;
 
     public static void register(IEventBus bus) {
         SERIALIZERS.register(bus);
     }
 
-    private BoilGlassWaterRecipe(ResourceLocation id, String group, CookingBookCategory category,
-                                Ingredient ingredient, ItemStack result, float experience, int time) {
-        super(id, group, category, ingredient, result, experience, time);
+    private BoilGlassWaterRecipe(SmeltingRecipe base) {
+        this.base = base;
     }
 
     @Override
-    public boolean matches(Container input, Level level) {
-        var water = Glassware.contents(input.getItem(0));
-        return Glassware.isFreshWater(water) && !Glassware.isBoiled(water) && super.matches(input, level);
+    public boolean matches(SingleRecipeInput input, Level level) {
+        var stack = input.item();
+        var water = Glassware.contents(stack);
+        return Glassware.isFreshWater(water) && !Glassware.isBoiled(stack) && base.matches(input, level);
     }
 
     @Override
-    public ItemStack assemble(Container input, RegistryAccess registries) {
-        var water = Glassware.contents(input.getItem(0));
-        return Glassware.isFreshWater(water) && !Glassware.isBoiled(water)
-            ? Glassware.boiledWater(input.getItem(0)) : ItemStack.EMPTY;
+    public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) {
+        var stack = input.item();
+        var water = Glassware.contents(stack);
+        return Glassware.isFreshWater(water) && !Glassware.isBoiled(stack)
+            ? Glassware.boiledWater(stack) : ItemStack.EMPTY;
     }
 
     @Override
-    public ItemStack getResultItem(RegistryAccess registries) {
-        return Glassware.boiledWater(Glassware.waterDisplay(super.getResultItem(registries)));
-    }
-
-    @Override
-    public NonNullList<Ingredient> getIngredients() {
-        return NonNullList.of(Ingredient.EMPTY,
-            Ingredient.of(Glassware.waterDisplay(super.getResultItem(RegistryAccess.EMPTY))));
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return Glassware.boiledWater(Glassware.waterDisplay(base.getResultItem(registries)));
     }
 
     @Override
@@ -60,25 +61,30 @@ public final class BoilGlassWaterRecipe extends SmeltingRecipe {
         return SERIALIZER.get();
     }
 
+    @Override
+    public boolean canCraftInDimensions(int width, int height) {
+        return base.canCraftInDimensions(width, height);
+    }
+
+    @Override
+    public RecipeType<?> getType() {
+        return RecipeType.SMELTING;
+    }
+
     private static final class Serializer implements RecipeSerializer<BoilGlassWaterRecipe> {
+        private static final MapCodec<BoilGlassWaterRecipe> CODEC =
+            RecipeSerializer.SMELTING_RECIPE.codec().xmap(base -> new BoilGlassWaterRecipe(base), recipe -> recipe.base);
+        private static final StreamCodec<RegistryFriendlyByteBuf, BoilGlassWaterRecipe> STREAM_CODEC =
+            RecipeSerializer.SMELTING_RECIPE.streamCodec().map(base -> new BoilGlassWaterRecipe(base), recipe -> recipe.base);
+
         @Override
-        public BoilGlassWaterRecipe fromJson(ResourceLocation id, JsonObject json) {
-            return wrap(RecipeSerializer.SMELTING_RECIPE.fromJson(id, json));
+        public MapCodec<BoilGlassWaterRecipe> codec() {
+            return CODEC;
         }
 
         @Override
-        public BoilGlassWaterRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
-            return wrap(RecipeSerializer.SMELTING_RECIPE.fromNetwork(id, buffer));
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buffer, BoilGlassWaterRecipe recipe) {
-            RecipeSerializer.SMELTING_RECIPE.toNetwork(buffer, recipe);
-        }
-
-        private static BoilGlassWaterRecipe wrap(SmeltingRecipe recipe) {
-            return new BoilGlassWaterRecipe(recipe.getId(), recipe.getGroup(), recipe.category(), recipe.getIngredients().get(0),
-                recipe.getResultItem(RegistryAccess.EMPTY), recipe.getExperience(), recipe.getCookingTime());
+        public StreamCodec<RegistryFriendlyByteBuf, BoilGlassWaterRecipe> streamCodec() {
+            return STREAM_CODEC;
         }
     }
 }

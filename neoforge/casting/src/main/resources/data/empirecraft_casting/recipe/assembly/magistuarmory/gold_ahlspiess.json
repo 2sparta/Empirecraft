@@ -1,0 +1,23 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "  Z",
+    "mm ",
+    "pm "
+  ],
+  "key": {
+    "m": {
+      "tag": "c:ingots/gold"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "empirecraft_casting:gold_javelin_head"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:gold_ahlspiess",
+    "count": 1
+  }
+}

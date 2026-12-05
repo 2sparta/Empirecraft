@@ -50,11 +50,6 @@ public class SmithsGrindstoneBlockEntity extends BlockEntity {
         super(ModBlockEntities.SMITHS_GRINDSTONE.get(), pos, state);
     }
 
-    @Override
-    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
-        return new net.minecraft.world.phys.AABB(worldPosition).inflate(0.25, 0, 0.25).expandTowards(0, 0.5, 0);
-    }
-
     public ItemStack piece() {
         return piece;
     }
@@ -202,12 +197,6 @@ public class SmithsGrindstoneBlockEntity extends BlockEntity {
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket packet) {
-        CompoundTag tag = packet.getTag();
-        load(tag != null ? tag : new CompoundTag());
     }
 
     public void sync() {

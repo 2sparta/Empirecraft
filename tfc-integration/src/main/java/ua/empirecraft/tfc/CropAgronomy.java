@@ -5,7 +5,7 @@ import java.util.Locale;
 import java.util.Set;
 import net.dries007.tfc.common.blockentities.FarmlandBlockEntity;
 import net.dries007.tfc.common.blocks.crop.CropHelpers;
-import net.dries007.tfc.util.Fertilizer;
+import net.dries007.tfc.util.data.Fertilizer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -17,11 +17,11 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.entity.player.BonemealEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.event.entity.player.BonemealEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import ua.empirecraft.tfc.CropProfiles.Profile;
 import ua.empirecraft.tfc.RegionalSoilPalette.Soil;
 
@@ -85,16 +85,15 @@ public final class CropAgronomy {
 
     static void bonemeal(BonemealEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
-        var profile = CropProfiles.of(event.getBlock().getBlock());
+        var profile = CropProfiles.of(event.getState().getBlock());
         if (profile != null && !profile.accepts(root(level, event.getPos(), profile).soil)) {
-            event.setResult(Event.Result.DENY);
             event.setCanceled(true);
         }
     }
 
     static void interact(PlayerInteractEvent.RightClickBlock event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || event.getUseBlock() == Event.Result.DENY
-                || event.getUseItem() == Event.Result.DENY) return;
+        if (!(event.getLevel() instanceof ServerLevel level) || event.getUseBlock() == net.neoforged.neoforge.common.util.TriState.FALSE
+                || event.getUseItem() == net.neoforged.neoforge.common.util.TriState.FALSE) return;
         var player = event.getEntity();
         var stack = event.getItemStack();
         boolean inspect = player.isShiftKeyDown() && stack.isEmpty();
@@ -168,7 +167,7 @@ public final class CropAgronomy {
         if (state.is(Blocks.DIRT) || state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.COARSE_DIRT)
                 || state.is(Blocks.ROOTED_DIRT) || state.is(Blocks.FARMLAND)) return Soil.LOAM;
 
-        var id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock());
         if (id == null) return Soil.OTHER;
         String path = id.getPath();
         if (id.getNamespace().equals("tfc") || id.getNamespace().equals(Integration.ID)) {

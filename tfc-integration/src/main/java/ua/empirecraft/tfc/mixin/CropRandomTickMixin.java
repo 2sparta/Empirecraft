@@ -11,8 +11,8 @@ import ua.empirecraft.tfc.CropAgronomy;
 
 @Mixin(value = ServerLevel.class, remap = false)
 public abstract class CropRandomTickMixin {
-    @Redirect(method = "m_8714_", at = @At(value = "INVOKE",
-        target = "Lnet/minecraft/world/level/block/state/BlockState;m_222972_(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V"))
+    @Redirect(method = "tickChunk", at = @At(value = "INVOKE",
+        target = "Lnet/minecraft/world/level/block/state/BlockState;randomTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V"))
     private void empirecraft$grow(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         CropAgronomy.randomTick(state, level, pos, random);
     }

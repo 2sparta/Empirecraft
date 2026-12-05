@@ -1,0 +1,268 @@
+package ua.empirecraft.townyforge;
+
+import com.google.gson.*;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * The town and nation layer the pack used to take from the Towny plugin:
+ * claims, membership and protection live here, and the JourneyMap bridge reads
+ * the same state through {@link #integrationSnapshot()} instead of Bukkit.
+ */
+@Mod(TownyForge.ID)
+public final class TownyForge {
+    public static final String ID = "townyforge";
+    private static MinecraftServer server;
+    private static long tick;
+
+    public TownyForge(IEventBus modBus) {
+        NeoForge.EVENT_BUS.addListener(this::started);
+        NeoForge.EVENT_BUS.addListener(this::ticking);
+        NeoForge.EVENT_BUS.addListener(this::stopping);
+        NeoForge.EVENT_BUS.addListener(this::chat);
+        NeoForge.EVENT_BUS.addListener(TownCommands::register);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::breakBlock);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::placeBlock);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::rightClick);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::rightClickItem);
+    }
+
+    public static MinecraftServer server() {
+        return server;
+    }
+
+    public static TownStore store() {
+        MinecraftServer current = server;
+        if (current == null) return null;
+        return current.overworld().getDataStorage()
+                .computeIfAbsent(new net.minecraft.world.level.saveddata.SavedData.Factory<>(
+                        TownStore::new, TownStore::load), TownStore.KEY);
+    }
+
+    /** Titles ride in front of the message, so other chat mods keep the body intact. */
+    private void chat(net.neoforged.neoforge.event.ServerChatEvent event) {
+        TownStore store = store();
+        if (store == null) return;
+        Component prefix = Titles.prefix(store, event.getPlayer().getUUID());
+        if (prefix.getString().isEmpty()) return;
+        event.setMessage(prefix.copy().append(event.getMessage()));
+    }
+
+    private void started(ServerStartedEvent event) {
+        server = event.getServer();
+    }
+
+    private void stopping(ServerStoppingEvent event) {
+        server = null;
+    }
+
+    /** Marks a day in the market journal and collects town taxes once per in-game day. */
+    private static long lastTaxDay = Long.MIN_VALUE;
+
+    /**
+     * TFC owns the calendar, so a day is whatever the pack configured — 48 real
+     * minutes here. Without TFC the vanilla 24000-tick day is the fallback.
+     */
+    public static long calendarDay() {
+        MinecraftServer current = server;
+        if (current == null) return 0;
+        return net.dries007.tfc.util.calendar.Calendars.get(current.overworld()).getTotalCalendarDays();
+    }
+
+    private void ticking(ServerTickEvent.Post event) {
+        tick++;
+        if (tick % 20 != 0) return;
+        TownStore store = store();
+        if (store != null) {
+            store.expireTreaties(System.currentTimeMillis());
+            Fealty.tick(store, System.currentTimeMillis());
+            Council.tick(store, System.currentTimeMillis());
+            Bonds.tick(store, System.currentTimeMillis());
+        }
+        long day = calendarDay();
+        if (lastTaxDay == Long.MIN_VALUE) {
+            lastTaxDay = day;
+            return;
+        }
+        if (day == lastTaxDay) return;
+        lastTaxDay = day;
+        Provisions.tick(store, day, Provisions.MONTH_LENGTH, event.getServer().getPlayerList().getPlayers());
+        EconomyStore economy = Markets.store();
+        if (store == null) return;
+        if (economy != null) {
+            for (TownStore.Town town : store.towns.values()) {
+                if (town.tax <= 0) continue;
+                for (UUID resident : town.residents) {
+                    long paid = Math.min(town.tax, economy.balance(resident, EconomyStore.COIN));
+                    if (paid <= 0) continue;
+                    economy.debit(resident, EconomyStore.COIN, paid);
+                    town.treasury += paid;
+                }
+            }
+        }
+        store.setDirty();
+        long now = System.currentTimeMillis();
+        for (var online : event.getServer().getPlayerList().getPlayers())
+            store.lastSeen.put(online.getUUID(), now);
+        // Fourteen real days without a lord hands the town to an accepted heir.
+        for (TownStore.Town town : store.towns.values()) {
+            Long seen = store.lastSeen.get(town.mayor);
+            if (seen == null || now - seen < 14L * 24 * 3600 * 1000) continue;
+            if (!town.heirAccepted) continue;
+            UUID heir = town.heir;
+            String name = town.name;
+            if (!store.succeed(town)) continue;
+            store.lastSeen.put(heir, now);
+            event.getServer().getPlayerList().broadcastSystemMessage(
+                    net.minecraft.network.chat.Component.literal("Місто " + name + " перейшло до спадкоємця: мер не заходив 14 діб"), false);
+        }
+        store.setDirty();
+    }
+
+    public static boolean mayBuild(ServerPlayer player, ServerLevel level, BlockPos pos) {
+        if (player.hasPermissions(2)) return true;
+        return mayBuild(player.getUUID(), level, pos);
+    }
+
+    /** Same rule for code that only has a player id: PvP, sieges, thrown impacts. */
+    public static boolean mayBuild(UUID player, ServerLevel level, BlockPos pos) {
+        TownStore.Town owner = townAt(level, pos);
+        return owner == null || owner.residents.contains(player);
+    }
+
+    /** The town holding this chunk, or null in the wilderness. */
+    public static TownStore.Town townAt(ServerLevel level, BlockPos pos) {
+        TownStore store = store();
+        if (store == null) return null;
+        ChunkPos chunk = new ChunkPos(pos);
+        return store.townAt(level.dimension().location().toString(), chunk.x, chunk.z);
+    }
+
+    /** True when the player's nation is at war with the nation that holds this chunk. */
+    public static boolean atWarWith(ServerPlayer player, ServerLevel level, BlockPos pos) {
+        TownStore store = store();
+        if (store == null) return false;
+        TownStore.Town owner = townAt(level, pos);
+        TownStore.Town mine = store.townOf(player.getUUID());
+        if (owner == null || mine == null) return false;
+        return store.atWar(mine.nation, owner.nation);
+    }
+
+    public static boolean isClaimed(ServerLevel level, BlockPos pos) {
+        return townAt(level, pos) != null;
+    }
+
+    /** Towny's JSON view; the bridge parses it into its own records. */
+    public static String integrationSnapshot() {
+        TownStore store = store();
+        if (store == null) return null;
+        JsonObject root = new JsonObject();
+        JsonObject towns = new JsonObject();
+        for (TownStore.Town town : store.towns.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("id", town.id.toString());
+            entry.addProperty("name", town.name);
+            entry.addProperty("nation", town.nation == null ? null : town.nation.toString());
+            entry.addProperty("mayor", town.mayor.toString());
+            entry.addProperty("color", town.color == null ? "" : town.color);
+            JsonObject spawn = new JsonObject();
+            spawn.addProperty("dimension", town.spawnDimension);
+            spawn.addProperty("x", town.spawnX);
+            spawn.addProperty("z", town.spawnZ);
+            entry.add("spawn", spawn);
+            towns.add(town.id.toString(), entry);
+        }
+        root.add("towns", towns);
+        JsonObject nations = new JsonObject();
+        for (TownStore.Nation nation : store.nations.values()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("id", nation.id.toString());
+            entry.addProperty("name", nation.name);
+            entry.addProperty("capital", nation.capital == null ? null : nation.capital.toString());
+            entry.addProperty("color", nation.color == null ? "" : nation.color);
+            nations.add(nation.id.toString(), entry);
+        }
+        root.add("nations", nations);
+        JsonArray claims = new JsonArray();
+        for (TownStore.Town town : store.towns.values()) {
+            for (String claim : town.claims) {
+                String[] parts = claim.split("/");
+                if (parts.length != 3) continue;
+                JsonObject cell = new JsonObject();
+                cell.addProperty("dimension", parts[0]);
+                try {
+                    cell.addProperty("x", Integer.parseInt(parts[1]));
+                    cell.addProperty("z", Integer.parseInt(parts[2]));
+                } catch (NumberFormatException skipped) {
+                    continue;
+                }
+                cell.addProperty("town", town.id.toString());
+                claims.add(cell);
+            }
+        }
+        root.add("claims", claims);
+        return new Gson().toJson(root);
+    }
+
+    /**
+     * Feudal view: nations stand in for kingdoms, towns for baronies, and each
+     * town marks its spawn as a capital or trade point on the map.
+     */
+    public static String feudalMap() {
+        TownStore store = store();
+        JsonObject root = new JsonObject();
+        JsonArray estates = new JsonArray();
+        JsonArray points = new JsonArray();
+        if (store != null) {
+            for (TownStore.Nation nation : store.nations.values()) {
+                JsonObject estate = new JsonObject();
+                estate.addProperty("id", "n:" + nation.id);
+                estate.addProperty("name", nation.name);
+                estate.addProperty("kind", nation.stage);
+                estate.addProperty("parent", "");
+                estates.add(estate);
+            }
+            for (TownStore.Province province : store.provinces.values()) {
+                JsonObject estate = new JsonObject();
+                estate.addProperty("id", "p:" + province.id);
+                estate.addProperty("name", province.name);
+                estate.addProperty("kind", province.kind);
+                estate.addProperty("parent", province.nation == null ? "" : "n:" + province.nation);
+                estates.add(estate);
+            }
+            for (TownStore.Town town : store.towns.values()) {
+                TownStore.Province province = store.provinceOf(town.id);
+                String parent = province != null ? "p:" + province.id
+                        : town.nation == null ? "" : "n:" + town.nation;
+                JsonObject estate = new JsonObject();
+                estate.addProperty("id", "t:" + town.id);
+                estate.addProperty("name", town.name);
+                estate.addProperty("kind", "BARONY");
+                estate.addProperty("parent", parent);
+                estates.add(estate);
+                JsonObject point = new JsonObject();
+                point.addProperty("estate", "t:" + town.id);
+                point.addProperty("kind", town.market ? "trade" : "capital");
+                point.addProperty("world", town.spawnDimension);
+                point.addProperty("x", (int) Math.floor(town.spawnX));
+                point.addProperty("z", (int) Math.floor(town.spawnZ));
+                point.addProperty("name", town.name);
+                points.add(point);
+            }
+        }
+        root.add("estates", estates);
+        root.add("points", points);
+        return new Gson().toJson(root);
+    }
+}

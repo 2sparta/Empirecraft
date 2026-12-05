@@ -254,13 +254,13 @@ public class PatternBookScreen extends WorkshopScreen {
     }
 
     private static Category categoryOf(ItemStack stack) {
-        EquipmentSlot slot = LivingEntity.getEquipmentSlotForItem(stack);
-        if (slot.getType() == EquipmentSlot.Type.ARMOR) return Category.ARMOR;
+        EquipmentSlot slot = stack.getEquipmentSlot();
+        if (slot.isArmor()) return Category.ARMOR;
         if (stack.getItem() instanceof SwordItem || stack.getItem() instanceof TridentItem || stack.getItem() instanceof BowItem
                 || stack.getItem() instanceof CrossbowItem) return Category.WEAPONS;
         if (stack.getItem() instanceof DiggerItem || stack.getItem() instanceof ShearsItem) return Category.TOOLS;
-        boolean damage = !stack.getAttributeModifiers(EquipmentSlot.MAINHAND)
-                .get(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).isEmpty();
+        boolean damage = stack.getAttributeModifiers().modifiers().stream()
+                .anyMatch(e -> e.attribute().is(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
         return damage ? Category.WEAPONS : Category.OTHER;
     }
 
@@ -509,7 +509,7 @@ public class PatternBookScreen extends WorkshopScreen {
 
     @Override
     public void tick() {
-        if (search != null) search.tick();
+
     }
 
     @Override

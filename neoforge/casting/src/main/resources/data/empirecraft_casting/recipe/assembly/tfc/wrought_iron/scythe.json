@@ -1,0 +1,25 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "HI",
+    "S "
+  ],
+  "key": {
+    "H": {
+      "item": "tfc:metal/scythe_blade/wrought_iron"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "I": {
+      "type": "tfc:heatable",
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
+      "min_temp": 921
+    }
+  },
+  "result": {
+    "item": "tfc:metal/scythe/wrought_iron"
+  }
+}

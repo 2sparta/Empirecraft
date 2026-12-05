@@ -158,7 +158,7 @@ public final class EpicRecipeResolver {
         plans.put(recipe.getId(), new Plan(recipe, added, base));
         report.note("Epic source " + SmithingData.idOf(source) + ": " + (base == null ? "FORGE_BASE" : "FORGE_UPGRADE")
                 + ", added " + added + " " + template.family() + ", charge " + added.ceil()
-                + (base == null ? "" : ", consumed base " + base.toJson()));
+                + (base == null ? "" : ", consumed base present"));
         return recipe;
     }
 
@@ -173,7 +173,7 @@ public final class EpicRecipeResolver {
     }
 
     private SmithingRecipe recipe(SmithingRecipe template, Recipe<?> source, int units, List<AuxiliaryIngredient> auxiliary, ItemStack result) {
-        ResourceLocation id = new ResourceLocation(template.getId().getNamespace(), template.getId().getPath()
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(template.getId().getNamespace(), template.getId().getPath()
                 + "/from/" + SmithingData.idOf(source).getNamespace() + "/" + SmithingData.idOf(source).getPath());
         return new SmithingRecipe(id, template.family(), units, auxiliary, result.copy(), template.forgePattern(),
                 template.explicitAnvilPattern(), false, SmithingData.idOf(source)).sources(List.of(SmithingData.idOf(source)), List.of())

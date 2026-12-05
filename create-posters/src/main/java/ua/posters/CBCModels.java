@@ -1,25 +1,52 @@
 package ua.posters;
-import java.util.*;import org.joml.Matrix4d;import org.joml.Quaterniond;
-/** CBC's visible mount consists of the static block and separate moving partial models. */
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import org.joml.Matrix4d;
+import org.joml.Quaterniond;
+
 public final class CBCModels {
-    private final JsonModels models;
-    public CBCModels(JsonModels models){this.models=models;}
-    public List<Mesh.Triangle> mount(Map<String,String> state,double yaw,double pitch,int color){
-        if(!Double.isFinite(yaw)||!Double.isFinite(pitch))throw new IllegalArgumentException("mount angles");
-        boolean flipped=state.getOrDefault("vertical_direction","down").equals("up");
-        Quaterniond body=flipped?new Quaterniond().rotationZ(Math.PI).rotateY(Math.toRadians(yaw)):new Quaterniond().rotationY(Math.toRadians(-yaw));
-        List<Mesh.Triangle> out=new ArrayList<>(models.block("createbigcannons:cannon_mount",state,color));
-        Matrix4d frame=new Matrix4d().translate(0,flipped?-1:1,0).translate(.5,.5,.5).rotate(body).translate(-.5,-.5,-.5);
-        out.addAll(Mesh.transform(models.model("createbigcannons:block/cannon_mount/rotating_mount",color),frame,0,Integer.MIN_VALUE));
-        Quaterniond axle=new Quaterniond(body).rotateX(Math.toRadians(flipped?pitch:-pitch));
-        Matrix4d axlePose=new Matrix4d().translate(0,flipped?-2:2,0).translate(.5,.5,.5).rotate(axle).rotateY(Math.PI).translate(-.5,-.5,-.5);
-        out.addAll(Mesh.transform(models.model("createbigcannons:block/cannon_carriage/carriage_axle",color),axlePose,0,Integer.MIN_VALUE));
-        String facing=state.getOrDefault("facing","north"),axis=facing.equals("east")||facing.equals("west")?"z":"x";
-        out.addAll(models.block("create:shaft",Map.of("axis",axis),color));
-        double x=flipped?-Math.PI/2:Math.PI/2;
-        Matrix4d yawShaft=new Matrix4d().translate(.5,.5,.5).rotateX(x).translate(-.5,-.5,-.5);
-        out.addAll(Mesh.transform(models.model("create:block/shaft_half",color),yawShaft,0,Integer.MIN_VALUE));
-        return List.copyOf(out);
-    }
-    public static double defaultYaw(String facing){return switch(facing){case "south"->0;case "west"->90;case "north"->180;case "east"->270;default->0;};}
+   private final JsonModels models;
+
+   public CBCModels(JsonModels var1) {
+      this.models = var1;
+   }
+
+   public List<Mesh.Triangle> mount(Map<String, String> var1, double var2, double var4, int var6) {
+      if (Double.isFinite(var2) && Double.isFinite(var4)) {
+         boolean var7 = var1.getOrDefault("vertical_direction", "down").equals("up");
+         Quaterniond var8 = var7 ? new Quaterniond().rotationZ(Math.PI).rotateY(Math.toRadians(var2)) : new Quaterniond().rotationY(Math.toRadians(-var2));
+         ArrayList var9 = new ArrayList<>(this.models.block("createbigcannons:cannon_mount", var1, var6));
+         Matrix4d var10 = new Matrix4d().translate(0.0, var7 ? -1.0 : 1.0, 0.0).translate(0.5, 0.5, 0.5).rotate(var8).translate(-0.5, -0.5, -0.5);
+         var9.addAll(Mesh.transform(this.models.model("createbigcannons:block/cannon_mount/rotating_mount", var6), var10, 0, Integer.MIN_VALUE));
+         Quaterniond var11 = new Quaterniond(var8).rotateX(Math.toRadians(var7 ? var4 : -var4));
+         Matrix4d var12 = new Matrix4d()
+            .translate(0.0, var7 ? -2.0 : 2.0, 0.0)
+            .translate(0.5, 0.5, 0.5)
+            .rotate(var11)
+            .rotateY(Math.PI)
+            .translate(-0.5, -0.5, -0.5);
+         var9.addAll(Mesh.transform(this.models.model("createbigcannons:block/cannon_carriage/carriage_axle", var6), var12, 0, Integer.MIN_VALUE));
+         String var13 = var1.getOrDefault("facing", "north");
+         String var14 = !var13.equals("east") && !var13.equals("west") ? "x" : "z";
+         var9.addAll(this.models.block("create:shaft", Map.of("axis", var14), var6));
+         double var15 = var7 ? -Math.PI / 2 : Math.PI / 2;
+         Matrix4d var17 = new Matrix4d().translate(0.5, 0.5, 0.5).rotateX(var15).translate(-0.5, -0.5, -0.5);
+         var9.addAll(Mesh.transform(this.models.model("create:block/shaft_half", var6), var17, 0, Integer.MIN_VALUE));
+         return List.copyOf(var9);
+      } else {
+         throw new IllegalArgumentException("mount angles");
+      }
+   }
+
+   public static double defaultYaw(String var0) {
+      return switch (var0) {
+         case "south" -> 0.0;
+         case "west" -> 90.0;
+         case "north" -> 180.0;
+         case "east" -> 270.0;
+         default -> 0.0;
+      };
+   }
 }

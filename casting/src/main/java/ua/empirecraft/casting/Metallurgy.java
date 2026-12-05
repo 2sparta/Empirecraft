@@ -1,6 +1,6 @@
 package ua.empirecraft.casting;
 import java.util.*;import java.util.function.Function;import java.io.*;import java.nio.charset.StandardCharsets;
-import com.google.gson.*;import net.minecraft.world.item.ItemStack;import net.minecraftforge.items.*;
+import com.google.gson.*;import net.minecraft.world.item.ItemStack;import net.neoforged.neoforge.items.*;
 public final class Metallurgy {
  public static final int BLAST_CYCLE_TICKS=40;
  private static final JsonObject DATA=load();
@@ -25,7 +25,7 @@ public final class Metallurgy {
   recipes.entrySet().removeIf(e->{if(!e.getValue().isJsonObject())return false;var r=e.getValue().getAsJsonObject();return result(r).equals("tfc:metal/ingot/high_carbon_steel")||Set.of("empirecraft_casting:refining/steel","empirecraft_casting:refining/high_carbon_steel").contains(e.getKey().toString());});
   FoodPolicy.rewrite(recipes);
   // Self-to-self only: this adds heat, never ore reduction or a different metal.
-  for(var id:net.minecraftforge.registries.ForgeRegistries.ITEMS.getKeys()) {
+  for(var id:net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet()) {
    String name=id.toString(),path=id.getPath();
    if(retired(name)||Thermal.material(name)==null||!(path.endsWith("_ingot")||path.startsWith("metal/ingot/")))continue;
    for(String type:List.of("smelting","blasting")) {

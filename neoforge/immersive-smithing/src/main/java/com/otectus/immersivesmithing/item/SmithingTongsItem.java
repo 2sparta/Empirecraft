@@ -61,7 +61,7 @@ public class SmithingTongsItem extends SmithingToolItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         Optional<WorkpieceData> data = WorkpieceCodec.getHeld(stack);
         if (data.isPresent()) {
             appendWorkpiece(data.get(), tooltip);

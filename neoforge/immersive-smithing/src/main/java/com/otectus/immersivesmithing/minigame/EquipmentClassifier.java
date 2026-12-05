@@ -112,8 +112,6 @@ public final class EquipmentClassifier {
                 || item instanceof ShearsItem
                 || armorSlot(stack) != null
                 || stack.is(Tags.Items.TOOLS)
-                || stack.is(Tags.Items.ARMORS)
-                || stack.is(ItemTags.TOOLS)
                 || stack.is(ItemTags.SWORDS)
                 || stack.canPerformAction(ItemAbilities.PICKAXE_DIG)
                 || stack.canPerformAction(ItemAbilities.AXE_DIG)
@@ -171,7 +169,7 @@ public final class EquipmentClassifier {
     public static EquipmentSlot armorSlot(ItemStack stack) {
         if (stack.getItem() instanceof ArmorItem armor) return armor.getEquipmentSlot();
         Equipable equipable = Equipable.get(stack);
-        if (equipable != null && equipable.getEquipmentSlot().getType() == EquipmentSlot.Type.ARMOR
+        if (equipable != null && equipable.getEquipmentSlot().isArmor()
                 && attributeAmount(stack, equipable.getEquipmentSlot(), Attributes.ARMOR) > 0) {
             return equipable.getEquipmentSlot();
         }
@@ -183,7 +181,7 @@ public final class EquipmentClassifier {
     }
 
     /** Sum of one attribute's modifiers the stack carries for a slot, read from its data components. */
-    private static double attributeAmount(ItemStack stack, EquipmentSlot slot, net.minecraft.world.entity.ai.attributes.Attribute attribute) {
+    private static double attributeAmount(ItemStack stack, EquipmentSlot slot, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute) {
         double[] total = {0};
         stack.forEachModifier(slot, (holder, modifier) -> {
             if (holder.value() == attribute) total[0] += modifier.amount();

@@ -79,7 +79,8 @@ public class SmithingJadePlugin implements IWailaPlugin {
             data.putBoolean("Ready", forge.isReady());
             data.putBoolean("Burning", forge.isBurning());
             data.putBoolean("Lava", forge.hasLava());
-            forge.familyData().ifPresent(f -> data.putString("Family", Component.Serializer.toJson(f.displayName())));
+            forge.familyData().ifPresent(f -> data.putString("Family",
+                    Component.Serializer.toJson(f.displayName(), accessor.getLevel().registryAccess())));
             forge.familyData().filter(f -> forge.isReady() && ServerConfig.get(ServerConfig.CASTING_ENABLED)).ifPresent(f -> {
                 if (!f.casting().ingots().isEmpty()) data.putBoolean("CastIngots", true);
                 if (!f.casting().nuggets().isEmpty() && ServerConfig.get(ServerConfig.CASTING_ALLOW_NUGGETS)) data.putBoolean("CastNuggets", true);
@@ -88,11 +89,11 @@ public class SmithingJadePlugin implements IWailaPlugin {
             if (!fuel.isEmpty()) data.put("Fuel", Parse.save(fuel));
             if (forge.plan() != null && accessor.getLevel() != null) {
                 accessor.getLevel().getRecipeManager().byKey(forge.plan()).ifPresent(r ->
-                        data.put("Plan", Parse.save(r.getResultItem(accessor.getLevel().registryAccess()))));
+                        data.put("Plan", Parse.save(r.value().getResultItem(accessor.getLevel().registryAccess()))));
             }
             var job = forge.job();
             if (job != null) {
-                data.put("Job", job.Parse.save(target));
+                data.put("Job", com.otectus.immersivesmithing.util.Parse.save(job.target));
                 data.putString("JobHeat", job.thermal.band(com.otectus.immersivesmithing.work.ThermalRules.coolest(job.heat)).key());
             }
             var rest = forge.rest();
@@ -112,7 +113,9 @@ public class SmithingJadePlugin implements IWailaPlugin {
             if (molten + deposits == 0) {
                 tooltip.add(line("forge.empty").withStyle(ChatFormatting.GRAY));
             } else {
-                Component family = data.contains("Family") ? Component.Serializer.fromJson(data.getString("Family")) : Component.empty();
+                Component family = data.contains("Family")
+                        ? Component.Serializer.fromJson(data.getString("Family"), accessor.getLevel().registryAccess())
+                        : Component.empty();
                 if (molten > 0) tooltip.add(line("forge.molten", family, MaterialUnits.describe(molten)).withStyle(ChatFormatting.GOLD));
                 if (reserved > 0) tooltip.add(line("forge.reserved", MaterialUnits.describe(reserved)).withStyle(ChatFormatting.GRAY));
                 if (deposits > 0) tooltip.add(line("forge.deposits", family, MaterialUnits.describe(deposits)).withStyle(ChatFormatting.GRAY));

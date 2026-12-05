@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "farmersdelight:cooked_rice",
+    "tfc:food/cooked_rice"
+  ]
+}

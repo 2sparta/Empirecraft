@@ -24,7 +24,8 @@ import java.util.List;
  * ever written. The band comes from the server config: Standard only by default, so anything Fine or better is someone's work.
  */
 public class ForgedLootModifier extends LootModifier {
-    public static final Codec<ForgedLootModifier> CODEC = RecordCodecBuilder.create(inst -> codecStart(inst).apply(inst, ForgedLootModifier::new));
+    public static final com.mojang.serialization.MapCodec<ForgedLootModifier> CODEC =
+            RecordCodecBuilder.mapCodec(inst -> codecStart(inst).apply(inst, ForgedLootModifier::new));
 
     public ForgedLootModifier(LootItemCondition[] conditions) {
         super(conditions);
@@ -54,7 +55,7 @@ public class ForgedLootModifier extends LootModifier {
     }
 
     @Override
-    public Codec<? extends IGlobalLootModifier> codec() {
+    public com.mojang.serialization.MapCodec<? extends IGlobalLootModifier> codec() {
         return CODEC;
     }
 }
