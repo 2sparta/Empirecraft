@@ -1,7 +1,10 @@
 package ua.empirecraft.tfc;
 
 import java.util.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -9,19 +12,22 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.capabilities.*;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.*;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.event.level.*;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.registries.*;
 
-/** Independent completion flags: old ore/stone and sulfur/zinc/quartz passes never reset. */
+/** Independent completion flags: old ore and stone passes never reset. */
 public final class OneTimeTerrain {
-    private static final Capability<State> CAP=CapabilityManager.get(new CapabilityToken<>(){});
-    private static final ResourceLocation KEY=new ResourceLocation(Integration.ID,"terrain_v1");
+    static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+        DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Integration.ID);
+    private static final Codec<RootFertilizer> SOIL_CODEC =
+        CompoundTag.CODEC.xmap(tag -> { var fertilizer = new RootFertilizer(); fertilizer.load(tag); return fertilizer; },
+            fertilizer -> { var tag = new CompoundTag(); tag.put("RootFertilizer", fertilizer.save()); return tag; });
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<State>> TERRAIN = ATTACHMENTS.register("terrain",
+        () -> AttachmentType.builder(State::new).serialize(State.CODEC).build());
     private static final Set<Block> HOSTS=Set.of(Blocks.STONE,Blocks.GRANITE,Blocks.DIORITE,Blocks.ANDESITE,Blocks.DEEPSLATE,Blocks.TUFF);
     public record Deposit(String block,double chance,int size) {}
     public static final List<Deposit> DEPOSITS=List.of(
@@ -45,54 +51,42 @@ public final class OneTimeTerrain {
         new Deposit("tfc:ore/diamond/granite",0.012,2),
         new Deposit("tfc:ore/emerald/granite",0.012,2),
         new Deposit("tfc:ore/lapis_lazuli/granite",0.025,3));
-    public static final class State implements ICapabilitySerializable<CompoundTag> {
+    public static final class State {
+        public static final Codec<State> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.BOOL.optionalFieldOf("Stones", false).forGetter(state -> state.stones),
+            Codec.BOOL.optionalFieldOf("Ores", false).forGetter(state -> state.ores),
+            Codec.INT.optionalFieldOf("Materials", 0).forGetter(state -> state.materials),
+            Codec.INT.optionalFieldOf("Soils", 0).forGetter(state -> state.soils),
+            SOIL_CODEC.optionalFieldOf("RootFertilizer", new RootFertilizer()).forGetter(state -> state.rootFertilizer)
+        ).apply(instance, (stones, ores, materials, soils, fertilizer) -> {
+            var state = new State();
+            state.stones = stones; state.ores = ores; state.materials = materials; state.soils = soils;
+            state.rootFertilizer = fertilizer;
+            return state;
+        }));
         public boolean stones,ores;
         public int materials, soils;
-        private final RootFertilizer rootFertilizer = new RootFertilizer();
-        private final LazyOptional<State> self=LazyOptional.of(()->this);
-        @Override public <T> LazyOptional<T> getCapability(Capability<T> cap,Direction side){return cap==CAP?self.cast():LazyOptional.empty();}
-        @Override public CompoundTag serializeNBT() {
-            var tag = new CompoundTag();
-            tag.putInt("Version", 3);
-            tag.putBoolean("Stones", stones);
-            tag.putBoolean("Ores", ores);
-            tag.putInt("Materials", materials);
-            tag.putInt("Soils", soils);
-            var amendments = rootFertilizer.save();
-            if (!amendments.isEmpty()) tag.put("RootFertilizer", amendments);
-            return tag;
-        }
-        @Override public void deserializeNBT(CompoundTag tag) {
-            stones = tag.getBoolean("Stones");
-            ores = tag.getBoolean("Ores");
-            materials = tag.getInt("Materials");
-            soils = tag.getInt("Soils");
-            rootFertilizer.load(tag);
-        }
+        RootFertilizer rootFertilizer = new RootFertilizer();
     }
     private record Job(ServerLevel level,int x,int z){}
     private final Set<Job> queue=new LinkedHashSet<>();private int ticks;
     public OneTimeTerrain(){
-        var bus=MinecraftForge.EVENT_BUS;
-        bus.addGenericListener(LevelChunk.class,this::attach);bus.addListener(this::load);bus.addListener(this::unload);
-        bus.addListener(this::tick);bus.addListener((net.minecraftforge.event.level.LevelEvent.Unload e)->queue.removeIf(j->j.level==e.getLevel()));
+        var bus=NeoForge.EVENT_BUS;
+        bus.addListener(this::load);bus.addListener(this::unload);
+        bus.addListener(this::tick);bus.addListener((net.neoforged.neoforge.event.level.LevelEvent.Unload e)->queue.removeIf(j->j.level==e.getLevel()));
         bus.addListener((ServerStoppedEvent e)->{queue.clear();ticks=0;});
-        bus.addListener((net.minecraftforge.event.RegisterCommandsEvent e)->e.getDispatcher().register(
+        bus.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e)->e.getDispatcher().register(
             net.minecraft.commands.Commands.literal("empireterrain").requires(s->s.hasPermission(2))
                 .then(net.minecraft.commands.Commands.literal("here").executes(ctx->{
                     var source=ctx.getSource();var p=BlockPos.containing(source.getPosition());
                     var chunk=source.getLevel().getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4);
-                    State state=chunk==null?null:chunk.getCapability(CAP).orElse(null);
+                    State state=chunk==null?null:chunk.getData(TERRAIN);
                     source.sendSuccess(()->net.minecraft.network.chat.Component.literal(state==null?"TFC: chunk not loaded":
-                        "TFC: Ores="+state.ores+", Stones="+state.stones+", Materials="+state.materials+"/"+NaturalMaterials.VERSION+", Soils="+state.soils+"/"+RegionalSoils.VERSION),false);
+                        "TFC: Ores="+state.ores+", Stones="+state.stones),false);
                     return state==null?0:1;
                 }))));
     }
     private static boolean allowed(ServerLevel level){String id=level.dimension().location().toString();return id.equals("minecraft:overworld")||id.equals("minecraft:world_europe");}
-    private void attach(AttachCapabilitiesEvent<LevelChunk> e){
-        if(e.getObject().getLevel().isClientSide)return;
-        var state=new State();e.addCapability(KEY,state);e.addListener(state.self::invalidate);
-    }
     private void load(ChunkEvent.Load e){
         if(e.getLevel() instanceof ServerLevel level&&e.getChunk() instanceof LevelChunk chunk){
             int x=chunk.getPos().x,z=chunk.getPos().z;
@@ -103,15 +97,15 @@ public final class OneTimeTerrain {
         if(e.getLevel() instanceof ServerLevel level){int x=e.getChunk().getPos().x,z=e.getChunk().getPos().z;
             level.getServer().execute(()->queue.remove(new Job(level,x,z)));}
     }
-    private void tick(TickEvent.ServerTickEvent e){
-        if(e.phase!=TickEvent.Phase.END||++ticks%20!=0||queue.isEmpty())return;
+    private void tick(ServerTickEvent.Post e){
+        if(++ticks%20!=0||queue.isEmpty())return;
         var it=queue.iterator();var job=it.next();it.remove();
         var chunk=job.level.getChunkSource().getChunkNow(job.x,job.z);if(chunk!=null)process(job.level,chunk);
     }
     public static boolean process(ServerLevel level,LevelChunk chunk){
         if(!level.getServer().isSameThread())throw new IllegalStateException("Terrain changes require server thread");
         if(!allowed(level)||!level.getWorldBorder().isWithinBounds(chunk.getPos()))return false;
-        State state=chunk.getCapability(CAP).orElse(null);if(state==null||state.stones&&state.ores&&state.materials>=NaturalMaterials.VERSION&&state.soils>=RegionalSoils.VERSION)return false;
+        State state=chunk.getData(TERRAIN);if(state==null||state.stones&&state.ores)return false;
         int ox=chunk.getPos().getMinBlockX(),oz=chunk.getPos().getMinBlockZ();
         if(!wilderness(level,new BlockPos(ox+8,64,oz+8)))return false;
         long seed=level.getSeed()^chunk.getPos().toLong()^((long)level.dimension().location().hashCode()<<32)^0x544643454d504952L;
@@ -119,7 +113,7 @@ public final class OneTimeTerrain {
         if(!state.ores){
             for(Deposit deposit:DEPOSITS){
                 if(random.nextDouble()>=deposit.chance)continue;
-                Block ore=ForgeRegistries.BLOCKS.getValue(new ResourceLocation(deposit.block));
+                Block ore=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(deposit.block));
                 if(ore==null||ore==Blocks.AIR)throw new IllegalStateException("Missing planned deposit "+deposit.block);
                 int x=1+random.nextInt(14),z=1+random.nextInt(14);
                 int ceiling=Math.min(64,chunk.getHeight(Heightmap.Types.OCEAN_FLOOR,x,z)-8);
@@ -135,21 +129,13 @@ public final class OneTimeTerrain {
             }
             state.ores=true;
         }
-        if(state.materials<NaturalMaterials.VERSION){
-            NaturalMaterials.generate(level,chunk,pos->wilderness(level,pos));
-            state.materials=NaturalMaterials.VERSION;
-        }
-        if(state.soils<RegionalSoils.VERSION){
-            RegionalSoils.convert(level,chunk,pos->wilderness(level,pos),state.soils);
-            state.soils=RegionalSoils.VERSION;
-        }
         state.stones=true;
-        chunk.setUnsaved(true);return true;
+        chunk.setUnsaved(true);chunk.setData(TERRAIN,state);return true;
     }
     static RootFertilizer rootFertilizer(ServerLevel level, BlockPos pos) {
         var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
         if (chunk == null) return null;
-        var data = chunk.getCapability(CAP).orElse(null);
+        var data = chunk.getData(TERRAIN);
         return data == null ? null : data.rootFertilizer;
     }
     static boolean isHost(BlockState state){return HOSTS.contains(state.getBlock());}

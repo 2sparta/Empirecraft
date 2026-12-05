@@ -1,0 +1,12 @@
+{
+  "type": "immersive_jewelry:jewelry_design",
+  "form": "immersive_jewelry:circlet",
+  "stones": 1,
+  "setting": {
+    "style": "prong",
+    "points": 6
+  },
+  "sort_order": 30,
+  "name": "design.immersive_jewelry.simple_circlet",
+  "id": "immersive_jewelry:designs/simple_circlet"
+}

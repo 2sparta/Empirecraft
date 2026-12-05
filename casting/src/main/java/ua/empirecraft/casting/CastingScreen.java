@@ -23,5 +23,5 @@ public final class CastingScreen extends AbstractContainerScreen<CastingMenu> {
         var lines=font.split(Component.translatable("gui.empirecraft_casting."+keys[status]),158);for(int i=0;i<Math.min(2,lines.size());i++)g.drawString(font,lines.get(i),8,70+i*10,status==CastingBlockEntity.FULL?0xffa44838:INK,false);
         g.drawString(font,playerInventoryTitle,8,inventoryLabelY,MUTED,false);
     }
-    @Override public void render(GuiGraphics g,int mx,int my,float partial){renderBackground(g);super.render(g,mx,my,partial);renderTooltip(g,mx,my);}
+    @Override public void render(GuiGraphics g,int mx,int my,float partial){super.render(g,mx,my,partial);renderTooltip(g,mx,my);}
 }

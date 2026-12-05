@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.otectus.immersivesmithing.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.otectus.immersivesmithing.mixin.EpicMixinPlugin",
+  "mixins": [
+    "ItemStackMixin",
+    "CraftingMenuMixin",
+    "EpicHeraldryNameMixin",
+    "EpicDecorationNameMixin",
+    "ThirtyYearsWarGunMixin",
+    "BowShotMixin",
+    "CrossbowShotMixin",
+    "FletcheryShotMixin",
+    "ArtilleryShotMixin",
+    "ArtilleryDelayedShotMixin",
+    "ArtilleryThrownUseMixin",
+    "ArtilleryThrownSpawnMixin",
+    "ArtilleryThrownHandMixin",
+    "ArtilleryThrownEntityMixin",
+    "BoomsticksShotMixin",
+    "BoomsticksThrownStackMixin",
+    "BoomsticksProjectileDamageMixin",
+    "BoomsticksThrownDamageMixin"
+  ],
+  "client": [
+    "client.HumanoidModelMixin",
+    "client.CameraMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

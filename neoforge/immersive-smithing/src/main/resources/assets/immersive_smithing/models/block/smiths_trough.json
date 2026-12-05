@@ -1,0 +1,407 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#side",
+    "side": "immersive_smithing:block/trough_staves",
+    "wood": "immersive_smithing:block/worked_timber",
+    "end": "immersive_smithing:block/timber_end",
+    "iron": "immersive_smithing:block/iron_plate"
+  },
+  "elements": [
+    {
+      "name": "Left foot",
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        4,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            15,
+            14,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            2,
+            15,
+            4,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            15,
+            13,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            15,
+            13,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            4,
+            13
+          ],
+          "texture": "#iron",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "Right foot",
+      "from": [
+        12,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            15,
+            4,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            12,
+            15,
+            14,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            15,
+            13,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            15,
+            13,
+            16
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            12,
+            3,
+            14,
+            13
+          ],
+          "texture": "#iron",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "Basin floor",
+      "from": [
+        1,
+        1,
+        3
+      ],
+      "to": [
+        15,
+        3,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            15,
+            15
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            15,
+            15
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            3,
+            13,
+            13,
+            15
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            3,
+            13,
+            13,
+            15
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": "#end"
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "Front staves",
+      "from": [
+        1,
+        3,
+        3
+      ],
+      "to": [
+        15,
+        9,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            13
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            12,
+            7,
+            13,
+            13
+          ],
+          "texture": "#end"
+        },
+        "west": {
+          "uv": [
+            3,
+            7,
+            4,
+            13
+          ],
+          "texture": "#end"
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            15,
+            4
+          ],
+          "texture": "#end"
+        }
+      }
+    },
+    {
+      "name": "Rear staves",
+      "from": [
+        1,
+        3,
+        12
+      ],
+      "to": [
+        15,
+        9,
+        13
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            13
+          ],
+          "texture": "#side"
+        },
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            3,
+            7,
+            4,
+            13
+          ],
+          "texture": "#end"
+        },
+        "west": {
+          "uv": [
+            12,
+            7,
+            13,
+            13
+          ],
+          "texture": "#end"
+        },
+        "up": {
+          "uv": [
+            1,
+            12,
+            15,
+            13
+          ],
+          "texture": "#end"
+        }
+      }
+    },
+    {
+      "name": "Left end",
+      "from": [
+        1,
+        3,
+        4
+      ],
+      "to": [
+        2,
+        9,
+        12
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            4,
+            7,
+            12,
+            13
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            4,
+            7,
+            12,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1,
+            4,
+            2,
+            12
+          ],
+          "texture": "#end"
+        }
+      }
+    },
+    {
+      "name": "Right end",
+      "from": [
+        14,
+        3,
+        4
+      ],
+      "to": [
+        15,
+        9,
+        12
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4,
+            7,
+            12,
+            13
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            4,
+            7,
+            12,
+            13
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            14,
+            4,
+            15,
+            12
+          ],
+          "texture": "#end"
+        }
+      }
+    }
+  ]
+}

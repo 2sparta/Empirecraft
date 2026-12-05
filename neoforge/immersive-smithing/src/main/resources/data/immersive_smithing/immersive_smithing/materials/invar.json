@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/invar"
+      }
+    }
+  ],
+  "family": "forge:invar",
+  "display_name": "material.forge.invar",
+  "sources": [
+    {
+      "tag": "c:ingots/invar",
+      "units": 9
+    },
+    {
+      "tag": "c:nuggets/invar",
+      "units": 1
+    },
+    {
+      "tag": "c:storage_blocks/invar",
+      "units": 81
+    },
+    {
+      "tag": "c:raw_materials/invar",
+      "units": 9
+    },
+    {
+      "tag": "c:storage_blocks/raw_invar",
+      "units": 81
+    }
+  ],
+  "melt_time_multiplier": 1.2,
+  "requires_ignition": true,
+  "tint": "#FFB488"
+}

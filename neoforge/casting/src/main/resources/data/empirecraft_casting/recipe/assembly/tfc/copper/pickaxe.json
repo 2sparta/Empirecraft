@@ -1,0 +1,25 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "HII",
+    "S  "
+  ],
+  "key": {
+    "H": {
+      "item": "tfc:metal/pickaxe_head/copper"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "I": {
+      "type": "tfc:heatable",
+      "ingredient": {
+        "item": "minecraft:copper_ingot"
+      },
+      "min_temp": 648
+    }
+  },
+  "result": {
+    "item": "tfc:metal/pickaxe/copper"
+  }
+}

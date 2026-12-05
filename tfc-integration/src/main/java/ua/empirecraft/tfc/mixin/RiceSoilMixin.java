@@ -20,9 +20,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RiceSoilMixin {
     @Unique
     private static final TagKey<Block> EMPIRECRAFT_PADDY_SOILS =
-        TagKey.create(Registries.BLOCK, new ResourceLocation("empirecraft_tfc", "paddy_soils"));
+        TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("empirecraft_tfc", "paddy_soils"));
 
-    @Inject(method = "m_6266_", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "mayPlaceOn", at = @At("HEAD"), cancellable = true)
     private void empirecraft$claySoil(BlockState state, BlockGetter world, BlockPos pos,
                                       CallbackInfoReturnable<Boolean> result) {
         if (state.is(Blocks.CLAY) || state.is(EMPIRECRAFT_PADDY_SOILS)) result.setReturnValue(true);

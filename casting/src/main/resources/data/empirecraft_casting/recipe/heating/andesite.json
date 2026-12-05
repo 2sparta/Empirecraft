@@ -1,0 +1,16 @@
+{
+  "type": "tfc:heating",
+  "ingredient": [
+    {
+      "item": "minecraft:andesite"
+    },
+    {
+      "item": "tfc:rock/raw/andesite"
+    }
+  ],
+  "result_fluid": {
+    "fluid": "empirecraft_casting:andesite_melt",
+    "amount": 90
+  },
+  "temperature": 1200
+}

@@ -1,0 +1,22 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "Zt",
+    "p "
+  ],
+  "key": {
+    "t": {
+      "item": "magistuarmory:copper_shortsword"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "tfc:metal/scythe_blade/copper"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:copper_guisarme",
+    "count": 1
+  }
+}

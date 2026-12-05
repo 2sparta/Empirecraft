@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "floraexpansion:leaf_litter",
+    "floraexpansion:needle_litter",
+    "floraexpansion:twig",
+    "floraexpansion:spruce_cone",
+    "floraexpansion:flax_seeds",
+    "floraexpansion:flax_fiber",
+    "floraexpansion:flax_flower",
+    "floraexpansion:flax_bale",
+    "floraexpansion:linen_bale",
+    "floraexpansion:linen_carpet",
+    "floraexpansion:twig_ladder",
+    "floraexpansion:basket",
+    "floraexpansion:spruce_nuts",
+    "floraexpansion:toasted_spruce_nuts",
+    "floraexpansion:apple_juice",
+    "floraexpansion:blueberry_juice",
+    "floraexpansion:cherry_juice",
+    "floraexpansion:strawberry_juice"
+  ]
+}

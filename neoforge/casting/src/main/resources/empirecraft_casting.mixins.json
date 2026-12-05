@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ua.empirecraft.casting.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CrucibleMixin",
+    "ForgeMixin",
+    "FuelTimeMixin",
+    "FurnaceHeatMixin",
+    "ItemWaterMixin",
+    "SulfurRetrogenMixin",
+    "BlastProgressMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

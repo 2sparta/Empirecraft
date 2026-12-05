@@ -121,12 +121,12 @@ public final class Smoke {
         Map<String,Integer> counts=new HashMap<>();int stone=0;
         for(var recipe:server.getRecipeManager().getRecipes()){
             String type=Objects.toString(BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType()),"");
-            check(!Set.of("tfc:anvil","tfc:welding","tfc:collapse","tfc:landslide","overgeared:rock_knapping").contains(type),"recipe type allowed "+recipe.getId());
+            check(!Set.of("tfc:anvil","tfc:welding","tfc:collapse","tfc:landslide","tfc:rock_knapping").contains(type),"recipe type allowed "+recipe.getId());
             ItemStack out=recipe.getResultItem(level.registryAccess());if(out.isEmpty())continue;
             String id=Integration.id(out.getItem());
             check(!RecipePolicy.forbidden(id),"recipe output allowed "+recipe.getId());
             check(!id.equals("minecraft:fishing_rod"),"no vanilla fishing rod craft "+recipe.getId());
-            if(guns.contains(id)){counts.merge(id,1,Integer::sum);check(type.equals("overgeared:forging"),"firearm requires native forging "+recipe.getId());}
+            if(guns.contains(id)){counts.merge(id,1,Integer::sum);check(type.equals("immersive_smithing:forging"),"firearm requires native forging "+recipe.getId());}
             if(recipe.getId().toString().equals("empirecraft_tfc:stone_pickaxe_head"))stone++;
         }
         check(guns.stream().allMatch(g->counts.getOrDefault(g,0)==1),"all seven firearms have exactly one complex crafting route");

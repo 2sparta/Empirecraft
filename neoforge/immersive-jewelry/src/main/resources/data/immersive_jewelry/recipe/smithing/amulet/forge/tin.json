@@ -1,0 +1,31 @@
+{
+  "type": "immersive_smithing:smithing",
+  "material": "forge:tin",
+  "metal_units": 6,
+  "result": {
+    "id": "immersive_jewelry:amulet_frame",
+    "components": {
+      "minecraft:custom_data": {
+        "immersive_jewelry": {
+          "Metal": "forge:tin",
+          "MetalColor": 12568262,
+          "MetalName": "{\"translate\": \"metal.forge.tin\"}"
+        }
+      }
+    }
+  },
+  "forge_pattern": "immersive_jewelry:small_workpiece",
+  "anvil_pattern": "immersive_jewelry:amulet_frame",
+  "neoforge:conditions": [
+    {
+      "type": "immersive_jewelry:smithing_blanks"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tin"
+      }
+    }
+  ]
+}

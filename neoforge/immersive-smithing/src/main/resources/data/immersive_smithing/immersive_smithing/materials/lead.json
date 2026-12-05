@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lead"
+      }
+    }
+  ],
+  "family": "forge:lead",
+  "display_name": "material.forge.lead",
+  "sources": [
+    {
+      "tag": "c:ingots/lead",
+      "units": 9
+    },
+    {
+      "tag": "c:nuggets/lead",
+      "units": 1
+    },
+    {
+      "tag": "c:storage_blocks/lead",
+      "units": 81
+    },
+    {
+      "tag": "c:raw_materials/lead",
+      "units": 9
+    },
+    {
+      "tag": "c:storage_blocks/raw_lead",
+      "units": 81
+    }
+  ],
+  "melt_time_multiplier": 0.7,
+  "requires_ignition": true,
+  "tint": "#E08A70"
+}

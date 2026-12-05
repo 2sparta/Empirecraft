@@ -1,0 +1,22 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "Zt",
+    "p "
+  ],
+  "key": {
+    "t": {
+      "item": "magistuarmory:bronze_shortsword"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "tfc:metal/scythe_blade/bronze"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:bronze_guisarme",
+    "count": 1
+  }
+}

@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public final class MaterialBalance {
     public record Profile(float mining, float blast) {}
@@ -23,8 +23,8 @@ public final class MaterialBalance {
                 var row = item.getAsJsonObject();
                 var profile = new Profile(row.get("mining").getAsFloat(), row.get("blast").getAsFloat());
                 for (var value : row.getAsJsonArray("blocks")) {
-                    var key = new ResourceLocation(value.getAsString());
-                    if (ForgeRegistries.BLOCKS.containsKey(key)) result.put(ForgeRegistries.BLOCKS.getValue(key), profile);
+                    var key = ResourceLocation.parse(value.getAsString());
+                    if (BuiltInRegistries.BLOCK.containsKey(key)) result.put(BuiltInRegistries.BLOCK.get(key), profile);
                 }
             }
         } catch (java.io.IOException error) {

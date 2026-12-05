@@ -1,0 +1,31 @@
+{
+  "type": "immersive_smithing:smithing",
+  "material": "minecraft:netherite",
+  "metal_units": 9,
+  "result": {
+    "id": "immersive_jewelry:bracelet_blank",
+    "components": {
+      "minecraft:custom_data": {
+        "immersive_jewelry": {
+          "Metal": "minecraft:netherite",
+          "MetalColor": 5129036,
+          "MetalName": "{\"translate\": \"metal.minecraft.netherite\"}"
+        }
+      }
+    }
+  },
+  "forge_pattern": "immersive_jewelry:small_workpiece",
+  "anvil_pattern": "immersive_jewelry:bracelet_blank",
+  "neoforge:conditions": [
+    {
+      "type": "immersive_jewelry:smithing_blanks"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/netherite"
+      }
+    }
+  ]
+}

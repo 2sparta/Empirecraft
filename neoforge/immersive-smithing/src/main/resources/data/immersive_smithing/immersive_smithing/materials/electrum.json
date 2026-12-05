@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/electrum"
+      }
+    }
+  ],
+  "family": "forge:electrum",
+  "display_name": "material.forge.electrum",
+  "sources": [
+    {
+      "tag": "c:ingots/electrum",
+      "units": 9
+    },
+    {
+      "tag": "c:nuggets/electrum",
+      "units": 1
+    },
+    {
+      "tag": "c:storage_blocks/electrum",
+      "units": 81
+    },
+    {
+      "tag": "c:raw_materials/electrum",
+      "units": 9
+    },
+    {
+      "tag": "c:storage_blocks/raw_electrum",
+      "units": 81
+    }
+  ],
+  "melt_time_multiplier": 0.8,
+  "requires_ignition": true,
+  "tint": "#FFD260"
+}

@@ -1,0 +1,81 @@
+package com.otectus.immersivesmithing.client;
+
+import com.otectus.immersivesmithing.client.work.FocusController;
+import com.otectus.immersivesmithing.client.work.WorkEffects;
+import com.otectus.immersivesmithing.client.work.WorkHud;
+import com.otectus.immersivesmithing.client.work.WorldViewInput;
+import com.otectus.immersivesmithing.work.SmithingActionService;
+import com.otectus.immersivesmithing.work.WorkLeases;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.BlockPos;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+
+/**
+ * Forge-bus client hooks of station work: World-view input, the focus lifecycle and effects each tick, the work view's
+ * field of view (the saved option is never written), and hiding the first-person hands, crosshair and block outline while
+ * a work view owns the camera. Registered from {@link ClientSetup}, so it only ever loads on a client.
+ */
+public final class WorkClientEvents {
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onInteraction(InputEvent.InteractionKeyMappingTriggered event) {
+        WorldViewInput.onInteraction(event);
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        FocusController.tick();
+        WorldViewInput.tick();
+        WorkEffects.tick();
+    }
+
+    @SubscribeEvent
+    public static void onComputeFov(ViewportEvent.ComputeFov event) {
+        if (!event.usedConfiguredFov() || !FocusController.overridesView()) return;
+        event.setFOV(FocusController.fov(event.getFOV()));
+    }
+
+    @SubscribeEvent
+    public static void onRenderHand(RenderHandEvent event) {
+        if (FocusController.overridesView()) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onHighlight(RenderHighlightEvent.Block event) {
+        if (FocusController.overridesView()) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onOverlay(RenderGuiLayerEvent.Pre event) {
+        if (FocusController.overridesView() && event.getName().equals(VanillaGuiLayers.CROSSHAIR)) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        FocusController.reset();
+        WorkEffects.stopAll();
+    }
+
+    /** The World-view status readout (the focused view draws its own, larger one). */
+    static void renderWorldStatus(GuiGraphics graphics, int width, int height) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || mc.options.hideGui || mc.screen != null || FocusController.active()) return;
+        BlockPos pos = WorldViewInput.lookedAtStation();
+        if (pos == null) return;
+        WorkLeases.Station kind = SmithingActionService.stationOf(mc.level.getBlockEntity(pos));
+        if (kind == null) return;
+        WorkHud.renderWorld(graphics, mc.font, mc.level, pos, kind, width, height);
+    }
+
+    private WorkClientEvents() {}
+}

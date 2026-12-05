@@ -1,0 +1,387 @@
+[
+  {
+    "metal": "black_steel",
+    "part": "axe_head",
+    "item": "tfc:metal/axe_head/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "axe_head",
+    "item": "tfc:metal/axe_head/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "axe_head",
+    "item": "tfc:metal/axe_head/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "axe_head",
+    "item": "tfc:metal/axe_head/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "axe_head",
+    "item": "tfc:metal/axe_head/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "chisel_head",
+    "item": "tfc:metal/chisel_head/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "chisel_head",
+    "item": "tfc:metal/chisel_head/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "chisel_head",
+    "item": "tfc:metal/chisel_head/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "chisel_head",
+    "item": "tfc:metal/chisel_head/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "chisel_head",
+    "item": "tfc:metal/chisel_head/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "hammer_head",
+    "item": "tfc:metal/hammer_head/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "hammer_head",
+    "item": "tfc:metal/hammer_head/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "hammer_head",
+    "item": "tfc:metal/hammer_head/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "hammer_head",
+    "item": "tfc:metal/hammer_head/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "hammer_head",
+    "item": "tfc:metal/hammer_head/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "hoe_head",
+    "item": "tfc:metal/hoe_head/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "hoe_head",
+    "item": "tfc:metal/hoe_head/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "hoe_head",
+    "item": "tfc:metal/hoe_head/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "hoe_head",
+    "item": "tfc:metal/hoe_head/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "hoe_head",
+    "item": "tfc:metal/hoe_head/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "javelin_head",
+    "item": "tfc:metal/javelin_head/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "javelin_head",
+    "item": "tfc:metal/javelin_head/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "javelin_head",
+    "item": "tfc:metal/javelin_head/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "javelin_head",
+    "item": "tfc:metal/javelin_head/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "javelin_head",
+    "item": "tfc:metal/javelin_head/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "knife_blade",
+    "item": "tfc:metal/knife_blade/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "knife_blade",
+    "item": "tfc:metal/knife_blade/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "knife_blade",
+    "item": "tfc:metal/knife_blade/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "knife_blade",
+    "item": "tfc:metal/knife_blade/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "knife_blade",
+    "item": "tfc:metal/knife_blade/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "pickaxe_head",
+    "item": "tfc:metal/pickaxe_head/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "pickaxe_head",
+    "item": "tfc:metal/pickaxe_head/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "pickaxe_head",
+    "item": "tfc:metal/pickaxe_head/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "pickaxe_head",
+    "item": "tfc:metal/pickaxe_head/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "pickaxe_head",
+    "item": "tfc:metal/pickaxe_head/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "saw_blade",
+    "item": "tfc:metal/saw_blade/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "saw_blade",
+    "item": "tfc:metal/saw_blade/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "saw_blade",
+    "item": "tfc:metal/saw_blade/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "saw_blade",
+    "item": "tfc:metal/saw_blade/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "saw_blade",
+    "item": "tfc:metal/saw_blade/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "scythe_blade",
+    "item": "tfc:metal/scythe_blade/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "scythe_blade",
+    "item": "tfc:metal/scythe_blade/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "scythe_blade",
+    "item": "tfc:metal/scythe_blade/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "scythe_blade",
+    "item": "tfc:metal/scythe_blade/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "scythe_blade",
+    "item": "tfc:metal/scythe_blade/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "shovel_head",
+    "item": "tfc:metal/shovel_head/black_steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "bronze",
+    "part": "shovel_head",
+    "item": "tfc:metal/shovel_head/bronze",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "copper",
+    "part": "shovel_head",
+    "item": "tfc:metal/shovel_head/copper",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "steel",
+    "part": "shovel_head",
+    "item": "tfc:metal/shovel_head/steel",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "shovel_head",
+    "item": "tfc:metal/shovel_head/wrought_iron",
+    "metal_units": 100,
+    "quality": true
+  },
+  {
+    "metal": "black_steel",
+    "part": "tuyere",
+    "item": "tfc:metal/tuyere/black_steel",
+    "metal_units": 400,
+    "quality": false
+  },
+  {
+    "metal": "bronze",
+    "part": "tuyere",
+    "item": "tfc:metal/tuyere/bronze",
+    "metal_units": 400,
+    "quality": false
+  },
+  {
+    "metal": "copper",
+    "part": "tuyere",
+    "item": "tfc:metal/tuyere/copper",
+    "metal_units": 400,
+    "quality": false
+  },
+  {
+    "metal": "steel",
+    "part": "tuyere",
+    "item": "tfc:metal/tuyere/steel",
+    "metal_units": 400,
+    "quality": false
+  },
+  {
+    "metal": "wrought_iron",
+    "part": "tuyere",
+    "item": "tfc:metal/tuyere/wrought_iron",
+    "metal_units": 400,
+    "quality": false
+  }
+]

@@ -5,7 +5,7 @@ license="MIT"
 modId="empirecraft_locks"
 version="1.0.0"
 displayName="Empirecraft Locks"
-description='''Steel-only locks: the pack keeps just the steel line and the keys, and a locked chest refuses hoppers.'''
+description='''Steel-only locks: the pack keeps just the steel line and the keys, a locked chest refuses hoppers, and picking a steel lock shuffles the pins and rate limits every attempt.'''
 [[mixins]]
 config="locks.mixins.json"
 [[dependencies.empirecraft_locks]]
@@ -24,5 +24,11 @@ side="BOTH"
 modId="tfc"
 type="optional"
 versionRange="[4.2,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.empirecraft_locks]]
+modId="townyforge"
+type="optional"
+versionRange="[1.0,)"
 ordering="AFTER"
 side="BOTH"

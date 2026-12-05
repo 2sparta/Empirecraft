@@ -1,59 +1,180 @@
 package ua.posters;
-import java.util.*;
-import net.minecraft.nbt.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+
 public final class DrawingData {
-    public static CompoundTag make(String title,int sx,int sy,int sz,List<Projection.View> views){return make(title,sx,sy,sz,views,PosterOptions.DEFAULT);}
-    public static CompoundTag make(String title,int sx,int sy,int sz,List<Projection.View> views,PosterOptions options){
-        CompoundTag tag=new CompoundTag();tag.m_128405_("Version",2);tag.m_128359_("Title",title);
-        tag.m_128405_("X",sx);tag.m_128405_("Y",sy);tag.m_128405_("Z",sz);setOptions(tag,options);
-        ListTag list=new ListTag();int total=0;
-        for(var v:views){
-            if(v.legacy()||v.resolution()!=options.resolution())throw new IllegalArgumentException("resolution");
-            CompoundTag t=new CompoundTag();t.m_128405_("Direction",v.direction());t.m_128405_("Width",v.width());t.m_128405_("Height",v.height());
-            t.m_128405_("Resolution",v.resolution());t.m_128347_("SpanW",v.spanW());t.m_128347_("SpanH",v.spanH());
-            byte[] raster=RasterCodec.encode(v.pixels());total+=raster.length;if(total>RasterCodec.MAX_TOTAL)throw new IllegalArgumentException("complex");
-            t.m_128382_("Raster",raster);list.add(t);
-        }
-        tag.m_128365_("Views",list);return tag;
-    }
-    public static void setOptions(CompoundTag t,PosterOptions o){t.m_128405_("PosterSize",o.size());t.m_128405_("Scale",o.scale());t.m_128379_("Muted",o.muted());}
-    public static PosterOptions options(CompoundTag t){
-        if(t.m_128451_("Version")!=2)return PosterOptions.DEFAULT;
-        try{return new PosterOptions(t.m_128451_("PosterSize"),t.m_128451_("Scale"),t.m_128471_("Muted"));}catch(IllegalArgumentException ex){return PosterOptions.DEFAULT;}
-    }
-    /** Cheap metadata checks for each render frame; decompression is reserved for loading/texture generation. */
-    public static boolean headerValid(CompoundTag tag){
-        int version=tag.m_128451_("Version");if(version!=1&&version!=2||tag.m_128461_("Title").length()>64)return false;
-        for(String axis:List.of("X","Y","Z")){int n=tag.m_128451_(axis);if(n<1||n>256)return false;}
-        if(version==2){try{new PosterOptions(tag.m_128451_("PosterSize"),tag.m_128451_("Scale"),tag.m_128471_("Muted"));}catch(IllegalArgumentException ex){return false;}}
-        ListTag list=tag.m_128437_("Views",10);if(list.isEmpty()||list.size()>6)return false;int seen=0,total=0;
-        for(int i=0;i<list.size();i++){
-            CompoundTag t=list.m_128728_(i);int d=t.m_128451_("Direction"),w=t.m_128451_("Width"),h=t.m_128451_("Height");
-            if(d<0||d>5||(seen&(1<<d))!=0||w<1||h<1||w>256||h>256)return false;seen|=1<<d;
-            if(version==1){if(t.m_128463_("Ink").length!=Projection.BYTES)return false;}
-            else{
-                int r=t.m_128451_("Resolution");double sw=t.m_128459_("SpanW"),sh=t.m_128459_("SpanH");byte[] data=t.m_128463_("Raster");total+=data.length;
-                if(r!=options(tag).resolution()||!Double.isFinite(sw)||!Double.isFinite(sh)||sw<=0||sh<=0||sw>512||sh>512||data.length<1||data.length>RasterCodec.MAX_ENCODED)return false;
+   public DrawingData() {
+   }
+
+   public static CompoundTag make(String title, int x, int y, int z, List<Projection.View> views) {
+      return make(title, x, y, z, views, PosterOptions.DEFAULT);
+   }
+
+   public static CompoundTag make(String title, int x, int y, int z, List<Projection.View> views, PosterOptions options) {
+      CompoundTag tag = new CompoundTag();
+      tag.putInt("Version", 2);
+      tag.putString("Title", title);
+      tag.putInt("X", x);
+      tag.putInt("Y", y);
+      tag.putInt("Z", z);
+      setOptions(tag, options);
+      ListTag list = new ListTag();
+      int total = 0;
+      for (Projection.View view : views) {
+         if (view.legacy() || view.resolution() != options.resolution()) {
+            throw new IllegalArgumentException("resolution");
+         }
+         CompoundTag entry = new CompoundTag();
+         entry.putInt("Direction", view.direction());
+         entry.putInt("Width", view.width());
+         entry.putInt("Height", view.height());
+         entry.putInt("Resolution", view.resolution());
+         entry.putDouble("SpanW", view.spanW());
+         entry.putDouble("SpanH", view.spanH());
+         byte[] raster = RasterCodec.encode(view.pixels());
+         total += raster.length;
+         if (total > 800000) {
+            throw new IllegalArgumentException("complex");
+         }
+         entry.putByteArray("Raster", raster);
+         list.add(entry);
+      }
+      tag.put("Views", list);
+      return tag;
+   }
+
+   public static void setOptions(CompoundTag tag, PosterOptions options) {
+      tag.putInt("PosterSize", options.size());
+      tag.putInt("Scale", options.scale());
+      tag.putBoolean("Muted", options.muted());
+   }
+
+   public static PosterOptions options(CompoundTag tag) {
+      if (tag.getInt("Version") != 2) {
+         return PosterOptions.DEFAULT;
+      }
+      try {
+         return new PosterOptions(tag.getInt("PosterSize"), tag.getInt("Scale"), tag.getBoolean("Muted"));
+      } catch (IllegalArgumentException error) {
+         return PosterOptions.DEFAULT;
+      }
+   }
+
+   public static boolean headerValid(CompoundTag tag) {
+      int version = tag.getInt("Version");
+      if ((version != 1 && version != 2) || tag.getString("Title").length() > 64) {
+         return false;
+      }
+      for (String key : List.of("X", "Y", "Z")) {
+         int value = tag.getInt(key);
+         if (value < 1 || value > 256) {
+            return false;
+         }
+      }
+      if (version == 2) {
+         try {
+            new PosterOptions(tag.getInt("PosterSize"), tag.getInt("Scale"), tag.getBoolean("Muted"));
+         } catch (IllegalArgumentException error) {
+            return false;
+         }
+      }
+      ListTag views = tag.getList("Views", 10);
+      if (views.isEmpty() || views.size() > 6) {
+         return false;
+      }
+      int seen = 0;
+      int total = 0;
+      for (int i = 0; i < views.size(); i++) {
+         CompoundTag entry = views.getCompound(i);
+         int direction = entry.getInt("Direction");
+         int width = entry.getInt("Width");
+         int height = entry.getInt("Height");
+         if (direction < 0 || direction > 5 || (seen & 1 << direction) != 0 || width < 1 || height < 1 || width > 256 || height > 256) {
+            return false;
+         }
+         seen |= 1 << direction;
+         if (version == 1) {
+            if (entry.getByteArray("Ink").length != 4608) {
+               return false;
             }
-        }
-        return total<=RasterCodec.MAX_TOTAL;
-    }
-    public static List<Projection.View> views(CompoundTag tag){
-        if(!headerValid(tag))return List.of();List<Projection.View> out=new ArrayList<>();ListTag list=tag.m_128437_("Views",10);boolean legacy=tag.m_128451_("Version")==1;
-        try{for(int i=0;i<list.size();i++){
-            CompoundTag t=list.m_128728_(i);int d=t.m_128451_("Direction"),w=t.m_128451_("Width"),h=t.m_128451_("Height");
-            if(legacy)out.add(Projection.View.legacy(d,w,h,t.m_128463_("Ink")));
-            else{int r=t.m_128451_("Resolution");out.add(new Projection.View(d,w,h,r,t.m_128459_("SpanW"),t.m_128459_("SpanH"),RasterCodec.decode(t.m_128463_("Raster"),r),false));}
-        }}catch(IllegalArgumentException ex){return List.of();}
-        return out;
-    }
-    public static boolean valid(CompoundTag tag){return !views(tag).isEmpty();}
-    public static boolean fits(CompoundTag tag){var views=views(tag);return !views.isEmpty()&&(tag.m_128451_("Version")==1||Paper.layout(views,options(tag)).fits());}
-    public static int textureWidth(CompoundTag tag){return tag.m_128451_("Version")==1?LegacyPaper.W:options(tag).textureWidth();}
-    public static int textureHeight(CompoundTag tag){return tag.m_128451_("Version")==1?LegacyPaper.H:options(tag).textureHeight();}
-    public static int[] pixels(CompoundTag tag){
-        var views=views(tag);String title=tag.m_128461_("Title");int x=tag.m_128451_("X"),y=tag.m_128451_("Y"),z=tag.m_128451_("Z");
-        if(tag.m_128451_("Version")==1)return LegacyPaper.compose(title,x,y,z,views);
-        return Paper.compose(title,x,y,z,views,options(tag));
-    }
+         } else {
+            int resolution = entry.getInt("Resolution");
+            double spanW = entry.getDouble("SpanW");
+            double spanH = entry.getDouble("SpanH");
+            byte[] raster = entry.getByteArray("Raster");
+            total += raster.length;
+            if (resolution != options(tag).resolution()
+               || !Double.isFinite(spanW)
+               || !Double.isFinite(spanH)
+               || spanW <= 0.0
+               || spanH <= 0.0
+               || spanW > 512.0
+               || spanH > 512.0
+               || raster.length < 1
+               || raster.length > 180000) {
+               return false;
+            }
+         }
+      }
+      return total <= 800000;
+   }
+
+   public static List<Projection.View> views(CompoundTag tag) {
+      if (!headerValid(tag)) {
+         return List.of();
+      }
+      List<Projection.View> result = new ArrayList<>();
+      ListTag list = tag.getList("Views", 10);
+      boolean legacy = tag.getInt("Version") == 1;
+      try {
+         for (int i = 0; i < list.size(); i++) {
+            CompoundTag entry = list.getCompound(i);
+            int direction = entry.getInt("Direction");
+            int width = entry.getInt("Width");
+            int height = entry.getInt("Height");
+            if (legacy) {
+               result.add(Projection.View.legacy(direction, width, height, entry.getByteArray("Ink")));
+            } else {
+               int resolution = entry.getInt("Resolution");
+               result.add(new Projection.View(direction, width, height, resolution,
+                  entry.getDouble("SpanW"), entry.getDouble("SpanH"),
+                  RasterCodec.decode(entry.getByteArray("Raster"), resolution), false));
+            }
+         }
+         return result;
+      } catch (IllegalArgumentException error) {
+         return List.of();
+      }
+   }
+
+   public static boolean valid(CompoundTag tag) {
+      return !views(tag).isEmpty();
+   }
+
+   public static boolean fits(CompoundTag tag) {
+      List<Projection.View> views = views(tag);
+      return !views.isEmpty() && (tag.getInt("Version") == 1 || Paper.layout(views, options(tag)).fits());
+   }
+
+   public static int textureWidth(CompoundTag tag) {
+      return tag.getInt("Version") == 1 ? 768 : options(tag).textureWidth();
+   }
+
+   public static int textureHeight(CompoundTag tag) {
+      return tag.getInt("Version") == 1 ? 512 : options(tag).textureHeight();
+   }
+
+   public static int[] pixels(CompoundTag tag) {
+      List<Projection.View> views = views(tag);
+      String title = tag.getString("Title");
+      int x = tag.getInt("X");
+      int y = tag.getInt("Y");
+      int z = tag.getInt("Z");
+      return tag.getInt("Version") == 1
+         ? LegacyPaper.compose(title, x, y, z, views)
+         : Paper.compose(title, x, y, z, views, options(tag));
+   }
 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FIF",
+    "BCB",
+    "FIF"
+  ],
+  "key": {
+    "F": {
+      "item": "tfc:fire_bricks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "createbigcannons:bronze_ingot"
+    },
+    "C": {
+      "item": "tfc:crucible"
+    }
+  },
+  "result": {
+    "item": "tfc:blast_furnace"
+  }
+}

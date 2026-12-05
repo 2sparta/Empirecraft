@@ -12,6 +12,6 @@ import ua.empirecraft.forging.RangedQuality;
 public abstract class SmithingShotMixin {
     @Inject(method = "snapshot", at = @At("TAIL"))
     private static void empirecraft$legacyQuality(Entity projectile, ItemStack weapon, CallbackInfo info) {
-        if (!projectile.m_9236_().m_5776_()) RangedQuality.mark(projectile, weapon);
+        if (!projectile.level().isClientSide()) RangedQuality.mark(projectile, weapon);
     }
 }

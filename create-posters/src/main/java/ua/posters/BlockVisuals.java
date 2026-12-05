@@ -1,40 +1,132 @@
 package ua.posters;
-import java.util.*;import net.minecraft.core.registries.BuiltInRegistries;import net.minecraft.nbt.*;import net.minecraft.world.phys.AABB;import net.minecraftforge.fml.ModList;
-/** Visual models first, saved material/shape data for copycats, neighbour-aware shape fallback. */
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.Map.Entry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.fml.ModList;
+
 public final class BlockVisuals {
-    public record Visual(List<Projection.Box> boxes,List<Mesh.Triangle> mesh){}
-    private record Key(String name,Map<String,String> properties,int color){}
-    private final JsonModels models;private final SupplementariesModels supplementaries;private final CBCModels cbc;
-    private final Map<Key,List<Mesh.Triangle>> cache=new LinkedHashMap<>(256,.75f,true){protected boolean removeEldestEntry(Map.Entry<Key,List<Mesh.Triangle>> e){return size()>256;}};
-    public BlockVisuals(ModelAssets assets){models=new JsonModels(assets);cbc=new CBCModels(models);supplementaries=new SupplementariesModels(assets);}
-    public Visual get(SchematicSnapshot world,SchematicSnapshot.Cell cell){
-        String name=cell.name();if(Set.of("minecraft:air","minecraft:cave_air","minecraft:void_air","minecraft:structure_void","minecraft:water","minecraft:lava").contains(name))return new Visual(List.of(),List.of());
-        int color=color(world,cell,cell.stateTag());Map<String,String> properties=cell.properties();
-        if(name.equals("supplementaries:cannon")){
-            var mesh=supplementaries.cannon(properties.getOrDefault("facing","up"),cell.data().m_128457_("yaw"),cell.data().m_128457_("pitch"));if(!mesh.isEmpty())return new Visual(List.of(),mesh);
-        }
-        if(name.equals("createbigcannons:cannon_mount")){
-            double yaw=cell.data().m_128425_("CannonYaw",99)?cell.data().m_128457_("CannonYaw"):CBCModels.defaultYaw(properties.getOrDefault("facing","north"));
-            double pitch=cell.data().m_128425_("CannonPitch",99)?cell.data().m_128457_("CannonPitch"):0;
-            var mesh=cbc.mount(properties,yaw,pitch,color);if(!mesh.isEmpty())return new Visual(List.of(),mesh);
-        }
-        boolean copycat=name.startsWith("copycats:")||name.startsWith("create:copycat_");Map<String,CompoundTag> materials=copycat?CopycatMaterials.read(cell.data()):Map.of();
-        if(!name.startsWith("minecraft:")&&!copycat){
-            Key key=new Key(name,properties,color);List<Mesh.Triangle> mesh=cache.computeIfAbsent(key,k->models.block(name,properties,k.color));if(!mesh.isEmpty())return new Visual(List.of(),mesh);
-        }
-        List<AABB> shape;try{shape=cell.state().m_60808_(world,cell.pos()).m_83299_();}catch(RuntimeException|LinkageError ex){shape=List.of(new AABB(0,0,0,1,1,1));}
-        if(shape.isEmpty())shape=List.of(new AABB(.125,.125,.125,.875,.875,.875));if(shape.size()>256)throw new IllegalArgumentException("complex");
-        List<Projection.Box> boxes=new ArrayList<>();for(AABB a:shape)boxes.add(new Projection.Box(a.f_82288_,a.f_82289_,a.f_82290_,a.f_82291_,a.f_82292_,a.f_82293_,cell.part(),color));
-        if(copycat){
-            if(name.startsWith("copycats:")&&ModList.get()!=null&&ModList.get().isLoaded("copycats")){
-                try{return new Visual(CopycatBridge.parts(cell.state(),boxes,materials,t->color(world,cell,t),color),List.of());}catch(LinkageError|RuntimeException ignored){}
+   private final JsonModels models;
+   private final SupplementariesModels supplementaries;
+   private final CBCModels cbc;
+   private final Map<BlockVisuals.Key, List<Mesh.Triangle>> cache = new LinkedHashMap<BlockVisuals.Key, List<Mesh.Triangle>>(256, 0.75F, true) {
+      @Override
+      protected boolean removeEldestEntry(Entry<BlockVisuals.Key, List<Mesh.Triangle>> var1) {
+         return this.size() > 256;
+      }
+   };
+
+   public BlockVisuals(ModelAssets var1) {
+      this.models = new JsonModels(var1);
+      this.cbc = new CBCModels(this.models);
+      this.supplementaries = new SupplementariesModels(var1);
+   }
+
+   public BlockVisuals.Visual get(SchematicSnapshot var1, SchematicSnapshot.Cell var2) {
+      String var3 = var2.name();
+      if (Set.of("minecraft:air", "minecraft:cave_air", "minecraft:void_air", "minecraft:structure_void", "minecraft:water", "minecraft:lava").contains(var3)) {
+         return new BlockVisuals.Visual(List.of(), List.of());
+      } else {
+         int var4 = color(var1, var2, var2.stateTag());
+         Map<String, String> var5 = var2.properties();
+         if (var3.equals("supplementaries:cannon")) {
+            List var6 = this.supplementaries
+               .cannon(var5.getOrDefault("facing", "up"), (double)var2.data().getFloat("yaw"), (double)var2.data().getFloat("pitch"));
+            if (!var6.isEmpty()) {
+               return new BlockVisuals.Visual(List.of(), var6);
             }
-            CompoundTag material=materials.get("default");if(material==null&&!materials.isEmpty())material=materials.values().iterator().next();
-            if(material!=null){int rgb=color(world,cell,material);boxes=boxes.stream().map(b->new Projection.Box(b.x0(),b.y0(),b.z0(),b.x1(),b.y1(),b.z1(),b.part(),rgb)).toList();}
-        }
-        return new Visual(boxes,List.of());
-    }
-    private static int color(SchematicSnapshot world,SchematicSnapshot.Cell cell,CompoundTag tag){
-        try{var state=NbtUtils.m_247651_(BuiltInRegistries.f_256975_.m_255303_(),tag);int color=state.m_284242_(world,cell.pos()).f_283871_;return color==0?0x898989:color;}catch(RuntimeException ex){return 0x898989;}
-    }
+         }
+
+         if (var3.equals("createbigcannons:cannon_mount")) {
+            double var14 = var2.data().contains("CannonYaw")
+               ? (double)var2.data().getFloat("CannonYaw")
+               : CBCModels.defaultYaw(var5.getOrDefault("facing", "north"));
+            double var8 = var2.data().contains("CannonPitch") ? (double)var2.data().getFloat("CannonPitch") : 0.0;
+            List var10 = this.cbc.mount(var5, var14, var8, var4);
+            if (!var10.isEmpty()) {
+               return new BlockVisuals.Visual(List.of(), var10);
+            }
+         }
+
+         boolean var15 = var3.startsWith("copycats:") || var3.startsWith("create:copycat_");
+         Map var7 = var15 ? CopycatMaterials.read(var2.data()) : Map.of();
+         if (!var3.startsWith("minecraft:") && !var15) {
+            BlockVisuals.Key var16 = new BlockVisuals.Key(var3, var5, var4);
+            List var9 = this.cache.computeIfAbsent(var16, var3x -> this.models.block(var3, var5, var3x.color));
+            if (!var9.isEmpty()) {
+               return new BlockVisuals.Visual(List.of(), var9);
+            }
+         }
+
+         List<AABB> var17;
+         try {
+            var17 = var2.state().getShape(var1, var2.pos()).toAabbs();
+         } catch (LinkageError | RuntimeException var12) {
+            var17 = List.of(new AABB(0.0, 0.0, 0.0, 1.0, 1.0, 1.0));
+         }
+
+         if (var17.isEmpty()) {
+            var17 = List.of(new AABB(0.125, 0.125, 0.125, 0.875, 0.875, 0.875));
+         }
+
+         if (var17.size() > 256) {
+            throw new IllegalArgumentException("complex");
+         } else {
+            List<Projection.Box> var18 = new ArrayList<>();
+
+            for (AABB var11 : var17) {
+               var18.add(new Projection.Box(var11.minX, var11.minY, var11.minZ, var11.maxX, var11.maxY, var11.maxZ, var2.part(), var4));
+            }
+
+            if (var15) {
+               if (var3.startsWith("copycats:") && ModList.get() != null && ModList.get().isLoaded("copycats")) {
+                  try {
+                     return new BlockVisuals.Visual(
+                        CopycatBridge.parts(var2.state(), (List<Projection.Box>)var18, var7, var2x -> color(var1, var2, var2x), var4), List.of()
+                     );
+                  } catch (RuntimeException | LinkageError var13) {
+                  }
+               }
+
+               CompoundTag var20 = (CompoundTag)var7.get("default");
+               if (var20 == null && !var7.isEmpty()) {
+                  var20 = (CompoundTag)var7.values().iterator().next();
+               }
+
+               if (var20 != null) {
+                  int var21 = color(var1, var2, var20);
+                  var18 = var18.stream()
+                     .map(var1x -> new Projection.Box(var1x.x0(), var1x.y0(), var1x.z0(), var1x.x1(), var1x.y1(), var1x.z1(), var1x.part(), var21))
+                     .toList();
+               }
+            }
+
+            return new BlockVisuals.Visual((List<Projection.Box>)var18, List.of());
+         }
+      }
+   }
+
+   private static int color(SchematicSnapshot var0, SchematicSnapshot.Cell var1, CompoundTag var2) {
+      try {
+         BlockState var3 = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), var2);
+         int var4 = var3.getMapColor(var0, var1.pos()).col;
+         return var4 == 0 ? 9013641 : var4;
+      } catch (RuntimeException var5) {
+         return 9013641;
+      }
+   }
+
+   private static record Key(String name, Map<String, String> properties, int color) {
+   }
+
+   public static record Visual(List<Projection.Box> boxes, List<Mesh.Triangle> mesh) {
+   }
 }

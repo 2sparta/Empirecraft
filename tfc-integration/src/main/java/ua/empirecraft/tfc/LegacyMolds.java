@@ -5,21 +5,21 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /** Exchange old inventory casts atomically, including their metal and finished output. */
 public final class LegacyMolds {
     private static final Map<String,String[]> METALS=Map.of(
         "iron",new String[]{"minecraft:iron_ingot","minecraft:iron_nugget"},
         "gold",new String[]{"minecraft:gold_ingot","minecraft:gold_nugget"},
-        "copper",new String[]{"minecraft:copper_ingot","overgeared:copper_nugget"},
-        "steel",new String[]{"overgeared:steel_ingot","overgeared:steel_nugget"});
+        "copper",new String[]{"minecraft:copper_ingot","tfc:metal/nugget/copper"},
+        "steel",new String[]{"tfc:metal/ingot/steel","tfc:metal/nugget/steel"});
     private LegacyMolds(){}
-    public static boolean isLegacy(ItemStack stack){return Set.of("overgeared:clay_tool_cast","overgeared:unfired_tool_cast").contains(Integration.id(stack.getItem()));}
-    private static Item get(String id){return ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));}
+    public static boolean isLegacy(ItemStack stack){return false;}
+    private static Item get(String id){return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));}
     public static boolean migrate(Player player,int slot,ItemStack stack){
         if(!isLegacy(stack))return false;
-        CompoundTag data=stack.getOrCreateTag(),materials=data.getCompound("Materials");
+        CompoundTag data=stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag(),materials=data.getCompound("Materials");
         List<ItemStack> refunds=new ArrayList<>();
         for(String metal:materials.getAllKeys()){
             double amount=materials.getDouble(metal);
@@ -31,7 +31,7 @@ public final class LegacyMolds {
         }
         if(data.contains("Output",10)){
             if(!materials.isEmpty())return false;
-            ItemStack output=ItemStack.of(data.getCompound("Output"));
+            ItemStack output=ItemStack.parseOptional(player.level().registryAccess(),data.getCompound("Output"));
             if(!output.isEmpty()){output.setCount(output.getCount()*stack.getCount());refunds.add(output);}
         }
         String tool=data.getString("ToolType").toLowerCase(Locale.ROOT);

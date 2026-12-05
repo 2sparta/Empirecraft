@@ -1,0 +1,22 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "Zt",
+    "p "
+  ],
+  "key": {
+    "t": {
+      "item": "magistuarmory:iron_shortsword"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "tfc:metal/scythe_blade/wrought_iron"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:iron_guisarme",
+    "count": 1
+  }
+}

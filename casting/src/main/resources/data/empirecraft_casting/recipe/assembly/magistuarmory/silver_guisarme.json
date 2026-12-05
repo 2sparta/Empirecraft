@@ -1,0 +1,22 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "Zt",
+    "p "
+  ],
+  "key": {
+    "t": {
+      "item": "magistuarmory:silver_shortsword"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "empirecraft_casting:silver_javelin_head"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:silver_guisarme",
+    "count": 1
+  }
+}

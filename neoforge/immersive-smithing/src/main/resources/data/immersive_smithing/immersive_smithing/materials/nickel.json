@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/nickel"
+      }
+    }
+  ],
+  "family": "forge:nickel",
+  "display_name": "material.forge.nickel",
+  "sources": [
+    {
+      "tag": "c:ingots/nickel",
+      "units": 9
+    },
+    {
+      "tag": "c:nuggets/nickel",
+      "units": 1
+    },
+    {
+      "tag": "c:storage_blocks/nickel",
+      "units": 81
+    },
+    {
+      "tag": "c:raw_materials/nickel",
+      "units": 9
+    },
+    {
+      "tag": "c:storage_blocks/raw_nickel",
+      "units": 81
+    }
+  ],
+  "melt_time_multiplier": 1.1,
+  "requires_ignition": true,
+  "tint": "#FFC890"
+}

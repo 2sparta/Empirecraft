@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:food/cod",
+    "tfc:food/salmon",
+    "tfc:food/tropical_fish",
+    "tfc:food/bluegill",
+    "tfc:food/rainbow_trout",
+    "tfc:food/lake_trout",
+    "tfc:food/largemouth_bass",
+    "tfc:food/smallmouth_bass",
+    "tfc:food/crappie",
+    "tfc:food/shellfish",
+    "tfc:food/calamari"
+  ]
+}

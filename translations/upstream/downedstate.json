@@ -1,0 +1,36 @@
+{
+  "en_us": {
+    "key.categories.downedstate": "Downed State",
+    "key.downedstate.give_up": "Give Up",
+    "message.downedstate.being_revived": "§aBeing revived by %s... (%s%%)",
+    "message.downedstate.bled_out": "§c[Downed] You bled out...",
+    "message.downedstate.downed_actionbar": "§c§l[HEAVILY INJURED!] §7Crawl to cover or wait for revive...",
+    "message.downedstate.gave_up": "§c[Downed] You gave up and bled out...",
+    "message.downedstate.revived_success_rescuer": "§a§l[Downed] §aYou successfully revived §e%s§a!",
+    "message.downedstate.revived_success_target": "§a§l[Downed] §aYou were revived by §e%s§a!",
+    "message.downedstate.reviving_progress": "§eReviving: §a%s%%",
+    "overlay.downedstate.bleedout": "Bleedout: %s s",
+    "overlay.downedstate.concussion": "Concussed & in shock... Give up in: %s s",
+    "overlay.downedstate.give_up_hold_prompt": "§e§l[ HOLD '%s' FOR 3S TO GIVE UP ]",
+    "overlay.downedstate.giving_up_progress": "§c§l[ GIVING UP... %s%% ]",
+    "overlay.downedstate.teammate_hint": "§7Wait for teammate assistance (Shift + Right-Click to revive)",
+    "overlay.downedstate.title": "☠ HEAVILY INJURED (DOWNED) ☠"
+  },
+  "ru_ru": {
+    "key.categories.downedstate": "Тяжелое ранение (Нокаут)",
+    "key.downedstate.give_up": "Сдаться",
+    "message.downedstate.being_revived": "§aВас реанимирует %s... (%s%%)",
+    "message.downedstate.bled_out": "§c[Нокаут] Вы истекли кровью...",
+    "message.downedstate.downed_actionbar": "§c§l[ВЫ ТЯЖЕЛО РАНЕНЫ!] §7Ползите в укрытие или ждите помощи...",
+    "message.downedstate.gave_up": "§c[Нокаут] Вы сдались и истекли кровью...",
+    "message.downedstate.revived_success_rescuer": "§a§l[Нокаут] §aВы успешно спасли §e%s§a!",
+    "message.downedstate.revived_success_target": "§a§l[Нокаут] §aВас поднял союзник §e%s§a!",
+    "message.downedstate.reviving_progress": "§eРеанимация: §a%s%%",
+    "overlay.downedstate.bleedout": "Кровотечение: %s с",
+    "overlay.downedstate.concussion": "Контузия и шок... Добивание через: %s с",
+    "overlay.downedstate.give_up_hold_prompt": "§e§l[ УДЕРЖИВАЙТЕ '%s' 3 СЕК ЧТОБЫ СДАТЬСЯ ]",
+    "overlay.downedstate.giving_up_progress": "§c§l[ СДАЕТЕСЬ... %s%% ]",
+    "overlay.downedstate.teammate_hint": "§7Ждите помощь союзника (Shift + ПКМ для реанимации)",
+    "overlay.downedstate.title": "☠ ВЫ ТЯЖЕЛО РАНЕНЫ (Нокаут) ☠"
+  }
+}

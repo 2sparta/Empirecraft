@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "N N",
+    " N "
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/steel"
+    }
+  },
+  "result": {
+    "id": "immersive_jewelry:ring_blank",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "immersive_jewelry": {
+          "Metal": "forge:steel",
+          "Fallback": 1
+        }
+      }
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "immersive_jewelry:fallback_blanks"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/steel"
+      }
+    }
+  ]
+}

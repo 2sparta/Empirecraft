@@ -1,0 +1,46 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="empirecraft_forging"
+version="1.2.1"
+displayName="Empirecraft Forging"
+description='''Epic Knights plate unification and premium weapon removal, equipment quality stats, Maximilian anvil forging, steel armor and potion-arrow removal, armor blueprints, minigame difficulty, arquebus gunpowder and calendar localization repairs.'''
+[[mixins]]
+config="empirecraft_forging.mixins.json"
+[[dependencies.empirecraft_forging]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.empirecraft_forging]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.empirecraft_forging]]
+modId="magistuarmory"
+type="required"
+versionRange="[1.0,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.empirecraft_forging]]
+modId="immersive_smithing"
+type="optional"
+versionRange="[1.3.1,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.empirecraft_forging]]
+modId="siegeworks"
+type="optional"
+versionRange="[0.1,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.empirecraft_forging]]
+modId="tfc"
+type="optional"
+versionRange="[4.0,)"
+ordering="AFTER"
+side="BOTH"

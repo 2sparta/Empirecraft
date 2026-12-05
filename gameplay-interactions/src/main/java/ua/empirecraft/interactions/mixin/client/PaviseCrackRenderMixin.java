@@ -39,7 +39,7 @@ public abstract class PaviseCrackRenderMixin {
         if (stage < 0 || stage >= ModelBakery.DESTROY_TYPES.size()) return;
         var base = poses.last();
         var buffer = minecraft.renderBuffers().crumblingBufferSource().getBuffer(ModelBakery.DESTROY_TYPES.get(stage));
-        var decal = new SheetedDecalTextureGenerator(buffer, base.pose(), base.normal(), 1.0f);
+        var decal = new SheetedDecalTextureGenerator(buffer, base, 1.0f);
         poses.pushPose();
         poses.translate(0.5, 0.5, 0.5);
         poses.mulPose(Axis.YP.rotationDegrees(-22.5f * pavise.getBlockState().getValue(PaviseBlock.ROTATION)));

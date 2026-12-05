@@ -1,7 +1,13 @@
 {
   "en_us": {
+    "curios.identifier.mittens": "Mittens",
+    "empirecraft.armor.body.0": "Helmet",
+    "empirecraft.armor.body.1": "Chestplate",
+    "empirecraft.armor.body.2": "Leggings",
+    "empirecraft.armor.body.3": "Boots",
     "empirecraft.armor.button": "Outfit and armor",
     "empirecraft.armor.conflict": "Take off the clothing on this body part before putting on armor there.",
+    "empirecraft.armor.curios": "Rings, amulets and clothing",
     "empirecraft.armor.layers": "Equipped layers:",
     "empirecraft.armor.order": "Remove outer armor first. Order: padding → mail → outer armor.",
     "empirecraft.armor.rank.0": "Padding",
@@ -10,8 +16,14 @@
     "empirecraft.armor.title": "Armor layers"
   },
   "ru_ru": {
+    "curios.identifier.mittens": "Митенки",
+    "empirecraft.armor.body.0": "Шлем",
+    "empirecraft.armor.body.1": "Нагрудник",
+    "empirecraft.armor.body.2": "Поножи",
+    "empirecraft.armor.body.3": "Ботинки",
     "empirecraft.armor.button": "Одежда и броня",
     "empirecraft.armor.conflict": "Снимите одежду с этой части тела, чтобы надеть туда броню.",
+    "empirecraft.armor.curios": "Кольца, амулеты и одежда",
     "empirecraft.armor.layers": "Надетые слои:",
     "empirecraft.armor.order": "Сначала снимите внешнюю броню. Порядок: подкладка → кольчуга → панцирь.",
     "empirecraft.armor.rank.0": "Подкладка",
@@ -20,6 +32,11 @@
     "empirecraft.armor.title": "Слои брони"
   },
   "uk_ua": {
+    "curios.identifier.mittens": "Мітенки",
+    "empirecraft.armor.body.0": "Шолом",
+    "empirecraft.armor.body.1": "Нагрудник",
+    "empirecraft.armor.body.2": "Наголінники",
+    "empirecraft.armor.body.3": "Чоботи",
     "empirecraft.armor.button": "Одяг і броня",
     "empirecraft.armor.conflict": "Зніміть одяг із цієї частини тіла, щоб вдягти туди броню.",
     "empirecraft.armor.layers": "Одягнені шари:",

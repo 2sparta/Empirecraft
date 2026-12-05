@@ -1,1 +1,6 @@
-{"pack":{"pack_format":15,"description":"Empirecraft forging and calendar language resources"}}
+{
+  "pack": {
+    "description": "Empirecraft forging resources",
+    "pack_format": 34
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:tropical_fish",
+    "tfc:food/tropical_fish"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "ingredient": [
+    {
+      "item": "minecraft:andesite"
+    },
+    {
+      "item": "tfc:rock/raw/andesite"
+    }
+  ],
+  "heat_capacity": 3.0
+}

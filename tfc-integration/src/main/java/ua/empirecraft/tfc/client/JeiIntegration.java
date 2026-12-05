@@ -7,7 +7,7 @@ import ua.empirecraft.tfc.*;
 
 @JeiPlugin
 public final class JeiIntegration implements IModPlugin {
-    @Override public ResourceLocation getPluginUid(){return new ResourceLocation(Integration.ID,"selected_systems");}
+    @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath(Integration.ID,"selected_systems");}
     @Override public void onRuntimeAvailable(IJeiRuntime runtime){
         var manager=runtime.getIngredientManager();
         var hidden=manager.getAllIngredients(VanillaTypes.ITEM_STACK).stream().filter(s->

@@ -1,0 +1,31 @@
+{
+  "type": "immersive_smithing:smithing",
+  "material": "forge:silver",
+  "metal_units": 4,
+  "result": {
+    "id": "immersive_jewelry:ring_blank",
+    "components": {
+      "minecraft:custom_data": {
+        "immersive_jewelry": {
+          "Metal": "forge:silver",
+          "MetalColor": 14212838,
+          "MetalName": "{\"translate\": \"metal.forge.silver\"}"
+        }
+      }
+    }
+  },
+  "forge_pattern": "immersive_jewelry:small_workpiece",
+  "anvil_pattern": "immersive_jewelry:ring_blank",
+  "neoforge:conditions": [
+    {
+      "type": "immersive_jewelry:smithing_blanks"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ]
+}

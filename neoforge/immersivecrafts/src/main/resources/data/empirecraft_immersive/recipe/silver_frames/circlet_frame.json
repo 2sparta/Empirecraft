@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "neoforge:conditions": [
+    {
+      "type": "immersive_jewelry:fallback_blanks"
+    }
+  ],
+  "category": "misc",
+  "result": {
+    "id": "immersive_jewelry:circlet_frame",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "immersive_jewelry": {
+          "Metal": "c:silver",
+          "Fallback": 1
+        }
+      }
+    }
+  },
+  "ingredients": [
+    {
+      "item": "tfc:metal/ingot/silver"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ]
+}

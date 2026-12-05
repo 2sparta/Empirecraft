@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:cooked_salmon",
+    "tfc:food/cooked_salmon"
+  ]
+}

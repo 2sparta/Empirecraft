@@ -9,12 +9,12 @@ import net.dries007.tfc.util.registry.RegistrySoilVariant;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** TFC soil blocks share the native tool actions, spreading grass and farmland entity. */
 public final class Chernozem implements RegistrySoilVariant {
     private static final Chernozem VARIANT = new Chernozem();
-    private final EnumMap<SoilBlockType, RegistryObject<Block>> blocks = new EnumMap<>(SoilBlockType.class);
+    private final EnumMap<SoilBlockType, DeferredHolder<Block,Block>> blocks = new EnumMap<>(SoilBlockType.class);
 
     private Chernozem() {}
 
@@ -34,27 +34,27 @@ public final class Chernozem implements RegistrySoilVariant {
 
     public static boolean isFarmland(Block block) {
         var farmland = VARIANT.blocks.get(SoilBlockType.FARMLAND);
-        return farmland != null && farmland.isPresent() && farmland.get() == block;
+        return farmland != null && farmland.isBound() && farmland.get() == block;
     }
 
     @Override
     public Supplier<? extends Block> getBlock(SoilBlockType type) {
         var registered = blocks.get(type);
-        return registered == null ? SoilBlockType.Variant.SILTY_LOAM.getBlock(type) : registered;
+        return registered == null ? SoilBlockType.Variant.MOLLISOL.getBlock(type) : registered;
     }
 
     @Override
-    public Supplier<? extends Item> getDriedMudBrick() {
-        return SoilBlockType.Variant.SILTY_LOAM.getDriedMudBrick();
+    public Supplier<? extends Item> mudBrick() {
+        return SoilBlockType.Variant.MOLLISOL.mudBrick();
     }
 
     static Block block(SoilBlockType type, RegionalSoilPalette.Soil soil) {
         if (soil == RegionalSoilPalette.Soil.CHERNOZEM) return block(type);
         var texture = switch (soil) {
-            case SILT -> SoilBlockType.Variant.SILT;
-            case SILTY_LOAM -> SoilBlockType.Variant.SILTY_LOAM;
-            case SANDY_LOAM -> SoilBlockType.Variant.SANDY_LOAM;
-            default -> SoilBlockType.Variant.LOAM;
+            case SILT -> SoilBlockType.Variant.PODZOL;
+            case SILTY_LOAM -> SoilBlockType.Variant.MOLLISOL;
+            case SANDY_LOAM -> SoilBlockType.Variant.ARIDISOL;
+            default -> SoilBlockType.Variant.MOLLISOL;
         };
         return TFCBlocks.SOIL.get(type).get(texture).get();
     }

@@ -3,13 +3,13 @@ package ua.empirecraft.tfc;
 import java.util.HashMap;
 import java.util.Map;
 import net.dries007.tfc.common.blockentities.FarmlandBlockEntity.NutrientType;
-import net.dries007.tfc.util.Fertilizer;
+import net.dries007.tfc.util.data.Fertilizer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 /** Stores amendments for perennial and wetland roots on blocks without a TFC farmland entity. */
 final class RootFertilizer {
@@ -55,7 +55,7 @@ final class RootFertilizer {
     }
 
     private static String id(Block soil) {
-        return ForgeRegistries.BLOCKS.getKey(soil).toString();
+        return BuiltInRegistries.BLOCK.getKey(soil).toString();
     }
 
     ListTag save() {

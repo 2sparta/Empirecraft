@@ -8,9 +8,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
-import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -37,6 +37,6 @@ public abstract class BlastProgressMixin {
   if(++self.casting$smeltProgress<Metallurgy.BLAST_CYCLE_TICKS)return false;
   self.casting$smeltProgress=0;return true;
  }
- @Inject(method="m_183515_",at=@At("TAIL"))private void saveProgress(CompoundTag tag,CallbackInfo ci){tag.putInt("empirecraftSmeltProgress",casting$smeltProgress);}
+ @Inject(method="saveAdditional",at=@At("TAIL"))private void saveProgress(CompoundTag tag,CallbackInfo ci){tag.putInt("empirecraftSmeltProgress",casting$smeltProgress);}
  @Inject(method="loadAdditional",at=@At("TAIL"))private void loadProgress(CompoundTag tag,CallbackInfo ci){casting$smeltProgress=Math.max(0,Math.min(Metallurgy.BLAST_CYCLE_TICKS-1,tag.getInt("empirecraftSmeltProgress")));}
 }

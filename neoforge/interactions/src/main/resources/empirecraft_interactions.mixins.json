@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "ua.empirecraft.interactions.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "WorldPlacementMixin",
+    "DisabledSculkMixin",
+    "IgniterMixin",
+    "ThrownArrowMixin",
+    "ServerPlayerImpactMixin",
+    "BoardInsertMixin",
+    "BlockResistanceMixin",
+    "MiningHardnessMixin",
+    "MobGoalAccess",
+    "PaviseShapeMixin",
+    "PaviseDamageMixin",
+    "GlassBottleDrinkMixin",
+    "GlasswareNameMixin",
+    "KettleGlasswareMixin"
+  ],
+  "client": [
+    "client.PaviseDamageStages",
+    "client.PaviseCrackRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

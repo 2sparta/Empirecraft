@@ -1,0 +1,9 @@
+{
+  "tier": 1,
+  "fluid": "empirecraft_casting:andesite_alloy",
+  "melt_temperature": 1200,
+  "specific_heat_capacity": 0.01,
+  "ingots": {
+    "item": "create:andesite_alloy"
+  }
+}

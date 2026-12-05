@@ -1,0 +1,25 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "HII",
+    "S  "
+  ],
+  "key": {
+    "H": {
+      "item": "tfc:metal/pickaxe_head/bronze"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "I": {
+      "type": "tfc:heatable",
+      "ingredient": {
+        "item": "createbigcannons:bronze_ingot"
+      },
+      "min_temp": 570
+    }
+  },
+  "result": {
+    "item": "tfc:metal/pickaxe/bronze"
+  }
+}

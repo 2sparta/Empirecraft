@@ -1,0 +1,31 @@
+{
+  "type": "immersive_smithing:smithing",
+  "material": "forge:elementium",
+  "metal_units": 12,
+  "result": {
+    "id": "immersive_jewelry:circlet_frame",
+    "components": {
+      "minecraft:custom_data": {
+        "immersive_jewelry": {
+          "Metal": "forge:elementium",
+          "MetalColor": 15760064,
+          "MetalName": "{\"translate\": \"metal.forge.elementium\"}"
+        }
+      }
+    }
+  },
+  "forge_pattern": "immersive_jewelry:small_workpiece",
+  "anvil_pattern": "immersive_jewelry:circlet_frame",
+  "neoforge:conditions": [
+    {
+      "type": "immersive_jewelry:smithing_blanks"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/elementium"
+      }
+    }
+  ]
+}

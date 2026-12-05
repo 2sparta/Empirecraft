@@ -1,13 +1,45 @@
 package ua.empirecraft.casting;
-import com.google.gson.JsonObject;import net.minecraft.resources.ResourceLocation;import net.minecraft.world.item.ItemStack;import net.minecraft.world.item.crafting.*;import net.minecraft.world.inventory.CraftingContainer;import net.minecraft.core.RegistryAccess;import net.minecraft.network.FriendlyByteBuf;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.crafting.*;
+import net.dries007.tfc.common.component.heat.HeatCapability;
+
+/** Shaped crafting that carries the lowest forge quality of its ingredients to the result. */
 public final class QualityRecipe extends ShapedRecipe {
- public QualityRecipe(ShapedRecipe base){super(base.getId(),base.getGroup(),base.category(),base.getWidth(),base.getHeight(),base.getIngredients(),base.getResultItem(RegistryAccess.EMPTY),base.showNotification());}
- @Override public RecipeSerializer<?> getSerializer(){return Casting.QUALITY.get();}
- @Override public ItemStack assemble(CraftingContainer grid,RegistryAccess access){var result=super.assemble(grid,access);String[] levels={"poor","well","expert","perfect","master"};int lowest=levels.length;for(int slot=0;slot<grid.getContainerSize();slot++){var stack=grid.getItem(slot);if(stack.hasTag()){String quality=stack.getTag().getString("ForgingQuality");for(int i=0;i<levels.length;i++)if(levels[i].equals(quality))lowest=Math.min(lowest,i);}}if(lowest<levels.length)result.getOrCreateTag().putString("ForgingQuality",levels[lowest]);float heat=0;for(int slot=0;slot<grid.getContainerSize();slot++)heat=Math.max(heat,net.dries007.tfc.common.capabilities.heat.HeatCapability.getTemperature(grid.getItem(slot)));net.dries007.tfc.common.capabilities.heat.HeatCapability.setTemperature(result,heat);return result;}
- public static final class Serializer implements RecipeSerializer<QualityRecipe>{
-  private final ShapedRecipe.Serializer base=new ShapedRecipe.Serializer();
-  @Override public QualityRecipe fromJson(ResourceLocation id,JsonObject json){return new QualityRecipe(base.fromJson(id,json));}
-  @Override public QualityRecipe fromNetwork(ResourceLocation id,FriendlyByteBuf buffer){var recipe=base.fromNetwork(id,buffer);return recipe==null?null:new QualityRecipe(recipe);}
-  @Override public void toNetwork(FriendlyByteBuf buffer,QualityRecipe recipe){base.toNetwork(buffer,recipe);}
- }
+    private static final String[] LEVELS={"poor","well","expert","perfect","master"};
+    public QualityRecipe(ShapedRecipe base){
+        super(base.getGroup(),base.category(),base.pattern,
+            base.getResultItem(HolderLookup.Provider.create(java.util.stream.Stream.empty())),base.showNotification());
+    }
+    @Override public RecipeSerializer<?> getSerializer(){return Casting.QUALITY.get();}
+    @Override public ItemStack assemble(CraftingInput grid,HolderLookup.Provider registries){
+        var result=super.assemble(grid,registries);
+        int lowest=LEVELS.length;
+        float heat=0;
+        for(int slot=0;slot<grid.size();slot++){
+            var stack=grid.getItem(slot);
+            String quality=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getString("ForgingQuality");
+            for(int i=0;i<LEVELS.length;i++)if(LEVELS[i].equals(quality))lowest=Math.min(lowest,i);
+            heat=Math.max(heat,HeatCapability.getTemperature(stack));
+        }
+        if(lowest<LEVELS.length){
+            final String quality=LEVELS[lowest];
+            CustomData.update(DataComponents.CUSTOM_DATA,result,tag->tag.putString("ForgingQuality",quality));
+        }
+        HeatCapability.setTemperature(result,heat);
+        return result;
+    }
+    public static final class Serializer implements RecipeSerializer<QualityRecipe>{
+        // Only generated from live shaped recipes, never read from disk.
+        public MapCodec<QualityRecipe> codec(){return ShapedRecipe.Serializer.CODEC.xmap(QualityRecipe::new,r->(ShapedRecipe)r);}
+        public StreamCodec<RegistryFriendlyByteBuf,QualityRecipe> streamCodec(){return ShapedRecipe.Serializer.STREAM_CODEC.map(QualityRecipe::new,r->(ShapedRecipe)r);}
+    }
 }

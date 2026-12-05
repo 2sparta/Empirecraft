@@ -1,0 +1,26 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "Zm ",
+    "msm",
+    " p "
+  ],
+  "key": {
+    "s": {
+      "tag": "c:rods/wooden"
+    },
+    "m": {
+      "tag": "c:ingots/bronze"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "tfc:metal/scythe_blade/bronze"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:bronze_concavehalberd",
+    "count": 1
+  }
+}

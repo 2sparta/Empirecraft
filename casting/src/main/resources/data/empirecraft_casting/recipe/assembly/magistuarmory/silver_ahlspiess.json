@@ -1,0 +1,23 @@
+{
+  "type": "empirecraft_casting:quality_shaped",
+  "pattern": [
+    "  Z",
+    "mm ",
+    "pm "
+  ],
+  "key": {
+    "m": {
+      "tag": "c:ingots/silver"
+    },
+    "p": {
+      "tag": "magistuarmory:poles"
+    },
+    "Z": {
+      "item": "empirecraft_casting:silver_javelin_head"
+    }
+  },
+  "result": {
+    "item": "magistuarmory:silver_ahlspiess",
+    "count": 1
+  }
+}

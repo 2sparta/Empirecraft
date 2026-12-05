@@ -1,0 +1,248 @@
+[
+  {
+    "item": "tfc:metal/axe/black_steel",
+    "metal": "black_steel",
+    "tool": "axe",
+    "metal_units": 300
+  },
+  {
+    "item": "tfc:metal/axe/bronze",
+    "metal": "bronze",
+    "tool": "axe",
+    "metal_units": 300
+  },
+  {
+    "item": "tfc:metal/axe/copper",
+    "metal": "copper",
+    "tool": "axe",
+    "metal_units": 300
+  },
+  {
+    "item": "tfc:metal/chisel/black_steel",
+    "metal": "black_steel",
+    "tool": "chisel",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/chisel/bronze",
+    "metal": "bronze",
+    "tool": "chisel",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/chisel/copper",
+    "metal": "copper",
+    "tool": "chisel",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/chisel/steel",
+    "metal": "steel",
+    "tool": "chisel",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/chisel/wrought_iron",
+    "metal": "wrought_iron",
+    "tool": "chisel",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/hammer/black_steel",
+    "metal": "black_steel",
+    "tool": "hammer",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/hammer/bronze",
+    "metal": "bronze",
+    "tool": "hammer",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/hammer/copper",
+    "metal": "copper",
+    "tool": "hammer",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/hammer/wrought_iron",
+    "metal": "wrought_iron",
+    "tool": "hammer",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/hoe/black_steel",
+    "metal": "black_steel",
+    "tool": "hoe",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/hoe/bronze",
+    "metal": "bronze",
+    "tool": "hoe",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/hoe/copper",
+    "metal": "copper",
+    "tool": "hoe",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/javelin/black_steel",
+    "metal": "black_steel",
+    "tool": "javelin",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/javelin/bronze",
+    "metal": "bronze",
+    "tool": "javelin",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/javelin/copper",
+    "metal": "copper",
+    "tool": "javelin",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/javelin/steel",
+    "metal": "steel",
+    "tool": "javelin",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/javelin/wrought_iron",
+    "metal": "wrought_iron",
+    "tool": "javelin",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/knife/black_steel",
+    "metal": "black_steel",
+    "tool": "knife",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/knife/bronze",
+    "metal": "bronze",
+    "tool": "knife",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/knife/copper",
+    "metal": "copper",
+    "tool": "knife",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/knife/steel",
+    "metal": "steel",
+    "tool": "knife",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/knife/wrought_iron",
+    "metal": "wrought_iron",
+    "tool": "knife",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/pickaxe/black_steel",
+    "metal": "black_steel",
+    "tool": "pickaxe",
+    "metal_units": 300
+  },
+  {
+    "item": "tfc:metal/pickaxe/bronze",
+    "metal": "bronze",
+    "tool": "pickaxe",
+    "metal_units": 300
+  },
+  {
+    "item": "tfc:metal/pickaxe/copper",
+    "metal": "copper",
+    "tool": "pickaxe",
+    "metal_units": 300
+  },
+  {
+    "item": "tfc:metal/saw/black_steel",
+    "metal": "black_steel",
+    "tool": "saw",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/saw/bronze",
+    "metal": "bronze",
+    "tool": "saw",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/saw/copper",
+    "metal": "copper",
+    "tool": "saw",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/saw/steel",
+    "metal": "steel",
+    "tool": "saw",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/saw/wrought_iron",
+    "metal": "wrought_iron",
+    "tool": "saw",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/scythe/black_steel",
+    "metal": "black_steel",
+    "tool": "scythe",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/scythe/bronze",
+    "metal": "bronze",
+    "tool": "scythe",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/scythe/copper",
+    "metal": "copper",
+    "tool": "scythe",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/scythe/steel",
+    "metal": "steel",
+    "tool": "scythe",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/scythe/wrought_iron",
+    "metal": "wrought_iron",
+    "tool": "scythe",
+    "metal_units": 200
+  },
+  {
+    "item": "tfc:metal/shovel/black_steel",
+    "metal": "black_steel",
+    "tool": "shovel",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/shovel/bronze",
+    "metal": "bronze",
+    "tool": "shovel",
+    "metal_units": 100
+  },
+  {
+    "item": "tfc:metal/shovel/copper",
+    "metal": "copper",
+    "tool": "shovel",
+    "metal_units": 100
+  }
+]

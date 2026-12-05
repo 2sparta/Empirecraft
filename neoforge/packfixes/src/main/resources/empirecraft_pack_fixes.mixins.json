@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ua.empirecraft.packfixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "client.PonderSceneSafetyMixin",
+    "client.CreateDescriptionSafetyMixin",
+    "client.CreateJeiEmptyFilterMixin",
+    "client.CreativeTabStackGuardMixin",
+    "client.FancyTabResolveMixin"
+  ],
+  "mixins": [
+    "PaletteEntriesMixin",
+    "HorseJumpReadMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

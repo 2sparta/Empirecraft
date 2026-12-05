@@ -12,8 +12,8 @@ import ua.empirecraft.tfc.RecipePolicy;
 
 @Mixin(value=RecipeManager.class,remap=false,priority=500)
 public abstract class RecipeMixin {
-    @Inject(method="m_5787_(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",at=@At("HEAD"))
+    @Inject(method="apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",at=@At("HEAD"))
     private void empirecraft$tfcRecipes(Map<ResourceLocation,JsonElement> recipes,ResourceManager manager,ProfilerFiller profiler,CallbackInfo ci) {
-        RecipePolicy.rewrite(recipes,ResourceLocation::new);
+        RecipePolicy.rewrite(recipes,ResourceLocation::parse);
     }
 }

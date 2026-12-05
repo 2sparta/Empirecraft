@@ -1,50 +1,165 @@
 package ua.posters;
-import java.util.*;import org.joml.Matrix4dc;import org.joml.Vector3d;
-/** Static model surfaces, read from installed mods; no client renderer is loaded on a server. */
+
+import java.util.ArrayList;
+import java.util.List;
+import org.joml.Matrix4dc;
+import org.joml.Vector3d;
+
 public final class Mesh {
-    public record Point(double x,double y,double z) {
-        public Point transform(Matrix4dc m){Vector3d v=new Vector3d(x,y,z);m.transformPosition(v);return new Point(v.x,v.y,v.z);}
-    }
-    public record Vertex(Point p,double u,double v) {public Vertex transform(Matrix4dc m){return new Vertex(p.transform(m),u,v);}}
-    public record Mask(int width,int height,int[] argb,boolean details,double averageLight) {
-        public Mask(int width,int height,int[] argb){this(width,height,argb,false,0);}
-        private int pixel(double u,double v){int x=(int)Math.floor(u*width),y=(int)Math.floor(v*height);x=u>=0&&u<=1?Math.max(0,Math.min(width-1,x)):Math.floorMod(x,width);y=v>=0&&v<=1?Math.max(0,Math.min(height-1,y)):Math.floorMod(y,height);return argb[x+y*width];}
-        public boolean visible(double u,double v){return (pixel(u,v)>>>24)>=128;}
-        public int appearance(double u,double v,int baseMaterial,int depthShade,boolean readable){
-            if(!details||!readable)return baseMaterial|(depthShade<<6);
-            int rgb=pixel(u,v);double light=luma(rgb),mean=Math.max(16,averageLight);int material=baseMaterial;
-            // Strong painted/machined features survive; fine texture grain only changes the wash.
-            if(light<48&&light<mean*.45)material=13;
-            else if(light>175&&light>mean*1.7)material=14;
-            else if(saturation(rgb)>.25&&saturation(Projection.MATERIALS[baseMaterial])<.18)material=Projection.material(rgb);
-            int shade=Math.min(3,depthShade+(int)Math.floor(Math.max(0,(mean-light)/mean)*3.5));
-            return material|(shade<<6);
-        }
-        public static double luma(int rgb){return (((rgb>>16)&255)*54+((rgb>>8)&255)*183+(rgb&255)*19)/256.0;}
-        private static double saturation(int rgb){int r=(rgb>>16)&255,g=(rgb>>8)&255,b=rgb&255,max=Math.max(r,Math.max(g,b)),min=Math.min(r,Math.min(g,b));return max==0?0:(max-min)/(double)max;}
-    }
-    public record Triangle(Vertex a,Vertex b,Vertex c,int part,int rgb,Mask mask) {
-        public Triangle transform(Matrix4dc m,int part,int rgb){return new Triangle(a.transform(m),b.transform(m),c.transform(m),part,rgb==Integer.MIN_VALUE?this.rgb:rgb,mask);}
-    }
-    public static List<Triangle> box(double x0,double y0,double z0,double x1,double y1,double z1,int part,int rgb){
-        List<Triangle> out=new ArrayList<>();for(String face:List.of("north","east","south","west","up","down"))out.addAll(face(face,x0,y0,z0,x1,y1,z1,new double[]{0,0,16,16},0,part,rgb,null));return out;
-    }
-    public static List<Triangle> face(String face,double x0,double y0,double z0,double x1,double y1,double z1,double[] uv,int rotation,int part,int rgb,Mask mask){
-        Point[] p=switch(face){
-            case "north"->new Point[]{new Point(x1,y1,z0),new Point(x1,y0,z0),new Point(x0,y0,z0),new Point(x0,y1,z0)};
-            case "south"->new Point[]{new Point(x0,y1,z1),new Point(x0,y0,z1),new Point(x1,y0,z1),new Point(x1,y1,z1)};
-            case "west"->new Point[]{new Point(x0,y1,z0),new Point(x0,y0,z0),new Point(x0,y0,z1),new Point(x0,y1,z1)};
-            case "east"->new Point[]{new Point(x1,y1,z1),new Point(x1,y0,z1),new Point(x1,y0,z0),new Point(x1,y1,z0)};
-            case "up"->new Point[]{new Point(x0,y1,z0),new Point(x0,y1,z1),new Point(x1,y1,z1),new Point(x1,y1,z0)};
-            case "down"->new Point[]{new Point(x0,y0,z1),new Point(x0,y0,z0),new Point(x1,y0,z0),new Point(x1,y0,z1)};
-            default->throw new IllegalArgumentException("face");
-        };
-        double[][] coords={{uv[0]/16,uv[1]/16},{uv[0]/16,uv[3]/16},{uv[2]/16,uv[3]/16},{uv[2]/16,uv[1]/16}};Vertex[] v=new Vertex[4];
-        for(int i=0;i<4;i++){double[] c=coords[Math.floorMod(i+rotation/90,4)];v[i]=new Vertex(p[i],c[0],c[1]);}
-        return List.of(new Triangle(v[0],v[1],v[2],part,rgb,mask),new Triangle(v[0],v[2],v[3],part,rgb,mask));
-    }
-    public static List<Triangle> transform(List<Triangle> in,Matrix4dc matrix,int part,int color){return in.stream().map(t->t.transform(matrix,part,color)).toList();}
-    public static List<Projection.Box> clip(List<Projection.Box> in,double x0,double y0,double z0,double x1,double y1,double z1,int color){
-        List<Projection.Box> out=new ArrayList<>();for(var b:in){double ax=Math.max(x0,b.x0()),ay=Math.max(y0,b.y0()),az=Math.max(z0,b.z0()),bx=Math.min(x1,b.x1()),by=Math.min(y1,b.y1()),bz=Math.min(z1,b.z1());if(bx>ax&&by>ay&&bz>az)out.add(new Projection.Box(ax,ay,az,bx,by,bz,b.part(),color));}return out;
-    }
+   public Mesh() {
+   }
+
+   public static List<Mesh.Triangle> box(double var0, double var2, double var4, double var6, double var8, double var10, int var12, int var13) {
+      ArrayList var14 = new ArrayList();
+
+      for (String var16 : List.of("north", "east", "south", "west", "up", "down")) {
+         var14.addAll(face(var16, var0, var2, var4, var6, var8, var10, new double[]{0.0, 0.0, 16.0, 16.0}, 0, var12, var13, null));
+      }
+
+      return var14;
+   }
+
+   public static List<Mesh.Triangle> face(
+      String var0,
+      double var1,
+      double var3,
+      double var5,
+      double var7,
+      double var9,
+      double var11,
+      double[] var13,
+      int var14,
+      int var15,
+      int var16,
+      Mesh.Mask var17
+   ) {
+      Mesh.Point[] var18 = switch (var0) {
+         case "north" -> new Mesh.Point[]{
+         new Mesh.Point(var7, var9, var5), new Mesh.Point(var7, var3, var5), new Mesh.Point(var1, var3, var5), new Mesh.Point(var1, var9, var5)
+      };
+         case "south" -> new Mesh.Point[]{
+         new Mesh.Point(var1, var9, var11), new Mesh.Point(var1, var3, var11), new Mesh.Point(var7, var3, var11), new Mesh.Point(var7, var9, var11)
+      };
+         case "west" -> new Mesh.Point[]{
+         new Mesh.Point(var1, var9, var5), new Mesh.Point(var1, var3, var5), new Mesh.Point(var1, var3, var11), new Mesh.Point(var1, var9, var11)
+      };
+         case "east" -> new Mesh.Point[]{
+         new Mesh.Point(var7, var9, var11), new Mesh.Point(var7, var3, var11), new Mesh.Point(var7, var3, var5), new Mesh.Point(var7, var9, var5)
+      };
+         case "up" -> new Mesh.Point[]{
+         new Mesh.Point(var1, var9, var5), new Mesh.Point(var1, var9, var11), new Mesh.Point(var7, var9, var11), new Mesh.Point(var7, var9, var5)
+      };
+         case "down" -> new Mesh.Point[]{
+         new Mesh.Point(var1, var3, var11), new Mesh.Point(var1, var3, var5), new Mesh.Point(var7, var3, var5), new Mesh.Point(var7, var3, var11)
+      };
+         default -> throw new IllegalArgumentException("face");
+      };
+      double[][] var19 = new double[][]{
+         {var13[0] / 16.0, var13[1] / 16.0}, {var13[0] / 16.0, var13[3] / 16.0}, {var13[2] / 16.0, var13[3] / 16.0}, {var13[2] / 16.0, var13[1] / 16.0}
+      };
+      Mesh.Vertex[] var23 = new Mesh.Vertex[4];
+
+      for (int var21 = 0; var21 < 4; var21++) {
+         double[] var22 = var19[Math.floorMod(var21 + var14 / 90, 4)];
+         var23[var21] = new Mesh.Vertex(var18[var21], var22[0], var22[1]);
+      }
+
+      return List.of(new Mesh.Triangle(var23[0], var23[1], var23[2], var15, var16, var17), new Mesh.Triangle(var23[0], var23[2], var23[3], var15, var16, var17));
+   }
+
+   public static List<Mesh.Triangle> transform(List<Mesh.Triangle> var0, Matrix4dc var1, int var2, int var3) {
+      return var0.stream().map(var3x -> var3x.transform(var1, var2, var3)).toList();
+   }
+
+   public static List<Projection.Box> clip(List<Projection.Box> var0, double var1, double var3, double var5, double var7, double var9, double var11, int var13) {
+      ArrayList var14 = new ArrayList();
+
+      for (Projection.Box var16 : var0) {
+         double var17 = Math.max(var1, var16.x0());
+         double var19 = Math.max(var3, var16.y0());
+         double var21 = Math.max(var5, var16.z0());
+         double var23 = Math.min(var7, var16.x1());
+         double var25 = Math.min(var9, var16.y1());
+         double var27 = Math.min(var11, var16.z1());
+         if (var23 > var17 && var25 > var19 && var27 > var21) {
+            var14.add(new Projection.Box(var17, var19, var21, var23, var25, var27, var16.part(), var13));
+         }
+      }
+
+      return var14;
+   }
+
+   public static record Mask(int width, int height, int[] argb, boolean details, double averageLight) {
+      public Mask(int var1, int var2, int[] var3) {
+         this(var1, var2, var3, false, 0.0);
+      }
+
+      private int pixel(double var1, double var3) {
+         int var5 = (int)Math.floor(var1 * (double)this.width);
+         int var6 = (int)Math.floor(var3 * (double)this.height);
+         var5 = var1 >= 0.0 && var1 <= 1.0 ? Math.max(0, Math.min(this.width - 1, var5)) : Math.floorMod(var5, this.width);
+         var6 = var3 >= 0.0 && var3 <= 1.0 ? Math.max(0, Math.min(this.height - 1, var6)) : Math.floorMod(var6, this.height);
+         return this.argb[var5 + var6 * this.width];
+      }
+
+      public boolean visible(double var1, double var3) {
+         return this.pixel(var1, var3) >>> 24 >= 128;
+      }
+
+      public int appearance(double var1, double var3, int var5, int var6, boolean var7) {
+         if (this.details && var7) {
+            int var8 = this.pixel(var1, var3);
+            double var9 = luma(var8);
+            double var11 = Math.max(16.0, this.averageLight);
+            int var13 = var5;
+            if (var9 < 48.0 && var9 < var11 * 0.45) {
+               var13 = 13;
+            } else if (var9 > 175.0 && var9 > var11 * 1.7) {
+               var13 = 14;
+            } else if (saturation(var8) > 0.25 && saturation(Projection.MATERIALS[var5]) < 0.18) {
+               var13 = Projection.material(var8);
+            }
+
+            int var14 = Math.min(3, var6 + (int)Math.floor(Math.max(0.0, (var11 - var9) / var11) * 3.5));
+            return var13 | var14 << 6;
+         } else {
+            return var5 | var6 << 6;
+         }
+      }
+
+      public static double luma(int var0) {
+         return (double)((var0 >> 16 & 0xFF) * 54 + (var0 >> 8 & 0xFF) * 183 + (var0 & 0xFF) * 19) / 256.0;
+      }
+
+      private static double saturation(int var0) {
+         int var1 = var0 >> 16 & 0xFF;
+         int var2 = var0 >> 8 & 0xFF;
+         int var3 = var0 & 0xFF;
+         int var4 = Math.max(var1, Math.max(var2, var3));
+         int var5 = Math.min(var1, Math.min(var2, var3));
+         return var4 == 0 ? 0.0 : (double)(var4 - var5) / (double)var4;
+      }
+   }
+
+   public static record Point(double x, double y, double z) {
+      public Mesh.Point transform(Matrix4dc var1) {
+         Vector3d var2 = new Vector3d(this.x, this.y, this.z);
+         var1.transformPosition(var2);
+         return new Mesh.Point(var2.x, var2.y, var2.z);
+      }
+   }
+
+   public static record Triangle(Mesh.Vertex a, Mesh.Vertex b, Mesh.Vertex c, int part, int rgb, Mesh.Mask mask) {
+      public Mesh.Triangle transform(Matrix4dc var1, int var2, int var3) {
+         return new Mesh.Triangle(
+            this.a.transform(var1), this.b.transform(var1), this.c.transform(var1), var2, var3 == Integer.MIN_VALUE ? this.rgb : var3, this.mask
+         );
+      }
+   }
+
+   public static record Vertex(Mesh.Point p, double u, double v) {
+      public Mesh.Vertex transform(Matrix4dc var1) {
+         return new Mesh.Vertex(this.p.transform(var1), this.u, this.v);
+      }
+   }
 }

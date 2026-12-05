@@ -1,0 +1,31 @@
+{
+  "type": "immersive_smithing:smithing",
+  "material": "forge:aluminum",
+  "metal_units": 9,
+  "result": {
+    "id": "immersive_jewelry:bracelet_blank",
+    "components": {
+      "minecraft:custom_data": {
+        "immersive_jewelry": {
+          "Metal": "forge:aluminum",
+          "MetalColor": 14014939,
+          "MetalName": "{\"translate\": \"metal.forge.aluminum\"}"
+        }
+      }
+    }
+  },
+  "forge_pattern": "immersive_jewelry:small_workpiece",
+  "anvil_pattern": "immersive_jewelry:bracelet_blank",
+  "neoforge:conditions": [
+    {
+      "type": "immersive_jewelry:smithing_blanks"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/aluminum"
+      }
+    }
+  ]
+}

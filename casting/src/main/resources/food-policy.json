@@ -1,0 +1,91 @@
+{
+  "ingredients": {
+    "create:wheat_flour": {
+      "tag": "empirecraft_casting:food/flour"
+    },
+    "create:dough": {
+      "tag": "empirecraft_casting:food/dough"
+    },
+    "farmersdelight:wheat_dough": {
+      "tag": "empirecraft_casting:food/dough"
+    },
+    "minecraft:bread": {
+      "tag": "empirecraft_casting:food/compat/minecraft_bread"
+    },
+    "minecraft:beef": {
+      "tag": "empirecraft_casting:food/compat/minecraft_beef"
+    },
+    "minecraft:chicken": {
+      "tag": "empirecraft_casting:food/compat/minecraft_chicken"
+    },
+    "minecraft:mutton": {
+      "tag": "empirecraft_casting:food/compat/minecraft_mutton"
+    },
+    "minecraft:rabbit": {
+      "tag": "empirecraft_casting:food/compat/minecraft_rabbit"
+    },
+    "minecraft:cod": {
+      "tag": "empirecraft_casting:food/compat/minecraft_cod"
+    },
+    "minecraft:salmon": {
+      "tag": "empirecraft_casting:food/compat/minecraft_salmon"
+    },
+    "minecraft:tropical_fish": {
+      "tag": "empirecraft_casting:food/compat/minecraft_tropical_fish"
+    },
+    "minecraft:carrot": {
+      "tag": "empirecraft_casting:food/compat/minecraft_carrot"
+    },
+    "minecraft:potato": {
+      "tag": "empirecraft_casting:food/compat/minecraft_potato"
+    },
+    "minecraft:melon_slice": {
+      "tag": "empirecraft_casting:food/compat/minecraft_melon_slice"
+    },
+    "minecraft:cooked_beef": {
+      "tag": "empirecraft_casting:food/compat/minecraft_cooked_beef"
+    },
+    "minecraft:cooked_chicken": {
+      "tag": "empirecraft_casting:food/compat/minecraft_cooked_chicken"
+    },
+    "minecraft:cooked_mutton": {
+      "tag": "empirecraft_casting:food/compat/minecraft_cooked_mutton"
+    },
+    "minecraft:cooked_rabbit": {
+      "tag": "empirecraft_casting:food/compat/minecraft_cooked_rabbit"
+    },
+    "minecraft:cooked_cod": {
+      "tag": "empirecraft_casting:food/compat/minecraft_cooked_cod"
+    },
+    "minecraft:cooked_salmon": {
+      "tag": "empirecraft_casting:food/compat/minecraft_cooked_salmon"
+    },
+    "minecraft:porkchop": {
+      "tag": "empirecraft_casting:food/compat/minecraft_porkchop"
+    },
+    "minecraft:cooked_porkchop": {
+      "tag": "empirecraft_casting:food/compat/minecraft_cooked_porkchop"
+    },
+    "minecraft:apple": {
+      "tag": "empirecraft_casting:food/compat/minecraft_apple"
+    },
+    "farmersdelight:cabbage": {
+      "tag": "empirecraft_casting:food/compat/farmersdelight_cabbage"
+    },
+    "farmersdelight:onion": {
+      "tag": "empirecraft_casting:food/compat/farmersdelight_onion"
+    },
+    "farmersdelight:tomato": {
+      "tag": "empirecraft_casting:food/compat/farmersdelight_tomato"
+    },
+    "farmersdelight:rice": {
+      "tag": "empirecraft_casting:food/compat/farmersdelight_rice"
+    },
+    "farmersdelight:cooked_rice": {
+      "tag": "empirecraft_casting:food/compat/farmersdelight_cooked_rice"
+    },
+    "farmersdelight:fried_egg": {
+      "tag": "empirecraft_casting:food/compat/farmersdelight_fried_egg"
+    }
+  }
+}

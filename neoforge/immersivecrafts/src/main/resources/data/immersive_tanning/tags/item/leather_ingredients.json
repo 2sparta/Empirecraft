@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:leather",
+    "medieval_boomsticks:finished_leather",
+    "epic_knights__japanese_armory:japanleather"
+  ]
+}

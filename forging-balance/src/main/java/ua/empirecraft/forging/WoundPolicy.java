@@ -1,34 +1,34 @@
 package ua.empirecraft.forging;
 
-import java.util.UUID;
+import java.util.List;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 
 /** Disable laceration from every source and repair effects saved before the update. */
 public final class WoundPolicy {
-    private static final UUID HEALTH_PENALTY = UUID.fromString("81aeaa56-376b-4498-935b-2f7f68070635");
+    private static final ResourceLocation HEALTH_PENALTY =
+        ResourceLocation.fromNamespaceAndPath("magistuarmory", "laceration_health");
     private WoundPolicy() {}
 
-    private static boolean laceration(MobEffect effect) {
-        var id = ForgeRegistries.MOB_EFFECTS.getKey(effect);
-        return id != null && id.toString().equals("magistuarmory:laceration");
+    private static boolean laceration(Holder<MobEffect> effect) {
+        return effect.unwrapKey().map(key -> key.location().toString().equals("magistuarmory:laceration")).orElse(false);
     }
 
     public static void applicable(MobEffectEvent.Applicable event) {
-        if (event.getEffectInstance() != null && laceration(event.getEffectInstance().m_19544_())) event.setResult(Event.Result.DENY);
+        if (event.getEffectInstance() != null && laceration(event.getEffectInstance().getEffect()))
+            event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
     }
 
     public static void join(EntityJoinLevelEvent event) {
-        if (event.getLevel().f_46443_ || !(event.getEntity() instanceof LivingEntity living)) return;
-        for (var effect : java.util.List.copyOf(living.m_21220_()))
-            if (laceration(effect.m_19544_())) living.m_21195_(effect.m_19544_());
-        // Also repair the historical orphaned attribute if its effect is absent.
-        var health = living.m_21051_(Attributes.f_22276_);
-        if (health != null && health.m_22111_(HEALTH_PENALTY) != null) health.m_22120_(HEALTH_PENALTY);
+        if (event.getLevel().isClientSide || !(event.getEntity() instanceof LivingEntity living)) return;
+        for (var effect : List.copyOf(living.getActiveEffects()))
+            if (laceration(effect.getEffect())) living.removeEffect(effect.getEffect());
+        var health = living.getAttribute(Attributes.MAX_HEALTH);
+        if (health != null && health.getModifier(HEALTH_PENALTY) != null) health.removeModifier(HEALTH_PENALTY);
     }
 }

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ua.empirecraft.townymap.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["InteractiveChatMixin", "InteractiveTabMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "family": "forge:silver",
+  "display_name": "material.forge.silver",
+  "sources": [
+    {
+      "tag": "c:ingots/silver",
+      "units": 9
+    },
+    {
+      "tag": "c:nuggets/silver",
+      "units": 1
+    },
+    {
+      "tag": "c:storage_blocks/silver",
+      "units": 81
+    },
+    {
+      "tag": "c:raw_materials/silver",
+      "units": 9
+    },
+    {
+      "tag": "c:storage_blocks/raw_silver",
+      "units": 81
+    }
+  ],
+  "melt_time_multiplier": 0.85,
+  "requires_ignition": true,
+  "tint": "#FFD8B0"
+}

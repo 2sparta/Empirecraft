@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="immersive_tanning"
+version="1.4.0-empirecraft.1"
+displayName="Immersive Tanning"
+authors="otectus"
+description='''
+Leather is worked, not crafted. Flesh hides on the Tanner's Rack, steep them with bark in the Tanner's Vat, choose a Supple, Harness or Hardened finish as they dry, and stitch equipment at the Leatherworker's Bench. Two short minigames decide Integrity and Workmanship; the finish decides how the leather plays.
+'''
+
+[[mixins]]
+config="immersive_tanning.mixins.json"
+
+[[dependencies.immersive_tanning]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.immersive_tanning]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.immersive_tanning]]
+modId="jei"
+type="optional"
+versionRange="[19.0,)"
+ordering="NONE"
+side="BOTH"

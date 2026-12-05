@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_wildlife"
+version="1.0.0"
+displayName="Empirecraft Wildlife"
+description='''Wild animals and plants appear by real climate and season: TFC's temperature and rainfall (fed by TFC: Real World maps) decide where a species can live, TFC's calendar decides when.'''
+[[dependencies.empirecraft_wildlife]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.empirecraft_wildlife]]
+modId="tfc"
+type="required"
+versionRange="[4.2,)"
+ordering="AFTER"
+side="BOTH"
