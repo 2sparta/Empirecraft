@@ -2049,7 +2049,7 @@
   ]
  },
  {
-  "jar": "recruits-1.20.1-1.15.2-empirecraft.2.jar",
+  "jar": "recruits-1.21.1-1.15.2-empirecraft.1.jar",
   "key": "recruits",
   "modrinth": "recruits",
   "curseforge": "recruits",
@@ -2063,7 +2063,9 @@
    "1.21.1",
    "NeoForge",
    "Server"
-  ]
+  ],
+  "sha256": "d338a97e03d30435b6ddec03c69677ca483366d5af0a8d705bdfeb4f6899fbdc",
+  "note": "перепаковано: onWorldTickArrowCleaner більше не запитує сутності по всьому бордеру світу (Sable відхиляв AABB ±Infinity і писав стек кожні ~1.6 с); тепер стріли шукаються в межах 64×32×64 навколо кожного гравця"
  },
  {
   "jar": "resourcefulconfig-forge-1.20.1-2.1.3.jar",
