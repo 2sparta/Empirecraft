@@ -693,7 +693,7 @@
   "key": "casting",
   "resolution": "OWN_PORT",
   "note": "порт casting 1.4.0 на NeoForge 21.1/TFC 4.2.16: DeferredRegister/Registries, IMold+HeatCapability из component.*, casting-рецепт через registry access, ресурси перегенеровано під pack_format 34 (recipe/, tags/item, c:-теги), рецепти/теги з overgeared та відсутніх у паку модів вирізано; CrucibleRefining зведено до isFlux (сталь у 1.21 задається даними)",
-  "sha256": "fa2efcab23e671fd1cafda747e73fafa5c3c7090420030af687b7b3fb5b87444"
+  "sha256": "a8a752ad33fe744a5eafd7c5fe061143d362b6fba1fd19e738ad99ee680b1251"
  },
  {
   "jar": "empirecraft-chinese-1.1.0.jar",
@@ -736,7 +736,7 @@
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "5fb4646fd1d9e6d438e27c7891757b1f579952093a3ae89f593449131cfe1d34"
+  "sha256": "a7b34d4ca883c19a04aa15bf88c27b34e606148c53f25e28131539808be37ace"
  },
  {
   "jar": "empirecraft-content-policy-1.2.0.jar",
@@ -745,7 +745,7 @@
   "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/",
   "mr_status": "NONE",
   "cf_status": "NONE",
-  "sha256": "5fb4646fd1d9e6d438e27c7891757b1f579952093a3ae89f593449131cfe1d34"
+  "sha256": "a7b34d4ca883c19a04aa15bf88c27b34e606148c53f25e28131539808be37ace"
  },
  {
   "jar": "empirecraft-content-trim-1.0.1.jar",
@@ -904,7 +904,7 @@
   "note": "repacked to 1.21 data layout (152 recipe stubs -> recipe/, result.id, neoforge:conditions)",
   "mr_status": "NONE",
   "cf_status": "NONE",
-  "sha256": "1396871176095a983993766b2d9b291eb7af50a91121003d6889621f48f68b02"
+  "sha256": "5e803159637bdfe2e436e5770e86a80cffb3ce1b6a8bb5f450cffb61d9bac74b"
  },
  {
   "jar": "empirecraft-ore-retrogen-1.1.1.jar",
@@ -990,7 +990,7 @@
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "порт tfc-integration 1.0.11 на NeoForge 21.1/TFC 4.2.16: капабилити чанка → AttachmentType, GlobalLootModifier на MapCodec, ItemStack.parseOptional, почви через SoilBlockType.Variant (порядки ґрунтів 1.21), Fertilizer з net.dries007.tfc.util.data, capability жорна через RegisterCapabilitiesEvent; прибрані міксини під відсутні API (Drinkable/Glass/Farmland/Nest/Calendar, naturalist-ведмеді). 1.1.0: RockFallback + RockDataMixin — камінь/камінці в чанках без TFC-генератора беруться з MaterialPalette",
-  "sha256": "2db4f2199f53b9b3b08e8bcdbe83b2abcb212d81b1b708d5bcbb4ce87cb1a5b6"
+  "sha256": "8b6fcc3eef3e47cc63f81e64acc5e19e8a6c804afa177cdebbca710d1878bca4"
  },
  {
   "jar": "empirecraft-titles-resources-1.0.0.jar",
