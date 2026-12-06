@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:cauldron"
+    },
+    "c": {
+      "item": "minecraft:coal_block"
+    },
+    "m": {
+      "item": "minecraft:campfire"
+    },
+    "p": {
+      "tag": "minecraft:planks"
+    },
+    "s": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "sss",
+    "cCc",
+    "pmp"
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewinandchewin:heating_cask"
+  }
+}

@@ -1,21 +1,17 @@
 {
   "name": "Thirty Years War",
-  "icon": "thirtyyearswar:baroque_cuirass",
+  "icon": "empirecraft_thirtyyearswar:baroque_cuirass",
   "category": "empirecraft_guidebook:metals",
   "read_by_default": true,
   "sortnum": 16,
   "pages": [
     {
-      "type": "empirecraft_guidebook:wrapped_text",
-      "text": "Thirty Years War\n\nStart textiles with TFC wool: spin a wool block with a TFC spindle or cut it with a Create saw for eight yarn. One yarn becomes one wool fiber, and one TFC wool cloth becomes one Thirty Years War woollen cloth. Six fibers make"
-    },
-    {
-      "type": "empirecraft_guidebook:wrapped_text",
-      "text": "felt fabric."
+      "type": "patchouli:text",
+      "text": "Start textiles with TFC wool: spin a wool block with a TFC spindle or cut it with a Create saw for eight yarn. One yarn becomes one wool fiber, and one TFC wool cloth becomes one Thirty Years War woollen cloth. Six fibers make felt fabric."
     },
     {
       "type": "patchouli:text",
-      "text": "Forge steel armor and blades on the Overgeared anvil. Heat steel ingots, sheets, nuggets and small plates to at least 900 C. Cuirassier armor uses black steel at 920 C instead of netherite. The minigame assigns equipment quality."
+      "text": "Forge the steel armor and blades with Immersive Smithing: heat the steel, place it on the anvil and repeat the pattern. Heat steel ingots, sheets, nuggets and small plates to at least 900 C. Cuirassier armor uses black steel at 920 C instead of netherite. The minigame assigns quality."
     },
     {
       "type": "patchouli:text",
@@ -23,15 +19,15 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The matchlock musket costs two finished TFC Muskets barrels, a matchlock, wooden stock, two steel sheets and an ingot. The wheellock pistol uses one barrel, a wheellock, stock and steel sheet. Assemble them by forging."
+      "text": "The matchlock musket costs two finished TFC Muskets barrels, a matchlock, wooden stock, two steel sheets and an ingot. The wheellock pistol uses one barrel, a wheellock, stock and steel sheet."
     },
     {
       "type": "patchouli:text",
-      "text": "One finished TFC Muskets bullet, one gunpowder pinch and one paper and one string produce one Thirty Years War paper cartridge for its firearms. Darkening remains a smithing transform, preserving base NBT. Combined boots now require their matching"
+      "text": "One finished TFC Muskets bullet, one gunpowder pinch, one paper and one string produce one Thirty Years War paper cartridge for its firearms. Iron nuggets do not replace finished bullets."
     },
     {
       "type": "patchouli:text",
-      "text": "skirt or breeches."
+      "text": "Darkening stays a smithing transform, preserving the base armor components. Combined boots now require their matching skirt or breeches."
     }
   ]
 }

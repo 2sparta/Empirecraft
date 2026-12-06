@@ -30,10 +30,10 @@ const EC_KITCHEN_RECIPES = {
         "tag": "empirecraft_kitchen:brewing_coffee"
       },
       "e": {
-        "tag": "forge:eggs"
+        "tag": "c:eggs"
       },
       "m": {
-        "tag": "forge:milk"
+        "tag": "c:milk"
       },
       "s": {
         "item": "minecraft:sugar"
@@ -85,7 +85,7 @@ const EC_KITCHEN_RECIPES = {
       }
     ],
     "tool": {
-      "tag": "forge:tools/knives"
+      "tag": "c:tools/knives"
     }
   }
 }
@@ -106,11 +106,11 @@ ServerEvents.recipes(event => {
     if (String(recipe.getId()) === 'farmersdelight:cutting/tag_dough') return
     recipe.serialize()
     var data = JSON.parse(recipe.json.toString())
-    if (data.tool && data.tool.tag === 'forge:tools/knives') return
+    if (data.tool && data.tool.tag === 'c:tools/knives') return
     var tool = JSON.stringify(data.tool || {})
     var legacy = tool.match(/farmersdelight:(?:flint|iron|golden|diamond)_knife/g) || []
-    if (legacy.length >= 2 || /forge:tools\/knives|farmersdelight:tools\/knives|knife_dig/.test(tool)) {
-      data.tool = {tag:'forge:tools/knives'}
+    if (legacy.length >= 2 || /c:tools\/knives|farmersdelight:tools\/knives|knife_dig/.test(tool)) {
+      data.tool = {tag:'c:tools/knives'}
       edits[String(recipe.getId())] = data
     }
   }

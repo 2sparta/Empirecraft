@@ -1,0 +1,95 @@
+{
+  "replace": true,
+  "values": [
+    "#minecraft:wooden_fences",
+    "minecraft:nether_brick_fence",
+    {
+      "id": "copycats:copycat_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:birch_fancy_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:black_wrought_iron_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:charred_spruce_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:marble_fancy_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:painted_acacia_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:red_painted_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:reinforced_black_wrought_iron_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:reinforced_golden_wrought_iron_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:waxed_oak_fence",
+      "required": false
+    },
+    {
+      "id": "dawnoftimebuilder:wrought_iron_fence",
+      "required": false
+    },
+    {
+      "id": "ecologics:azalea_fence",
+      "required": false
+    },
+    {
+      "id": "ecologics:coconut_fence",
+      "required": false
+    },
+    {
+      "id": "ecologics:flowering_azalea_fence",
+      "required": false
+    },
+    {
+      "id": "ecologics:maple_fence",
+      "required": false
+    },
+    {
+      "id": "ecologics:walnut_fence",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rope_fence",
+      "required": false
+    },
+    {
+      "id": "floraexpansion:cactus_fence",
+      "required": false
+    },
+    {
+      "id": "gardentrails:rotten_oak_fence",
+      "required": false
+    },
+    {
+      "id": "spawn:date_fence",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_fence",
+      "required": false
+    },
+    {
+      "id": "vinery:dark_cherry_fence",
+      "required": false
+    }
+  ]
+}

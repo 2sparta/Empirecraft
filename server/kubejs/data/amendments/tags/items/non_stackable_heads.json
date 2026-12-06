@@ -1,9 +1,0 @@
-{
-  "replace": true,
-  "values": [
-    {
-      "id": "supplementaries:enderman_head",
-      "required": false
-    }
-  ]
-}

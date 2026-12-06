@@ -1,0 +1,39 @@
+# TFC: Real World — шаблон мирового конфига Empirecraft.
+# При старте сервера мод копирует этот файл в <world>/serverconfig/tfc_real_world/server.toml.
+# Мир генерируется из реальных карт профиля default:full_equal_earth (весь земной шар),
+# поэтому континенты, горы, реки, озёра, вулканы и климат берутся из карт, а не из шумов.
+
+[map_settings]
+	# id профиля в виде namespace:name; профили лежат в config/tfc_real_world/profiles/
+	map_profile = "default:full_equal_earth"
+
+[spawn_settings]
+	# GEOGRAPHIC — спавн по координатам центра в градусах; RANDOM — от сида; CLASSIC — по X/Z TFC.
+	spawn_mode = "GEOGRAPHIC"
+	# Стамбул: столица империи, вокруг которой собирается стартовая область.
+	spawn_center_longitude = 28.9784
+	spawn_center_latitude = 41.0082
+
+[tfc_spawn_settings]
+	# Нужны только в режиме CLASSIC.
+	spawn_center_x = 0
+	spawn_center_z = 0
+	spawn_distance = 1000
+
+[biome_modifications]
+	# Каньоны у нас не вулканические: вулканы стоят только там, где их видит карта тектоники.
+	canyons_not_volcanic = true
+
+[world_generation]
+	flat_bedrock = true
+	# Континенты берутся из карты, поэтому процедурное «несколько континентов» выключено.
+	finite_continents = false
+
+[generation_modes]
+	# Всё, что раньше считали сами (климат, провинции руд, рельеф, реки), теперь из карт.
+	continent_from_map = true
+	lakes_from_map = true
+	tectonics_from_map = true
+	volcanoes_from_map = true
+	rivers_from_map = true
+	climate_from_map = true

@@ -1,0 +1,187 @@
+{
+  "ingredient": [
+    {
+      "item": "magistuarmory:small_steel_plate"
+    },
+    {
+      "item": "thirtyyearswar:baroque_apron_skirt"
+    },
+    {
+      "item": "thirtyyearswar:baroque_apron_skirt_boots"
+    },
+    {
+      "item": "thirtyyearswar:baroque_bodice"
+    },
+    {
+      "item": "thirtyyearswar:baroque_breeches"
+    },
+    {
+      "item": "thirtyyearswar:baroque_breeches_boots"
+    },
+    {
+      "item": "thirtyyearswar:baroque_buff_coat"
+    },
+    {
+      "item": "thirtyyearswar:baroque_buff_waistcoat"
+    },
+    {
+      "item": "thirtyyearswar:baroque_cavalier_hat"
+    },
+    {
+      "item": "thirtyyearswar:baroque_cavalry_armour"
+    },
+    {
+      "item": "thirtyyearswar:baroque_cloak_decoration"
+    },
+    {
+      "item": "thirtyyearswar:baroque_coat"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_barred_closed_burgonet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_barred_lobstertail_helmet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_cabasset_helmet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_cavalry_armour"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_cavalry_armour_gauntlet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_closed_helmet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_cuirassier_armour"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_death_helmet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_grilled_closed_burgonet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_lobstertail_helmet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_officer_armour"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_open_burgonet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_open_closed_burgonet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_pikeman_armour"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_pikeman_cuirass"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_pikeman_pot_helmet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dark_savoyard_helmet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_doublet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_dutch_cap"
+    },
+    {
+      "item": "thirtyyearswar:baroque_flat_cap"
+    },
+    {
+      "item": "thirtyyearswar:baroque_monmouth_cap"
+    },
+    {
+      "item": "thirtyyearswar:baroque_officer_armour"
+    },
+    {
+      "item": "thirtyyearswar:baroque_officer_doublet"
+    },
+    {
+      "item": "thirtyyearswar:baroque_open_cloak_decoration"
+    },
+    {
+      "item": "thirtyyearswar:baroque_panel_cloak_decoration"
+    },
+    {
+      "item": "thirtyyearswar:baroque_pikeman_armour"
+    },
+    {
+      "item": "thirtyyearswar:baroque_pikeman_cuirass"
+    },
+    {
+      "item": "thirtyyearswar:baroque_riders_breeches"
+    },
+    {
+      "item": "thirtyyearswar:baroque_riders_breeches_boots"
+    },
+    {
+      "item": "thirtyyearswar:baroque_shirt"
+    },
+    {
+      "item": "thirtyyearswar:baroque_shoulder_sash_decoration"
+    },
+    {
+      "item": "thirtyyearswar:baroque_skirt"
+    },
+    {
+      "item": "thirtyyearswar:baroque_skirt_boots"
+    },
+    {
+      "item": "thirtyyearswar:baroque_slouch_hat"
+    },
+    {
+      "item": "thirtyyearswar:baroque_steel_halberd"
+    },
+    {
+      "item": "thirtyyearswar:baroque_steel_partisan"
+    },
+    {
+      "item": "thirtyyearswar:baroque_steel_pike"
+    },
+    {
+      "item": "thirtyyearswar:baroque_steel_pollax"
+    },
+    {
+      "item": "thirtyyearswar:baroque_waist_sash_decoration"
+    },
+    {
+      "item": "thirtyyearswar:baroque_waistcoat"
+    },
+    {
+      "item": "thirtyyearswar:court_robe_decoration"
+    },
+    {
+      "item": "thirtyyearswar:felt_fabric"
+    },
+    {
+      "item": "thirtyyearswar:paper_cartridge"
+    },
+    {
+      "item": "thirtyyearswar:renaissance_cap"
+    },
+    {
+      "item": "thirtyyearswar:rich_breeches"
+    },
+    {
+      "item": "thirtyyearswar:rich_doublet"
+    },
+    {
+      "item": "thirtyyearswar:wool_fibers"
+    },
+    {
+      "item": "thirtyyearswar:woollen_cloth"
+    }
+  ],
+  "heat_capacity": 1.5,
+  "forging_temperature": 900,
+  "welding_temperature": 1200
+}
