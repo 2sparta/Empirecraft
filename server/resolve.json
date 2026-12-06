@@ -155,7 +155,8 @@
   "kind": "third",
   "note": "Мелкие оптимизации вне рендера: текстуры, свет, звук, память",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "383006ac08cbe11ca778e5bc0eefbc651523e54977f4cae2de2328e1ec9137aa"
  },
  {
   "jar": "betsyross-2.1.2+mc.1.20.1-forge.jar",
@@ -269,7 +270,7 @@
    "NeoForge",
    "Server"
   ],
-  "sha256": "d40284ad2a680a6b688709a953688de0ed5ea7df97d887c2453c2dfd8a37e3e4",
+  "sha256": "b2eedf3bea79aa01979169d0fb36b73a8f0eb91e758ccdc669c42adb0af7e876",
   "note": "Empirecraft content policy: 134 aliases, 143 data files dropped, 79 rewritten, MCreator procedures and ForgeEvent emptied, item tooltip/on-hit/interaction/swing/throw overrides stripped"
  },
  {
@@ -472,7 +473,8 @@
   "kind": "third",
   "note": "Корабли Create пробивают рельеф при ударе; требует sable 2.0.1+ и sablecompanion 1.6.0+",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "eff0a7d6ac963e749ddeb520ecfc224a7686c4b003e61d0fda5abe5c65e04d3b"
  },
  {
   "jar": "createbigcannons-5.11.4-mc.1.20.1-forge-medieval.2.jar",
@@ -693,7 +695,7 @@
   "key": "casting",
   "resolution": "OWN_PORT",
   "note": "порт casting 1.4.0 на NeoForge 21.1/TFC 4.2.16: DeferredRegister/Registries, IMold+HeatCapability из component.*, casting-рецепт через registry access, ресурси перегенеровано під pack_format 34 (recipe/, tags/item, c:-теги), рецепти/теги з overgeared та відсутніх у паку модів вирізано; CrucibleRefining зведено до isFlux (сталь у 1.21 задається даними)",
-  "sha256": "a8a752ad33fe744a5eafd7c5fe061143d362b6fba1fd19e738ad99ee680b1251"
+  "sha256": "89e94cb04565060db52d8fd7f2723f4a95660d10c4129bdb0e85e106a4609c40"
  },
  {
   "jar": "empirecraft-chinese-1.1.0.jar",
@@ -736,7 +738,7 @@
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "a7b34d4ca883c19a04aa15bf88c27b34e606148c53f25e28131539808be37ace"
+  "sha256": "99565aa339db9f1419b77e9b04338bf2c06e0aa1c648fa16a6b21f199ed29f17"
  },
  {
   "jar": "empirecraft-content-policy-1.2.0.jar",
@@ -745,7 +747,7 @@
   "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/",
   "mr_status": "NONE",
   "cf_status": "NONE",
-  "sha256": "a7b34d4ca883c19a04aa15bf88c27b34e606148c53f25e28131539808be37ace"
+  "sha256": "99565aa339db9f1419b77e9b04338bf2c06e0aa1c648fa16a6b21f199ed29f17"
  },
  {
   "jar": "empirecraft-content-trim-1.0.1.jar",
@@ -759,7 +761,8 @@
   "kind": "own",
   "note": "Вырезает лишние дропы и мобов, которых нет в паке",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "1616728f1b51c700ee1d6b854406d7d0cb868a699a10c59c0c43c785995151ce"
  },
  {
   "jar": "empirecraft-earth-0.1.3.jar",
@@ -791,7 +794,8 @@
   "kind": "own",
   "resolution": "OWN_FORK",
   "modrinth": null,
-  "note": "перенос корабельных флагов с VS на Sable: режимы PIRATE/PEACEFUL/STATE, ширина по корпусу, флаг «честный» только при чистой ткани; привязка к подуровню через SubLevelContainer"
+  "note": "перенос корабельных флагов с VS на Sable: режимы PIRATE/PEACEFUL/STATE, ширина по корпусу, флаг «честный» только при чистой ткани; привязка к подуровню через SubLevelContainer",
+  "sha256": "479f1510bad2dec95834f16ea5e6c2c62a99cfc4f6e68bb1c8494cc577555dae"
  },
  {
   "jar": "empirecraft-flora-rules-1.0.0.jar",
@@ -800,7 +804,7 @@
   "resolution": "OWN_FORK",
   "modrinth": null,
   "note": "правила floraexpansion вместо ASM-патча: климат для льна (5…27 °C, влажность ≥20), сбор корзиной через проверку привата, урезанная вкладка креатива по тегу empirecraft_visible, семена льна у странствующего торговца",
-  "sha256": "41c308fd79509a1cf7624a563740a3e647eb41e6b1f453d8ae1b0951eb588205"
+  "sha256": "2429fdf92b9702ac188f70dcbd0a8b0cfc20a439b3a80e55905bf93ca3899a63"
  },
  {
   "jar": "empirecraft-feudal-1.3.3.jar",
@@ -820,7 +824,7 @@
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "порт forging-balance 1.2.1 на NeoForge 21.1: SRG→mojmap, CUSTOM_DATA замість тегів, DeferredHolder/Registries, LivingDamageEvent.Pre, BuildCreativeModeTabContentsEvent, MobEffectEvent.Applicable.Result; overgeared прибрано повністю — його роль на immersive_smithing (сталеві листи tfc:metal/sheet/steel, maximilian через immersive_smithing:smithing proto-рецепти); pack_format 34, neoforge.mods.toml",
-  "sha256": "07e86f2e13df44fb93078b2a40c2d9070157ce12111ce431570c59a7420fb59a"
+  "sha256": "03e0d006522e0fcae70c09fb88dc45afba1da49e535d937e5b6e8385c7b21453"
  },
  {
   "jar": "empirecraft-handbook-1.0.9-neoforge.jar",
@@ -828,14 +832,15 @@
   "kind": "own",
   "resolution": "OWN_FORK",
   "modrinth": null,
-  "note": "справочник Patchouli пересобран под NeoForge 21.1: neoforge.mods.toml, data/<ns>/recipe, компоненты вместо nbt, pack_format 34"
+  "note": "справочник Patchouli пересобран под NeoForge 21.1: neoforge.mods.toml, data/<ns>/recipe, компоненты вместо nbt, pack_format 34",
+  "sha256": "12859cb9411f84938e4e3c17440db8a578e9f9376f5687d08a350b8ed88f3583"
  },
  {
   "jar": "empirecraft-immersive-crafts-1.1.0.jar",
   "kind": "OWN_PORT",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "624875506e81998dc5814641848e1dbbcb05503bc102140fd7323d4c2dff35cd",
+  "sha256": "ffbfb0ed90e085fe94ec8defb97fef997c452735177cf40acf8abde489b444f8",
   "note": "1.21.1 port: hide mounting, silver frames (tfc silver), gem tags on c:, conditions on neoforge:conditions, mixin treats immersive_tanning:finished_leather as harness leather (ModTags, binding leather and scraps excluded)"
  },
  {
@@ -845,14 +850,14 @@
   "resolution": "OWN_PORT",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "a368dfa5911597c6c3e46ed996858b662d0920ebd2bae257f16ce3b0dcbc7c46"
+  "sha256": "1312f5c980871ea386a3601070ac08b85e3b30231d0d2752475d9ae0c068ae62"
  },
  {
   "jar": "empirecraft-interactions-1.2.1.jar",
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "cfd0ea807289a50eb10035e62fc3c412d502c64b187f4c9d11cc6f762fc4cce5"
+  "sha256": "1312f5c980871ea386a3601070ac08b85e3b30231d0d2752475d9ae0c068ae62"
  },
  {
   "jar": "empirecraft-layered-armor-1.2.1.jar",
@@ -889,7 +894,8 @@
   "kind": "own",
   "note": "Своё оформление меню/экранов; JEI опционально",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "5f353798c1af0223cba60b870bff5862bb204c00ba18eb568da5b71956201914"
  },
  {
   "jar": "empirecraft-no-end-1.0.2.jar",
@@ -901,10 +907,10 @@
   "jar": "empirecraft-no-end-1.1.0.jar",
   "key": "Empirecraft No End",
   "kind": "own",
-  "note": "repacked to 1.21 data layout (152 recipe stubs -> recipe/, result.id, neoforge:conditions)",
+  "note": "repacked to 1.21 data layout (152 recipe stubs -> recipe/, result.id, neoforge:conditions); dropped 3 stale fruitsdelight jelly recipes that overrode the 1.21 ones; empty loot table for ecologics pale_moss_layer (missing item)",
   "mr_status": "NONE",
   "cf_status": "NONE",
-  "sha256": "5e803159637bdfe2e436e5770e86a80cffb3ce1b6a8bb5f450cffb61d9bac74b"
+  "sha256": "1b15e4f012fef1893b146a1152d031be0ba8249e046a67c6f7a6ab1500a1b8e9"
  },
  {
   "jar": "empirecraft-ore-retrogen-1.1.1.jar",
@@ -942,7 +948,8 @@
   "kind": "own",
   "note": "Происхождение предмета в тултипе (кто скрафтил/где добыт)",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "88e894de818a04aa277d96b98cfc6405bb47f3ebb74a64ace2ff7371c21f6edf"
  },
  {
   "jar": "empirecraft-seasonal-leaves-1.3.4.jar",
@@ -971,7 +978,7 @@
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "9ab6ba35f19da2bcfe527d1fed45dda717d6e0d4c8d928475c4f98e8038bcc1c"
+  "sha256": "b19616440812b3b8736294ac2c03a5079d46138d271153289c4315230a95c448"
  },
  {
   "jar": "empirecraft-survival-1.3.0.jar",
@@ -983,14 +990,14 @@
   "sha256": "660195b4c6f567b84ab6347d734d0d3ea246cf61d922f6d8e6c0303f5cec2571"
  },
  {
-  "jar": "empirecraft-tfc-1.1.1.jar",
+  "jar": "empirecraft-tfc-1.1.2.jar",
   "key": "tfc-integration",
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "порт tfc-integration 1.0.11 на NeoForge 21.1/TFC 4.2.16: капабилити чанка → AttachmentType, GlobalLootModifier на MapCodec, ItemStack.parseOptional, почви через SoilBlockType.Variant (порядки ґрунтів 1.21), Fertilizer з net.dries007.tfc.util.data, capability жорна через RegisterCapabilitiesEvent; прибрані міксини під відсутні API (Drinkable/Glass/Farmland/Nest/Calendar, naturalist-ведмеді). 1.1.0: RockFallback + RockDataMixin — камінь/камінці в чанках без TFC-генератора беруться з MaterialPalette",
-  "sha256": "8b6fcc3eef3e47cc63f81e64acc5e19e8a6c804afa177cdebbca710d1878bca4"
+  "sha256": "ee400bce1d2561f3ebf8061c7c99f1aa4493c2c6527c4beebbaa5fe539a1b1ef"
  },
  {
   "jar": "empirecraft-titles-resources-1.0.0.jar",
@@ -1056,7 +1063,8 @@
   "kind": "own",
   "note": "Спавн животных и диких растений по TFC-климату (карты TFC Real World) и сезону TFC; замена полигонов earth-geography и таблицы nearby-fauna",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "74a432903597fa6c5f47c8369077d7be084ed5e057c09ea9dfd0bd256de5f1a8"
  },
  {
   "jar": "empirecraft-wildlife-1.0.1.jar",
@@ -1080,7 +1088,8 @@
   "kind": "own",
   "resolution": "OWN_FORK",
   "modrinth": null,
-  "note": "правила мира для 1.21.1: чары и зельеварение закрыты (миксины на EnchantmentMenu.clickMenuButton, BrewingStandBlockEntity.doBrew/isBrewable, рецепты верстака/варильной стойки с neoforge:false), двери Create не ставятся, сохранённые сделки жителей чистятся от выведенных предметов, семена и саженцы у странствующего торговца"
+  "note": "правила мира для 1.21.1: чары и зельеварение закрыты (миксины на EnchantmentMenu.clickMenuButton, BrewingStandBlockEntity.doBrew/isBrewable, рецепты верстака/варильной стойки с neoforge:false), двери Create не ставятся, сохранённые сделки жителей чистятся от выведенных предметов, семена и саженцы у странствующего торговца",
+  "sha256": "708dad2e056c6afff0d02500f6cf81e56a7a413907c7637b61c7fab81352fb51"
  },
  {
   "jar": "empirecraft-world-rules-1.0.4.jar",
@@ -1148,7 +1157,8 @@
   "cf_status": "OK",
   "cf_file": "epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar",
   "resolution": "OWN_FORK",
-  "note": "апстрим 1.21.1 + оверлей Empirecraft: profiles.tsv (61 правило), uk-локаль, подмена кассеты и точные id урона (ASM-патч по mojmap)"
+  "note": "апстрим 1.21.1 + оверлей Empirecraft: profiles.tsv (61 правило), uk-локаль, подмена кассеты и точные id урона (ASM-патч по mojmap)",
+  "sha256": "f7e411710172ef8eb103c0205e085193cbb563d9ff19810121e07734c1bdd908"
  },
  {
   "jar": "epicknights_open_helms-1.3-forge-1.20.1.jar",
@@ -1245,7 +1255,8 @@
   "kind": "third",
   "note": "Ускоряет поиск рецептов; нужен Placebo",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "cf4be0fb960654527d971b6848087c29cbef5fbe849ec9945a5259f75a72c354"
  },
  {
   "jar": "ferritecore-6.0.1-forge.jar",
@@ -1289,7 +1300,8 @@
    "Client",
    "1.21.1",
    "NeoForge"
-  ]
+  ],
+  "sha256": "85cadde3c08423596ea58d5202be7f518c5c6b8db36ee07aaa0ed9d3c8b41d58"
  },
  {
   "jar": "fruitsdelight-1.1.3-empirecraft-recipes.1.jar",
@@ -1317,7 +1329,8 @@
   "mr_url": "https://cdn.modrinth.com/data/p19vrgc2/versions/AYDaLPK8/fusion-1.3.16-neoforge-mc1.21.1.jar",
   "mr_status": "OK",
   "resolution": "OK",
-  "note": "optional зависимость dawnoftimebuilder"
+  "note": "optional зависимость dawnoftimebuilder",
+  "sha256": "29920a6838f4f942947d208349480d7f5737f9fac6411c6eac5f3e824a438048"
  },
  {
   "jar": "fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
@@ -1325,7 +1338,8 @@
   "kind": "third",
   "note": "Библиотека конфигов, нужна Particle Core",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "414782aba00502349da192c1affcd4cbaf653119ec26605453f1b0690b3f8cc5"
  },
  {
   "jar": "gardentrails-neoforge-1.21.1-0.2.4-empirecraft.7.jar",
@@ -1379,7 +1393,7 @@
   "mr_file": "hamzabus_ottoman_mod-1.0.5-neoforge-1.21.1.jar",
   "mr_version": "1.0.5",
   "note": "repacked: global loot list moved to data/neoforge",
-  "sha256": "0c24ec2524fa704bdda8fea5a7980b0e002d368f866c0a589c4da6847fe02fa8"
+  "sha256": "2d72ceb568ea34323e9604b4aae12824063b1ba9126383ccfb5c5c25192f22a4"
  },
  {
   "jar": "handcrafted-forge-1.20.1-3.0.6.jar",
@@ -1447,7 +1461,7 @@
   "modrinth": null,
   "curseforge": "immersive-jewelry",
   "note": "перенос 1.20.1 Forge → 1.21.1 NeoForge: neoforge.mods.toml, pack_format 34, data/<ns>/recipe и advancement, теги c:, neoforge:conditions, компоненты вместо nbt, loot_modifiers в data/neoforge",
-  "sha256": "8a74ff9e374939aa03013658fc49894c5d3f7c6b387c34e515ced5472d816d9e"
+  "sha256": "05bbc726faa9c3f431961e08d56790df34b288e8838801bd08f12cb28ae3df68"
  },
  {
   "jar": "immersive-smithing-1.3.1-empirecraft.5.jar",
@@ -1467,7 +1481,7 @@
   ],
   "resolution": "OWN_PORT",
   "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt",
-  "sha256": "f2a40945ef997190933112ee260ac1131550d483c5ae327e89df42d019473b17"
+  "sha256": "03a6a01c3301a69aef29d4835b1cf927b21f5451910eda812d5b74ef83dcd644"
  },
  {
   "jar": "immersive-tanning-1.4.1-empirecraft.2.jar",
@@ -1487,7 +1501,7 @@
   ],
   "resolution": "OWN_PORT",
   "note": "1.21.1 port; data pack repacked to the 1.21 layout: recipes->recipe, tags/items->tags/item, advancements->advancement, result.item->result.id, conditions->neoforge:conditions, forge: tags->c:, global loot list moved to data/neoforge",
-  "sha256": "727922dbbebce8ffa74aa8358118253605b721f2915f99dd073e7366570e2735"
+  "sha256": "44e85a49bb0afb6ab6793d9bb70746ed5a4f8cb00fe72ee846b3e5d0cc56ee70"
  },
  {
   "jar": "immersive_melodies-0.8.0+1.20.1-forge.jar",
@@ -1606,7 +1620,8 @@
   "kind": "third",
   "note": "Сетевая оптимизация: сжатие и буферы пакетов для мультиплеера",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "05ebe849611daafe533fc57ed9b5156edfa9157ced04d38a7860b1e2075984b9"
  },
  {
   "jar": "kubejs-forge-2001.6.5-build.26.jar",
@@ -1663,7 +1678,8 @@
   "mr_url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/eJNr3phb/letsdo-foundation-neoforge-1.1.0.jar",
   "mr_status": "OK",
   "resolution": "OK",
-  "note": "зависимость Vinery"
+  "note": "зависимость Vinery",
+  "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1"
  },
  {
   "jar": "letsdo-vinery-neoforge-1.5.6-empirecraft.1.jar",
@@ -1701,7 +1717,8 @@
   "kind": "third",
   "note": "Серверная оптимизация тиков: ИИ, физика, порталы, загрузка чанков",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
  },
  {
   "jar": "locks-steel-only-1.20.1-1.2.4-empirecraft.1.jar",
@@ -1845,7 +1862,8 @@
   "mr_url": "https://cdn.modrinth.com/data/967vM4zw/versions/hro6S6DK/musketmod-1.21.1-neoforge-1.5.4.jar",
   "mr_status": "OK",
   "resolution": "OK",
-  "note": "зависимость tfc_muskets"
+  "note": "зависимость tfc_muskets",
+  "sha256": "93caf8783b88f1dfd9b3cb38e4838d2984a09aad0aa64a62b43ff37999652800"
  },
  {
   "jar": "naturalist-5.0pre5+forge-1.20.1.jar",
@@ -1938,7 +1956,8 @@
   "kind": "third",
   "note": "Клиентская оптимизация частиц; нужны Fzzy Config и Kotlin for Forge",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "38c05981d1dc8428c7ab1130b9ec7f05bca1b70f909aba9c454c9611702a8dda"
  },
  {
   "jar": "Patchouli-1.20.1-85-FORGE.jar",
@@ -2010,7 +2029,8 @@
   "mr_deps": [],
   "mr_status": "OK",
   "cf_status": "OK",
-  "cf_file": "pop_up_emotes-1.5.6.jar"
+  "cf_file": "pop_up_emotes-1.5.6.jar",
+  "sha256": "e3120f444cdf8cfc11abc757131079ba6950e8492f21f3af298595b46f6e448e"
  },
  {
   "jar": "Quick Skin - Forge - 1.20.1-3.1.1.jar",
@@ -2118,7 +2138,8 @@
   "kind": "third",
   "note": "Память и дедупликация блокстейтов/предметов",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "f49f4b51faeb4e9eb7568723fa259c0da1c3460f8019597f04a54c2137b76c32"
  },
  {
   "jar": "selling_bin-1.4.3-FORGE-1.20.1.jar",
@@ -2271,7 +2292,8 @@
   "mr_url": "https://cdn.modrinth.com/data/YQibRpfp/versions/FfLf18uj/TFC-items-1.21.1-neoforge-1.2.1.jar",
   "mr_status": "OK",
   "resolution": "OK",
-  "note": "зависимость tfc_muskets"
+  "note": "зависимость tfc_muskets",
+  "sha256": "a6f24df3ce40c5e1d22c3d08b3a421cab4137a1618619842dc91b32d45fed357"
  },
  {
   "jar": "TFC-Real-World-NeoForge-1.21.1-4.2.3.jar",
@@ -2279,7 +2301,8 @@
   "kind": "third",
   "note": "Генерация мира из реальных карт: континенты, горы, реки, тектоника и климат (профиль FULL_EQUAL_EARTH); заменяет earth-geography, seasonal-world и климатические слои SereneSeasons",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "70517d1241e10d07f0a63b91b208ea2daa7d9919ea1d109b88349c440ce7ea7b"
  },
  {
   "jar": "tfc_muskets-1.20.1-forge-1.0.3-empirecraft.1.jar",
@@ -2312,7 +2335,7 @@
   "resolution": "OWN_PORT",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "e76d7dc137e25e8102cfe0b1d3aeccaca06bd76798a33a48997b4a53e8dedf39",
+  "sha256": "415b2d0bd9c6de26f08a07d16d9c5553eb4d2eb0a5fcf7249eb787162c67fb32",
   "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1: мережа на CustomPacketPayload/RegisterPayloadHandlersEvent, SavedData з HolderLookup.Provider, банер-патерни через DataComponents.BANNER_PATTERNS, заряд арбалета через CHARGED_PROJECTILES, EntityEvent.Size під 1.21, JourneyMap API 2.0; Supplementaries i medieval_boomsticks прибрано (бомби-заглушка)"
  },
  {
@@ -2347,7 +2370,8 @@
   "kind": "third",
   "note": "Предгенерация /pregen start по всем ядрам — инструмент перед запуском, не постоянный тик",
   "mr_status": "NONE",
-  "cf_status": "NONE"
+  "cf_status": "NONE",
+  "sha256": "2685cdd16e3e74d28178dda0aef1b30d16b75e97356e84d68eac6f43e15b1e18"
  },
  {
   "jar": "valkyrienskies-120-2.4.11-empirecraft.1.jar",
@@ -2437,7 +2461,7 @@
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
-  "sha256": "9ea8a48ce7f492c4f2afe319b685b2f7d41ec319053f8901404161b365918306",
+  "sha256": "d3cf129531aa675697ac6d3c54a955d1896855d0e824d848cfc45601a522433f",
   "note": "Багатошаровий обладунок: піддоспешник, кольчуга й зовнішній шар носяться одночасно, у кожного свій знос і зачарування, внутрішні шари живуть у CUSTOM_DATA зовнішнього предмета; клієнтська панель шарів в інвентарі з синхронізацією стану, захист і атрибути внутрішніх шарів враховуються (міксин на getDamageProtection)."
  },
  {
@@ -2467,7 +2491,7 @@
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
-  "sha256": "2019fd0ffdec1d82077aa23d9cf9a8f253c47ecd0a7fe256b94d9a43954b9ff6",
+  "sha256": "aa0464f3a48c19041bb448c04c833449925c9f18e7b38591d46e2c8594635270",
   "note": "Даних-мод: naturalist:cooked_egg отримує харчовий профіль TFC (4 голоду, 1.2 білка, 0.6 молочного), щоб яйце з Naturalist не було другою неїстівною копією tfc:food/cooked_egg. Міксини: PotPortionsMixin — не більше 4 порцій за цикл варіння (PortionRules.MAX_OUTPUT); KettleBasesMixin — книга котла показує рецепт лише під поточну рідину (RecipeBases.visible)"
  },
  {
@@ -2477,7 +2501,7 @@
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
-  "sha256": "73fdd2c7e5672d4f0a3ccf79e6fcbd81398c08624f080bc418f5e7c671044ff1",
+  "sha256": "30c30bea11b44c5d127aeb367844f362ef06d1dc3b2e768c49832ca20e42230c",
   "note": "Шаблони середньовічної палітри (20 шт) для фарбувального чану weaversparadise: у 1.21.1-jar ассети шаблонів є, але жоден предмет не зареєстрований (рецепти лишились у мертвій розкладці recipes/). Цей мод реєструє empirecraft_weavers:dye_template_* з текстурами weaversparadise:item/medieval/*, дає 20 рецептів (папір + нитка + пігмент + додаток, для візерунків — ще й другий пігмент) і власну вкладку креативу"
  }
 ]

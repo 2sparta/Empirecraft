@@ -48,7 +48,7 @@ const EC_KITCHEN_RECIPES = {
       "www"
     ],
     "result": {
-      "item": "farmersrespite:coffee_cake"
+      "id": "farmersrespite:coffee_cake"
     },
     "show_notification": true
   },
@@ -67,8 +67,8 @@ const EC_KITCHEN_RECIPES = {
       "wgw"
     ],
     "result": {
-      "count": 8,
-      "item": "farmersrespite:green_tea_cookie"
+      "id": "farmersrespite:green_tea_cookie",
+      "count": 8
     },
     "show_notification": true
   },
@@ -81,7 +81,10 @@ const EC_KITCHEN_RECIPES = {
     ],
     "result": [
       {
-        "item": "farmersdelight:raw_pasta"
+        "item": {
+          "count": 1,
+          "id": "farmersdelight:raw_pasta"
+        }
       }
     ],
     "tool": {
