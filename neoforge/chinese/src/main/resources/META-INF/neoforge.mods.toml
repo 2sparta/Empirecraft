@@ -3,9 +3,9 @@ loaderVersion="[4,)"
 license="BSD-3-Clause"
 [[mods]]
 modId="empirecraft_chinese"
-version="1.0.0"
+version="1.1.0"
 displayName="Empirecraft Chinese Weapons Integration"
-description='''Brings Chinese Weapons into the Empirecraft equipment rules: lamellar armor profiles, iron weapon kinds, horse armor assembly, javelin quality and no enchanting. Original models, textures and attribution stay untouched.'''
+description='''Brings Chinese Weapons into the Empirecraft equipment rules: lamellar armor profiles, iron weapon kinds, horse armor assembly, javelin quality, no enchanting, no bleed/cut effects, and the content policy (gold/diamond/netherite armour, ancient gem and the casting table are replaced by the pack's own entries). Original models, textures and attribution stay untouched.'''
 [[mixins]]
 config="empirecraft_chinese.mixins.json"
 [[dependencies.empirecraft_chinese]]
