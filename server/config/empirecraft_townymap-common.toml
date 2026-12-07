@@ -1,0 +1,12 @@
+#Seconds between Towny snapshots. Only the occupied chunk updates personal history.
+# Default: 5
+# Range: 1 ~ 300
+updateIntervalSeconds = 5
+#Also discover visited towns which do not belong to a nation.
+showIndependentTowns = false
+# Default: 0.18
+# Range: 0.0 ~ 1.0
+fillOpacity = 0.18
+# Default: 2.0
+# Range: 0.0 ~ 10.0
+borderWidth = 2.0

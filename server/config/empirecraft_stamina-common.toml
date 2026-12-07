@@ -1,0 +1,222 @@
+#Two-stage stamina model
+[core]
+	#Size of the short-term breath bar
+	# Default: 100.0
+	# Range: 10.0 ~ 1000.0
+	max_stamina = 100.0
+	#Share of the bar the long-term fatigue can take away at 100
+	# Default: 0.55
+	# Range: 0.0 ~ 0.9
+	ceiling_loss = 0.55
+	#Seconds without blows before recovery resumes
+	# Default: 2
+	# Range: 0 ~ 20
+	regen_combat_delay = 2
+
+#Costs per second of an activity
+[movement]
+	# Default: 12.0
+	# Range: 0.0 ~ 100.0
+	sprint_cost = 12.0
+	# Default: 0.9
+	# Range: 0.0 ~ 100.0
+	jog_cost = 0.9
+	# Default: 3.5
+	# Range: 0.0 ~ 100.0
+	swim_cost = 3.5
+	# Default: 0.8
+	# Range: 0.0 ~ 100.0
+	sneak_cost = 0.8
+	# Default: 1.5
+	# Range: 0.0 ~ 100.0
+	climb_cost = 1.5
+	#Extra movement speed of the trot, as a share of the base value
+	# Default: 0.18
+	# Range: 0.0 ~ 1.0
+	jog_speed_bonus = 0.18
+	#Extra movement speed while sprinting, on top of the vanilla sprint
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	sprint_speed_bonus = 0.25
+
+#Recovery per second
+[recovery]
+	# Default: 6.0
+	# Range: 0.0 ~ 100.0
+	regen_idle = 6.0
+	# Default: 3.0
+	# Range: 0.0 ~ 100.0
+	regen_walk = 3.0
+	# Default: 2.4
+	# Range: 0.0 ~ 100.0
+	regen_sneak = 2.4
+	#Recovery multiplier with the visor down
+	# Default: 0.45
+	# Range: 0.05 ~ 1.0
+	visor_regen = 0.45
+	#Recovery multiplier when the body is too hot
+	# Default: 0.7
+	# Range: 0.05 ~ 1.0
+	heat_regen = 0.7
+	# Default: 0.5
+	# Range: 0.05 ~ 1.0
+	burning_regen = 0.5
+	# Default: 0.85
+	# Range: 0.05 ~ 1.0
+	cold_regen = 0.85
+	#Recovery multiplier when hunger or thirst is below 30 percent
+	# Default: 0.6
+	# Range: 0.05 ~ 1.0
+	hunger_regen = 0.6
+
+#Long-term fatigue
+[fatigue]
+	# Default: 0.5
+	# Range: 0.0 ~ 10.0
+	fatigue_sprint_per_second = 0.5
+	# Default: 0.15
+	# Range: 0.0 ~ 5.0
+	fatigue_per_blow = 0.15
+	# Default: 0.08
+	# Range: 0.0 ~ 5.0
+	fatigue_heat_per_second = 0.08
+	# Default: 0.06
+	# Range: 0.0 ~ 5.0
+	fatigue_heavy_load_per_second = 0.06
+	# Default: 0.35
+	# Range: 0.0 ~ 20.0
+	fatigue_rest_per_second = 0.35
+	# Default: 0.12
+	# Range: 0.0 ~ 20.0
+	fatigue_walk_per_second = 0.12
+	# Default: 8.0
+	# Range: 0.0 ~ 100.0
+	fatigue_sleep_per_second = 8.0
+	#Extra recovery near a campfire or other fire
+	# Default: 0.6
+	# Range: 0.0 ~ 20.0
+	fatigue_fire_per_second = 0.6
+	# Default: 6.0
+	# Range: 0.0 ~ 50.0
+	fatigue_per_meal = 6.0
+	#Extra fatigue per second with the visor down
+	# Default: 0.03
+	# Range: 0.0 ~ 2.0
+	visor_fatigue_per_second = 0.03
+
+#Load of the worn armour
+[weight]
+	# Default: 60.0
+	# Range: 1.0 ~ 1000.0
+	weight_divisor = 60.0
+	# Default: 2.2
+	# Range: 1.0 ~ 10.0
+	weight_cost_cap = 2.2
+	# Default: 25.0
+	# Range: 0.0 ~ 500.0
+	heavy_load_threshold = 25.0
+	#Extra run cost per kilogram of leggings
+	# Default: 0.06
+	# Range: 0.0 ~ 2.0
+	legs_sprint_per_kg = 0.06
+	#Extra step, trot and jump cost per kilogram of boots
+	# Default: 0.05
+	# Range: 0.0 ~ 2.0
+	feet_step_per_kg = 0.05
+	#Extra cost of blows struck and taken per kilogram of cuirass
+	# Default: 0.02
+	# Range: 0.0 ~ 2.0
+	chest_strain_per_kg = 0.02
+	#Recovery lost per kilogram of helmet, visor up
+	# Default: 0.015
+	# Range: 0.0 ~ 1.0
+	head_open_per_kg = 0.015
+	#Extra recovery lost per kilogram of helmet, visor down
+	# Default: 0.03
+	# Range: 0.0 ~ 1.0
+	visor_weight_per_kg = 0.03
+
+#One-off and held actions
+[actions]
+	# Default: 6.0
+	# Range: 0.0 ~ 100.0
+	jump_cost = 6.0
+	# Default: 2.0
+	# Range: 0.0 ~ 100.0
+	attack_light = 2.0
+	# Default: 3.0
+	# Range: 0.0 ~ 100.0
+	attack_one_hand = 3.0
+	# Default: 5.0
+	# Range: 0.0 ~ 100.0
+	attack_heavy = 5.0
+	# Default: 1.2
+	# Range: 0.0 ~ 100.0
+	mining_pick = 1.2
+	# Default: 2.0
+	# Range: 0.0 ~ 100.0
+	mining_axe = 2.0
+	# Default: 1.2
+	# Range: 0.0 ~ 100.0
+	shield_hold_per_second = 1.2
+	# Default: 2.0
+	# Range: 0.0 ~ 100.0
+	shield_hit_base = 2.0
+	# Default: 0.4
+	# Range: 0.0 ~ 10.0
+	shield_hit_scale = 0.4
+	# Default: 3.0
+	# Range: 0.0 ~ 100.0
+	hurt_base = 3.0
+	# Default: 0.5
+	# Range: 0.0 ~ 10.0
+	hurt_scale = 0.5
+	# Default: 1.5
+	# Range: 0.0 ~ 100.0
+	bow_draw_per_second = 1.5
+	# Default: 2.0
+	# Range: 0.0 ~ 100.0
+	arrow_cost = 2.0
+
+#Penalties at an empty bar
+[penalties]
+	# Default: 0.75
+	# Range: 0.1 ~ 1.0
+	exhaust_speed = 0.75
+	# Default: 0.7
+	# Range: 0.1 ~ 1.0
+	exhaust_attack_speed = 0.7
+	# Default: 0.85
+	# Range: 0.1 ~ 1.0
+	exhaust_damage = 0.85
+	# Default: 0.9
+	# Range: 0.1 ~ 1.0
+	winded_speed = 0.9
+
+#Interface
+[hud]
+	hud_enabled = true
+	hud_hide_creative = true
+
+#A helmet dulls the world: a closed visor muffles everything, an open one mostly the sounds behind
+[hearing]
+	muffle_enabled = true
+	#Share of the sound that still gets through, front, visor down
+	# Default: 0.55
+	# Range: 0.0 ~ 1.0
+	closed_volume = 0.55
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	closed_rear = 0.35
+	#Lower pitch reads as a duller, closer sound
+	# Default: 0.96
+	# Range: 0.5 ~ 1.0
+	closed_pitch = 0.96
+	#Front, visor up: barely touched
+	# Default: 0.9
+	# Range: 0.0 ~ 1.0
+	open_volume = 0.9
+	#Behind, visor up: noticeably worse
+	# Default: 0.6
+	# Range: 0.0 ~ 1.0
+	open_rear = 0.6

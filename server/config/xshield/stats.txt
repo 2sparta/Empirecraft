@@ -1,0 +1,5 @@
+filesChecked=0
+scansCompleted=0
+threatsFound=0
+playersSeen=0
+actionsTaken=0

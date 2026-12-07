@@ -1,0 +1,8 @@
+{
+  "clockTickingEnabled": true,
+  "clockChimeEnabled": true,
+  "clockTickVolume": 1.0,
+  "clockChimeVolume": 1.0,
+  "clockSoundRadius": 16.0,
+  "bookcaseEnchantPowerPerBook": 0.25
+}

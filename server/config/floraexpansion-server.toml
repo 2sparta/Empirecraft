@@ -1,0 +1,83 @@
+[growth]
+	#Natural flax and strawberry growth multiplier; 0 disables natural growth.
+	# Default: 1.0
+	# Range: 0.0 ~ 16.0
+	crops = 1.0
+	#Natural blueberry growth multiplier.
+	# Default: 1.0
+	# Range: 0.0 ~ 16.0
+	berries = 1.0
+	#Natural apple and cherry ripening multiplier.
+	# Default: 1.0
+	# Range: 0.0 ~ 16.0
+	fruit = 1.0
+	#Natural cactus fruit and flowering growth multiplier.
+	# Default: 1.0
+	# Range: 0.0 ~ 16.0
+	cactus = 1.0
+
+[remainders]
+	#Chance to receive an apple core after eating an apple.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	appleCoreChance = 0.5
+	#Chance to receive a cherry pit after eating cherries.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	cherryPitChance = 0.5
+
+[combat]
+	#Damage dealt by a thrown spruce cone.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	coneDamage = 1.0
+	#Damage dealt by a thrown pebble.
+	# Default: 2.0
+	# Range: 0.0 ~ 100.0
+	pebbleDamage = 2.0
+	#Slowness duration in ticks; 0 disables the effect.
+	# Default: 60
+	# Range: 0 ~ 12000
+	coneSlownessTicks = 60
+	#Retaliation chance per spiked leather piece; total chance is capped at 1.
+	# Default: 0.15
+	# Range: 0.0 ~ 1.0
+	armorChancePerPiece = 0.15
+	#Base spiked leather retaliation damage.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	armorDamage = 1.0
+	#Additional retaliation damage with at least three pieces.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	armorBonusDamage = 1.0
+
+[woodenBuckets]
+	#Allow newly filled wooden buckets to carry lava.
+	allowLava = true
+	#Minimum lifetime of newly filled lava buckets, in ticks.
+	# Default: 100
+	# Range: 1 ~ 72000
+	lavaMinTicks = 100
+	#Maximum lifetime in ticks; values below the minimum are treated as the minimum.
+	# Default: 200
+	# Range: 1 ~ 72000
+	lavaMaxTicks = 200
+
+[basket]
+	#Allow basket harvesting of mature crops and fruit plants.
+	harvestCrops = true
+	#Allow gathering plants in the basket_gatherable block tag.
+	gatherPlants = true
+	#Allow depositing basket contents into containers.
+	depositIntoContainers = true
+
+[crate]
+	#Allow double-click deposits of matching inventory items.
+	bulkDeposits = true
+	#Allow the left-click crate extraction shortcut.
+	quickExtraction = true
+	#Maximum ticks between clicks for a bulk deposit.
+	# Default: 8
+	# Range: 1 ~ 40
+	doubleClickTicks = 8

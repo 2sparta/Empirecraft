@@ -1,0 +1,613 @@
+[general]
+	#Master switch. When false, nothing is scanned, flagged or reported.
+	enabled = true
+	#Permission level that receives in-game alerts.
+	#1=Moderator  2=Gamemaster  3=Admin  4=Owner (default)
+	# Default: 4
+	# Range: 1 ~ 4
+	requiredPermissionLevel = 4
+	#How many sessions to keep per player in logs/X-Shield PlayerLogs/.
+	#Older ones are dropped. A session with exactly the same files as the one
+	#before is stored as a single line, so the full file list is written
+	#once and not on every join. Existing logs are trimmed once on startup.
+	#0 = keep every session (repeats are still folded).
+	# Default: 5
+	# Range: 0 ~ 1000
+	playerLogSessions = 5
+
+[detection]
+	#Match mod/pack names against the keyword list below.
+	#Weakest check - a rename defeats it. Kept as a cheap extra signal.
+	keywordsEnabled = true
+	#Keywords matched against mod names/IDs and resource pack names.
+	#Case-insensitive, non-alphanumeric chars stripped before matching.
+	#Keep keywords at least 5 chars to avoid false positives.
+	keywords = ["xray", "hack", "cheat", "killaura", "aimbot", "wallhack", "noclip", "flymod", "nuker", "scaffold"]
+	#Files that will NEVER be flagged, regardless of any check.
+	#This is a noise filter, not a gate - it does not have to be complete.
+	#
+	#Works for mods AND for resource/shader packs. Accepted spellings:
+	#  sodium              a mod id
+	#  fullbright.zip      a pack file name
+	#  fullbright          the same, without the extension
+	#Matched on equality, not as a substring - an entry here is a
+	#deliberate decision and should not catch more than you meant.
+	whitelist = ["freecam"]
+	#Match file hashes against config/xshield/hash_blacklist.txt.
+	#Strongest signal - a hash match is proof, not a guess.
+	blacklistEnabled = true
+	#Inspect resource packs for x-ray behaviour instead of trusting names.
+	#Checks whether common stone-type blocks were made invisible.
+	#Catches unknown packs that no blacklist has ever seen.
+	xrayHeuristicEnabled = true
+	#How many blocks must look transparent before a pack is flagged.
+	#Lower = stricter. 3 is a good balance; 1-2 causes false positives
+	#on legitimate packs that restyle stone.
+	# Default: 3
+	# Range: 1 ~ 8
+	xrayScoreThreshold = 3
+	#Also scan the shaderpacks/ folder. X-ray shaders exist.
+	scanShaderpacks = true
+	#Also scan unzipped (folder) resource packs.
+	#Minecraft loads those the same way - leaving this off is a free bypass.
+	scanFolderPacks = true
+	#Look at what an UNKNOWN mod jar actually patches.
+	#The client reads the jar as a zip - it is never executed and no
+	#class is ever loaded. Only mixin configs, the mixin classes they
+	#name, access wideners, service files and the package tree.
+	#
+	#This is what catches a known cheat that was simply repacked: the
+	#file hash changes, what it patches does not. Only ever applied to
+	#files that neither Modrinth nor CurseForge knows - a published mod
+	#is never judged this way, otherwise every shader loader and every
+	#minimap would trip it.
+	#
+	#Reports only, never an automatic kick. See EvidenceScore.
+	analyseUnknownJars = true
+	#Remember the internal structure of files that got flagged here,
+	#and recognise the same thing repacked under a new hash.
+	#Learns from your own blacklist hits - nothing to maintain.
+	variantDetection = true
+	#Work out which files belong to your shared modpack, and stop
+	#judging those by their structure.
+	#
+	#A file that 40% of your players have is your modpack, not one
+	#player cheating. This is the cheapest and most useful filter in
+	#the whole mod: a set lookup, no network, no file access.
+	#
+	#It closes the one real gap in the structural analysis: a PRIVATE
+	#or unlisted modpack mod is unknown to Modrinth and CurseForge, so
+	#it used to be judged by what it patches. Now it drops out first,
+	#and the analysis is spent on what a single player added on top.
+	#
+	#Needs at least 4 known player profiles before it does anything -
+	#below that it stays out of the way instead of guessing.
+	#
+	#This shares the fingerprint history with alt detection. With both
+	#this and altdetection.enabled off, nothing is stored per player.
+	useModpackBaseline = true
+
+[heartbeat]
+	#Periodically challenge the client to prove the mod is still answering.
+	#Without this, a client that simply never replies is invisible.
+	enabled = true
+	#Minimum seconds between challenges (randomised between min and max).
+	# Default: 300
+	# Range: 30 ~ 3600
+	minSeconds = 300
+	#Maximum seconds between challenges.
+	# Default: 900
+	# Range: 30 ~ 3600
+	maxSeconds = 900
+	#How long the client has to answer a challenge before it counts as a miss.
+	#A late answer (up to two minutes) still counts and clears the misses.
+	# Default: 8
+	# Range: 3 ~ 60
+	timeoutSeconds = 8
+	#Kick players who fail the heartbeat (see missedChallengesBeforeAction).
+	#Turn off if you only want a Discord alert.
+	kickOnTimeout = true
+	#How many challenges in a row may go unanswered before it counts as a
+	#failure: Discord alert, and a kick if kickOnTimeout is on.
+	#
+	#A single miss says little. Right after joining, a large modpack keeps
+	#the client's main thread busy for 10-30 seconds (recipe viewers, chunk
+	#loading, shaders), and the answer simply arrives late. After a miss the
+	#server asks again within half a minute. A client that never answers is
+	#still caught - about a minute later than with 1.
+	#1 = the old behaviour: the first timeout already counts.
+	# Default: 3
+	# Range: 1 ~ 10
+	missedChallengesBeforeAction = 3
+	#Also ask for a random slice of a file the client itself reported.
+	#
+	#The server never sends a path - only a hash the client already
+	#reported, plus an offset and a length. The client resolves the file
+	#in its own scan list. A server can therefore never use this to read
+	#anything else off a players disk.
+	#
+	#The server cannot recompute the answer (it does not have the file).
+	#What it can do: ask again later, and compare against other players
+	#who reported the very same file. Two honest clients must return the
+	#same value for the same slice of a bit-identical file.
+	fileSliceChallenges = true
+	#Challenge suspicious players more often and quiet ones less.
+	#This is also the main performance lever: the work goes where it
+	#pays off instead of being spread evenly over everybody.
+	adaptiveFrequency = true
+	#How many challenges may be sent out in one check pass (every second).
+	#Spreads the load: with 100 players online you do not want all of
+	#them scanning and answering in the same tick.
+	# Default: 4
+	# Range: 1 ~ 64
+	maxDispatchPerPass = 4
+	#A fresh-scan challenge expects a NEWER scan than the one the server
+	#already has. A client on a slow disk can miss that deadline once -
+	#that is not cheating. Only after this many stale answers in a row
+	#is it reported.
+	# Default: 3
+	# Range: 1 ~ 20
+	staleAnswersBeforeFlag = 3
+
+[actions]
+	#Evidence points needed before anything is reported at all.
+	#Below this a finding only goes into the log file.
+	# Default: 30
+	# Range: 1 ~ 500
+	suspiciousAt = 30
+	#Evidence points needed to alert operators in-game.
+	# Default: 60
+	# Range: 1 ~ 500
+	strongAt = 60
+	#Evidence points needed for an automatic kick/ban.
+	#IMPORTANT: weak signals alone can never reach this. Keyword hits,
+	#unknown files and alt correlation are capped at 50 points together,
+	#and an automatic action additionally requires at least one PROOF
+	#signal (hash match, blocked project, or a pack that demonstrably
+	#hides blocks). A rename or a coincidence cannot get anyone kicked.
+	# Default: 100
+	# Range: 50 ~ 500
+	actionAt = 100
+	#Record files that neither Modrinth nor CurseForge knows.
+	#Worth very little on its own (5 points, capped at 20) - self-built
+	#and private mods are perfectly normal. It only matters in
+	#combination with other signals.
+	flagUnknownFiles = true
+	#Automatically kick on a hash blacklist match.
+	autoKickOnBlacklist = true
+	#Automatically kick when the x-ray heuristic trips.
+	autoKickOnXray = true
+	#Automatically kick when the platform TITLE of a mod matches a
+	#keyword. Only the title counts here, not the description.
+	#
+	#NOTE: in 2.0 this option existed but was never wired up - it did
+	#nothing at all. It works from 2.1.0 on.
+	#
+	#This is the one automatic action that does not require a proof
+	#signal, because the title comes from Modrinth or CurseForge and
+	#not from the client. Leave it off unless you know your player
+	#base; the mod still reports the finding either way.
+	#OFF by default on purpose: a hash match is proof, but a platform
+	#TITLE match is only very strong evidence. A joke pack called
+	#"XRAYn't" would trip it. Leave this off and let a moderator
+	#look at the Discord alert - the detection still happens either way.
+	autoKickOnPlatformScreening = false
+	#Automatically ban on a hash blacklist match.
+	#Off by default on purpose - a wrong blacklist entry would ban
+	#legitimate players with no human in the loop.
+	autoBanOnBlacklist = false
+
+[bans]
+	#How a ban ends.
+	#  UNTIL_REMOVED            - the ban lifts itself the moment the
+	#                             flagged file is gone. The player just
+	#                             deletes it and rejoins, no admin needed.
+	#  TIMED                    - plain time based, removing the file
+	#                             does not help.
+	#  UNTIL_REMOVED_OR_EXPIRED - whichever happens first (recommended).
+	#  PERMANENT                - only an admin can lift it.
+	#
+	#Note: in the two conditional modes the player IS let in briefly so
+	#his client can report its files - that is the only way he can ever
+	#prove he removed something. He is kicked again within seconds if the
+	#file is still there.
+	mode = "UNTIL_REMOVED_OR_EXPIRED"
+	#Ban length in minutes for TIMED and UNTIL_REMOVED_OR_EXPIRED.
+	# Default: 1440
+	# Range: 1 ~ 525600
+	durationMinutes = 1440
+	#Make repeat offenders wait longer each time.
+	#Second offense doubles the duration, third triples it, and so on.
+	escalateRepeatOffenders = true
+	#Upper bound for the escalation factor above.
+	# Default: 7
+	# Range: 1 ~ 100
+	maxEscalationFactor = 7
+	#First line the banned player sees.
+	screenTitle = "You cannot join with the following installed:"
+	#Optional closing line, e.g. your Discord invite. Empty = omit.
+	appealText = ""
+
+[reputation]
+	#Check the TITLE and DESCRIPTION a platform reports for a file.
+	#Being a known public release does not mean a file is allowed -
+	#x-ray mods sit on CurseForge and Modrinth like any other mod.
+	#The platform title cannot be forged by the client: renaming the local
+	#mods.toml does not change the CurseForge entry, and patching the jar
+	#changes the hash so the file shows up as unknown instead.
+	#Anti-cheat tools ("Anti Xray", "Xray Snitch") are excluded automatically.
+	platformScreening = true
+	#Modrinth slugs / project IDs and CurseForge mod IDs that are never allowed.
+	#Unlike a hash this survives updates - a mod has many versions and
+	#therefore many hashes, but only one project id.
+	#Example: "x-to-xray", "xray-vision+", "238754"
+	projectBlacklist = []
+	#Look unknown file hashes up on Modrinth.
+	#A hit means the file is a known public release -> stays quiet.
+	#Needs no API key. This is what keeps your alerts clean on an SMP
+	#where players install their own mods.
+	modrinthEnabled = true
+	#Also look files up on CurseForge. Requires curseforgeApiKey below.
+	#Get a free key at https://console.curseforge.com/ (see the comment
+	#on curseforgeApiKey for the exact steps).
+	curseforgeEnabled = false
+	#CurseForge API key. STRONGLY recommended on a CurseForge modpack.
+	#
+	#How to get one (free, takes about two minutes):
+	#  1. Go to  https://console.curseforge.com/
+	#  2. Sign in with your CurseForge / Overwolf account
+	#  3. Open the 'API Keys' section in the left sidebar
+	#  4. Copy the key and paste it below, then set
+	#     curseforgeEnabled = true
+	#  Docs: https://docs.curseforge.com/rest-api/
+	#
+	#Why it matters: Modrinth alone recognises roughly 73% of the files
+	#on a typical CurseForge modpack. Everything it does not know shows
+	#up as 'unknown file' noise - on a 280 mod pack that was over 140
+	#harmless entries in testing. With a CurseForge key that drops to a
+	#handful of genuinely self-built mods.
+	#
+	#The key is personal: CurseForge's terms forbid shipping one inside
+	#a distributed mod, so every server owner needs their own.
+	#Leave empty to disable the CurseForge lookup.
+	curseforgeApiKey = ""
+	#Hard cap on lookup requests per minute across BOTH platforms.
+	#Modrinth allows 300/min per IP; 60 keeps a wide safety margin and
+	#is plenty: thanks to batching a 274-mod pack needs about 3 requests,
+	#and after that the cache answers everything. A second player on the
+	#same modpack costs zero requests.
+	#Lower this if you ever see a 429 in the log.
+	# Default: 60
+	# Range: 1 ~ 300
+	apiRequestsPerMinute = 60
+	#Contact info appended to the User-Agent sent to Modrinth/CurseForge.
+	#Modrinth explicitly asks for this so they can reach you about
+	#problems INSTEAD of just blocking your traffic. Strongly recommended.
+	#Example: "contact@yourserver.net" or "yourserver.net"
+	contact = ""
+	#How long a lookup result stays cached on disk, in days.
+	# Default: 30
+	# Range: 1 ~ 365
+	cacheDays = 30
+
+[altdetection]
+	#Correlate players by the part of their file set that is NOT the modpack.
+	#On a modpack server everyone shares the same mods, so the server first
+	#works out which files are common to everybody (the baseline) and then
+	#only compares what each player has on top of it.
+	#A player running nothing but the plain modpack produces no signal at all.
+	enabled = true
+	#A file counts as 'part of the modpack' once this percentage of the
+	#players seen in the last 30 days has it. With 50 such players and 40,
+	#anything 20+ of them have is treated as baseline and ignored for alt
+	#matching. Players who stopped coming no longer hold it back after a
+	#modpack update. Lower this if your players run very different setups.
+	# Default: 40
+	# Range: 10 ~ 90
+	baselinePercent = 40
+	#How many non-baseline files two accounts must share before they can
+	#be flagged as alts. Below this there is not enough to go on.
+	#Raise it if you get false matches from common extras like Sodium.
+	# Default: 3
+	# Range: 1 ~ 50
+	minDistinctiveFiles = 3
+	#A file that more accounts than this have is never used to tie two
+	#accounts together. Eight accounts sharing the same file are not one
+	#person - it is a modpack update the baseline has not caught up with
+	#yet, or a popular extra many players install on their own.
+	#Mods installed on this server, and newer versions of mods most players
+	#have, never count either.
+	#Raise it only if one person really plays on more accounts than this.
+	# Default: 4
+	# Range: 2 ~ 50
+	maxAccountsPerFile = 4
+	#How similar the two non-baseline sets must be, in percent.
+	#Applies only to files outside the modpack baseline.
+	# Default: 80
+	# Range: 50 ~ 100
+	similarityPercent = 80
+	#Additionally report when an alt match also shares an IP.
+	#Note: households, shared flats and school networks legitimately share
+	#an IP, so an IP match alone never raises a flag - the file sets still
+	#have to line up.
+	useIpCorrelation = false
+	#Link accounts to the installation they are played from.
+	#
+	#HOW IT WORKS
+	#  The server sends a random salt with every heartbeat. The client
+	#  derives one SHA-256 from that salt plus a few stable traits and
+	#  sends back the hash. The server checks whether that value already
+	#  belongs to this account: if yes, nothing happens; if it belongs
+	#  to a DIFFERENT account, you get an alert; if it is new, it is
+	#  linked. Checked on every heartbeat, not just at join.
+	#
+	#WHAT THE CLIENT READS
+	#  The addresses of physical network adapters, the CPU core count,
+	#  total memory rounded to whole GiB, and the architecture. That is
+	#  the complete list. No serial numbers, no registry, no native
+	#  library, nothing outside the game folder, no look at running
+	#  processes or installed software.
+	#
+	#WHAT REACHES THIS SERVER
+	#  One SHA-256 hash, and nothing else. The raw values never leave
+	#  the player's machine, and the hash cannot be turned back into
+	#  them.
+	#
+	#THE VALUE IS SALTED PER SERVER
+	#  Your salt lives in config/xshield/token_salt.txt. The same
+	#  computer therefore produces a completely different value on your
+	#  server than on anyone else's, so no two operators can match
+	#  players up by trading lists. Rotating that file makes every
+	#  value you ever stored unusable - that is what
+	#  /clientaudit token forgetall does.
+	#
+	#A DIFFERENT VALUE IS NOT PROOF OF ANYTHING
+	#  A swapped network card, a laptop with and without its dock,
+	#  wired instead of wireless, a second PC, a fresh install - all
+	#  produce a new value. That is why an account may hold several
+	#  (see maxDevicesPerAccount). Only an implausible NUMBER of them
+	#  suggests a client that makes the value up.
+	#
+	#WHAT IT IS NOT
+	#  Client-side and therefore forgeable. A client that consistently
+	#  reports the same made-up value binds cleanly and looks normal
+	#  forever; re-asking catches sloppiness, not determination. It
+	#  never triggers an automatic ban on its own.
+	#
+	#OFF by default on purpose. A value like this identifies a machine
+	#and in practice a person: tell your players before you switch it
+	#on, put it in your server rules and privacy policy, and use
+	#/clientaudit token forget <player> when they ask you to.
+	clientToken = false
+	#Refuse players whose client cannot produce a value.
+	#
+	#They are disconnected with a message that says why - never a
+	#silent kick.
+	#
+	#This is not about cheating. A virtual machine or a system with no
+	#reachable network adapter has nothing to derive a value from, and
+	#those players are shut out by this setting. OFF by default.
+	clientTokenRequired = false
+	#How many different values one account may accumulate before it
+	#is reported.
+	#
+	#Honest players cross this only over years - a new PC, a new
+	#network card. A client that invents a value on every join crosses
+	#it within days, which is the one spoofing pattern visible from
+	#this side at all.
+	#
+	#Beyond the limit nothing further is linked, so a client that
+	#keeps making values up cannot grow the file without bound.
+	# Default: 5
+	# Range: 1 ~ 50
+	maxDevicesPerAccount = 5
+	#Send an ALT alert for every link, not only for banned accounts.
+	#
+	#Alt links get their own alert in Discord, separate from the normal
+	#X-SHIELD alert - a second account is not a cheat and should not look
+	#like one.
+	#
+	#By default that alert is only sent when one of the linked accounts is
+	#BANNED, because that is the case that actually needs a moderator: a
+	#banned player coming back on a second account. Two accounts owned by
+	#the same person who did nothing wrong is not news, and an alert for
+	#every one of them trains your team to ignore the channel.
+	#
+	#Links are recorded either way. Even with this off you can always see
+	#them with /clientaudit alts <player>, and they are written to
+	#logs/X-Shield PlayerLogs/. Nothing is lost - it just stays quiet.
+	#
+	#Switch this on if you want to see every link as it happens.
+	alwaysReportAlts = false
+	#When banning through the Discord button or /clientaudit, also ban
+	#accounts linked to the same machine.
+	#
+	#Needs clientToken above. Think twice: siblings, flatmates and LAN
+	#parties share a machine, and this bans all of them at once.
+	banLinkedAccounts = false
+
+[strict]
+	#Treat anything that is not part of your modpack as a finding.
+	#
+	#This turns the question around. Instead of asking whether a file
+	#is a known cheat, it asks whether the file belongs here at all.
+	#That works against cheats nobody has ever seen - which is exactly
+	#where hash lists and heuristics run out.
+	#
+	#The allowed set is built from three sources: the mods the server
+	#itself runs, the files at least 40% of your players share (which
+	#covers client-side mods like Sodium or a minimap), and your
+	#whitelist. Until at least one of those is available, this check
+	#stays silent rather than accusing everybody.
+	#
+	#Expect to whitelist a handful of harmless client mods in the first
+	#days. The Discord alert has a button for exactly that.
+	enabled = false
+	#Kick players over extra mods instead of only reporting them.
+	#
+	#This is the one setting that turns a report into an action without
+	#any proof of cheating - 'not in the modpack' is not the same as
+	#'is cheating'. Only switch it on once the reports have been quiet
+	#for a while.
+	kickOnExtraMods = false
+
+[oretracking]
+	#Log ore mining to disk so it survives a server restart.
+	#Written to logs/X-Shield PlayerLogs/ore-history/<uuid>.csv
+	enabled = true
+	#Track every player, not just flagged ones.
+	#Needed if you want history from BEFORE someone got flagged -
+	#which is exactly when it is most useful.
+	trackAllPlayers = true
+	#Delete ore history entries older than this many days. 0 = keep forever.
+	# Default: 90
+	# Range: 0 ~ 3650
+	retentionDays = 90
+
+[mining]
+	#Statistical analysis of what players actually dig up.
+	#
+	#This is the only check that does not trust the client at all. The
+	#numbers are produced on the server, from behaviour. It works whether
+	#the cheat is called hack.jar, sodium.jar, or is not a file at all.
+	#
+	#It compares the ore rate of a player against the rate of everybody
+	#else on this server, and additionally requires that most of those
+	#ores were fully enclosed in stone - not visible without x-ray.
+	#Cave explorers have a high ore rate too, but their ores are exposed.
+	#
+	#Reports only. Luck exists, quarry mods exist - a human decides.
+	enabled = true
+	#Which ores count towards the statistic.
+	#Coal and copper are deliberately absent: they are everywhere and
+	#would only dilute the rate.
+	valuableOres = ["minecraft:diamond_ore", "minecraft:deepslate_diamond_ore", "minecraft:emerald_ore", "minecraft:deepslate_emerald_ore", "minecraft:ancient_debris"]
+	#Minimum blocks a player must have mined before the statistic says
+	#anything at all. Below this, chance dominates.
+	# Default: 1500
+	# Range: 100 ~ 10000000
+	minBlocksMined = 1500
+	#Minimum valuable ores before the statistic is used.
+	# Default: 12
+	# Range: 1 ~ 10000
+	minOresFound = 12
+	#How far above the server average a player has to be, in standard
+	#deviations. 6.0 is deliberately high - at that point luck is not a
+	#reasonable explanation any more, and false alarms stay rare.
+	# Default: 6.0
+	# Range: 1.0 ~ 50.0
+	sigmaThreshold = 6.0
+	#Additionally required: this percentage of the valuable ores a player
+	#broke must have been fully enclosed (no air, water or glass on any
+	#side). Without this, every cave explorer would be flagged.
+	# Default: 65
+	# Range: 0 ~ 100
+	minHiddenPercent = 65
+	#How often the statistic is evaluated, in seconds.
+	#The counters themselves are free; only this evaluation costs
+	#anything, and it is a handful of divisions per online player.
+	# Default: 120
+	# Range: 15 ~ 3600
+	checkIntervalSeconds = 120
+
+[network]
+	#Hard cap on how many entries one audit packet may contain.
+	#Without a cap a malicious client can send an oversized packet
+	#repeatedly and fill server RAM and disk.
+	# Default: 2048
+	# Range: 64 ~ 16384
+	maxEntriesPerPayload = 2048
+	#Minimum seconds between two accepted audit packets from one player.
+	#Anything faster is dropped.
+	# Default: 5
+	# Range: 1 ~ 300
+	minSecondsBetweenPayloads = 5
+
+#Discord alerts - a bot with buttons, or a plain webhook.
+#
+#NEVER SET UP A DISCORD BOT BEFORE?
+#This third-party guide walks through it with screenshots:
+#  https://erdbeerbaerlp.de/projects/discord-integration/quick-setup
+#
+#It was written for a different mod, so follow steps 1-3 and stop there:
+#  1. Discord Developer Portal -> New Application -> Bot, copy the token
+#  2. invite the bot to your server (the applications.commands scope is enough)
+#  3. Settings -> Appearance -> Developer Mode, then right-click your alert
+#     channel -> Copy Channel ID
+#
+#Two places where that guide does NOT apply here:
+#
+#  * It tells you to enable all intents. X-SHIELD does not need any of them.
+#    It connects with intents=0 - button presses arrive over the gateway
+#    regardless of intents. Leave the privileged intents switched OFF; the
+#    bot works without them and asks for less.
+#
+#  * Its step 4 names botChannel and adminRoleIDs. Those are that mod's
+#    settings. Here the two values go into botToken and channelId below,
+#    and there is no role setting - who may press the buttons is decided
+#    by who can see the channel.
+#
+#Channel permissions the bot needs: Send Messages and Embed Links. That
+#is all - it never reads chat.
+[discord]
+	#Webhook URL for simple POST alerts (fallback if bot is not configured).
+	#Leave empty to disable.
+	webhookUrl = ""
+	#Username shown as the sender in Discord (webhook mode).
+	botName = "X-SHIELD"
+	#Discord Bot token - enables embeds with buttons, ore tracker, alt alerts.
+	#If set, the bot takes priority over webhookUrl.
+	#
+	#Where to get one, step by step (third-party guide, steps 1-3):
+	#  https://erdbeerbaerlp.de/projects/discord-integration/quick-setup
+	#Ignore its advice to enable all intents - X-SHIELD connects with
+	#intents=0 and does not need them.
+	#
+	#This file is NOT sent to clients (config type COMMON), but treat the
+	#token as a secret anyway and never commit it anywhere public.
+	#If it ever leaks, regenerate it in the Developer Portal - anyone who
+	#has it can act as your bot.
+	botToken = ""
+	#Discord channel ID where the bot posts alerts.
+	#Turn on Developer Mode (Settings -> Appearance), then right-click
+	#the channel -> Copy Channel ID. It is a long number, not the name.
+	channelId = ""
+	#Optional separate channel ID for clean ban logs. Empty = disabled.
+	banLogChannelId = ""
+	#Optional separate channel ID for alt alerts. Empty = same as channelId.
+	#An alt link is a hint, not a finding - a channel of its own keeps the
+	#cheat alerts readable, and you can mute it and look in now and then.
+	#Each group of linked accounts gets ONE message there, which is edited
+	#when one of them joins again (edits do not notify). A new message only
+	#comes for a new group, or when a banned account shows up in a group.
+	altChannelId = ""
+	#Minimum seconds between two Discord alerts for the same player.
+	# Default: 60
+	# Range: 0 ~ 3600
+	cooldownSeconds = 60
+
+[messages]
+	#Shown when a player is kicked. %detected% = the detected mod/pack.
+	#Use \n for a new line.
+	kickMessage = """
+You have been kicked by an administrator.
+
+Detected: %detected%"""
+	#Shown when a player is banned. %detected% = the detected mod/pack.
+	banMessage = """
+You have been banned from this server.
+
+Detected: %detected%
+
+If you were banned falsely, make an appeal on Discord."""
+	#Shown when a client fails to answer the integrity challenge.
+	timeoutKickMessage = """
+Client verification failed.
+
+Your client did not respond to the integrity check in time.
+Make sure Client Audit is installed and up to date, then rejoin."""
+
+[autoshame]
+	#Broadcast a random shame message when someone is flagged.
+	#Toggle at runtime: /clientaudit autoshame on|off
+	enabled = false

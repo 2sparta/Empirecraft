@@ -1,0 +1,751 @@
+#Config layout version, not the mod version. Leave this unchanged.
+#Adding settings does not change the layout version.
+# Default: 1
+# Range: > 1
+configVersion = 1
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[serpentine]
+
+	#Movement and steering settings.
+	[serpentine.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 0.9
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 0.9
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 3.8
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 3.8
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.1
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 1.1
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.7
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 1.7
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.1
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 1.1
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.7
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 1.7
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 12.4
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 12.4
+		#Degrees turned per second while pulled by a horse.
+		# Default: 26.177777778
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 26.177777778
+
+	#Firing, activation and loading timings.
+	[serpentine.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#The minimum preserves the fixed firing or impact event in the animation.
+		# Default: 5.25
+		# Range: 3.0 ~ 3600.0
+		recoverySeconds = 5.25
+
+		#Loading stage durations in seconds. Winding also adjusts the reload animation.
+		[serpentine.operation.loading]
+			#Adding the powder charge, in seconds.
+			# Default: 5.75
+			# Range: 0.05 ~ 3600.0
+			powderSeconds = 5.75
+			#Ramming the powder charge, in seconds.
+			# Default: 4.1
+			# Range: 0.05 ~ 3600.0
+			ramChargeSeconds = 4.1
+			#Inserting ammunition, in seconds.
+			# Default: 4.0
+			# Range: 0.05 ~ 3600.0
+			ammunitionSeconds = 4.0
+			#Ramming the projectile, in seconds.
+			# Default: 3.5
+			# Range: 0.05 ~ 3600.0
+			ramProjectileSeconds = 3.5
+			#Priming the weapon for firing, in seconds.
+			# Default: 1.5
+			# Range: 0.05 ~ 3600.0
+			primingSeconds = 1.5
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[culverin]
+
+	#Movement and steering settings.
+	[culverin.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 1.3
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 1.3
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 4.6
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 4.6
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.8
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 0.8
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.4
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 1.4
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.8
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 0.8
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.4
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 1.4
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 20.0
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 20.0
+		#Degrees turned per second while pulled by a horse.
+		# Default: 35.384615385
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 35.384615385
+
+	#Firing, activation and loading timings.
+	[culverin.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#The minimum preserves the fixed firing or impact event in the animation.
+		# Default: 3.75
+		# Range: 3.0 ~ 3600.0
+		recoverySeconds = 3.75
+
+		#Loading stage durations in seconds. Winding also adjusts the reload animation.
+		[culverin.operation.loading]
+			#Adding the powder charge, in seconds.
+			# Default: 4.5
+			# Range: 0.05 ~ 3600.0
+			powderSeconds = 4.5
+			#Ramming the powder charge, in seconds.
+			# Default: 3.25
+			# Range: 0.05 ~ 3600.0
+			ramChargeSeconds = 3.25
+			#Inserting ammunition, in seconds.
+			# Default: 3.25
+			# Range: 0.05 ~ 3600.0
+			ammunitionSeconds = 3.25
+			#Ramming the projectile, in seconds.
+			# Default: 2.75
+			# Range: 0.05 ~ 3600.0
+			ramProjectileSeconds = 2.75
+			#Priming the weapon for firing, in seconds.
+			# Default: 1.25
+			# Range: 0.05 ~ 3600.0
+			primingSeconds = 1.25
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[mons_meg]
+
+	#Movement and steering settings.
+	[mons_meg.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 0.36
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 0.36
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 2.2
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 2.2
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 2.5
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 2.5
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 3.2
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 3.2
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 2.2
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 2.2
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 2.8
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 2.8
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 2.8
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 2.8
+		#Degrees turned per second while pulled by a horse.
+		# Default: 8.555555556
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 8.555555556
+
+	#Firing, activation and loading timings.
+	[mons_meg.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#Set to 0 to disable recovery.
+		# Default: 30.0
+		# Range: 0.0 ~ 3600.0
+		recoverySeconds = 30.0
+
+		#Loading stage durations in seconds. Winding also adjusts the reload animation.
+		[mons_meg.operation.loading]
+			#Adding the powder charge, in seconds.
+			# Default: 9.5
+			# Range: 0.05 ~ 3600.0
+			powderSeconds = 9.5
+			#Ramming the powder charge, in seconds.
+			# Default: 7.25
+			# Range: 0.05 ~ 3600.0
+			ramChargeSeconds = 7.25
+			#Inserting ammunition, in seconds.
+			# Default: 8.0
+			# Range: 0.05 ~ 3600.0
+			ammunitionSeconds = 8.0
+			#Ramming the projectile, in seconds.
+			# Default: 6.5
+			# Range: 0.05 ~ 3600.0
+			ramProjectileSeconds = 6.5
+			#Priming the weapon for firing, in seconds.
+			# Default: 2.5
+			# Range: 0.05 ~ 3600.0
+			primingSeconds = 2.5
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[tower_crossbow]
+
+	#Movement and steering settings.
+	[tower_crossbow.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 0.0
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 0.0
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 0.0
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 0.0
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 0.05
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 0.05
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 0.05
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 0.05
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 0.0
+		#Degrees turned per second while pulled by a horse.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 0.0
+
+	#Firing, activation and loading timings.
+	[tower_crossbow.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#Set to 0 to disable recovery.
+		# Default: 4.75
+		# Range: 0.0 ~ 3600.0
+		recoverySeconds = 4.75
+
+		#Loading stage durations in seconds. Winding also adjusts the reload animation.
+		[tower_crossbow.operation.loading]
+			#Placing a bolt, in seconds.
+			# Default: 5.75
+			# Range: 0.05 ~ 3600.0
+			boltSeconds = 5.75
+			#Winding to full tension, in seconds.
+			# Default: 5.0
+			# Range: 0.05 ~ 3600.0
+			windingSeconds = 5.0
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[arcballista]
+
+	#Movement and steering settings.
+	[arcballista.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 1.5
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 1.5
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 4.2
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 4.2
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.9
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 0.9
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.5
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 1.5
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.9
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 0.9
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.5
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 1.5
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 23.0
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 23.0
+		#Degrees turned per second while pulled by a horse.
+		# Default: 32.2
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 32.2
+
+	#Firing, activation and loading timings.
+	[arcballista.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#Set to 0 to disable recovery.
+		# Default: 2.4
+		# Range: 0.0 ~ 3600.0
+		recoverySeconds = 2.4
+
+		#Loading stage durations in seconds. Winding also adjusts the reload animation.
+		[arcballista.operation.loading]
+			#Placing a bolt, in seconds.
+			# Default: 3.6
+			# Range: 0.05 ~ 3600.0
+			boltSeconds = 3.6
+			#Winding to full tension, in seconds.
+			# Default: 3.0
+			# Range: 0.05 ~ 3600.0
+			windingSeconds = 3.0
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[onager]
+
+	#Movement and steering settings.
+	[onager.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 1.1
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 1.1
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 3.4
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 3.4
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.3
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 1.3
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.9
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 1.9
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.2
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 1.2
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.8
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 1.8
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 7.2
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 7.2
+		#Degrees turned per second while pulled by a horse.
+		# Default: 11.127272727
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 11.127272727
+
+	#Firing, activation and loading timings.
+	[onager.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#The minimum preserves the fixed firing or impact event in the animation.
+		# Default: 0.5
+		# Range: 0.2 ~ 3600.0
+		recoverySeconds = 0.5
+
+		#Loading stage durations in seconds. Winding also adjusts the reload animation.
+		[onager.operation.loading]
+			#Loading stones, in seconds.
+			# Default: 4.75
+			# Range: 0.05 ~ 3600.0
+			stoneSeconds = 4.75
+			#Loading an incendiary projectile, in seconds.
+			# Default: 5.25
+			# Range: 0.05 ~ 3600.0
+			fireProjectileSeconds = 5.25
+			#Winding to full tension, in seconds.
+			# Default: 8.5
+			# Range: 0.05 ~ 3600.0
+			windingSeconds = 8.5
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[trebuchet]
+
+	#Movement and steering settings.
+	[trebuchet.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 0.0
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 0.0
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 0.0
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 0.0
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 0.05
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 0.05
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 0.05
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 0.05
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 0.0
+		#Degrees turned per second while pulled by a horse.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 0.0
+
+	#Firing, activation and loading timings.
+	[trebuchet.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#The minimum preserves the fixed firing or impact event in the animation.
+		# Default: 3.0
+		# Range: 0.8 ~ 3600.0
+		recoverySeconds = 3.0
+
+		#Loading stage durations in seconds. Winding also adjusts the reload animation.
+		[trebuchet.operation.loading]
+			#Loading stones, in seconds.
+			# Default: 7.5
+			# Range: 0.05 ~ 3600.0
+			stoneSeconds = 7.5
+			#Loading an incendiary projectile, in seconds.
+			# Default: 8.25
+			# Range: 0.05 ~ 3600.0
+			fireProjectileSeconds = 8.25
+			#Winding to full tension, in seconds.
+			# Default: 16.0
+			# Range: 0.05 ~ 3600.0
+			windingSeconds = 16.0
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[battering_ram]
+
+	#Movement and steering settings.
+	[battering_ram.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 0.6
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 0.6
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 1.8
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 1.8
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.8
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 1.8
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 2.5
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 2.5
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.8
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 1.8
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 2.3
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 2.3
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 3.2
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 3.2
+		#Degrees turned per second while pulled by a horse.
+		# Default: 4.8
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 4.8
+
+	#Firing, activation and loading timings.
+	[battering_ram.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#The minimum preserves the fixed firing or impact event in the animation.
+		# Default: 4.0
+		# Range: 4.0 ~ 3600.0
+		recoverySeconds = 4.0
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[mantlet]
+
+	#Movement and steering settings.
+	[mantlet.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 1.7
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 1.7
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 4.2
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 4.2
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.6
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 0.6
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.2
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 1.2
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.8
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 0.8
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.4
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 1.4
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 17.0
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 17.0
+		#Degrees turned per second while pulled by a horse.
+		# Default: 21.0
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 21.0
+
+	#Firing, activation and loading timings.
+	[mantlet.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#Set to 0 to disable recovery.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		recoverySeconds = 0.0
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[siege_tower]
+
+	#Movement and steering settings.
+	[siege_tower.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 0.44
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 0.44
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 2.4
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 2.4
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 3.0
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 3.0
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 4.0
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 4.0
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 2.5
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 2.5
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 3.5
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 3.5
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 2.0
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 2.0
+		#Degrees turned per second while pulled by a horse.
+		# Default: 5.454545455
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 5.454545455
+
+	#Firing, activation and loading timings.
+	[siege_tower.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#Set to 0 to disable recovery.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		recoverySeconds = 0.0
+
+	[siege_tower.crew]
+		#Minimum number of active crew members required to move the tower. The driver counts as crew.
+		# Default: 2
+		# Range: 1 ~ 6
+		minimumCrew = 2
+		#Active crew required to reach the configured player speed. The tower has six pushing positions, including the driver.
+		# Default: 6
+		# Range: 1 ~ 6
+		fullSpeedCrew = 6
+		#Fraction of configured player speed available at the minimum crew size. Speed scales linearly to full speed.
+		# Default: 0.3
+		# Range: 0.0 ~ 1.0
+		minimumCrewSpeedMultiplier = 0.3
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[siege_ladder]
+
+	#Movement and steering settings.
+	[siege_ladder.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 0.0
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 0.0
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 0.0
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 0.0
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 0.05
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 0.05
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 0.05
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 0.05
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 0.05
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 0.0
+		#Degrees turned per second while pulled by a horse.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 0.0
+
+	#Firing, activation and loading timings.
+	[siege_ladder.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#Set to 0 to disable recovery.
+		# Default: 0.0
+		# Range: 0.0 ~ 3600.0
+		recoverySeconds = 0.0
+
+#Machine settings. Speeds: blocks/second; turns: degrees/second; durations: seconds.
+[hwacha]
+
+	#Movement and steering settings.
+	[hwacha.movement]
+		#Maximum speed under direct control, in blocks per second. Example: 1.3 = 1.3 blocks/second.
+		# Default: 1.1
+		# Range: 0.0 ~ 200.0
+		playerSpeed = 1.1
+		#Maximum speed while towed, in blocks per second. Draft-team bonuses still apply.
+		# Default: 3.8
+		# Range: 0.0 ~ 200.0
+		horseSpeed = 3.8
+		#Seconds from rest to maximum direct-control speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.0
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerAccelerationSeconds = 1.0
+		#Seconds from rest to maximum towing speed. 0 = instant; -1 = no acceleration.
+		# Default: 1.6
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseAccelerationSeconds = 1.6
+		#Seconds to stop from maximum direct-control speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.0
+		# Range: -1.0 ~ 8.988465674311579E306
+		playerDecelerationSeconds = 1.0
+		#Seconds to stop from maximum towing speed after releasing movement. 0 = instant; -1 = no braking.
+		# Default: 1.7
+		# Range: -1.0 ~ 8.988465674311579E306
+		horseDecelerationSeconds = 1.7
+		#Maximum reverse speed as a fraction of forward speed.
+		# Default: 0.55
+		# Range: 0.0 ~ 1.0
+		reverseSpeedMultiplier = 0.55
+		#Degrees turned per second while driven by a player.
+		# Default: 13.0
+		# Range: 0.0 ~ 3600.0
+		playerTurnDegreesPerSecond = 13.0
+		#Degrees turned per second while pulled by a horse.
+		# Default: 22.454545455
+		# Range: 0.0 ~ 3600.0
+		horseTurnDegreesPerSecond = 22.454545455
+
+	#Firing, activation and loading timings.
+	[hwacha.operation]
+		#Recovery after firing or activating, in seconds. Loading cannot begin during recovery.
+		#Set to 0 to disable recovery.
+		# Default: 5.0
+		# Range: 0.0 ~ 3600.0
+		recoverySeconds = 5.0
+
+		#Loading stage durations in seconds. Winding also adjusts the reload animation.
+		[hwacha.operation.loading]
+			#Inserting one rocket, in seconds; repeated for each rocket.
+			# Default: 0.5
+			# Range: 0.05 ~ 3600.0
+			rocketSeconds = 0.5
+			#Priming the weapon for firing, in seconds.
+			# Default: 1.2
+			# Range: 0.05 ~ 3600.0
+			primingSeconds = 1.2
