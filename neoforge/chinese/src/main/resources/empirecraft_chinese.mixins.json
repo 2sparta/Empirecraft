@@ -5,10 +5,14 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ArmorProfiles",
+    "BlockEntityRegistration",
+    "BlockRegistration",
     "CombatProfiles",
     "Enchantments",
     "HorseAssembly",
+    "ItemRegistration",
     "JavelinQuality",
+    "NoChineseEffects",
     "WeaponKinds"
   ],
   "injectors": {
