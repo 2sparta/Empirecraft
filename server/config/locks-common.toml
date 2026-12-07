@@ -1,0 +1,354 @@
+#Chance that an eligible generated chest receives a lock. Set to 1.0 for every chest, lower to skip some.
+#Barrels use this too unless [Generation Targets.Barrels] 'Barrel Generation Chance' overrides it.
+#Renamed from 'Generation Chance' in 1.5.0 to reset stale configs where the old key was marked as unused.
+# Default: 1.0
+# Range: 0.0 ~ 1.0
+"Lock Generation Chance" = 1.0
+#Chance that a newly generated lock (chest, barrel or door) attempts enchantment selection. Set to 0 to disable.
+#Which enchantments can appear, and how often each does, is set by [Enchantments.Acquisition] in the server config
+#(source 'generated_locks'); disabled enchantments are never selected.
+# Default: 0.4
+# Range: 0.0 ~ 1.0
+"Generation Enchant Chance" = 0.4
+#Items that can be generated as locks (must be instance of LockItem in code!)
+"Generated Locks" = ["locks:wood_lock", "locks:copper_lock", "locks:iron_lock", "locks:steel_lock", "locks:gold_lock", "locks:diamond_lock", "locks:netherite_lock"]
+#WARNING: THE AMOUNT OF NUMBERS SHOULD BE EQUAL TO THE AMOUNT OF GENERATED LOCK ITEMS!!!
+#The relative probability that the corresponding lock item will be generated on a chest. Higher number = higher chance to generate
+"Generated Lock Chances" = [3, 3, 3, 2, 2, 1, 1]
+#Randomize lock IDs and combinations when loading them from a structure file. Randomization works just like during world generation
+"Randomize Loaded Locks" = false
+
+#Which naturally generated blocks receive locks. These switches control AUTOMATIC generation only: they never
+#affect manual lock placement, locks that already exist, or the '/locks ensure' command.
+#Changes apply to chunks generated from now on and to Respawning Structures respawns. Areas that were already
+#generated are never rescanned or relocked, including when this update is first installed.
+#Blocks in the block tag 'locks:generation_blacklist' are never locked automatically, whatever their category.
+#On a server, the server's copy of this file decides world generation.
+["Generation Targets"]
+	#Dimensions where no lock is generated automatically. Exact dimension ids, e.g. 'minecraft:the_nether'.
+	"Generation Dimension Denylist" = []
+	#Loot tables whose chests and barrels never receive a generated lock, e.g. starter or reward chests.
+	#Exact ids ('minecraft:chests/spawn_bonus_chest'), or a prefix ending in '*' ('mymod:chests/rewards/*', 'mymod:*').
+	#Manual locks on these containers are unaffected.
+	"Container Loot Table Denylist" = []
+	#If not empty, only chests and barrels with these loot tables receive a generated lock. Same formats as the
+	#denylist, which always wins. Empty (the default) allows every loot table. Prefilled containers have no loot table
+	#and are not affected by either list.
+	"Container Loot Table Allowlist" = []
+
+	["Generation Targets".Chests]
+		#Lock eligible naturally generated chests: chests that still have an unresolved loot table, and with
+		#[Generated Containers] 'Include Prefilled Containers' also generated chests that already hold items.
+		"Generate Chest Locks" = true
+		#Also lock eligible generated trapped chests (the vanilla trapped chest, TrappedChestBlock subclasses and the
+		#'forge:chests/trapped' block tag). false leaves trapped chests unlocked while ordinary chests are still locked.
+		"Generate Trapped Chest Locks" = true
+
+	["Generation Targets".Barrels]
+		#Lock eligible naturally generated barrels. This does not lock every barrel: the chance, the loot table
+		#requirement, loot-value thresholds, exclusions and existing locks all still apply, and barrels players place
+		#are never locked automatically.
+		"Generate Barrel Locks" = true
+		#Chance that an eligible barrel receives a lock. -1 uses 'Lock Generation Chance'; otherwise 0.0 to 1.0.
+		# Default: -1.0
+		# Range: -1.0 ~ 1.0
+		"Barrel Generation Chance" = -1.0
+		#Only lock barrels that still have an unresolved loot table, exactly like chests. false also locks other
+		#barrels found during world generation and structure respawns (never player-placed ones); those have no loot
+		#to value, so their tier comes from 'Generated Locks' / 'Generated Lock Chances'.
+		"Barrel Requires Loot Table" = true
+
+	#Door generation is OFF by default. Turning it on locks doors inside generated structures, which can shut
+	#players without lock picks out of village houses and similar buildings and changes how those structures play.
+	#Each door leaf (both halves) gets at most one lock record, so a pair of doors is two separate locks. A locked
+	#door keeps out villagers, redstone and door-breaking zombies; it stays pickable from both sides.
+	["Generation Targets".Doors]
+		#Lock doors in naturally generated structures.
+		"Generate Door Locks" = false
+		#Chance per door leaf, rolled once when the leaf is generated.
+		# Default: 0.1
+		# Range: 0.0 ~ 1.0
+		"Door Generation Chance" = 0.1
+		#Only lock doors inside the pieces of generated structures (villages, igloos, mansions and the like).
+		#false also locks doors placed by other world-generation features.
+		"Door Structure Only" = true
+		#Lock items used for generated door locks. Doors have no loot to value, so they use this separate pool.
+		"Door Generated Locks" = ["locks:wood_lock", "locks:copper_lock", "locks:iron_lock"]
+		#Relative weights for 'Door Generated Locks', in the same order. 0 removes an entry.
+		"Door Generated Lock Weights" = [4, 3, 1]
+		#Structures whose doors may be locked. Empty allows every structure. Exact ids ('minecraft:village_plains'),
+		#prefixes ending in '*' ('minecraft:village_*') or structure tags ('#minecraft:village').
+		"Door Structure Allowlist" = []
+		#Structures whose doors are never locked, in the same formats. Deny entries win over the allowlist.
+		"Door Structure Denylist" = []
+
+#How generated chests and barrels are found and valued, by every automatic pass: the world-generation feature,
+#a one-time check of each newly generated chunk once it is complete (which also catches loot containers that features
+#in neighbouring chunks place after the feature ran, or whose block-entity data was still pending), Respawning Structures
+#respawns, and mods that report placed structures through the Locks Reforged generation API.
+#Category switches, chances and the loot-table lists stay in [Generation Targets].
+#Only newly generated chunks are affected. Chunks that already existed, including every chunk of a world created with
+#an earlier version, are never scanned or relocked automatically, so chests players placed or opened there stay as
+#they are. '/locks generation inspect', 'stats' and 'explain-loot' show what the passes decide and why.
+["Generated Containers"]
+	#Master switch for automatically generated chest and barrel locks. false turns off every pass above.
+	#Manual locks, existing locks, '/locks ensure' and door generation are unaffected.
+	"Enable Generated Container Locks" = true
+	#Also lock generated containers that hold items but have no loot table, for structures that ship filled chests.
+	#Their tier comes from the value of the items they hold. Only trusted in freshly generated chunks, never in respawns or
+	#other existing chunks. Empty containers without a loot table stay unlocked.
+	"Include Prefilled Containers" = true
+	#Let containers from other mods take part: chests that use the vanilla chest properties with a loot-container
+	#block entity, barrels that extend the vanilla barrel or are in #locks:barrel_targets (vanilla blocks listed there are
+	#not affected by this switch), and adapters other mods register. Machines and other inventories are never locked just
+	#because they store items.
+	"Enable Modded Container Adapters" = true
+	#Opt in to locking Lootr containers that generation finds. A lock is shared world state, one lock for every
+	#player, and unlocking never rolls anyone's per-player loot. Lootr converts vanilla loot chests some time after
+	#their chunk loads; a vanilla chest that was locked before it was converted keeps its lock either way, and a locked
+	#double chest gets one lock per chest once Lootr has made its halves independent.
+	"Include Lootr Containers" = false
+	#If not empty, only these container blocks receive generated locks. Exact ids ('minecraft:barrel'), prefixes
+	#ending in '*' ('somemod:*') or block tags ('#forge:chests'). Never affects which blocks players can lock by hand
+	#('Lockable Blocks' and 'Lockable Tags' in the server config), although a generated lock also needs those to allow the block.
+	"Generated Container Block Allowlist" = []
+	#Container blocks that never receive generated locks, in the same formats. Wins over the allowlist.
+	"Generated Container Block Denylist" = []
+	#What a generated container gets when its loot cannot be fully valued, such as a modded loot table with entry types
+	#Locks Reforged cannot price. Fully understood tables always follow 'Loot Value Tiers', including 'no lock below the
+	#lowest threshold'.
+	#  WEIGHTED_RANDOM_LOCK - default. A lock from 'Generated Locks' / 'Generated Lock Chances'.
+	#  SKIP_UNKNOWN         - no lock.
+	#  USE_CONFIGURED_TIER  - the lock item in 'Unknown Loot Default Tier'.
+	#When only part of a table is unpriced, the lock is never weaker than the tier the priced part already reaches, and
+	#SKIP_UNKNOWN still uses that tier. 'Lock Generation Chance' applies first, as for every container.
+	#Allowed Values: WEIGHTED_RANDOM_LOCK, SKIP_UNKNOWN, USE_CONFIGURED_TIER
+	"Unknown Loot Table Policy" = "WEIGHTED_RANDOM_LOCK"
+	#The lock item USE_CONFIGURED_TIER uses. Must be a registered lock item.
+	"Unknown Loot Default Tier" = "locks:iron_lock"
+	#How much the generated-container passes write to the log. OFF writes nothing per chunk or container; the counters
+	#behind '/locks generation stats' are kept either way. SUMMARY logs one line per dimension every five minutes while
+	#generation runs, and at shutdown. DEBUG also logs every container decision and its reason; use it briefly.
+	#Allowed Values: OFF, SUMMARY, DEBUG
+	"Generation Diagnostics" = "OFF"
+
+#Override built-in lock stats without datapacks. Set any value to -1 to use the JSON default.
+#'Pick Wear' is how much durability this lock takes off a lock pick on every wrong pin. It is the
+#main difficulty knob alongside 'Length', since a pick breaks only when its durability runs out.
+["Lock Stats"]
+
+	["Lock Stats"."Wood Lock"]
+		#Number of pins (1-20). JSON default: 5. Set to -1 to use default.
+		# Default: -1
+		# Range: -1 ~ 20
+		Length = -1
+		#Enchantability (1-50). JSON default: 15.
+		# Default: -1
+		# Range: -1 ~ 50
+		"Enchantment Value" = -1
+		#Explosion resistance (0-1000). JSON default: 4.
+		# Default: -1
+		# Range: -1 ~ 1000
+		Resistance = -1
+		#Lock pick durability a wrong pin costs on this lock (1-1000). JSON default: 1.
+		# Default: -1
+		# Range: -1 ~ 1000
+		"Pick Wear" = -1
+
+	["Lock Stats"."Copper Lock"]
+		#Number of pins (1-20). JSON default: 6. Set to -1 to use default.
+		# Default: -1
+		# Range: -1 ~ 20
+		Length = -1
+		#Enchantability (1-50). JSON default: 16.
+		# Default: -1
+		# Range: -1 ~ 50
+		"Enchantment Value" = -1
+		#Explosion resistance (0-1000). JSON default: 8.
+		# Default: -1
+		# Range: -1 ~ 1000
+		Resistance = -1
+		#Lock pick durability a wrong pin costs on this lock (1-1000). JSON default: 2.
+		# Default: -1
+		# Range: -1 ~ 1000
+		"Pick Wear" = -1
+
+	["Lock Stats"."Iron Lock"]
+		#Number of pins (1-20). JSON default: 7. Set to -1 to use default.
+		# Default: -1
+		# Range: -1 ~ 20
+		Length = -1
+		#Enchantability (1-50). JSON default: 14.
+		# Default: -1
+		# Range: -1 ~ 50
+		"Enchantment Value" = -1
+		#Explosion resistance (0-1000). JSON default: 12.
+		# Default: -1
+		# Range: -1 ~ 1000
+		Resistance = -1
+		#Lock pick durability a wrong pin costs on this lock (1-1000). JSON default: 3.
+		# Default: -1
+		# Range: -1 ~ 1000
+		"Pick Wear" = -1
+
+	["Lock Stats"."Steel Lock"]
+		#Number of pins (1-20). JSON default: 9. Set to -1 to use default.
+		# Default: -1
+		# Range: -1 ~ 20
+		Length = -1
+		#Enchantability (1-50). JSON default: 12.
+		# Default: -1
+		# Range: -1 ~ 50
+		"Enchantment Value" = -1
+		#Explosion resistance (0-1000). JSON default: 20.
+		# Default: -1
+		# Range: -1 ~ 1000
+		Resistance = -1
+		#Lock pick durability a wrong pin costs on this lock (1-1000). JSON default: 6.
+		# Default: -1
+		# Range: -1 ~ 1000
+		"Pick Wear" = -1
+
+	["Lock Stats"."Gold Lock"]
+		#Number of pins (1-20). JSON default: 6. Set to -1 to use default.
+		# Default: -1
+		# Range: -1 ~ 20
+		Length = -1
+		#Enchantability (1-50). JSON default: 22.
+		# Default: -1
+		# Range: -1 ~ 50
+		"Enchantment Value" = -1
+		#Explosion resistance (0-1000). JSON default: 6.
+		# Default: -1
+		# Range: -1 ~ 1000
+		Resistance = -1
+		#Lock pick durability a wrong pin costs on this lock (1-1000). JSON default: 2.
+		# Default: -1
+		# Range: -1 ~ 1000
+		"Pick Wear" = -1
+
+	["Lock Stats"."Diamond Lock"]
+		#Number of pins (1-20). JSON default: 11. Set to -1 to use default.
+		# Default: -1
+		# Range: -1 ~ 20
+		Length = -1
+		#Enchantability (1-50). JSON default: 10.
+		# Default: -1
+		# Range: -1 ~ 50
+		"Enchantment Value" = -1
+		#Explosion resistance (0-1000). JSON default: 100.
+		# Default: -1
+		# Range: -1 ~ 1000
+		Resistance = -1
+		#Lock pick durability a wrong pin costs on this lock (1-1000). JSON default: 12.
+		# Default: -1
+		# Range: -1 ~ 1000
+		"Pick Wear" = -1
+
+	["Lock Stats"."Netherite Lock"]
+		#Number of pins (1-20). JSON default: 14. Set to -1 to use default.
+		# Default: -1
+		# Range: -1 ~ 20
+		Length = -1
+		#Enchantability (1-50). JSON default: 8.
+		# Default: -1
+		# Range: -1 ~ 50
+		"Enchantment Value" = -1
+		#Explosion resistance (0-1000). JSON default: 200.
+		# Default: -1
+		# Range: -1 ~ 1000
+		Resistance = -1
+		#Lock pick durability a wrong pin costs on this lock (1-1000). JSON default: 24.
+		# Default: -1
+		# Range: -1 ~ 1000
+		"Pick Wear" = -1
+
+#Override built-in lockpick stats without datapacks. Set any value to -1.0 to use the JSON default.
+#Strength decides which locks a pick may attempt at all (the Complexity gate). Since 1.7.3 it no
+#longer affects how fast a pick wears out - that is the lock's 'Pick Wear' above.
+#Durability cannot be set here: it is fixed when the item is registered, before this file is read.
+#Set it in config/locks/lockpick_types/<pick>.json instead.
+["Lockpick Stats"]
+	#Strength (0.01-10.0). JSON default: 0.2. Set to -1.0 to use default.
+	# Default: -1.0
+	# Range: -1.0 ~ 10.0
+	"Wood Lockpick Strength" = -1.0
+	#Strength (0.01-10.0). JSON default: 0.28.
+	# Default: -1.0
+	# Range: -1.0 ~ 10.0
+	"Copper Lockpick Strength" = -1.0
+	#Strength (0.01-10.0). JSON default: 0.35.
+	# Default: -1.0
+	# Range: -1.0 ~ 10.0
+	"Iron Lockpick Strength" = -1.0
+	#Strength (0.01-10.0). JSON default: 0.7.
+	# Default: -1.0
+	# Range: -1.0 ~ 10.0
+	"Steel Lockpick Strength" = -1.0
+	#Strength (0.01-10.0). JSON default: 0.25.
+	# Default: -1.0
+	# Range: -1.0 ~ 10.0
+	"Gold Lockpick Strength" = -1.0
+	#Strength (0.01-10.0). JSON default: 0.85.
+	# Default: -1.0
+	# Range: -1.0 ~ 10.0
+	"Diamond Lockpick Strength" = -1.0
+	#Strength (0.01-10.0). JSON default: 0.95.
+	# Default: -1.0
+	# Range: -1.0 ~ 10.0
+	"Netherite Lockpick Strength" = -1.0
+
+#When enabled, lock tier is determined by the value of a chest's loot table contents instead of random weighted selection. Chests below the minimum value threshold get no lock at all.
+#Values are estimates of one fill at a luck of 0, read from the loot table files; no loot is ever rolled to price a container.
+#Loot that cannot be fully priced follows [Generated Containers] 'Unknown Loot Table Policy' instead of counting as worthless.
+["Loot-Scaled Locks"]
+	#Enable loot-value-based lock tier selection. When disabled, the random weighted system (Generation Chance + Generated Lock Chances) is used instead
+	"Enable Loot-Scaled Locks" = true
+	#Base value assigned to each item before multipliers
+	# Default: 1.0
+	# Range: 0.01 ~ 1000.0
+	"Default Item Value" = 1.0
+	#Value multiplier added per enchantment level on an item (e.g. 0.25 means Sharpness V adds 1.25x)
+	# Default: 0.25
+	# Range: 0.0 ~ 10.0
+	"Enchantment Value Bonus" = 0.25
+	#Value multiplier for COMMON rarity items
+	# Default: 1.0
+	# Range: 0.01 ~ 100.0
+	"Common Rarity Multiplier" = 1.0
+	#Value multiplier for UNCOMMON rarity items
+	# Default: 1.5
+	# Range: 0.01 ~ 100.0
+	"Uncommon Rarity Multiplier" = 1.5
+	#Value multiplier for RARE rarity items
+	# Default: 2.5
+	# Range: 0.01 ~ 100.0
+	"Rare Rarity Multiplier" = 2.5
+	#Value multiplier for EPIC rarity items
+	# Default: 5.0
+	# Range: 0.01 ~ 100.0
+	"Epic Rarity Multiplier" = 5.0
+	#Minimum loot value thresholds for each lock in the 'Generated Locks' list (same order).
+	#WARNING: THE AMOUNT OF NUMBERS SHOULD BE EQUAL TO THE AMOUNT OF GENERATED LOCK ITEMS!!!
+	#A chest's total loot value is compared against these thresholds and it receives the highest tier it qualifies for.
+	#If the value is below the lowest threshold, NO lock is generated for that chest.
+	#Defaults: wood=3, copper=6, iron=10, steel=16, gold=24, diamond=40, netherite=60.
+	#Example - make diamond (or better) locks exclusive to high-value chests: raise the diamond/netherite
+	#thresholds (e.g. 80 and 140) so only the richest loot tables reach them, and raise the lowest threshold
+	#to skip locks on poor chests. With [10, 20, 35, 50, 65, 80, 140] a chest worth 90 gets diamond and one
+	#worth 150 gets netherite, while a chest worth 8 gets no lock at all.
+	"Loot Value Tiers" = [3.0, 6.0, 10.0, 16.0, 24.0, 40.0, 60.0]
+	#Override the base value for specific items. Format: 'modid:item_name=value'.
+	#Items not listed here use the Default Item Value.
+	#Useful for materials like diamonds or emeralds that have COMMON rarity but are inherently valuable.
+	"Item Value Overrides" = ["minecraft:diamond=5.0", "minecraft:emerald=4.0", "minecraft:netherite_ingot=10.0", "minecraft:netherite_scrap=6.0", "minecraft:enchanted_golden_apple=15.0", "minecraft:totem_of_undying=12.0", "minecraft:elytra=20.0", "minecraft:heart_of_the_sea=8.0", "minecraft:golden_apple=3.0", "minecraft:ender_pearl=2.0", "minecraft:experience_bottle=2.0", "minecraft:saddle=3.0", "minecraft:name_tag=3.0", "minecraft:iron_ingot=2.0", "minecraft:gold_ingot=3.0"]
+	#Set the value of specific loot tables directly, replacing the estimate. Format 'namespace:path=value', exact ids
+	#only, e.g. 'apotheosis:chests/tome_tower=45.0'. A value below the lowest 'Loot Value Tiers' threshold means no lock.
+	#Also applies where another table includes this one through a loot_table entry.
+	"Loot Table Value Overrides" = []
+	#The value of one draw of a loot entry type Locks Reforged cannot price itself. Format 'namespace:type=value',
+	#e.g. 'apotheosis:random_gem=6.0' or 'apotheosis:random_affix_item=8.0'. Priced without a value here: vanilla item,
+	#tag, loot_table, empty, group, sequence and alternatives entries, and Placebo's 'placebo:stack_entry'. Every other
+	#type is unpriced unless listed, and unpriced loot follows 'Unknown Loot Table Policy'. 'Loot Table Value Overrides'
+	#win over this list.
+	"Loot Entry Type Values" = []

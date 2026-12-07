@@ -1,0 +1,6 @@
+# X-SHIELD hash blacklist
+# One SHA-256 per line, optionally followed by ; and a description.
+# A match here is treated as proof and can trigger an automatic kick.
+#
+# Example:
+# 9f2c...ab12 ; Xray Ultimate v5

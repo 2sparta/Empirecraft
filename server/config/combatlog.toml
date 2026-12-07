@@ -1,0 +1,53 @@
+[combat]
+	#How long a player stays tagged in combat, in seconds.
+	duration_seconds = 30
+	#Tag a player when damaged by anything, not just another player.
+	any_damage = false
+	#Tag a player when a mob or other living entity damages them.
+	mob_damage = false
+	#Tag a player when they damage themselves.
+	self_damage = true
+	#Tag a player from fire damage, e.g. Fire Aspect or lava.
+	fire_damage = true
+
+[restrictions]
+	#Stops players starting elytra flight while tagged. Players already in the air are not pulled down.
+	elytra = false
+	#Stops tagged players throwing ender pearls, and a pearl already in flight is removed when it hits instead of teleporting. Pearls are added to blocked items automatically.
+	ender_pearls = false
+	#Items that cannot be used while tagged, as ids like minecraft:firework_rocket. Only right-click actions are affected. Use mod:* for a whole mod, e.g. waystones:*.
+	blocked_items = []
+	#Blocks that cannot be right-clicked while tagged, as ids like minecraft:chest or waystones:waystone. Only right-click interactions are affected. Use mod:* for a whole mod, e.g. waystones:*.
+	blocked_blocks = []
+	#Commands blocked while tagged, without the slash, e.g. home,spawn,rtp. Matches the first word only, so blocking home also blocks home bed.
+	blocked_commands = []
+
+[messages]
+	#The message shown while a player is tagged, {timeLeft} displays how many seconds until combat is over.
+	in_combat = "You are in combat do not leave! {timeLeft} seconds left"
+	#The message shown when a player exits combat.
+	out_of_combat = "You are no longer in combat"
+	#The message shown when a player attempts to use a blocked command.
+	blocked_command = "You are in combat and cannot execute this command"
+	#The message shown when a player attempts to use a blocked block or item.
+	blocked_block = "You are in combat and cannot use this"
+	#The death message when a tagged player disconnects. {player} and {attacker} are filled in, e.g. "{player} was killed by {attacker}". {attacker} is blank when no other player was involved.
+	disconnect_death = "{player} has died of cowardice"
+
+[notice]
+	#Show the combat countdown and the messages for blocked commands, items and blocks. Turning it off leaves players with no feedback.
+	enabled = true
+	#Where the combat notice appears, use "hotbar" or "bossbar".
+	style = "hotbar"
+
+[disconnect]
+	#Whether disconnecting while tagged kills the player.
+	kill = true
+	#Who gets credit for the kill: "last_hit" or "most_damage".
+	attacker_credit = "last_hit"
+
+[hooks]
+	#Command to run when a player is tagged, with {player} and {tagTime} filled in, e.g. "effect give {player} glowing {tagTime}". Runs for both players on every hit, not only when combat starts. Leave blank to disable.
+	on_tag = ""
+	#Command to run when a tagged player disconnects, with {player} and {attacker} filled in, e.g. "say {player} combat logged". Runs in addition to the kill. Leave blank to disable.
+	on_disconnect = ""

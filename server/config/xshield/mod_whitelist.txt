@@ -1,0 +1,4 @@
+# X-SHIELD whitelist - one entry per line.
+# Filled by the in-game [Whitelist] button and by "False Positive" in Discord.
+# Accepted: a mod id (sodium), a file name (fullbright.zip) or a file name
+# without extension (fullbright). Lines starting with # are kept as they are.

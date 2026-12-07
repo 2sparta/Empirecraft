@@ -1,0 +1,182 @@
+#Config layout version, not the mod version. Leave this unchanged.
+#Adding settings does not change the layout version.
+# Default: 1
+# Range: > 1
+configVersion = 1
+
+#Gameplay rules. Machine speeds, loading times and crew settings are in siegeworks-engines.toml.
+#Damage, ammunition, materials and construction requirements use datapack profiles; see the wiki Data Pack Reference.
+[rules]
+
+	#Maximum deployed siege engines owned by one scoreboard team.
+	#Players without a team are counted individually. Set a value to 0 for no limit.
+	[rules.deploymentLimits]
+		# Default: 0
+		# Range: 0 ~ 100000
+		serpentine = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		culverin = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		mons_meg = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		tower_crossbow = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		arcballista = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		onager = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		trebuchet = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		battering_ram = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		mantlet = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		siege_tower = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		siege_ladder = 0
+		# Default: 0
+		# Range: 0 ~ 100000
+		hwacha = 0
+
+	#Who may use, repair, dismantle and capture an owned siege engine.
+	[rules.ownership]
+		#Limit an owned engine to its owner, their scoreboard team and allied factions.
+		#Disabling this lets anyone use any engine.
+		enforceOwnership = true
+		#Let the owner's team and allies dismantle the engine, not only the owner.
+		teammatesMayDismantle = true
+		#Let an enemy take an engine left without its crew by holding its controls unhurt.
+		#Disabling this leaves enemies able only to destroy it.
+		allowCapture = true
+		#Allow capture only while the owner or a member of their team is online.
+		captureRequiresDefenderOnline = true
+		#Capture time grows with the engine's size, measured by the hammer strikes needed to dismantle it.
+		# Default: 0.5
+		# Range: 0.0 ~ 10.0
+		captureSecondsPerDismantleHit = 0.5
+		#Shortest capture time, in seconds.
+		# Default: 8
+		# Range: 1 ~ 600
+		minimumCaptureSeconds = 8
+		#Longest capture time, in seconds.
+		# Default: 45
+		# Range: 1 ~ 600
+		maximumCaptureSeconds = 45
+		#Release an engine to whoever uses it next once neither its owner nor anyone on their team
+		#has been online for this many days. Set to 0 to keep ownership forever.
+		# Default: 14
+		# Range: 0 ~ 3650
+		abandonAfterDays = 14
+
+	#What siege weapons may do to the world.
+	[rules.terrain]
+		#Where projectiles and rams break blocks.
+		#EVERYWHERE: anywhere.
+		#RESPECT_PROTECTION: only where the player behind the engine could break the block by hand,
+		#as claim mods and spawn protection decide. An offline owner is judged by their own profile.
+		#NEVER: siege weapons harm creatures and engines but leave blocks whole.
+		#Allowed Values: EVERYWHERE, RESPECT_PROTECTION, NEVER
+		blockDamage = "EVERYWHERE"
+		#Energy in joules to fracture one cubic metre of solid stone.
+		#50000 is a gameplay value: thick walls should take minutes of repeated artillery fire, not days.
+		#Higher values make blocks harder to destroy; lower values make them easier.
+		#Other materials scale from stone. A datapack's fractureEnergy overrides this value for its blocks.
+		#This changes craters and accumulated cracks, not flight, penetration resistance or entity damage.
+		# Default: 50000.0
+		# Range: 1.0 ~ 1.0E9
+		stoneFractureEnergy = 50000.0
+
+	#Incendiary pots, which burst only once lit. Their ingredients and burst values are datapack
+	#profiles: data/<namespace>/definitions/pot_fillings/incendiary.json.
+	[rules.incendiary]
+		#How long a lit pot's fuse burns, in ticks, before it bursts wherever it is:
+		#where it was placed, loaded in a stone thrower, or in flight.
+		# Default: 200
+		# Range: 20 ~ 1200
+		fuseTicks = 200
+
+	#Wood left under the open sky weathers once, losing a share of the engine's health.
+	#A repair of at least that share makes it fresh again; wax keeps it from weathering at all.
+	[rules.weathering]
+		#Whether engines weather.
+		enabled = true
+		#In-game days under the open sky before an engine weathers. Time under a roof does not count.
+		# Default: 20.0
+		# Range: 0.05 ~ 3650.0
+		daysUnderOpenSky = 20.0
+		#How much faster an engine weathers while it rains on it.
+		# Default: 2.0
+		# Range: 1.0 ~ 100.0
+		rainMultiplier = 2.0
+		#Share of its maximum health an engine loses when it weathers, never dropping below 1.
+		#A repair restoring at least this share makes it fresh again.
+		# Default: 0.35
+		# Range: 0.0 ~ 1.0
+		healthLoss = 0.35
+
+	#Pushing a siege ladder off a wall by bracing a pole from an elevated footing, holding use.
+	[rules.ladderPushing]
+		#Seconds of bracing at the tip that push an empty, upright ladder away.
+		#A lower contact takes proportionally longer because it provides less leverage.
+		# Default: 1.5
+		# Range: 0.0 ~ 60.0
+		baseSeconds = 1.5
+		#Share of that time each climber on the ladder adds: 0.5 makes three climbers take 2.5 times as long.
+		# Default: 0.5
+		# Range: 0.0 ~ 10.0
+		perClimber = 0.5
+		#Share of that time 45 degrees of lean from upright adds: a shallow ladder is heavier to lift off.
+		# Default: 1.0
+		# Range: 0.0 ~ 10.0
+		per45Degrees = 1.0
+		#Weapons whose reach is at least this much longer than a bare hand push ladders too, such as
+		#pikes and halberds of other mods. Items in #siegeworks:ladder_pushers always do. Set to 0 to allow
+		#only the tag.
+		# Default: 1.0
+		# Range: 0.0 ~ 16.0
+		minReachBonus = 1.0
+		#Blocks the ladder's top is eased away from the wall while bracing goes on, before the last push
+		#sends it over. Let go early, and it falls back.
+		# Default: 1.0
+		# Range: 0.0 ~ 8.0
+		liftBlocks = 1.0
+
+[movement]
+	#Collide a moving engine with the world using its model geometry instead of its bounding box alone.
+	#An engine's box is smaller than its frame, so parts such as the arcballista's rear beam otherwise pass through terrain.
+	#Disabling this restores bounding-box movement and its own step height.
+	geometryTerrainCollision = true
+
+#Performance-related settings that do not alter combat calculations.
+[performance]
+
+	#Physical block debris created by impacts and explosions.
+	[performance.blockDebris]
+		#Create flying block entities when impacts or explosions destroy blocks.
+		#Disabling this does not change projectile trajectories, penetration, damage, or block destruction.
+		enableFlyingBlockDebris = true
+		#Maximum flying block entities created in one world tick.
+		#This limit is shared by simultaneous impacts and explosions. Set to 0 to disable debris.
+		# Default: 32
+		# Range: 0 ~ 512
+		maxFlyingBlockDebrisPerTick = 32
+
+#Settings for optional mod integrations.
+[integrations]
+
+	#Villager Recruits integration settings.
+	[integrations.recruits]
+		#Maximum radius, in blocks, of an artillery fire zone selected on the Recruits map.
+		# Default: 64
+		# Range: 1 ~ 256
+		maxFireZoneRadius = 64

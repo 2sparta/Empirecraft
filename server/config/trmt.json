@@ -1,0 +1,136 @@
+{
+  "erosion": {
+    "grassEnabled": true,
+    "dirtEnabled": true,
+    "sandEnabled": true,
+    "leavesEnabled": true,
+    "vegetationEnabled": true,
+    "snowEnabled": true
+  },
+  "deErosion": {
+    "grassEnabled": true,
+    "dirtEnabled": true,
+    "sandEnabled": true
+  },
+  "erosionMultipliers": {
+    "player": 0.5,
+    "mounted": 2.0,
+    "leash": 1.5,
+    "freeRoaming": 1.0
+  },
+  "pathSpeedBuff": {
+    "enabled": true,
+    "tier1Percent": 8.0,
+    "tier2Percent": 16.0,
+    "tier3Percent": 25.0,
+    "tier2MinDepth": 1.75,
+    "tier3MinDepth": 2.5,
+    "pathBlocks": {
+      "erodedGrass": true,
+      "erodedDirt": true,
+      "erodedCoarseDirt": true,
+      "erodedSand": true
+    }
+  },
+  "erosionThresholds": {
+    "grass": {
+      "min": 2.0,
+      "max": 4.0
+    },
+    "dirt": {
+      "min": 8.0,
+      "max": 12.0
+    },
+    "coarseDirt": {
+      "min": 12.0,
+      "max": 20.0
+    },
+    "sand": {
+      "min": 1.5,
+      "max": 3.0
+    },
+    "leaves": {
+      "dropChance": 0.1,
+      "min": 2.0,
+      "max": 3.0
+    },
+    "vegetation": {
+      "dropChance": 0.2,
+      "min": 2.0,
+      "max": 3.0
+    },
+    "snow": {
+      "dropChance": 0.0,
+      "min": 0.4,
+      "max": 0.9
+    },
+    "snowBlock": {
+      "min": 0.5,
+      "max": 1.0
+    }
+  },
+  "erodableVegetation": [
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:dandelion",
+    "minecraft:poppy",
+    "minecraft:blue_orchid",
+    "minecraft:allium",
+    "minecraft:azure_bluet",
+    "minecraft:red_tulip",
+    "minecraft:orange_tulip",
+    "minecraft:white_tulip",
+    "minecraft:pink_tulip",
+    "minecraft:oxeye_daisy",
+    "minecraft:cornflower",
+    "minecraft:lily_of_the_valley",
+    "minecraft:sunflower",
+    "minecraft:lilac",
+    "minecraft:rose_bush",
+    "minecraft:peony"
+  ],
+  "revertAlwaysBlocks": [],
+  "revertNeverBlocks": [],
+  "erosionMobWhitelist": [],
+  "deErosionTimeoutDays": {
+    "grass": {
+      "stage1": 5.0,
+      "stage2": 5.0,
+      "stage3": 5.0,
+      "stage4": 5.0,
+      "stage5": 5.0
+    },
+    "dirt": {
+      "erodedDirt": 8.0,
+      "erodedCoarseDirt": 13.0
+    },
+    "sand": {
+      "stage1": 3.0,
+      "stage2": 5.0,
+      "stage3": 8.0,
+      "stage4": 13.0,
+      "stage5": 13.0
+    }
+  },
+  "permanentStages": {
+    "grass": {
+      "stage1": false,
+      "stage2": false,
+      "stage3": false,
+      "stage4": false,
+      "stage5": false
+    },
+    "dirt": {
+      "erodedDirt": false,
+      "erodedCoarseDirt": false
+    },
+    "sand": {
+      "stage1": false,
+      "stage2": false,
+      "stage3": false,
+      "stage4": false,
+      "stage5": false
+    }
+  },
+  "entryExpiryDays": 5.0
+}

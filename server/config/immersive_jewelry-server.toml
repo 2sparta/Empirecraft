@@ -1,0 +1,124 @@
+#Hands-on work at the Lapidary Wheel and Jeweler's Bench: difficulty, assistance and input validation.
+#There are no time limits: work keeps until it is finished.
+[minigames]
+	#Gem cutting difficulty. Above 1 narrows the depth windows and the allowance for the stone's turn on its dop; below 1 relaxes them.
+	# Default: 1.0
+	# Range: 0.25 ~ 4.0
+	gemCuttingDifficultyMultiplier = 1.0
+	#Stone setting difficulty. Above 1 narrows the secure band of every prong and bezel.
+	# Default: 1.0
+	# Range: 0.25 ~ 4.0
+	stoneSettingDifficultyMultiplier = 1.0
+	#Honour the client accessibility options: wider work windows (larger targets) and a gentler work rate.
+	allowAccessibilityAssist = true
+	#Floor on the difficulty relief other mods may grant a player at the wheel and bench
+	#(IJewelryAssistSource). 1 refuses all assistance; 0.5 allows the difficulty to be halved.
+	# Default: 0.5
+	# Range: 0.25 ~ 1.0
+	minAssistDifficulty = 0.5
+	#Slack added to the backlog of work steps a player's input may catch up on after a network hitch.
+	#Input never runs faster than the clock (50 steps a second); older input is dropped, not fast-forwarded.
+	# Default: 120
+	# Range: 0 ~ 2000
+	timingToleranceMs = 120
+	#Upper bound of a player's latency allowance: extra input backlog, and extra time (past 400 ms)
+	#a tool may stay pressed without input before the server lifts it.
+	# Default: 400
+	# Range: 0 ~ 5000
+	maxLatencyCompensationMs = 400
+	#Maximum distance in blocks between a player and the station they are working at.
+	# Default: 6.0
+	# Range: 2.0 ~ 32.0
+	maxStationDistance = 6.0
+
+#Quality and failure
+[quality]
+	#A ruined cut with several chips can shatter the stone into gem dust. Off: the stone always survives.
+	catastrophicGemFailure = false
+	#Scales the size a stone loses to chips and overcut facets.
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	gemFailureSeverity = 1.0
+	#Lower bounds of Chipped, Acceptable, Fine, Excellent and Flawless cut quality (below the first is Ruined).
+	cutGradeThresholds = [0.2, 0.4, 0.6, 0.78, 0.92]
+	#Workmanship = smithing x weight + cut x weight + setting x weight (weights are normalised).
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	workmanshipWeightSmithing = 0.35
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	workmanshipWeightCut = 0.35
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	workmanshipWeightSetting = 0.3
+
+#Jewelry effects
+[effects]
+	#Scales the strength of every jewelry effect.
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	jewelryPowerMultiplier = 1.0
+	#How many worn rings are active at once (extra pieces are inert). Curios slot counts are datapack data.
+	# Default: 2
+	# Range: 0 ~ 16
+	maxRingSlots = 2
+	# Default: 1
+	# Range: 0 ~ 16
+	maxAmuletSlots = 1
+	# Default: 1
+	# Range: 0 ~ 16
+	maxBraceletSlots = 1
+	# Default: 1
+	# Range: 0 ~ 16
+	maxCircletSlots = 1
+
+#Wear. Jewelry has Integrity instead of durability; routine combat never wears it.
+[wear]
+	#Severe hits wear the Integrity of worn jewelry.
+	enableJewelryWear = true
+	#Severe hits on a very worn piece can scratch or chip its stones.
+	enableGemDamage = true
+	#A hit is severe when it deals at least this share of the wearer's maximum health.
+	# Default: 0.35
+	# Range: 0.05 ~ 1.0
+	severeHitFraction = 0.35
+	#Integrity lost by each worn piece per severe hit (before metal and finish).
+	# Default: 0.02
+	# Range: 0.0 ~ 1.0
+	wearPerSevereHit = 0.02
+	#Integrity a frame loses every time its stones are removed.
+	# Default: 0.08
+	# Range: 0.0 ~ 1.0
+	reworkIntegrityCost = 0.08
+	#Integrity restored by one frame repair at the Jeweler's Bench.
+	# Default: 0.3
+	# Range: 0.01 ~ 1.0
+	repairAmount = 0.3
+
+[display]
+	#Allow the exact percentages in advanced (Shift) tooltips.
+	showNumericQuality = true
+
+#Villages, loot and progression
+[progression]
+	#Advanced designs must be learned from a Design Sketch. Off: every design is known.
+	requireDesignSketches = true
+	#Jewelers offer trades. Existing offers are not changed.
+	enableVillagerJeweler = true
+	#Upper bound of the workmanship of jewelry a villager sells, so player masterwork stays unmatched.
+	# Default: 0.78
+	# Range: 0.0 ~ 1.0
+	villagerMaxWorkmanship = 0.78
+	#Rough gems and Design Sketches appear in treasure chests.
+	enableGemLoot = true
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	gemLootChanceMultiplier = 1.0
+	#Experience for a cut gem at Fine quality (more for better cuts, 0 = none).
+	# Default: 3
+	# Range: 0 ~ 100
+	cuttingExperience = 3
+	#Experience for a finished piece at Fine workmanship (more for better work, 0 = none).
+	# Default: 5
+	# Range: 0 ~ 100
+	settingExperience = 5

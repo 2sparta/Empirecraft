@@ -1,7 +1,4 @@
-# TFC: Real World — шаблон мирового конфига Empirecraft.
-# При старте сервера мод копирует этот файл в <world>/serverconfig/tfc_real_world/server.toml.
-# Мир генерируется из реальных карт профиля default:full_equal_earth (весь земной шар),
-# поэтому континенты, горы, реки, озёра, вулканы и климат берутся из карт, а не из шумов.
+#TFC: Real World Configuration
 [map_settings]
 	#
 	#Map profile ID. Profiles are loaded from config/tfc_real_world/profiles/
@@ -85,12 +82,12 @@
 
 [generation_modes]
 	#
-	#Horizontal map radius in blocks. 2*61844 = 123688 blocks for 360° of longitude = 1 блок : 324 м (масштаб 1:324)
+	#Horizontal map radius in blocks
 	# Default: 40000
 	# Range: 256 ~ 100000
 	horizontal_scale = 61844
 	#
-	#Vertical map radius in blocks. Half of the horizontal one keeps the profile's native 2:1 map aspect
+	#Vertical map radius in blocks
 	# Default: 20000
 	# Range: 256 ~ 100000
 	vertical_scale = 30922

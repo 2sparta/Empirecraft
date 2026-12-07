@@ -1,0 +1,388 @@
+#Maximum amount of blocks that can be locked at once
+# Default: 6
+# Range: > 1
+"Max Lockable Volume" = 6
+#Blocks that can be locked. Each entry is the mod domain followed by the block's registry name. Can include regular expressions
+"Lockable Blocks" = [".*chest", ".*barrel", ".*hopper", ".*door", ".*trapdoor", ".*fence_gate", ".*shulker_box"]
+#Block tags whose members can be locked. Each entry is a tag resource location (e.g. 'locks:lockable'). The 'locks:lockable' tag is always included
+"Lockable Tags" = ["locks:lockable"]
+#Open locks can be removed with an empty hand while sneaking. A lock fixed in place by an administrator
+#('/locks ensure <pos> <lock_item> removable false') is never removable this way, whatever this is set to.
+"Allow Removing Locks" = true
+#Locked blocks cannot be destroyed in survival mode
+"Protect Lockables" = true
+#Lock blocks with just one click! It's magic! (Will probably fail spectacularly with custom doors, custom double chests, etc)
+"Easy Lock" = true
+#Controls whether Locks provides (and generates) its own native steel material.
+#Locks ships steel_ingot, steel_nugget, steel_ore and deepslate_steel_ore so its steel locks are
+#always craftable, and merges them into the standard common steel tags (c:ingots/steel,
+#c:nuggets/steel, c:ores/steel). The native blocks/items are ALWAYS registered so old worlds
+#and existing stacks stay valid — this setting only controls acquisition (recipes, ore generation,
+#creative-tab presentation).
+#  AUTO          - default. For each form (ingot/nugget/ore), provide Locks' native version only when
+#                  no OTHER mod already supplies it via the common steel tags (Locks' own entries are
+#                  ignored when detecting external steel). Native ore only generates when no foreign
+#                  steel ore exists and the native ingot is active.
+#  FORCE_NATIVE  - always enable Locks' native steel recipes and ore generation, even alongside an
+#                  external steel economy.
+#  EXTERNAL_ONLY - never enable native steel acquisition or generation, even if the steel tags are
+#                  empty (a warning is logged for any missing form).
+#Changing this may require a datapack reload (/reload) for recipes and a world reload for ore generation.
+#Allowed Values: AUTO, FORCE_NATIVE, EXTERNAL_ONLY
+"Steel Material Mode" = "AUTO"
+#When enabled, netherite lock picks never lose durability or break during lock picking
+"Netherite Lockpick Unbreakable" = false
+#Allow players to pick locked blocks with an empty main hand.
+#Itemless attempts use the normal pin minigame but never consume an item,
+#bypass lock-pick strength/Complexity requirements, and reset progress on a wrong pin.
+#This does not remove lock-pick items, recipes, loot, trades, or enchantments.
+"Allow Itemless Lock Picking" = false
+#Loot tables matching these patterns will receive lock pick / key loot injection.
+#Each entry is 'namespace:path_prefix' (e.g. 'minecraft:chests/' matches all vanilla chest loot tables).
+#Add entries for modded namespaces to inject lock picks into modded dungeon chests.
+"Loot Table Injection Patterns" = ["minecraft:chests/"]
+
+[Display]
+	#Hide the lock ID line from tooltips (both inventory and HUD)
+	"Hide Lock ID" = false
+	#Hide enchantment lines from the HUD floating tooltip (inventory tooltips are unaffected)
+	"Hide HUD Enchantments" = false
+	#Hide the floating HUD tooltip entirely when looking at a lock in the world (hides item name, enchantments, and all other info)
+	"Hide HUD Tooltip" = false
+
+#Enable or disable lock enchantments. An enchantment is effectively enabled only when 'Enable Locks Enchantments'
+#AND its own 'Enable ...' switch are both true. A disabled enchantment enters no random acquisition pool, has no
+#effect on existing locks, lock picks or books (including ones created by commands or other mods), and cannot be
+#newly added or raised at an anvil. Its registry entry and every item's NBT are kept, so re-enabling it restores the
+#saved enchantment; repairing or renaming an item that carries it still works.
+#Changes apply when the config reloads; any open lock-picking screen is closed so it cannot run on the old rules.
+[Enchantments]
+	#Master switch for all twelve Locks Reforged enchantments. false disables every one of them as described above.
+	"Enable Locks Enchantments" = true
+	#Damages the player when a lock pick breaks
+	"Enable Shocking" = true
+	#Makes locks harder to pick by wearing lock picks down faster
+	"Enable Sturdy" = true
+	#Restricts which lock picks can open the lock
+	"Enable Complexity" = true
+	#Suppresses the rattle sound when accessing a locked block without a key
+	"Enable Silent" = true
+	#Chance to instantly unlock without the lock picking minigame
+	"Enable Auto Pick" = true
+	#Increases explosion resistance of locked blocks
+	"Enable Reinforced" = true
+	#Remembers who placed the lock; that player can open it without a key
+	"Enable Awareness" = true
+	#Finesse: reduces the durability a wrong pin costs the lock pick.
+	"Enable Finesse" = true
+	#Attunement: increases effective lock pick strength against complex locks.
+	"Enable Attunement" = true
+	#Grounded: reduces damage taken from Shocking locks while holding the pick.
+	"Enable Grounded" = true
+	#Quiet Hand: reduces the sound of failed pin attempts.
+	"Enable Quiet Hand" = true
+	#Last Catch: occasionally spares a lock pick the durability cost of a wrong pin.
+	"Enable Last Catch" = true
+
+	#Tuning for the lock picking durability model and the enchantments that bend it.
+	#A wrong pin costs the held pick a fixed amount of durability decided by the LOCK being picked
+	#(its 'Pick Wear' in the common config, or 'pick_wear' in its JSON definition). The pick breaks
+	#only when its own durability pool runs out - there is no random break chance.
+	#Setting an enchantment's Enable toggle above to false disables it entirely regardless of these.
+	[Enchantments."Lock Pick"]
+		#Fraction of the durability cost removed per Finesse level. Default 0.15 = -15%/level.
+		#A wrong pin always costs at least 1 durability, so Finesse can never make picking free.
+		# Default: 0.15
+		# Range: 0.0 ~ 1.0
+		"Finesse Wear Reduction Per Level" = 0.15
+		#Effective pick-strength bonus per Attunement level, applied only when checking whether a pick can open a Complex lock. Default 0.10/level.
+		# Default: 0.1
+		# Range: 0.0 ~ 5.0
+		"Attunement Strength Per Level" = 0.1
+		#Extra durability cost per Sturdy level on the lock being picked. Default 0.5 = +50%/level.
+		# Default: 0.5
+		# Range: 0.0 ~ 10.0
+		"Sturdy Wear Per Level" = 0.5
+		#Durability cost multiplier when the guessed pin is off by exactly one, never rounding below 1.
+		#Default 0.33 = a near miss costs about a third of a far miss.
+		# Default: 0.33
+		# Range: 0.0 ~ 1.0
+		"Near Miss Wear Multiplier" = 0.33
+		#Fraction of Shocking damage removed per Grounded level while holding the pick. Default 0.20 = -20%/level (level 3 = -60%).
+		# Default: 0.2
+		# Range: 0.0 ~ 1.0
+		"Grounded Reduction Per Level" = 0.2
+		#Chance for Last Catch to cancel the durability cost of a wrong pin entirely. Default 0.20 = 20%.
+		# Default: 0.2
+		# Range: 0.0 ~ 1.0
+		"Last Catch Save Chance" = 0.2
+		#Volume of the wrong-pin sound while holding a Quiet Hand pick (normal is 1.0). Default 0.25.
+		# Default: 0.25
+		# Range: 0.0 ~ 1.0
+		"Quiet Hand Volume" = 0.25
+
+	#Tuning for the Shocking enchantment and the theft punishments it enables.
+	#By default, Shocking deals 1.5 damage per enchantment level when a lock pick breaks.
+	#Final damage = Damage Base + level * Damage Per Level, clamped to Max Damage.
+	[Enchantments.Shocking]
+		#Flat shock damage dealt regardless of enchantment level (2.0 = 1 heart).
+		# Default: 0.0
+		# Range: 0.0 ~ 1024.0
+		"Shocking Damage Base" = 0.0
+		#Shock damage added per level of the Shocking enchantment. Default 1.5 reproduces the original behavior (level * 1.5).
+		# Default: 1.5
+		# Range: 0.0 ~ 1024.0
+		"Shocking Damage Per Level" = 1.5
+		#Upper clamp on shock damage after Base + level * Per Level. The default is effectively uncapped.
+		# Default: 1024.0
+		# Range: 0.0 ~ 1024.0
+		"Shocking Max Damage" = 1024.0
+		#If true, only locks that actually carry the Shocking enchantment can shock players.
+		#If false, every lock shocks (treated as level 1 when unenchanted) — useful for punishing all theft attempts.
+		"Shocking Requires Enchantment" = true
+		#Minimum ticks between shocks dealt to the same player (20 ticks = 1 second). 0 = no cooldown (original behavior).
+		#Raise this (e.g. to 20) when enabling the interaction or wrong-pin triggers below to avoid shock spam.
+		# Default: 0
+		# Range: 0 ~ 72000
+		"Shocking Cooldown Ticks" = 0
+		#Shock the player when their lock pick breaks while picking. This is the original Shocking behavior.
+		#Since 1.7.3 a pick only breaks when its durability runs out, so this fires far less often than it
+		#used to. Enable the wrong-pin trigger below to punish every failed attempt instead.
+		"Shocking Triggers On Pick Break" = true
+		#Shock the player each time they set a wrong pin while picking, even if the pick does not break.
+		"Shocking Triggers On Wrong Pin" = false
+		#Shock the player when they interact with a locked block without the correct key, lock pick or key ring (the 'rattle').
+		"Shocking Triggers On Unauthorized Interaction" = false
+		#Shock the player when they attempt to break a protected locked block. Requires 'Protect Lockables' to be enabled.
+		"Shocking Triggers On Block Break Attempt" = false
+
+	#How OFTEN enabled Locks Reforged enchantments appear through random acquisition. These settings never change
+	#effect strength (that is [Enchantments.Lock Pick] and [Enchantments.Shocking]) and never disable an effect.
+	#  effective weight = source baseline weight x source 'Appearance Multiplier' x the enchantment's entry in
+	#                     [Enchantments.Acquisition."Acquisition Weight Multipliers"]
+	#Multipliers are weights, not percentages: a candidate's chance is its weight divided by the total weight of every
+	#candidate in that pool. With weights 1 and 3 the two are picked about 25% and 75% of the time, and multiplying
+	#every candidate by the same factor changes nothing. 0 excludes the enchantment (or the whole source) from random
+	#acquisition while its effect keeps working on items that already carry it.
+	#Weighted sources (enchanting_table, enchant_with_levels loot, wandering_trader_locks, generated_locks) start from
+	#each enchantment's rarity weight; uniform sources (villager_books, enchant_randomly loot) start from an equal
+	#weight for every candidate. Vanilla and other mods' enchantments keep their odds relative to each other.
+	#At the defaults every source behaves exactly as before. Settings apply to future rolls only: explored loot, placed
+	#locks and saved villager trades are never rerolled. Valid multipliers are finite values from 0.0 to 100.0.
+	[Enchantments.Acquisition]
+
+		#Enchanting table offers for locks, lock picks and books.
+		[Enchantments.Acquisition.enchanting_table]
+			#false removes every Locks Reforged enchantment from this source's random pool. Effects are unaffected.
+			Enabled = true
+			#Multiplies the weight of every Locks Reforged enchantment in this source relative to the other candidates.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			"Appearance Multiplier" = 1.0
+
+		#Loot-table functions enchant_with_levels and enchant_randomly, including random enchanted books
+		#(dungeon books, fishing and similar). A fixed enchant_randomly list in a datapack is reweighted too, and a disabled
+		#enchantment is removed from it; items with set NBT or set_enchantments are administrator-authored and untouched.
+		[Enchantments.Acquisition.random_loot]
+			#false removes every Locks Reforged enchantment from this source's random pool. Effects are unaffected.
+			Enabled = true
+			#Multiplies the weight of every Locks Reforged enchantment in this source relative to the other candidates.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			"Appearance Multiplier" = 1.0
+
+		#Newly generated librarian enchanted-book offers. Existing offers are never changed. If no candidate
+		#remains the librarian simply offers no book trade in that slot.
+		[Enchantments.Acquisition.villager_books]
+			#false removes every Locks Reforged enchantment from this source's random pool. Effects are unaffected.
+			Enabled = true
+			#Multiplies the weight of every Locks Reforged enchantment in this source relative to the other candidates.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			"Appearance Multiplier" = 1.0
+
+		#Enchantments on newly generated wandering-trader lock offers. Whether locks are sold at all is
+		#[Trades."Wandering Trader"] 'Enable Wandering Trader Lock Trades', not this switch.
+		[Enchantments.Acquisition.wandering_trader_locks]
+			#false removes every Locks Reforged enchantment from this source's random pool. Effects are unaffected.
+			Enabled = true
+			#Multiplies the weight of every Locks Reforged enchantment in this source relative to the other candidates.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			"Appearance Multiplier" = 1.0
+			#Chance that a newly created wandering-trader lock offer tries to enchant its lock. 1.0 keeps the previous
+			#always-enchanted offers. A lock that ends up without enchantments is sold at its plain base price, without
+			#the enchantment surcharge.
+			# Default: 1.0
+			# Range: 0.0 ~ 1.0
+			"Lock Enchant Chance" = 1.0
+
+		#Enchantments on locks placed by world generation (chests, barrels and doors). How often a
+		#generated lock attempts enchantment at all is 'Generation Enchant Chance' in locks-common.toml.
+		[Enchantments.Acquisition.generated_locks]
+			#false removes every Locks Reforged enchantment from this source's random pool. Effects are unaffected.
+			Enabled = true
+			#Multiplies the weight of every Locks Reforged enchantment in this source relative to the other candidates.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			"Appearance Multiplier" = 1.0
+
+		#Per-enchantment acquisition weight inside every eligible random pool. 0 means never randomly acquired;
+		#the effect still works on items that already have it. Disable an enchantment entirely with its 'Enable' switch.
+		[Enchantments.Acquisition."Acquisition Weight Multipliers"]
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Shocking = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Sturdy = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Complexity = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Silent = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			"Auto Pick" = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Reinforced = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Awareness = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Finesse = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Attunement = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			Grounded = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			"Quiet Hand" = 1.0
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			"Last Catch" = 1.0
+
+#Configure which lock-related items villagers and wandering traders sell.
+#Existing default trades are unchanged. Lock picks can be disabled independently of locks and mechanisms,
+#so you can remove easy lock picks while still letting players buy locks for early-game chest protection.
+[Trades]
+
+	[Trades.Villager]
+		#Master switch for all lock-related trades offered by the lock villager profession.
+		"Enable Villager Trades" = true
+		#Allow the lock villager to sell lock picks. Set this to false to remove lock pick sales (they can be considered overpowered) while keeping lock and mechanism sales.
+		"Enable Villager Lockpick Trades" = true
+		#Allow the lock villager to sell finished locks (wood/copper/iron at trade levels 1-3).
+		#Disabled by default — enable it to make early-game chest protection purchasable from villagers.
+		"Enable Villager Lock Trades" = false
+		#Allow the lock villager to sell lock mechanisms (crafting components).
+		"Enable Villager Lock Mechanism Trades" = true
+		#Which villager profession offers lock trades. Format 'namespace:profession' (e.g. 'minecraft:toolsmith', 'minecraft:librarian').
+		"Villager Profession" = "minecraft:toolsmith"
+
+	[Trades."Wandering Trader"]
+		#Master switch for all lock-related trades offered by the wandering trader.
+		"Enable Wandering Trader Trades" = true
+		#Allow the wandering trader to sell lock picks (gold and steel).
+		"Enable Wandering Trader Lockpick Trades" = true
+		#Allow the wandering trader to sell finished, enchanted locks (steel/diamond/netherite).
+		"Enable Wandering Trader Lock Trades" = true
+		#Allow the wandering trader to sell lock mechanisms (steel).
+		"Enable Wandering Trader Lock Mechanism Trades" = true
+
+#Limits for the /locks administrative commands (permission level 2: operators, the console, command blocks
+#and datapack functions). Commands only act on chunks that are already loaded, and they check every limit and
+#every chunk before changing anything, so a refused command leaves every lock exactly as it was.
+[Commands]
+	#Largest region, in blocks, that '/locks area ...' may select (endpoints inclusive). Hard maximum 16777216.
+	# Default: 1048576
+	# Range: 1 ~ 16777216
+	"Max Region Volume" = 1048576
+	#Most chunk columns '/locks area ...' may touch. Hard maximum 1024.
+	# Default: 64
+	# Range: 1 ~ 1024
+	"Max Region Chunks" = 64
+	#Most lock records one command may change. Hard maximum 16384.
+	# Default: 1024
+	# Range: 1 ~ 16384
+	"Max Affected Records" = 1024
+
+#Integration with other mods. These sections only take effect when the relevant mod is installed.
+[Compatibility]
+
+	#Carry On lets players pick up and carry blocks (including containers). These options control how locks are moved with a carried block.
+	[Compatibility.CarryOn]
+		#Master switch for Carry On compatibility. When enabled, locks are moved together with the block they protect instead of being left behind.
+		"Enable Carry On Compatibility" = true
+		#Allow locked blocks to be picked up at all. When false, Carry On cannot pick up any locked block (the lock stays put). Unlocked locks are always allowed to move.
+		"Allow Carrying Locked Blocks" = true
+		#Require the player to be authorized to carry a locked block: holding (anywhere in their inventory) a matching key, key ring, or master key, being the Awareness owner, or being in creative.
+		#When false (default), anyone can carry a locked block and the lock simply travels with it.
+		#When true, Carry On cannot be used to bypass lock protection.
+		"Require Authorization To Carry Locked Blocks" = false
+		#Deny picking up a block that is part of a multi-block lock (e.g. one half of a locked double chest) when only a single block is being moved.
+		#This prevents corrupting a lock that spans more blocks than Carry On is moving. Recommended to leave enabled.
+		"Deny Partial Multi Block Lock Pickup" = true
+		#Log every Carry On lock capture/restore to the server log. Useful for debugging.
+		"Log Carry On Lock Transfers" = false
+
+	#Door-aware locking. A lock on a recognised door covers the whole door (both halves, every third, a garage door's
+	#connected panels, a big door's blocks, a paired leaf), survives the door opening and closing, and is checked on every
+	#path that can open it: clicks, redstone, mob AI, scheduled ticks and other mods' double-door features.
+	#Supported: vanilla-style doors and their subclasses; Macaw's Doors 1.1.2 and 1.1.5 (garage doors, portcullises,
+	#Japanese, sliding-glass and stable doors); Dramatic Doors 1.21.1-3.3.x; Quark 4.1 and Double Doors 7.x double-door
+	#opening; ManyIdeas Core 3.0 to 3.1.x doors; Create 6.0 stationary sliding doors (a contraption never moves a locked
+	#door). An installed version outside these is reported in the log, and new locks on its doors are refused.
+	#These switches only control NEW door locks. Locks already placed keep being enforced whatever they are set to;
+	#lowering a limit never unlocks or removes an existing lock.
+	[Compatibility.Doors]
+		#Master switch for new door-aware locks on modded doors. Vanilla-style doors always lock whole.
+		"Enable Door Compatibility" = true
+		#Allow new locks on Macaw's Doors garage doors, portcullises and Japanese/stable doors.
+		"Enable Macaw's Doors" = true
+		#Allow new locks on Dramatic Doors tall and short doors.
+		"Enable Dramatic Doors" = true
+		#Allow new locks on ManyIdeas big doors and double doors.
+		"Enable ManyIdeas Doors" = true
+		#Allow new locks on Create's stationary sliding and folding doors.
+		"Enable Create Doors" = true
+		#Most blocks one recognised door may consist of, counting every panel of a closed garage door, not just its top row.
+		#Separate from 'Max Lockable Volume', which still limits manual selections. Hard maximum 4096.
+		# Default: 1024
+		# Range: 1 ~ 4096
+		"Max Door Members" = 1024
+		#Most blocks one opening, closing or redstone update of a door may generate, remove or change. A request over this
+		#is refused while a lock is involved. Hard maximum 8192.
+		# Default: 2048
+		# Range: 1 ~ 8192
+		"Max Door Operation Blocks" = 2048
+		#Largest extent of one door along any axis, in blocks. Also bounds how far a garage panel column may reach down.
+		#Hard maximum 256.
+		# Default: 64
+		# Range: 2 ~ 256
+		"Max Door Span" = 64
+		#Log technical details of refused or adjusted door operations (rate-limited). Players are never spammed either way.
+		"Log Door Compatibility Diagnostics" = false
+
+	#Create item vaults and mechanical crafters. Supported: Create 6.0.x for NeoForge 1.21.1 (verified against 6.0.10);
+	#any other version is reported in the log, new vault locks are refused and crafters do not pair keys.
+	#A lock on any block of an item vault protects the whole vault: automation can neither insert nor extract while it is
+	#locked, and a vault carrying any lock (locked or not) cannot be extended, split with a wrench or moved by a
+	#contraption until the lock is removed. Locks already placed keep being enforced whatever these are set to.
+	[Compatibility.Create]
+		#Allow new locks on Create item vaults. Each lock covers one whole, complete vault.
+		"Enable Create Vaults" = true
+		#Largest vault, in blocks, a new lock may cover. Applies to verified vaults only, instead of 'Max Lockable Volume',
+		#which still limits manual selections. Create's largest vault is 3 x 3 x 9 = 81 blocks.
+		# Default: 81
+		# Range: 1 ~ 81
+		"Max Vault Lock Volume" = 81
+		#Let mechanical crafters pair keys (a key blank plus a lock or key): the crafter outputs the new key and returns the
+		#source. When false, or on an unsupported Create version, such a craft is ejected and nothing is consumed.
+		#Create's own 'allowRegularCraftingInCrafter' setting and recipe automation exclusions still apply.
+		"Enable Mechanical Crafter Key Pairing" = true

@@ -1,0 +1,256 @@
+#Hide drops. Which animals drop which hide is datapack-driven (immersive_tanning/hide_sources).
+[hides]
+	#Remove items in #immersive_tanning:replaced_by_hides (leather, rabbit hide) from animals that drop a hide.
+	#Off keeps that leather or rabbit hide next to the hide, so such an animal yields both; it does not stop hides.
+	replaceLeatherDrops = true
+	#Each Looting level can add one more hide.
+	lootingAddsHides = false
+	#A weapon with one of these enchantments butchers a carcass (another mod's skinning path) instead of
+	#dropping a hide, like the weapons in #immersive_tanning:carcass_tools. Only #immersive_tanning:carcass_animals are affected.
+	carcassEnchantments = ["butchery:butcherstouch"]
+
+#Binding Leather replaces vanilla leather. In recipes this is always on (recipes that took leather take
+#Binding Leather, recipes that made leather make it); these options cover loot and trades.
+[bindingLeather]
+	#Turn vanilla leather in any loot (mob drops, chests, fishing) into Binding Leather.
+	replaceLeatherLoot = true
+	#Villager and wandering-trader offers ask for and pay Binding Leather instead of vanilla leather.
+	replaceLeatherInTrades = true
+
+#Leatherworking recipes
+[recipes]
+	#Disable crafting-table recipes for leather equipment that the Leatherworker's Bench can make,
+	#and the crafting recipes a bench recipe names in "replaces" (such as Ice and Fire's dragon-scale armor).
+	#Off keeps every crafting recipe next to the bench recipes. Applies at the next /reload or restart.
+	replaceLeatherEquipmentRecipes = true
+	#Generate bench recipes from crafting recipes of #immersive_tanning:leatherwork_equipment and leather armor.
+	autoDetectLeatherEquipment = true
+	#Crafting recipe ids that automatic detection ignores and that are never disabled, even when a bench recipe
+	#names them in "replaces" (both recipes then stay).
+	recipeBlacklist = []
+	#Mod ids whose equipment is never routed through the bench: their bench recipes are disabled and their
+	#crafting recipes stay. "iceandfire" turns the dragon-scale armor recipes off.
+	modBlacklist = []
+
+#Passive stages. Progress follows world time, so it continues while nobody is nearby.
+[tannery]
+	#Ticks a hide steeps in the Tanner's Vat.
+	# Default: 3600
+	# Range: 20 ~ 72000
+	tanningTicks = 3600
+	#Hides one Tanner's Vat holds at once.
+	# Default: 4
+	# Range: 1 ~ 16
+	vatCapacity = 4
+	#Tannin charges (one per bark) a vat can hold. Values below the largest hide's cost (2, a large hide)
+	#act as 2, so every hide can start; 1 is still accepted so older configs load unchanged.
+	# Default: 16
+	# Range: 1 ~ 256
+	vatMaxTannin = 16
+	#Bark gained when a Tanner's Knife strips a log.
+	# Default: 2
+	# Range: 1 ~ 16
+	barkPerLog = 2
+	#Ticks a finished hide dries on the Tanner's Rack.
+	# Default: 2400
+	# Range: 20 ~ 72000
+	dryingTicks = 2400
+
+#Hands-on work at the stations (1.3). Work is untimed by default: a hide is done when it is clean, a piece
+#when its seams are tied. The old fleshing timer is the optional challenge below.
+[work]
+	#Fleshing has a time allowance (minigames.fleshingTimeSeconds, lengthened by ITanningAssistSource
+	#progression mods up to minigames.maxAssistTimeMultiplier); running out finishes the hide at its current Integrity.
+	#Off (default): no deadline, and assistance has nothing to lengthen. Time counts only while someone works the hide.
+	challengeTiming = false
+	#One slow paddle sweep through a vat moves each steeping hide this share of its tanning time closer
+	#to done, once per hide ever (0 = sweeping is only for show). Untended hides finish at the normal time, same quality.
+	# Default: 0.1
+	# Range: 0.0 ~ 0.5
+	vatTendingCredit = 0.1
+	#A player who stops interacting at a station for this long lets go of it (the work stays).
+	# Default: 90
+	# Range: 10 ~ 3600
+	leaseIdleSeconds = 90
+	#Players may ask for the assisted interaction profile (a client accessibility option): wider cut lines,
+	#holes and seating guides and a wider clean-pull band. The best possible quality is the same.
+	allowAssistedProfile = true
+	#Use the three weights below for every bench piece instead of each work pattern's own quality_weights.
+	overrideQualityWeights = false
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	cuttingWeight = 0.25
+	# Default: 0.15
+	# Range: 0.0 ~ 1.0
+	assemblyWeight = 0.15
+	# Default: 0.6
+	# Range: 0.0 ~ 1.0
+	stitchingWeight = 0.6
+
+#Kept for packs from before 1.3. Only work.challengeTiming = true gives the fleshing timer and assistance any effect;
+#the ready countdown and the timing keys no longer apply (there is no rhythm or countdown).
+[minigames]
+	#Challenge timing only: time allowed to flesh a hide. Running out completes the hide at its current Integrity.
+	# Default: 25
+	# Range: 5 ~ 300
+	fleshingTimeSeconds = 25
+	#Challenge timing only: ceiling on the per-player fleshing time other mods may grant (ITanningAssistSource).
+	#1 refuses all assistance; 1.5 allows up to half again fleshingTimeSeconds.
+	# Default: 1.5
+	# Range: 1.0 ~ 3.0
+	maxAssistTimeMultiplier = 1.5
+	#No longer used (1.3 has no countdown). Kept so older configs load unchanged.
+	# Default: 1500
+	# Range: 0 ~ 10000
+	readyDelayMs = 1500
+	#No longer used (1.3 judges where the tools went, not when). Kept so older configs load unchanged.
+	# Default: 120
+	# Range: 0 ~ 2000
+	timingToleranceMs = 120
+	#No longer used. Kept so older configs load unchanged.
+	# Default: 400
+	# Range: 0 ~ 5000
+	maxLatencyCompensationMs = 400
+	#Maximum distance in blocks between a player's body and the station they work at (the camera may move closer).
+	# Default: 6.0
+	# Range: 2.0 ~ 32.0
+	maxStationDistance = 6.0
+
+#Craftsmanship multipliers. A score of 50 is the midpoint between minimum and maximum.
+#Integrity (fleshing) scales durability; Workmanship (stitching) scales armor and finish effects.
+[quality]
+	# Default: 0.8
+	# Range: 0.05 ~ 10.0
+	minimumDurabilityMultiplier = 0.8
+	# Default: 1.2
+	# Range: 0.05 ~ 10.0
+	maximumDurabilityMultiplier = 1.2
+	# Default: 0.85
+	# Range: 0.05 ~ 10.0
+	minimumEfficacyMultiplier = 0.85
+	# Default: 1.15
+	# Range: 0.05 ~ 10.0
+	maximumEfficacyMultiplier = 1.15
+
+#Finish identities. Every value is per piece, so each piece contributes and a full set is never a threshold.
+[finishes]
+	#Supple: movement speed bonus per piece (0.025 = +2.5%).
+	# Default: 0.025
+	# Range: 0.0 ~ 1.0
+	suppleSpeedPerPiece = 0.025
+	#Supple: share by which mobs' detection range shrinks per piece.
+	# Default: 0.08
+	# Range: 0.0 ~ 0.25
+	suppleVisibilityPerPiece = 0.08
+	#Supple boots keep footsteps from triggering sculk sensors and wardens, like wool.
+	suppleBootsMuffleSteps = true
+	#Harness: durability multiplier.
+	# Default: 1.5
+	# Range: 1.0 ~ 10.0
+	harnessDurabilityMultiplier = 1.5
+	#Harness: field-repair efficiency multiplier.
+	# Default: 2.0
+	# Range: 1.0 ~ 10.0
+	harnessRepairMultiplier = 2.0
+	#Hardened: extra armor as a share of the piece's own armor.
+	# Default: 0.75
+	# Range: 0.0 ~ 5.0
+	hardenedArmorFactor = 0.75
+	#Hardened: armor toughness added per piece.
+	# Default: 0.5
+	# Range: 0.0 ~ 10.0
+	hardenedToughnessPerPiece = 0.5
+
+#Scale-backed leatherwork: another mod's armor made at the bench from finished leather (the backing) and that
+#mod's own materials, such as Ice and Fire dragon-scale armor (#immersive_tanning:scale_backed). Its own armor
+#does the work, so finish and quality act on it far less than on ordinary leather; hide traits act as usual.
+#A minimum above its maximum leaves scale-backed pieces without finish and quality effects (with a warning),
+#never with the ordinary leather values. Supple boots muffle footsteps as set in the finishes section.
+[scaleBacked]
+	#Workmanship 0: multiplier of the piece's own armor and of its finish effects.
+	# Default: 0.95
+	# Range: 0.05 ~ 10.0
+	minimumEfficacyMultiplier = 0.95
+	#Workmanship 100: multiplier of the piece's own armor and of its finish effects.
+	# Default: 1.05
+	# Range: 0.05 ~ 10.0
+	maximumEfficacyMultiplier = 1.05
+	#Integrity 0: effective durability multiplier.
+	# Default: 0.9
+	# Range: 0.05 ~ 10.0
+	minimumDurabilityMultiplier = 0.9
+	#Integrity 100: effective durability multiplier.
+	# Default: 1.1
+	# Range: 0.05 ~ 10.0
+	maximumDurabilityMultiplier = 1.1
+	#Supple: movement speed bonus per piece (0.01 = +1%).
+	# Default: 0.01
+	# Range: 0.0 ~ 1.0
+	suppleSpeedPerPiece = 0.01
+	#Supple: share by which mobs' detection range shrinks per piece.
+	# Default: 0.04
+	# Range: 0.0 ~ 0.25
+	suppleVisibilityPerPiece = 0.04
+	#Harness: effective durability multiplier, on top of Integrity's.
+	# Default: 1.2
+	# Range: 1.0 ~ 10.0
+	harnessDurabilityMultiplier = 1.2
+	#Hardened: flat armor added per piece (scaled by Workmanship), in place of a share of the piece's armor.
+	# Default: 0.5
+	# Range: 0.0 ~ 10.0
+	hardenedArmorPerPiece = 0.5
+	#Hardened: flat armor toughness added per piece (scaled by Workmanship).
+	# Default: 0.25
+	# Range: 0.0 ~ 10.0
+	hardenedToughnessPerPiece = 0.25
+	#Let Leather Scraps and an Awl patch scale-backed pieces, by the repair section's amounts.
+	#Off: they are mended the way their own mod mends them (an anvil, their own materials).
+	allowScrapRepair = false
+
+#Field repair with Leather Scraps and an Awl
+[repair]
+	#Share of maximum durability one scrap restores (before the Harness multiplier).
+	# Default: 0.2
+	# Range: 0.01 ~ 1.0
+	repairFractionPerScrap = 0.2
+	#One Leather Scrap is left over for every this many leather cut at the bench (0 = none).
+	# Default: 3
+	# Range: 0 ~ 64
+	leatherPerOffcut = 3
+
+#Automation can supply the vat but never flesh, finish or stitch, and never takes a reserved bench job.
+[automation]
+	#Let hoppers and pipes insert water, bark and scraped hides into the vat and extract tanned hides.
+	enableAutomation = true
+
+#Villages and progression
+[progression]
+	#Leatherworkers (and More Villagers' hunters) trade tanning tools, hides and village-made leatherwork;
+	#wandering traders sometimes carry a trophy hide. Checked whenever an offer is generated.
+	enableVillagerTrades = true
+	#Experience for a finished bench piece at Standard quality; Crude gives about half, Masterwork about 1.5x (0 = none).
+	# Default: 4
+	# Range: 0 ~ 100
+	benchExperience = 4
+
+#Other mods. Each section acts only when its mod is installed; without it the settings do nothing.
+[compat]
+
+	#Genetic Animals (eanimod). Its cows, mooshrooms, moobloom, llamas, sheep, pigs and rabbits drop raw hides, its
+	#leather collar and bridle are made at the bench, and tack keeps its Immersive Tanning data when it is put on an animal.
+	#Binding Leather in its drops and trades follows the bindingLeather section either way.
+	[compat.geneticAnimals]
+		#Off: Genetic Animals' drops, tack and equipping are left exactly as that mod makes them; no hide is added.
+		enabled = true
+		#NATIVE: the leather and rabbit hide an animal really drops become raw hides (each leather is one
+		#leather's worth: 4 leather from a cow is a large and a small hide). Genes, coat, age and fire decide, as they decide
+		#Genetic Animals' own drops, so a wool sheep, a burning cow or a pig drops none. Looting acts only as that mod lets it.
+		#TANNING: every adult drops its species' hide (large: cow, mooshroom, moobloom, llama; medium: sheep, pig; small:
+		#rabbit), even with no leather or with wool; lootingAddsHides applies once. A hide source's size and count decide
+		#in both modes (NATIVE only uses the size as the largest hide); size "none" or count 0 stops hides in both.
+		#Allowed Values: NATIVE, TANNING
+		hideMode = "NATIVE"
+		#Make the leather collar and leather bridle at the Leatherworker's Bench (from their usual leather and iron
+		#nuggets) in place of the crafting table. Saddles, cloth tack and the ringed, belled and decorated pieces keep the
+		#trades they come from. Applies at the next /reload or restart.
+		leatherTackAtBench = true

@@ -934,7 +934,7 @@
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "клієнтський пресет для слабких ПК з 1.20.1: міксин OptionInstance.get підміняє лише біоми/mipmap/AO/хмари/тіні/Fabulous, Options.save пише власні значення гравця; перемикання в екрані конфігурації NeoForge (IConfigScreenFactory), налаштування в config/empirecraft-potato.json; зберігає дистанцію, листя, частинки, звук і керування",
-  "sha256": "470f1ce421136a68a3b7b92075d19e8d4eaaee8b01fcaf2bbe515deb68cb022b"
+  "sha256": "988acd61288ba5075344ca1d225322219c76b853ebdd90d5b0a2783714a54663"
  },
  {
   "jar": "empirecraft-provenance-1.0.0.jar",
