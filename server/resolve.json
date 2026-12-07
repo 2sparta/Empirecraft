@@ -2517,5 +2517,14 @@
   "cf_status": "NONE",
   "sha256": "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274",
   "note": "прегенерація чанків: серверний мод pop4959/Chunky 1.4.23 під NeoForge 21.x, працює і на виділеному сервері (/chunky)"
+ },
+ {
+  "jar": "empirecraft-corpse-armor-1.0.0.jar",
+  "key": "corpse-armor",
+  "modrinth": null,
+  "curseforge": null,
+  "kind": "own",
+  "sha256": "8b1384c0b949de36ee0ce86d36755a83b7921e674258077194adc617c33ecfee",
+  "resolution": "OWN_PORT"
  }
 ]
