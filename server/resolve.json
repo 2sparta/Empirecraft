@@ -793,6 +793,16 @@
   "sha256": "2429fdf92b9702ac188f70dcbd0a8b0cfc20a439b3a80e55905bf93ca3899a63"
  },
  {
+  "jar": "empirecraft-home-1.21.1-1.0.0.jar",
+  "key": "home",
+  "kind": "own",
+  "modrinth": null,
+  "curseforge": null,
+  "resolution": "OWN_PORT",
+  "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT)",
+  "sha256": "72b2de6c6808fdba290d2ae5838bc891393ee2d9e22db01b9796eaafc75ae47d"
+ },
+ {
   "jar": "empirecraft-feudal-1.3.3.jar",
   "key": "empirecraft_feudal",
   "kind": "own",
