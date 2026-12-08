@@ -10,10 +10,10 @@ import ua.empirecraft.packfixes.PaletteEntries;
 
 @Mixin(value=HashMapPalette.class,remap=false)
 public abstract class PaletteEntriesMixin<T> {
-    @Shadow @Final private CrudeIncrementalIntIdentityHashBiMap<T> f_62658_;
-    @Inject(method="m_187917_",at=@At("HEAD"),cancellable=true)
+    @Shadow @Final private CrudeIncrementalIntIdentityHashBiMap<T> values;
+    @Inject(method="getEntries",at=@At("HEAD"),cancellable=true)
     private void empirecraft$denseEntries(CallbackInfoReturnable<List<T>> callback) {
-        var result=PaletteEntries.dense(f_62658_);
+        var result=PaletteEntries.dense(values);
         if(result!=null)callback.setReturnValue(result);
     }
 }

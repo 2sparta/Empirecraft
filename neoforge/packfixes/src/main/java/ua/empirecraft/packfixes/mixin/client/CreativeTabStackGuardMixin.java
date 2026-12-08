@@ -14,7 +14,7 @@ import ua.empirecraft.packfixes.TabGuard;
  */
 @Mixin(targets="net.minecraft.world.item.CreativeModeTab$ItemDisplayBuilder",remap=false)
 public abstract class CreativeTabStackGuardMixin {
-    @Inject(method="m_246267_",at=@At("HEAD"),cancellable=true)
+    @Inject(method="accept",at=@At("HEAD"),cancellable=true)
     private void empirecraft$dropBadStack(ItemStack stack,CreativeModeTab.TabVisibility visibility,CallbackInfo callback) {
         if(TabGuard.bad(stack)) callback.cancel();
     }
