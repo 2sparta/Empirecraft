@@ -76,6 +76,16 @@ def result_items(data):
 
 
 
+def compile_tie_stub(args):
+    """Keep the policy-removed tie-dye set as an empty class: BuiltInDyeTypes.register calls its init()."""
+    javac = str(args.jdk / "bin/javac") if args.jdk else shutil.which("javac")
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder) / "classes"
+        subprocess.run([javac, "--release", "17", "-proc:none", "-d", str(out),
+                        str(ROOT / "stub/TieDyeBuiltInDyeTypes.java")], check=True)
+        return (out / "xox/labvorty/weaversparadise/data/initializers/TieDyeBuiltInDyeTypes.class").read_bytes()
+
+
 def compile_station(entries, args):
     """Compile against the Forge server's SRG names, then patch selected upstream hooks."""
     javac = str(args.jdk / "bin/javac") if args.jdk else shutil.which("javac")
@@ -238,7 +248,7 @@ def main():
         if name.startswith("xox/labvorty/weaversparadise/gui/menu/DyemakingMenu$"):
             if name not in compiled_station:
                 del entries[name]
-    entries.pop("xox/labvorty/weaversparadise/data/initializers/TieDyeBuiltInDyeTypes.class", None)
+    entries["xox/labvorty/weaversparadise/data/initializers/TieDyeBuiltInDyeTypes.class"] = compile_tie_stub(args)
     order = sorted(entries, key=lambda n: (n != "META-INF/MANIFEST.MF", n))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.out, "w", zipfile.ZIP_DEFLATED) as dst:
