@@ -1461,7 +1461,7 @@
   "sha256": "bac63ece90f1d3a667645d84950c3b194410fca0bfcae9b025e354270ed3c798"
  },
  {
-  "jar": "immersive-smithing-1.3.1-empirecraft.6.jar",
+  "jar": "immersive-smithing-1.3.1-empirecraft.7.jar",
   "key": "immersive-smithing",
   "modrinth": null,
   "curseforge": "immersive-smithing",
@@ -1478,7 +1478,7 @@
   ],
   "resolution": "OWN_PORT",
   "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt",
-  "sha256": "1127687909b7ae84a270085ea0c10efe8517efa1b73da2224efb796b7f95e0c2"
+  "sha256": "cec25689abf11e8a5793d1912a80cd1233d9b16d7dbc7594fa0f4b21ae591bbf"
  },
  {
   "jar": "immersive-tanning-1.4.1-empirecraft.3.jar",

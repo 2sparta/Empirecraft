@@ -323,11 +323,19 @@ public final class ServerConfigSource {
     }
 
     private static void bindSpec(CommentedConfig config) {
+        // acceptConfig() writes through the registered ModConfig; before the file is loaded (or on a client that
+        // leaves before it ever was) there is none, and it throws.
+        if (!ServerConfig.SPEC.isLoaded()) {
+            ImmersiveSmithing.LOGGER.debug("Immersive Smithing server config is not loaded yet; skipping the rebind");
+            return;
+        }
         try {
             Path path = config instanceof CommentedFileConfig file ? file.getNioPath() : null;
             ServerConfig.SPEC.acceptConfig((IConfigSpec.ILoadedConfig) LOADED_CONFIG.newInstance(config, path, null));
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("Could not bind the server configuration", e);
+        } catch (RuntimeException e) {
+            ImmersiveSmithing.LOGGER.warn("Could not rebind the Immersive Smithing server configuration", e);
         }
     }
 

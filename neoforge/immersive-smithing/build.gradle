@@ -5,7 +5,9 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge { version = '21.1.268' }
 repositories { mavenCentral() }
 dependencies { }
-jar { from('src/main/resources') { } }
+jar { from('src/main/resources') { } 
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
 
 tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs', '5000'] }
 
