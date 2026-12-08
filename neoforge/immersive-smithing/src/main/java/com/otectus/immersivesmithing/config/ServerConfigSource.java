@@ -319,6 +319,10 @@ public final class ServerConfigSource {
 
     /** Client only: drops the synced values so the defaults apply again. */
     public static void clearSynced() {
+        // Logging out before the server config was ever loaded has nothing to clear.
+        if (!ServerConfig.SPEC.isLoaded()) {
+            return;
+        }
         bindSpec(CommentedConfig.inMemory());
     }
 
