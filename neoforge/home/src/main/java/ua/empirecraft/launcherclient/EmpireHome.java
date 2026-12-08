@@ -54,12 +54,7 @@ public final class EmpireHome extends Screen {
         if (++ticks % 20 == 0) appearance.refresh();
     }
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        // A single static texture, cover cropped without stretching; no video or world renderer.
-        float cover = Math.max(width / 1536f, height / 1024f);
-        float visibleW = width / cover, visibleH = height / cover;
-        RenderSystem.setShaderColor(1, 1, 1, 1);
-        g.blit(HALL, 0, 0, width, height, (1536 - visibleW) / 2, (1024 - visibleH) / 2,
-            (int) visibleW, (int) visibleH, 1536, 1024);
+        renderBackground(g, mouseX, mouseY, partial);
         g.fillGradient(0, 0, width, height, 0x10050907, 0xb0070b0d);
         int m = layout.margin(), right = m + layout.panelWidth();
         g.fill(m, m, right, height - m, 0xe30d1518);
@@ -94,7 +89,16 @@ public final class EmpireHome extends Screen {
             layout.stageRight() - layout.stageLeft(), 1f, 0xe8d4a7);
         // Keep the hint short; arrows are also keyboard and screen-reader accessible.
         if (height >= 300) scaledLabel(g, text(HomePreferences.armor()?(HomeEquipment.known()?"armor_cached":"armor_empty"):"rotate_hint"), layout.characterX(), height - 71, layout.stageRight() - layout.stageLeft(), 1f, 0xa5a897);
-        super.render(g, mouseX, mouseY, partial);
+        for (var renderable : renderables) renderable.render(g, mouseX, mouseY, partial);
+    }
+    @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partial) {
+        // Own the background: the vanilla one blurs everything already drawn in this stratum.
+        // A single static texture, cover cropped without stretching; no video or world renderer.
+        float cover = Math.max(width / 1536f, height / 1024f);
+        float visibleW = width / cover, visibleH = height / cover;
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        g.blit(HALL, 0, 0, width, height, (1536 - visibleW) / 2, (1024 - visibleH) / 2,
+            (int) visibleW, (int) visibleH, 1536, 1024);
     }
     private void scaledLabel(GuiGraphics g, Component text, int x, int y, int maxWidth, float preferred, int color) {
         float scale = Math.min(preferred, maxWidth / (float) Math.max(1, font.width(text)));
