@@ -319,11 +319,17 @@ public final class ServerConfigSource {
 
     /** Client only: drops the synced values so the defaults apply again. */
     public static void clearSynced() {
-        // Logging out before the server config was ever loaded has nothing to clear.
+        // Logging out before the server config was ever loaded has nothing to clear. A client can also
+        // leave a connection whose config never finished binding, where acceptConfig() still throws, so
+        // clearing stays best effort: leaving a world must never crash the client.
         if (!ServerConfig.SPEC.isLoaded()) {
             return;
         }
-        bindSpec(CommentedConfig.inMemory());
+        try {
+            bindSpec(CommentedConfig.inMemory());
+        } catch (RuntimeException e) {
+            ImmersiveSmithing.LOGGER.debug("No synced server configuration to clear", e);
+        }
     }
 
     private static void bindSpec(CommentedConfig config) {
