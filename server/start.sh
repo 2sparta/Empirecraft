@@ -1,3 +1,26 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")"
-java @user_jvm_args.txt @unix_args.txt nogui
+
+# NeoForge 21.1.268 targets Java 21. A newer JDK runs the pack but makes the server
+# watchdog measure bogus tick times (a suspended container shows up as a 60 000 000 s
+# tick) and mods that pin 21 behaviour break, so the JVM is chosen explicitly.
+pick_java() {
+    local candidate version
+    for candidate in "${JAVA21_HOME:+$JAVA21_HOME/bin/java}" "${JAVA_HOME:+$JAVA_HOME/bin/java}" "$(command -v java 2>/dev/null)"; do
+        [ -x "$candidate" ] || continue
+        version=$("$candidate" -version 2>&1 | head -n 1)
+        case "$version" in
+            *'"21.'*) echo "$candidate"; return 0 ;;
+        esac
+    done
+    return 1
+}
+
+JAVA_BIN=$(pick_java) || {
+    echo "Minecraft 1.21.1 / NeoForge 21.1.268 needs 64-bit Java 21." >&2
+    echo "Found: $(java -version 2>&1 | head -n 1)" >&2
+    echo "Install a JDK 21 and point JAVA21_HOME or JAVA_HOME at it." >&2
+    exit 1
+}
+
+exec "$JAVA_BIN" @user_jvm_args.txt @unix_args.txt nogui
