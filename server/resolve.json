@@ -905,11 +905,11 @@
   "curseforge": null
  },
  {
-  "jar": "empirecraft-pack-fixes-1.21.1-1.3.1.jar",
+  "jar": "empirecraft-pack-fixes-1.21.1-1.3.2.jar",
   "kind": "OWN_PORT",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "b1c0907fc076da43738cc952e71907df57c55738fa32587f8f60d2d1ba40852f",
+  "sha256": "2f7b816e0325432942f07f8307f325adb44980baa9e8249c73aed3229c50682a",
   "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
  },
  {
