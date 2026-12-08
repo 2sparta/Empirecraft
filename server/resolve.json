@@ -1461,7 +1461,7 @@
   "sha256": "bac63ece90f1d3a667645d84950c3b194410fca0bfcae9b025e354270ed3c798"
  },
  {
-  "jar": "immersive-smithing-1.3.1-empirecraft.7.jar",
+  "jar": "immersive-smithing-1.3.1-empirecraft.8.jar",
   "key": "immersive-smithing",
   "modrinth": null,
   "curseforge": "immersive-smithing",
@@ -1477,8 +1477,8 @@
    "Server"
   ],
   "resolution": "OWN_PORT",
-  "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt",
-  "sha256": "cec25689abf11e8a5793d1912a80cd1233d9b16d7dbc7594fa0f4b21ae591bbf"
+  "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt; .8 — clearSynced ловит RuntimeException от acceptConfig, выход из мира не падает, когда ModConfig ещё не зарегистрирован",
+  "sha256": "31a2551736f311e1a3766b605a420b023b0baf862bb45eb15f3b968df2876bb6"
  },
  {
   "jar": "immersive-tanning-1.4.1-empirecraft.3.jar",
