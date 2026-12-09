@@ -658,14 +658,14 @@
   "note": "1.21.1 port of the Thirty Years War aim overlay: cancels VanillaGuiLayers.CROSSHAIR for a charged GunItem and draws the pack crosshair plus elevation; RenderGuiLayerEvent.Pre (NeoForge 21.1), client only"
  },
  {
-  "jar": "empirecraft-armory-1.3.2.jar",
+  "jar": "empirecraft-armory-1.3.3.jar",
   "key": "armory",
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "порт armory 1.3.1 на NeoForge 21.1: реєстри DeferredHolder, мережа payloads (VAR_INT для кнопок каталогу), дані через CUSTOM_DATA замість NBT, Recipe API 1.21 (RecipeInput/MapCodec/StreamCodec/RecipeHolder), асемблери рецептів через AssemblyCatalog, heat TFC не підключено (дані), forge-залежність empirecraft_forging зроблена optional (рефлексія)",
-  "sha256": "9af222cb7f4432a947d4fb516ba1e9223180db86f0682c1081114196fe446d36"
+  "sha256": "1877e3810d9ca5c40f25245dc4bbb881278e09eaec9a5fa087d1cf45206ad7a5"
  },
  {
   "jar": "empirecraft-calendar-1.2.4.jar",
