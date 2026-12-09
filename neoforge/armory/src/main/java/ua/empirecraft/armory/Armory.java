@@ -52,6 +52,10 @@ public final class Armory {
         ArmoryNetwork.register(bus);
         ITEMS.register(bus);BLOCKS.register(bus);ENTITIES.register(bus);MENUS.register(bus);SERIALIZERS.register(bus);TYPES.register(bus);
         bus.addListener(SmithingAssembly::setup);
-        bus.addListener((BuildCreativeModeTabContentsEvent e)->{if(e.getTabKey()==CreativeModeTabs.INGREDIENTS){e.accept(STEEL_NUGGET.get());e.accept(PATTERN_BLANK.get());for(var item:PATTERNS.values())e.accept(item.get());for(var item:PARTS.values())e.accept(item.get());}});
+        bus.addListener((BuildCreativeModeTabContentsEvent e)->{if(e.getTabKey()==CreativeModeTabs.INGREDIENTS){add(e,STEEL_NUGGET.get());add(e,PATTERN_BLANK.get());for(var item:PATTERNS.values())add(e,item.get());for(var item:PARTS.values())add(e,item.get());}});
+    }
+    private static void add(BuildCreativeModeTabContentsEvent e,Item item){
+        for(var stack:e.getParentEntries())if(stack.getItem()==item)return;
+        e.accept(item);
     }
 }

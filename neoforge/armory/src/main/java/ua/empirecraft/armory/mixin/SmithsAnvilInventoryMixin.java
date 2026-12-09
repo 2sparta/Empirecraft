@@ -50,7 +50,7 @@ public abstract class SmithsAnvilInventoryMixin implements SmithsAnvilWorkshop {
         }
     }
 
-    @Inject(method = "m_5995_", at = @At("RETURN"))
+    @Inject(method = "getUpdateTag", at = @At("RETURN"))
     private void empirecraft$omitInventory(CallbackInfoReturnable<CompoundTag> info) {
         info.getReturnValue().remove("EmpirecraftAssembly");
     }
