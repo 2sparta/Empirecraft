@@ -1045,14 +1045,14 @@
   "curseforge": null
  },
  {
-  "jar": "empirecraft-townymap-1.14.3-neoforge.jar",
+  "jar": "empirecraft-townymap-1.14.4-neoforge.jar",
   "key": "empirecraft_townymap",
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
-  "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap",
-  "sha256": "48ae0fdfcceee3b73048880dbdf81ea43576fb5bc14e4aed7f2837e8e54bf0c8"
+  "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap; 1.14.4 — климат и осадки берутся по коду Кёппена (getSerializedName) вместо ordinal, TFC 4.x отдаёт 31 класс вместо 12",
+  "sha256": "404dfac970e32ef2f6a16cabaf0192d741483812c6db5dcc69015834818c3a30"
  },
  {
   "jar": "empirecraft-wildlife-1.0.0.jar",
