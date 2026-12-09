@@ -840,20 +840,20 @@
   "note": "1.21.1 port: hide mounting, silver frames (tfc silver), gem tags on c:, conditions on neoforge:conditions, mixin treats immersive_tanning:finished_leather as harness leather (ModTags, binding leather and scraps excluded)"
  },
  {
-  "jar": "empirecraft-interactions-1.2.1.jar",
+  "jar": "empirecraft-interactions-1.2.2.jar",
   "key": "gameplay-interactions",
   "kind": "own",
   "resolution": "OWN_PORT",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "1312f5c980871ea386a3601070ac08b85e3b30231d0d2752475d9ae0c068ae62"
+  "sha256": "0c965e350b930eb19237ed6a473ce4b3c224fed3d32eb0d3494defb1b99d013b"
  },
  {
-  "jar": "empirecraft-interactions-1.2.1.jar",
+  "jar": "empirecraft-interactions-1.2.2.jar",
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "1312f5c980871ea386a3601070ac08b85e3b30231d0d2752475d9ae0c068ae62"
+  "sha256": "0c965e350b930eb19237ed6a473ce4b3c224fed3d32eb0d3494defb1b99d013b"
  },
  {
   "jar": "empirecraft-layered-armor-1.2.1.jar",
