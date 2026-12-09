@@ -900,13 +900,13 @@
   "curseforge": null
  },
  {
-  "jar": "empirecraft-no-end-1.1.0.jar",
+  "jar": "empirecraft-no-end-1.1.1.jar",
   "key": "Empirecraft No End",
   "kind": "own",
   "note": "repacked to 1.21 data layout (152 recipe stubs -> recipe/, result.id, neoforge:conditions); dropped 3 stale fruitsdelight jelly recipes that overrode the 1.21 ones; empty loot table for ecologics pale_moss_layer (missing item)",
   "mr_status": "NONE",
   "cf_status": "NONE",
-  "sha256": "1b15e4f012fef1893b146a1152d031be0ba8249e046a67c6f7a6ab1500a1b8e9"
+  "sha256": "326cb6d5b6922989e80a9b22681430456aa52b05474391adfa22ee551605d9a5"
  },
  {
   "jar": "empirecraft-ore-retrogen-1.1.1.jar",

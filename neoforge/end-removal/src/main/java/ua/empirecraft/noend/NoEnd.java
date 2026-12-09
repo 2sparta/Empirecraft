@@ -33,15 +33,19 @@ public final class NoEnd {
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        var blocked = new java.util.function.Predicate<net.minecraft.world.item.ItemStack>() {
-            @Override
-            public boolean test(net.minecraft.world.item.ItemStack stack) {
-                var id = BuiltInRegistries.ITEM.getKey(((RawStack) (Object) stack).empirecraft$rawItem());
-                return id != null && Policy.blocked(id.toString());
+        // removeIf() on the tab's sets is unsupported (InsertableLinkedOpenCustomHashSet) and an
+        // exception here aborts the whole tab build; event.remove() is the supported path.
+        hide(event, event.getParentEntries());
+        hide(event, event.getSearchEntries());
+    }
+
+    private static void hide(BuildCreativeModeTabContentsEvent event, java.util.Collection<net.minecraft.world.item.ItemStack> entries) {
+        for (var stack : java.util.List.copyOf(entries)) {
+            var id = BuiltInRegistries.ITEM.getKey(((RawStack) (Object) stack).empirecraft$rawItem());
+            if (id != null && Policy.blocked(id.toString())) {
+                event.remove(stack, net.minecraft.world.item.CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             }
-        };
-        event.getParentEntries().removeIf(blocked);
-        event.getSearchEntries().removeIf(blocked);
+        }
     }
 
     private void travel(EntityTravelToDimensionEvent event) {
