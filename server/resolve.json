@@ -987,14 +987,14 @@
   "sha256": "b7feba3902bde172bc4092406bbe080ef948ede76a27724dbe41e4bfe5c689e9"
  },
  {
-  "jar": "empirecraft-tfc-1.1.2.jar",
+  "jar": "empirecraft-tfc-1.1.3.jar",
   "key": "tfc-integration",
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "порт tfc-integration 1.0.11 на NeoForge 21.1/TFC 4.2.16: капабилити чанка → AttachmentType, GlobalLootModifier на MapCodec, ItemStack.parseOptional, почви через SoilBlockType.Variant (порядки ґрунтів 1.21), Fertilizer з net.dries007.tfc.util.data, capability жорна через RegisterCapabilitiesEvent; прибрані міксини під відсутні API (Drinkable/Glass/Farmland/Nest/Calendar, naturalist-ведмеді). 1.1.0: RockFallback + RockDataMixin — камінь/камінці в чанках без TFC-генератора беруться з MaterialPalette",
-  "sha256": "ee400bce1d2561f3ebf8061c7c99f1aa4493c2c6527c4beebbaa5fe539a1b1ef"
+  "sha256": "395678b0923bcee19436ded40356d5300fde60feb560292061dce647ecfccc2e"
  },
  {
   "jar": "empirecraft-titles-resources-1.0.0.jar",

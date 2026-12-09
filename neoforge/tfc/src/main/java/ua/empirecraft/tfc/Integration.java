@@ -58,7 +58,7 @@ public final class Integration {
         if(e.getTabKey()==net.minecraft.world.item.CreativeModeTabs.INGREDIENTS){
             for(var item:ITEMS.getEntries())if(!item.getId().getPath().equals("lead_rod"))e.accept(new ItemStack(item.get()),CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             var silver=BuiltInRegistries.ITEM.get(ResourceLocation.parse("magistuarmory:silver_ingot"));
-            if(silver!=null)e.accept(new ItemStack(silver),CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            if(silver!=null&&silver!=net.minecraft.world.item.Items.AIR)e.accept(new ItemStack(silver),CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
     }
     private void itemUse(PlayerInteractEvent.RightClickItem e) {
