@@ -846,14 +846,14 @@
   "resolution": "OWN_PORT",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "96509e87dc874d434f36b473c6d0b3a2611c1e1d842916a4a2fc5a3614e88156"
+  "sha256": "0406ab0e0e79aa23b6f37c4d9a145998ba4427a5dc376a4f22e0a5ce8e15bb74"
  },
  {
   "jar": "empirecraft-interactions-1.2.2.jar",
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "96509e87dc874d434f36b473c6d0b3a2611c1e1d842916a4a2fc5a3614e88156"
+  "sha256": "0406ab0e0e79aa23b6f37c4d9a145998ba4427a5dc376a4f22e0a5ce8e15bb74"
  },
  {
   "jar": "empirecraft-layered-armor-1.2.1.jar",
