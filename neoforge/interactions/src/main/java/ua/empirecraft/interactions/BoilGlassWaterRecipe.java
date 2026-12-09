@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -19,8 +19,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * A smelting recipe that only accepts fresh, unboiled water in a TFC glass bottle and hands back
  * the same bottle marked as boiled.
+ *
+ * <p>It has to be a real {@link AbstractCookingRecipe}: JEI collects every {@link RecipeType#SMELTING}
+ * recipe and casts it to that class for the furnace tab, and a plain {@code Recipe} there kills the
+ * client on connect with a ClassCastException.
  */
-public final class BoilGlassWaterRecipe implements Recipe<SingleRecipeInput> {
+public final class BoilGlassWaterRecipe extends AbstractCookingRecipe {
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
         DeferredRegister.create(Registries.RECIPE_SERIALIZER, "empirecraft_interactions");
     private static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BoilGlassWaterRecipe>> SERIALIZER =
@@ -33,6 +37,9 @@ public final class BoilGlassWaterRecipe implements Recipe<SingleRecipeInput> {
     }
 
     private BoilGlassWaterRecipe(SmeltingRecipe base) {
+        // The result is produced by assemble()/getResultItem(), which need the registry lookup.
+        super(RecipeType.SMELTING, base.getGroup(), base.category(), base.getIngredients().get(0), ItemStack.EMPTY,
+            base.getExperience(), base.getCookingTime());
         this.base = base;
     }
 
@@ -59,16 +66,6 @@ public final class BoilGlassWaterRecipe implements Recipe<SingleRecipeInput> {
     @Override
     public RecipeSerializer<?> getSerializer() {
         return SERIALIZER.get();
-    }
-
-    @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return base.canCraftInDimensions(width, height);
-    }
-
-    @Override
-    public RecipeType<?> getType() {
-        return RecipeType.SMELTING;
     }
 
     private static final class Serializer implements RecipeSerializer<BoilGlassWaterRecipe> {
