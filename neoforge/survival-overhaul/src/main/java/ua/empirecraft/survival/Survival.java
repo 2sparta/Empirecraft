@@ -8,6 +8,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -45,15 +46,17 @@ public final class Survival {
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        var gone = new java.util.function.Predicate<ItemStack>() {
-            @Override
-            public boolean test(ItemStack stack) {
-                ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-                return id != null && id.getNamespace().equals(LSO) && REMOVED_ITEMS.contains(id.getPath());
-            }
-        };
-        event.getParentEntries().removeIf(gone);
-        event.getSearchEntries().removeIf(gone);
+        // removeIf() on the tab's sets is unsupported (InsertableLinkedOpenCustomHashSet) and an
+        // exception here aborts the whole tab build; event.remove() is the supported path.
+        for (ItemStack stack : List.copyOf(event.getParentEntries())) hide(event, stack);
+        for (ItemStack stack : List.copyOf(event.getSearchEntries())) hide(event, stack);
+    }
+
+    private static void hide(BuildCreativeModeTabContentsEvent event, ItemStack stack) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (id != null && id.getNamespace().equals(LSO) && REMOVED_ITEMS.contains(id.getPath())) {
+            event.remove(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+        }
     }
 
     static List<String> removed() {

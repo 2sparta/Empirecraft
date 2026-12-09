@@ -51,20 +51,20 @@ public final class ClientAccess {
         try{FIELDS.get(owner.getName()+"#"+name).set(target instanceof Class<?>?null:target,value);}
         catch(ReflectiveOperationException error){throw new IllegalStateException(name,error);}
     }
-    public static Object client(){return call(type("net.minecraft.client.Minecraft"),"m_91087_");}
-    public static Object screen(){return field(client(),"f_91080_");}
-    public static Object player(){return field(client(),"f_91074_");}
-    public static Object font(){return field(client(),"f_91062_");}
-    public static int width(Object screen){return ((Number)field(screen,"f_96543_")).intValue();}
-    public static int height(Object screen){return ((Number)field(screen,"f_96544_")).intValue();}
+    public static Object client(){return call(type("net.minecraft.client.Minecraft"),"getInstance");}
+    public static Object screen(){return field(client(),"screen");}
+    public static Object player(){return field(client(),"player");}
+    public static Object font(){return field(client(),"font");}
+    public static int width(Object screen){return ((Number)field(screen,"width")).intValue();}
+    public static int height(Object screen){return ((Number)field(screen,"height")).intValue();}
     public static boolean isMap(Object screen){return screen!=null&&screen.getClass().getName().equals("journeymap.client.ui.fullscreen.Fullscreen");}
-    public static void fill(Object graphics,int x,int y,int right,int bottom,int color){call(graphics,"m_280509_",x,y,right,bottom,color);}
-    public static void text(Object graphics,String text,int x,int y,int color){call(graphics,"m_280488_",font(),text,x,y,color);}
+    public static void fill(Object graphics,int x,int y,int right,int bottom,int color){call(graphics,"fill",x,y,right,bottom,color);}
+    public static void text(Object graphics,String text,int x,int y,int color){call(graphics,"drawString",font(),text,x,y,color);}
     public static String trim(String text,int width){
         String value=text==null?"":text;
-        while(value.length()>1&&((Number)call(font(),"m_92895_",value)).intValue()>width)value=value.substring(0,value.length()-1);
+        while(value.length()>1&&((Number)call(font(),"width",value)).intValue()>width)value=value.substring(0,value.length()-1);
         return value;
     }
     public static Object newMapScreen(){return create("journeymap.client.ui.fullscreen.Fullscreen");}
-    public static void openMap(){call(client(),"m_91152_",newMapScreen());}
+    public static void openMap(){call(client(),"setScreen",newMapScreen());}
 }

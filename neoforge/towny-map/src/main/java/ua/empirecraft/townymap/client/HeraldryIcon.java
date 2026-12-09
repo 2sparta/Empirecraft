@@ -49,10 +49,10 @@ final class HeraldryIcon {
             int width=((Number)ClientAccess.call(image,"getWidth")).intValue(),height=((Number)ClientAccess.call(image,"getHeight")).intValue();
             if(width<1||height<1)return false;
             float factor=Math.min(16f*scale/width,16f*scale/height);
-            Object pose=ClientAccess.call(graphics,"m_280168_");ClientAccess.call(pose,"m_85836_");
-            try{ClientAccess.call(pose,"m_85837_",(double)x,(double)y,0d);ClientAccess.call(pose,"m_85841_",factor,factor,1f);
-                ClientAccess.call(graphics,"m_280163_",location,0,0,0f,0f,width,height,width,height);
-            }finally{ClientAccess.call(pose,"m_85849_");}
+            Object pose=ClientAccess.call(graphics,"pose");ClientAccess.call(pose,"pushPose");
+            try{ClientAccess.call(pose,"translate",(double)x,(double)y,0d);ClientAccess.call(pose,"scale",factor,factor,1f);
+                ClientAccess.call(graphics,"blit",location,0,0,0f,0f,width,height,width,height);
+            }finally{ClientAccess.call(pose,"popPose");}
             return true;
         }catch(RuntimeException unavailable){return false;}
     }
@@ -67,10 +67,10 @@ final class HeraldryIcon {
         }catch(RuntimeException unavailable){ClientAccess.text(graphics,name.isEmpty()?"?":name.substring(0,1),x+4,y+4,0xe9d8b3);}
     }
     private static void draw(Object graphics,ItemStack item,int x,int y,int scale) {
-        Object pose=ClientAccess.call(graphics,"m_280168_");ClientAccess.call(pose,"m_85836_");
-        try{ClientAccess.call(pose,"m_85837_",(double)x,(double)y,0d);ClientAccess.call(pose,"m_85841_",(float)scale,(float)scale,1f);
-            ClientAccess.call(graphics,"m_280480_",item,0,0);
-        }finally{ClientAccess.call(pose,"m_85849_");}
+        Object pose=ClientAccess.call(graphics,"pose");ClientAccess.call(pose,"pushPose");
+        try{ClientAccess.call(pose,"translate",(double)x,(double)y,0d);ClientAccess.call(pose,"scale",(float)scale,(float)scale,1f);
+            ClientAccess.call(graphics,"renderItem",item,0,0);
+        }finally{ClientAccess.call(pose,"popPose");}
     }
     private static void trim(){while(CACHE.size()>128)CACHE.remove(CACHE.keySet().iterator().next());}
     static void clear(){CACHE.clear();}
