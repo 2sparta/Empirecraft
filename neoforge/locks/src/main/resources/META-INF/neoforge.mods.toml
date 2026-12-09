@@ -3,11 +3,11 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="empirecraft_locks"
-version="1.0.1"
+version="1.0.2"
 displayName="Empirecraft Locks"
 description='''Steel-only locks: the pack keeps just the steel line and the keys, a locked chest refuses hoppers, and picking a steel lock shuffles the pins and rate limits every attempt.'''
 [[mixins]]
-config="locks.mixins.json"
+config="empirecraft_locks.mixins.json"
 [[dependencies.empirecraft_locks]]
 modId="neoforge"
 type="required"
