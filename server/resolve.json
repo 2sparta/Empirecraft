@@ -978,13 +978,13 @@
   "sha256": "4be783e1b6b0ddbbda6a22247c85d0dccc9729392c10943fc74a32b44fc1244e"
  },
  {
-  "jar": "empirecraft-survival-1.3.0.jar",
+  "jar": "empirecraft-survival-1.3.1.jar",
   "key": "Empirecraft Survival",
   "kind": "own",
   "note": "Настройки Legendary Survival Overhaul под пак",
   "mr_status": "NONE",
   "cf_status": "NONE",
-  "sha256": "660195b4c6f567b84ab6347d734d0d3ea246cf61d922f6d8e6c0303f5cec2571"
+  "sha256": "b7feba3902bde172bc4092406bbe080ef948ede76a27724dbe41e4bfe5c689e9"
  },
  {
   "jar": "empirecraft-tfc-1.1.2.jar",
