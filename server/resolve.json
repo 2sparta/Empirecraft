@@ -862,13 +862,13 @@
   "curseforge": null
  },
  {
-  "jar": "empirecraft-locks-1.0.0.jar",
+  "jar": "empirecraft-locks-1.0.1.jar",
   "key": "Empirecraft Locks",
   "kind": "own",
   "note": "steel-only locks plus shuffled/cooldown picking session merged in; claim check via townyforge",
   "mr_status": "NONE",
   "cf_status": "NONE",
-  "sha256": "c043f82e80b8b84606bcc10818ef57e2c2db0ca067fe7041532b402df82c6dc7"
+  "sha256": "71721bf0bc8c906b3933ec9929e059fa9241600218e3ed33d3e073b697b129fb"
  },
  {
   "jar": "empirecraft-locks-compat-1.0.1.jar",

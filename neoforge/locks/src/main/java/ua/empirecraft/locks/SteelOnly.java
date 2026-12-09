@@ -22,15 +22,17 @@ public final class SteelOnly {
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        var gone = new java.util.function.Predicate<ItemStack>() {
-            @Override
-            public boolean test(ItemStack stack) {
-                ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-                return id != null && Steel.HIDDEN_ITEMS.contains(id.toString());
-            }
-        };
-        event.getParentEntries().removeIf(gone);
-        event.getSearchEntries().removeIf(gone);
+        // removeIf() on the tab's sets is unsupported (InsertableLinkedOpenCustomHashSet), and an
+        // exception here aborts the whole creative tab build; event.remove() is the supported path.
+        for (ItemStack stack : List.copyOf(event.getParentEntries())) hide(event, stack);
+        for (ItemStack stack : List.copyOf(event.getSearchEntries())) hide(event, stack);
+    }
+
+    private static void hide(BuildCreativeModeTabContentsEvent event, ItemStack stack) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (id != null && Steel.HIDDEN_ITEMS.contains(id.toString())) {
+            event.remove(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+        }
     }
 
     private void crafted(PlayerEvent.ItemCraftedEvent event) {
