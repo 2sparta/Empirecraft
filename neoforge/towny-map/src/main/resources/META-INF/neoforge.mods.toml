@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="empirecraft_townymap"
-version="1.14.1-neoforge"
+version="1.14.5-neoforge"
 displayName="EmpireCraft Towny JourneyMap Bridge"
 displayTest="IGNORE_SERVER_VERSION"
 authors="EmpireCraft"
