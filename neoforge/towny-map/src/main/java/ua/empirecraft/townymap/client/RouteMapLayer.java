@@ -19,8 +19,8 @@ final class RouteMapLayer {
     static void enabled(boolean value){enabled=value;refresh();}
     @SuppressWarnings("unchecked") static void refresh(){
         clear();if(api==null||!enabled||RecruitsMapTools.selected()==null||ClientAccess.player()==null)return;
-        Object level=ClientAccess.field(ClientAccess.client(),"f_91073_");
-        var dimension=(ResourceKey<Level>)ClientAccess.call(level,"m_46472_");
+        Object level=ClientAccess.field(ClientAccess.client(),"level");
+        var dimension=(ResourceKey<Level>)ClientAccess.call(level,"dimension");
         var points=RecruitsMapTools.points();
         try {
             for(int i=0;i<points.size();i++) {

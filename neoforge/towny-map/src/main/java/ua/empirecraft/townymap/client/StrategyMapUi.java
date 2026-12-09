@@ -69,7 +69,7 @@ public final class StrategyMapUi {
         nativeTools=false;
         nativeVisibility.clear();
         if(connected())net.neoforged.neoforge.network.PacketDistributor.sendToServer(new CurrencyNetwork.MapQuery());
-        Object player=player();if(player!=null){Object level=field(client(),"f_91073_");Object key=call(level,"m_46472_");lastDimension=Objects.toString(call(key,"m_135782_"));}
+        Object player=player();if(player!=null){Object level=field(client(),"level");Object key=call(level,"dimension");lastDimension=Objects.toString(call(key,"location"));}
         RouteMapLayer.refresh();
     }
     private static boolean connected() { return Net.serverPresent(); }
@@ -145,8 +145,8 @@ public final class StrategyMapUi {
     }
     public static void observations(String json,long selected,long batch,int part,int total,Connection source) {
         try {
-            Object connection=call(client(),"m_91403_");
-            if(connection==null||call(connection,"m_104910_")!=source)return;
+            Object connection=call(client(),"getConnection");
+            if(connection==null||call(connection,"getConnection")!=source)return;
             session(source);
             if(observationConnection!=source){pages.clear();observationConnection=source;observations=List.of();ShipMapLayer.observations(List.of());}
             List<ShipObservation> rows=JSON.fromJson(json,new TypeToken<List<ShipObservation>>(){}.getType());
@@ -171,8 +171,8 @@ public final class StrategyMapUi {
             if(Boolean.TRUE.equals(call(screen,"isButtonsVisable")))call(screen,"hideButtons");
             for(Object widget:(List<?>)call(screen,"getRenderables")) {
                 if(!type("net.minecraft.client.gui.components.AbstractWidget").isInstance(widget))continue;
-                nativeVisibility.putIfAbsent(widget,Boolean.TRUE.equals(field(widget,"f_93623_")));
-                write(widget,"f_93623_",false);
+                nativeVisibility.putIfAbsent(widget,Boolean.TRUE.equals(field(widget,"active")));
+                write(widget,"active",false);
             }
         }
         int ty=StrategyLayout.TOP;
@@ -201,11 +201,11 @@ public final class StrategyMapUi {
             new Option("Маршрути",routes,()->{routes=!routes;RouteMapLayer.enabled(routes);}),
             new Option("+ Наблизити",false,()->call(bound,"zoomIn")),
             new Option("− Віддалити",false,()->call(bound,"zoomOut")),
-            new Option("До гравця",false,()->{Object p=player();call(bound,"centerOn",((Number)call(p,"m_20185_")).doubleValue(),((Number)call(p,"m_20189_")).doubleValue());}),
+            new Option("До гравця",false,()->{Object p=player();call(bound,"centerOn",((Number)call(p,"getX")).doubleValue(),((Number)call(p,"getZ")).doubleValue());}),
             new Option("Панелі JourneyMap",nativeTools,()->{
                 nativeTools=!nativeTools;
                 if (nativeTools) {
-                    nativeVisibility.forEach((widget,visible)->write(widget,"f_93623_",visible));
+                    nativeVisibility.forEach((widget,visible)->write(widget,"active",visible));
                     if (!Boolean.TRUE.equals(call(bound,"isButtonsVisable"))) call(bound,"hideButtons");
                 }
             }));
@@ -240,13 +240,13 @@ public final class StrategyMapUi {
         label(g,title,top+10,layout.panelWidth()-34,0xffe5ca92);
         button(g,"×",right-25,top+4,20,false,()->showPanel(Panel.NONE),mx,my);
         int first=hits.size();
-        call(g,"m_280588_",left,top+27,right,bottom);
+        call(g,"enableScissor",left,top+27,right,bottom);
         try {
             if(panel==Panel.COUNTRY)country(g,layout,mx,my);
             if(panel==Panel.ROUTES)routePanel(g,layout,mx,my);
             if(panel==Panel.FLEET)fleetPanel(g,layout,mx,my);
         } finally {
-            call(g,"m_280618_");
+            call(g,"disableScissor");
             hits.subList(first,hits.size()).removeIf(hit->hit.y()<top+27 || hit.y()+hit.height()>bottom);
         }
     }
@@ -349,9 +349,9 @@ public final class StrategyMapUi {
         }
     }
     private static void assignPatrol(){
-        Object entity=field(client(),"f_91076_");
+        Object entity=field(client(),"crosshairPickEntity");
         if(entity==null)throw new IllegalArgumentException("Наведіться на свого командира патруля перед відкриттям мапи");
-        RecruitsMapTools.patrol((UUID)call(entity,"m_20148_"));message="Маршрут надіслано командиру; права перевіряє сервер";
+        RecruitsMapTools.patrol((UUID)call(entity,"getUUID"));message="Маршрут надіслано командиру; права перевіряє сервер";
     }
     private static void finishEdit(){act(()->{
         if(edit.startsWith("point/")){RecruitsMapTools.renamePoint(Integer.parseInt(edit.substring(6)),input);edit="";RouteMapLayer.refresh();return;}
@@ -427,12 +427,12 @@ public final class StrategyMapUi {
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         
-        Object connection=call(client(),"m_91403_");
-        session(connection==null?null:(Connection)call(connection,"m_104910_"));
+        Object connection=call(client(),"getConnection");
+        session(connection==null?null:(Connection)call(connection,"getConnection"));
         if(connection==null)return;
-        Object level=field(client(),"f_91073_");
+        Object level=field(client(),"level");
         if(level!=null) {
-            String dimension=Objects.toString(call(call(level,"m_46472_"),"m_135782_"));
+            String dimension=Objects.toString(call(call(level,"dimension"),"location"));
             if(!routeDimension.equals(dimension)) {
                 RecruitsMapTools.clear();RouteMapLayer.clear();routeDimension=dimension;lastDimension=dimension;
                 showPanel(Panel.NONE);cards.clear();reply=null;

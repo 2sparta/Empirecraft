@@ -50,8 +50,8 @@ public final class FleetUiHooks {
         for(Class<?> owner=target.getClass();owner!=null;owner=owner.getSuperclass())for(String name:names)try{var method=owner.getDeclaredMethod(name,types);method.setAccessible(true);return method.invoke(target,values);}catch(NoSuchMethodException ignored){}
         throw new NoSuchMethodException(String.join("/",names));
     }
-    private static String value(Object box)throws ReflectiveOperationException {return (String)invoke(box,new Class<?>[0],new Object[0],"getValue","m_94155_");}
-    private static void value(Object box,String value)throws ReflectiveOperationException {invoke(box,new Class<?>[]{String.class},new Object[]{value},"setValue","m_94144_");}
+    private static String value(Object box)throws ReflectiveOperationException {return (String)invoke(box,new Class<?>[0],new Object[0],"getValue","getValue");}
+    private static void value(Object box,String value)throws ReflectiveOperationException {invoke(box,new Class<?>[]{String.class},new Object[]{value},"setValue","setValue");}
     private static void remember(Object screen,int index,String display,String id){SELECTED.computeIfAbsent(screen,key->new HashMap<>()).put(index,new Selection(display,id));}
     public static List<String> values(Object screen,String form,List<String> source){
         try{
@@ -60,11 +60,11 @@ public final class FleetUiHooks {
             for(var entry:selections.entrySet())if(entry.getKey()<result.size()&&result.get(entry.getKey()).equals(entry.getValue().display()))result.set(entry.getKey(),entry.getValue().id());return result;
         }catch(ReflectiveOperationException unavailable){return source;}
     }
-    private static void refresh(Object screen)throws ReflectiveOperationException {invoke(screen,new Class<?>[0],new Object[0],"init","m_7856_","m_7861_");}
+    private static void refresh(Object screen)throws ReflectiveOperationException {invoke(screen,new Class<?>[0],new Object[0],"init","init","removed");}
     private static void show(Object screen)throws ReflectiveOperationException {
         Class<?> minecraft=Class.forName("net.minecraft.client.Minecraft");Object client;
-        try{client=minecraft.getMethod("getInstance").invoke(null);}catch(NoSuchMethodException production){client=minecraft.getMethod("m_91087_").invoke(null);}
-        invoke(client,new Class<?>[]{Class.forName("net.minecraft.client.gui.screens.Screen")},new Object[]{screen},"setScreen","m_91152_");
+        try{client=minecraft.getMethod("getInstance").invoke(null);}catch(NoSuchMethodException production){client=minecraft.getMethod("getInstance").invoke(null);}
+        invoke(client,new Class<?>[]{Class.forName("net.minecraft.client.gui.screens.Screen")},new Object[]{screen},"setScreen","setScreen");
     }
     private static void error(Object screen,Exception ex){try{((JsonObject)get(screen,"data")).addProperty("error",ClientText.tr("Не вдалося відкрити вибір. Можна ввести повну назву корабля вручну.",locale(screen)));}catch(ReflectiveOperationException ignored){}System.err.println("[Empirecraft fleet selector] "+ex);}
     public static void init(Object screen){try{
@@ -74,16 +74,16 @@ public final class FleetUiHooks {
         List<?> fields=(List<?>)get(screen,"fields");
         for(boolean ship:new boolean[]{true,false}){
             String marker=ship?"shipField":"personField";if(!schema.has(marker))continue;int index=schema.get(marker).getAsInt();if(index<0||index>=fields.size())continue;Object box=fields.get(index);
-            if(!((Boolean)get(box,"visible","f_93624_")))continue;
+            if(!((Boolean)get(box,"visible","visible")))continue;
             if(ship){String current=value(box),selected=current.isEmpty()?text(data,"selectedShip",""):current;
                 for(var raw:array(data,"ships")){var row=raw.getAsJsonObject();if(text(row,"id","").equals(selected)){String display=text(row,"name","")+" (#"+selected+")";value(box,display);remember(screen,index,display,selected);break;}}
                 java.util.function.Consumer<String> edited=ignored->{var selections=SELECTED.get(screen);if(selections!=null)selections.remove(index);};
-                invoke(box,new Class<?>[]{java.util.function.Consumer.class},new Object[]{edited},"setResponder","m_94151_");
+                invoke(box,new Class<?>[]{java.util.function.Consumer.class},new Object[]{edited},"setResponder","setResponder");
             }
-            int width=((Number)get(box,"width","f_93618_")).intValue();field(box,"width","f_93618_").setInt(box,Math.max(40,width-86));
+            int width=((Number)get(box,"width","width")).intValue();field(box,"width","width").setInt(box,Math.max(40,width-86));
             var options=choices(data,schema,ship);
-            int x=((Number)invoke(box,new Class<?>[0],new Object[0],"getX","m_252754_")).intValue();
-            int y=((Number)invoke(box,new Class<?>[0],new Object[0],"getY","m_252907_")).intValue();
+            int x=((Number)invoke(box,new Class<?>[0],new Object[0],"getX","getX")).intValue();
+            int y=((Number)invoke(box,new Class<?>[0],new Object[0],"getY","getY")).intValue();
             invoke(screen,new Class<?>[]{String.class,int.class,int.class,int.class,Runnable.class},new Object[]{"Обрати",x+width-82,y,80,(Runnable)()->open(screen,index,ship,options)},"button");
         }
     }catch(ReflectiveOperationException|RuntimeException ex){error(screen,ex);}}

@@ -28,7 +28,7 @@ public final class RecruitsMapTools {
     public static int waitSeconds(Object point){Object action=call(point,"getAction");return action==null?0:((Number)call(action,"getWaitSeconds")).intValue();}
     public static void add(int x,int z){
         if(selected==null)return;
-        int y=((Number)call(player(),"m_146904_")).intValue();
+        int y=((Number)call(player(),"getBlockY")).intValue();
         if(movingPoint>=0&&movingPoint<points().size()) {
             call(points().get(movingPoint),"setPosition",new BlockPos(x,y,z));movingPoint=-1;save();return;
         }
@@ -55,8 +55,8 @@ public final class RecruitsMapTools {
     }
     public static void delete(){if(selected!=null)call(manager(),"deleteRoute",selected);selected=null;drawing=false;movingPoint=-1;}
     public static void transfer(String username){
-        if(selected==null)return;Object connection=call(client(),"m_91403_");UUID target=null;
-        for(Object info:(Collection<?>)call(connection,"m_105142_")){Object profile=call(info,"m_105312_");
+        if(selected==null)return;Object connection=call(client(),"getConnection");UUID target=null;
+        for(Object info:(Collection<?>)call(connection,"getOnlinePlayers")){Object profile=call(info,"getProfile");
             if(username.equalsIgnoreCase(Objects.toString(call(profile,"getName")))){target=(UUID)call(profile,"getId");break;}}
         if(target==null)throw new IllegalArgumentException("Гравець має бути онлайн");
         send(create(PREFIX+"network.MessageTransferRoute",target,selected));
@@ -69,7 +69,7 @@ public final class RecruitsMapTools {
         // Reuse Towny Recruits' permission, navigation, formation and range validation.
         Object mode=enumValue("ua.townyrecruits.tactics.TacticalOrder$Mode","MOVE");
         Object shape=enumValue("ua.townyrecruits.tactics.TacticalOrder$Formation","KEEP");
-        var at=new net.minecraft.world.phys.Vec3(x,((Number)call(player(),"m_20186_")).doubleValue(),z);
+        var at=new net.minecraft.world.phys.Vec3(x,((Number)call(player(),"getY")).doubleValue(),z);
         Object order=create("ua.townyrecruits.tactics.TacticalOrder",mode,shape,List.copyOf(ids),at,0f,false);
         call(field(type("ua.townyrecruits.tactics.TacticalNetwork"),"CHANNEL"),"sendToServer",
                 create("ua.townyrecruits.tactics.TacticalNetwork$Request",++sequence,1,order));
