@@ -1,0 +1,19 @@
+// Empirecraft content policy: metals, preserves and artillery that do not fit the pack's age.
+//
+// Everything below is cut at the recipe level: no recipe in the pack may produce these
+// items, and the loot pass strips them from generated chests. Items that already exist in
+// a saved world stay, but nothing new can be made.
+
+const REMOVED_OUTPUTS = [
+  // TFC keeps only the metals that can actually be smelted from its ores.
+  /(red_steel|blue_steel|bismuth_bronze|black_bronze)/,
+  // TFC preserves: the pack has no sugar industry, so jars never appear.
+  /^tfc:jar\//,
+  // Create Big Cannons: bronze is the ceiling, and only solid shot, mortar and grapeshot remain.
+  /^createbigcannons:(cast_iron|steel|nethersteel|built_up_steel|built_up_nethersteel)/,
+  /^createbigcannons:(ap_|he_|shrapnel|fluid_|smoke|autocannon)/
+];
+
+ServerEvents.recipes(event => {
+  REMOVED_OUTPUTS.forEach(pattern => event.remove({ output: pattern }));
+});
