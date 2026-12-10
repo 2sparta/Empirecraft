@@ -39,14 +39,21 @@ public final class FloraRules {
             net.minecraft.tags.BlockTags.create(ResourceLocation.fromNamespaceAndPath("tfc", "farmlands"));
 
     public FloraRules(IEventBus modBus) {
-        NeoForge.EVENT_BUS.addListener(this::creative);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT)
+            NeoForge.EVENT_BUS.addListener(this::creative);
         NeoForge.EVENT_BUS.addListener(this::wanderer);
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
         if (!FLORA.equals(event.getTabKey().location().getNamespace())) return;
-        BuiltInRegistries.ITEM.getTag(VISIBLE)
-                .ifPresent(tag -> tag.forEach(holder -> event.accept(new ItemStack(holder))));
+        BuiltInRegistries.ITEM.getTag(VISIBLE).ifPresent(tag -> {
+            var present = new java.util.HashSet<Item>();
+            event.getParentEntries().forEach(stack -> present.add(stack.getItem()));
+            tag.forEach(holder -> {
+                if (!present.add(holder.value())) return;
+                event.accept(new ItemStack(holder));
+            });
+        });
     }
 
     private void wanderer(WandererTradesEvent event) {

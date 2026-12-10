@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/2sparta/EmpireCraftLauncher"
 
 [[mods]]
 modId="empirecraft_launcher_client"
-version="1.0.0"
+version="1.0.1"
 displayName="Empirecraft Home"
 displayTest="IGNORE_ALL_VERSION"
 description="Castle-hall home screen, server-only connect and Quick Skin framing for Empirecraft."

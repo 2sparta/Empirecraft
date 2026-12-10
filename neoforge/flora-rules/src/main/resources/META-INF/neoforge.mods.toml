@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="empirecraft_flora"
-version="1.0.0"
+version="1.0.1"
 displayName="Empirecraft Flora Rules"
 description='''Pack rules on Flora Expansion: climate-gated flax, claim-safe basket harvesting, trimmed creative tab, flax seeds at the wandering trader.'''
 [[mixins]]
