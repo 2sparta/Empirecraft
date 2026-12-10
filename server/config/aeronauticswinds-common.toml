@@ -228,7 +228,7 @@
 	#How often a tracked ocean cell re-integrates its sea state, in ticks.
 	# Default: 4
 	# Range: 1 ~ 100
-	waveRefreshTicks = 4
+	waveRefreshTicks = 12
 	#Open water upwind, in blocks, over which a fresh breeze (8 m/s) raises its full sea. Stronger
 	#winds need more (nearly three times the fetch for twice the wind), so bays stay small and only long
 	#stretches of open sea build a full storm sea.
@@ -614,7 +614,7 @@
 	#Ticks a server keeps its answer to 'is it raining on this column'. Higher is cheaper in storms; the edge of a rain area is then that much late for mobs and fire.
 	# Default: 16
 	# Range: 1 ~ 40
-	rainCheckTicks = 16
+	rainCheckTicks = 32
 	#The server reads the sea at nine points under every boat instead of five. Only the look of a boat on other players' screens can gain from it; costs server time for each boat afloat.
 	boatFullSeaSampling = false
 	#Spots round each player looked at every tick for leaves to fall, regrow or rot. Lower is cheaper with many players; the seasons then take longer to show in the trees. 0 stops it.
