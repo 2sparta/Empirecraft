@@ -961,12 +961,12 @@
     "note": "наш мод на VS-API; физику отдаём Sable (Create: Aeronautics)"
   },
   {
-    "jar": "empirecraft-stamina-1.4.2.jar",
+    "jar": "empirecraft-stamina-1.4.3.jar",
     "kind": "own",
     "note": "Сила дає стаміну (+25% запас, +35% відновлення) і +8% урону в ближньому бою замість +3 до урону; опис ефекту в підказці предмета",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "4be783e1b6b0ddbbda6a22247c85d0dccc9729392c10943fc74a32b44fc1244e"
+    "sha256": "6ab736f25d80147beb922754c1a5d12d25bc6beec923d0d8c9cd0ff5bc7e93c1"
   },
   {
     "jar": "empirecraft-tfc-1.1.4.jar",
