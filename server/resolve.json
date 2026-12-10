@@ -1,2511 +1,2502 @@
 [
- {
-  "jar": "accuratehitboxes-neoforge-2.4.2-empirecraft.1-1.20.1.jar",
-  "key": "accuratehitboxes",
-  "modrinth": "accurate-hitboxes",
-  "curseforge": "accurate-hitboxes",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE"
- },
- {
-  "jar": "admanticheat-1.9.3-RELEASE.jar",
-  "key": "admanticheat",
-  "modrinth": null,
-  "curseforge": null,
-  "kind": "third",
-  "resolution": "REPLACED",
-  "mr_file": "client_audit-2.1.5.jar",
-  "mr_version": "2.1.5",
-  "note": "ADM -> X-SHIELD (client audit)"
- },
- {
-  "jar": "AI-Improvements-1.20-0.5.2.jar",
-  "key": "AI-Improvements",
-  "modrinth": "ai-improvements",
-  "curseforge": "ai-improvements",
-  "kind": "third",
-  "mr_version": "0.5.3",
-  "mr_file": "AI-Improvements-1.21-0.5.3.jar",
-  "mr_url": "https://cdn.modrinth.com/data/DSVgwcji/versions/dGNP90t0/AI-Improvements-1.21-0.5.3.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "AI-Improvements-1.21-0.5.3.jar"
- },
- {
-  "jar": "alexsmobs-1.22.9-empirecraft.2.jar",
-  "key": "alexsmobs",
-  "modrinth": "alexs-mobs",
-  "curseforge": "alexs-mobs",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE"
- },
- {
-  "jar": "alternate_current-mc1.20-1.7.0.jar",
-  "key": "alternate_current",
-  "modrinth": "alternate-current",
-  "curseforge": "alternate-current",
-  "kind": "third",
-  "mr_version": "neoforge-mc1.21-1.9.0",
-  "mr_file": "alternate_current-mc1.21-1.9.0.jar",
-  "mr_url": "https://cdn.modrinth.com/data/r0v8vy1s/versions/PCNyL6v4/alternate_current-mc1.21-1.9.0.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "alternate_current-mc1.21-1.9.0.jar"
- },
- {
-  "jar": "amendments-1.20-2.2.6.jar",
-  "key": "amendments",
-  "modrinth": "amendments",
-  "curseforge": "amendments",
-  "kind": "third",
-  "mr_version": "1.21-2.3.4",
-  "mr_file": "amendments-1.21-2.3.4-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/6iTJugQR/versions/7Co35kkH/amendments-1.21-2.3.4-neoforge.jar",
-  "mr_deps": [
-   "twkfQtEc"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "amendments-1.21-2.3.4-neoforge.jar"
- },
- {
-  "jar": "AnvilRepairing-Forge-1.20.1-4.0.10.jar",
-  "key": "AnvilRepairing",
-  "modrinth": "anvil-repairing",
-  "curseforge": "anvil-repairing",
-  "kind": "third",
-  "mr_version": "21.1.1",
-  "mr_file": "anvilrepairing-neoforge-1.21.1-21.1.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/gY0sChT6/versions/wF5W9Zz1/anvilrepairing-neoforge-1.21.1-21.1.1.jar",
-  "mr_deps": [
-   "aaRl8GiW",
-   "uy4Cnpcm"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "anvilrepairing-neoforge-1.21.1-21.1.1.jar"
- },
- {
-  "jar": "architectury-9.2.14-forge.jar",
-  "key": "architectury",
-  "modrinth": "architectury-api",
-  "curseforge": "architectury-api",
-  "kind": "third",
-  "mr_version": "13.0.12+neoforge",
-  "mr_file": "architectury-13.0.12-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "astikorcarts-1.20.1-1.1.8 (1).jar",
-  "key": "astikorcarts",
-  "modrinth": "astikor-carts",
-  "curseforge": "astikorcarts",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "astikorcarts-1.19.2-1.1.2.jar",
-  "cf_latest_versions": [
-   "Client",
-   "1.19.2",
-   "Forge",
-   "Server"
-  ]
- },
- {
-  "jar": "athena-forge-1.20.1-3.1.2.jar",
-  "key": "athena",
-  "modrinth": "athena-ctm",
-  "curseforge": "athena-ctm",
-  "kind": "third",
-  "mr_version": "4.0.6",
-  "mr_file": "athena-neoforge-1.21.1-4.0.6.jar",
-  "mr_url": "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/dJgL278E/athena-neoforge-1.21.1-4.0.6.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "axiomata-forge-0.1.0-beta.10-1.20.1.jar",
-  "key": "axiomata",
-  "modrinth": "axiomata",
-  "curseforge": "axiomata",
-  "kind": "third",
-  "mr_version": "0.1.0-beta.10+neoforge.1.21.1",
-  "mr_file": "axiomata-neoforge-0.1.0-beta.10+1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/VHAvNpmA/versions/XWpd6HDN/axiomata-neoforge-0.1.0-beta.10%2B1.21.1.jar",
-  "mr_deps": [
-   "lhGA9TYQ"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "axiomata-neoforge-0.1.0-beta.10-1.21.1.jar"
- },
- {
-  "jar": "BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
-  "key": "BadOptimizations",
-  "kind": "third",
-  "note": "Мелкие оптимизации вне рендера: текстуры, свет, звук, память",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "383006ac08cbe11ca778e5bc0eefbc651523e54977f4cae2de2328e1ec9137aa"
- },
- {
-  "jar": "betsyross-2.1.2+mc.1.20.1-forge.jar",
-  "key": "betsyross",
-  "modrinth": "betsy-ross",
-  "curseforge": "betsy-ross",
-  "kind": "third",
-  "mr_version": "3.1.1+mc.1.21.1-neoforge",
-  "mr_file": "betsyross-3.1.1+mc.1.21.1-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/QHsVGyjJ/versions/zu0UFH4R/betsyross-3.1.1%2Bmc.1.21.1-neoforge.jar",
-  "mr_deps": [
-   "6txNkua3"
-  ],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "bettercombat-forge-1.9.0+1.20.1.jar",
-  "key": "bettercombat",
-  "modrinth": "better-combat",
-  "curseforge": "better-combat",
-  "kind": "third",
-  "mr_version": "2.4.0+1.21.1-neoforge",
-  "mr_file": "bettercombat-neoforge-2.4.0+1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
-  "mr_deps": [
-   "gedNE4y2",
-   "9s6osm5g"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "Better Combat.zip"
- },
- {
-  "jar": "blockandboard-forge-1.20.1-0.6.0.jar",
-  "key": "blockandboard",
-  "modrinth": "block-and-board",
-  "curseforge": "block-and-board",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "OK",
-  "cf_file": "blockandboard-neoforge-1.21.1-0.6.1.jar",
-  "cf_count": 13,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "BrewinAndChewin-1.20.1-3.2.1-empirecraft-drinks.1.jar",
-  "key": "BrewinAndChewin",
-  "modrinth": "brewin-and-chewin",
-  "curseforge": "brewin-and-chewin",
-  "kind": "third",
-  "mr_version": "4.5.0+1.21.1-neoforge",
-  "mr_file": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/hIu9KJTT/versions/MbcR48Ou/BrewinAndChewin-neoforge-4.5.0%2B1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar"
- },
- {
-  "jar": "callablehorses-1.20.1-1.3.0.1.jar",
-  "key": "callablehorses",
-  "modrinth": "callable-horses",
-  "curseforge": "callable-horses",
-  "kind": "third",
-  "mr_version": "2.0.0",
-  "mr_file": "callablehorses-neoforge-1.21.1-2.0.0.jar",
-  "mr_url": "https://cdn.modrinth.com/data/JG9kYA1W/versions/oMjJlMk8/callablehorses-neoforge-1.21.1-2.0.0.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "callablehorses-neoforge-1.21.1-2.0.0.jar"
- },
- {
-  "jar": "chatplus-neoforge-2.10.0-empirecraft.2.jar",
-  "key": "chatplus",
-  "modrinth": "chat-plus",
-  "curseforge": "chat-plus",
-  "kind": "third",
-  "mr_version": "2.10.0",
-  "mr_file": "chatplus-neoforge-2.10.0.jar",
-  "mr_url": "https://cdn.modrinth.com/data/cJlZ132G/versions/dUfCG38d/chatplus-neoforge-2.10.0.jar",
-  "mr_deps": [
-   "9s6osm5g",
-   "lhGA9TYQ",
-   "ordsPcFz"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "chatplus-neoforge-2.8.1.jar",
-  "sha256": "05e9ba8ce3ab12d02028c5cd7c6646cceb74683d91e4ed13dd6325077822aa55",
-  "note": "@Mod(dist=CLIENT) — на dedicated-сервере мод не грузится"
- },
- {
-  "jar": "chineseweapons-neoforge-1.21.1-1.2.2.2-empirecraft.6.jar",
-  "key": "chineseweapons",
-  "modrinth": null,
-  "curseforge": "chinese-weapons",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "chineseweapons-neoforge-1.21.1-1.2.2.2.jar",
-  "cf_count": 16,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ],
-  "sha256": "733717cdae1c419caba5309fcc7c76779d20acc1883560870fa8768e6f74767b",
-  "note": "Empirecraft content policy: 134 aliases, 143 data files dropped, 79 rewritten, MCreator procedures and ForgeEvent emptied, item tooltip/on-hit/interaction/swing/throw overrides stripped"
- },
- {
-  "jar": "chipped-forge-1.20.1-3.0.7-empirecraft.3.jar",
-  "key": "chipped",
-  "modrinth": "chipped",
-  "curseforge": "chipped",
-  "kind": "third",
-  "mr_version": "4.0.2",
-  "mr_file": "chipped-neoforge-1.21.1-4.0.2.jar",
-  "mr_url": "https://cdn.modrinth.com/data/BAscRYKm/versions/eqVowbGc/chipped-neoforge-1.21.1-4.0.2.jar",
-  "mr_deps": [
-   "b1ZV3DIJ",
-   "G1hIVOrD"
-  ],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "citadel-2.6.3-1.20.1.jar",
-  "key": "citadel",
-  "modrinth": "citadel",
-  "curseforge": "citadel",
-  "kind": "third",
-  "mr_version": "2.7.1",
-  "mr_file": "citadel-2.7.1-1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/jJfV67b1/versions/ZkgKf4xj/citadel-2.7.1-1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "citadel-2.7.1-1.21.1.jar"
- },
- {
-  "jar": "cloth-config-11.1.136-forge.jar",
-  "key": "cloth-config",
-  "modrinth": "cloth-config",
-  "curseforge": "cloth-config",
-  "kind": "third",
-  "mr_version": "15.0.140+neoforge",
-  "mr_file": "cloth-config-15.0.140-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/9s6osm5g/versions/izKINKFg/cloth-config-15.0.140-neoforge.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "cloth-config-7.0.59-fabric.jar"
- },
- {
-  "jar": "Clumps-forge-1.20.1-12.0.0.4.jar",
-  "key": "Clumps",
-  "modrinth": "clumps",
-  "curseforge": "clumps",
-  "kind": "third",
-  "mr_version": "19.0.0.1",
-  "mr_file": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/Wnxd13zP/versions/jo7lDoK4/Clumps-neoforge-1.21.1-19.0.0.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "Clumps-neoforge-1.21.1-19.0.0.1.jar"
- },
- {
-  "jar": "combatlog-2.8.4-forge+1.20.1.jar",
-  "key": "combatlog",
-  "modrinth": "combat-log",
-  "curseforge": "combatlog",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "OK",
-  "cf_file": "combatlog-2.8.7-neoforge-1.21.1.jar",
-  "cf_count": 14,
-  "cf_versions": [
-   "1.21",
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "Contact-forge-1.2.3-empirecraft.1.jar",
-  "key": "Contact",
-  "modrinth": "contact",
-  "curseforge": "contact",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "Contact-Fabric-1.20.1-1.2.0-Beta.jar",
-  "cf_latest_versions": [
-   "Fabric",
-   "1.20.1",
-   "Server"
-  ],
-  "resolution": "OK",
-  "mr_file": "Contact-neoforge-1.21.1-1.2.3.jar",
-  "mr_version": "1.2.3",
-  "note": "прислан вручную"
- },
- {
-  "jar": "coolrain-1.1.0-1.21.1-neoforge-empirecraft.1.jar",
-  "key": "coolrain",
-  "modrinth": "cool-rain",
-  "curseforge": "cool-rain",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "OK",
-  "cf_file": "coolrain-1.1.0-1.21.1-neoforge.jar",
-  "cf_count": 3,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge"
-  ],
-  "sha256": "152f60cde5a27d2149d5c25fa1ae73bbf7b87bb99498deb74ce5abbb37502070",
-  "note": "OnlyIn(CLIENT) снят с @Mod-класса — мод грузится и на сервере (код уже проверяет dist)"
- },
- {
-  "jar": "copycats-3.0.10+mc.1.20.1-forge-empirecraft-recipes.1.jar",
-  "key": "copycats",
-  "modrinth": "copycats",
-  "curseforge": "copycats",
-  "kind": "third",
-  "mr_version": "3.0.11+mc.1.21.1-neoforge",
-  "mr_file": "copycats-3.0.11+mc.1.21.1-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/UT2M39wf/versions/zLlVJXf0/copycats-3.0.11%2Bmc.1.21.1-neoforge.jar",
-  "mr_deps": [
-   "LNytGWDc"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "copycats-3.0.11-mc.1.21.1-neoforge.jar"
- },
- {
-  "jar": "coroutil-forge-1.20.1-1.3.7.jar",
-  "key": "coroutil",
-  "modrinth": "coroutil",
-  "curseforge": "coroutil",
-  "kind": "third",
-  "mr_version": "1.21.0-1.3.8",
-  "mr_file": "coroutil-neoforge-1.21.0-1.3.8.jar",
-  "mr_url": "https://cdn.modrinth.com/data/rLLJ1OZM/versions/H2YXCYUY/coroutil-neoforge-1.21.0-1.3.8.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "coroutil-neoforge-1.21.0-1.3.9.jar"
- },
- {
-  "jar": "corpse-forge-1.20.1-1.0.23.jar",
-  "key": "corpse",
-  "modrinth": "corpse",
-  "curseforge": "corpse",
-  "kind": "third",
-  "mr_version": "neoforge-1.21.1-1.1.22",
-  "mr_file": "corpse-neoforge-1.21.1-1.1.22.jar",
-  "mr_url": "https://cdn.modrinth.com/data/WrpuIfhw/versions/SElnDbg1/corpse-neoforge-1.21.1-1.1.22.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "corpse-neoforge-1.21.1-1.1.22.jar"
- },
- {
-  "jar": "create-1.20.1-6.0.8-medieval.4.jar",
-  "key": "create",
-  "modrinth": "create",
-  "curseforge": "create",
-  "kind": "third",
-  "mr_version": "6.0.10+mc1.21.1",
-  "mr_file": "create-1.21.1-6.0.10.jar",
-  "mr_url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "create-1.21.1-6.0.10.jar"
- },
- {
-  "jar": "create-drafting-posters-1.20.1-1.4.0.jar",
-  "key": "create-drafting-posters",
-  "modrinth": "create-drafting-posters",
-  "curseforge": "create-drafting-posters",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "resolution": "OWN_FORK",
-  "note": "наш форк, переписываем сам"
- },
- {
-  "jar": "create-drafting-posters-1.21.1-1.5.0.jar",
-  "key": "create-posters",
-  "kind": "own",
-  "resolution": "OWN_PORT",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "c7a90fb4087295285f55ef0010bfbab2a48b10e6970a7ade21f81f820f598220",
-  "note": "порт create-posters 1.5.0 на NeoForge 21.1/Create 6: мережа на CustomPacketPayload + RegisterPayloadHandlersEvent, рухи постера через SynchedEntityData (IEntityAdditionalSpawnData видалено), екран на Button.builder/GuiGraphics, схеми читаються з DataComponents і NbtIo.readCompressed, копікати через BlockState.getBlock"
- },
- {
-  "jar": "create_aeronautics_impact-1.10.0.jar",
-  "key": "Create Aeronautics Impact",
-  "kind": "third",
-  "note": "Корабли Create пробивают рельеф при ударе; требует sable 2.0.1+ и sablecompanion 1.6.0+",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "eff0a7d6ac963e749ddeb520ecfc224a7686c4b003e61d0fda5abe5c65e04d3b"
- },
- {
-  "jar": "createbigcannons-5.11.4-mc.1.20.1-forge-medieval.2.jar",
-  "key": "createbigcannons",
-  "modrinth": "create-big-cannons",
-  "curseforge": "create-big-cannons",
-  "kind": "third",
-  "mr_version": "5.11.7",
-  "mr_file": "createbigcannons-5.11.7+mc.1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/GWp4jCJj/versions/bOiDu0LS/createbigcannons-5.11.7%2Bmc.1.21.1.jar",
-  "mr_deps": [
-   "B3pb093D",
-   "LNytGWDc"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "createbigcannons-5.11.7+mc.1.21.1.jar"
- },
- {
-  "jar": "curios-forge-5.14.1+1.20.1.jar",
-  "key": "curios",
-  "modrinth": "curios",
-  "curseforge": "curios",
-  "kind": "third",
-  "mr_version": "9.6.1+1.21.1",
-  "mr_file": "curios-neoforge-9.6.1+1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "curios-neoforge-9.6.1-1.21.1.jar"
- },
- {
-  "jar": "dawnoftimebuilder-forge-1.20.1-1.5.42.jar",
-  "key": "dawnoftimebuilder",
-  "modrinth": null,
-  "curseforge": "dawn-of-time-builder",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "OK",
-  "mr_file": "dawnoftimebuilder-neoforge-1.21.1-1.6.8.jar",
-  "mr_version": "1.6.8",
-  "note": "прислан вручную; fusion optional"
- },
- {
-  "jar": "decorative_blocks-forge-1.20.1-4.1.3.jar",
-  "key": "decorative_blocks",
-  "modrinth": "decorative-blocks",
-  "curseforge": "decorative-blocks",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "Decorative Blocks-Fabric-1.20.4-5.0.2.jar",
-  "cf_latest_versions": [
-   "Fabric",
-   "1.20.4"
-  ],
-  "resolution": "REPLACED",
-  "note": "заменён одним модом empirecraft_locks поверх locks_reforged 1.21.1 (только стальные замки + фикс сундука)"
- },
- {
-  "jar": "diegesis-forge-1.20.1-1.0.0-beta.11-empirecraft.1.jar",
-  "key": "diegesis",
-  "modrinth": "diegesis",
-  "curseforge": "diegesis",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "OK",
-  "cf_file": "diegesis-neoforge-1.21.1-1.0.0-beta.21.jar",
-  "cf_count": 23,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "downedstate-neoforge-1.21.1-1.0.0.jar",
-  "key": "downedstate",
-  "modrinth": null,
-  "curseforge": "downedstate",
-  "kind": "third",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "downedstate-1.0.0.jar",
-  "cf_latest_versions": [
-   "NeoForge",
-   "1.21.1",
-   "Client",
-   "Server"
-  ],
-  "note": "MIT, NeoForge 21.1, 1.21.1: стан «збитий», повзання, таймер кровотечі, здатися, кооп-ревайв і тактичне волочіння. Замінює bleedout: обидва перехоплюють LivingDeathEvent і ревайв, разом працювати не можуть.",
-  "sha256": "8c2e8b771a1ac12b9e8e6cf01da8c637d1031a3a2753389ad584dbca71370c3f"
- },
- {
-  "jar": "DragNs_Livestock_Overhaul-1.20.1-3.9.4.jar",
-  "key": "DragNs_Livestock_Overhaul",
-  "modrinth": null,
-  "curseforge": "dragns-livestock-overhaul",
-  "kind": "third",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "DragNs_Livestock_Overhaul-1.20.1-3.9.4.jar",
-  "cf_latest_versions": [
-   "Client",
-   "1.20.1",
-   "Forge",
-   "Server"
-  ]
- },
- {
-  "jar": "Dumplings Delight-1.20.1-Forge-1.3.2.jar",
-  "key": "Dumplings Delight",
-  "modrinth": "dumplings-delight",
-  "curseforge": "dumplings-delight",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "dumplings_delight-1.16.5-1.1.jar",
-  "cf_latest_versions": [
-   "1.16.5",
-   "Forge"
-  ]
- },
- {
-  "jar": "dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar",
-  "key": "dynamic-fps",
-  "modrinth": "dynamic-fps",
-  "curseforge": "dynamic-fps",
-  "kind": "third",
-  "mr_version": "3.11.4",
-  "mr_file": "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/T238FZpQ/dynamic-fps-3.11.4%2Bminecraft-1.21.0-neoforge.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar"
- },
- {
-  "jar": "ecologics-forge-1.20.1-2.2.7.jar",
-  "key": "ecologics",
-  "modrinth": "ecologics",
-  "curseforge": "ecologics",
-  "kind": "third",
-  "mr_version": "2.3.12-NeoForge",
-  "mr_file": "Ecologics-NeoForge-1.21.1-2.3.12.jar",
-  "mr_url": "https://cdn.modrinth.com/data/NCKpPR0Z/versions/2aCTaWD7/Ecologics-NeoForge-1.21.1-2.3.12.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "Ecologics-NeoForge-1.21.1-2.3.12.jar"
- },
- {
-  "jar": "embeddium-0.3.31+mc1.20.1.jar",
-  "key": "embeddium",
-  "modrinth": "embeddium",
-  "curseforge": "embeddium",
-  "kind": "third",
-  "mr_version": "1.0.15+mc1.21.1",
-  "mr_file": "embeddium-1.0.15+mc1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/sk9rgfiA/versions/J7b96IEd/embeddium-1.0.15%2Bmc1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "embeddium-1.0.15+mc1.21.1.jar",
-  "removed": "conflicts with Veil (JarJar inside sable); Veil is required by polytone optional and sable bundles it"
- },
- {
-  "jar": "empirecraft-aim-1.0.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "024c9e9a6c7048e3f786b76d6ac5e88ee2df2b36f7027906548ffc123633f951",
-  "note": "1.21.1 port of the Thirty Years War aim overlay: cancels VanillaGuiLayers.CROSSHAIR for a charged GunItem and draws the pack crosshair plus elevation; RenderGuiLayerEvent.Pre (NeoForge 21.1), client only"
- },
- {
-  "jar": "empirecraft-armory-1.3.3.jar",
-  "key": "armory",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "порт armory 1.3.1 на NeoForge 21.1: реєстри DeferredHolder, мережа payloads (VAR_INT для кнопок каталогу), дані через CUSTOM_DATA замість NBT, Recipe API 1.21 (RecipeInput/MapCodec/StreamCodec/RecipeHolder), асемблери рецептів через AssemblyCatalog, heat TFC не підключено (дані), forge-залежність empirecraft_forging зроблена optional (рефлексія)",
-  "sha256": "1877e3810d9ca5c40f25245dc4bbb881278e09eaec9a5fa087d1cf45206ad7a5"
- },
- {
-  "jar": "empirecraft-calendar-1.2.4.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-casting-1.4.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "key": "casting",
-  "resolution": "OWN_PORT",
-  "note": "порт casting 1.4.0 на NeoForge 21.1/TFC 4.2.16: DeferredRegister/Registries, IMold+HeatCapability из component.*, casting-рецепт через registry access, ресурси перегенеровано під pack_format 34 (recipe/, tags/item, c:-теги), рецепти/теги з overgeared та відсутніх у паку модів вирізано; CrucibleRefining зведено до isFlux (сталь у 1.21 задається даними)",
-  "sha256": "89e94cb04565060db52d8fd7f2723f4a95660d10c4129bdb0e85e106a4609c40"
- },
- {
-  "jar": "empirecraft-chinese-1.1.0.jar",
-  "key": "chinese-weapons",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "адаптер Chinese Weapons (BSD-3, авторські моделі не змінюються) до правил Empirecraft на 1.21.1: профілі ламелярної броні та кінської броні, види зброї, якість джевелінів, заборона зачарувань, збірка кінської броні зі шкіри/вовни/нитки. Mixin-цілі звірені з empirecraft-armory-1.3.1 та empirecraft-forging-1.2.1",
-  "sha256": "a85bc9f46776bdcf5ea340b6e89f1dfb377359e2049bfc0b5a4438605cace0c5"
- },
- {
-  "jar": "empirecraft-civic-events-1.0.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-claim-guard-1.0.2.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-client-debug-1.0.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-client-debug-1.1.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "14e0bacc33ff14b720c7071d6a6c5fed553a67f59b8ab9b138525fdc00a493af",
-  "note": "1.21.1 port: RenderFrameEvent.Pre/Post + ClientTickEvent.Pre/Post (RenderTickEvent removed), Checkbox.builder, OptionsScreen moved to screens.options, ClientLevel.getEntityCount; JFR profile unchanged"
- },
- {
-  "jar": "empirecraft-content-policy-1.2.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "99565aa339db9f1419b77e9b04338bf2c06e0aa1c648fa16a6b21f199ed29f17"
- },
- {
-  "jar": "empirecraft-content-policy-1.2.0.jar",
-  "key": "Empirecraft Content Policy",
-  "kind": "own",
-  "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "99565aa339db9f1419b77e9b04338bf2c06e0aa1c648fa16a6b21f199ed29f17"
- },
- {
-  "jar": "empirecraft-content-trim-1.0.1.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-content-trim-1.1.0.jar",
-  "key": "Empirecraft Content Trim",
-  "kind": "own",
-  "note": "Вырезает лишние дропы и мобов, которых нет в паке",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "1616728f1b51c700ee1d6b854406d7d0cb868a699a10c59c0c43c785995151ce"
- },
- {
-  "jar": "empirecraft-earth-0.1.3.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-engagement-1.1.2.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-equine-genetics-1.0.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-fauna-1.2.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-flags-1.0.0.jar",
-  "key": "naval-flags",
-  "kind": "own",
-  "resolution": "OWN_FORK",
-  "modrinth": null,
-  "note": "перенос корабельных флагов с VS на Sable: режимы PIRATE/PEACEFUL/STATE, ширина по корпусу, флаг «честный» только при чистой ткани; привязка к подуровню через SubLevelContainer",
-  "sha256": "479f1510bad2dec95834f16ea5e6c2c62a99cfc4f6e68bb1c8494cc577555dae"
- },
- {
-  "jar": "empirecraft-flora-rules-1.0.2.jar",
-  "key": "flora-rules",
-  "kind": "own",
-  "resolution": "OWN_FORK",
-  "modrinth": null,
-  "note": "правила floraexpansion вместо ASM-патча: климат для льна (5…27 °C, влажность ≥20), сбор корзиной через проверку привата, урезанная вкладка креатива по тегу empirecraft_visible, семена льна у странствующего торговца",
-  "sha256": "a8b63bad7dbd685d12c93e2677d6b859d0b9ae16163783831665b8a69a1bb6f7"
- },
- {
-  "jar": "empirecraft-home-1.21.1-1.0.1.jar",
-  "key": "home",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT)",
-  "sha256": "5230ae8bf8365fa939725622a9b16227d2e4b5bc16302aa737fee6c173a0d658"
- },
- {
-  "jar": "empirecraft-feudal-1.3.3.jar",
-  "key": "empirecraft_feudal",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "Феодальний плагін: договори, гільдії із замовленнями (етапи з частками оплати, оцінка гільдії 1–5), валюта на золотому резерві, ринки з аукціонами й ярмарками, валютна біржа з AMM, політикою, графіками й книгою лімітних ордерів (/fx order sell|buy|list|mine|cancel, ескроу та 30-денне істечення), флот на Sable, правила війни (ArmyPolicy). Фізичне золото: /cu ingots deposit|collect|buy (1 злиток = 1.00 ЗО). Меню міста (/townmenu): огляд, мешканці, договори, гільдії, ринок, біржа, держава. Іконки меню через empirecraft_menu_art. З 1.3.2 біржа з меню показує всі відкриті лоти (/fx order list без аргументів) і власні ордери з резервом («Мої ордери» в екрані обміну). З 1.3.3 Discord-бот: повідомлення з чергою в світі, токен лише зі змінної оточення (config/empirecraft-feudal-discord.json), /feudaldiscord status|test|retry|reload; сповіщення на дошку міста й етапи замовлень гільдій. Ще не перенесено: нічого (бот чекає запрошення на сервер і ID каналів). Власна текстура вікна — з 1.1.0: assets/empirecraft_feudal/textures/gui/town_menu.png (176×222, пергамент + сітка 9×6). З 1.3.0: власні загони міста (/army levy form|join|leave|list|info|wage) з жалованям із казни та пайками з комори, рекрутський ринок (/recruits buy|assign|dismiss|list|prices), кредит міст і контракти поставки з дошкою оголошень (/market loan|deal|notice).",
-  "sha256": "cc61207725dc2658b363d4a10cd65bc1b6654f7e86f7e50683946540637a2bd6"
- },
- {
-  "jar": "empirecraft-forging-1.2.2.jar",
-  "key": "forging",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "порт forging-balance 1.2.1 на NeoForge 21.1: SRG→mojmap, CUSTOM_DATA замість тегів, DeferredHolder/Registries, LivingDamageEvent.Pre, BuildCreativeModeTabContentsEvent, MobEffectEvent.Applicable.Result; overgeared прибрано повністю — його роль на immersive_smithing (сталеві листи tfc:metal/sheet/steel, maximilian через immersive_smithing:smithing proto-рецепти); pack_format 34, neoforge.mods.toml",
-  "sha256": "03e0d006522e0fcae70c09fb88dc45afba1da49e535d937e5b6e8385c7b21453"
- },
- {
-  "jar": "empirecraft-handbook-1.0.9-neoforge.jar",
-  "key": "handbook",
-  "kind": "own",
-  "resolution": "OWN_FORK",
-  "modrinth": null,
-  "note": "справочник Patchouli пересобран под NeoForge 21.1: neoforge.mods.toml, data/<ns>/recipe, компоненты вместо nbt, pack_format 34",
-  "sha256": "12859cb9411f84938e4e3c17440db8a578e9f9376f5687d08a350b8ed88f3583"
- },
- {
-  "jar": "empirecraft-immersive-crafts-1.1.0.jar",
-  "kind": "OWN_PORT",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "ffbfb0ed90e085fe94ec8defb97fef997c452735177cf40acf8abde489b444f8",
-  "note": "1.21.1 port: hide mounting, silver frames (tfc silver), gem tags on c:, conditions on neoforge:conditions, mixin treats immersive_tanning:finished_leather as harness leather (ModTags, binding leather and scraps excluded)"
- },
- {
-  "jar": "empirecraft-interactions-1.2.2.jar",
-  "key": "gameplay-interactions",
-  "kind": "own",
-  "resolution": "OWN_PORT",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "0406ab0e0e79aa23b6f37c4d9a145998ba4427a5dc376a4f22e0a5ce8e15bb74"
- },
- {
-  "jar": "empirecraft-interactions-1.2.2.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "0406ab0e0e79aa23b6f37c4d9a145998ba4427a5dc376a4f22e0a5ce8e15bb74"
- },
- {
-  "jar": "empirecraft-layered-armor-1.2.1.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-locks-1.0.2.jar",
-  "key": "Empirecraft Locks",
-  "kind": "own",
-  "note": "steel-only locks plus shuffled/cooldown picking session merged in; claim check via townyforge",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "a26da573da29c60f4e45521251a885c60b7dc2be546d9a9a0360f28c69d5b2a6"
- },
- {
-  "jar": "empirecraft-locks-compat-1.0.1.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "REPLACED",
-  "note": "заменён одним модом empirecraft_locks поверх locks_reforged 1.21.1 (только стальные замки + фикс сундука)"
- },
- {
-  "jar": "empirecraft-menu-art-1.1.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-menu-art-1.2.0.jar",
-  "key": "Empirecraft Menu Art",
-  "kind": "own",
-  "note": "Своё оформление меню/экранов; JEI опционально",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "5f353798c1af0223cba60b870bff5862bb204c00ba18eb568da5b71956201914"
- },
- {
-  "jar": "empirecraft-no-end-1.0.2.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-no-end-1.1.1.jar",
-  "key": "Empirecraft No End",
-  "kind": "own",
-  "note": "repacked to 1.21 data layout (152 recipe stubs -> recipe/, result.id, neoforge:conditions); dropped 3 stale fruitsdelight jelly recipes that overrode the 1.21 ones; empty loot table for ecologics pale_moss_layer (missing item)",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "326cb6d5b6922989e80a9b22681430456aa52b05474391adfa22ee551605d9a5"
- },
- {
-  "jar": "empirecraft-ore-retrogen-1.1.1.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-pack-fixes-1.21.1-1.3.2.jar",
-  "kind": "OWN_PORT",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "2f7b816e0325432942f07f8307f325adb44980baa9e8249c73aed3229c50682a",
-  "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
- },
- {
-  "jar": "empirecraft-potato-1.0.0.jar",
-  "key": "potato-client",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "клієнтський пресет для слабких ПК з 1.20.1: міксин OptionInstance.get підміняє лише біоми/mipmap/AO/хмари/тіні/Fabulous, Options.save пише власні значення гравця; перемикання в екрані конфігурації NeoForge (IConfigScreenFactory), налаштування в config/empirecraft-potato.json; зберігає дистанцію, листя, частинки, звук і керування",
-  "sha256": "988acd61288ba5075344ca1d225322219c76b853ebdd90d5b0a2783714a54663"
- },
- {
-  "jar": "empirecraft-provenance-1.0.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-provenance-1.1.0.jar",
-  "key": "Empirecraft Provenance",
-  "kind": "own",
-  "note": "Происхождение предмета в тултипе (кто скрафтил/где добыт)",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "88e894de818a04aa277d96b98cfc6405bb47f3ebb74a64ace2ff7371c21f6edf"
- },
- {
-  "jar": "empirecraft-seasonal-leaves-1.3.4.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-ship-cannons-1.2.1.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "REMOVED",
-  "note": "наш мод на VS-API; пушки — CBC + Siegeworks на Sable"
- },
- {
-  "jar": "empirecraft-ship-physics-1.2.3.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "REMOVED",
-  "note": "наш мод на VS-API; физику отдаём Sable (Create: Aeronautics)"
- },
- {
-  "jar": "empirecraft-stamina-1.4.2.jar",
-  "kind": "own",
-  "note": "Сила дає стаміну (+25% запас, +35% відновлення) і +8% урону в ближньому бою замість +3 до урону; опис ефекту в підказці предмета",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "4be783e1b6b0ddbbda6a22247c85d0dccc9729392c10943fc74a32b44fc1244e"
- },
- {
-  "jar": "empirecraft-survival-1.3.1.jar",
-  "key": "Empirecraft Survival",
-  "kind": "own",
-  "note": "Настройки Legendary Survival Overhaul под пак",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "b7feba3902bde172bc4092406bbe080ef948ede76a27724dbe41e4bfe5c689e9"
- },
- {
-  "jar": "empirecraft-tfc-1.1.3.jar",
-  "key": "tfc-integration",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "порт tfc-integration 1.0.11 на NeoForge 21.1/TFC 4.2.16: капабилити чанка → AttachmentType, GlobalLootModifier на MapCodec, ItemStack.parseOptional, почви через SoilBlockType.Variant (порядки ґрунтів 1.21), Fertilizer з net.dries007.tfc.util.data, capability жорна через RegisterCapabilitiesEvent; прибрані міксини під відсутні API (Drinkable/Glass/Farmland/Nest/Calendar, naturalist-ведмеді). 1.1.0: RockFallback + RockDataMixin — камінь/камінці в чанках без TFC-генератора беруться з MaterialPalette",
-  "sha256": "395678b0923bcee19436ded40356d5300fde60feb560292061dce647ecfccc2e"
- },
- {
-  "jar": "empirecraft-titles-resources-1.0.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-siegeworks-0.1.0-beta.11.1-empirecraft.1.jar",
-  "key": "empirecraft_siegeworks",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "аддон до siegeworks на NeoForge 21.1: TownyGate тепер читає претензії з empirecraft-towns (TownyForge.isClaimed/atWarWith), бомби й уламки не проходять крізь чужі клейми, лагоджений кеш драбин; JEI-плагін і blueprint-дані перенесені, overgeared:* замінено на tfc:metal/ingot|sheet/steel, рецепт бочки переписано на crafting_shaped",
-  "sha256": "9b4fa2e08b81248060d00fb6fe6358e309d3d64400a14377dc16583105b315f0"
- },
- {
-  "jar": "empirecraft-town-menus-3.0.0.jar",
-  "key": "empirecraft_town_menus",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "экраны міста/ринку/гільдії на NeoForge payloads; дані бере з empirecraft_townymap",
-  "sha256": "58edbdca9cdcb5fc3ba03db8d2860d02bd6cb7c1f3d69486229b3dd0cb729e02"
- },
- {
-  "jar": "empirecraft-towns-1.1.0.jar",
-  "key": "townyforge",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "замена Towny-плагина на мод: міста, нації, клейми по чанках, захист лома/ставки/використання, /town і /nation, торговий центр; SavedData у світі, JSON-снапшот для карті (integrationSnapshot) і feudal-шар; публічний API townAt/isClaimed/mayBuild; нативна економіка (Markets/EconomyStore): золотий резерв, ЗО/ЗГ, обмін з 2% комісією, внесок і погашення злитками; податок з жителів у касу міста раз на добу, /town tax|treasury|withdraw; податок збирається за календарною добою TFC (48 хв), зависимість tfc; провінції feudal: графства/герцогства з центром і васалами, /realm found|join|leave|dissolve|list, feudal-шар з COUNTY/DUCHY; дипломатія feudal: договори ALLIANCE/NONAGGRESSION/TRADE/PASSAGE, війна/мир, /diplo, облога чужих клеймів під час війни; спадкування feudal: спадкоємець з підтвердженням, /town heir|abdicate, автопередача після 14 діб неактивності мера; союзи feudal: Union зі статутом, запрошенням і лідером, /union, заборона війни між членами; титули feudal: Король/Герцог/Граф/Барон за фактичним естейтом, префікс у чаті й /town title; друк валют: кожна нація карбує власну монету з резервом у касі столиці (/mint new|issue), обмін між будь-якими кодами; політичний ранг feudal: Stage (поселення…імперія, вільне місто/торговельна республіка) у нації, /realm stage показує чек-лист (міста, герцогства, ринки, мешканці, скарбниця столиці), /realm advance confirm підвищує ранг володарем столиці; титул правителя береться з рангу, centralization у відсотках; васалітет feudal: Fealty (данина з казни столиці васала до казни сюзерена кожні N реальних діб, 3 прострочення = BROKEN, права alliance/diplomacy/war/vassals ALLOW|CONSENT|DENY, CONSENT забороняє васалу самостійно оголошувати війну), команди /fealty offer|accept|end|terms|list; провізія feudal: Provisions (комора міста в одиницях голоду, доба коштує чанки x сезонний тариф 80/40/64/120, /provision status|deposit, голод >=2 днів блокує /town add і вішає Slowness на мешканців, місто не видаляється); рада нації feudal: Council (голосування мерів міст: tax, levy, war, peace; строк 1 реальна доба, кворум половина міст, більшість за; рішення застосовується саме: податок, разовий збір у казну столиці, війна/мир; /council propose|vote|list|close); дошка замовлень feudal: Orders (мер виставляє замовлення на предмет з казни міста в заставу, будь-хто здає предмети й отримує оплату на баланс ЗО, скасування повертає невитрачену заставу; /order post|deliver|cancel|list); облігації feudal: Bonds (мер випускає облігації, жителі купують за баланс ЗО в казну міста, у строк місто платить номінал+відсоток з казни, нестача позначається DEFAULTED з сумою боргу; /bond issue|buy|list)",
-  "sha256": "da5f6ce295b49da0825f5e338c2e677b7187e40c9b3a6d5497c95877b72704cf"
- },
- {
-  "jar": "empirecraft-towny-forge-0.6.0.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-towny-journeymap-1.14.1.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-townymap-1.14.5-neoforge.jar",
-  "key": "empirecraft_townymap",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap; 1.14.5 — пересобрано из исправленного источника (климат и осадки берутся по коду Кёппена (getSerializedName) вместо ordinal; TFC 4.x отдаёт 31 класс вместо 12)",
-  "sha256": "3610bc854f41505cf6312f2e61ee8bfebe665326cc1fb231933bf0861e056f16"
- },
- {
-  "jar": "empirecraft-wildlife-1.0.0.jar",
-  "key": "Empirecraft Wildlife",
-  "kind": "own",
-  "note": "Спавн животных и диких растений по TFC-климату (карты TFC Real World) и сезону TFC; замена полигонов earth-geography и таблицы nearby-fauna",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "74a432903597fa6c5f47c8369077d7be084ed5e057c09ea9dfd0bd256de5f1a8"
- },
- {
-  "jar": "empirecraft-wildlife-1.0.1.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "empirecraft-workshop-1.0.0.jar",
-  "key": "workshop-balance",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OK",
-  "note": "наш патч поверх siegeworks beta.11: топливо, сохраняемые партии отливки, ввод диаметра в меню; Forge 1.20.1 -> NeoForge 21.1",
-  "sha256": "267a3e3eca93f80c349e03f75f6e9d1a4c15bedd27c8992f5ee4f9c162752461"
- },
- {
-  "jar": "empirecraft-world-rules-1.0.0.jar",
-  "key": "world-rules",
-  "kind": "own",
-  "resolution": "OWN_FORK",
-  "modrinth": null,
-  "note": "правила мира для 1.21.1: чары и зельеварение закрыты (миксины на EnchantmentMenu.clickMenuButton, BrewingStandBlockEntity.doBrew/isBrewable, рецепты верстака/варильной стойки с neoforge:false), двери Create не ставятся, сохранённые сделки жителей чистятся от выведенных предметов, семена и саженцы у странствующего торговца",
-  "sha256": "708dad2e056c6afff0d02500f6cf81e56a7a413907c7637b61c7fab81352fb51"
- },
- {
-  "jar": "empirecraft-world-rules-1.0.4.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null
- },
- {
-  "jar": "entityculling-forge-1.11.3-mc1.20.1.jar",
-  "key": "entityculling",
-  "modrinth": "entityculling",
-  "curseforge": "entityculling",
-  "kind": "third",
-  "mr_version": "1.12.2",
-  "mr_file": "entityculling-neoforge-1.12.2-mc1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/8uamSG2K/entityculling-neoforge-1.12.2-mc1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
-  "key": "epic-knights-all-in-one",
-  "modrinth": "epic-knights-shields-armor-and-weapons",
-  "curseforge": "epic-knights-armor-and-weapons",
-  "kind": "third",
-  "mr_version": "10.17",
-  "mr_file": "epic-knights-1.21.1-neoforge-10.17.jar",
-  "mr_url": "https://cdn.modrinth.com/data/L6jvzao4/versions/Pzhaw0LB/epic-knights-1.21.1-neoforge-10.17.jar",
-  "mr_deps": [
-   "9s6osm5g",
-   "lhGA9TYQ"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "epic-knights-1.21.1-neoforge-10.17.jar"
- },
- {
-  "jar": "epic-knights-thirty-years-war-1.20.1-forge-1.3-empirecraft.1.jar",
-  "key": "epic-knights-thirty-years-war",
-  "modrinth": null,
-  "curseforge": "epic-knights-thirty-years-war",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "epic-knights-thirty-years-war-1.21.1-neoforge-1.3.jar",
-  "cf_count": 1,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2-empirecraft.1.jar",
-  "key": "epicdeathscreen",
-  "modrinth": null,
-  "curseforge": "epic-death-screen",
-  "kind": "own",
-  "mr_version": "2.0",
-  "mr_file": "epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar",
-  "mr_url": "https://cdn.modrinth.com/data/NBq5BYpp/versions/L3hQRVlG/epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar",
-  "resolution": "OWN_FORK",
-  "note": "апстрим 1.21.1 + оверлей Empirecraft: profiles.tsv (61 правило), uk-локаль, подмена кассеты и точные id урона (ASM-патч по mojmap)",
-  "sha256": "f7e411710172ef8eb103c0205e085193cbb563d9ff19810121e07734c1bdd908"
- },
- {
-  "jar": "epicknights_open_helms-1.3-forge-1.20.1.jar",
-  "key": "epicknights_open_helms",
-  "modrinth": null,
-  "curseforge": "epic-knights-open-helms",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "epicknights_open_helms-1.0.0-neoforge.jar",
-  "cf_count": 1,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "etched-3.0.4.jar",
-  "key": "etched",
-  "modrinth": "etched",
-  "curseforge": "etched",
-  "kind": "third",
-  "mr_version": "5.1.0",
-  "mr_file": "etched-5.1.0.jar",
-  "mr_url": "https://cdn.modrinth.com/data/zi3Fnfmc/versions/h6eJfwiW/etched-5.1.0.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "etched-5.1.0.jar"
- },
- {
-  "jar": "fancytabsections-6.2.3-FORGE-1.20.1.jar",
-  "key": "fancytabsections",
-  "modrinth": null,
-  "curseforge": "fancytab-sections",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "OK",
-  "mr_file": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
-  "mr_version": "6.2.1",
-  "note": "прислан вручную"
- },
- {
-  "jar": "FarmersDelight-1.20.1-1.3.4-empirecraft.1.jar",
-  "key": "FarmersDelight",
-  "modrinth": "farmers-delight",
-  "curseforge": "farmers-delight",
-  "kind": "third",
-  "mr_version": "1.21.1-1.3.4",
-  "mr_file": "FarmersDelight-1.21.1-1.3.4.jar",
-  "mr_url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "FarmersDelight-1.21.1-1.3.4.jar"
- },
- {
-  "jar": "farmersrespite-1.20.1-2.1.2-empirecraft-recipes.2.jar",
-  "key": "farmersrespite",
-  "modrinth": "farmers-respite",
-  "curseforge": "farmers-respite",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "farmersrespite-1.20.1-2.1.2.jar",
-  "cf_latest_versions": [
-   "Client",
-   "1.20.1",
-   "Forge",
-   "Server"
-  ]
- },
- {
-  "jar": "FastFurnace-1.20.1-8.0.2.jar",
-  "key": "FastFurnace",
-  "modrinth": "fast-furnace",
-  "curseforge": "fastfurnace",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "OK",
-  "cf_file": "FastFurnace-1.21.1-9.0.1.jar",
-  "cf_count": 2,
-  "cf_versions": [
-   "1.21.1",
-   "NeoForge"
-  ]
- },
- {
-  "jar": "FastSuite-1.21.1-6.0.7.jar",
-  "key": "FastSuite",
-  "kind": "third",
-  "note": "Ускоряет поиск рецептов; нужен Placebo",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "cf4be0fb960654527d971b6848087c29cbef5fbe849ec9945a5259f75a72c354"
- },
- {
-  "jar": "ferritecore-6.0.1-forge.jar",
-  "key": "ferritecore",
-  "modrinth": "ferrite-core",
-  "curseforge": "ferritecore",
-  "kind": "third",
-  "mr_version": "7.0.3-neoforge",
-  "mr_file": "ferritecore-7.0.3-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "floraexpansion-0.5-empirecraft.2-forge-mc1.20.1.jar",
-  "key": "floraexpansion",
-  "modrinth": null,
-  "curseforge": "flora-expansion",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "floraexpansion-0.5-neoforge-mc1.21.1.jar",
-  "cf_count": 8,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "foxrallsvisors-1.0.6.jar",
-  "key": "foxrallsvisors",
-  "modrinth": null,
-  "curseforge": "foxralls-visors",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "foxrallsvisors-1.0.6.jar",
-  "cf_count": 1,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge"
-  ],
-  "sha256": "85cadde3c08423596ea58d5202be7f518c5c6b8db36ee07aaa0ed9d3c8b41d58"
- },
- {
-  "jar": "fruitsdelight-1.1.3-empirecraft-recipes.1.jar",
-  "key": "fruitsdelight",
-  "modrinth": "fruits-delight",
-  "curseforge": "fruits-delight",
-  "kind": "third",
-  "mr_version": "1.2.14+2",
-  "mr_file": "fruitsdelight-1.2.14+2.jar",
-  "mr_url": "https://cdn.modrinth.com/data/g6sbyCTu/versions/ShFcCgXD/fruitsdelight-1.2.14%2B2.jar",
-  "mr_deps": [
-   "R2OftAxM"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "fruitsdelight-1.2.14-2.jar"
- },
- {
-  "jar": "fusion-1.3.16-neoforge-mc1.21.1.jar",
-  "key": "fusion",
-  "modrinth": "fusion-connected-textures",
-  "kind": "dependency",
-  "mr_version": "1.3.16",
-  "mr_file": "fusion-1.3.16-neoforge-mc1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/p19vrgc2/versions/AYDaLPK8/fusion-1.3.16-neoforge-mc1.21.1.jar",
-  "mr_status": "OK",
-  "resolution": "OK",
-  "note": "optional зависимость dawnoftimebuilder",
-  "sha256": "29920a6838f4f942947d208349480d7f5737f9fac6411c6eac5f3e824a438048"
- },
- {
-  "jar": "fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
-  "key": "Fzzy Config",
-  "kind": "third",
-  "note": "Библиотека конфигов, нужна Particle Core",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "414782aba00502349da192c1affcd4cbaf653119ec26605453f1b0690b3f8cc5"
- },
- {
-  "jar": "gardentrails-neoforge-1.21.1-0.2.4-empirecraft.8.jar",
-  "key": "gardentrails",
-  "modrinth": "garden-trails",
-  "curseforge": "garden-trails",
-  "kind": "own",
-  "resolution": "OWN_PATCH",
-  "mr_version": "0.2.4",
-  "mr_file": "gardentrails-neoforge-1.21.1-0.2.4.jar",
-  "mr_url": "https://cdn.modrinth.com/data/oEUTaykr/versions/z6aW3Swm/gardentrails-neoforge-1.21.1-0.2.4.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "gardentrails-neoforge-1.21.1-0.2.4.jar",
-  "sha256": "61b61baa05d4657be096446ec06066a5c6180716958ee628eba6d929cbcf27c7",
-  "note": "патч поверх upstream 0.2.4 (1.21.1): рис, кукурудза, виноград, саке та легасі-стріли виведені з реєстрації (RetiredItem/порожній блок), прибрані з креативної вкладки, вирізані рецепти, лут, worldgen, теги й критерії досягнень; умови neoforge:mod_loaded для grappling_hook і silk_lead; .8 — плейсхолдер RetiredItem створюється один раз при завантаженні класу, а не під час побудови креативних вкладок (Registry is already frozen)"
- },
- {
-  "jar": "geckolib-forge-1.20.1-4.8.4.jar",
-  "key": "geckolib",
-  "modrinth": "geckolib",
-  "curseforge": "geckolib",
-  "kind": "third",
-  "mr_version": "4.9.6",
-  "mr_file": "geckolib-neoforge-1.21.1-4.9.6.jar",
-  "mr_url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "geckolib-neoforge-1.21.1-4.9.6.jar"
- },
- {
-  "jar": "genshinstrument-1.20-1.20.1-5.0.jar",
-  "key": "genshinstrument",
-  "modrinth": null,
-  "curseforge": "genshinstrument",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "REMOVED",
-  "note": "по решению владельца"
- },
- {
-  "jar": "hamzabus_ottoman_mod-1.0.5-neoforge-1.21.1.jar",
-  "key": "hamzabus_ottoman_mod",
-  "modrinth": null,
-  "curseforge": "hamzabus-ottoman-mod",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "PATCHED",
-  "mr_file": "hamzabus_ottoman_mod-1.0.5-neoforge-1.21.1.jar",
-  "mr_version": "1.0.5",
-  "note": "repacked: global loot list moved to data/neoforge",
-  "sha256": "2d72ceb568ea34323e9604b4aae12824063b1ba9126383ccfb5c5c25192f22a4"
- },
- {
-  "jar": "handcrafted-forge-1.20.1-3.0.6.jar",
-  "key": "handcrafted",
-  "modrinth": "handcrafted",
-  "curseforge": "handcrafted",
-  "kind": "third",
-  "mr_version": "4.0.3",
-  "mr_file": "handcrafted-neoforge-1.21.1-4.0.3.jar",
-  "mr_url": "https://cdn.modrinth.com/data/pJmCFF0p/versions/JfqnpP2Z/handcrafted-neoforge-1.21.1-4.0.3.jar",
-  "mr_deps": [
-   "G1hIVOrD"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "handcrafted-neoforge-1.21.1-4.0.3.jar"
- },
- {
-  "jar": "handson_delight-forge-1.20.1-1.5.0-empirecraft.1.jar",
-  "key": "handson_delight",
-  "modrinth": null,
-  "curseforge": "handson-delight",
-  "kind": "third",
-  "cf_status": "NONE"
- },
- {
-  "jar": "hearth_and_home-forge-1.20.1-2.0.3.jar",
-  "key": "hearth_and_home",
-  "modrinth": "hearth-and-home",
-  "curseforge": "hearth-and-home",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "hearth_and_home-forge-1.20.1-2.0.3.jar",
-  "cf_latest_versions": [
-   "Client",
-   "1.20.1",
-   "Forge",
-   "Server"
-  ],
-  "resolution": "REMOVED",
-  "note": "сборки под 1.21.1 нет"
- },
- {
-  "jar": "ImmediatelyFast-Forge-1.5.5+1.20.4.jar",
-  "key": "ImmediatelyFast",
-  "modrinth": "immediatelyfast",
-  "curseforge": "immediatelyfast",
-  "kind": "third",
-  "mr_version": "1.6.15+1.21.1-neoforge",
-  "mr_file": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/EJzmEPZV/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar"
- },
- {
-  "jar": "immersive-jewelry-1.2.1-empirecraft.2.jar",
-  "key": "immersive_jewelry",
-  "kind": "own",
-  "resolution": "OWN_FORK",
-  "modrinth": null,
-  "curseforge": "immersive-jewelry",
-  "note": "перенос 1.20.1 Forge → 1.21.1 NeoForge: neoforge.mods.toml, pack_format 34, data/<ns>/recipe и advancement, теги c:, neoforge:conditions, компоненты вместо nbt, loot_modifiers в data/neoforge",
-  "sha256": "bac63ece90f1d3a667645d84950c3b194410fca0bfcae9b025e354270ed3c798"
- },
- {
-  "jar": "immersive-smithing-1.3.1-empirecraft.8.jar",
-  "key": "immersive-smithing",
-  "modrinth": null,
-  "curseforge": "immersive-smithing",
-  "kind": "third",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "immersive-smithing-1.3.2.jar",
-  "cf_latest_versions": [
-   "Client",
-   "1.20.1",
-   "Forge",
-   "Server"
-  ],
-  "resolution": "OWN_PORT",
-  "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt; .8 — clearSynced ловит RuntimeException от acceptConfig, выход из мира не падает, когда ModConfig ещё не зарегистрирован",
-  "sha256": "31a2551736f311e1a3766b605a420b023b0baf862bb45eb15f3b968df2876bb6"
- },
- {
-  "jar": "immersive-tanning-1.4.1-empirecraft.3.jar",
-  "key": "immersive_tanning",
-  "modrinth": null,
-  "curseforge": "immersive-tanning",
-  "kind": "third",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "immersive-tanning-1.4.0.jar",
-  "cf_latest_versions": [
-   "Client",
-   "1.20.1",
-   "Forge",
-   "Server"
-  ],
-  "resolution": "OWN_PORT",
-  "note": "1.21.1 port; data pack repacked to the 1.21 layout: recipes->recipe, tags/items->tags/item, advancements->advancement, result.item->result.id, conditions->neoforge:conditions, forge: tags->c:, global loot list moved to data/neoforge",
-  "sha256": "391ff72c8fa3448df84d4329de08b7a98a724953455e2d74ff7e341bd80be2d5"
- },
- {
-  "jar": "immersive_melodies-0.8.0+1.20.1-forge.jar",
-  "key": "immersive_melodies",
-  "modrinth": "immersive-melodies",
-  "curseforge": "immersive-melodies",
-  "kind": "third",
-  "mr_version": "0.8.5+1.21.1",
-  "mr_file": "immersive_melodies-neoforge-0.8.5+1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/TaSmHw8V/versions/otut4rwX/immersive_melodies-neoforge-0.8.5%2B1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "immersive_melodies-neoforge-0.8.5-1.21.1.jar"
- },
- {
-  "jar": "immersive_paintings-0.6.13+1.20.1-forge.jar",
-  "key": "immersive_paintings",
-  "modrinth": "immersive-paintings",
-  "curseforge": "immersive-paintings",
-  "kind": "third",
-  "mr_version": "0.8.1+1.21.1",
-  "mr_file": "immersive_paintings-neoforge-1.21.1-0.8.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/6txNkua3/versions/N6FSewpt/immersive_paintings-neoforge-1.21.1-0.8.1.jar",
-  "mr_deps": [
-   "hYykXjDp"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "immersive_paintings-neoforge-1.21.1-0.8.1.jar"
- },
- {
-  "jar": "Jade-1.20.1-Forge-11.13.3.jar",
-  "key": "Jade",
-  "modrinth": "jade",
-  "curseforge": "jade",
-  "kind": "third",
-  "mr_version": "15.10.6+neoforge",
-  "mr_file": "Jade-1.21.1-NeoForge-15.10.6.jar",
-  "mr_url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/eYz2YBGT/Jade-1.21.1-NeoForge-15.10.6.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "Jade-1.21.1-NeoForge-15.10.6.jar"
- },
- {
-  "jar": "jei-1.20.1-forge-15.56.0.205.jar",
-  "key": "jei",
-  "modrinth": "jei",
-  "curseforge": "jei",
-  "kind": "third",
-  "mr_version": "19.76.1.484",
-  "mr_file": "jei-1.21.1-neoforge-19.76.1.484.jar",
-  "mr_url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar",
-  "mr_deps": [
-   "7tEfOcA7"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "jei-1.21.1-neoforge-19.76.1.484.jar"
- },
- {
-  "jar": "journeymap-forge-1.20.1-6.0.7.jar",
-  "key": "journeymap",
-  "modrinth": "journeymap",
-  "curseforge": "journeymap",
-  "kind": "third",
-  "mr_version": "1.21.1-6.0.10+neoforge",
-  "mr_file": "journeymap-neoforge-1.21.1-6.0.10.jar",
-  "mr_url": "https://cdn.modrinth.com/data/lfHFW1mp/versions/8eitHTkG/journeymap-neoforge-1.21.1-6.0.10.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "journeymap-neoforge-1.21.1-6.0.10.jar"
- },
- {
-  "jar": "knockedback-1.20.1-1.1.2.jar",
-  "key": "knockedback",
-  "kind": "third",
-  "modrinth": null,
-  "curseforge": "knockedback",
-  "resolution": "REMOVED",
-  "note": "All Rights Reserved и только 1.20.1; заменён нашим DownedState. Автору написать про порт под 1.21.1 NeoForge"
- },
- {
-  "jar": "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
-  "key": "konkrete",
-  "modrinth": "konkrete",
-  "curseforge": "konkrete",
-  "kind": "third",
-  "mr_version": "1.9.9-1.21-neoforge",
-  "mr_file": "konkrete_neoforge_1.9.9_MC_1.21.jar",
-  "mr_url": "https://cdn.modrinth.com/data/J81TRJWm/versions/stJDU839/konkrete_neoforge_1.9.9_MC_1.21.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "konkrete_neoforge_1.9.9_MC_1.21.jar"
- },
- {
-  "jar": "kotlinforforge-4.12.0-all (1).jar",
-  "key": "kotlinforforge",
-  "modrinth": "kotlin-for-forge",
-  "curseforge": "kotlin-for-forge",
-  "kind": "third",
-  "mr_version": "5.13.0",
-  "mr_file": "kotlinforforge-5.13.0-all.jar",
-  "mr_url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "kotlinforforge-5.13.0-all.jar"
- },
- {
-  "jar": "krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1.jar",
-  "key": "Krypton Reno",
-  "kind": "third",
-  "note": "Сетевая оптимизация: сжатие и буферы пакетов для мультиплеера",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "05ebe849611daafe533fc57ed9b5156edfa9157ced04d38a7860b1e2075984b9"
- },
- {
-  "jar": "kubejs-forge-2001.6.5-build.26.jar",
-  "key": "kubejs",
-  "modrinth": "kubejs",
-  "curseforge": "kubejs",
-  "kind": "third",
-  "mr_version": "2101.7.2-build.381",
-  "mr_file": "kubejs-neoforge-2101.7.2-build.381.jar",
-  "mr_url": "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar",
-  "mr_deps": [
-   "iHLDc0eo",
-   "sk9knFPE"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "kubejs-neoforge-2101.7.2-build.381.jar"
- },
- {
-  "jar": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar",
-  "key": "legendarysurvivaloverhaul",
-  "modrinth": "legendary-survival-overhaul",
-  "curseforge": "legendary-survival-overhaul",
-  "kind": "third",
-  "mr_version": "1.21.1-2.4.7.2",
-  "mr_file": "legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
-  "mr_url": "https://cdn.modrinth.com/data/TQr3t8Sb/versions/AZzEduN3/legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
-  "note": "база для empirecraft_survival; берём официальную сборку 1.21.1"
- },
- {
-  "jar": "letsdo-API-forge-1.2.15-forge.jar",
-  "key": "letsdo-API",
-  "modrinth": "letsdo-api",
-  "curseforge": "letsdo-api",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "resolution": "OK",
-  "mr_file": "letsdo-API-forge-1.3.0-beta-release-forge.jar",
-  "mr_version": "1.3.0-beta",
-  "note": "прислан вручную"
- },
- {
-  "jar": "letsdo-foundation-neoforge-1.1.0.jar",
-  "key": "foundation",
-  "modrinth": "lets-do-foundation",
-  "kind": "dependency",
-  "mr_version": "1.1.0",
-  "mr_file": "letsdo-foundation-neoforge-1.1.0.jar",
-  "mr_url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/eJNr3phb/letsdo-foundation-neoforge-1.1.0.jar",
-  "mr_status": "OK",
-  "resolution": "OK",
-  "note": "зависимость Vinery",
-  "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1"
- },
- {
-  "jar": "letsdo-vinery-neoforge-1.5.6-empirecraft.1.jar",
-  "key": "letsdo-vinery",
-  "modrinth": "letsdo-vinery",
-  "curseforge": "letsdo-vinery",
-  "kind": "own",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "resolution": "OWN_PATCH",
-  "mr_file": "letsdo-vinery-neoforge-1.5.6.jar",
-  "mr_version": "1.5.6",
-  "sha256": "72800abf054d9c004755954fc42eeceaec42c6e3543195c7c0ff0384c1695170",
-  "note": "прислан вручную; нужен doapi+architectury. Патч: chorus_wine и clark_wine виведені з реєстрації, креативної вкладки, рецептів, тегів, досягнень і моделей; дозрівання вина лишилося штатним (компонент WineYear + конфіг)"
- },
- {
-  "jar": "libtooltips-2.3.2-FORGE-1.20.1.jar",
-  "key": "libtooltips",
-  "modrinth": null,
-  "curseforge": "libtooltips",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "libtooltips-3.0-NEOFORGE-1.21.1.jar",
-  "cf_count": 11,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "lithium-neoforge-0.15.4+mc1.21.1.jar",
-  "key": "Lithium",
-  "kind": "third",
-  "note": "Серверная оптимизация тиков: ИИ, физика, порталы, загрузка чанков",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
- },
- {
-  "jar": "locks-steel-only-1.20.1-1.2.4-empirecraft.1.jar",
-  "key": "locks-steel-only",
-  "modrinth": null,
-  "curseforge": "locks-steel-only",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "REPLACED",
-  "note": "заменён одним модом empirecraft_locks поверх locks_reforged 1.21.1 (только стальные замки + фикс сундука)"
- },
- {
-  "jar": "medieval_boomsticks-no_stars (8).jar",
-  "key": "medieval_boomsticks",
-  "modrinth": null,
-  "curseforge": "medieval-boomsticks",
-  "kind": "third",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "medieval_boomsticks-1.2.jar",
-  "cf_latest_versions": [
-   "1.20.1",
-   "Forge"
-  ],
-  "resolution": "REMOVED",
-  "note": "по решению владельца: отказываемся"
- },
- {
-  "jar": "medieval_paintings-1.20-7.0.jar",
-  "key": "medieval_paintings",
-  "modrinth": null,
-  "curseforge": "medieval-paintings",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "medieval_paintings-1.21.1-7.0.jar",
-  "cf_count": 1,
-  "cf_versions": [
-   "1.21",
-   "Client",
-   "1.21.8",
-   "1.21.5",
-   "1.21.4",
-   "1.21.1",
-   "1.21.6",
-   "1.21.3",
-   "1.21.7",
-   "NeoForge",
-   "Server",
-   "1.21.2",
-   "1.21.9",
-   "1.21.10",
-   "1.21.11"
-  ]
- },
- {
-  "jar": "melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
-  "key": "melody",
-  "modrinth": null,
-  "curseforge": "melody",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "melody_neoforge_1.0.10_MC_1.21.jar",
-  "cf_count": 1,
-  "cf_versions": [
-   "1.21",
-   "1.21.4",
-   "1.21.1",
-   "NeoForge"
-  ]
- },
- {
-  "jar": "memoryleakfix-forge-1.17+-1.1.5.jar",
-  "key": "memoryleakfix",
-  "modrinth": "memoryleakfix",
-  "curseforge": "memoryleakfix",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "memoryleakfix-fabric-pre1.17-1.0.0.jar",
-  "cf_latest_versions": [
-   "1.16.3",
-   "1.16.1",
-   "1.14.4",
-   "1.15",
-   "1.16",
-   "Fabric",
-   "1.16.5",
-   "1.15.2",
-   "1.16.4",
-   "1.16.2",
-   "Quilt",
-   "1.15.1"
-  ]
- },
- {
-  "jar": "modernfix-forge-5.27.89+mc1.20.1.jar",
-  "key": "modernfix",
-  "modrinth": "modernfix",
-  "curseforge": "modernfix",
-  "kind": "third",
-  "mr_version": "5.28.0+mc1.21.1",
-  "mr_file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/nmDcB62a/versions/bxqTIGhS/modernfix-neoforge-5.28.0%2Bmc1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "modernfix-neoforge-5.28.0-mc1.21.1.jar"
- },
- {
-  "jar": "moonlight-1.20-2.16.37-forge.jar",
-  "key": "moonlight",
-  "modrinth": "moonlight",
-  "curseforge": "moonlight",
-  "kind": "third",
-  "mr_version": "1.21.1-3.9.2",
-  "mr_file": "moonlight-1.21.1-3.9.2-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/twkfQtEc/versions/GqMmkb57/moonlight-1.21.1-3.9.2-neoforge.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "multiverse-compat",
-  "key": "multiverse-compat",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "REMOVED",
-  "note": "отказались от Multiverse: доп. измерения больше не используем, датапак wind/fishing не нужен"
- },
- {
-  "jar": "musketmod-1.21.1-neoforge-1.5.4.jar",
-  "key": "musketmod",
-  "modrinth": "musket-mod",
-  "kind": "dependency",
-  "mr_version": "1.5.4",
-  "mr_file": "musketmod-1.21.1-neoforge-1.5.4.jar",
-  "mr_url": "https://cdn.modrinth.com/data/967vM4zw/versions/hro6S6DK/musketmod-1.21.1-neoforge-1.5.4.jar",
-  "mr_status": "OK",
-  "resolution": "OK",
-  "note": "зависимость tfc_muskets",
-  "sha256": "93caf8783b88f1dfd9b3cb38e4838d2984a09aad0aa64a62b43ff37999652800"
- },
- {
-  "jar": "naturalist-5.0pre5+forge-1.20.1.jar",
-  "key": "naturalist",
-  "modrinth": "naturalist",
-  "curseforge": "naturalist",
-  "kind": "third",
-  "mr_version": "2.0.7+1.21.1-neoforge",
-  "mr_file": "naturalist-2.0.7-neoforge-1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/9Yn8ig4c/naturalist-2.0.7-neoforge-1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "naturalist-2.0.7-neoforge-1.21.1.jar"
- },
- {
-  "jar": "nirvana-forge-1.2.5 (1).jar",
-  "key": "nirvana",
-  "modrinth": "nirvana",
-  "curseforge": "nirvana",
-  "kind": "third",
-  "mr_version": "Fabric-1.21.1-21.0",
-  "mr_file": "NirvanaBV Fabric-1.21.1-21.0.mrpack",
-  "mr_url": "https://cdn.modrinth.com/data/E1QyJnXz/versions/mOMwsX4T/NirvanaBV%20Fabric-1.21.1-21.0.mrpack",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "nirvana-forge-2.0.11.jar"
- },
- {
-  "jar": "noisium-forge-2.3.0+mc1.20-1.20.1.jar",
-  "key": "noisium",
-  "modrinth": "noisium",
-  "curseforge": "noisium",
-  "kind": "third",
-  "mr_version": "2.3.0+mc1.21-1.21.1",
-  "mr_file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/nJBE6tif/noisium-neoforge-2.3.0%2Bmc1.21-1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "OELib-forge-1.20.1-0.2.4.1.jar",
-  "key": "OELib",
-  "modrinth": null,
-  "curseforge": "oelib",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "oelib-neoforge-1.21.1-0.3.2.jar",
-  "cf_count": 14,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "ok_zoomer-forge-5.4.0-beta.9.jar",
-  "key": "ok_zoomer",
-  "modrinth": "ok-zoomer",
-  "curseforge": "ok-zoomer",
-  "kind": "third",
-  "mr_version": "10.0.0-beta.13+neo",
-  "mr_file": "ok_zoomer-neo-10.0.0-beta.13.jar",
-  "mr_url": "https://cdn.modrinth.com/data/aXf2OSFU/versions/AkPuuAgJ/ok_zoomer-neo-10.0.0-beta.13.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "ok_zoomer-neo-10.0.0-beta.13.jar"
- },
- {
-  "jar": "packetfixer-3.3.2-1.18-1.20.4-merged.jar",
-  "key": "packetfixer",
-  "modrinth": "packet-fixer",
-  "curseforge": "packet-fixer",
-  "kind": "third",
-  "mr_version": "3.3.1",
-  "mr_file": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
-  "mr_url": "https://cdn.modrinth.com/data/c7m1mi73/versions/2C41Q8WX/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar"
- },
- {
-  "jar": "particle_core-0.3.3+1.21+neoforge.jar",
-  "key": "Particle Core",
-  "kind": "third",
-  "note": "Клиентская оптимизация частиц; нужны Fzzy Config и Kotlin for Forge",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "38c05981d1dc8428c7ab1130b9ec7f05bca1b70f909aba9c454c9611702a8dda"
- },
- {
-  "jar": "Patchouli-1.20.1-85-FORGE.jar",
-  "key": "Patchouli",
-  "modrinth": "patchouli",
-  "curseforge": "patchouli",
-  "kind": "third",
-  "mr_version": "1.21.1-93-neoforge",
-  "mr_file": "Patchouli-1.21.1-93-NEOFORGE.jar",
-  "mr_url": "https://cdn.modrinth.com/data/nU0bVIaL/versions/BIogJv2D/Patchouli-1.21.1-93-NEOFORGE.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "Patchouli-1.21.1-93-NEOFORGE.jar"
- },
- {
-  "jar": "Placebo-1.20.1-8.6.3.jar",
-  "key": "Placebo",
-  "modrinth": "placebo",
-  "curseforge": "placebo",
-  "kind": "third",
-  "mr_version": "1.21.1-9.9.4",
-  "mr_file": "Placebo-1.21.1-9.9.4.jar",
-  "mr_url": "https://cdn.modrinth.com/data/tCkE8p2N/versions/B5zbSVlT/Placebo-1.21.1-9.9.4.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "Placebo-1.21.1-9.9.4.jar"
- },
- {
-  "jar": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
-  "key": "player-animation-lib",
-  "modrinth": "playeranimator",
-  "curseforge": "playeranimator",
-  "kind": "third",
-  "mr_version": "2.0.4+1.21.1-forge",
-  "mr_file": "player-animation-lib-forge-2.0.4+1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "player-animation-lib-forge-2.0.4+1.21.1.jar"
- },
- {
-  "jar": "polytone-1.21-5.3.8-neoforge-empirecraft.4.jar",
-  "key": "polytone",
-  "modrinth": "polytone",
-  "curseforge": "polytone",
-  "kind": "third",
-  "mr_version": "1.21-5.3.8",
-  "mr_file": "polytone-1.21-5.3.8-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/3qAYkBMB/versions/Ty5Aowoi/polytone-1.21-5.3.8-neoforge.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "polytone-1.21-5.3.8-neoforge.jar",
-  "sha256": "f163fca56e957d7d546dd33c8068f0f11966f6e144c3f148db15072db4bffa3c",
-  "note": "@Mod(dist=CLIENT) — на dedicated-сервере мод не грузится"
- },
- {
-  "jar": "Quick Skin - Forge - 1.20.1-3.1.1.jar",
-  "key": "Quick Skin",
-  "modrinth": null,
-  "curseforge": "quick-skin",
-  "kind": "third",
-  "cf_status": "OK",
-  "cf_file": "Quick-Skin-NeoForge-1.21.1-5.0.2.jar",
-  "cf_count": 28,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "recruits-1.21.1-1.15.2-empirecraft.1.jar",
-  "key": "recruits",
-  "modrinth": "recruits",
-  "curseforge": "recruits",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "OK",
-  "cf_file": "recruits-1.21.1-1.15.2.jar",
-  "cf_count": 1,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ],
-  "sha256": "d338a97e03d30435b6ddec03c69677ca483366d5af0a8d705bdfeb4f6899fbdc",
-  "note": "перепаковано: onWorldTickArrowCleaner більше не запитує сутності по всьому бордеру світу (Sable відхиляв AABB ±Infinity і писав стек кожні ~1.6 с); тепер стріли шукаються в межах 64×32×64 навколо кожного гравця"
- },
- {
-  "jar": "resourcefulconfig-forge-1.20.1-2.1.3.jar",
-  "key": "resourcefulconfig",
-  "modrinth": "resourceful-config",
-  "curseforge": "resourceful-config",
-  "kind": "third",
-  "mr_version": "3.0.11",
-  "mr_file": "resourcefulconfig-neoforge-1.21-3.0.11.jar",
-  "mr_url": "https://cdn.modrinth.com/data/M1953qlQ/versions/lSbyRD6v/resourcefulconfig-neoforge-1.21-3.0.11.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "resourcefulconfig-neoforge-1.21-3.0.11.jar"
- },
- {
-  "jar": "resourcefullib-forge-1.20.1-2.1.29.jar",
-  "key": "resourcefullib",
-  "modrinth": "resourceful-lib",
-  "curseforge": "resourceful-lib",
-  "kind": "third",
-  "mr_version": "3.0.12",
-  "mr_file": "resourcefullib-neoforge-1.21-3.0.12.jar",
-  "mr_url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/x99nCLTm/resourcefullib-neoforge-1.21-3.0.12.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "resourcefullib-neoforge-1.21-3.0.12.jar"
- },
- {
-  "jar": "rhino-forge-2001.2.3-build.10.jar",
-  "key": "rhino",
-  "modrinth": "rhino",
-  "curseforge": "rhino",
-  "kind": "third",
-  "mr_version": "2101.2.8-build.91+Rhino-1.21",
-  "mr_file": "rhino-2101.2.8-build.91.jar",
-  "mr_url": "https://cdn.modrinth.com/data/sk9knFPE/versions/SqkDvOLG/rhino-2101.2.8-build.91.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "rhino-2101.2.8-build.91.jar"
- },
- {
-  "jar": "ritchiesprojectilelib-2.1.1+mc.1.20.1-forge.jar",
-  "key": "ritchiesprojectilelib",
-  "modrinth": "ritchies-projectile-lib",
-  "curseforge": "ritchies-projectile-lib",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE"
- },
- {
-  "jar": "rusticdelight-forge-1.20.1-1.5.1.jar",
-  "key": "rusticdelight",
-  "modrinth": "rustic-delight",
-  "curseforge": "rustic-delight",
-  "kind": "third",
-  "mr_version": "1.7.1",
-  "mr_file": "rusticdelight-neoforge-1.21-1.7.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/foa4fGIH/versions/sAaG4pSA/rusticdelight-neoforge-1.21-1.7.1.jar",
-  "mr_deps": [
-   "R2OftAxM"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "rusticdelight-neoforge-1.21-1.7.1.jar"
- },
- {
-  "jar": "saturn-mc1.21.1-0.1.5.jar",
-  "key": "Saturn",
-  "kind": "third",
-  "note": "Память и дедупликация блокстейтов/предметов",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "f49f4b51faeb4e9eb7568723fa259c0da1c3460f8019597f04a54c2137b76c32"
- },
- {
-  "jar": "selling_bin-1.4.3-FORGE-1.20.1.jar",
-  "key": "selling_bin",
-  "modrinth": "selling-bin",
-  "curseforge": "selling-bin",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "OK",
-  "cf_file": "SellingBin-mc1.21.1-v1.1.1-neoforge.jar",
-  "cf_count": 1,
-  "cf_versions": [
-   "Client",
-   "1.21.1",
-   "NeoForge",
-   "Server"
-  ]
- },
- {
-  "jar": "siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.4.jar",
-  "key": "siegeworks",
-  "modrinth": "siegeworks",
-  "curseforge": "siegeworks",
-  "kind": "third",
-  "mr_version": "0.1.0-beta.11+neoforge.1.21.1",
-  "mr_file": "siegeworks-neoforge-0.1.0-beta.11+1.21.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/ipPcxTnH/versions/oodsorDM/siegeworks-neoforge-0.1.0-beta.11%2B1.21.1.jar",
-  "mr_deps": [
-   "8BmcQJ2H",
-   "lhGA9TYQ",
-   "VHAvNpmA"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "siegeworks-neoforge-0.1.0-beta.11-1.21.1.jar"
- },
- {
-  "jar": "simplekits-1.1.0.jar",
-  "key": "simplekits",
-  "modrinth": null,
-  "curseforge": "simple-kits",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "REMOVED",
-  "note": "по решению владельца: не нужен"
- },
- {
-  "jar": "sound-physics-remastered-forge-1.20.1-1.5.1.jar",
-  "key": "sound-physics-remastered",
-  "modrinth": "sound-physics-remastered",
-  "curseforge": "sound-physics-remastered",
-  "kind": "third",
-  "mr_version": "neoforge-1.21.1-1.5.2",
-  "mr_file": "sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
-  "mr_url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/85fA7L1W/sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "sound-physics-remastered-neoforge-1.21.1-1.5.2.jar"
- },
- {
-  "jar": "spark-1.10.53-forge.jar",
-  "key": "spark",
-  "modrinth": "spark",
-  "curseforge": "spark",
-  "kind": "third",
-  "mr_version": "1.10.124-neoforge",
-  "mr_file": "spark-1.10.124-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "spark-1.10.124-neoforge.jar"
- },
- {
-  "jar": "spawn-4.0.8-1.20.1-empirecraft.2.jar",
-  "key": "spawn",
-  "modrinth": "spawn",
-  "curseforge": "spawn",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE"
- },
- {
-  "jar": "structure_layout_optimizer-forge-1.0.11.jar",
-  "key": "structure_layout_optimizer",
-  "modrinth": "structure-layout-optimizer",
-  "curseforge": "structure-layout-optimizer",
-  "kind": "third",
-  "mr_version": "1.0.13+1.21.1-neoforge",
-  "mr_file": "structure_layout_optimizer-neoforge-1.0.13.jar",
-  "mr_url": "https://cdn.modrinth.com/data/ayPU0OHc/versions/cn0D1llp/structure_layout_optimizer-neoforge-1.0.13.jar",
-  "mr_deps": [
-   "M1953qlQ"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "structure_layout_optimizer-neoforge-1.0.13.jar"
- },
- {
-  "jar": "supplementaries-1.20-3.1.44-forge-empirecraft-recipes.1.jar",
-  "key": "supplementaries",
-  "modrinth": "supplementaries",
-  "curseforge": "supplementaries",
-  "kind": "third",
-  "mr_version": "1.21.1-4.1.4",
-  "mr_file": "supplementaries-1.21.1-4.1.4-neoforge.jar",
-  "mr_url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/JuYIXjpy/supplementaries-1.21.1-4.1.4-neoforge.jar",
-  "mr_deps": [
-   "twkfQtEc"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "supplementaries-1.21.1-4.1.4-neoforge.jar",
-  "resolution": "REMOVED",
-  "note": "по решению владельца"
- },
- {
-  "jar": "Swappable Helms 1.0.jar",
-  "key": "Swappable Helms",
-  "modrinth": null,
-  "curseforge": "swappable-helms",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "REMOVED",
-  "note": "сборке open helms 1.21.1 не нужен"
- },
- {
-  "jar": "TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.4.jar",
-  "key": "TerraFirmaCraft",
-  "modrinth": "terrafirmacraft",
-  "curseforge": "terrafirmacraft",
-  "kind": "third",
-  "mr_version": "4.2.16",
-  "mr_file": "TerraFirmaCraft-NeoForge-1.21.1-4.2.16.jar",
-  "mr_url": "https://cdn.modrinth.com/data/JaCEZUhg/versions/zM6ZmilV/TerraFirmaCraft-NeoForge-1.21.1-4.2.16.jar",
-  "mr_deps": [
-   "nU0bVIaL"
-  ],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "TFC-items-1.21.1-neoforge-1.2.1.jar",
-  "key": "tfc_items",
-  "modrinth": "tfc-more-items",
-  "kind": "dependency",
-  "mr_version": "1.2.1",
-  "mr_file": "TFC-items-1.21.1-neoforge-1.2.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/YQibRpfp/versions/FfLf18uj/TFC-items-1.21.1-neoforge-1.2.1.jar",
-  "mr_status": "OK",
-  "resolution": "OK",
-  "note": "зависимость tfc_muskets",
-  "sha256": "a6f24df3ce40c5e1d22c3d08b3a421cab4137a1618619842dc91b32d45fed357"
- },
- {
-  "jar": "TFC-Real-World-NeoForge-1.21.1-4.2.3.jar",
-  "key": "TFC Real World",
-  "kind": "third",
-  "note": "Генерация мира из реальных карт: континенты, горы, реки, тектоника и климат (профиль FULL_EQUAL_EARTH); заменяет earth-geography, seasonal-world и климатические слои SereneSeasons",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "70517d1241e10d07f0a63b91b208ea2daa7d9919ea1d109b88349c440ce7ea7b"
- },
- {
-  "jar": "tfc_muskets-1.20.1-forge-1.0.3-empirecraft.1.jar",
-  "key": "tfc_muskets",
-  "modrinth": null,
-  "curseforge": "tfc-muskets",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "OK",
-  "mr_file": "tfc_muskets-1.21.1-neoforge-1.0.3.jar",
-  "mr_version": "1.0.3",
-  "note": "прислан вручную; нужны tfc_items+musketmod; рецепты TYW/Siegeworks проверить"
- },
- {
-  "jar": "timber_joinery-1.1.0.jar",
-  "key": "timber_joinery",
-  "modrinth": null,
-  "curseforge": "timber-joinery",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "OK",
-  "mr_file": "timber_joinery-1.2.0-neoforge-1.21.1.jar",
-  "mr_version": "1.2.0",
-  "note": "прислан вручную"
- },
- {
-  "jar": "townyrecruits-1.5.1-empirecraft.3.jar",
-  "key": "townyrecruits",
-  "kind": "own",
-  "resolution": "OWN_PORT",
-  "modrinth": null,
-  "curseforge": null,
-  "sha256": "415b2d0bd9c6de26f08a07d16d9c5553eb4d2eb0a5fcf7249eb787162c67fb32",
-  "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1: мережа на CustomPacketPayload/RegisterPayloadHandlersEvent, SavedData з HolderLookup.Provider, банер-патерни через DataComponents.BANNER_PATTERNS, заряд арбалета через CHARGED_PROJECTILES, EntityEvent.Size під 1.21, JourneyMap API 2.0; Supplementaries i medieval_boomsticks прибрано (бомби-заглушка)"
- },
- {
-  "jar": "TreeChop-1.20.1-forge-0.19.0-fixed.jar",
-  "key": "TreeChop",
-  "modrinth": "treechop",
-  "curseforge": "treechop",
-  "kind": "third",
-  "mr_version": "0.19.3",
-  "mr_file": "TreeChop-1.21.1-neoforge-0.19.3.jar",
-  "mr_url": "https://cdn.modrinth.com/data/gHoB7SHO/versions/iLXWmfax/TreeChop-1.21.1-neoforge-0.19.3.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "TreeChop-1.21.1-neoforge-0.19.3.jar"
- },
- {
-  "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.1.jar",
-  "key": "trmt",
-  "modrinth": "trmt",
-  "curseforge": "trmt",
-  "kind": "own",
-  "resolution": "OWN_PATCH",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "28397d1c7cc7d2bf956f79afe861767cfc2fd0c97291e3193d49ca0ed46a81e8",
-  "note": "патч поверх upstream 0.6 (1.21.1): tfc та empirecraft_tfc поверхні трактуються як ванільні grass/dirt/sand у ходьбі TRMT; окремі RememberedPath-блоки не потрібні — колір еродованої трави TRMT бере з BiomeColors"
- },
- {
-  "jar": "ultrafastpregen-neoforge-1.21-1.21.1-16.jar",
-  "key": "Ultra Fast Pregen",
-  "kind": "third",
-  "note": "Предгенерация /pregen start по всем ядрам — инструмент перед запуском, не постоянный тик",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "2685cdd16e3e74d28178dda0aef1b30d16b75e97356e84d68eac6f43e15b1e18"
- },
- {
-  "jar": "valkyrienskies-120-2.4.11-empirecraft.1.jar",
-  "key": "valkyrienskies",
-  "modrinth": null,
-  "curseforge": "valkyrien-skies",
-  "kind": "third",
-  "cf_status": "NONE",
-  "cf_file": null,
-  "cf_count": 0,
-  "cf_latest": "valkyrienskies-120-2.4.11.jar",
-  "cf_latest_versions": [
-   "1.20.1",
-   "Forge"
-  ],
-  "resolution": "REMOVED",
-  "note": "нет сборки под 1.21.1; физику заменяет Create: Aeronautics / Sable"
- },
- {
-  "jar": "voicechat-forge-1.20.1-2.6.22.jar",
-  "key": "voicechat",
-  "modrinth": "simple-voice-chat",
-  "curseforge": "simple-voice-chat",
-  "kind": "third",
-  "mr_version": "neoforge-1.21.1-2.6.27",
-  "mr_file": "voicechat-neoforge-1.21.1-2.6.27.jar",
-  "mr_url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/iR08ksVF/voicechat-neoforge-1.21.1-2.6.27.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "NONE"
- },
- {
-  "jar": "vortylib-forge-1.20.1-1.2.5.2.jar",
-  "key": "vortylib",
-  "modrinth": "vortylib",
-  "curseforge": "vortylib",
-  "kind": "third",
-  "mr_version": "1.3.1",
-  "mr_file": "vortylib-neoforge-1.3.1.jar",
-  "mr_url": "https://cdn.modrinth.com/data/8yPMyGv5/versions/azkgCru0/vortylib-neoforge-1.3.1.jar",
-  "mr_deps": [],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "vortylib-neoforge-1.3.1.jar"
- },
- {
-  "jar": "vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "REMOVED",
-  "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
- },
- {
-  "jar": "weaversparadise-1.6.4-empirecraft.9.jar",
-  "key": "weaversparadise",
-  "modrinth": "weavers-paradise",
-  "curseforge": "weavers-paradise",
-  "kind": "third",
-  "mr_version": "1.6.4",
-  "mr_file": "weaversparadise-1.6.4.jar",
-  "mr_url": "https://cdn.modrinth.com/data/Q5xngUCT/versions/ua1037dF/weaversparadise-1.6.4.jar",
-  "mr_deps": [
-   "vvuO3ImH",
-   "8yPMyGv5"
-  ],
-  "mr_status": "OK",
-  "cf_status": "OK",
-  "cf_file": "weaversparadise-1.6.4.jar",
-  "sha256": "b716cad758644321ae7a0e3b4c1ef437473440d9ea6b3872600830559389591b",
-  "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді."
- },
- {
-  "jar": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
-  "key": "wonderoussea",
-  "modrinth": null,
-  "curseforge": "wonderous-sea",
-  "kind": "third",
-  "cf_status": "NONE",
-  "resolution": "REMOVED",
-  "note": "сборки под 1.21.1 нет"
- },
- {
-  "jar": "empirecraft-armor-1.2.2.jar",
-  "key": "empirecraft_armor",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "sha256": "d3cf129531aa675697ac6d3c54a955d1896855d0e824d848cfc45601a522433f",
-  "note": "Багатошаровий обладунок: піддоспешник, кольчуга й зовнішній шар носяться одночасно, у кожного свій знос і зачарування, внутрішні шари живуть у CUSTOM_DATA зовнішнього предмета; клієнтська панель шарів в інвентарі з синхронізацією стану, захист і атрибути внутрішніх шарів враховуються (міксин на getDamageProtection)."
- },
- {
-  "jar": "empirecraft-drinks-1.0.0.jar",
-  "key": "empirecraft_drinks",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "sha256": "8040081db4f622d073fdbfa706de6e1ee1c3161b9fe71fc99bba8d8a625db1d2",
-  "note": "Вино стариться за реальним годинником: міксин на vinery WineYears, мітка в CUSTOM_DATA (EmpirecraftBottledAtMs/EmpirecraftWineAgeMs), 1 місяць реального часу = 1 рік вина, ефект росте з 1600 до 14400 тіків. Старе ігрове поле Year не використовується і не перезапускає пляшку."
- },
- {
-  "jar": "empirecraft-heat-1.0.0.jar",
-  "key": "empirecraft_heat",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "sha256": "871914f10225ea9f1c2f8aacda878b67eb15eb51dd9e7ed3ed110061edbc5bbb",
-  "note": "Домашнє тепло LSO більше не тягне температуру вище комфорту 24°: міксин на TemperatureUtil.getPlayerTargetTemperature, побутові джерела (піч, коптильня, доменка, ліхтар, свічка, факел) скануються в радіусі 8, відкритий вогонь, вогонь багаття й лава лишають свою небезпеку. Якщо світова температура вже >= 24°, обмеження не діє."
- },
- {
-  "jar": "empirecraft-kitchen-1.2.0.jar",
-  "key": "empirecraft_kitchen",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "sha256": "aa0464f3a48c19041bb448c04c833449925c9f18e7b38591d46e2c8594635270",
-  "note": "Даних-мод: naturalist:cooked_egg отримує харчовий профіль TFC (4 голоду, 1.2 білка, 0.6 молочного), щоб яйце з Naturalist не було другою неїстівною копією tfc:food/cooked_egg. Міксини: PotPortionsMixin — не більше 4 порцій за цикл варіння (PortionRules.MAX_OUTPUT); KettleBasesMixin — книга котла показує рецепт лише під поточну рідину (RecipeBases.visible)"
- },
- {
-  "jar": "empirecraft-weavers-1.2.1.jar",
-  "key": "weavers-templates",
-  "kind": "own",
-  "modrinth": null,
-  "curseforge": null,
-  "resolution": "OWN_PORT",
-  "sha256": "30c30bea11b44c5d127aeb367844f362ef06d1dc3b2e768c49832ca20e42230c",
-  "note": "Шаблони середньовічної палітри (20 шт) для фарбувального чану weaversparadise: у 1.21.1-jar ассети шаблонів є, але жоден предмет не зареєстрований (рецепти лишились у мертвій розкладці recipes/). Цей мод реєструє empirecraft_weavers:dye_template_* з текстурами weaversparadise:item/medieval/*, дає 20 рецептів (папір + нитка + пігмент + додаток, для візерунків — ще й другий пігмент) і власну вкладку креативу"
- },
- {
-  "jar": "Chunky-NeoForge-1.4.23.jar",
-  "key": "chunky",
-  "modrinth": "chunky",
-  "curseforge": "chunky",
-  "kind": "third",
-  "mr_status": "NONE",
-  "cf_status": "NONE",
-  "sha256": "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274",
-  "note": "прегенерація чанків: серверний мод pop4959/Chunky 1.4.23 під NeoForge 21.x, працює і на виділеному сервері (/chunky)"
- },
- {
-  "jar": "empirecraft-corpse-armor-1.0.0.jar",
-  "key": "corpse-armor",
-  "modrinth": null,
-  "curseforge": null,
-  "kind": "own",
-  "sha256": "8b1384c0b949de36ee0ce86d36755a83b7921e674258077194adc617c33ecfee",
-  "resolution": "OWN_PORT"
- }
+  {
+    "jar": "accuratehitboxes-neoforge-2.4.2-empirecraft.1-1.20.1.jar",
+    "key": "accuratehitboxes",
+    "modrinth": "accurate-hitboxes",
+    "curseforge": "accurate-hitboxes",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "admanticheat-1.9.3-RELEASE.jar",
+    "key": "admanticheat",
+    "modrinth": null,
+    "curseforge": null,
+    "kind": "third",
+    "resolution": "REPLACED",
+    "mr_file": "client_audit-2.1.5.jar",
+    "mr_version": "2.1.5",
+    "note": "ADM -> X-SHIELD (client audit)"
+  },
+  {
+    "jar": "AI-Improvements-1.20-0.5.2.jar",
+    "key": "AI-Improvements",
+    "modrinth": "ai-improvements",
+    "curseforge": "ai-improvements",
+    "kind": "third",
+    "mr_version": "0.5.3",
+    "mr_file": "AI-Improvements-1.21-0.5.3.jar",
+    "mr_url": "https://cdn.modrinth.com/data/DSVgwcji/versions/dGNP90t0/AI-Improvements-1.21-0.5.3.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "AI-Improvements-1.21-0.5.3.jar"
+  },
+  {
+    "jar": "alternate_current-mc1.20-1.7.0.jar",
+    "key": "alternate_current",
+    "modrinth": "alternate-current",
+    "curseforge": "alternate-current",
+    "kind": "third",
+    "mr_version": "neoforge-mc1.21-1.9.0",
+    "mr_file": "alternate_current-mc1.21-1.9.0.jar",
+    "mr_url": "https://cdn.modrinth.com/data/r0v8vy1s/versions/PCNyL6v4/alternate_current-mc1.21-1.9.0.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "alternate_current-mc1.21-1.9.0.jar"
+  },
+  {
+    "jar": "amendments-1.20-2.2.6.jar",
+    "key": "amendments",
+    "modrinth": "amendments",
+    "curseforge": "amendments",
+    "kind": "third",
+    "mr_version": "1.21-2.3.4",
+    "mr_file": "amendments-1.21-2.3.4-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/6iTJugQR/versions/7Co35kkH/amendments-1.21-2.3.4-neoforge.jar",
+    "mr_deps": [
+      "twkfQtEc"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "amendments-1.21-2.3.4-neoforge.jar"
+  },
+  {
+    "jar": "AnvilRepairing-Forge-1.20.1-4.0.10.jar",
+    "key": "AnvilRepairing",
+    "modrinth": "anvil-repairing",
+    "curseforge": "anvil-repairing",
+    "kind": "third",
+    "mr_version": "21.1.1",
+    "mr_file": "anvilrepairing-neoforge-1.21.1-21.1.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/gY0sChT6/versions/wF5W9Zz1/anvilrepairing-neoforge-1.21.1-21.1.1.jar",
+    "mr_deps": [
+      "aaRl8GiW",
+      "uy4Cnpcm"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "anvilrepairing-neoforge-1.21.1-21.1.1.jar"
+  },
+  {
+    "jar": "architectury-9.2.14-forge.jar",
+    "key": "architectury",
+    "modrinth": "architectury-api",
+    "curseforge": "architectury-api",
+    "kind": "third",
+    "mr_version": "13.0.12+neoforge",
+    "mr_file": "architectury-13.0.12-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "astikorcarts-1.20.1-1.1.8 (1).jar",
+    "key": "astikorcarts",
+    "modrinth": "astikor-carts",
+    "curseforge": "astikorcarts",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "astikorcarts-1.19.2-1.1.2.jar",
+    "cf_latest_versions": [
+      "Client",
+      "1.19.2",
+      "Forge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "athena-forge-1.20.1-3.1.2.jar",
+    "key": "athena",
+    "modrinth": "athena-ctm",
+    "curseforge": "athena-ctm",
+    "kind": "third",
+    "mr_version": "4.0.6",
+    "mr_file": "athena-neoforge-1.21.1-4.0.6.jar",
+    "mr_url": "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/dJgL278E/athena-neoforge-1.21.1-4.0.6.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "axiomata-forge-0.1.0-beta.10-1.20.1.jar",
+    "key": "axiomata",
+    "modrinth": "axiomata",
+    "curseforge": "axiomata",
+    "kind": "third",
+    "mr_version": "0.1.0-beta.10+neoforge.1.21.1",
+    "mr_file": "axiomata-neoforge-0.1.0-beta.10+1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/VHAvNpmA/versions/XWpd6HDN/axiomata-neoforge-0.1.0-beta.10%2B1.21.1.jar",
+    "mr_deps": [
+      "lhGA9TYQ"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "axiomata-neoforge-0.1.0-beta.10-1.21.1.jar"
+  },
+  {
+    "jar": "BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
+    "key": "BadOptimizations",
+    "kind": "third",
+    "note": "Мелкие оптимизации вне рендера: текстуры, свет, звук, память",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "383006ac08cbe11ca778e5bc0eefbc651523e54977f4cae2de2328e1ec9137aa"
+  },
+  {
+    "jar": "betsyross-2.1.2+mc.1.20.1-forge.jar",
+    "key": "betsyross",
+    "modrinth": "betsy-ross",
+    "curseforge": "betsy-ross",
+    "kind": "third",
+    "mr_version": "3.1.1+mc.1.21.1-neoforge",
+    "mr_file": "betsyross-3.1.1+mc.1.21.1-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/QHsVGyjJ/versions/zu0UFH4R/betsyross-3.1.1%2Bmc.1.21.1-neoforge.jar",
+    "mr_deps": [
+      "6txNkua3"
+    ],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "bettercombat-forge-1.9.0+1.20.1.jar",
+    "key": "bettercombat",
+    "modrinth": "better-combat",
+    "curseforge": "better-combat",
+    "kind": "third",
+    "mr_version": "2.4.0+1.21.1-neoforge",
+    "mr_file": "bettercombat-neoforge-2.4.0+1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
+    "mr_deps": [
+      "gedNE4y2",
+      "9s6osm5g"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "Better Combat.zip"
+  },
+  {
+    "jar": "blockandboard-forge-1.20.1-0.6.0.jar",
+    "key": "blockandboard",
+    "modrinth": "block-and-board",
+    "curseforge": "block-and-board",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "OK",
+    "cf_file": "blockandboard-neoforge-1.21.1-0.6.1.jar",
+    "cf_count": 13,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "BrewinAndChewin-1.20.1-3.2.1-empirecraft-drinks.1.jar",
+    "key": "BrewinAndChewin",
+    "modrinth": "brewin-and-chewin",
+    "curseforge": "brewin-and-chewin",
+    "kind": "third",
+    "mr_version": "4.5.0+1.21.1-neoforge",
+    "mr_file": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/hIu9KJTT/versions/MbcR48Ou/BrewinAndChewin-neoforge-4.5.0%2B1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar"
+  },
+  {
+    "jar": "callablehorses-1.20.1-1.3.0.1.jar",
+    "key": "callablehorses",
+    "modrinth": "callable-horses",
+    "curseforge": "callable-horses",
+    "kind": "third",
+    "mr_version": "2.0.0",
+    "mr_file": "callablehorses-neoforge-1.21.1-2.0.0.jar",
+    "mr_url": "https://cdn.modrinth.com/data/JG9kYA1W/versions/oMjJlMk8/callablehorses-neoforge-1.21.1-2.0.0.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "callablehorses-neoforge-1.21.1-2.0.0.jar"
+  },
+  {
+    "jar": "chatplus-neoforge-2.10.0-empirecraft.2.jar",
+    "key": "chatplus",
+    "modrinth": "chat-plus",
+    "curseforge": "chat-plus",
+    "kind": "third",
+    "mr_version": "2.10.0",
+    "mr_file": "chatplus-neoforge-2.10.0.jar",
+    "mr_url": "https://cdn.modrinth.com/data/cJlZ132G/versions/dUfCG38d/chatplus-neoforge-2.10.0.jar",
+    "mr_deps": [
+      "9s6osm5g",
+      "lhGA9TYQ",
+      "ordsPcFz"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "chatplus-neoforge-2.8.1.jar",
+    "sha256": "05e9ba8ce3ab12d02028c5cd7c6646cceb74683d91e4ed13dd6325077822aa55",
+    "note": "@Mod(dist=CLIENT) — на dedicated-сервере мод не грузится"
+  },
+  {
+    "jar": "chineseweapons-neoforge-1.21.1-1.2.2.2-empirecraft.6.jar",
+    "key": "chineseweapons",
+    "modrinth": null,
+    "curseforge": "chinese-weapons",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "chineseweapons-neoforge-1.21.1-1.2.2.2.jar",
+    "cf_count": 16,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ],
+    "sha256": "733717cdae1c419caba5309fcc7c76779d20acc1883560870fa8768e6f74767b",
+    "note": "Empirecraft content policy: 134 aliases, 143 data files dropped, 79 rewritten, MCreator procedures and ForgeEvent emptied, item tooltip/on-hit/interaction/swing/throw overrides stripped"
+  },
+  {
+    "jar": "chipped-forge-1.20.1-3.0.7-empirecraft.3.jar",
+    "key": "chipped",
+    "modrinth": "chipped",
+    "curseforge": "chipped",
+    "kind": "third",
+    "mr_version": "4.0.2",
+    "mr_file": "chipped-neoforge-1.21.1-4.0.2.jar",
+    "mr_url": "https://cdn.modrinth.com/data/BAscRYKm/versions/eqVowbGc/chipped-neoforge-1.21.1-4.0.2.jar",
+    "mr_deps": [
+      "b1ZV3DIJ",
+      "G1hIVOrD"
+    ],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "citadel-2.6.3-1.20.1.jar",
+    "key": "citadel",
+    "modrinth": "citadel",
+    "curseforge": "citadel",
+    "kind": "third",
+    "mr_version": "2.7.1",
+    "mr_file": "citadel-2.7.1-1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/jJfV67b1/versions/ZkgKf4xj/citadel-2.7.1-1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "citadel-2.7.1-1.21.1.jar"
+  },
+  {
+    "jar": "cloth-config-11.1.136-forge.jar",
+    "key": "cloth-config",
+    "modrinth": "cloth-config",
+    "curseforge": "cloth-config",
+    "kind": "third",
+    "mr_version": "15.0.140+neoforge",
+    "mr_file": "cloth-config-15.0.140-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/9s6osm5g/versions/izKINKFg/cloth-config-15.0.140-neoforge.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "cloth-config-7.0.59-fabric.jar"
+  },
+  {
+    "jar": "Clumps-forge-1.20.1-12.0.0.4.jar",
+    "key": "Clumps",
+    "modrinth": "clumps",
+    "curseforge": "clumps",
+    "kind": "third",
+    "mr_version": "19.0.0.1",
+    "mr_file": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/Wnxd13zP/versions/jo7lDoK4/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "Clumps-neoforge-1.21.1-19.0.0.1.jar"
+  },
+  {
+    "jar": "combatlog-2.8.4-forge+1.20.1.jar",
+    "key": "combatlog",
+    "modrinth": "combat-log",
+    "curseforge": "combatlog",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "OK",
+    "cf_file": "combatlog-2.8.7-neoforge-1.21.1.jar",
+    "cf_count": 14,
+    "cf_versions": [
+      "1.21",
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "Contact-forge-1.2.3-empirecraft.1.jar",
+    "key": "Contact",
+    "modrinth": "contact",
+    "curseforge": "contact",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "Contact-Fabric-1.20.1-1.2.0-Beta.jar",
+    "cf_latest_versions": [
+      "Fabric",
+      "1.20.1",
+      "Server"
+    ],
+    "resolution": "OK",
+    "mr_file": "Contact-neoforge-1.21.1-1.2.3.jar",
+    "mr_version": "1.2.3",
+    "note": "прислан вручную"
+  },
+  {
+    "jar": "coolrain-1.1.0-1.21.1-neoforge-empirecraft.1.jar",
+    "key": "coolrain",
+    "modrinth": "cool-rain",
+    "curseforge": "cool-rain",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "OK",
+    "cf_file": "coolrain-1.1.0-1.21.1-neoforge.jar",
+    "cf_count": 3,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge"
+    ],
+    "sha256": "152f60cde5a27d2149d5c25fa1ae73bbf7b87bb99498deb74ce5abbb37502070",
+    "note": "OnlyIn(CLIENT) снят с @Mod-класса — мод грузится и на сервере (код уже проверяет dist)"
+  },
+  {
+    "jar": "copycats-3.0.10+mc.1.20.1-forge-empirecraft-recipes.1.jar",
+    "key": "copycats",
+    "modrinth": "copycats",
+    "curseforge": "copycats",
+    "kind": "third",
+    "mr_version": "3.0.11+mc.1.21.1-neoforge",
+    "mr_file": "copycats-3.0.11+mc.1.21.1-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/UT2M39wf/versions/zLlVJXf0/copycats-3.0.11%2Bmc.1.21.1-neoforge.jar",
+    "mr_deps": [
+      "LNytGWDc"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "copycats-3.0.11-mc.1.21.1-neoforge.jar"
+  },
+  {
+    "jar": "coroutil-forge-1.20.1-1.3.7.jar",
+    "key": "coroutil",
+    "modrinth": "coroutil",
+    "curseforge": "coroutil",
+    "kind": "third",
+    "mr_version": "1.21.0-1.3.8",
+    "mr_file": "coroutil-neoforge-1.21.0-1.3.8.jar",
+    "mr_url": "https://cdn.modrinth.com/data/rLLJ1OZM/versions/H2YXCYUY/coroutil-neoforge-1.21.0-1.3.8.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "coroutil-neoforge-1.21.0-1.3.9.jar"
+  },
+  {
+    "jar": "corpse-forge-1.20.1-1.0.23.jar",
+    "key": "corpse",
+    "modrinth": "corpse",
+    "curseforge": "corpse",
+    "kind": "third",
+    "mr_version": "neoforge-1.21.1-1.1.22",
+    "mr_file": "corpse-neoforge-1.21.1-1.1.22.jar",
+    "mr_url": "https://cdn.modrinth.com/data/WrpuIfhw/versions/SElnDbg1/corpse-neoforge-1.21.1-1.1.22.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "corpse-neoforge-1.21.1-1.1.22.jar"
+  },
+  {
+    "jar": "create-1.20.1-6.0.8-medieval.4.jar",
+    "key": "create",
+    "modrinth": "create",
+    "curseforge": "create",
+    "kind": "third",
+    "mr_version": "6.0.10+mc1.21.1",
+    "mr_file": "create-1.21.1-6.0.10.jar",
+    "mr_url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "create-1.21.1-6.0.10.jar"
+  },
+  {
+    "jar": "create-drafting-posters-1.20.1-1.4.0.jar",
+    "key": "create-drafting-posters",
+    "modrinth": "create-drafting-posters",
+    "curseforge": "create-drafting-posters",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "resolution": "OWN_FORK",
+    "note": "наш форк, переписываем сам"
+  },
+  {
+    "jar": "create-drafting-posters-1.21.1-1.5.0.jar",
+    "key": "create-posters",
+    "kind": "own",
+    "resolution": "OWN_PORT",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "c7a90fb4087295285f55ef0010bfbab2a48b10e6970a7ade21f81f820f598220",
+    "note": "порт create-posters 1.5.0 на NeoForge 21.1/Create 6: мережа на CustomPacketPayload + RegisterPayloadHandlersEvent, рухи постера через SynchedEntityData (IEntityAdditionalSpawnData видалено), екран на Button.builder/GuiGraphics, схеми читаються з DataComponents і NbtIo.readCompressed, копікати через BlockState.getBlock"
+  },
+  {
+    "jar": "create_aeronautics_impact-1.10.0.jar",
+    "key": "Create Aeronautics Impact",
+    "kind": "third",
+    "note": "Корабли Create пробивают рельеф при ударе; требует sable 2.0.1+ и sablecompanion 1.6.0+",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "eff0a7d6ac963e749ddeb520ecfc224a7686c4b003e61d0fda5abe5c65e04d3b"
+  },
+  {
+    "jar": "createbigcannons-5.11.4-mc.1.20.1-forge-medieval.2.jar",
+    "key": "createbigcannons",
+    "modrinth": "create-big-cannons",
+    "curseforge": "create-big-cannons",
+    "kind": "third",
+    "mr_version": "5.11.7",
+    "mr_file": "createbigcannons-5.11.7+mc.1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/GWp4jCJj/versions/bOiDu0LS/createbigcannons-5.11.7%2Bmc.1.21.1.jar",
+    "mr_deps": [
+      "B3pb093D",
+      "LNytGWDc"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "createbigcannons-5.11.7+mc.1.21.1.jar"
+  },
+  {
+    "jar": "curios-forge-5.14.1+1.20.1.jar",
+    "key": "curios",
+    "modrinth": "curios",
+    "curseforge": "curios",
+    "kind": "third",
+    "mr_version": "9.6.1+1.21.1",
+    "mr_file": "curios-neoforge-9.6.1+1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "curios-neoforge-9.6.1-1.21.1.jar"
+  },
+  {
+    "jar": "dawnoftimebuilder-forge-1.20.1-1.5.42.jar",
+    "key": "dawnoftimebuilder",
+    "modrinth": null,
+    "curseforge": "dawn-of-time-builder",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "OK",
+    "mr_file": "dawnoftimebuilder-neoforge-1.21.1-1.6.8.jar",
+    "mr_version": "1.6.8",
+    "note": "прислан вручную; fusion optional"
+  },
+  {
+    "jar": "decorative_blocks-forge-1.20.1-4.1.3.jar",
+    "key": "decorative_blocks",
+    "modrinth": "decorative-blocks",
+    "curseforge": "decorative-blocks",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "Decorative Blocks-Fabric-1.20.4-5.0.2.jar",
+    "cf_latest_versions": [
+      "Fabric",
+      "1.20.4"
+    ],
+    "resolution": "REPLACED",
+    "note": "заменён одним модом empirecraft_locks поверх locks_reforged 1.21.1 (только стальные замки + фикс сундука)"
+  },
+  {
+    "jar": "diegesis-forge-1.20.1-1.0.0-beta.11-empirecraft.1.jar",
+    "key": "diegesis",
+    "modrinth": "diegesis",
+    "curseforge": "diegesis",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "OK",
+    "cf_file": "diegesis-neoforge-1.21.1-1.0.0-beta.21.jar",
+    "cf_count": 23,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "downedstate-neoforge-1.21.1-1.0.0.jar",
+    "key": "downedstate",
+    "modrinth": null,
+    "curseforge": "downedstate",
+    "kind": "third",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "downedstate-1.0.0.jar",
+    "cf_latest_versions": [
+      "NeoForge",
+      "1.21.1",
+      "Client",
+      "Server"
+    ],
+    "note": "MIT, NeoForge 21.1, 1.21.1: стан «збитий», повзання, таймер кровотечі, здатися, кооп-ревайв і тактичне волочіння. Замінює bleedout: обидва перехоплюють LivingDeathEvent і ревайв, разом працювати не можуть.",
+    "sha256": "8c2e8b771a1ac12b9e8e6cf01da8c637d1031a3a2753389ad584dbca71370c3f"
+  },
+  {
+    "jar": "DragNs_Livestock_Overhaul-1.20.1-3.9.4.jar",
+    "key": "DragNs_Livestock_Overhaul",
+    "modrinth": null,
+    "curseforge": "dragns-livestock-overhaul",
+    "kind": "third",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "DragNs_Livestock_Overhaul-1.20.1-3.9.4.jar",
+    "cf_latest_versions": [
+      "Client",
+      "1.20.1",
+      "Forge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "Dumplings Delight-1.20.1-Forge-1.3.2.jar",
+    "key": "Dumplings Delight",
+    "modrinth": "dumplings-delight",
+    "curseforge": "dumplings-delight",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "dumplings_delight-1.16.5-1.1.jar",
+    "cf_latest_versions": [
+      "1.16.5",
+      "Forge"
+    ]
+  },
+  {
+    "jar": "dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar",
+    "key": "dynamic-fps",
+    "modrinth": "dynamic-fps",
+    "curseforge": "dynamic-fps",
+    "kind": "third",
+    "mr_version": "3.11.4",
+    "mr_file": "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/T238FZpQ/dynamic-fps-3.11.4%2Bminecraft-1.21.0-neoforge.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar"
+  },
+  {
+    "jar": "ecologics-forge-1.20.1-2.2.7.jar",
+    "key": "ecologics",
+    "modrinth": "ecologics",
+    "curseforge": "ecologics",
+    "kind": "third",
+    "mr_version": "2.3.12-NeoForge",
+    "mr_file": "Ecologics-NeoForge-1.21.1-2.3.12.jar",
+    "mr_url": "https://cdn.modrinth.com/data/NCKpPR0Z/versions/2aCTaWD7/Ecologics-NeoForge-1.21.1-2.3.12.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "Ecologics-NeoForge-1.21.1-2.3.12.jar"
+  },
+  {
+    "jar": "embeddium-0.3.31+mc1.20.1.jar",
+    "key": "embeddium",
+    "modrinth": "embeddium",
+    "curseforge": "embeddium",
+    "kind": "third",
+    "mr_version": "1.0.15+mc1.21.1",
+    "mr_file": "embeddium-1.0.15+mc1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/sk9rgfiA/versions/J7b96IEd/embeddium-1.0.15%2Bmc1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "embeddium-1.0.15+mc1.21.1.jar",
+    "removed": "conflicts with Veil (JarJar inside sable); Veil is required by polytone optional and sable bundles it"
+  },
+  {
+    "jar": "empirecraft-aim-1.0.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "024c9e9a6c7048e3f786b76d6ac5e88ee2df2b36f7027906548ffc123633f951",
+    "note": "1.21.1 port of the Thirty Years War aim overlay: cancels VanillaGuiLayers.CROSSHAIR for a charged GunItem and draws the pack crosshair plus elevation; RenderGuiLayerEvent.Pre (NeoForge 21.1), client only"
+  },
+  {
+    "jar": "empirecraft-armory-1.3.3.jar",
+    "key": "armory",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "порт armory 1.3.1 на NeoForge 21.1: реєстри DeferredHolder, мережа payloads (VAR_INT для кнопок каталогу), дані через CUSTOM_DATA замість NBT, Recipe API 1.21 (RecipeInput/MapCodec/StreamCodec/RecipeHolder), асемблери рецептів через AssemblyCatalog, heat TFC не підключено (дані), forge-залежність empirecraft_forging зроблена optional (рефлексія)",
+    "sha256": "1877e3810d9ca5c40f25245dc4bbb881278e09eaec9a5fa087d1cf45206ad7a5"
+  },
+  {
+    "jar": "empirecraft-calendar-1.2.4.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-casting-1.4.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "key": "casting",
+    "resolution": "OWN_PORT",
+    "note": "порт casting 1.4.0 на NeoForge 21.1/TFC 4.2.16: DeferredRegister/Registries, IMold+HeatCapability из component.*, casting-рецепт через registry access, ресурси перегенеровано під pack_format 34 (recipe/, tags/item, c:-теги), рецепти/теги з overgeared та відсутніх у паку модів вирізано; CrucibleRefining зведено до isFlux (сталь у 1.21 задається даними)",
+    "sha256": "89e94cb04565060db52d8fd7f2723f4a95660d10c4129bdb0e85e106a4609c40"
+  },
+  {
+    "jar": "empirecraft-chinese-1.1.0.jar",
+    "key": "chinese-weapons",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "адаптер Chinese Weapons (BSD-3, авторські моделі не змінюються) до правил Empirecraft на 1.21.1: профілі ламелярної броні та кінської броні, види зброї, якість джевелінів, заборона зачарувань, збірка кінської броні зі шкіри/вовни/нитки. Mixin-цілі звірені з empirecraft-armory-1.3.1 та empirecraft-forging-1.2.1",
+    "sha256": "a85bc9f46776bdcf5ea340b6e89f1dfb377359e2049bfc0b5a4438605cace0c5"
+  },
+  {
+    "jar": "empirecraft-civic-events-1.0.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-claim-guard-1.0.2.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-client-debug-1.0.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-client-debug-1.1.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "14e0bacc33ff14b720c7071d6a6c5fed553a67f59b8ab9b138525fdc00a493af",
+    "note": "1.21.1 port: RenderFrameEvent.Pre/Post + ClientTickEvent.Pre/Post (RenderTickEvent removed), Checkbox.builder, OptionsScreen moved to screens.options, ClientLevel.getEntityCount; JFR profile unchanged"
+  },
+  {
+    "jar": "empirecraft-content-policy-1.2.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "99565aa339db9f1419b77e9b04338bf2c06e0aa1c648fa16a6b21f199ed29f17"
+  },
+  {
+    "jar": "empirecraft-content-policy-1.2.0.jar",
+    "key": "Empirecraft Content Policy",
+    "kind": "own",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "99565aa339db9f1419b77e9b04338bf2c06e0aa1c648fa16a6b21f199ed29f17"
+  },
+  {
+    "jar": "empirecraft-content-trim-1.0.1.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-content-trim-1.1.0.jar",
+    "key": "Empirecraft Content Trim",
+    "kind": "own",
+    "note": "Вырезает лишние дропы и мобов, которых нет в паке",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "1616728f1b51c700ee1d6b854406d7d0cb868a699a10c59c0c43c785995151ce"
+  },
+  {
+    "jar": "empirecraft-earth-0.1.3.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-engagement-1.1.2.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-equine-genetics-1.0.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-fauna-1.2.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-flags-1.0.0.jar",
+    "key": "naval-flags",
+    "kind": "own",
+    "resolution": "OWN_FORK",
+    "modrinth": null,
+    "note": "перенос корабельных флагов с VS на Sable: режимы PIRATE/PEACEFUL/STATE, ширина по корпусу, флаг «честный» только при чистой ткани; привязка к подуровню через SubLevelContainer",
+    "sha256": "479f1510bad2dec95834f16ea5e6c2c62a99cfc4f6e68bb1c8494cc577555dae"
+  },
+  {
+    "jar": "empirecraft-flora-rules-1.0.2.jar",
+    "key": "flora-rules",
+    "kind": "own",
+    "resolution": "OWN_FORK",
+    "modrinth": null,
+    "note": "правила floraexpansion вместо ASM-патча: климат для льна (5…27 °C, влажность ≥20), сбор корзиной через проверку привата, урезанная вкладка креатива по тегу empirecraft_visible, семена льна у странствующего торговца",
+    "sha256": "a8b63bad7dbd685d12c93e2677d6b859d0b9ae16163783831665b8a69a1bb6f7"
+  },
+  {
+    "jar": "empirecraft-home-1.21.1-1.0.1.jar",
+    "key": "home",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT)",
+    "sha256": "5230ae8bf8365fa939725622a9b16227d2e4b5bc16302aa737fee6c173a0d658"
+  },
+  {
+    "jar": "empirecraft-feudal-1.3.3.jar",
+    "key": "empirecraft_feudal",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "Феодальний плагін: договори, гільдії із замовленнями (етапи з частками оплати, оцінка гільдії 1–5), валюта на золотому резерві, ринки з аукціонами й ярмарками, валютна біржа з AMM, політикою, графіками й книгою лімітних ордерів (/fx order sell|buy|list|mine|cancel, ескроу та 30-денне істечення), флот на Sable, правила війни (ArmyPolicy). Фізичне золото: /cu ingots deposit|collect|buy (1 злиток = 1.00 ЗО). Меню міста (/townmenu): огляд, мешканці, договори, гільдії, ринок, біржа, держава. Іконки меню через empirecraft_menu_art. З 1.3.2 біржа з меню показує всі відкриті лоти (/fx order list без аргументів) і власні ордери з резервом («Мої ордери» в екрані обміну). З 1.3.3 Discord-бот: повідомлення з чергою в світі, токен лише зі змінної оточення (config/empirecraft-feudal-discord.json), /feudaldiscord status|test|retry|reload; сповіщення на дошку міста й етапи замовлень гільдій. Ще не перенесено: нічого (бот чекає запрошення на сервер і ID каналів). Власна текстура вікна — з 1.1.0: assets/empirecraft_feudal/textures/gui/town_menu.png (176×222, пергамент + сітка 9×6). З 1.3.0: власні загони міста (/army levy form|join|leave|list|info|wage) з жалованям із казни та пайками з комори, рекрутський ринок (/recruits buy|assign|dismiss|list|prices), кредит міст і контракти поставки з дошкою оголошень (/market loan|deal|notice).",
+    "sha256": "cc61207725dc2658b363d4a10cd65bc1b6654f7e86f7e50683946540637a2bd6"
+  },
+  {
+    "jar": "empirecraft-forging-1.2.2.jar",
+    "key": "forging",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "порт forging-balance 1.2.1 на NeoForge 21.1: SRG→mojmap, CUSTOM_DATA замість тегів, DeferredHolder/Registries, LivingDamageEvent.Pre, BuildCreativeModeTabContentsEvent, MobEffectEvent.Applicable.Result; overgeared прибрано повністю — його роль на immersive_smithing (сталеві листи tfc:metal/sheet/steel, maximilian через immersive_smithing:smithing proto-рецепти); pack_format 34, neoforge.mods.toml",
+    "sha256": "03e0d006522e0fcae70c09fb88dc45afba1da49e535d937e5b6e8385c7b21453"
+  },
+  {
+    "jar": "empirecraft-handbook-1.0.9-neoforge.jar",
+    "key": "handbook",
+    "kind": "own",
+    "resolution": "OWN_FORK",
+    "modrinth": null,
+    "note": "справочник Patchouli пересобран под NeoForge 21.1: neoforge.mods.toml, data/<ns>/recipe, компоненты вместо nbt, pack_format 34",
+    "sha256": "12859cb9411f84938e4e3c17440db8a578e9f9376f5687d08a350b8ed88f3583"
+  },
+  {
+    "jar": "empirecraft-immersive-crafts-1.1.0.jar",
+    "kind": "OWN_PORT",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "28498cf25f6a7d23d6d0183974e84ef3951d57102a55379ee83c736546d8b11d",
+    "note": "1.21.1 port: hide mounting, silver frames (tfc silver), gem tags on c:, conditions on neoforge:conditions, mixin treats immersive_tanning:finished_leather as harness leather (ModTags, binding leather and scraps excluded)"
+  },
+  {
+    "jar": "empirecraft-interactions-1.2.2.jar",
+    "key": "gameplay-interactions",
+    "kind": "own",
+    "resolution": "OWN_PORT",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "0406ab0e0e79aa23b6f37c4d9a145998ba4427a5dc376a4f22e0a5ce8e15bb74"
+  },
+  {
+    "jar": "empirecraft-interactions-1.2.2.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "0406ab0e0e79aa23b6f37c4d9a145998ba4427a5dc376a4f22e0a5ce8e15bb74"
+  },
+  {
+    "jar": "empirecraft-layered-armor-1.2.1.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-locks-1.0.2.jar",
+    "key": "Empirecraft Locks",
+    "kind": "own",
+    "note": "steel-only locks plus shuffled/cooldown picking session merged in; claim check via townyforge",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "a26da573da29c60f4e45521251a885c60b7dc2be546d9a9a0360f28c69d5b2a6"
+  },
+  {
+    "jar": "empirecraft-locks-compat-1.0.1.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "REPLACED",
+    "note": "заменён одним модом empirecraft_locks поверх locks_reforged 1.21.1 (только стальные замки + фикс сундука)"
+  },
+  {
+    "jar": "empirecraft-menu-art-1.1.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-menu-art-1.2.0.jar",
+    "key": "Empirecraft Menu Art",
+    "kind": "own",
+    "note": "Своё оформление меню/экранов; JEI опционально",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "5f353798c1af0223cba60b870bff5862bb204c00ba18eb568da5b71956201914"
+  },
+  {
+    "jar": "empirecraft-no-end-1.0.2.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-no-end-1.1.1.jar",
+    "key": "Empirecraft No End",
+    "kind": "own",
+    "note": "repacked to 1.21 data layout (152 recipe stubs -> recipe/, result.id, neoforge:conditions); dropped 3 stale fruitsdelight jelly recipes that overrode the 1.21 ones; empty loot table for ecologics pale_moss_layer (missing item)",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "326cb6d5b6922989e80a9b22681430456aa52b05474391adfa22ee551605d9a5"
+  },
+  {
+    "jar": "empirecraft-ore-retrogen-1.1.1.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-pack-fixes-1.21.1-1.3.2.jar",
+    "kind": "OWN_PORT",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "2f7b816e0325432942f07f8307f325adb44980baa9e8249c73aed3229c50682a",
+    "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
+  },
+  {
+    "jar": "empirecraft-potato-1.0.0.jar",
+    "key": "potato-client",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "клієнтський пресет для слабких ПК з 1.20.1: міксин OptionInstance.get підміняє лише біоми/mipmap/AO/хмари/тіні/Fabulous, Options.save пише власні значення гравця; перемикання в екрані конфігурації NeoForge (IConfigScreenFactory), налаштування в config/empirecraft-potato.json; зберігає дистанцію, листя, частинки, звук і керування",
+    "sha256": "988acd61288ba5075344ca1d225322219c76b853ebdd90d5b0a2783714a54663"
+  },
+  {
+    "jar": "empirecraft-provenance-1.0.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-provenance-1.1.0.jar",
+    "key": "Empirecraft Provenance",
+    "kind": "own",
+    "note": "Происхождение предмета в тултипе (кто скрафтил/где добыт)",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "88e894de818a04aa277d96b98cfc6405bb47f3ebb74a64ace2ff7371c21f6edf"
+  },
+  {
+    "jar": "empirecraft-seasonal-leaves-1.3.4.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-ship-cannons-1.2.1.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "REMOVED",
+    "note": "наш мод на VS-API; пушки — CBC + Siegeworks на Sable"
+  },
+  {
+    "jar": "empirecraft-ship-physics-1.2.3.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "REMOVED",
+    "note": "наш мод на VS-API; физику отдаём Sable (Create: Aeronautics)"
+  },
+  {
+    "jar": "empirecraft-stamina-1.4.2.jar",
+    "kind": "own",
+    "note": "Сила дає стаміну (+25% запас, +35% відновлення) і +8% урону в ближньому бою замість +3 до урону; опис ефекту в підказці предмета",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "4be783e1b6b0ddbbda6a22247c85d0dccc9729392c10943fc74a32b44fc1244e"
+  },
+  {
+    "jar": "empirecraft-survival-1.3.1.jar",
+    "key": "Empirecraft Survival",
+    "kind": "own",
+    "note": "Настройки Legendary Survival Overhaul под пак",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "b7feba3902bde172bc4092406bbe080ef948ede76a27724dbe41e4bfe5c689e9"
+  },
+  {
+    "jar": "empirecraft-tfc-1.1.3.jar",
+    "key": "tfc-integration",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "порт tfc-integration 1.0.11 на NeoForge 21.1/TFC 4.2.16: капабилити чанка → AttachmentType, GlobalLootModifier на MapCodec, ItemStack.parseOptional, почви через SoilBlockType.Variant (порядки ґрунтів 1.21), Fertilizer з net.dries007.tfc.util.data, capability жорна через RegisterCapabilitiesEvent; прибрані міксини під відсутні API (Drinkable/Glass/Farmland/Nest/Calendar, naturalist-ведмеді). 1.1.0: RockFallback + RockDataMixin — камінь/камінці в чанках без TFC-генератора беруться з MaterialPalette",
+    "sha256": "395678b0923bcee19436ded40356d5300fde60feb560292061dce647ecfccc2e"
+  },
+  {
+    "jar": "empirecraft-titles-resources-1.0.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-siegeworks-0.1.0-beta.11.1-empirecraft.1.jar",
+    "key": "empirecraft_siegeworks",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "аддон до siegeworks на NeoForge 21.1: TownyGate тепер читає претензії з empirecraft-towns (TownyForge.isClaimed/atWarWith), бомби й уламки не проходять крізь чужі клейми, лагоджений кеш драбин; JEI-плагін і blueprint-дані перенесені, overgeared:* замінено на tfc:metal/ingot|sheet/steel, рецепт бочки переписано на crafting_shaped",
+    "sha256": "9b4fa2e08b81248060d00fb6fe6358e309d3d64400a14377dc16583105b315f0"
+  },
+  {
+    "jar": "empirecraft-town-menus-3.0.0.jar",
+    "key": "empirecraft_town_menus",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "экраны міста/ринку/гільдії на NeoForge payloads; дані бере з empirecraft_townymap",
+    "sha256": "58edbdca9cdcb5fc3ba03db8d2860d02bd6cb7c1f3d69486229b3dd0cb729e02"
+  },
+  {
+    "jar": "empirecraft-towns-1.1.0.jar",
+    "key": "townyforge",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "замена Towny-плагина на мод: міста, нації, клейми по чанках, захист лома/ставки/використання, /town і /nation, торговий центр; SavedData у світі, JSON-снапшот для карті (integrationSnapshot) і feudal-шар; публічний API townAt/isClaimed/mayBuild; нативна економіка (Markets/EconomyStore): золотий резерв, ЗО/ЗГ, обмін з 2% комісією, внесок і погашення злитками; податок з жителів у касу міста раз на добу, /town tax|treasury|withdraw; податок збирається за календарною добою TFC (48 хв), зависимість tfc; провінції feudal: графства/герцогства з центром і васалами, /realm found|join|leave|dissolve|list, feudal-шар з COUNTY/DUCHY; дипломатія feudal: договори ALLIANCE/NONAGGRESSION/TRADE/PASSAGE, війна/мир, /diplo, облога чужих клеймів під час війни; спадкування feudal: спадкоємець з підтвердженням, /town heir|abdicate, автопередача після 14 діб неактивності мера; союзи feudal: Union зі статутом, запрошенням і лідером, /union, заборона війни між членами; титули feudal: Король/Герцог/Граф/Барон за фактичним естейтом, префікс у чаті й /town title; друк валют: кожна нація карбує власну монету з резервом у касі столиці (/mint new|issue), обмін між будь-якими кодами; політичний ранг feudal: Stage (поселення…імперія, вільне місто/торговельна республіка) у нації, /realm stage показує чек-лист (міста, герцогства, ринки, мешканці, скарбниця столиці), /realm advance confirm підвищує ранг володарем столиці; титул правителя береться з рангу, centralization у відсотках; васалітет feudal: Fealty (данина з казни столиці васала до казни сюзерена кожні N реальних діб, 3 прострочення = BROKEN, права alliance/diplomacy/war/vassals ALLOW|CONSENT|DENY, CONSENT забороняє васалу самостійно оголошувати війну), команди /fealty offer|accept|end|terms|list; провізія feudal: Provisions (комора міста в одиницях голоду, доба коштує чанки x сезонний тариф 80/40/64/120, /provision status|deposit, голод >=2 днів блокує /town add і вішає Slowness на мешканців, місто не видаляється); рада нації feudal: Council (голосування мерів міст: tax, levy, war, peace; строк 1 реальна доба, кворум половина міст, більшість за; рішення застосовується саме: податок, разовий збір у казну столиці, війна/мир; /council propose|vote|list|close); дошка замовлень feudal: Orders (мер виставляє замовлення на предмет з казни міста в заставу, будь-хто здає предмети й отримує оплату на баланс ЗО, скасування повертає невитрачену заставу; /order post|deliver|cancel|list); облігації feudal: Bonds (мер випускає облігації, жителі купують за баланс ЗО в казну міста, у строк місто платить номінал+відсоток з казни, нестача позначається DEFAULTED з сумою боргу; /bond issue|buy|list)",
+    "sha256": "da5f6ce295b49da0825f5e338c2e677b7187e40c9b3a6d5497c95877b72704cf"
+  },
+  {
+    "jar": "empirecraft-towny-forge-0.6.0.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-towny-journeymap-1.14.1.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-townymap-1.14.5-neoforge.jar",
+    "key": "empirecraft_townymap",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap; 1.14.5 — пересобрано из исправленного источника (климат и осадки берутся по коду Кёппена (getSerializedName) вместо ordinal; TFC 4.x отдаёт 31 класс вместо 12)",
+    "sha256": "3610bc854f41505cf6312f2e61ee8bfebe665326cc1fb231933bf0861e056f16"
+  },
+  {
+    "jar": "empirecraft-wildlife-1.0.0.jar",
+    "key": "Empirecraft Wildlife",
+    "kind": "own",
+    "note": "Спавн животных и диких растений по TFC-климату (карты TFC Real World) и сезону TFC; замена полигонов earth-geography и таблицы nearby-fauna",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "74a432903597fa6c5f47c8369077d7be084ed5e057c09ea9dfd0bd256de5f1a8"
+  },
+  {
+    "jar": "empirecraft-wildlife-1.0.1.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "empirecraft-workshop-1.0.0.jar",
+    "key": "workshop-balance",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OK",
+    "note": "наш патч поверх siegeworks beta.11: топливо, сохраняемые партии отливки, ввод диаметра в меню; Forge 1.20.1 -> NeoForge 21.1",
+    "sha256": "267a3e3eca93f80c349e03f75f6e9d1a4c15bedd27c8992f5ee4f9c162752461"
+  },
+  {
+    "jar": "empirecraft-world-rules-1.0.0.jar",
+    "key": "world-rules",
+    "kind": "own",
+    "resolution": "OWN_FORK",
+    "modrinth": null,
+    "note": "правила мира для 1.21.1: чары и зельеварение закрыты (миксины на EnchantmentMenu.clickMenuButton, BrewingStandBlockEntity.doBrew/isBrewable, рецепты верстака/варильной стойки с neoforge:false), двери Create не ставятся, сохранённые сделки жителей чистятся от выведенных предметов, семена и саженцы у странствующего торговца",
+    "sha256": "708dad2e056c6afff0d02500f6cf81e56a7a413907c7637b61c7fab81352fb51"
+  },
+  {
+    "jar": "empirecraft-world-rules-1.0.4.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null
+  },
+  {
+    "jar": "entityculling-forge-1.11.3-mc1.20.1.jar",
+    "key": "entityculling",
+    "modrinth": "entityculling",
+    "curseforge": "entityculling",
+    "kind": "third",
+    "mr_version": "1.12.2",
+    "mr_file": "entityculling-neoforge-1.12.2-mc1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/8uamSG2K/entityculling-neoforge-1.12.2-mc1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "epic-knights-all-in-one-1_20_1-forge-empirecraft.1.jar",
+    "key": "epic-knights-all-in-one",
+    "modrinth": "epic-knights-shields-armor-and-weapons",
+    "curseforge": "epic-knights-armor-and-weapons",
+    "kind": "third",
+    "mr_version": "10.17",
+    "mr_file": "epic-knights-1.21.1-neoforge-10.17.jar",
+    "mr_url": "https://cdn.modrinth.com/data/L6jvzao4/versions/Pzhaw0LB/epic-knights-1.21.1-neoforge-10.17.jar",
+    "mr_deps": [
+      "9s6osm5g",
+      "lhGA9TYQ"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "epic-knights-1.21.1-neoforge-10.17.jar"
+  },
+  {
+    "jar": "epic-knights-thirty-years-war-1.20.1-forge-1.3-empirecraft.1.jar",
+    "key": "epic-knights-thirty-years-war",
+    "modrinth": null,
+    "curseforge": "epic-knights-thirty-years-war",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "epic-knights-thirty-years-war-1.21.1-neoforge-1.3.jar",
+    "cf_count": 1,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2-empirecraft.1.jar",
+    "key": "epicdeathscreen",
+    "modrinth": null,
+    "curseforge": "epic-death-screen",
+    "kind": "own",
+    "mr_version": "2.0",
+    "mr_file": "epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar",
+    "mr_url": "https://cdn.modrinth.com/data/NBq5BYpp/versions/L3hQRVlG/epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2.jar",
+    "resolution": "OWN_FORK",
+    "note": "апстрим 1.21.1 + оверлей Empirecraft: profiles.tsv (61 правило), uk-локаль, подмена кассеты и точные id урона (ASM-патч по mojmap)",
+    "sha256": "f7e411710172ef8eb103c0205e085193cbb563d9ff19810121e07734c1bdd908"
+  },
+  {
+    "jar": "epicknights_open_helms-1.3-forge-1.20.1.jar",
+    "key": "epicknights_open_helms",
+    "modrinth": null,
+    "curseforge": "epic-knights-open-helms",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "epicknights_open_helms-1.0.0-neoforge.jar",
+    "cf_count": 1,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "etched-3.0.4.jar",
+    "key": "etched",
+    "modrinth": "etched",
+    "curseforge": "etched",
+    "kind": "third",
+    "mr_version": "5.1.0",
+    "mr_file": "etched-5.1.0.jar",
+    "mr_url": "https://cdn.modrinth.com/data/zi3Fnfmc/versions/h6eJfwiW/etched-5.1.0.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "etched-5.1.0.jar"
+  },
+  {
+    "jar": "fancytabsections-6.2.3-FORGE-1.20.1.jar",
+    "key": "fancytabsections",
+    "modrinth": null,
+    "curseforge": "fancytab-sections",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "OK",
+    "mr_file": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
+    "mr_version": "6.2.1",
+    "note": "прислан вручную"
+  },
+  {
+    "jar": "FarmersDelight-1.20.1-1.3.4-empirecraft.1.jar",
+    "key": "FarmersDelight",
+    "modrinth": "farmers-delight",
+    "curseforge": "farmers-delight",
+    "kind": "third",
+    "mr_version": "1.21.1-1.3.4",
+    "mr_file": "FarmersDelight-1.21.1-1.3.4.jar",
+    "mr_url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "FarmersDelight-1.21.1-1.3.4.jar"
+  },
+  {
+    "jar": "farmersrespite-1.20.1-2.1.2-empirecraft-recipes.2.jar",
+    "key": "farmersrespite",
+    "modrinth": "farmers-respite",
+    "curseforge": "farmers-respite",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "farmersrespite-1.20.1-2.1.2.jar",
+    "cf_latest_versions": [
+      "Client",
+      "1.20.1",
+      "Forge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "FastFurnace-1.20.1-8.0.2.jar",
+    "key": "FastFurnace",
+    "modrinth": "fast-furnace",
+    "curseforge": "fastfurnace",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "OK",
+    "cf_file": "FastFurnace-1.21.1-9.0.1.jar",
+    "cf_count": 2,
+    "cf_versions": [
+      "1.21.1",
+      "NeoForge"
+    ]
+  },
+  {
+    "jar": "FastSuite-1.21.1-6.0.7.jar",
+    "key": "FastSuite",
+    "kind": "third",
+    "note": "Ускоряет поиск рецептов; нужен Placebo",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "cf4be0fb960654527d971b6848087c29cbef5fbe849ec9945a5259f75a72c354"
+  },
+  {
+    "jar": "ferritecore-6.0.1-forge.jar",
+    "key": "ferritecore",
+    "modrinth": "ferrite-core",
+    "curseforge": "ferritecore",
+    "kind": "third",
+    "mr_version": "7.0.3-neoforge",
+    "mr_file": "ferritecore-7.0.3-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "floraexpansion-0.5-empirecraft.2-forge-mc1.20.1.jar",
+    "key": "floraexpansion",
+    "modrinth": null,
+    "curseforge": "flora-expansion",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "floraexpansion-0.5-neoforge-mc1.21.1.jar",
+    "cf_count": 8,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "foxrallsvisors-1.0.6.jar",
+    "key": "foxrallsvisors",
+    "modrinth": null,
+    "curseforge": "foxralls-visors",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "foxrallsvisors-1.0.6.jar",
+    "cf_count": 1,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge"
+    ],
+    "sha256": "85cadde3c08423596ea58d5202be7f518c5c6b8db36ee07aaa0ed9d3c8b41d58"
+  },
+  {
+    "jar": "fruitsdelight-1.1.3-empirecraft-recipes.1.jar",
+    "key": "fruitsdelight",
+    "modrinth": "fruits-delight",
+    "curseforge": "fruits-delight",
+    "kind": "third",
+    "mr_version": "1.2.14+2",
+    "mr_file": "fruitsdelight-1.2.14+2.jar",
+    "mr_url": "https://cdn.modrinth.com/data/g6sbyCTu/versions/ShFcCgXD/fruitsdelight-1.2.14%2B2.jar",
+    "mr_deps": [
+      "R2OftAxM"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "fruitsdelight-1.2.14-2.jar"
+  },
+  {
+    "jar": "fusion-1.3.16-neoforge-mc1.21.1.jar",
+    "key": "fusion",
+    "modrinth": "fusion-connected-textures",
+    "kind": "dependency",
+    "mr_version": "1.3.16",
+    "mr_file": "fusion-1.3.16-neoforge-mc1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/p19vrgc2/versions/AYDaLPK8/fusion-1.3.16-neoforge-mc1.21.1.jar",
+    "mr_status": "OK",
+    "resolution": "OK",
+    "note": "optional зависимость dawnoftimebuilder",
+    "sha256": "29920a6838f4f942947d208349480d7f5737f9fac6411c6eac5f3e824a438048"
+  },
+  {
+    "jar": "fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
+    "key": "Fzzy Config",
+    "kind": "third",
+    "note": "Библиотека конфигов, нужна Particle Core",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "414782aba00502349da192c1affcd4cbaf653119ec26605453f1b0690b3f8cc5"
+  },
+  {
+    "jar": "gardentrails-neoforge-1.21.1-0.2.4-empirecraft.8.jar",
+    "key": "gardentrails",
+    "modrinth": "garden-trails",
+    "curseforge": "garden-trails",
+    "kind": "own",
+    "resolution": "OWN_PATCH",
+    "mr_version": "0.2.4",
+    "mr_file": "gardentrails-neoforge-1.21.1-0.2.4.jar",
+    "mr_url": "https://cdn.modrinth.com/data/oEUTaykr/versions/z6aW3Swm/gardentrails-neoforge-1.21.1-0.2.4.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "gardentrails-neoforge-1.21.1-0.2.4.jar",
+    "sha256": "61b61baa05d4657be096446ec06066a5c6180716958ee628eba6d929cbcf27c7",
+    "note": "патч поверх upstream 0.2.4 (1.21.1): рис, кукурудза, виноград, саке та легасі-стріли виведені з реєстрації (RetiredItem/порожній блок), прибрані з креативної вкладки, вирізані рецепти, лут, worldgen, теги й критерії досягнень; умови neoforge:mod_loaded для grappling_hook і silk_lead; .8 — плейсхолдер RetiredItem створюється один раз при завантаженні класу, а не під час побудови креативних вкладок (Registry is already frozen)"
+  },
+  {
+    "jar": "geckolib-forge-1.20.1-4.8.4.jar",
+    "key": "geckolib",
+    "modrinth": "geckolib",
+    "curseforge": "geckolib",
+    "kind": "third",
+    "mr_version": "4.9.6",
+    "mr_file": "geckolib-neoforge-1.21.1-4.9.6.jar",
+    "mr_url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "geckolib-neoforge-1.21.1-4.9.6.jar"
+  },
+  {
+    "jar": "genshinstrument-1.20-1.20.1-5.0.jar",
+    "key": "genshinstrument",
+    "modrinth": null,
+    "curseforge": "genshinstrument",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "REMOVED",
+    "note": "по решению владельца"
+  },
+  {
+    "jar": "hamzabus_ottoman_mod-1.0.5-neoforge-1.21.1.jar",
+    "key": "hamzabus_ottoman_mod",
+    "modrinth": null,
+    "curseforge": "hamzabus-ottoman-mod",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "PATCHED",
+    "mr_file": "hamzabus_ottoman_mod-1.0.5-neoforge-1.21.1.jar",
+    "mr_version": "1.0.5",
+    "note": "repacked: global loot list moved to data/neoforge",
+    "sha256": "2d72ceb568ea34323e9604b4aae12824063b1ba9126383ccfb5c5c25192f22a4"
+  },
+  {
+    "jar": "handcrafted-forge-1.20.1-3.0.6.jar",
+    "key": "handcrafted",
+    "modrinth": "handcrafted",
+    "curseforge": "handcrafted",
+    "kind": "third",
+    "mr_version": "4.0.3",
+    "mr_file": "handcrafted-neoforge-1.21.1-4.0.3.jar",
+    "mr_url": "https://cdn.modrinth.com/data/pJmCFF0p/versions/JfqnpP2Z/handcrafted-neoforge-1.21.1-4.0.3.jar",
+    "mr_deps": [
+      "G1hIVOrD"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "handcrafted-neoforge-1.21.1-4.0.3.jar"
+  },
+  {
+    "jar": "handson_delight-forge-1.20.1-1.5.0-empirecraft.1.jar",
+    "key": "handson_delight",
+    "modrinth": null,
+    "curseforge": "handson-delight",
+    "kind": "third",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "hearth_and_home-forge-1.20.1-2.0.3.jar",
+    "key": "hearth_and_home",
+    "modrinth": "hearth-and-home",
+    "curseforge": "hearth-and-home",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "hearth_and_home-forge-1.20.1-2.0.3.jar",
+    "cf_latest_versions": [
+      "Client",
+      "1.20.1",
+      "Forge",
+      "Server"
+    ],
+    "resolution": "REMOVED",
+    "note": "сборки под 1.21.1 нет"
+  },
+  {
+    "jar": "ImmediatelyFast-Forge-1.5.5+1.20.4.jar",
+    "key": "ImmediatelyFast",
+    "modrinth": "immediatelyfast",
+    "curseforge": "immediatelyfast",
+    "kind": "third",
+    "mr_version": "1.6.15+1.21.1-neoforge",
+    "mr_file": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/EJzmEPZV/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar"
+  },
+  {
+    "jar": "immersive-jewelry-1.2.1-empirecraft.2.jar",
+    "key": "immersive_jewelry",
+    "kind": "own",
+    "resolution": "OWN_FORK",
+    "modrinth": null,
+    "curseforge": "immersive-jewelry",
+    "note": "перенос 1.20.1 Forge → 1.21.1 NeoForge: neoforge.mods.toml, pack_format 34, data/<ns>/recipe и advancement, теги c:, neoforge:conditions, компоненты вместо nbt, loot_modifiers в data/neoforge",
+    "sha256": "bac63ece90f1d3a667645d84950c3b194410fca0bfcae9b025e354270ed3c798"
+  },
+  {
+    "jar": "immersive-smithing-1.3.1-empirecraft.8.jar",
+    "key": "immersive-smithing",
+    "modrinth": null,
+    "curseforge": "immersive-smithing",
+    "kind": "third",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "immersive-smithing-1.3.2.jar",
+    "cf_latest_versions": [
+      "Client",
+      "1.20.1",
+      "Forge",
+      "Server"
+    ],
+    "resolution": "OWN_PORT",
+    "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt; .8 — clearSynced ловит RuntimeException от acceptConfig, выход из мира не падает, когда ModConfig ещё не зарегистрирован",
+    "sha256": "31a2551736f311e1a3766b605a420b023b0baf862bb45eb15f3b968df2876bb6"
+  },
+  {
+    "jar": "immersive-tanning-1.4.1-empirecraft.3.jar",
+    "key": "immersive_tanning",
+    "modrinth": null,
+    "curseforge": "immersive-tanning",
+    "kind": "third",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "immersive-tanning-1.4.0.jar",
+    "cf_latest_versions": [
+      "Client",
+      "1.20.1",
+      "Forge",
+      "Server"
+    ],
+    "resolution": "OWN_PORT",
+    "note": "1.21.1 port; data pack repacked to the 1.21 layout: recipes->recipe, tags/items->tags/item, advancements->advancement, result.item->result.id, conditions->neoforge:conditions, forge: tags->c:, global loot list moved to data/neoforge",
+    "sha256": "391ff72c8fa3448df84d4329de08b7a98a724953455e2d74ff7e341bd80be2d5"
+  },
+  {
+    "jar": "immersive_melodies-0.8.0+1.20.1-forge.jar",
+    "key": "immersive_melodies",
+    "modrinth": "immersive-melodies",
+    "curseforge": "immersive-melodies",
+    "kind": "third",
+    "mr_version": "0.8.5+1.21.1",
+    "mr_file": "immersive_melodies-neoforge-0.8.5+1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/TaSmHw8V/versions/otut4rwX/immersive_melodies-neoforge-0.8.5%2B1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "immersive_melodies-neoforge-0.8.5-1.21.1.jar"
+  },
+  {
+    "jar": "immersive_paintings-0.6.13+1.20.1-forge.jar",
+    "key": "immersive_paintings",
+    "modrinth": "immersive-paintings",
+    "curseforge": "immersive-paintings",
+    "kind": "third",
+    "mr_version": "0.8.1+1.21.1",
+    "mr_file": "immersive_paintings-neoforge-1.21.1-0.8.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/6txNkua3/versions/N6FSewpt/immersive_paintings-neoforge-1.21.1-0.8.1.jar",
+    "mr_deps": [
+      "hYykXjDp"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "immersive_paintings-neoforge-1.21.1-0.8.1.jar"
+  },
+  {
+    "jar": "Jade-1.20.1-Forge-11.13.3.jar",
+    "key": "Jade",
+    "modrinth": "jade",
+    "curseforge": "jade",
+    "kind": "third",
+    "mr_version": "15.10.6+neoforge",
+    "mr_file": "Jade-1.21.1-NeoForge-15.10.6.jar",
+    "mr_url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/eYz2YBGT/Jade-1.21.1-NeoForge-15.10.6.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "Jade-1.21.1-NeoForge-15.10.6.jar"
+  },
+  {
+    "jar": "jei-1.20.1-forge-15.56.0.205.jar",
+    "key": "jei",
+    "modrinth": "jei",
+    "curseforge": "jei",
+    "kind": "third",
+    "mr_version": "19.76.1.484",
+    "mr_file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+    "mr_url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar",
+    "mr_deps": [
+      "7tEfOcA7"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "jei-1.21.1-neoforge-19.76.1.484.jar"
+  },
+  {
+    "jar": "journeymap-forge-1.20.1-6.0.7.jar",
+    "key": "journeymap",
+    "modrinth": "journeymap",
+    "curseforge": "journeymap",
+    "kind": "third",
+    "mr_version": "1.21.1-6.0.10+neoforge",
+    "mr_file": "journeymap-neoforge-1.21.1-6.0.10.jar",
+    "mr_url": "https://cdn.modrinth.com/data/lfHFW1mp/versions/8eitHTkG/journeymap-neoforge-1.21.1-6.0.10.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "journeymap-neoforge-1.21.1-6.0.10.jar"
+  },
+  {
+    "jar": "knockedback-1.20.1-1.1.2.jar",
+    "key": "knockedback",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": "knockedback",
+    "resolution": "REMOVED",
+    "note": "All Rights Reserved и только 1.20.1; заменён нашим DownedState. Автору написать про порт под 1.21.1 NeoForge"
+  },
+  {
+    "jar": "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+    "key": "konkrete",
+    "modrinth": "konkrete",
+    "curseforge": "konkrete",
+    "kind": "third",
+    "mr_version": "1.9.9-1.21-neoforge",
+    "mr_file": "konkrete_neoforge_1.9.9_MC_1.21.jar",
+    "mr_url": "https://cdn.modrinth.com/data/J81TRJWm/versions/stJDU839/konkrete_neoforge_1.9.9_MC_1.21.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "konkrete_neoforge_1.9.9_MC_1.21.jar"
+  },
+  {
+    "jar": "kotlinforforge-4.12.0-all (1).jar",
+    "key": "kotlinforforge",
+    "modrinth": "kotlin-for-forge",
+    "curseforge": "kotlin-for-forge",
+    "kind": "third",
+    "mr_version": "5.13.0",
+    "mr_file": "kotlinforforge-5.13.0-all.jar",
+    "mr_url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "kotlinforforge-5.13.0-all.jar"
+  },
+  {
+    "jar": "krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1.jar",
+    "key": "Krypton Reno",
+    "kind": "third",
+    "note": "Сетевая оптимизация: сжатие и буферы пакетов для мультиплеера",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "05ebe849611daafe533fc57ed9b5156edfa9157ced04d38a7860b1e2075984b9"
+  },
+  {
+    "jar": "kubejs-forge-2001.6.5-build.26.jar",
+    "key": "kubejs",
+    "modrinth": "kubejs",
+    "curseforge": "kubejs",
+    "kind": "third",
+    "mr_version": "2101.7.2-build.381",
+    "mr_file": "kubejs-neoforge-2101.7.2-build.381.jar",
+    "mr_url": "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar",
+    "mr_deps": [
+      "iHLDc0eo",
+      "sk9knFPE"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "kubejs-neoforge-2101.7.2-build.381.jar"
+  },
+  {
+    "jar": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar",
+    "key": "legendarysurvivaloverhaul",
+    "modrinth": "legendary-survival-overhaul",
+    "curseforge": "legendary-survival-overhaul",
+    "kind": "third",
+    "mr_version": "1.21.1-2.4.7.2",
+    "mr_file": "legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
+    "mr_url": "https://cdn.modrinth.com/data/TQr3t8Sb/versions/AZzEduN3/legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
+    "note": "база для empirecraft_survival; берём официальную сборку 1.21.1"
+  },
+  {
+    "jar": "letsdo-API-forge-1.2.15-forge.jar",
+    "key": "letsdo-API",
+    "modrinth": "letsdo-api",
+    "curseforge": "letsdo-api",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "resolution": "OK",
+    "mr_file": "letsdo-API-forge-1.3.0-beta-release-forge.jar",
+    "mr_version": "1.3.0-beta",
+    "note": "прислан вручную"
+  },
+  {
+    "jar": "letsdo-foundation-neoforge-1.1.0.jar",
+    "key": "foundation",
+    "modrinth": "lets-do-foundation",
+    "kind": "dependency",
+    "mr_version": "1.1.0",
+    "mr_file": "letsdo-foundation-neoforge-1.1.0.jar",
+    "mr_url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/eJNr3phb/letsdo-foundation-neoforge-1.1.0.jar",
+    "mr_status": "OK",
+    "resolution": "OK",
+    "note": "зависимость Vinery",
+    "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1"
+  },
+  {
+    "jar": "letsdo-vinery-neoforge-1.5.6-empirecraft.1.jar",
+    "key": "letsdo-vinery",
+    "modrinth": "letsdo-vinery",
+    "curseforge": "letsdo-vinery",
+    "kind": "own",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "resolution": "OWN_PATCH",
+    "mr_file": "letsdo-vinery-neoforge-1.5.6.jar",
+    "mr_version": "1.5.6",
+    "sha256": "72800abf054d9c004755954fc42eeceaec42c6e3543195c7c0ff0384c1695170",
+    "note": "прислан вручную; нужен doapi+architectury. Патч: chorus_wine и clark_wine виведені з реєстрації, креативної вкладки, рецептів, тегів, досягнень і моделей; дозрівання вина лишилося штатним (компонент WineYear + конфіг)"
+  },
+  {
+    "jar": "libtooltips-2.3.2-FORGE-1.20.1.jar",
+    "key": "libtooltips",
+    "modrinth": null,
+    "curseforge": "libtooltips",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "libtooltips-3.0-NEOFORGE-1.21.1.jar",
+    "cf_count": 11,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+    "key": "Lithium",
+    "kind": "third",
+    "note": "Серверная оптимизация тиков: ИИ, физика, порталы, загрузка чанков",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+  },
+  {
+    "jar": "locks-steel-only-1.20.1-1.2.4-empirecraft.1.jar",
+    "key": "locks-steel-only",
+    "modrinth": null,
+    "curseforge": "locks-steel-only",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "REPLACED",
+    "note": "заменён одним модом empirecraft_locks поверх locks_reforged 1.21.1 (только стальные замки + фикс сундука)"
+  },
+  {
+    "jar": "medieval_boomsticks-no_stars (8).jar",
+    "key": "medieval_boomsticks",
+    "modrinth": null,
+    "curseforge": "medieval-boomsticks",
+    "kind": "third",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "medieval_boomsticks-1.2.jar",
+    "cf_latest_versions": [
+      "1.20.1",
+      "Forge"
+    ],
+    "resolution": "REMOVED",
+    "note": "по решению владельца: отказываемся"
+  },
+  {
+    "jar": "medieval_paintings-1.20-7.0.jar",
+    "key": "medieval_paintings",
+    "modrinth": null,
+    "curseforge": "medieval-paintings",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "medieval_paintings-1.21.1-7.0.jar",
+    "cf_count": 1,
+    "cf_versions": [
+      "1.21",
+      "Client",
+      "1.21.8",
+      "1.21.5",
+      "1.21.4",
+      "1.21.1",
+      "1.21.6",
+      "1.21.3",
+      "1.21.7",
+      "NeoForge",
+      "Server",
+      "1.21.2",
+      "1.21.9",
+      "1.21.10",
+      "1.21.11"
+    ]
+  },
+  {
+    "jar": "melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
+    "key": "melody",
+    "modrinth": null,
+    "curseforge": "melody",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "melody_neoforge_1.0.10_MC_1.21.jar",
+    "cf_count": 1,
+    "cf_versions": [
+      "1.21",
+      "1.21.4",
+      "1.21.1",
+      "NeoForge"
+    ]
+  },
+  {
+    "jar": "memoryleakfix-forge-1.17+-1.1.5.jar",
+    "key": "memoryleakfix",
+    "modrinth": "memoryleakfix",
+    "curseforge": "memoryleakfix",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "memoryleakfix-fabric-pre1.17-1.0.0.jar",
+    "cf_latest_versions": [
+      "1.16.3",
+      "1.16.1",
+      "1.14.4",
+      "1.15",
+      "1.16",
+      "Fabric",
+      "1.16.5",
+      "1.15.2",
+      "1.16.4",
+      "1.16.2",
+      "Quilt",
+      "1.15.1"
+    ]
+  },
+  {
+    "jar": "modernfix-forge-5.27.89+mc1.20.1.jar",
+    "key": "modernfix",
+    "modrinth": "modernfix",
+    "curseforge": "modernfix",
+    "kind": "third",
+    "mr_version": "5.28.0+mc1.21.1",
+    "mr_file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/nmDcB62a/versions/bxqTIGhS/modernfix-neoforge-5.28.0%2Bmc1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "modernfix-neoforge-5.28.0-mc1.21.1.jar"
+  },
+  {
+    "jar": "moonlight-1.20-2.16.37-forge.jar",
+    "key": "moonlight",
+    "modrinth": "moonlight",
+    "curseforge": "moonlight",
+    "kind": "third",
+    "mr_version": "1.21.1-3.9.2",
+    "mr_file": "moonlight-1.21.1-3.9.2-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/twkfQtEc/versions/GqMmkb57/moonlight-1.21.1-3.9.2-neoforge.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "multiverse-compat",
+    "key": "multiverse-compat",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "REMOVED",
+    "note": "отказались от Multiverse: доп. измерения больше не используем, датапак wind/fishing не нужен"
+  },
+  {
+    "jar": "musketmod-1.21.1-neoforge-1.5.4.jar",
+    "key": "musketmod",
+    "modrinth": "musket-mod",
+    "kind": "dependency",
+    "mr_version": "1.5.4",
+    "mr_file": "musketmod-1.21.1-neoforge-1.5.4.jar",
+    "mr_url": "https://cdn.modrinth.com/data/967vM4zw/versions/hro6S6DK/musketmod-1.21.1-neoforge-1.5.4.jar",
+    "mr_status": "OK",
+    "resolution": "OK",
+    "note": "зависимость tfc_muskets",
+    "sha256": "93caf8783b88f1dfd9b3cb38e4838d2984a09aad0aa64a62b43ff37999652800"
+  },
+  {
+    "jar": "naturalist-5.0pre5+forge-1.20.1.jar",
+    "key": "naturalist",
+    "modrinth": "naturalist",
+    "curseforge": "naturalist",
+    "kind": "third",
+    "mr_version": "2.0.7+1.21.1-neoforge",
+    "mr_file": "naturalist-2.0.7-neoforge-1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/9Yn8ig4c/naturalist-2.0.7-neoforge-1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "naturalist-2.0.7-neoforge-1.21.1.jar"
+  },
+  {
+    "jar": "nirvana-forge-1.2.5 (1).jar",
+    "key": "nirvana",
+    "modrinth": "nirvana",
+    "curseforge": "nirvana",
+    "kind": "third",
+    "mr_version": "Fabric-1.21.1-21.0",
+    "mr_file": "NirvanaBV Fabric-1.21.1-21.0.mrpack",
+    "mr_url": "https://cdn.modrinth.com/data/E1QyJnXz/versions/mOMwsX4T/NirvanaBV%20Fabric-1.21.1-21.0.mrpack",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "nirvana-forge-2.0.11.jar"
+  },
+  {
+    "jar": "noisium-forge-2.3.0+mc1.20-1.20.1.jar",
+    "key": "noisium",
+    "modrinth": "noisium",
+    "curseforge": "noisium",
+    "kind": "third",
+    "mr_version": "2.3.0+mc1.21-1.21.1",
+    "mr_file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/nJBE6tif/noisium-neoforge-2.3.0%2Bmc1.21-1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "OELib-forge-1.20.1-0.2.4.1.jar",
+    "key": "OELib",
+    "modrinth": null,
+    "curseforge": "oelib",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "oelib-neoforge-1.21.1-0.3.2.jar",
+    "cf_count": 14,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "ok_zoomer-forge-5.4.0-beta.9.jar",
+    "key": "ok_zoomer",
+    "modrinth": "ok-zoomer",
+    "curseforge": "ok-zoomer",
+    "kind": "third",
+    "mr_version": "10.0.0-beta.13+neo",
+    "mr_file": "ok_zoomer-neo-10.0.0-beta.13.jar",
+    "mr_url": "https://cdn.modrinth.com/data/aXf2OSFU/versions/AkPuuAgJ/ok_zoomer-neo-10.0.0-beta.13.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "ok_zoomer-neo-10.0.0-beta.13.jar"
+  },
+  {
+    "jar": "packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+    "key": "packetfixer",
+    "modrinth": "packet-fixer",
+    "curseforge": "packet-fixer",
+    "kind": "third",
+    "mr_version": "3.3.1",
+    "mr_file": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+    "mr_url": "https://cdn.modrinth.com/data/c7m1mi73/versions/2C41Q8WX/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar"
+  },
+  {
+    "jar": "particle_core-0.3.3+1.21+neoforge.jar",
+    "key": "Particle Core",
+    "kind": "third",
+    "note": "Клиентская оптимизация частиц; нужны Fzzy Config и Kotlin for Forge",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "38c05981d1dc8428c7ab1130b9ec7f05bca1b70f909aba9c454c9611702a8dda"
+  },
+  {
+    "jar": "Patchouli-1.20.1-85-FORGE.jar",
+    "key": "Patchouli",
+    "modrinth": "patchouli",
+    "curseforge": "patchouli",
+    "kind": "third",
+    "mr_version": "1.21.1-93-neoforge",
+    "mr_file": "Patchouli-1.21.1-93-NEOFORGE.jar",
+    "mr_url": "https://cdn.modrinth.com/data/nU0bVIaL/versions/BIogJv2D/Patchouli-1.21.1-93-NEOFORGE.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "Patchouli-1.21.1-93-NEOFORGE.jar"
+  },
+  {
+    "jar": "Placebo-1.20.1-8.6.3.jar",
+    "key": "Placebo",
+    "modrinth": "placebo",
+    "curseforge": "placebo",
+    "kind": "third",
+    "mr_version": "1.21.1-9.9.4",
+    "mr_file": "Placebo-1.21.1-9.9.4.jar",
+    "mr_url": "https://cdn.modrinth.com/data/tCkE8p2N/versions/B5zbSVlT/Placebo-1.21.1-9.9.4.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "Placebo-1.21.1-9.9.4.jar"
+  },
+  {
+    "jar": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+    "key": "player-animation-lib",
+    "modrinth": "playeranimator",
+    "curseforge": "playeranimator",
+    "kind": "third",
+    "mr_version": "2.0.4+1.21.1-forge",
+    "mr_file": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "player-animation-lib-forge-2.0.4+1.21.1.jar"
+  },
+  {
+    "jar": "polytone-1.21-5.3.8-neoforge-empirecraft.4.jar",
+    "key": "polytone",
+    "modrinth": "polytone",
+    "curseforge": "polytone",
+    "kind": "third",
+    "mr_version": "1.21-5.3.8",
+    "mr_file": "polytone-1.21-5.3.8-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/3qAYkBMB/versions/Ty5Aowoi/polytone-1.21-5.3.8-neoforge.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "polytone-1.21-5.3.8-neoforge.jar",
+    "sha256": "f163fca56e957d7d546dd33c8068f0f11966f6e144c3f148db15072db4bffa3c",
+    "note": "@Mod(dist=CLIENT) — на dedicated-сервере мод не грузится"
+  },
+  {
+    "jar": "Quick Skin - Forge - 1.20.1-3.1.1.jar",
+    "key": "Quick Skin",
+    "modrinth": null,
+    "curseforge": "quick-skin",
+    "kind": "third",
+    "cf_status": "OK",
+    "cf_file": "Quick-Skin-NeoForge-1.21.1-5.0.2.jar",
+    "cf_count": 28,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "recruits-1.21.1-1.15.2-empirecraft.1.jar",
+    "key": "recruits",
+    "modrinth": "recruits",
+    "curseforge": "recruits",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "OK",
+    "cf_file": "recruits-1.21.1-1.15.2.jar",
+    "cf_count": 1,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ],
+    "sha256": "d338a97e03d30435b6ddec03c69677ca483366d5af0a8d705bdfeb4f6899fbdc",
+    "note": "перепаковано: onWorldTickArrowCleaner більше не запитує сутності по всьому бордеру світу (Sable відхиляв AABB ±Infinity і писав стек кожні ~1.6 с); тепер стріли шукаються в межах 64×32×64 навколо кожного гравця"
+  },
+  {
+    "jar": "resourcefulconfig-forge-1.20.1-2.1.3.jar",
+    "key": "resourcefulconfig",
+    "modrinth": "resourceful-config",
+    "curseforge": "resourceful-config",
+    "kind": "third",
+    "mr_version": "3.0.11",
+    "mr_file": "resourcefulconfig-neoforge-1.21-3.0.11.jar",
+    "mr_url": "https://cdn.modrinth.com/data/M1953qlQ/versions/lSbyRD6v/resourcefulconfig-neoforge-1.21-3.0.11.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "resourcefulconfig-neoforge-1.21-3.0.11.jar"
+  },
+  {
+    "jar": "resourcefullib-forge-1.20.1-2.1.29.jar",
+    "key": "resourcefullib",
+    "modrinth": "resourceful-lib",
+    "curseforge": "resourceful-lib",
+    "kind": "third",
+    "mr_version": "3.0.12",
+    "mr_file": "resourcefullib-neoforge-1.21-3.0.12.jar",
+    "mr_url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/x99nCLTm/resourcefullib-neoforge-1.21-3.0.12.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "resourcefullib-neoforge-1.21-3.0.12.jar"
+  },
+  {
+    "jar": "rhino-forge-2001.2.3-build.10.jar",
+    "key": "rhino",
+    "modrinth": "rhino",
+    "curseforge": "rhino",
+    "kind": "third",
+    "mr_version": "2101.2.8-build.91+Rhino-1.21",
+    "mr_file": "rhino-2101.2.8-build.91.jar",
+    "mr_url": "https://cdn.modrinth.com/data/sk9knFPE/versions/SqkDvOLG/rhino-2101.2.8-build.91.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "rhino-2101.2.8-build.91.jar"
+  },
+  {
+    "jar": "ritchiesprojectilelib-2.1.1+mc.1.20.1-forge.jar",
+    "key": "ritchiesprojectilelib",
+    "modrinth": "ritchies-projectile-lib",
+    "curseforge": "ritchies-projectile-lib",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "rusticdelight-forge-1.20.1-1.5.1.jar",
+    "key": "rusticdelight",
+    "modrinth": "rustic-delight",
+    "curseforge": "rustic-delight",
+    "kind": "third",
+    "mr_version": "1.7.1",
+    "mr_file": "rusticdelight-neoforge-1.21-1.7.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/foa4fGIH/versions/sAaG4pSA/rusticdelight-neoforge-1.21-1.7.1.jar",
+    "mr_deps": [
+      "R2OftAxM"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "rusticdelight-neoforge-1.21-1.7.1.jar"
+  },
+  {
+    "jar": "saturn-mc1.21.1-0.1.5.jar",
+    "key": "Saturn",
+    "kind": "third",
+    "note": "Память и дедупликация блокстейтов/предметов",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "f49f4b51faeb4e9eb7568723fa259c0da1c3460f8019597f04a54c2137b76c32"
+  },
+  {
+    "jar": "selling_bin-1.4.3-FORGE-1.20.1.jar",
+    "key": "selling_bin",
+    "modrinth": "selling-bin",
+    "curseforge": "selling-bin",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "OK",
+    "cf_file": "SellingBin-mc1.21.1-v1.1.1-neoforge.jar",
+    "cf_count": 1,
+    "cf_versions": [
+      "Client",
+      "1.21.1",
+      "NeoForge",
+      "Server"
+    ]
+  },
+  {
+    "jar": "siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.4.jar",
+    "key": "siegeworks",
+    "modrinth": "siegeworks",
+    "curseforge": "siegeworks",
+    "kind": "third",
+    "mr_version": "0.1.0-beta.11+neoforge.1.21.1",
+    "mr_file": "siegeworks-neoforge-0.1.0-beta.11+1.21.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/ipPcxTnH/versions/oodsorDM/siegeworks-neoforge-0.1.0-beta.11%2B1.21.1.jar",
+    "mr_deps": [
+      "8BmcQJ2H",
+      "lhGA9TYQ",
+      "VHAvNpmA"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "siegeworks-neoforge-0.1.0-beta.11-1.21.1.jar"
+  },
+  {
+    "jar": "simplekits-1.1.0.jar",
+    "key": "simplekits",
+    "modrinth": null,
+    "curseforge": "simple-kits",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "REMOVED",
+    "note": "по решению владельца: не нужен"
+  },
+  {
+    "jar": "sound-physics-remastered-forge-1.20.1-1.5.1.jar",
+    "key": "sound-physics-remastered",
+    "modrinth": "sound-physics-remastered",
+    "curseforge": "sound-physics-remastered",
+    "kind": "third",
+    "mr_version": "neoforge-1.21.1-1.5.2",
+    "mr_file": "sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
+    "mr_url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/85fA7L1W/sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "sound-physics-remastered-neoforge-1.21.1-1.5.2.jar"
+  },
+  {
+    "jar": "spark-1.10.53-forge.jar",
+    "key": "spark",
+    "modrinth": "spark",
+    "curseforge": "spark",
+    "kind": "third",
+    "mr_version": "1.10.124-neoforge",
+    "mr_file": "spark-1.10.124-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "spark-1.10.124-neoforge.jar"
+  },
+  {
+    "jar": "spawn-4.0.8-1.20.1-empirecraft.2.jar",
+    "key": "spawn",
+    "modrinth": "spawn",
+    "curseforge": "spawn",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "structure_layout_optimizer-forge-1.0.11.jar",
+    "key": "structure_layout_optimizer",
+    "modrinth": "structure-layout-optimizer",
+    "curseforge": "structure-layout-optimizer",
+    "kind": "third",
+    "mr_version": "1.0.13+1.21.1-neoforge",
+    "mr_file": "structure_layout_optimizer-neoforge-1.0.13.jar",
+    "mr_url": "https://cdn.modrinth.com/data/ayPU0OHc/versions/cn0D1llp/structure_layout_optimizer-neoforge-1.0.13.jar",
+    "mr_deps": [
+      "M1953qlQ"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "structure_layout_optimizer-neoforge-1.0.13.jar"
+  },
+  {
+    "jar": "supplementaries-1.20-3.1.44-forge-empirecraft-recipes.1.jar",
+    "key": "supplementaries",
+    "modrinth": "supplementaries",
+    "curseforge": "supplementaries",
+    "kind": "third",
+    "mr_version": "1.21.1-4.1.4",
+    "mr_file": "supplementaries-1.21.1-4.1.4-neoforge.jar",
+    "mr_url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/JuYIXjpy/supplementaries-1.21.1-4.1.4-neoforge.jar",
+    "mr_deps": [
+      "twkfQtEc"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "supplementaries-1.21.1-4.1.4-neoforge.jar",
+    "resolution": "REMOVED",
+    "note": "по решению владельца"
+  },
+  {
+    "jar": "Swappable Helms 1.0.jar",
+    "key": "Swappable Helms",
+    "modrinth": null,
+    "curseforge": "swappable-helms",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "REMOVED",
+    "note": "сборке open helms 1.21.1 не нужен"
+  },
+  {
+    "jar": "TerraFirmaCraft-Forge-1.20.1-3.2.30-empirecraft.4.jar",
+    "key": "TerraFirmaCraft",
+    "modrinth": "terrafirmacraft",
+    "curseforge": "terrafirmacraft",
+    "kind": "third",
+    "mr_version": "4.2.16",
+    "mr_file": "TerraFirmaCraft-NeoForge-1.21.1-4.2.16.jar",
+    "mr_url": "https://cdn.modrinth.com/data/JaCEZUhg/versions/zM6ZmilV/TerraFirmaCraft-NeoForge-1.21.1-4.2.16.jar",
+    "mr_deps": [
+      "nU0bVIaL"
+    ],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "TFC-items-1.21.1-neoforge-1.2.1.jar",
+    "key": "tfc_items",
+    "modrinth": "tfc-more-items",
+    "kind": "dependency",
+    "mr_version": "1.2.1",
+    "mr_file": "TFC-items-1.21.1-neoforge-1.2.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/YQibRpfp/versions/FfLf18uj/TFC-items-1.21.1-neoforge-1.2.1.jar",
+    "mr_status": "OK",
+    "resolution": "OK",
+    "note": "зависимость tfc_muskets",
+    "sha256": "a6f24df3ce40c5e1d22c3d08b3a421cab4137a1618619842dc91b32d45fed357"
+  },
+  {
+    "jar": "TFC-Real-World-NeoForge-1.21.1-4.2.3.jar",
+    "key": "TFC Real World",
+    "kind": "third",
+    "note": "Генерация мира из реальных карт: континенты, горы, реки, тектоника и климат (профиль FULL_EQUAL_EARTH); заменяет earth-geography, seasonal-world и климатические слои SereneSeasons",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "70517d1241e10d07f0a63b91b208ea2daa7d9919ea1d109b88349c440ce7ea7b"
+  },
+  {
+    "jar": "tfc_muskets-1.20.1-forge-1.0.3-empirecraft.1.jar",
+    "key": "tfc_muskets",
+    "modrinth": null,
+    "curseforge": "tfc-muskets",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "OK",
+    "mr_file": "tfc_muskets-1.21.1-neoforge-1.0.3.jar",
+    "mr_version": "1.0.3",
+    "note": "прислан вручную; нужны tfc_items+musketmod; рецепты TYW/Siegeworks проверить"
+  },
+  {
+    "jar": "timber_joinery-1.1.0.jar",
+    "key": "timber_joinery",
+    "modrinth": null,
+    "curseforge": "timber-joinery",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "OK",
+    "mr_file": "timber_joinery-1.2.0-neoforge-1.21.1.jar",
+    "mr_version": "1.2.0",
+    "note": "прислан вручную"
+  },
+  {
+    "jar": "townyrecruits-1.5.1-empirecraft.3.jar",
+    "key": "townyrecruits",
+    "kind": "own",
+    "resolution": "OWN_PORT",
+    "modrinth": null,
+    "curseforge": null,
+    "sha256": "415b2d0bd9c6de26f08a07d16d9c5553eb4d2eb0a5fcf7249eb787162c67fb32",
+    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1: мережа на CustomPacketPayload/RegisterPayloadHandlersEvent, SavedData з HolderLookup.Provider, банер-патерни через DataComponents.BANNER_PATTERNS, заряд арбалета через CHARGED_PROJECTILES, EntityEvent.Size під 1.21, JourneyMap API 2.0; Supplementaries i medieval_boomsticks прибрано (бомби-заглушка)"
+  },
+  {
+    "jar": "TreeChop-1.20.1-forge-0.19.0-fixed.jar",
+    "key": "TreeChop",
+    "modrinth": "treechop",
+    "curseforge": "treechop",
+    "kind": "third",
+    "mr_version": "0.19.3",
+    "mr_file": "TreeChop-1.21.1-neoforge-0.19.3.jar",
+    "mr_url": "https://cdn.modrinth.com/data/gHoB7SHO/versions/iLXWmfax/TreeChop-1.21.1-neoforge-0.19.3.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "TreeChop-1.21.1-neoforge-0.19.3.jar"
+  },
+  {
+    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.1.jar",
+    "key": "trmt",
+    "modrinth": "trmt",
+    "curseforge": "trmt",
+    "kind": "own",
+    "resolution": "OWN_PATCH",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "28397d1c7cc7d2bf956f79afe861767cfc2fd0c97291e3193d49ca0ed46a81e8",
+    "note": "патч поверх upstream 0.6 (1.21.1): tfc та empirecraft_tfc поверхні трактуються як ванільні grass/dirt/sand у ходьбі TRMT; окремі RememberedPath-блоки не потрібні — колір еродованої трави TRMT бере з BiomeColors"
+  },
+  {
+    "jar": "ultrafastpregen-neoforge-1.21-1.21.1-16.jar",
+    "key": "Ultra Fast Pregen",
+    "kind": "third",
+    "note": "Предгенерация /pregen start по всем ядрам — инструмент перед запуском, не постоянный тик",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "2685cdd16e3e74d28178dda0aef1b30d16b75e97356e84d68eac6f43e15b1e18"
+  },
+  {
+    "jar": "valkyrienskies-120-2.4.11-empirecraft.1.jar",
+    "key": "valkyrienskies",
+    "modrinth": null,
+    "curseforge": "valkyrien-skies",
+    "kind": "third",
+    "cf_status": "NONE",
+    "cf_file": null,
+    "cf_count": 0,
+    "cf_latest": "valkyrienskies-120-2.4.11.jar",
+    "cf_latest_versions": [
+      "1.20.1",
+      "Forge"
+    ],
+    "resolution": "REMOVED",
+    "note": "нет сборки под 1.21.1; физику заменяет Create: Aeronautics / Sable"
+  },
+  {
+    "jar": "voicechat-forge-1.20.1-2.6.22.jar",
+    "key": "voicechat",
+    "modrinth": "simple-voice-chat",
+    "curseforge": "simple-voice-chat",
+    "kind": "third",
+    "mr_version": "neoforge-1.21.1-2.6.27",
+    "mr_file": "voicechat-neoforge-1.21.1-2.6.27.jar",
+    "mr_url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/iR08ksVF/voicechat-neoforge-1.21.1-2.6.27.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "NONE"
+  },
+  {
+    "jar": "vortylib-forge-1.20.1-1.2.5.2.jar",
+    "key": "vortylib",
+    "modrinth": "vortylib",
+    "curseforge": "vortylib",
+    "kind": "third",
+    "mr_version": "1.3.1",
+    "mr_file": "vortylib-neoforge-1.3.1.jar",
+    "mr_url": "https://cdn.modrinth.com/data/8yPMyGv5/versions/azkgCru0/vortylib-neoforge-1.3.1.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "vortylib-neoforge-1.3.1.jar"
+  },
+  {
+    "jar": "vs_sails-1.20.1-0.3.2-empirecraft.19.4-forge.jar",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "REMOVED",
+    "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
+  },
+  {
+    "jar": "weaversparadise-1.6.4-empirecraft.9.jar",
+    "key": "weaversparadise",
+    "modrinth": "weavers-paradise",
+    "curseforge": "weavers-paradise",
+    "kind": "third",
+    "mr_version": "1.6.4",
+    "mr_file": "weaversparadise-1.6.4.jar",
+    "mr_url": "https://cdn.modrinth.com/data/Q5xngUCT/versions/ua1037dF/weaversparadise-1.6.4.jar",
+    "mr_deps": [
+      "vvuO3ImH",
+      "8yPMyGv5"
+    ],
+    "mr_status": "OK",
+    "cf_status": "OK",
+    "cf_file": "weaversparadise-1.6.4.jar",
+    "sha256": "b716cad758644321ae7a0e3b4c1ef437473440d9ea6b3872600830559389591b",
+    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді."
+  },
+  {
+    "jar": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
+    "key": "wonderoussea",
+    "modrinth": null,
+    "curseforge": "wonderous-sea",
+    "kind": "third",
+    "cf_status": "NONE",
+    "resolution": "REMOVED",
+    "note": "сборки под 1.21.1 нет"
+  },
+  {
+    "jar": "empirecraft-armor-1.2.2.jar",
+    "key": "empirecraft_armor",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "sha256": "d3cf129531aa675697ac6d3c54a955d1896855d0e824d848cfc45601a522433f",
+    "note": "Багатошаровий обладунок: піддоспешник, кольчуга й зовнішній шар носяться одночасно, у кожного свій знос і зачарування, внутрішні шари живуть у CUSTOM_DATA зовнішнього предмета; клієнтська панель шарів в інвентарі з синхронізацією стану, захист і атрибути внутрішніх шарів враховуються (міксин на getDamageProtection)."
+  },
+  {
+    "jar": "empirecraft-drinks-1.0.0.jar",
+    "key": "empirecraft_drinks",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "sha256": "8040081db4f622d073fdbfa706de6e1ee1c3161b9fe71fc99bba8d8a625db1d2",
+    "note": "Вино стариться за реальним годинником: міксин на vinery WineYears, мітка в CUSTOM_DATA (EmpirecraftBottledAtMs/EmpirecraftWineAgeMs), 1 місяць реального часу = 1 рік вина, ефект росте з 1600 до 14400 тіків. Старе ігрове поле Year не використовується і не перезапускає пляшку."
+  },
+  {
+    "jar": "empirecraft-heat-1.0.0.jar",
+    "key": "empirecraft_heat",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "sha256": "871914f10225ea9f1c2f8aacda878b67eb15eb51dd9e7ed3ed110061edbc5bbb",
+    "note": "Домашнє тепло LSO більше не тягне температуру вище комфорту 24°: міксин на TemperatureUtil.getPlayerTargetTemperature, побутові джерела (піч, коптильня, доменка, ліхтар, свічка, факел) скануються в радіусі 8, відкритий вогонь, вогонь багаття й лава лишають свою небезпеку. Якщо світова температура вже >= 24°, обмеження не діє."
+  },
+  {
+    "jar": "empirecraft-kitchen-1.2.0.jar",
+    "key": "empirecraft_kitchen",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "sha256": "aa0464f3a48c19041bb448c04c833449925c9f18e7b38591d46e2c8594635270",
+    "note": "Даних-мод: naturalist:cooked_egg отримує харчовий профіль TFC (4 голоду, 1.2 білка, 0.6 молочного), щоб яйце з Naturalist не було другою неїстівною копією tfc:food/cooked_egg. Міксини: PotPortionsMixin — не більше 4 порцій за цикл варіння (PortionRules.MAX_OUTPUT); KettleBasesMixin — книга котла показує рецепт лише під поточну рідину (RecipeBases.visible)"
+  },
+  {
+    "jar": "empirecraft-weavers-1.2.1.jar",
+    "key": "weavers-templates",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "sha256": "30c30bea11b44c5d127aeb367844f362ef06d1dc3b2e768c49832ca20e42230c",
+    "note": "Шаблони середньовічної палітри (20 шт) для фарбувального чану weaversparadise: у 1.21.1-jar ассети шаблонів є, але жоден предмет не зареєстрований (рецепти лишились у мертвій розкладці recipes/). Цей мод реєструє empirecraft_weavers:dye_template_* з текстурами weaversparadise:item/medieval/*, дає 20 рецептів (папір + нитка + пігмент + додаток, для візерунків — ще й другий пігмент) і власну вкладку креативу"
+  },
+  {
+    "jar": "Chunky-NeoForge-1.4.23.jar",
+    "key": "chunky",
+    "modrinth": "chunky",
+    "curseforge": "chunky",
+    "kind": "third",
+    "mr_status": "NONE",
+    "cf_status": "NONE",
+    "sha256": "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274",
+    "note": "прегенерація чанків: серверний мод pop4959/Chunky 1.4.23 під NeoForge 21.x, працює і на виділеному сервері (/chunky)"
+  },
+  {
+    "jar": "empirecraft-corpse-armor-1.0.0.jar",
+    "key": "corpse-armor",
+    "modrinth": null,
+    "curseforge": null,
+    "kind": "own",
+    "sha256": "8b1384c0b949de36ee0ce86d36755a83b7921e674258077194adc617c33ecfee",
+    "resolution": "OWN_PORT"
+  }
 ]
