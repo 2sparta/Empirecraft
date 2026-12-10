@@ -25,7 +25,7 @@ public final class HomeEquipment {
   if(account.equals(owner()))return;account=owner();armor.clear();known=false;updated=0;dirty=false;
   try{var p=file();if(!Files.isRegularFile(p)||Files.size(p)>65536)return;var j=JsonParser.parseString(Files.readString(p)).getAsJsonObject();
    if(j.get("format").getAsInt()!=1||!LauncherClient.SERVER.equals(j.get("server").getAsString())||!account.equals(j.get("account").getAsString()))return;
-   var slots=j.getAsJsonObject("armor");for(var slot:SLOTS)if(slots.has(slot.getName()))armor.put(slot,sanitize(ItemStack.parseOptional(registries(),TagParser.parseTag(slots.get(slot.getName()).getAsString()))));
+   var slots=j.getAsJsonObject("armor");for(var slot:SLOTS)if(slots.has(slot.getName())){var raw=slots.get(slot.getName()).getAsString();if(!raw.isEmpty())armor.put(slot,sanitize(ItemStack.parseOptional(registries(),TagParser.parseTag(raw))));}
    updated=Math.max(0,j.get("updatedAt").getAsLong());known=true;
   }catch(Exception e){armor.clear();known=false;}
  }
@@ -47,7 +47,7 @@ public final class HomeEquipment {
   if(changed){armor.clear();armor.putAll(next);known=true;updated=System.currentTimeMillis();dirty=true;}
   if(dirty&&System.currentTimeMillis()-lastWrite>=5000)flush();
  }
- private static JsonObject items(){var j=new JsonObject();for(var slot:SLOTS){var stack=armor.getOrDefault(slot,ItemStack.EMPTY);j.addProperty(slot.getName(),stack.save(registries()).toString());}return j;}
+ private static JsonObject items(){var j=new JsonObject();for(var slot:SLOTS){var stack=armor.getOrDefault(slot,ItemStack.EMPTY);j.addProperty(slot.getName(),stack.isEmpty()?"":stack.save(registries()).toString());}return j;}
  public static void flush(){if(!dirty)return;try{var j=new JsonObject();j.addProperty("format",1);j.addProperty("server",LauncherClient.SERVER);j.addProperty("account",account);j.addProperty("updatedAt",updated);j.add("armor",items());String value=j.toString();if(value.getBytes(StandardCharsets.UTF_8).length>65536)return;atomic(file(),value);lastWrite=System.currentTimeMillis();dirty=false;}catch(Exception e){if(!warned){warned=true;com.mojang.logging.LogUtils.getLogger().warn("Could not cache home armor appearance",e);}}}
  static void atomic(Path file,String text)throws java.io.IOException {Files.createDirectories(file.getParent());Path tmp=file.resolveSibling(file.getFileName()+".tmp");Files.writeString(tmp,text,StandardCharsets.UTF_8);try{Files.move(tmp,file,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException e){Files.move(tmp,file,StandardCopyOption.REPLACE_EXISTING);}}
  /** Test/reload hook; cached items are revalidated against the current registry. */
