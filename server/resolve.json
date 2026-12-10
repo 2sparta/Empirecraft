@@ -1339,7 +1339,7 @@
   "sha256": "414782aba00502349da192c1affcd4cbaf653119ec26605453f1b0690b3f8cc5"
  },
  {
-  "jar": "gardentrails-neoforge-1.21.1-0.2.4-empirecraft.7.jar",
+  "jar": "gardentrails-neoforge-1.21.1-0.2.4-empirecraft.8.jar",
   "key": "gardentrails",
   "modrinth": "garden-trails",
   "curseforge": "garden-trails",
@@ -1352,8 +1352,8 @@
   "mr_status": "OK",
   "cf_status": "OK",
   "cf_file": "gardentrails-neoforge-1.21.1-0.2.4.jar",
-  "sha256": "9735bc28d9c978fdecf9a72ba164265dafe2b01398546185627e8a737936cbe1",
-  "note": "патч поверх upstream 0.2.4 (1.21.1): рис, кукурудза, виноград, саке та легасі-стріли виведені з реєстрації (RetiredItem/порожній блок), прибрані з креативної вкладки, вирізані рецепти, лут, worldgen, теги й критерії досягнень; умови neoforge:mod_loaded для grappling_hook і silk_lead"
+  "sha256": "61b61baa05d4657be096446ec06066a5c6180716958ee628eba6d929cbcf27c7",
+  "note": "патч поверх upstream 0.2.4 (1.21.1): рис, кукурудза, виноград, саке та легасі-стріли виведені з реєстрації (RetiredItem/порожній блок), прибрані з креативної вкладки, вирізані рецепти, лут, worldgen, теги й критерії досягнень; умови neoforge:mod_loaded для grappling_hook і silk_lead; .8 — плейсхолдер RetiredItem створюється один раз при завантаженні класу, а не під час побудови креативних вкладок (Registry is already frozen)"
  },
  {
   "jar": "geckolib-forge-1.20.1-4.8.4.jar",
