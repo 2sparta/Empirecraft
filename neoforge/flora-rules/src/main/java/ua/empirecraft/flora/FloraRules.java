@@ -39,8 +39,7 @@ public final class FloraRules {
             net.minecraft.tags.BlockTags.create(ResourceLocation.fromNamespaceAndPath("tfc", "farmlands"));
 
     public FloraRules(IEventBus modBus) {
-        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT)
-            NeoForge.EVENT_BUS.addListener(this::creative);
+        modBus.addListener(this::creative);
         NeoForge.EVENT_BUS.addListener(this::wanderer);
     }
 

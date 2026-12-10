@@ -784,13 +784,13 @@
   "sha256": "479f1510bad2dec95834f16ea5e6c2c62a99cfc4f6e68bb1c8494cc577555dae"
  },
  {
-  "jar": "empirecraft-flora-rules-1.0.1.jar",
+  "jar": "empirecraft-flora-rules-1.0.2.jar",
   "key": "flora-rules",
   "kind": "own",
   "resolution": "OWN_FORK",
   "modrinth": null,
   "note": "правила floraexpansion вместо ASM-патча: климат для льна (5…27 °C, влажность ≥20), сбор корзиной через проверку привата, урезанная вкладка креатива по тегу empirecraft_visible, семена льна у странствующего торговца",
-  "sha256": "0c9f1f3e168bb8c5af1c3eac136e93eb7f96e3ae3138b5ece872b2fe680c2815"
+  "sha256": "a8b63bad7dbd685d12c93e2677d6b859d0b9ae16163783831665b8a69a1bb6f7"
  },
  {
   "jar": "empirecraft-home-1.21.1-1.0.1.jar",
