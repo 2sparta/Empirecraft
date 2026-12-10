@@ -88,7 +88,7 @@ public final class LauncherClient {
         public static void overlay(RenderGuiLayerEvent.Pre event) {
             // Keep thirst/temperature widgets. Only suppress the full-screen heat/frost effect.
             if (reducedEffects() && "temperature_overlay".equals(event.getName().getPath())
-                && ("empirecraft_survival".equals(event.getName().getNamespace()) || "legendarysurvivaloverhaul".equals(event.getName().getNamespace())))
+                && "legendarysurvivaloverhaul".equals(event.getName().getNamespace()))
                 event.setCanceled(true);
         }
     }

@@ -791,7 +791,7 @@
     "curseforge": null,
     "resolution": "OWN_PORT",
     "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT)",
-    "sha256": "5230ae8bf8365fa939725622a9b16227d2e4b5bc16302aa737fee6c173a0d658"
+    "sha256": "6931f79a7debdc9ad5a601ec83accb121957e27a98c8439bd14b2bd6e47d91a9"
   },
   {
     "jar": "empirecraft-feudal-1.3.3.jar",
@@ -837,14 +837,14 @@
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "0406ab0e0e79aa23b6f37c4d9a145998ba4427a5dc376a4f22e0a5ce8e15bb74"
+    "sha256": "86a529487661b63cfbc1917f2dca50c0aea299f6ba46a088eaf7e826a2f3e6eb"
   },
   {
     "jar": "empirecraft-interactions-1.2.2.jar",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "0406ab0e0e79aa23b6f37c4d9a145998ba4427a5dc376a4f22e0a5ce8e15bb74"
+    "sha256": "86a529487661b63cfbc1917f2dca50c0aea299f6ba46a088eaf7e826a2f3e6eb"
   },
   {
     "jar": "empirecraft-layered-armor-1.2.1.jar",
@@ -969,23 +969,14 @@
     "sha256": "4be783e1b6b0ddbbda6a22247c85d0dccc9729392c10943fc74a32b44fc1244e"
   },
   {
-    "jar": "empirecraft-survival-1.3.1.jar",
-    "key": "Empirecraft Survival",
-    "kind": "own",
-    "note": "Настройки Legendary Survival Overhaul под пак",
-    "mr_status": "NONE",
-    "cf_status": "NONE",
-    "sha256": "b7feba3902bde172bc4092406bbe080ef948ede76a27724dbe41e4bfe5c689e9"
-  },
-  {
-    "jar": "empirecraft-tfc-1.1.3.jar",
+    "jar": "empirecraft-tfc-1.1.4.jar",
     "key": "tfc-integration",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
     "note": "порт tfc-integration 1.0.11 на NeoForge 21.1/TFC 4.2.16: капабилити чанка → AttachmentType, GlobalLootModifier на MapCodec, ItemStack.parseOptional, почви через SoilBlockType.Variant (порядки ґрунтів 1.21), Fertilizer з net.dries007.tfc.util.data, capability жорна через RegisterCapabilitiesEvent; прибрані міксини під відсутні API (Drinkable/Glass/Farmland/Nest/Calendar, naturalist-ведмеді). 1.1.0: RockFallback + RockDataMixin — камінь/камінці в чанках без TFC-генератора беруться з MaterialPalette",
-    "sha256": "395678b0923bcee19436ded40356d5300fde60feb560292061dce647ecfccc2e"
+    "sha256": "0caab56483665a53d5c8cce4c192b6b7660afc782cb9acfc9198fed3398e3ad7"
   },
   {
     "jar": "empirecraft-titles-resources-1.0.0.jar",
@@ -1627,21 +1618,6 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "kubejs-neoforge-2101.7.2-build.381.jar"
-  },
-  {
-    "jar": "legendarysurvivaloverhaul-1.20.1-2.4.7-empirecraft.3.jar",
-    "key": "legendarysurvivaloverhaul",
-    "modrinth": "legendary-survival-overhaul",
-    "curseforge": "legendary-survival-overhaul",
-    "kind": "third",
-    "mr_version": "1.21.1-2.4.7.2",
-    "mr_file": "legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
-    "mr_url": "https://cdn.modrinth.com/data/TQr3t8Sb/versions/AZzEduN3/legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
-    "mr_deps": [],
-    "mr_status": "OK",
-    "cf_status": "OK",
-    "cf_file": "legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
-    "note": "база для empirecraft_survival; берём официальную сборку 1.21.1"
   },
   {
     "jar": "letsdo-API-forge-1.2.15-forge.jar",
@@ -2448,16 +2424,6 @@
     "resolution": "OWN_PORT",
     "sha256": "8040081db4f622d073fdbfa706de6e1ee1c3161b9fe71fc99bba8d8a625db1d2",
     "note": "Вино стариться за реальним годинником: міксин на vinery WineYears, мітка в CUSTOM_DATA (EmpirecraftBottledAtMs/EmpirecraftWineAgeMs), 1 місяць реального часу = 1 рік вина, ефект росте з 1600 до 14400 тіків. Старе ігрове поле Year не використовується і не перезапускає пляшку."
-  },
-  {
-    "jar": "empirecraft-heat-1.0.0.jar",
-    "key": "empirecraft_heat",
-    "kind": "own",
-    "modrinth": null,
-    "curseforge": null,
-    "resolution": "OWN_PORT",
-    "sha256": "871914f10225ea9f1c2f8aacda878b67eb15eb51dd9e7ed3ed110061edbc5bbb",
-    "note": "Домашнє тепло LSO більше не тягне температуру вище комфорту 24°: міксин на TemperatureUtil.getPlayerTargetTemperature, побутові джерела (піч, коптильня, доменка, ліхтар, свічка, факел) скануються в радіусі 8, відкритий вогонь, вогонь багаття й лава лишають свою небезпеку. Якщо світова температура вже >= 24°, обмеження не діє."
   },
   {
     "jar": "empirecraft-kitchen-1.2.0.jar",

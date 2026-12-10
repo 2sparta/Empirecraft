@@ -49,9 +49,3 @@ mandatory=true
 versionRange="[3.0,4)"
 ordering="AFTER"
 side="BOTH"
-[[dependencies.empirecraft_interactions]]
-modId="legendarysurvivaloverhaul"
-mandatory=true
-versionRange="[2.4.7,3)"
-ordering="AFTER"
-side="BOTH"

@@ -2,6 +2,9 @@ package ua.empirecraft.interactions;
 
 import java.util.Comparator;
 import net.dries007.tfc.common.items.GlassBottleItem;
+import net.dries007.tfc.common.player.IPlayerInfo;
+import net.dries007.tfc.common.player.PlayerBridge;
+import net.dries007.tfc.common.player.PlayerInfo;
 import net.dries007.tfc.util.data.Drinkable;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,8 +29,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import com.farmersrespite.common.crafting.KettlePouringRecipe;
 import com.farmersrespite.core.registry.FRRecipeTypes;
-import sfiomn.legendarysurvivaloverhaul.api.thirst.ThirstUtil;
-import sfiomn.legendarysurvivaloverhaul.api.temperature.TemperatureUtil;
 
 public final class Glassware {
     public static final TagKey<Fluid> BOTTLE_FLUIDS = TagKey.create(Registries.FLUID,
@@ -37,8 +38,8 @@ public final class Glassware {
     private static final TagKey<Fluid> FRESH_WATER = TagKey.create(Registries.FLUID,
         ResourceLocation.fromNamespaceAndPath("tfc", "any_fresh_water"));
     private static final String BOILED = "empirecraft_interactions:boiled";
-    private static final ResourceLocation RAW_WATER = ResourceLocation.fromNamespaceAndPath("legendarysurvivaloverhaul", "raw_water_bottle");
-    private static final ResourceLocation CLEAN_WATER = ResourceLocation.fromNamespaceAndPath("legendarysurvivaloverhaul", "purified_water_bottle");
+    private static final ResourceLocation RAW_WATER = ResourceLocation.fromNamespaceAndPath("minecraft", "potion");
+    private static final ResourceLocation CLEAN_WATER = ResourceLocation.fromNamespaceAndPath("tfc", "clean_water");
 
     private Glassware() {}
 
@@ -164,7 +165,10 @@ public final class Glassware {
     }
 
     private static void applyThirst(Player player, ItemStack drink) {
-        TemperatureUtil.applyConsumableTemperature(player, BuiltInRegistries.ITEM.getKey(drink.getItem()));
-        ThirstUtil.takeDrink(player, drink);
+        // TFC owns thirst since LSO was removed; PlayerBridge exposes its PlayerInfo.
+        if (player instanceof PlayerBridge bridge) {
+            IPlayerInfo info = bridge.tfc$getPlayerInfo();
+            info.addThirst(PlayerInfo.MAX_THIRST / 2.0f);
+        }
     }
 }

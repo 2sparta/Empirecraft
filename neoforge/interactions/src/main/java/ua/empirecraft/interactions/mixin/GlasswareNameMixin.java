@@ -17,7 +17,7 @@ public abstract class GlasswareNameMixin {
         if (Glassware.isBoiled(stack)) {
             var name = ((Item) (Object) this).getDescriptionId(stack);
             result.setReturnValue(Component.translatable(name + ".filled",
-                Component.translatable("item.legendarysurvivaloverhaul.purified_water_bottle")));
+                Component.translatable("block.tfcrealworld.boiled_water")));
         }
     }
 }

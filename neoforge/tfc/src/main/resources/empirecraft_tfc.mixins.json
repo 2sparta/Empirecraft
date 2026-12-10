@@ -9,9 +9,7 @@
     "MobGoals",
     "ChernozemFarmlandMixin",
     "CropRandomTickMixin",
-    "RiceSoilMixin",
-    "LsoClimateMixin",
-    "LsoTfcModifierMixin"
+    "RiceSoilMixin"
   ],
   "client": [],
   "injectors": {
