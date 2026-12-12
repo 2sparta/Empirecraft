@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="EUPL-1.2"
 [[mods]]
 modId="empirecraft_casting"
-version="1.4.0"
+version="1.4.1"
 displayName="Empirecraft Ingot Casting"
 description='''Automatic, lossless ingot casting directly beside a TFC crucible, using its native molten alloys and casting recipes.'''
 [[mixins]]
