@@ -1,5 +1,5 @@
 {
-  "replace": true,
+  "replace": false,
   "values": [
     "minecraft:note_block",
     "minecraft:attached_melon_stem",
@@ -31,7 +31,6 @@
     "minecraft:fern",
     "minecraft:fletching_table",
     "minecraft:glow_lichen",
-    "minecraft:grass",
     "minecraft:hanging_roots",
     "minecraft:jack_o_lantern",
     "minecraft:jukebox",

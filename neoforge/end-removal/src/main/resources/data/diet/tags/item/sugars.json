@@ -1,27 +1,6 @@
 {
   "replace": true,
   "values": [
-    "fruitsdelight:apple_jelly",
-    "fruitsdelight:blueberry_jelly",
-    "fruitsdelight:glowberry_jelly",
-    "fruitsdelight:hamimelon_jelly",
-    "fruitsdelight:melon_jelly",
-    "fruitsdelight:hawberry_jelly",
-    "fruitsdelight:lychee_jelly",
-    "fruitsdelight:mango_jelly",
-    "fruitsdelight:orange_jelly",
-    "fruitsdelight:peach_jelly",
-    "fruitsdelight:pear_jelly",
-    "fruitsdelight:persimmon_jelly",
-    "fruitsdelight:pineapple_jelly",
-    "fruitsdelight:lemon_jelly",
-    "fruitsdelight:cranberry_jelly",
-    "fruitsdelight:mangosteen_jelly",
-    "fruitsdelight:sweetberry_jelly",
-    "fruitsdelight:bayberry_jelly",
-    "fruitsdelight:kiwi_jelly",
-    "fruitsdelight:fig_jelly",
-    "fruitsdelight:durian_jelly",
     "fruitsdelight:apple_jello",
     "fruitsdelight:blueberry_jello",
     "fruitsdelight:glowberry_jello",
@@ -56,7 +35,6 @@
     "fruitsdelight:lemon_cookie",
     "fruitsdelight:cranberry_cookie",
     "fruitsdelight:bayberry_cookie",
-    "fruitsdelight:jelly_bread",
     "fruitsdelight:pear_with_rock_sugar"
   ]
 }

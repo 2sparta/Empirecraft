@@ -2,7 +2,6 @@
   "replace": true,
   "values": [
     "#c:fence_gates",
-    "#c:glass",
     "#minecraft:banners",
     "minecraft:feather",
     "minecraft:spyglass",

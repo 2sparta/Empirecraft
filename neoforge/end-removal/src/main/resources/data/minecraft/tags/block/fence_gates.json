@@ -129,62 +129,6 @@
       "required": false
     },
     {
-      "id": "mcwfences:stone_brick_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:andesite_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:diorite_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:granite_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:sandstone_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:red_sandstone_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:blackstone_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:blackstone_brick_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:nether_brick_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:quartz_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:deepslate_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:deepslate_brick_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:mud_brick_railing_gate",
-      "required": false
-    },
-    {
-      "id": "mcwfences:prismarine_railing_gate",
-      "required": false
-    },
-    {
       "id": "mcwfences:majestic_metal_fence_gate",
       "required": false
     },
