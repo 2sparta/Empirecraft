@@ -1053,26 +1053,6 @@ const EC_TYW_RECIPES = {
       }
     }
   },
-  "knights_paper_cartridge": {
-    "type": "minecraft:crafting_shapeless",
-    "ingredients": [
-      {
-        "item": "tfc_muskets:bullet"
-      },
-      {
-        "item": "tfc_muskets:gunpowder_pinch"
-      },
-      {
-        "item": "minecraft:paper"
-      },
-      {
-        "item": "minecraft:string"
-      }
-    ],
-    "result": {
-      "id": "thirtyyearswar:paper_cartridge"
-    }
-  },
   "knights_wool_fibers": {
     "type": "minecraft:crafting_shapeless",
     "ingredients": [

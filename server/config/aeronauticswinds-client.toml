@@ -1,0 +1,15 @@
+[ocean]
+	#1 = nearby waves only, 2 = balanced, 3 = every wave out to the horizon.
+	waterWaveQuality = 1
+	waterWaves = true
+	shaderPackWaves = true
+	seaFoam = false
+	shorelineSwash = false
+	oceanSpray = false
+	deckWash = false
+	hullSpray = false
+
+[frame_cost]
+	cloudRelightTicks = 6
+	cloudBlendSteps = 4
+	stormParticleBudget = 60
