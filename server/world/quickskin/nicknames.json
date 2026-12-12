@@ -1,4 +1,10 @@
 {
   "schema": 1,
-  "players": {}
+  "players": {
+    "65a289f3-a70a-36cf-9963-25c343340fcb": {
+      "nickname": "",
+      "name": "2sparta",
+      "lastSeen": 1797086277742
+    }
+  }
 }

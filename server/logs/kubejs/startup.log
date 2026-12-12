@@ -1,0 +1,11 @@
+[16:34:33] [INIT] KubeJS 2101.7.2-build.381; MC 2101 NeoForge
+[16:34:33] [INIT] Loaded plugins:
+[16:34:33] [INIT] - dev.latvian.mods.kubejs.plugin.builtin.BuiltinKubeJSPlugin
+[16:34:33] [INIT] - dev.latvian.mods.kubejs.integration.architectury.ArchitecturyIntegration
+[16:34:33] [INIT] - com.evandev.fieldguide.neoforge.compat.kubejs.FieldGuideKubeJSPlugin
+[16:34:33] [INIT] - net.mirrorloong.chineseweapons.compat.kubejs.ChineseWeaponsKubeJSPlugin
+[16:34:33] [INIT] - xox.labvorty.weaversparadise.compat.kubejs.KubeJSCompat
+[16:34:34] [INFO] startup_scripts:main.js#2: Hello, World! (Loaded startup example script)
+[16:34:34] [INFO] Loaded script startup_scripts:main.js in 0.066 s
+[16:34:34] [INFO] Loaded 1/1 KubeJS startup scripts in 0.834 s with 0 errors and 0 warnings
+[16:34:34] [INFO] Validated 138 files in kubejs/data/ in 47ms

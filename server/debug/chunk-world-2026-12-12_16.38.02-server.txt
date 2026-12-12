@@ -1,0 +1,360 @@
+---- Minecraft Chunk IO Error Report ----
+
+// Lets see if this is repro or cosmic radiation
+Please make sure this issue is not caused by Sable before reporting it to other mod authors.
+If you cannot reproduce it without Sable, file a report on the issue tracker
+https://github.com/ryanhcode/sable/issues
+
+// Pirates stole your chunk!
+
+Time: 2026-12-12 16:38:02
+Description: Chunk found in invalid location
+
+java.lang.IllegalStateException: Retrieved chunk position [-17, -17] does not match requested [-10, -15]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter.createMisplacedChunkReport(ChunkIOErrorReporter.java:20) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter.reportMisplacedChunk(ChunkIOErrorReporter.java:30) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkSerializer.read(ChunkSerializer.java:89) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:architectury.mixins.json:neoforge.MixinChunkSerializer from mod architectury,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$scheduleChunkLoad$16(ChunkMap.java:559) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.release_protochunks.ChunkMapMixin from mod modernfix,pl:mixin:APP:tfc.mixins.json:ChunkMapMixin from mod tfc,pl:mixin:APP:tfc.mixins.json:accessor.ChunkMapAccessor from mod tfc,pl:mixin:APP:pregen.mixins.json:ChunkMapAccessor from mod ultrafastpregen,pl:mixin:APP:quickskin-account-skin.mixins.json:ChunkMapAccessor from mod quickskin,pl:mixin:APP:journeymap.mixins.json:server.ChunkMapAccessor from mod journeymap,pl:mixin:APP:moonlight-common.mixins.json:ChunkMapMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:entity.server_entities_tick.ChunkMapMixin from mod sable,pl:mixin:APP:sable.mixins.json:plot.ChunkMapMixin from mod sable,pl:mixin:APP:sable.mixins.json:plot.serialization.ChunkMapMixin from mod sable,pl:mixin:A}
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:559) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:568) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.pollTask(ServerChunkCache.java:275) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:bugfix.chunk_deadlock.ServerChunkCacheAccessor from mod modernfix,pl:mixin:APP:lithium.mixins.json:minimal_nonvanilla.spawning.ServerChunkCacheMixin from mod lithium,pl:mixin:APP:pregen.mixins.json:ServerChunkCacheMixin from mod ultrafastpregen,pl:mixin:APP:immersive_melodies.mixins.json:ServerChunkManagerMixin from mod immersive_melodies,pl:mixin:APP:journeymap.mixins.json:server.ServerChunkCacheAccessor from mod journeymap,pl:mixin:APP:sable.mixins.json:level_accelerator.ServerChunkCacheAccessor from mod sable,pl:mixin:APP:sable.mixins.json:plot.ServerChunkCacheMixin from mod sable,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:860) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:849) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:825) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:712) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: IO-Worker-3
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter.createMisplacedChunkReport(ChunkIOErrorReporter.java:20) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter.reportMisplacedChunk(ChunkIOErrorReporter.java:30) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkSerializer.read(ChunkSerializer.java:89) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:architectury.mixins.json:neoforge.MixinChunkSerializer from mod architectury,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$scheduleChunkLoad$16(ChunkMap.java:559) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.release_protochunks.ChunkMapMixin from mod modernfix,pl:mixin:APP:tfc.mixins.json:ChunkMapMixin from mod tfc,pl:mixin:APP:tfc.mixins.json:accessor.ChunkMapAccessor from mod tfc,pl:mixin:APP:pregen.mixins.json:ChunkMapAccessor from mod ultrafastpregen,pl:mixin:APP:quickskin-account-skin.mixins.json:ChunkMapAccessor from mod quickskin,pl:mixin:APP:journeymap.mixins.json:server.ChunkMapAccessor from mod journeymap,pl:mixin:APP:moonlight-common.mixins.json:ChunkMapMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:entity.server_entities_tick.ChunkMapMixin from mod sable,pl:mixin:APP:sable.mixins.json:plot.ChunkMapMixin from mod sable,pl:mixin:APP:sable.mixins.json:plot.serialization.ChunkMapMixin from mod sable,pl:mixin:A}
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:559) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:568) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.pollTask(ServerChunkCache.java:275) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:bugfix.chunk_deadlock.ServerChunkCacheAccessor from mod modernfix,pl:mixin:APP:lithium.mixins.json:minimal_nonvanilla.spawning.ServerChunkCacheMixin from mod lithium,pl:mixin:APP:pregen.mixins.json:ServerChunkCacheMixin from mod ultrafastpregen,pl:mixin:APP:immersive_melodies.mixins.json:ServerChunkManagerMixin from mod immersive_melodies,pl:mixin:APP:journeymap.mixins.json:server.ServerChunkCacheAccessor from mod journeymap,pl:mixin:APP:sable.mixins.json:level_accelerator.ServerChunkCacheAccessor from mod sable,pl:mixin:APP:sable.mixins.json:plot.ServerChunkCacheMixin from mod sable,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:860) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:849) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+-- Misplaced Chunk --
+Details:
+	Stored Position: [-17, -17]
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter.createMisplacedChunkReport(ChunkIOErrorReporter.java:20) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter.reportMisplacedChunk(ChunkIOErrorReporter.java:30) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.chunk.storage.ChunkSerializer.read(ChunkSerializer.java:89) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:architectury.mixins.json:neoforge.MixinChunkSerializer from mod architectury,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ChunkMap.lambda$scheduleChunkLoad$16(ChunkMap.java:559) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.release_protochunks.ChunkMapMixin from mod modernfix,pl:mixin:APP:tfc.mixins.json:ChunkMapMixin from mod tfc,pl:mixin:APP:tfc.mixins.json:accessor.ChunkMapAccessor from mod tfc,pl:mixin:APP:pregen.mixins.json:ChunkMapAccessor from mod ultrafastpregen,pl:mixin:APP:quickskin-account-skin.mixins.json:ChunkMapAccessor from mod quickskin,pl:mixin:APP:journeymap.mixins.json:server.ChunkMapAccessor from mod journeymap,pl:mixin:APP:moonlight-common.mixins.json:ChunkMapMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:entity.server_entities_tick.ChunkMapMixin from mod sable,pl:mixin:APP:sable.mixins.json:plot.ChunkMapMixin from mod sable,pl:mixin:APP:sable.mixins.json:plot.serialization.ChunkMapMixin from mod sable,pl:mixin:A}
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:559) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:568) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerChunkCache.pollTask(ServerChunkCache.java:275) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:bugfix.chunk_deadlock.ServerChunkCacheAccessor from mod modernfix,pl:mixin:APP:lithium.mixins.json:minimal_nonvanilla.spawning.ServerChunkCacheMixin from mod lithium,pl:mixin:APP:pregen.mixins.json:ServerChunkCacheMixin from mod ultrafastpregen,pl:mixin:APP:immersive_melodies.mixins.json:ServerChunkManagerMixin from mod immersive_melodies,pl:mixin:APP:journeymap.mixins.json:server.ServerChunkCacheAccessor from mod journeymap,pl:mixin:APP:sable.mixins.json:level_accelerator.ServerChunkCacheAccessor from mod sable,pl:mixin:APP:sable.mixins.json:plot.ServerChunkCacheMixin from mod sable,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:860) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:849) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:825) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:712) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+
+
+-- Chunk Info --
+Details:
+	Level: world
+	Dimension: minecraft:overworld
+	Storage: chunk
+	Position: [-10, -15]
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$storeChunkIoError$38(MinecraftServer.java:2040) ~[server-1.21.1-20240808.144430-srg.jar%23289!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:pregen.mixins.json:MinecraftServerAccessor from mod ultrafastpregen,pl:mixin:APP:pregen.mixins.json:MinecraftServerMixin from mod ultrafastpregen,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:spawn.mixins.json:MinecraftServerMixin from mod spawn,pl:mixin:A}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Windows 10 (amd64) version 10.0
+	Java Version: 21.0.12.1, Oracle Corporation
+	Java VM Version: Java HotSpot(TM) 64-Bit Server VM (mixed mode, sharing), Oracle Corporation
+	Memory: 707296256 bytes (674 MiB) / 4294967296 bytes (4096 MiB) up to 8589934592 bytes (8192 MiB)
+	CPUs: 6
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i5-8400 CPU @ 2.80GHz
+	Identifier: Intel64 Family 6 Model 158 Stepping 10
+	Microarchitecture: Coffee Lake
+	Frequency (GHz): 2.81
+	Number of physical packages: 1
+	Number of physical CPUs: 6
+	Number of logical CPUs: 6
+	Graphics card #0 name: Radeon RX 580 Series
+	Graphics card #0 vendor: Advanced Micro Devices, Inc.
+	Graphics card #0 VRAM (MiB): 4096.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 31.0.21924.61
+	Memory slot #0 capacity (MiB): 8192.00
+	Memory slot #0 clockSpeed (GHz): 2.40
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 8192.00
+	Memory slot #1 clockSpeed (GHz): 2.40
+	Memory slot #1 type: DDR4
+	Memory slot #2 capacity (MiB): 8192.00
+	Memory slot #2 clockSpeed (GHz): 2.40
+	Memory slot #2 type: DDR4
+	Memory slot #3 capacity (MiB): 8192.00
+	Memory slot #3 clockSpeed (GHz): 2.40
+	Memory slot #3 type: DDR4
+	Virtual memory max (MiB): 37548.09
+	Virtual memory used (MiB): 22999.75
+	Swap memory total (MiB): 4864.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 6678.60, total: 114344.00
+	Space in storage for workdir (MiB): available: 88420.47, total: 238246.00
+	JVM Flags: 2 total; -Xms4G -Xmx8G
+	ModLauncher: 11.0.5+main.901c6ea8
+	ModLauncher launch target: forgeserver
+	ModLauncher services: 
+		sponge-mixin-0.16.4+mixin.0.8.7.jar mixin PLUGINSERVICE 
+		loader-4.0.45.jar slf4jfixer PLUGINSERVICE 
+		loader-4.0.45.jar runtime_enum_extender PLUGINSERVICE 
+		at-modlauncher-10.0.1.jar accesstransformer PLUGINSERVICE 
+		loader-4.0.45.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-11.0.5.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-11.0.5.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		kotlinforforge@5.13.0
+		javafml@4.0
+		lowcodefml@4.0
+		minecraft@4.0
+	Mod List: 
+		letsdo-API-forge-1.3.0-beta-release-forge.jar     |[Let's Do] API                |doapi                         |1.3.0-beta-release  |Manifest: NOSIGNATURE
+		letsdo-foundation-neoforge-1.1.0.jar              |[Let's Do] Foundation         |foundation                    |1.1.0               |Manifest: NOSIGNATURE
+		letsdo-vinery-neoforge-1.5.6-empirecraft.1.jar    |[Let's Do] Vinery             |vinery                        |1.5.6-empirecraft.1 |Manifest: NOSIGNATURE
+		accurate_hitboxes-neoforge-2.1.1.jar              |Accurate Hitboxes             |accurate_hitboxes             |2.1.1               |Manifest: NOSIGNATURE
+		AI-Improvements-1.21-0.5.3.jar                    |AI-Improvements               |aiimprovements                |0.5.3               |Manifest: NOSIGNATURE
+		alternate_current-mc1.21-1.9.0.jar                |Alternate Current             |alternate_current             |1.9.0               |Manifest: NOSIGNATURE
+		amendments-1.21-2.3.4-neoforge.jar                |Amendments                    |amendments                    |1.21-2.3.4          |Manifest: NOSIGNATURE
+		anvilrepairing-neoforge-1.21.1-21.1.1.jar         |AnvilRepairing                |anvilrepairing                |21.1.1              |Manifest: NOSIGNATURE
+		architectury-13.0.12-neoforge.jar                 |Architectury                  |architectury                  |13.0.12             |Manifest: NOSIGNATURE
+		astikorcartsredux-1.2.4.jar                       |AstikorCarts Redux            |astikorcartsredux             |1.2.4               |Manifest: NOSIGNATURE
+		athena-neoforge-1.21.1-4.0.6.jar                  |Athena                        |athena                        |4.0.6               |Manifest: NOSIGNATURE
+		axiomata-neoforge-0.1.0-beta.10+1.21.1.jar        |Axiomata                      |axiomata                      |0.1.0-beta.10       |Manifest: NOSIGNATURE
+		BadOptimizations-3.0.1-1.20.6-1.21.8.jar          |BadOptimizations              |badoptimizations              |3.0.1               |Manifest: NOSIGNATURE
+		betsyross-3.1.1+mc.1.21.1-neoforge.jar            |Betsy Ross                    |betsyross                     |3.1.1+mc.1.21.1-neof|Manifest: NOSIGNATURE
+		better-advanced-tooltips-2101.1.0-build.5.jar     |Better Advanced Tooltips      |betteradvancedtooltips        |2101.1.0-build.5    |Manifest: NOSIGNATURE
+		bettercombat-neoforge-2.4.0+1.21.1.jar            |Better Combat                 |bettercombat                  |2.4.0+1.21.1        |Manifest: NOSIGNATURE
+		blockandboard-neoforge-1.21.1-0.6.1.jar           |Block & Board                 |mctabletop                    |0.6.1               |Manifest: NOSIGNATURE
+		bookshelf-neoforge-1.21.1-21.1.81.jar             |Bookshelf                     |bookshelf                     |21.1.81             |Manifest: NOSIGNATURE
+		BrewinAndChewin-neoforge-4.5.0+1.21.1.jar         |Brewin' And Chewin'           |brewinandchewin               |4.5.0               |Manifest: NOSIGNATURE
+		callablehorses-neoforge-1.21.1-2.0.0.jar          |Callable Horses               |callablehorses                |2.0.0               |Manifest: NOSIGNATURE
+		chatplus-neoforge-2.10.0-empirecraft.2.jar        |ChatPlus                      |chatplus                      |2.10.0              |Manifest: NOSIGNATURE
+		chineseweapons-neoforge-1.21.1-1.2.2.2-empirecraft|Chinese Weapons               |chineseweapons                |1.2.2.2             |Manifest: NOSIGNATURE
+		chipped-neoforge-1.21.1-4.0.2.jar                 |Chipped                       |chipped                       |4.0.2               |Manifest: NOSIGNATURE
+		Chunky-NeoForge-1.4.23.jar                        |Chunky                        |chunky                        |1.4.23              |Manifest: NOSIGNATURE
+		citadel-2.7.1-1.21.1.jar                          |Citadel                       |citadel                       |2.7.1               |Manifest: NOSIGNATURE
+		client_audit-2.1.5.jar                            |Client Audit                  |clientaudit                   |2.1.5               |Manifest: NOSIGNATURE
+		cloth-config-15.0.140-neoforge.jar                |Cloth Config v15 API          |cloth_config                  |15.0.140            |Manifest: NOSIGNATURE
+		Clumps-neoforge-1.21.1-19.0.0.1.jar               |Clumps                        |clumps                        |19.0.0.1            |Manifest: NOSIGNATURE
+		codecui-neoforge-1.21.1-1.4.13.jar                |CodecUI                       |codecui                       |1.21.1-1.4.13       |Manifest: NOSIGNATURE
+		combatlog-2.8.7-neoforge-1.21.1.jar               |CombatLog                     |combatlog                     |2.8.7               |Manifest: NOSIGNATURE
+		common-networking-neoforge-1.0.21-1.21.1.jar      |Common Networking             |commonnetworking              |1.0.21-1.21.1       |Manifest: NOSIGNATURE
+		conditional-mixin-neoforge-0.6.4.jar              |conditional mixin             |conditional_mixin             |0.6.4               |Manifest: NOSIGNATURE
+		Contact-neoforge-1.21.1-1.2.3.jar                 |Contact                       |contact                       |1.2.3               |Manifest: NOSIGNATURE
+		coolrain-1.1.0-1.21.1-neoforge-empirecraft.1.jar  |Cool Rain                     |coolrain                      |1.1.0               |Manifest: NOSIGNATURE
+		coroutil-neoforge-1.21.0-1.3.8.jar                |CoroUtil                      |coroutil                      |1.21.0-1.3.8        |Manifest: NOSIGNATURE
+		corpse-neoforge-1.21.1-1.1.22.jar                 |Corpse                        |corpse                        |1.21.1-1.1.22       |Manifest: NOSIGNATURE
+		create-1.21.1-6.0.10.jar                          |Create                        |create                        |6.0.10              |Manifest: NOSIGNATURE
+		create-aeronautics-bundled-1.21.1-1.3.3.jar       |Create Aeronautics            |aeronautics_bundled           |1.3.3               |Manifest: NOSIGNATURE
+		dev.eriksonn.aeronautics.aeronautics-neoforge-1.21|Create Aeronautics            |aeronautics                   |1.3.3               |Manifest: NOSIGNATURE
+		create_aeronautics_impact-1.10.0.jar              |Create Aeronautics Impact     |create_aeronautics_impact     |1.10.0              |Manifest: NOSIGNATURE
+		createbigcannons-5.11.7+mc.1.21.1.jar             |Create Big Cannons            |createbigcannons              |5.11.7              |Manifest: NOSIGNATURE
+		highseas-0.2.2.jar                                |Create High Seas              |highseas                      |0.2.2               |Manifest: NOSIGNATURE
+		dev.ryanhcode.offroad.offroad-neoforge-1.21.1-1.3.|Create Offroad                |offroad                       |1.3.3               |Manifest: NOSIGNATURE
+		dev.simulated_team.simulated.simulated-neoforge-1.|Create Simulated              |simulated                     |1.3.3               |Manifest: NOSIGNATURE
+		create_atmospherics-2.1.0.jar                     |Create: Atmospherics          |aeronauticswinds              |2.1.0               |Manifest: NOSIGNATURE
+		copycats-3.0.11+mc.1.21.1-neoforge.jar            |Create: Copycats+             |copycats                      |3.0.11+mc.1.21.1-neo|Manifest: NOSIGNATURE
+		create-drafting-posters-1.21.1-1.5.0.jar          |Create: Drafting Posters      |create_posters                |1.5.0               |Manifest: NOSIGNATURE
+		curios-neoforge-9.6.1+1.21.1.jar                  |Curios API                    |curios                        |9.6.1+1.21.1        |Manifest: NOSIGNATURE
+		dawnoftimebuilder-neoforge-1.21.1-1.6.8.jar       |Dawn Of Time                  |dawnoftimebuilder             |1.6.8               |Manifest: NOSIGNATURE
+		DecorativeBlocks-Reborn-neoforge-1.21.1-6.0.2.jar |Decorative Blocks Reborn      |decorative_blocks             |6.0.2               |Manifest: NOSIGNATURE
+		diegesis-neoforge-1.21.1-1.0.0-beta.21.jar        |Diegesis                      |diegesis                      |1.0.0-beta.21       |Manifest: NOSIGNATURE
+		downedstate-neoforge-1.21.1-1.0.0.jar             |Downed State & Tactical Drag  |downedstate                   |1.0.0               |Manifest: NOSIGNATURE
+		DumplingsDelightRewrapped-1.21.1-1.4.1.jar        |Dumpling's Delight Rewrapped  |dumplings_delight             |1.4.1               |Manifest: NOSIGNATURE
+		dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar  |Dynamic FPS                   |dynamic_fps                   |3.11.4              |Manifest: NOSIGNATURE
+		Ecologics-NeoForge-1.21.1-2.3.12.jar              |Ecologics                     |ecologics                     |2.3.12              |Manifest: NOSIGNATURE
+		empirecraft-aim-1.0.0.jar                         |Empirecraft Aim               |empirecraft_aim               |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-armory-1.3.3.jar                      |Empirecraft Armorer Workshop  |empirecraft_armory            |1.3.3               |Manifest: NOSIGNATURE
+		empirecraft-chinese-1.1.1.jar                     |Empirecraft Chinese Weapons In|empirecraft_chinese           |1.1.0               |Manifest: NOSIGNATURE
+		empirecraft-client-debug-1.1.0.jar                |Empirecraft Client Diagnostics|empirecraft_client_debug      |1.1.0               |Manifest: NOSIGNATURE
+		empirecraft-content-policy-1.2.0.jar              |Empirecraft Content Policy    |empirecraft_content_policy    |1.2.0               |Manifest: NOSIGNATURE
+		empirecraft-content-trim-1.1.0.jar                |Empirecraft Content Trim      |empirecraft_content_trim      |1.1.0               |Manifest: NOSIGNATURE
+		empirecraft-corpse-armor-1.0.0.jar                |Empirecraft Corpse Armour     |empirecraft_corpse_armor      |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-drinks-1.0.0.jar                      |Empirecraft Drinks Balance    |empirecraft_drinks            |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-feudal-1.3.3.jar                      |EmpireCraft Feudal            |empirecraft_feudal            |1.3.3               |Manifest: NOSIGNATURE
+		empirecraft-flora-rules-1.0.4.jar                 |Empirecraft Flora Rules       |empirecraft_flora             |1.0.2               |Manifest: NOSIGNATURE
+		empirecraft-forging-1.2.2.jar                     |Empirecraft Forging           |empirecraft_forging           |1.2.2               |Manifest: NOSIGNATURE
+		empirecraft-interactions-1.2.2.jar                |Empirecraft Gameplay Interacti|empirecraft_interactions      |1.2.2               |Manifest: NOSIGNATURE
+		empirecraft-handbook-1.0.9-neoforge.jar           |Empirecraft Handbook          |empirecraft_guidebook         |1.0.9-neoforge      |Manifest: NOSIGNATURE
+		empirecraft-home-1.21.1-1.0.2.jar                 |Empirecraft Home              |empirecraft_launcher_client   |1.0.2               |Manifest: NOSIGNATURE
+		empirecraft-immersive-crafts-1.1.1.jar            |Empirecraft Immersive Crafts  |empirecraft_immersive         |1.1.1               |Manifest: NOSIGNATURE
+		empirecraft-casting-1.4.0.jar                     |Empirecraft Ingot Casting     |empirecraft_casting           |1.4.0               |Manifest: NOSIGNATURE
+		empirecraft-kitchen-1.2.0.jar                     |Empirecraft Kitchen Data      |empirecraft_kitchen           |1.2.0               |Manifest: NOSIGNATURE
+		empirecraft-armor-1.2.4.jar                       |Empirecraft Layered Armor     |empirecraft_armor             |1.2.4               |Manifest: NOSIGNATURE
+		empirecraft-locks-1.0.2.jar                       |Empirecraft Locks             |empirecraft_locks             |1.0.2               |Manifest: NOSIGNATURE
+		empirecraft-provenance-1.1.0.jar                  |Empirecraft Makers' Marks     |empirecraft_provenance        |1.1.0               |Manifest: NOSIGNATURE
+		empirecraft-flags-1.0.0.jar                       |Empirecraft Naval Flags       |empirecraft_flags             |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-pack-fixes-1.21.1-1.3.2.jar           |Empirecraft Pack Fixes and Tra|empirecraft_pack_fixes        |1.3.2               |Manifest: NOSIGNATURE
+		empirecraft-potato-1.0.0.jar                      |Empirecraft Potato Mode       |empirecraft_potato            |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-siegeworks-0.1.0-beta.11.1-empirecraft|EmpireCraft Siegeworks        |empirecraft_siegeworks        |0.1.0-beta.11.1     |Manifest: NOSIGNATURE
+		empirecraft-stamina-1.4.4.jar                     |Empirecraft Stamina           |empirecraft_stamina           |1.4.4               |Manifest: NOSIGNATURE
+		empirecraft-tfc-1.1.4.jar                         |Empirecraft TerraFirmaCraft In|empirecraft_tfc               |1.1.4               |Manifest: NOSIGNATURE
+		empirecraft-menu-art-1.2.0.jar                    |Empirecraft Town Menu Art     |empirecraft_menu_art          |1.2.0               |Manifest: NOSIGNATURE
+		empirecraft-town-menus-3.0.0.jar                  |Empirecraft Town Menus        |empirecraft_town_menus        |3.0.0               |Manifest: NOSIGNATURE
+		empirecraft-towns-1.1.0.jar                       |Empirecraft Towns             |townyforge                    |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-townymap-1.14.5-neoforge.jar          |EmpireCraft Towny JourneyMap B|empirecraft_townymap          |1.14.5-neoforge     |Manifest: NOSIGNATURE
+		empirecraft-weavers-1.2.1.jar                     |Empirecraft Weavers Templates |empirecraft_weavers           |1.2.1               |Manifest: NOSIGNATURE
+		empirecraft-wildlife-1.0.0.jar                    |Empirecraft Wildlife          |empirecraft_wildlife          |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-workshop-1.0.0.jar                    |Empirecraft Workshop Balance  |empirecraft_workshop          |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-world-rules-1.0.0.jar                 |Empirecraft World Rules       |empirecraft_world_rules       |1.0.0               |Manifest: NOSIGNATURE
+		empirecraft-no-end-1.1.1.jar                      |Empirecraft: No End           |empirecraft_no_end            |1.1.1               |Manifest: NOSIGNATURE
+		entityculling-neoforge-1.12.2-mc1.21.1.jar        |EntityCulling                 |entityculling                 |1.12.2              |Manifest: NOSIGNATURE
+		epicdeathscreen-neoforge-1.21.1-1.1.0-beta.2-empir|Epic Death Screen             |epicdeathscreen               |1.1.0-beta.2-empirec|Manifest: NOSIGNATURE
+		epic-knights-1.21.1-neoforge-10.17.jar            |Epic Knights: Shields, Armor a|magistuarmory                 |10.17               |Manifest: NOSIGNATURE
+		epic-knights-thirty-years-war-1.21.1-neoforge-1.3.|Epic Knights: Thirty Years War|thirtyyearswar                |1.3                 |Manifest: NOSIGNATURE
+		epicknights_open_helms-1.0.0-neoforge.jar         |EpicKnight: Open Helms        |epicknights_open_helms        |1.0.0-neoforge      |Manifest: NOSIGNATURE
+		etched-5.1.0.jar                                  |Etched                        |etched                        |5.1.0               |Manifest: NOSIGNATURE
+		fancytabsections-6.2.1-NEOFORGE-1.21.1.jar        |Fancy Tab Sections            |fancytabsections              |6.2.1-NEOFORGE-1.21.|Manifest: NOSIGNATURE
+		FarmersDelight-1.21.1-1.3.4.jar                   |Farmer's Delight              |farmersdelight                |1.3.4               |Manifest: NOSIGNATURE
+		farmersrespite-1.21.1-3.0.1.jar                   |Farmer's Respite              |farmersrespite                |3.0.1               |Manifest: NOSIGNATURE
+		FastSuite-1.21.1-6.0.7.jar                        |Fast Suite                    |fastsuite                     |6.0.7               |Manifest: NOSIGNATURE
+		FastFurnace-1.21.1-9.0.1.jar                      |FastFurnace                   |fastfurnace                   |9.0.1               |Manifest: NOSIGNATURE
+		ferritecore-7.0.3-neoforge.jar                    |Ferrite Core                  |ferritecore                   |7.0.3               |Manifest: 41:ce:50:66:d1:a0:05:ce:a1:0e:02:85:9b:46:64:e0:bf:2e:cf:60:30:9a:fe:0c:27:e0:63:66:9a:84:ce:8a
+		fieldguide-1.27.2+1.21.1-neoforge.jar             |Field Guide                   |fieldguide                    |1.27.2+1.21.1       |Manifest: NOSIGNATURE
+		floraexpansion-0.5-neoforge-mc1.21.1.jar          |Flora Expansion               |floraexpansion                |0.5                 |Manifest: NOSIGNATURE
+		flywheel-neoforge-1.21.1-1.0.6.jar                |Flywheel                      |flywheel                      |1.0.6               |Manifest: NOSIGNATURE
+		foxrallsvisors-1.0.6.jar                          |FoxRallsVisors                |foxrallsvisors                |1.0.0               |Manifest: NOSIGNATURE
+		fruitsdelight-1.2.14+2.jar                        |Fruits Delight                |fruitsdelight                 |1.2.14+2            |Manifest: NOSIGNATURE
+		fusion-1.3.16-neoforge-mc1.21.1.jar               |Fusion                        |fusion                        |1.3.16              |Manifest: NOSIGNATURE
+		fzzy_config-0.7.7+fix1+1.21+neoforge.jar          |Fzzy Config                   |fzzy_config                   |0.7.7+fix1+1.21+neof|Manifest: NOSIGNATURE
+		gardentrails-neoforge-1.21.1-0.2.4-empirecraft.8.j|Garden Trails                 |gardentrails                  |0.2.4-empirecraft.8 |Manifest: NOSIGNATURE
+		geckolib-neoforge-1.21.1-4.9.6.jar                |GeckoLib 4                    |geckolib                      |4.9.6               |Manifest: NOSIGNATURE
+		greenhouseconfig-2.2.3+1.21.1-neoforge.jar        |Greenhouse Config             |greenhouseconfig              |2.2.3+1.21.1        |Manifest: NOSIGNATURE
+		greenhouseconfig_night_config-1.1.0.jar           |Greenhouse Config - Night Conf|greenhouseconfig_night_config |1.1.0               |Manifest: NOSIGNATURE
+		greenhouseconfig_toml-1.1.0.jar                   |Greenhouse Config - TOML      |greenhouseconfig_toml         |1.1.0               |Manifest: NOSIGNATURE
+		hamzabus_ottoman_mod-1.0.5-neoforge-1.21.1.jar    |HamzaBU's Ottoman Mod         |hamzabus_ottoman_mod          |1.0.3               |Manifest: NOSIGNATURE
+		handcrafted-neoforge-1.21.1-4.0.3.jar             |Handcrafted                   |handcrafted                   |4.0.3               |Manifest: NOSIGNATURE
+		handson_delight-neoforge-1.21.1-1.8.0.jar         |Hands-On Delight              |handson_delight               |1.8.0               |Manifest: NOSIGNATURE
+		TreeChop-1.21.1-neoforge-0.19.3.jar               |HT's TreeChop                 |treechop                      |0.19.3              |Manifest: NOSIGNATURE
+		ihearttfc-1.21.1-1.1.3.jar                        |I <3 TFC                      |ihearttfc                     |1.1.3               |Manifest: NOSIGNATURE
+		ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar        |ImmediatelyFast               |immediatelyfast               |1.6.15+1.21.1       |Manifest: NOSIGNATURE
+		immersive-jewelry-1.2.1-empirecraft.2.jar         |Immersive Jewelry             |immersive_jewelry             |1.2.1-empirecraft.1 |Manifest: NOSIGNATURE
+		immersive_melodies-neoforge-0.8.5+1.21.1.jar      |Immersive Melodies            |immersive_melodies            |0.8.5+1.21.1        |Manifest: NOSIGNATURE
+		immersive_paintings-neoforge-1.21.1-0.8.1.jar     |Immersive Paintings           |immersive_paintings           |0.8.1               |Manifest: NOSIGNATURE
+		immersive-smithing-1.3.1-empirecraft.9.jar        |Immersive Smithing            |immersive_smithing            |1.3.1-empirecraft.9 |Manifest: NOSIGNATURE
+		immersive-tanning-1.4.1-empirecraft.3.jar         |Immersive Tanning             |immersive_tanning             |1.4.1-empirecraft.2 |Manifest: NOSIGNATURE
+		Jade-1.21.1-NeoForge-15.10.6.jar                  |Jade                          |jade                          |15.10.6+neoforge    |Manifest: NOSIGNATURE
+		journeymap-neoforge-1.21.1-6.0.10.jar             |Journeymap                    |journeymap                    |1.21.1-6.0.10       |Manifest: NOSIGNATURE
+		journeymap-api-neoforge-2.0.0-1.21.1.jar          |JourneyMap API                |journeymap_api                |2.0.0-1.21.1        |Manifest: NOSIGNATURE
+		jei-1.21.1-neoforge-19.76.1.484.jar               |Just Enough Items             |jei                           |19.76.1.484         |Manifest: NOSIGNATURE
+		konkrete_neoforge_1.9.9_MC_1.21.jar               |Konkrete                      |konkrete                      |1.9.9               |Manifest: NOSIGNATURE
+		thedarkcolour.kffmod-5.13.0.jar                   |Kotlin For Forge              |kotlinforforge                |5.13.0              |Manifest: NOSIGNATURE
+		krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1.jar   |Krypton FNP                   |krypton_fnp                   |0.2.28.1-1.21.1     |Manifest: NOSIGNATURE
+		kubejs-neoforge-2101.7.2-build.381.jar            |KubeJS                        |kubejs                        |2101.7.2-build.381  |Manifest: NOSIGNATURE
+		l2core-3.0.8+16.jar                               |L2Core                        |l2core                        |3.0.8+16            |Manifest: NOSIGNATURE
+		l2harvester-3.0.0.jar                             |L2Harvester                   |l2harvester                   |3.0.0               |Manifest: NOSIGNATURE
+		lithium-neoforge-0.15.4+mc1.21.1.jar              |Lithium                       |lithium                       |0.15.4+mc1.21.1     |Manifest: NOSIGNATURE
+		locks_reforged-neoforge-1.21.1-1.8.3.jar          |Locks                         |locks                         |1.8.3               |Manifest: NOSIGNATURE
+		medieval_paintings-1.21.1-7.0.jar                 |Medieval Paintings            |medieval_paintings            |7.0                 |Manifest: NOSIGNATURE
+		melody_neoforge_1.0.10_MC_1.21.jar                |Melody                        |melody                        |1.0.10              |Manifest: NOSIGNATURE
+		mezz_config-1.21.1-neoforge-0.7.1.jar             |MezzConfig                    |mezz_config                   |0.7.1               |Manifest: NOSIGNATURE
+		server-1.21.1-20240808.144430-srg.jar             |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
+		modernfix-neoforge-5.28.0+mc1.21.1.jar            |ModernFix                     |modernfix                     |5.28.0+mc1.21.1     |Manifest: NOSIGNATURE
+		moonlight-1.21.1-3.9.2-neoforge.jar               |Moonlight Lib                 |moonlight                     |1.21.1-3.9.2        |Manifest: NOSIGNATURE
+		musketmod-1.21.1-neoforge-1.5.4.jar               |Musket Mod                    |musketmod                     |1.5.4               |Manifest: NOSIGNATURE
+		naturalist-2.0.7-neoforge-1.21.1.jar              |Naturalist                    |naturalist                    |2.0.7               |Manifest: NOSIGNATURE
+		neoforge-21.1.268-universal.jar                   |NeoForge                      |neoforge                      |21.1.268            |Manifest: NOSIGNATURE
+		noisium-neoforge-2.3.0+mc1.21-1.21.1.jar          |Noisium                       |noisium                       |2.3.0+mc1.21-1.21.1 |Manifest: NOSIGNATURE
+		oelib-neoforge-1.21.1-0.3.2.jar                   |OELib                         |oelib                         |0.3.2               |Manifest: NOSIGNATURE
+		bless-neoforge-1.21.1-0.3.2.jar                   |OELib Bless                   |oelib_bless                   |0.3.2               |Manifest: NOSIGNATURE
+		compat-neoforge-1.21.1-0.3.2.jar                  |OELib Compatibility           |oelib_compat                  |0.3.2               |Manifest: NOSIGNATURE
+		config-neoforge-1.21.1-0.3.2.jar                  |OELib Config                  |oelib_config                  |0.3.2               |Manifest: NOSIGNATURE
+		data-neoforge-1.21.1-0.3.2.jar                    |OELib Data                    |oelib_data                    |0.3.2               |Manifest: NOSIGNATURE
+		dev-neoforge-1.21.1-0.3.2.jar                     |OELib Dev                     |oelib_dev                     |0.3.2               |Manifest: NOSIGNATURE
+		event-neoforge-1.21.1-0.3.2.jar                   |OELib Event                   |oelib_event                   |0.3.2               |Manifest: NOSIGNATURE
+		misc-neoforge-1.21.1-0.3.2.jar                    |OELib Misc                    |oelib_misc                    |0.3.2               |Manifest: NOSIGNATURE
+		network-neoforge-1.21.1-0.3.2.jar                 |OELib Network                 |oelib_network                 |0.3.2               |Manifest: NOSIGNATURE
+		registry-neoforge-1.21.1-0.3.2.jar                |OELib Registry                |oelib_registry                |0.3.2               |Manifest: NOSIGNATURE
+		renderer-neoforge-1.21.1-0.3.2.jar                |OELib Renderer                |oelib_renderer                |0.3.2               |Manifest: NOSIGNATURE
+		ok_zoomer-neo-10.0.0-beta.13.jar                  |Ok Zoomer                     |ok_zoomer                     |10.0.0-beta.13      |Manifest: NOSIGNATURE
+		packetfixer-3.3.1-1.20.5-1.21.X-merged.jar        |PacketFixer                   |packetfixer                   |3.3.1               |Manifest: NOSIGNATURE
+		particle_core-0.3.3+1.21+neoforge.jar             |Particle Core                 |particle_core                 |0.3.3+1.21+neoforge |Manifest: NOSIGNATURE
+		Patchouli-1.21.1-93-NEOFORGE.jar                  |Patchouli                     |patchouli                     |1.21.1-93-NEOFORGE  |Manifest: NOSIGNATURE
+		Placebo-1.21.1-9.9.4.jar                          |Placebo                       |placebo                       |9.9.4               |Manifest: NOSIGNATURE
+		player-animation-lib-forge-2.0.4+1.21.1.jar       |Player Animator               |playeranimator                |2.0.4+1.21.1        |Manifest: NOSIGNATURE
+		polytone-1.21-5.3.8-neoforge-empirecraft.4.jar    |Polytone                      |polytone                      |1.21-5.3.8          |Manifest: NOSIGNATURE
+		ponder-neoforge-1.0.82+mc1.21.1.jar               |Ponder                        |ponder                        |1.0.82+mc1.21.1     |Manifest: NOSIGNATURE
+		prickle-neoforge-1.21.1-21.1.11.jar               |PrickleMC                     |prickle                       |21.1.11             |Manifest: NOSIGNATURE
+		Quick-Skin-NeoForge-1.21.1-5.0.2.jar              |Quick Skin                    |quickskin                     |5.0.2               |Manifest: NOSIGNATURE
+		resourcefullib-neoforge-1.21-3.0.12.jar           |Resourceful Lib               |resourcefullib                |3.0.12              |Manifest: NOSIGNATURE
+		resourcefulconfig-neoforge-1.21-3.0.11.jar        |Resourcefulconfig             |resourcefulconfig             |3.0.11              |Manifest: NOSIGNATURE
+		rhino-2101.2.8-build.91.jar                       |Rhino                         |rhino                         |2101.2.8-build.91   |Manifest: NOSIGNATURE
+		ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar|Ritchie's Projectile Library  |ritchiesprojectilelib         |2.1.2               |Manifest: NOSIGNATURE
+		rusticdelight-neoforge-1.21-1.7.1.jar             |Rustic Delight                |rusticdelight                 |1.7.1               |Manifest: NOSIGNATURE
+		sable-neoforge-1.21.1-2.0.6.jar                   |Sable                         |sable                         |2.0.6               |Manifest: NOSIGNATURE
+		sable-companion-common-1.21.1-1.6.0.jar           |Sable Companion               |sablecompanion                |1.6.0               |Manifest: NOSIGNATURE
+		saturn-mc1.21.1-0.1.5.jar                         |Saturn                        |saturn                        |0.1.5               |Manifest: NOSIGNATURE
+		SellingBin-mc1.21.1-v1.1.1-neoforge.jar           |Selling Bin                   |sellingbin                    |1.1.1               |Manifest: NOSIGNATURE
+		siegeworks-neoforge-0.1.0-beta.11+1.21.1.jar      |Siegeworks                    |siegeworks                    |0.1.0-beta.11       |Manifest: NOSIGNATURE
+		voicechat-neoforge-1.21.1-2.6.27.jar              |Simple Voice Chat             |voicechat                     |1.21.1-2.6.27       |Manifest: NOSIGNATURE
+		sound-physics-remastered-neoforge-1.21.1-1.5.2.jar|Sound Physics Remastered      |sound_physics_remastered      |1.21.1-1.5.2        |Manifest: NOSIGNATURE
+		spark-1.10.124-neoforge.jar                       |spark                         |spark                         |1.10.124            |Manifest: NOSIGNATURE
+		spawn-4.0.8-1.21.1.jar                            |Spawn                         |spawn                         |4.0.8-1.21.1        |Manifest: NOSIGNATURE
+		structure_layout_optimizer-neoforge-1.0.13.jar    |Structure Layout Optimizer    |structure_layout_optimizer    |1.0.13              |Manifest: NOSIGNATURE
+		teallib-1.3.teal.jar                              |Teal Lib                      |teallib                       |1.3.teal            |Manifest: NOSIGNATURE
+		TerraFirmaCraft-NeoForge-1.21.1-4.2.16.jar        |TerraFirmaCraft               |tfc                           |4.2.16              |Manifest: NOSIGNATURE
+		TFCAstikorCarts-1.21.x-1.2.4.jar                  |TFC Astikor Carts             |tfcastikorcarts               |1.2.4               |Manifest: NOSIGNATURE
+		TFC-items-1.21.1-neoforge-1.2.1.jar               |TFC More Items                |tfc_items                     |1.2.1               |Manifest: NOSIGNATURE
+		tfc_muskets-1.21.1-neoforge-1.0.3.jar             |TFC Muskets                   |tfc_muskets                   |1.0.3               |Manifest: NOSIGNATURE
+		TFCRegistryAPI-1.21.x-1.2.jar                     |TFC Registry API              |tfcregistryapi                |1.2                 |Manifest: NOSIGNATURE
+		TFC-Real-World-NeoForge-1.21.1-4.2.3.jar          |TFC: Real World               |tfc_real_world                |4.2.3               |Manifest: NOSIGNATURE
+		trmt-0.6-1.21.1-neoforge-empirecraft.1.jar        |The Roads More Travelled      |trmt                          |0.6-1.21.1-neoforge-|Manifest: NOSIGNATURE
+		timber_joinery-1.2.0-neoforge-1.21.1.jar          |Timber & Joinery              |timber_joinery                |1.2.0               |Manifest: NOSIGNATURE
+		tiny-config-3.1.0-neoforge.jar                    |Tiny Config                   |tiny_config                   |3.1.0               |Manifest: NOSIGNATURE
+		tiny-multiblock-lib-neoforge-1.21.1-4.0.0.jar     |Tiny Multiblock Lib           |tinymultiblocklib             |4.0.0               |Manifest: NOSIGNATURE
+		townyrecruits-1.5.1-empirecraft.4.jar             |Towny Recruits Bridge         |townyrecruits                 |1.5.1.2             |Manifest: NOSIGNATURE
+		TRansition-1.0.28-1.21.1-neoforge-SNAPSHOT.jar    |TRansition                    |transition                    |1.0.28              |Manifest: NOSIGNATURE
+		TRender-1.0.17-1.21.1-neoforge-SNAPSHOT.jar       |TRender                       |trender                       |1.0.17              |Manifest: NOSIGNATURE
+		ultrafastpregen-neoforge-1.21-1.21.1-16.jar       |Ultra Fast Pregen             |ultrafastpregen               |1.21-1.21.1-16      |Manifest: NOSIGNATURE
+		veil-neoforge-1.21.1-4.3.2.jar                    |Veil                          |veil                          |4.3.2               |Manifest: NOSIGNATURE
+		recruits-1.21.1-1.15.2-empirecraft.1.jar          |Villager Recruits Mod         |recruits                      |1.15.2              |Manifest: NOSIGNATURE
+		vortylib-neoforge-1.3.1.jar                       |VortyLib                      |vortylib                      |1.3.1               |Manifest: NOSIGNATURE
+		selling_bin-1.6-NEOFORGE-1.21.1.jar               |wd's Selling Bin              |selling_bin                   |1.6-NEOFORGE-1.21.1 |Manifest: NOSIGNATURE
+		libtooltips-3.0-NEOFORGE-1.21.1.jar               |wd's Tooltips Library         |libtooltips                   |3.0-NEOFORGE-1.21.1 |Manifest: NOSIGNATURE
+		wdUtils-1.8-NEOFORGE-1.21.1.jar                   |wd's Utils                    |wdutils                       |1.8-NEOFORGE-1.21.1 |Manifest: NOSIGNATURE
+		weaversparadise-1.6.4-empirecraft.9.jar           |Weavers Paradise              |weaversparadise               |1.6.4.6             |Manifest: NOSIGNATURE
+		api_neoforge-0.8.1.jar                            |Wrench Wrapper                |wrench_wrapper                |0.8.1               |Manifest: NOSIGNATURE
+		impl-0.8.1.jar                                    |Wrench Wrapper (Backend)      |wrench_wrapper_backend        |0.8.1               |Manifest: NOSIGNATURE
+	Crash Report UUID: 1e552df7-aff1-4ca9-8d3f-f8bf499cc198
+	FML: 4.0.45
+	NeoForge: 21.1.268
