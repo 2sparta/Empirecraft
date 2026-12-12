@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PACK = Path("/vercel/sandbox/repo/121-neoforge")
 NEOFORGE = ROOT.parent
-NAME = "empirecraft-stamina-1.4.5.jar"
+NAME = "empirecraft-stamina-1.4.6.jar"
 
 
 def build(output):
