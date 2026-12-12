@@ -430,7 +430,7 @@
 		#	(takes effect after restart)
 		#	default: 1
 		# Default: 1
-		# Range: 1 ~ 16
+		# Range: 1 ~ 6
 		AsyncPathfindingThreadsCount = 1
 
 #Claiming Config:
