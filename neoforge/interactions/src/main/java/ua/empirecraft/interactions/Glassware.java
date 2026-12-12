@@ -168,7 +168,8 @@ public final class Glassware {
         // TFC owns thirst since LSO was removed; PlayerBridge exposes its PlayerInfo.
         if (player instanceof PlayerBridge bridge) {
             IPlayerInfo info = bridge.tfc$getPlayerInfo();
-            info.addThirst(PlayerInfo.MAX_THIRST / 2.0f);
+            // TFC stores thirst as a debt: addThirst drains hydration, it does not restore it.
+            info.addThirst(-PlayerInfo.MAX_THIRST / 2.0f);
         }
     }
 }

@@ -76,7 +76,7 @@ public final class StaminaConfig {
         b.pop();
 
         b.comment("Costs per second of an activity").push("movement");
-        SPRINT_COST = b.defineInRange("sprint_cost", 12.0, 0.0, 100.0);
+        SPRINT_COST = b.defineInRange("sprint_cost", 0.833, 0.0, 100.0);
         JOG_COST = b.defineInRange("jog_cost", 0.9, 0.0, 100.0);
         SWIM_COST = b.defineInRange("swim_cost", 3.5, 0.0, 100.0);
         SNEAK_COST = b.defineInRange("sneak_cost", 0.8, 0.0, 100.0);
@@ -86,9 +86,9 @@ public final class StaminaConfig {
         b.pop();
 
         b.comment("Recovery per second").push("recovery");
-        REGEN_IDLE = b.defineInRange("regen_idle", 6.0, 0.0, 100.0);
-        REGEN_WALK = b.defineInRange("regen_walk", 3.0, 0.0, 100.0);
-        REGEN_SNEAK = b.defineInRange("regen_sneak", 2.4, 0.0, 100.0);
+        REGEN_IDLE = b.defineInRange("regen_idle", 3.6, 0.0, 100.0);
+        REGEN_WALK = b.defineInRange("regen_walk", 1.8, 0.0, 100.0);
+        REGEN_SNEAK = b.defineInRange("regen_sneak", 1.44, 0.0, 100.0);
         VISOR_REGEN = b.comment("Recovery multiplier with the visor down").defineInRange("visor_regen", 0.45, 0.05, 1.0);
         HEAT_REGEN = b.comment("Recovery multiplier when the body is too hot").defineInRange("heat_regen", 0.7, 0.05, 1.0);
         BURNING_REGEN = b.defineInRange("burning_regen", 0.5, 0.05, 1.0);
@@ -121,7 +121,7 @@ public final class StaminaConfig {
         b.pop();
 
         b.comment("One-off and held actions").push("actions");
-        JUMP_COST = b.defineInRange("jump_cost", 6.0, 0.0, 100.0);
+        JUMP_COST = b.defineInRange("jump_cost", 0.75, 0.0, 100.0);
         ATTACK_LIGHT = b.defineInRange("attack_light", 2.0, 0.0, 100.0);
         ATTACK_ONE_HAND = b.defineInRange("attack_one_hand", 3.0, 0.0, 100.0);
         ATTACK_HEAVY = b.defineInRange("attack_heavy", 5.0, 0.0, 100.0);
