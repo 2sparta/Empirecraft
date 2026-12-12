@@ -20,8 +20,8 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = "empirecraft_launcher_client", dist = Dist.CLIENT)
 public final class LauncherClient {
-    public static final String HOST = "p2.foxter.top";
-    public static final int PORT = 25628;
+    public static final String HOST = "localhost";
+    public static final int PORT = 25565;
     public static final String SERVER = HOST + ":" + PORT;
     private static Boolean reduced;
     private static boolean connectionRequested;
