@@ -33,3 +33,24 @@ ServerEvents.recipes(event => {
   FLORA_CUT_IDS.forEach(id => event.remove({ id }));
   event.remove({ id: /^floraexpansion:grinding\// });
 });
+
+// Weavers Paradise: the spinning jenny and the four magic flowers are outside the pack's
+// setting; the flowers are also removed from world generation in
+// kubejs/data/weaversparadise/neoforge/biome_modifier/. Their items are listed in the
+// empirecraft:hidden and c:hidden_from_recipe_viewers tags.
+const WEAVERS_CUT_OUTPUTS = [
+  'weaversparadise:spinning_jenny',
+  'weaversparadise:chroma_flower',
+  'weaversparadise:chromatic_bloom',
+  'weaversparadise:starbloom',
+  'weaversparadise:witchroot',
+  'weaversparadise:chromatic_bloom_fruit',
+  'weaversparadise:starbloom_fruit',
+  'weaversparadise:witchroot_fruit',
+  'weaversparadise:witchroot_fruit_cooked'
+];
+
+ServerEvents.recipes(event => {
+  event.remove({ id: 'weaversparadise:misc/spinning_jenny_recipe' });
+  WEAVERS_CUT_OUTPUTS.forEach(output => event.remove({ output }));
+});

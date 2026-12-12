@@ -775,13 +775,13 @@
   "sha256": "479f1510bad2dec95834f16ea5e6c2c62a99cfc4f6e68bb1c8494cc577555dae"
  },
  {
-  "jar": "empirecraft-flora-rules-1.0.3.jar",
+  "jar": "empirecraft-flora-rules-1.0.4.jar",
   "key": "flora-rules",
   "kind": "own",
   "resolution": "OWN_FORK",
   "modrinth": null,
-  "note": "правила floraexpansion вместо ASM-патча: климат для льна (5…27 °C, влажность ≥20), сбор корзиной через проверку привата, вкладка креатива урезана тегами empirecraft_visible/empirecraft_hidden, семена льна у странствующего торговца ; 1.0.3: ручная мельница и кактусовая (spiked leather) броня убраны из вкладки, их рецепты сняты в KubeJS, помол перенесён на tfc:quern",
-  "sha256": "afa63518c05482d1473b9b2353c2989abda557047d385bd81c2f9947e7de7207"
+  "note": "правила floraexpansion вместо ASM-патча: климат для льна (5…27 °C, влажность ≥20), сбор корзиной через проверку привата, вкладка креатива урезана тегами empirecraft_visible/empirecraft_hidden, семена льна у странствующего торговца ; 1.0.3: ручная мельница и кактусовая (spiked leather) броня убраны из вкладки, их рецепты сняты в KubeJS, помол перенесён на tfc:quern ; 1.0.4: тег empirecraft:hidden чистит все вкладки креатива, под него ушли нереалистичные сплавы TFC, прялка Дженни и четыре цветка weaversparadise",
+  "sha256": "21dcf18f0ef737b97a02fd7d602cd26a56c335606786cb2c87995ca778616795"
  },
  {
   "jar": "empirecraft-home-1.21.1-1.0.2.jar",

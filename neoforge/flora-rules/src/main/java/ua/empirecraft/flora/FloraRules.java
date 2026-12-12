@@ -37,7 +37,7 @@ public final class FloraRules {
     private static final TagKey<Item> VISIBLE =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath(FLORA, "empirecraft_visible"));
     private static final TagKey<Item> HIDDEN =
-            ItemTags.create(ResourceLocation.fromNamespaceAndPath(FLORA, "empirecraft_hidden"));
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("empirecraft", "hidden"));
     private static final net.minecraft.tags.TagKey<Block> TFC_FARMLAND =
             net.minecraft.tags.BlockTags.create(ResourceLocation.fromNamespaceAndPath("tfc", "farmlands"));
 
@@ -47,10 +47,10 @@ public final class FloraRules {
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        if (!FLORA.equals(event.getTabKey().location().getNamespace())) return;
-        // Items the pack cut entirely (hand mill, cactus armour) must not be obtainable from the tab.
+        // Everything the pack cuts outright lives in empirecraft:hidden and leaves every tab.
         BuiltInRegistries.ITEM.getTag(HIDDEN).ifPresent(tag -> tag.forEach(holder ->
                 event.remove(new ItemStack(holder), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)));
+        if (!FLORA.equals(event.getTabKey().location().getNamespace())) return;
         BuiltInRegistries.ITEM.getTag(VISIBLE).ifPresent(tag -> {
             var present = new java.util.HashSet<Item>();
             event.getParentEntries().forEach(stack -> present.add(stack.getItem()));
