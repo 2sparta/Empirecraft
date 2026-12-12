@@ -775,13 +775,13 @@
   "sha256": "479f1510bad2dec95834f16ea5e6c2c62a99cfc4f6e68bb1c8494cc577555dae"
  },
  {
-  "jar": "empirecraft-flora-rules-1.0.2.jar",
+  "jar": "empirecraft-flora-rules-1.0.3.jar",
   "key": "flora-rules",
   "kind": "own",
   "resolution": "OWN_FORK",
   "modrinth": null,
-  "note": "правила floraexpansion вместо ASM-патча: климат для льна (5…27 °C, влажность ≥20), сбор корзиной через проверку привата, урезанная вкладка креатива по тегу empirecraft_visible, семена льна у странствующего торговца",
-  "sha256": "a8b63bad7dbd685d12c93e2677d6b859d0b9ae16163783831665b8a69a1bb6f7"
+  "note": "правила floraexpansion вместо ASM-патча: климат для льна (5…27 °C, влажность ≥20), сбор корзиной через проверку привата, вкладка креатива урезана тегами empirecraft_visible/empirecraft_hidden, семена льна у странствующего торговца ; 1.0.3: ручная мельница и кактусовая (spiked leather) броня убраны из вкладки, их рецепты сняты в KubeJS, помол перенесён на tfc:quern",
+  "sha256": "afa63518c05482d1473b9b2353c2989abda557047d385bd81c2f9947e7de7207"
  },
  {
   "jar": "empirecraft-home-1.21.1-1.0.2.jar",
@@ -961,12 +961,12 @@
   "note": "наш мод на VS-API; физику отдаём Sable (Create: Aeronautics)"
  },
  {
-  "jar": "empirecraft-stamina-1.4.3.jar",
+  "jar": "empirecraft-stamina-1.4.4.jar",
   "kind": "own",
-  "note": "Сила дає стаміну (+25% запас, +35% відновлення) і +8% урону в ближньому бою замість +3 до урону; опис ефекту в підказці предмета",
+  "note": "Спринт витрачає витривалість і в стіну/воду/драбину (не лише за рухом), удар цінується за фактичним ATTACK_DAMAGE (база зброї + модифікатори), а не лише за модифікаторами",
   "modrinth": null,
   "curseforge": null,
-  "sha256": "6ab736f25d80147beb922754c1a5d12d25bc6beec923d0d8c9cd0ff5bc7e93c1"
+  "sha256": "016612270ce38974c0d8d8714d5e75e0422fad22138722a7142b44acbf0e2fc8"
  },
  {
   "jar": "empirecraft-tfc-1.1.4.jar",
@@ -975,8 +975,17 @@
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
-  "note": "порт tfc-integration на NeoForge 21.1/TFC 4.2.16: кап; ванильные 20 сердец вместо бара здоровья TFC (client overlay, tfc-client.toml enableHealthBar=false)",
+  "note": "порт tfc-integration на NeoForge 21.1/TFC 4.2.16: кап",
   "sha256": "96e9ee215ea3b1eee92832945ada78a4f52e3d9657e4d48b0f95039a29a97ffe"
+ },
+ {
+  "jar": "ihearttfc-1.21.1-1.1.2.jar",
+  "key": "ihearttfc",
+  "kind": "third",
+  "modrinth": null,
+  "curseforge": null,
+  "note": "ванильні 20 сердець у TFC: скасовує бар здоров'я TFC і малює серця; замінює наш VanillaHearts, tfc-client.toml enableHealthBar=true",
+  "sha256": "b935bf4a3cbb5742fa6652b3caff058468cdd4dd060cdf2ed5bd46d3362a6c4c"
  },
  {
   "jar": "empirecraft-titles-resources-1.0.0.jar",
@@ -1443,7 +1452,7 @@
   "sha256": "bac63ece90f1d3a667645d84950c3b194410fca0bfcae9b025e354270ed3c798"
  },
  {
-  "jar": "immersive-smithing-1.3.1-empirecraft.8.jar",
+  "jar": "immersive-smithing-1.3.1-empirecraft.9.jar",
   "key": "immersive-smithing",
   "modrinth": null,
   "curseforge": "immersive-smithing",
@@ -1459,8 +1468,8 @@
    "Server"
   ],
   "resolution": "OWN_PORT",
-  "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt; .8 — clearSynced ловит RuntimeException от acceptConfig, выход из мира не падает, когда ModConfig ещё не зарегистрирован",
-  "sha256": "31a2551736f311e1a3766b605a420b023b0baf862bb45eb15f3b968df2876bb6"
+  "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt; .7 — ServerConfigSource.clearSynced больше не вызывает acceptConfig до загрузки конфига; .8 — clearSynced ловит RuntimeException от acceptConfig, выход из мира не падает, когда ModConfig ещё не зарегистрирован",
+  "sha256": "cac975627131102d05598476cd4bb84b08b1826b32d796382977d70b9d56fa0f"
  },
  {
   "jar": "immersive-tanning-1.4.1-empirecraft.3.jar",
@@ -2406,13 +2415,13 @@
   "note": "сборки под 1.21.1 нет"
  },
  {
-  "jar": "empirecraft-armor-1.2.3.jar",
+  "jar": "empirecraft-armor-1.2.4.jar",
   "key": "empirecraft_armor",
   "kind": "own",
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
-  "sha256": "9d91cb88a65f33dba6fb85c8e894568edb9fa2f7d2807727f8336283996bcd3c",
+  "sha256": "665aa6f27fc8b9d7e36fadb3f1b294d7c0ced20b9c4e18b6684d9b32b630dcbc",
   "note": "Багатошаровий обладунок: піддоспешник, кольчуга й зовнішній шар носяться одночасно, у кожного свій знос і зачарування, внутрішні шари живуть у CUSTOM_DATA зовнішнього предмета; клієнтська панель шарів в інвентарі з синхронізацією стану, захист і атрибути внутрішніх шарів враховуються (міксин на getDamageProtection)."
  },
  {

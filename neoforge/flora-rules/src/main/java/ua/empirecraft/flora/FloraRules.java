@@ -9,6 +9,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,6 +36,8 @@ public final class FloraRules {
     public static final String FLORA = "floraexpansion";
     private static final TagKey<Item> VISIBLE =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath(FLORA, "empirecraft_visible"));
+    private static final TagKey<Item> HIDDEN =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath(FLORA, "empirecraft_hidden"));
     private static final net.minecraft.tags.TagKey<Block> TFC_FARMLAND =
             net.minecraft.tags.BlockTags.create(ResourceLocation.fromNamespaceAndPath("tfc", "farmlands"));
 
@@ -45,6 +48,9 @@ public final class FloraRules {
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
         if (!FLORA.equals(event.getTabKey().location().getNamespace())) return;
+        // Items the pack cut entirely (hand mill, cactus armour) must not be obtainable from the tab.
+        BuiltInRegistries.ITEM.getTag(HIDDEN).ifPresent(tag -> tag.forEach(holder ->
+                event.remove(new ItemStack(holder), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)));
         BuiltInRegistries.ITEM.getTag(VISIBLE).ifPresent(tag -> {
             var present = new java.util.HashSet<Item>();
             event.getParentEntries().forEach(stack -> present.add(stack.getItem()));

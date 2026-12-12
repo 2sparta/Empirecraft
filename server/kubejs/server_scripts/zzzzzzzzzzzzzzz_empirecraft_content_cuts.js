@@ -17,3 +17,19 @@ const REMOVED_OUTPUTS = [
 ServerEvents.recipes(event => {
   REMOVED_OUTPUTS.forEach(pattern => event.remove({ output: pattern }));
 });
+
+// Flora Expansion: cactus (spiked leather) armour and the hand mill are outside the pack's
+// technology, so their recipes go; every hand-mill grinding job is re-registered on the
+// TFC quern instead (kubejs/data/tfc/recipe/quern/flora_*.json).
+const FLORA_CUT_IDS = [
+  'floraexpansion:hand_mill',
+  'floraexpansion:spiked_leather_helmet',
+  'floraexpansion:spiked_leather_chestplate',
+  'floraexpansion:spiked_leather_leggings',
+  'floraexpansion:spiked_leather_boots'
+];
+
+ServerEvents.recipes(event => {
+  FLORA_CUT_IDS.forEach(id => event.remove({ id }));
+  event.remove({ id: /^floraexpansion:grinding\// });
+});
