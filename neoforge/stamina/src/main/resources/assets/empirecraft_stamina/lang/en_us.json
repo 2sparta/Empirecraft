@@ -1,0 +1,19 @@
+{
+  "key.categories.empirecraft_stamina": "Empirecraft Stamina",
+  "key.empirecraft_stamina.visor": "Raise / lower visor",
+  "key.empirecraft_stamina.jog": "Trot",
+  "message.empirecraft_stamina.visor_up": "Visor raised",
+  "message.empirecraft_stamina.visor_down": "Visor lowered",
+  "message.empirecraft_stamina.visor_none": "This helmet has no visor to move",
+  "hud.empirecraft_stamina.open_visor": "Open the visor",
+  "hud.empirecraft_stamina.no_server_state": "Stamina: no state from the server — the mod is missing on the server",
+  "tooltip.empirecraft_stamina.weight": "Weight: %s",
+  "tooltip.empirecraft_stamina.legs": "Stamina: running costs +%s%%",
+  "tooltip.empirecraft_stamina.head_open": "Stamina: recovery -%s%% (helmet)",
+  "tooltip.empirecraft_stamina.head_closed": "Stamina: recovery -%s%% (visor down)",
+  "tooltip.empirecraft_stamina.chest": "Stamina: blows and load +%s%%",
+  "tooltip.empirecraft_stamina.feet": "Stamina: steps and jumps +%s%%",
+  "tooltip.empirecraft_stamina.damage_cutting": "Damage type: cutting",
+  "tooltip.empirecraft_stamina.damage_piercing": "Damage type: piercing",
+  "tooltip.empirecraft_stamina.damage_blunt": "Damage type: bludgeoning"
+}

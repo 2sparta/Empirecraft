@@ -1,0 +1,19 @@
+{
+  "key.categories.empirecraft_stamina": "Выносливость Empirecraft",
+  "key.empirecraft_stamina.visor": "Поднять / опустить забрало",
+  "key.empirecraft_stamina.jog": "Трусца",
+  "message.empirecraft_stamina.visor_up": "Забрало поднято",
+  "message.empirecraft_stamina.visor_down": "Забрало опущено",
+  "message.empirecraft_stamina.visor_none": "У этого шлема нет забрала",
+  "hud.empirecraft_stamina.open_visor": "Откройте забрало",
+  "hud.empirecraft_stamina.no_server_state": "Стамина: сервер не передаёт состояние — мод не установлен на сервере",
+  "tooltip.empirecraft_stamina.weight": "Вес: %s",
+  "tooltip.empirecraft_stamina.legs": "Стамина: бег тратит +%s%%",
+  "tooltip.empirecraft_stamina.head_open": "Ста��ина: восстановление -%s%% (шлем)",
+  "tooltip.empirecraft_stamina.head_closed": "Стамина: восстановление -%s%% (забрало опущено)",
+  "tooltip.empirecraft_stamina.chest": "Стамина: удары и ноша +%s%%",
+  "tooltip.empirecraft_stamina.feet": "Стамина: ходьба и прыжки +%s%%",
+  "tooltip.empirecraft_stamina.damage_cutting": "Тип урона: режущий",
+  "tooltip.empirecraft_stamina.damage_piercing": "Тип урона: колющий",
+  "tooltip.empirecraft_stamina.damage_blunt": "Тип урона: дробящий"
+}

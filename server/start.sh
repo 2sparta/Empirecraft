@@ -23,4 +23,10 @@ JAVA_BIN=$(pick_java) || {
     exit 1
 }
 
+# server.properties level-type only applies when a world is first created, so a
+# world made before the switch stays vanilla. Move such a world aside once.
+if command -v python3 >/dev/null 2>&1; then
+    python3 world-guard.py || true
+fi
+
 exec "$JAVA_BIN" @user_jvm_args.txt @unix_args.txt nogui
