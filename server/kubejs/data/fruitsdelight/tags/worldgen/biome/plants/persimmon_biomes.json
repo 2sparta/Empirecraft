@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#empirecraft:cold",
+    "#empirecraft:temperate"
+  ]
+}

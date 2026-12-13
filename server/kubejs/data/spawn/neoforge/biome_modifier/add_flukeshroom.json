@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#empirecraft:temperate",
+  "spawners": [
+    {
+      "type": "spawn:flukeshroom",
+      "maxCount": 8,
+      "minCount": 1,
+      "weight": 40
+    }
+  ]
+}

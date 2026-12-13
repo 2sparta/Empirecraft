@@ -1,0 +1,26 @@
+{
+  "values": [
+    "tfc:collisional_mountains",
+    "tfc:glacially_carved_mountains",
+    "tfc:glacially_carved_oceanic_mountains",
+    "tfc:glacially_carved_volcanic_mountains",
+    "tfc:glacially_carved_volcanic_oceanic_mountains",
+    "tfc:glaciated_mountains",
+    "tfc:glaciated_oceanic_mountains",
+    "tfc:highlands",
+    "tfc:ice_sheet_mountains",
+    "tfc:ice_sheet_mountains_edge",
+    "tfc:ice_sheet_oceanic_mountains",
+    "tfc:ice_sheet_oceanic_mountains_edge",
+    "tfc:ice_sheet_volcanic_mountains",
+    "tfc:ice_sheet_volcanic_oceanic_mountains",
+    "tfc:mountains",
+    "tfc:oceanic_mountains",
+    "tfc:old_mountains",
+    "tfc:plateau",
+    "tfc:plateau_wide",
+    "tfc:rocky_plateau",
+    "tfc:volcanic_mountains",
+    "tfc:volcanic_oceanic_mountains"
+  ]
+}

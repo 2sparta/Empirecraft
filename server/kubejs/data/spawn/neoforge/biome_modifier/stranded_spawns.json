@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:shore",
+  "features": [
+    "spawn:stranded_spawns"
+  ],
+  "step": "vegetal_decoration"
+}

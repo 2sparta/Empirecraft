@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "#empirecraft:wetland",
+    "#empirecraft:temperate",
+    "#empirecraft:tropical"
+  ]
+}

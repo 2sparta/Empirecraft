@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:shore",
+  "features": [
+    "spawn:patch_windswept_grass"
+  ],
+  "step": "vegetal_decoration"
+}

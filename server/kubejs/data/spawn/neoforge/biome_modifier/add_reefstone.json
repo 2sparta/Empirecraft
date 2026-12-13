@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:shallow_ocean",
+  "features": [
+    "spawn:ore_reefstone"
+  ],
+  "step": "underground_ores"
+}

@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "#empirecraft:oceanic",
+    "#empirecraft:river_lake",
+    "#empirecraft:arid"
+  ]
+}

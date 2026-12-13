@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#empirecraft:shallow_ocean",
+    "#empirecraft:shore"
+  ]
+}

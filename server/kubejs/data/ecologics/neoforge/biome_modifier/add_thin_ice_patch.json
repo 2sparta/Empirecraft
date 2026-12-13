@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:cold_ocean",
+  "features": "ecologics:thin_ice_patch",
+  "step": "top_layer_modification"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:all_tfc",
+  "features": "locks:steel_ore",
+  "step": "underground_ores"
+}

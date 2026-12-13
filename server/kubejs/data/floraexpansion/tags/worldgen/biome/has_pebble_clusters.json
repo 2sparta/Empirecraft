@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "#empirecraft:temperate",
+    "#empirecraft:river_lake",
+    "#empirecraft:shore"
+  ]
+}

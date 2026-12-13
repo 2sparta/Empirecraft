@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:wetland",
+  "features": "spawn:patch_dragon_reeds_swamp",
+  "step": "vegetal_decoration"
+}

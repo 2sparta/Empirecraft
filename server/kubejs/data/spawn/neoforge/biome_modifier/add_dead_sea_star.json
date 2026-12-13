@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:shore",
+  "features": "spawn:dead_sea_star",
+  "step": "vegetal_decoration"
+}

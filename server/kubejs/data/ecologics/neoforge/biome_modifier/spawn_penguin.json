@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#empirecraft:cold_ocean",
+  "spawners": {
+    "type": "ecologics:penguin",
+    "weight": 2,
+    "minCount": 4,
+    "maxCount": 5
+  }
+}

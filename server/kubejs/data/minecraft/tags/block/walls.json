@@ -27,10 +27,6 @@
     "minecraft:polished_tuff_wall",
     "minecraft:tuff_brick_wall",
     {
-      "id": "alexsmobs:purpur_planks_wall",
-      "required": false
-    },
-    {
       "id": "amendments:sign_oak_wall",
       "required": false
     },

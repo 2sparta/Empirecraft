@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "#empirecraft:river_lake",
+    "#empirecraft:wetland"
+  ]
+}

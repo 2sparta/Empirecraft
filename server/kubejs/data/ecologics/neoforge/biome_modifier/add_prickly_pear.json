@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:arid",
+  "features": "ecologics:prickly_pear",
+  "step": "vegetal_decoration"
+}

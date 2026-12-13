@@ -1,0 +1,21 @@
+{
+  "values": [
+    "tfc:coastal_dunes",
+    "tfc:embayments",
+    "tfc:guano_island",
+    "tfc:ocean",
+    "tfc:ocean_atolls",
+    "tfc:ocean_reef",
+    "tfc:old_shield_volcano_shore",
+    "tfc:rocky_shores",
+    "tfc:sea_stacks",
+    "tfc:setback_cliffs",
+    "tfc:shield_volcano_shore",
+    "tfc:sunken_shield_volcano",
+    "tfc:terrace_lower",
+    "tfc:terrace_upper",
+    "tfc:tidal_flats",
+    "tfc:volcanic_island",
+    "tfc:volcanic_mountain_islands"
+  ]
+}

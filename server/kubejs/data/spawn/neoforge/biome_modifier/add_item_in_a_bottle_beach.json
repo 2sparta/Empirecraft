@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:shore",
+  "features": [
+    "spawn:item_in_a_bottle_beach"
+  ],
+  "step": "vegetal_decoration"
+}

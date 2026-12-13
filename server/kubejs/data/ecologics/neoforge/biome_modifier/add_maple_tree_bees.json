@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#empirecraft:temperate",
+  "features": "ecologics:maple_bees",
+  "step": "vegetal_decoration"
+}
