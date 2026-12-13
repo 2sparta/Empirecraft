@@ -1,0 +1,29 @@
+{
+  "unlocked": [
+    "block:tfc/wood/sapling/palm",
+    "block:tfc/wood/sapling/rosewood",
+    "block:tfc/wood/sapling/acacia"
+  ],
+  "seen": [],
+  "times": {
+    "block:tfc/wood/sapling/palm": 1797153490040,
+    "block:tfc/wood/sapling/rosewood": 1797148331603,
+    "block:tfc/wood/sapling/acacia": 1797148915500
+  },
+  "gameTimes": {
+    "block:tfc/wood/sapling/palm": 1120259,
+    "block:tfc/wood/sapling/rosewood": 1086646,
+    "block:tfc/wood/sapling/acacia": 1096378
+  },
+  "customNames": {},
+  "customDescriptions": {},
+  "entryPhotographs": {},
+  "selectedVariants": {},
+  "journalPages": [
+    {
+      "title": "",
+      "content": "",
+      "timestamp": 1797089915560
+    }
+  ]
+}

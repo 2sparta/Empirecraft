@@ -1,5 +1,5 @@
-filesChecked=210
-scansCompleted=1
-threatsFound=1
-playersSeen=1
+filesChecked=1044
+scansCompleted=5
+threatsFound=5
+playersSeen=5
 actionsTaken=0

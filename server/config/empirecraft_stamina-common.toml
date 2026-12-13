@@ -15,7 +15,7 @@
 
 #Costs per second of an activity
 [movement]
-	# Default: 12.0
+	# Default: 0.14
 	# Range: 0.0 ~ 100.0
 	sprint_cost = 12.0
 	# Default: 0.9
@@ -41,13 +41,13 @@
 
 #Recovery per second
 [recovery]
-	# Default: 6.0
+	# Default: 2.16
 	# Range: 0.0 ~ 100.0
 	regen_idle = 6.0
-	# Default: 3.0
+	# Default: 1.08
 	# Range: 0.0 ~ 100.0
 	regen_walk = 3.0
-	# Default: 2.4
+	# Default: 0.86
 	# Range: 0.0 ~ 100.0
 	regen_sneak = 2.4
 	#Recovery multiplier with the visor down
@@ -138,7 +138,7 @@
 
 #One-off and held actions
 [actions]
-	# Default: 6.0
+	# Default: 0.75
 	# Range: 0.0 ~ 100.0
 	jump_cost = 6.0
 	# Default: 2.0
