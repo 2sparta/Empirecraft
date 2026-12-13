@@ -1,461 +1,823 @@
 {
   "contact:recipes/decorations/red_postbox": {
     "criteria": {
-      "has_iron": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "ecologics:recipes/ecologics/azalea_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_iron": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/yellow_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/misc/red_packet_envelope": {
     "criteria": {
-      "has_red_dye": "2026-12-12 16:37:58 +0200"
+      "has_red_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "rusticdelight:main/root": {
     "criteria": {
-      "any_item": "2026-12-12 16:37:58 +0200"
+      "any_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/gray_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "create:root": {
     "criteria": {
-      "0": "2026-12-12 16:37:58 +0200"
+      "0": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/green_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/red_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "minecraft:recipes/decorations/crafting_table": {
     "criteria": {
-      "unlock_right_away": "2026-12-12 16:37:58 +0200"
+      "unlock_right_away": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "naturalist:recipes/food/cooked_egg": {
     "criteria": {
-      "has_eggs": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/cherry_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_eggs": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/green_postbox": {
     "criteria": {
-      "has_iron": "2026-12-12 16:37:58 +0200"
+      "has_iron": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "dumplings_delight:root": {
     "criteria": {
-      "root": "2026-12-12 16:37:58 +0200"
+      "root": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "simulated:root": {
     "criteria": {
-      "0": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/bamboo_raft": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "0": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "gardentrails:root": {
     "criteria": {
-      "tick": "2026-12-12 16:37:58 +0200"
+      "tick": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "aeronautics:root": {
     "criteria": {
-      "0": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "ecologics:recipes/ecologics/maple_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "0": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/orange_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "ecologics:recipes/ecologics/walnut_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
-    },
-    "done": true
-  },
-  "vinery:main/fruits_of_the_field": {
-    "criteria": {
-      "fruits_of_the_field": "2026-12-12 16:46:26 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/decorations/smiths_anvil": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/light_blue_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "spawn:recipes/ant/rotten_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "vinery:recipes/campfire": {
     "criteria": {
-      "has_coal": "2026-12-12 16:37:58 +0200"
+      "has_coal": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/tools/iron_smithing_hammer": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "brewinandchewin:main/root": {
     "criteria": {
-      "beer": "2026-12-12 16:37:58 +0200"
+      "beer": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "betsyross:recipes/building/armor_banner": {
     "criteria": {
-      "has_banners": "2026-12-12 16:37:58 +0200"
+      "has_banners": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/tools/diamond_smithing_hammer": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/acacia_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/cyan_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/light_gray_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "betsyross:recipes/building/flag_standard_mirrored": {
     "criteria": {
-      "has_banners": "2026-12-12 16:37:58 +0200"
+      "has_banners": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/lime_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "tfc_real_world:geography/root": {
     "criteria": {
-      "auto": "2026-12-12 16:37:58 +0200"
+      "auto": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/blue_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/jungle_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "gardentrails:exploration": {
     "criteria": {
-      "tick": "2026-12-12 16:37:58 +0200"
+      "tick": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/brown_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "betsyross:recipes/building/flag_block": {
     "criteria": {
-      "has_banners": "2026-12-12 16:37:58 +0200"
+      "has_banners": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/magenta_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/white_mailbox": {
     "criteria": {
-      "has_iron": "2026-12-12 16:37:58 +0200"
+      "has_iron": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:the_trade": {
     "criteria": {
-      "has_tongs": "2026-12-12 16:37:58 +0200",
-      "has_hammer": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "spawn:recipes/islands/date_raft": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_tongs": "2026-12-12 17:37:13 +0200",
+      "has_hammer": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/tools/diamond_smithing_tongs": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "vinery:recipes/grapevine_lattice": {
     "criteria": {
-      "has_coal": "2026-12-12 16:37:58 +0200"
+      "has_coal": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/purple_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/tools/netherite_smithing_tongs": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/spruce_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/birch_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/oak_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/misc/red_packet_envelope_shapeless": {
     "criteria": {
-      "has_red_dye": "2026-12-12 16:37:58 +0200"
+      "has_red_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "vinery:main/root": {
     "criteria": {
-      "seeds": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/mangrove_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "seeds": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/decorations/smiths_trough": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/black_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/tools/stone_smithing_hammer": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "weaversparadise:grant_patchouli_book": {
     "criteria": {
-      "tick": "2026-12-12 16:37:58 +0200"
+      "tick": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "tfc:story/root": {
     "criteria": {
-      "in_game_condition": "2026-12-12 16:37:58 +0200"
+      "in_game_condition": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "dawnoftimebuilder:root": {
     "criteria": {
-      "tick": "2026-12-12 16:37:58 +0200"
+      "tick": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "betsyross:recipes/building/embroidery_table": {
     "criteria": {
-      "has_banners": "2026-12-12 16:37:58 +0200"
+      "has_banners": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/tools/iron_smithing_tongs": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "farmersdelight:main/root": {
     "criteria": {
-      "seeds": "2026-12-12 16:37:58 +0200"
+      "seeds": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "immersive_smithing:recipes/tools/netherite_smithing_hammer": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "ecologics:recipes/ecologics/coconut_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
-    },
-    "done": true
-  },
-  "ecologics:recipes/ecologics/flowering_azalea_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "contact:recipes/decorations/pink_mailbox": {
     "criteria": {
-      "has_dye": "2026-12-12 16:37:58 +0200"
+      "has_dye": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
-  "minecraft:adventure/adventuring_time": {
-    "criteria": {
-      "minecraft:badlands": "2026-12-12 16:38:05 +0200",
-      "minecraft:deep_cold_ocean": "2026-12-12 16:38:49 +0200",
-      "minecraft:sunflower_plains": "2026-12-12 16:39:32 +0200",
-      "minecraft:plains": "2026-12-12 16:46:26 +0200"
-    },
-    "done": false
-  },
   "immersive_smithing:recipes/tools/stone_smithing_tongs": {
     "criteria": {
-      "has_item": "2026-12-12 16:37:58 +0200"
+      "has_item": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "betsyross:recipes/building/banner_standard": {
     "criteria": {
-      "has_banners": "2026-12-12 16:37:58 +0200"
+      "has_banners": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "vinery:recipes/dark_cherry_planks": {
     "criteria": {
-      "has_cherry_logs": "2026-12-12 16:37:58 +0200"
+      "has_cherry_logs": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "betsyross:recipes/building/flag_standard": {
     "criteria": {
-      "has_banners": "2026-12-12 16:37:58 +0200"
-    },
-    "done": true
-  },
-  "minecraft:recipes/transportation/dark_oak_boat": {
-    "criteria": {
-      "in_water": "2026-12-12 16:38:49 +0200"
+      "has_banners": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "gardentrails:crafting": {
     "criteria": {
-      "tick": "2026-12-12 16:37:58 +0200"
+      "tick": "2026-12-12 17:37:13 +0200"
     },
     "done": true
   },
   "tfc:world/root": {
     "criteria": {
-      "in_game_condition": "2026-12-12 16:37:58 +0200"
+      "in_game_condition": "2026-12-12 17:37:13 +0200"
+    },
+    "done": true
+  },
+  "tfc:world/adventuring_time": {
+    "criteria": {
+      "highlands": "2026-12-13 10:11:05 +0200",
+      "doline_hills": "2026-12-12 18:13:25 +0200",
+      "coastal_dunes": "2026-12-12 17:39:47 +0200",
+      "deep_ocean": "2026-12-12 17:44:50 +0200",
+      "salt_marsh": "2026-12-12 17:44:30 +0200",
+      "terrace_upper": "2026-12-12 18:32:27 +0200",
+      "terrace_lower": "2026-12-12 18:32:33 +0200",
+      "old_mountains": "2026-12-12 18:33:15 +0200",
+      "old_mountain_lake": "2026-12-12 18:33:31 +0200",
+      "ocean": "2026-12-12 17:44:28 +0200",
+      "doline_plains": "2026-12-12 18:13:20 +0200",
+      "embayments": "2026-12-12 17:59:20 +0200",
+      "sea_stacks": "2026-12-12 18:32:03 +0200",
+      "hills": "2026-12-12 17:37:17 +0200",
+      "river": "2026-12-12 18:13:28 +0200",
+      "lake": "2026-12-12 17:46:02 +0200"
+    },
+    "done": false
+  },
+  "aeronauticswinds:weather_watcher": {
+    "criteria": {
+      "seen": "2026-12-12 17:40:30 +0200"
+    },
+    "done": true
+  },
+  "tfc:story/stone_age": {
+    "criteria": {
+      "tools/stone": "2026-12-12 17:49:54 +0200"
+    },
+    "done": true
+  },
+  "brewinandchewin:recipes/fermenting/jerky": {
+    "criteria": {
+      "has_raw_meat": "2026-12-12 17:51:12 +0200"
+    },
+    "done": true
+  },
+  "minecraft:adventure/root": {
+    "criteria": {
+      "killed_something": "2026-12-12 17:51:12 +0200"
+    },
+    "done": true
+  },
+  "tfc:world/hunter": {
+    "criteria": {
+      "special_condition": "2026-12-12 17:51:12 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/bone_meal": {
+    "criteria": {
+      "has_bone": "2026-12-12 17:56:28 +0200"
+    },
+    "done": true
+  },
+  "farmersdelight:recipes/cooking/bone_broth": {
+    "criteria": {
+      "has_bone": "2026-12-12 17:56:28 +0200"
+    },
+    "done": true
+  },
+  "minecraft:husbandry/root": {
+    "criteria": {
+      "consumed_item": "2026-12-12 17:56:42 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/chest": {
+    "criteria": {
+      "has_lots_of_items": "2026-12-12 17:58:49 +0200"
+    },
+    "done": true
+  },
+  "tfc:story/flint_and_steel": {
+    "criteria": {
+      "flint_and_steel": "2026-12-12 18:05:13 +0200"
+    },
+    "done": true
+  },
+  "thirtyyearswar:recipes/knights_baroque_wheellock_pistol": {
+    "criteria": {
+      "ingredient_0": "2026-12-12 18:05:13 +0200"
+    },
+    "done": true
+  },
+  "thirtyyearswar:recipes/knights_baroque_matchlock_musket": {
+    "criteria": {
+      "ingredient_1": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/tripwire_hook": {
+    "criteria": {
+      "has_string": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/candle": {
+    "criteria": {
+      "has_string": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/combat/crossbow": {
+    "criteria": {
+      "has_string": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/combat/bow": {
+    "criteria": {
+      "has_string": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/tools/fishing_rod": {
+    "criteria": {
+      "has_string": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/white_wool_from_string": {
+    "criteria": {
+      "has_string": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "simulated:recipes/misc/rope_coupling": {
+    "criteria": {
+      "has_ingredient": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/loom": {
+    "criteria": {
+      "has_string": "2026-12-12 18:06:06 +0200"
+    },
+    "done": true
+  },
+  "tfc_real_world:geography/waypoint/default/kyiv": {
+    "criteria": {
+      "visited": "2026-12-12 18:13:20 +0200"
+    },
+    "done": true
+  },
+  "ecologics:recipes/ecologics/azalea_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/cherry_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/bamboo_raft": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "ecologics:recipes/ecologics/maple_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "ecologics:recipes/ecologics/walnut_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "spawn:recipes/ant/rotten_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/acacia_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/jungle_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "spawn:recipes/islands/date_raft": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/spruce_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/birch_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/oak_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/mangrove_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "ecologics:recipes/ecologics/coconut_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "ecologics:recipes/ecologics/flowering_azalea_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/transportation/dark_oak_boat": {
+    "criteria": {
+      "in_water": "2026-12-12 18:13:32 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/brewing/cauldron": {
+    "criteria": {
+      "has_water_bucket": "2026-12-12 18:27:01 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/glass": {
+    "criteria": {
+      "has_smelts_to_glass": "2026-12-12 18:27:53 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/red_sandstone": {
+    "criteria": {
+      "has_sand": "2026-12-12 18:27:53 +0200"
+    },
+    "done": true
+  },
+  "tfc:story/find_rock": {
+    "criteria": {
+      "rock_knapping": "2026-12-12 18:35:51 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/ladder": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/tools/wooden_axe": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "decorative_blocks:recipes/building_blocks/lattice": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/campfire": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/tools/wooden_hoe": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "astikorcartsredux:recipes/misc/wheel": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/tools/wooden_shovel": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/combat/wooden_sword": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "farmersdelight:recipes/combat/flint_knife": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "vinery:recipes/dark_cherry_fence": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "floraexpansion:recipes/building_blocks/stick_from_giant_cactus_stem": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "vinery:recipes/dark_cherry_fence_gate": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/tools/wooden_pickaxe": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "farmersdelight:recipes/decorations/cutting_board": {
+    "criteria": {
+      "has_stick": "2026-12-12 18:35:54 +0200"
+    },
+    "done": true
+  },
+  "tfc:story/steel_age": {
+    "criteria": {
+      "tools/steel": "2026-12-12 18:38:08 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/charcoal": {
+    "criteria": {
+      "has_log": "2026-12-12 18:38:10 +0200"
+    },
+    "done": true
+  },
+  "tfc:story/logging": {
+    "criteria": {
+      "logs": "2026-12-12 18:38:10 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/gold_nugget_from_blasting": {
+    "criteria": {
+      "has_golden_axe": "2026-12-12 18:38:28 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/gold_nugget_from_smelting": {
+    "criteria": {
+      "has_golden_axe": "2026-12-12 18:38:28 +0200"
+    },
+    "done": true
+  },
+  "decorative_blocks:recipes/building_blocks/oak_palisade": {
+    "criteria": {
+      "has_log": "2026-12-12 18:40:34 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/oak_planks": {
+    "criteria": {
+      "has_logs": "2026-12-12 18:40:34 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/oak_wood": {
+    "criteria": {
+      "has_log": "2026-12-12 18:40:34 +0200"
+    },
+    "done": true
+  },
+  "vinery:recipes/stackable_log": {
+    "criteria": {
+      "has_oak_log": "2026-12-12 18:40:34 +0200"
+    },
+    "done": true
+  },
+  "vinery:recipes/grapevine_stem": {
+    "criteria": {
+      "has_oak_log": "2026-12-12 18:40:34 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/jungle_wood": {
+    "criteria": {
+      "has_log": "2026-12-12 19:40:09 +0200"
+    },
+    "done": true
+  },
+  "decorative_blocks:recipes/building_blocks/jungle_palisade": {
+    "criteria": {
+      "has_log": "2026-12-12 19:40:09 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/jungle_planks": {
+    "criteria": {
+      "has_logs": "2026-12-12 19:40:09 +0200"
+    },
+    "done": true
+  },
+  "farmersdelight:recipes/cooking/onion_soup": {
+    "criteria": {
+      "has_any_ingredient": "2026-12-12 19:51:00 +0200"
+    },
+    "done": true
+  },
+  "fruitsdelight:recipes/misc/jam_bread": {
+    "criteria": {
+      "has_bread": "2026-12-12 19:51:00 +0200"
+    },
+    "done": true
+  },
+  "tfc:world/bread": {
+    "criteria": {
+      "foods/bread": "2026-12-12 19:51:00 +0200"
+    },
+    "done": true
+  },
+  "tfc:world/saplings": {
+    "criteria": {
+      "rosewood": "2026-12-13 09:52:11 +0200",
+      "palm": "2026-12-13 11:18:10 +0200",
+      "acacia": "2026-12-13 10:01:55 +0200"
+    },
+    "done": false
+  },
+  "fieldguide:first_discovery": {
+    "criteria": {
+      "unlock": "2026-12-13 09:52:11 +0200"
+    },
+    "done": true
+  },
+  "tfc:world/all_crops": {
+    "criteria": {
+      "carrot": "2026-12-13 09:54:57 +0200"
+    },
+    "done": false
+  },
+  "tfc:world/seeds": {
+    "criteria": {
+      "seeds": "2026-12-13 09:54:57 +0200"
     },
     "done": true
   },
