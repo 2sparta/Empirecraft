@@ -700,23 +700,6 @@
       "sha256": "ffaac96e37e6fa950080e2eb4aa361aa8b7bd6c4370862f39893ac2d266d7c14"
     },
     {
-      "id": "empirecraft_armor",
-      "file": "empirecraft-layered-armor-1.2.1.jar",
-      "version": "1.2.1",
-      "sides": [
-        "client",
-        "server"
-      ],
-      "source": "local:layered-armor",
-      "added": true,
-      "updated": true,
-      "pin_reason": "1.0.4: fix client AddPackFindersEvent Missing path; only ArmorLanguages.class changes; real Forge 47.4.23 and 47.4.28 regression in layered-armor/audit/client-path.json.",
-      "sha256": "f64d4c566bd1d75823ff7b248d2ce34f32908b43dc398e40343d977240dde547",
-      "sha512": "9192b7e4d299e35d12242d893392968bb2c097362eceb503d2cf00b5d14d9d5b386c71604bd13c1b78bf37e835c477d36339cb7aa688e67b2bd7d5be4bb05962",
-      "size": 71963,
-      "git_sha": "59c9c2314af90368a7987db6a92a7ebac0517191"
-    },
-    {
       "id": "empirecraft_armory",
       "file": "empirecraft-armory-1.3.1.jar",
       "version": "1.3.1",
