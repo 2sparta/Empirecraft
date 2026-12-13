@@ -54,3 +54,56 @@ ServerEvents.recipes(event => {
   event.remove({ id: 'weaversparadise:misc/spinning_jenny_recipe' });
   WEAVERS_CUT_OUTPUTS.forEach(output => event.remove({ output }));
 });
+
+// Preserves that Fruits Delight already makes. The TFC and Flora Expansion versions of the
+// same fruit are hidden in the empirecraft:hidden and c:hidden_from_recipe_viewers tags; their
+// production goes, and the fruit itself is routed into the Fruits Delight recipe instead.
+const DUPLICATE_JAM_FRUITS = ['blueberry', 'cranberry', 'lemon', 'melon_slice', 'orange', 'peach'];
+
+ServerEvents.recipes(event => {
+  DUPLICATE_JAM_FRUITS.forEach(fruit => event.remove({ id: `tfc:crafting/${fruit}_jam` }));
+  event.remove({ id: /^tfc:pot\/jam_(blueberry|cranberry|lemon|melon_slice|orange|peach)(_|$)/ });
+  event.remove({ id: 'floraexpansion:apple_jam' });
+  event.remove({ id: 'floraexpansion:blueberry_jam' });
+});
+
+ServerEvents.tags('item', event => {
+  // TFC fruit feeds the Fruits Delight cooking recipes.
+  event.add('c:foods/fruits/blueberry', 'tfc:food/blueberry');
+  event.add('c:foods/fruits/cranberry', 'tfc:food/cranberry');
+  event.add('c:foods/fruits/lemon', 'tfc:food/lemon');
+  event.add('c:foods/fruits/orange', 'tfc:food/orange');
+  event.add('c:foods/fruits/peach', 'tfc:food/peach');
+  event.add('c:foods/fruits/melon', 'minecraft:melon_slice');
+  event.add('c:foods/fruits/melon', 'tfc:food/melon_slice');
+  event.add('c:foods/fruits/blueberry', 'floraexpansion:blueberries');
+
+  // Jam sandwiches and preserves accept the Fruits Delight jars after the TFC ones are gone.
+  event.remove('tfc:foods/jam', DUPLICATE_JAM_FRUITS.map(fruit => `tfc:${fruit}_jam`));
+  event.add('tfc:foods/jam', 'fruitsdelight:blueberry_jam');
+  event.add('tfc:foods/jam', 'fruitsdelight:cranberry_jam');
+  event.add('tfc:foods/jam', 'fruitsdelight:lemon_jam');
+  event.add('tfc:foods/jam', 'fruitsdelight:melon_jam');
+  event.add('tfc:foods/jam', 'fruitsdelight:orange_jam');
+  event.add('tfc:foods/jam', 'fruitsdelight:peach_jam');
+});
+
+// The vanilla-wood carts from AstikorCarts Redux are superseded by the TFC-wooded
+// TFCAstikorCarts set; only the library stays, for its API.
+const DUPLICATE_SPAWN_ITEMS = [
+  'spawn:ant_spawn_egg',
+  'spawn:clam',
+  'spawn:clam_spawn_egg',
+  'spawn:fallen_leaves',
+  'spawn:red_algae',
+  'spawn:sea_urchin',
+  'spawn:snail_eggs',
+  'spawn:snail_shell',
+  'spawn:snail_spawn_egg',
+  'spawn:sunflower'
+];
+
+ServerEvents.recipes(event => {
+  event.remove({ output: /^astikorcartsredux:/ });
+  DUPLICATE_SPAWN_ITEMS.forEach(id => event.remove({ output: id }));
+});
