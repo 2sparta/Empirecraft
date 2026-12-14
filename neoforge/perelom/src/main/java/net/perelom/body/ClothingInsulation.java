@@ -68,7 +68,7 @@ public final class ClothingInsulation {
 
       try {
          Object var9 = getCuriosInventory.invoke(null, var0);
-         Object var10 = optionalGet.invoke(var9);
+         Object var10 = optionalGet.invoke(var9, new Object[]{null});
          if (var10 == null) {
             return var1;
          }
@@ -84,7 +84,7 @@ public final class ClothingInsulation {
                }
             }
          }
-      } catch (ReflectiveOperationException | ClassCastException var8) {
+      } catch (Throwable var8) {
          return var1;
       }
 
