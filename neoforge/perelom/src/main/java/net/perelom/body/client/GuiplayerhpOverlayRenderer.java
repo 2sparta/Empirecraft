@@ -174,7 +174,9 @@ public class GuiplayerhpOverlayRenderer {
                var8.add(Component.translatable("gui.perelom.limb.infection", new Object[]{Math.round(var9)}));
             }
 
-            var0.renderComponentTooltip(var1, var8, var3, var4);
+            int var11 = var3 + 12;
+            int var12 = var4 + 12;
+            var0.renderComponentTooltip(var1, var8, var11, var12);
          }
       }
    }

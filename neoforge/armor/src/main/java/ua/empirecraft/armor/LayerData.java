@@ -48,7 +48,9 @@ public final class LayerData {
    }
 
    public static EquipmentSlot slot(ItemStack var0) {
-      if (var0.getItem() instanceof ArmorItem var3) {
+      if (BuiltInRegistries.ITEM.getKey(var0.getItem()).getNamespace().equals("weaversparadise")) {
+         return null;
+      } else if (var0.getItem() instanceof ArmorItem var3) {
          return var3.getType().getSlot();
       } else {
          EquipmentSlot var1 = var0.getEquipmentSlot();

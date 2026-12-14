@@ -93,16 +93,23 @@ public final class VitalsManager {
 
    private static void tickBodyTemperature(ServerPlayer var0, BodyDamageCapability var1) {
       float var2 = TfcClimate.ambientTemperature(var0);
-      float var3 = 36.6F + Math.max(-1.8F, Math.min(1.8F, (var2 - 15.0F) * 0.06F));
+      float[] var3 = ClothingInsulation.of(var0);
+      if (var2 < 15.0F) {
+         var2 = Math.min(15.0F, var2 + var3[0] * 2.5F);
+      } else if (var2 > 15.0F) {
+         var2 = Math.max(15.0F, var2 - var3[1] * 2.5F);
+      }
+
+      float var3x = 36.6F + Math.max(-1.8F, Math.min(1.8F, (var2 - 15.0F) * 0.06F));
       if (var1.isInfected() && !var1.isInfectionNeutralized()) {
-         var3 += 1.2F;
+         var3x += 1.2F;
       }
 
       if (var1.getBlood() < 3.0F) {
-         var3 -= 0.8F;
+         var3x -= 0.8F;
       }
 
-      var1.setBodyTemp(var1.getBodyTemp() + (var3 - var1.getBodyTemp()) * 0.1F);
+      var1.setBodyTemp(var1.getBodyTemp() + (var3x - var1.getBodyTemp()) * 0.1F);
       if (var1.getBodyTemp() >= 38.5F) {
          var0.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0, false, false));
       } else if (var1.getBodyTemp() <= 35.0F) {

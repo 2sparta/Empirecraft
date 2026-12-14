@@ -47,7 +47,7 @@ public final class InjuryOverlay {
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
             var3.setColor(1.0F, 1.0F, 1.0F, var12);
-            var3.blit(VIGNETTE, 0, 0, 0.0F, 0.0F, var4, var5, 256, 256);
+            var3.blit(VIGNETTE, 0, 0, var4, var5, 0.0F, 0.0F, 256, 256, 256, 256);
             var3.setColor(1.0F, 1.0F, 1.0F, 1.0F);
             RenderSystem.disableBlend();
          }
