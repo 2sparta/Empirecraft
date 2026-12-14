@@ -2,12 +2,15 @@ package net.perelom.body.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -139,6 +142,55 @@ public class GuiplayerhpOverlayRenderer {
       if (var4) {
          var0.fill(var1 + 2, var2 + 13, var1 + 14, var2 + 14, -9764864);
       }
+   }
+
+   /** Hovering a limb on the body figure shows its pool, skin, muscle and infection. */
+   public static void drawLimbTooltip(GuiGraphics var0, Font var1, Player var2, int var3, int var4, int var5, int var6) {
+      if (var2 != null && var1 != null) {
+         BodyPart.BodyGroup var7 = hoveredGroup(var3, var4, var5, var6);
+         if (var7 != null) {
+            java.util.List<Component> var8 = new java.util.ArrayList<>();
+            var8.add(Component.translatable(nameKey(var7)));
+            var8.add(
+               Component.translatable(
+                  "gui.perelom.limb.health",
+                  new Object[]{Math.round(BodyDamageAPI.limbHealth(var2, var7)), Math.round(BodyDamageAPI.maxLimbHealth(var7))}
+               )
+            );
+            var8.add(Component.translatable("gui.perelom.limb.skin", new Object[]{Math.round(BodyDamageAPI.limbSkin(var2, var7))}));
+            var8.add(Component.translatable("gui.perelom.limb.muscle", new Object[]{Math.round(BodyDamageAPI.limbMuscle(var2, var7))}));
+            float var9 = BodyDamageAPI.limbInfection(var2, var7);
+            if (var9 > 0.5F) {
+               var8.add(Component.translatable("gui.perelom.limb.infection", new Object[]{Math.round(var9)}));
+            }
+
+            var0.renderComponentTooltip(var1, var8, var3, var4);
+         }
+      }
+   }
+
+   private static String nameKey(BodyPart.BodyGroup var0) {
+      return "gui.perelom.limb." + var0.name().toLowerCase();
+   }
+
+   private static BodyPart.BodyGroup hoveredGroup(int var0, int var1, int var2, int var3) {
+      if (inside(var0, var1, var2, var3, 25, 4, 39, 39)) {
+         return BodyPart.BodyGroup.HEAD;
+      } else if (inside(var0, var1, var2, var3, 24, 44, 41, 58)) {
+         return BodyPart.BodyGroup.BODY;
+      } else if (inside(var0, var1, var2, var3, 4, 44, 21, 58)) {
+         return BodyPart.BodyGroup.LEFT_ARM;
+      } else if (inside(var0, var1, var2, var3, 64, 44, 21, 58)) {
+         return BodyPart.BodyGroup.RIGHT_ARM;
+      } else if (inside(var0, var1, var2, var3, 24, 103, 21, 58)) {
+         return BodyPart.BodyGroup.LEFT_LEG;
+      } else {
+         return inside(var0, var1, var2, var3, 44, 103, 21, 58) ? BodyPart.BodyGroup.RIGHT_LEG : null;
+      }
+   }
+
+   private static boolean inside(int var0, int var1, int var2, int var3, int var4, int var5, int var6, int var7) {
+      return var0 >= var2 + var4 && var0 < var2 + var4 + var6 && var1 >= var3 + var5 && var1 < var3 + var5 + var7;
    }
 
    public static void drawTreatmentGuide(GuiGraphics var0, Font var1, int var2, int var3) {

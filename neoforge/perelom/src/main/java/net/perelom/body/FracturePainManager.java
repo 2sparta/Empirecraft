@@ -44,6 +44,11 @@ public class FracturePainManager {
             if (var6 && !var7 && var0.getDeltaMovement().y > 0.0 && var1 > 0) {
                float var8 = BodyDamageConfig.FRACTURE_PAIN_JUMP_DAMAGE_BASE + BodyDamageConfig.FRACTURE_PAIN_JUMP_DAMAGE_PER_FRACTURE * var1;
                applyJumpPainDamage(var0, var8, var1);
+               BodyDamageCapability var9 = BodyDamageAPI.getCapability(var0);
+               if (var9 != null) {
+                  var9.addPainBurst(BodyDamageConfig.FRACTURE_JUMP_PAIN_PER_FRACTURE * var1);
+                  BodyDamageSyncPacket.syncIfServer(var0);
+               }
             }
 
             WAS_ON_GROUND.put(var2, var7);

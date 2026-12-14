@@ -73,6 +73,21 @@ public class BodyDamageAPI {
       return var2 != null ? var2.getLimbInfection(var1) : 0.0F;
    }
 
+   public static float limbSkin(Player var0, BodyPart.BodyGroup var1) {
+      BodyDamageCapability var2 = getCapability(var0);
+      return var2 != null ? var2.getLimbSkin(var1) : 100.0F;
+   }
+
+   public static float limbMuscle(Player var0, BodyPart.BodyGroup var1) {
+      BodyDamageCapability var2 = getCapability(var0);
+      return var2 != null ? var2.getLimbMuscle(var1) : 100.0F;
+   }
+
+   public static float painBurst(Player var0) {
+      BodyDamageCapability var1 = getCapability(var0);
+      return var1 != null ? var1.getPainBurst() : 0.0F;
+   }
+
    public static void setLimbInfection(Player var0, BodyPart.BodyGroup var1, float var2) {
       BodyDamageCapability var3 = getCapability(var0);
       if (var3 != null) {

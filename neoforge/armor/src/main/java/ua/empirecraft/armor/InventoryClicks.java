@@ -190,7 +190,11 @@ public final class InventoryClicks {
 
                   List var10 = LayerData.pieces(var17);
                   ItemStack var11 = (ItemStack)var10.remove(var10.size() - 1);
-                  var15.set(LayerData.wrap(var10));
+                  ItemStack var30 = LayerData.wrap(var10);
+                  var15.set(var30);
+                  if (!ItemStack.matches(var15.getItem(), var30)) {
+                     return true;
+                  }
                   if (var3 == ClickType.SWAP) {
                      var4.getInventory().setItem(var2, var11);
                   } else {

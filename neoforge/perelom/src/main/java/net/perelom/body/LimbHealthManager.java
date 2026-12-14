@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
  */
 public class LimbHealthManager {
    private static final ResourceLocation SPEED_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("perelom", "limb_crippled_slowdown");
+   private static final ResourceLocation STRENGTH_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("perelom", "limb_muscle_weakness");
 
    public static void tick(ServerPlayer var0) {
       if (var0 == null || !var0.isAlive()) {
@@ -34,6 +35,9 @@ public class LimbHealthManager {
       }
 
       long var2 = System.currentTimeMillis();
+      if (var1.getPainBurst() > 0.0F) {
+         var1.decayPainBurst(0.4F);
+      }
       boolean var4 = var2 - var1.getLastLimbHitMillis() >= (long)(BodyDamageConfig.LIMB_REGEN_DELAY_SECONDS * 1000.0F)
          && var1.getBlood() > 1.0F
          && !var1.isKnockedOut();
@@ -45,6 +49,20 @@ public class LimbHealthManager {
          if (var4 && var10 < var11) {
             var1.setLimbHealth(var9, var10 + BodyDamageConfig.LIMB_REGEN_PER_SECOND / 20.0F);
             var5 = true;
+         }
+
+         if (var4) {
+            float var12 = var1.getLimbSkin(var9);
+            float var13 = var1.getLimbMuscle(var9);
+            if (var12 < 100.0F) {
+               var1.setLimbSkin(var9, var12 + BodyDamageConfig.LIMB_TISSUE_REGEN_PER_SECOND / 20.0F);
+               var5 = true;
+            }
+
+            if (var13 < 100.0F) {
+               var1.setLimbMuscle(var9, var13 + BodyDamageConfig.LIMB_TISSUE_REGEN_PER_SECOND / 20.0F);
+               var5 = true;
+            }
          }
 
          var5 |= growInfection(var0, var1, var9);
@@ -78,7 +96,9 @@ public class LimbHealthManager {
          return false;
       }
 
-      var1.setLimbInfection(var2, var3 + BodyDamageConfig.LIMB_INFECTION_PER_MINUTE / 20.0F);
+      // Ruined skin lets dirt and rot in faster.
+      float var5 = 1.0F + (100.0F - var1.getLimbSkin(var2)) / 100.0F * BodyDamageConfig.LIMB_SKIN_INFECTION_PENALTY;
+      var1.setLimbInfection(var2, var3 + BodyDamageConfig.LIMB_INFECTION_PER_MINUTE * var5 / 20.0F);
       if (var1.getLimbInfection(var2) >= 100.0F && !var1.isInfected()) {
          var1.startInfection();
       }
@@ -121,6 +141,7 @@ public class LimbHealthManager {
       int var2 = var1.isLimbCrippled(BodyPart.BodyGroup.LEFT_LEG) ? 1 : 0;
       var2 += var1.isLimbCrippled(BodyPart.BodyGroup.RIGHT_LEG) ? 1 : 0;
       updateSpeedModifier(var0, var2);
+      updateStrengthModifier(var0, var1);
       boolean var3 = var1.isLimbCrippled(BodyPart.BodyGroup.LEFT_ARM) || var1.isLimbCrippled(BodyPart.BodyGroup.RIGHT_ARM);
       if (var3) {
          MobEffectInstance var4 = var0.getEffect(MobEffects.DIG_SLOWDOWN);
@@ -131,6 +152,21 @@ public class LimbHealthManager {
 
       if (var1.isLimbCrippled(BodyPart.BodyGroup.HEAD) && var1.getConsciousness() > 55.0F) {
          var1.setConsciousness(55.0F);
+      }
+   }
+
+   /** Muscle damage in the arms costs melee damage: at zero muscle the arms hit for half. */
+   private static void updateStrengthModifier(ServerPlayer var0, BodyDamageCapability var1) {
+      AttributeInstance var2 = var0.getAttribute(Attributes.ATTACK_DAMAGE);
+      if (var2 == null) {
+         return;
+      }
+
+      float var3 = Math.min(var1.getLimbMuscle(BodyPart.BodyGroup.LEFT_ARM), var1.getLimbMuscle(BodyPart.BodyGroup.RIGHT_ARM));
+      var2.removeModifier(STRENGTH_MODIFIER_ID);
+      if (var3 < BodyDamageConfig.LIMB_MUSCLE_STRENGTH_THRESHOLD) {
+         double var4 = -0.5 * (1.0 - var3 / BodyDamageConfig.LIMB_MUSCLE_STRENGTH_THRESHOLD);
+         var2.addPermanentModifier(new AttributeModifier(STRENGTH_MODIFIER_ID, var4, Operation.ADD_MULTIPLIED_TOTAL));
       }
    }
 
@@ -152,6 +188,11 @@ public class LimbHealthManager {
          AttributeInstance var2 = var1.getAttribute(Attributes.MOVEMENT_SPEED);
          if (var2 != null) {
             var2.removeModifier(SPEED_MODIFIER_ID);
+         }
+
+         AttributeInstance var3 = var1.getAttribute(Attributes.ATTACK_DAMAGE);
+         if (var3 != null) {
+            var3.removeModifier(STRENGTH_MODIFIER_ID);
          }
 
          var1.removeEffect(MobEffects.DIG_SLOWDOWN);

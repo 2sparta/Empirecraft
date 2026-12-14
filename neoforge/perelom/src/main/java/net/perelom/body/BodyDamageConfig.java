@@ -107,4 +107,10 @@ public class BodyDamageConfig {
    public static float LIMB_INFECTION_PER_MINUTE = 0.8F;
    public static float LIMB_LEG_CRIPPLE_SLOWDOWN = 0.3F;
    public static boolean LIMB_HEALTH_ENABLED = true;
+   public static float LIMB_SKIN_DAMAGE_FACTOR = 2.0F;
+   public static float LIMB_MUSCLE_DAMAGE_FACTOR = 2.0F;
+   public static float LIMB_TISSUE_REGEN_PER_SECOND = 0.08F;
+   public static float LIMB_MUSCLE_STRENGTH_THRESHOLD = 40.0F;
+   public static float LIMB_SKIN_INFECTION_PENALTY = 1.5F;
+   public static float FRACTURE_JUMP_PAIN_PER_FRACTURE = 8.0F;
 }

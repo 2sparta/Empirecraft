@@ -26,6 +26,11 @@ public final class PainManager {
          }
       }
 
+      BodyDamageCapability var9 = BodyDamageAPI.getCapability(var0);
+      if (var9 != null) {
+         var1 += var9.getPainBurst();
+      }
+
       if (var1 <= 0.0F) {
          return 0;
       }

@@ -187,6 +187,10 @@ public final class LayerInventory {
       }
    }
 
+   public void flush() {
+      this.store();
+   }
+
    public boolean click(int var1, int var2, ClickType var3, Player var4) {
       return false;
    }

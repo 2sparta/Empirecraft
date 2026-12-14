@@ -30,6 +30,13 @@ public abstract class InventoryClickMixin {
       }
    }
 
+   @Inject(remap = false, method = "clicked", at = @At("RETURN"))
+   private void armorFlush(int var1, int var2, ClickType var3, Player var4, CallbackInfo var5) {
+      if (var4 != null && !var4.level().isClientSide && this instanceof LayerInventoryAccess var6 && var6.empirecraft$layers() != null) {
+         var6.empirecraft$layers().flush();
+      }
+   }
+
    @Inject(remap = false, method = "slotsChanged", at = @At("HEAD"))
    private void refreshLayers(CallbackInfo var1) {
       if (this instanceof LayerInventoryAccess var2 && var2.empirecraft$layers() != null) {
