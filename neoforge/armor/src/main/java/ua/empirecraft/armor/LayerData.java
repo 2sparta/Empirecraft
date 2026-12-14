@@ -30,6 +30,7 @@ public final class LayerData {
    private static final TagKey<Item> HEADWEAR = TagKey.create(Registries.ITEM, ResourceLocation.parse("curios:head"));
    private static final TagKey<Item> PANTS = TagKey.create(Registries.ITEM, ResourceLocation.parse("curios:pants"));
    private static final TagKey<Item> LEGWEAR = TagKey.create(Registries.ITEM, ResourceLocation.parse("curios:legwear"));
+   private static final TagKey<Item> GLOVES = TagKey.create(Registries.ITEM, ResourceLocation.parse("curios:gloves"));
    private static Provider registries;
 
    private LayerData() {
@@ -48,7 +49,7 @@ public final class LayerData {
    }
 
    public static EquipmentSlot slot(ItemStack var0) {
-      if (BuiltInRegistries.ITEM.getKey(var0.getItem()).getNamespace().equals("weaversparadise")) {
+      if (var0.is(GLOVES) || var0.is(LEGWEAR)) {
          return null;
       } else if (var0.getItem() instanceof ArmorItem var3) {
          return var3.getType().getSlot();
