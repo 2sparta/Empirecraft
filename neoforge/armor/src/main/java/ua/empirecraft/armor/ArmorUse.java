@@ -62,6 +62,7 @@ public final class ArmorUse {
                if (!var8.isEmpty()) {
                   var1.setItemInHand(var2, var8);
                }
+               ((LayerInventoryAccess)var1.inventoryMenu).empirecraft$layers().refresh();
             }
          }
 

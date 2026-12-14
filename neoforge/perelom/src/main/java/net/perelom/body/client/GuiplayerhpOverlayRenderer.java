@@ -8,6 +8,7 @@ import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -125,8 +126,14 @@ public class GuiplayerhpOverlayRenderer {
                }
             }
 
+            BodyPart.BodyGroup var22 = hoveredGroup(var5, var6, var2.getGuiLeft(), var2.getGuiTop());
             if (var7 && var9 != null && var8 != null) {
                drawInjuryTooltip(var4, var5, var6, var8, var9);
+               if (var22 != null && Screen.hasAltDown()) {
+                  drawLimbTooltip(var4, Minecraft.getInstance().font, var3, var5, var6 + 34, var2.getGuiLeft(), var2.getGuiTop());
+               }
+            } else if (var22 != null) {
+               drawLimbTooltip(var4, Minecraft.getInstance().font, var3, var5, var6, var2.getGuiLeft(), var2.getGuiTop());
             }
          }
       }
@@ -196,7 +203,7 @@ public class GuiplayerhpOverlayRenderer {
    public static void drawTreatmentGuide(GuiGraphics var0, Font var1, int var2, int var3) {
       LocalPlayer var4 = Minecraft.getInstance().player;
       if (var1 != null && var4 != null) {
-         var0.fill(var2 - 2, var3 - 3, var2 + 161, var3 + 66, -1341124592);
+         var0.fill(var2 - 2, var3 - 3, var2 + 161, var3 + 54, -1341124592);
          int var5 = PainManager.pain(var4);
          int var6 = Math.round(BodyDamageAPI.shock(var4));
          int var7 = Math.round(BodyDamageAPI.adrenaline(var4));
@@ -204,7 +211,7 @@ public class GuiplayerhpOverlayRenderer {
          float var9 = bleedingLitersPerMinute(var4);
          int var10 = var5 >= 66 ? -35108 : (var5 >= 33 ? -171 : -11141291);
          int var11 = var6 >= 50 ? -35108 : (var6 > 0 ? -171 : -6250336);
-         var0.fill(var2 - 4, var3 - 4, var2 + 162, var3 + 70, 0xE6101118);
+         var0.fill(var2 - 4, var3 - 4, var2 + 162, var3 + 58, 0xE6101118);
          var0.fill(var2 - 4, var3 - 5, var2 + 162, var3 - 4, 0x40FFFFFF);
          drawVital(var0, var1, var2, var3, TEX_PAIN, I18n.get("gui.perelom.vitals.pain", new Object[]{var5}), var10);
          drawVital(var0, var1, var2 + 82, var3, TEX_SHOCK, I18n.get("gui.perelom.vitals.shock", new Object[]{var6}), var11);
@@ -226,7 +233,7 @@ public class GuiplayerhpOverlayRenderer {
                var0,
                var1,
                var2 + 82,
-               var3 + 33,
+               var3 + 22,
                TEX_HEARING,
                I18n.get("gui.perelom.vitals.hearing", new Object[]{100 - Math.round(var14)}),
                var14 > 50.0F ? -35108 : -6250336
@@ -241,39 +248,14 @@ public class GuiplayerhpOverlayRenderer {
             drawVital(
                var0,
                var1,
-               var2 + 82,
-               var3 + 22,
+               var2,
+               var3 + 44,
                TEX_CONSCIOUSNESS,
                I18n.get("gui.perelom.vitals.consciousness", new Object[]{var17}),
                var17 <= BodyDamageConfig.CONSCIOUSNESS_KNOCKOUT_THRESHOLD ? -35108 : (var17 < 60 ? -171 : -6250336)
             );
          }
-
-         if (BodyDamageConfig.LIMB_HEALTH_ENABLED) {
-            String var18 = I18n.get(
-               "gui.perelom.vitals.arms",
-               new Object[]{limbText(var4, BodyPart.BodyGroup.LEFT_ARM, "L"), limbText(var4, BodyPart.BodyGroup.RIGHT_ARM, "R")}
-            );
-            drawVital(var0, var1, var2, var3 + 44, TEX_HEARING, var18, -6250336);
-            String var19 = I18n.get(
-               "gui.perelom.vitals.legs",
-               new Object[]{limbText(var4, BodyPart.BodyGroup.LEFT_LEG, "L"), limbText(var4, BodyPart.BodyGroup.RIGHT_LEG, "R")}
-            );
-            drawVital(var0, var1, var2, var3 + 55, TEX_TEMP, var19, -6250336);
-         }
       }
-   }
-
-   /** One limb as "L 12/15", coloured by how much of its pool is left. */
-   private static String limbText(Player var0, BodyPart.BodyGroup var1, String var2) {
-      float var3 = BodyDamageAPI.limbHealth(var0, var1);
-      float var4 = BodyDamageAPI.maxLimbHealth(var1);
-      String var5 = var2 + " " + Math.round(var3) + "/" + Math.round(var4);
-      if (var3 <= 0.0F) {
-         return "§c" + var5;
-      }
-
-      return var3 < var4 * 0.4F ? "§e" + var5 : "§7" + var5;
    }
 
    private static void drawVital(GuiGraphics var0, Font var1, int var2, int var3, ResourceLocation var4, String var5, int var6) {

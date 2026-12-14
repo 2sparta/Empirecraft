@@ -188,6 +188,10 @@ public final class LayerInventory {
    }
 
    public void flush() {
+      if (this.expanded && !this.dirty.isEmpty() && !this.player.level().isClientSide) {
+         this.refresh();
+      }
+
       this.store();
    }
 

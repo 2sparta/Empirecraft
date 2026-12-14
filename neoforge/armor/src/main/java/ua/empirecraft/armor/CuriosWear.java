@@ -7,8 +7,11 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
+import java.util.Optional;
 
 public final class CuriosWear {
    private CuriosWear() {
@@ -35,10 +38,24 @@ public final class CuriosWear {
 
       for (String var7 : CuriosLayout.TYPES) {
          if (var2.contains(var7)) {
+            SlotContext var10 = new SlotContext(var7, var0, 0, true, true);
+            Optional<ICurio> var11 = CuriosApi.getCuriosHelper().getCurio(var1);
+            if (var11.isPresent() && !var11.get().canEquipFromUse(var10)) {
+               continue;
+            }
+
             ICurioStacksHandler var8 = (ICurioStacksHandler)var3.getStacksHandler(var7).orElse(null);
             if (var8 != null) {
                for (int var9 = 0; var9 < var8.getSlots(); var9++) {
                   if (var8.getStacks().getStackInSlot(var9).isEmpty()) {
+                     CuriosApi.getCuriosHelper().setEquippedCurio(var0, var7, var9, var1.copyWithCount(1));
+                     var1.shrink(1);
+                     return true;
+                  }
+               }
+
+               for (int var9 = 0; var9 < var8.getSlots(); var9++) {
+                  if (ItemStack.isSameItemSameComponents(var8.getStacks().getStackInSlot(var9), var1.copyWithCount(1))) {
                      CuriosApi.getCuriosHelper().setEquippedCurio(var0, var7, var9, var1.copyWithCount(1));
                      var1.shrink(1);
                      return true;

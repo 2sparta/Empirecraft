@@ -76,6 +76,7 @@ public final class InventoryClicks {
                      var16.set(ItemStack.EMPTY);
                   }
 
+                  ((LayerInventoryAccess)var0).empirecraft$layers().refresh();
                   var0.broadcastChanges();
                   return true;
                } else {
@@ -167,6 +168,7 @@ public final class InventoryClicks {
 
                   var15.set(LayerData.wrap(var13));
                   var27.shrink(1);
+                  ((LayerInventoryAccess)var0).empirecraft$layers().refresh();
                   if (!var12.isEmpty()) {
                      if (var3 == ClickType.SWAP) {
                         var4.getInventory().setItem(var2, var12);
@@ -192,6 +194,7 @@ public final class InventoryClicks {
                   ItemStack var11 = (ItemStack)var10.remove(var10.size() - 1);
                   ItemStack var30 = LayerData.wrap(var10);
                   var15.set(var30);
+                  ((LayerInventoryAccess)var0).empirecraft$layers().refresh();
                   if (!ItemStack.matches(var15.getItem(), var30)) {
                      return true;
                   }
