@@ -2409,7 +2409,7 @@
   "note": "сборки под 1.21.1 нет"
  },
  {
-  "jar": "empirecraft-armor-1.3.0.jar",
+  "jar": "empirecraft-armor-1.3.1.jar",
   "key": "empirecraft_armor",
   "kind": "own",
   "modrinth": null,
@@ -2469,7 +2469,7 @@
   "resolution": "OWN_PORT"
  },
  {
-  "jar": "empirecraft-perelom-1.21.1-1.1.1.jar",
+  "jar": "empirecraft-perelom-1.21.1-1.4.0.jar",
   "key": "perelom",
   "modrinth": null,
   "curseforge": null,

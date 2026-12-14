@@ -24,6 +24,8 @@
   "gui.perelom.vitals.consciousness": "Свідомість %s%%",
   "gui.perelom.vitals.hearing": "Слух %s%%",
   "gui.perelom.vitals.temperature": "Темп. %s°C",
+  "gui.perelom.vitals.arms": "Руки %s  %s",
+  "gui.perelom.vitals.legs": "Ноги %s  %s",
   "item.perelom.alcohol": "Спирт",
   "item.perelom.alcohol.used": "Рана оброблена спиртом",
   "item.perelom.alcohol.none": "Нема чого обробляти",

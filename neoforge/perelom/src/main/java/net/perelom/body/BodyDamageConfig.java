@@ -97,4 +97,14 @@ public class BodyDamageConfig {
    public static int KNOCKOUT_GUARD_MILLIS = 25000;
    public static float ADRENALINE_STAMINA_MULTIPLIER = 3.0F;
    public static float VIGNETTE_STRENGTH = 0.45F;
+   public static float LIMB_HEALTH_HEAD = 20.0F;
+   public static float LIMB_HEALTH_BODY = 50.0F;
+   public static float LIMB_HEALTH_ARM = 15.0F;
+   public static float LIMB_HEALTH_LEG = 20.0F;
+   public static float LIMB_DAMAGE_FACTOR = 1.0F;
+   public static float LIMB_REGEN_PER_SECOND = 0.05F;
+   public static float LIMB_REGEN_DELAY_SECONDS = 20.0F;
+   public static float LIMB_INFECTION_PER_MINUTE = 0.8F;
+   public static float LIMB_LEG_CRIPPLE_SLOWDOWN = 0.3F;
+   public static boolean LIMB_HEALTH_ENABLED = true;
 }

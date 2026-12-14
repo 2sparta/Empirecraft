@@ -23,6 +23,7 @@ public class BodyDamageEventHandler {
                   DamageAnalyzer.DamageCategory var6 = DamageAnalyzer.categorize(var3);
                   BodyPart var7 = BodyPartSelector.selectTargetPart(var2, var6, var5);
                   if (var7 != null) {
+                     BodyDamageAPI.damageLimb(var2, var7.getGroup(), var4);
                      BodyPartData var8 = BodyDamageAPI.getPartData(var2, var7);
                      InjuryType var9 = var8 != null ? var8.getInjuryType() : InjuryType.NONE;
                      int var10 = var8 != null ? (int)var8.getSeverity() : 0;

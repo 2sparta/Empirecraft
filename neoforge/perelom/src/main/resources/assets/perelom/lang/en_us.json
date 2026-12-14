@@ -24,6 +24,8 @@
   "gui.perelom.vitals.consciousness": "Consciousness %s%%",
   "gui.perelom.vitals.hearing": "Hearing %s%%",
   "gui.perelom.vitals.temperature": "Temp. %s°C",
+  "gui.perelom.vitals.arms": "Arms %s  %s",
+  "gui.perelom.vitals.legs": "Legs %s  %s",
   "item.perelom.alcohol": "Alcohol",
   "item.perelom.alcohol.used": "Wound disinfected with alcohol",
   "item.perelom.alcohol.none": "Nothing to disinfect",

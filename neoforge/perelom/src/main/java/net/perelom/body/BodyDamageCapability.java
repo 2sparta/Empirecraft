@@ -23,6 +23,9 @@ public class BodyDamageCapability implements INBTSerializable<CompoundTag> {
    private boolean knockedOut = false;
    private long lastInjuryMillis = 0L;
    private long wokeAtMillis = 0L;
+   private final Map<BodyPart.BodyGroup, Float> limbHealth = new EnumMap<>(BodyPart.BodyGroup.class);
+   private final Map<BodyPart.BodyGroup, Float> limbInfection = new EnumMap<>(BodyPart.BodyGroup.class);
+   private long lastLimbHitMillis = 0L;
 
    public float getBlood() {
       return this.blood;
@@ -163,12 +166,77 @@ public class BodyDamageCapability implements INBTSerializable<CompoundTag> {
       this.knockedOut = false;
       this.lastInjuryMillis = 0L;
       this.wokeAtMillis = 0L;
+      this.lastLimbHitMillis = 0L;
+
+      for (BodyPart.BodyGroup var7 : BodyPart.BodyGroup.values()) {
+         this.limbHealth.put(var7, BodyDamageCapability.maxLimbHealth(var7));
+         this.limbInfection.put(var7, 0.0F);
+      }
    }
 
    public BodyDamageCapability() {
       for (BodyPart var4 : BodyPart.values()) {
          this.parts.put(var4, new BodyPartData(var4));
       }
+
+      for (BodyPart.BodyGroup var5 : BodyPart.BodyGroup.values()) {
+         this.limbHealth.put(var5, BodyDamageCapability.maxLimbHealth(var5));
+         this.limbInfection.put(var5, 0.0F);
+      }
+   }
+
+   public static float maxLimbHealth(BodyPart.BodyGroup var0) {
+      return switch (var0) {
+         case HEAD -> BodyDamageConfig.LIMB_HEALTH_HEAD;
+         case BODY -> BodyDamageConfig.LIMB_HEALTH_BODY;
+         case LEFT_ARM, RIGHT_ARM -> BodyDamageConfig.LIMB_HEALTH_ARM;
+         case LEFT_LEG, RIGHT_LEG -> BodyDamageConfig.LIMB_HEALTH_LEG;
+      };
+   }
+
+   public float getLimbHealth(BodyPart.BodyGroup var1) {
+      Float var2 = this.limbHealth.get(var1);
+      return var2 != null ? var2 : BodyDamageCapability.maxLimbHealth(var1);
+   }
+
+   public void setLimbHealth(BodyPart.BodyGroup var1, float var2) {
+      this.limbHealth.put(var1, Math.max(0.0F, Math.min(BodyDamageCapability.maxLimbHealth(var1), var2)));
+   }
+
+   public void damageLimb(BodyPart.BodyGroup var1, float var2) {
+      if (var2 > 0.0F) {
+         this.setLimbHealth(var1, this.getLimbHealth(var1) - var2);
+         this.lastLimbHitMillis = System.currentTimeMillis();
+      }
+   }
+
+   public boolean isLimbCrippled(BodyPart.BodyGroup var1) {
+      return BodyDamageConfig.LIMB_HEALTH_ENABLED && this.getLimbHealth(var1) <= 0.0F;
+   }
+
+   public int countCrippledLimbs() {
+      int var1 = 0;
+
+      for (BodyPart.BodyGroup var5 : BodyPart.BodyGroup.values()) {
+         if (this.isLimbCrippled(var5)) {
+            var1++;
+         }
+      }
+
+      return var1;
+   }
+
+   public float getLimbInfection(BodyPart.BodyGroup var1) {
+      Float var2 = this.limbInfection.get(var1);
+      return var2 != null ? var2 : 0.0F;
+   }
+
+   public void setLimbInfection(BodyPart.BodyGroup var1, float var2) {
+      this.limbInfection.put(var1, Math.max(0.0F, Math.min(100.0F, var2)));
+   }
+
+   public long getLastLimbHitMillis() {
+      return this.lastLimbHitMillis;
    }
 
    public BodyPartData getPartData(BodyPart var1) {
@@ -251,6 +319,12 @@ public class BodyDamageCapability implements INBTSerializable<CompoundTag> {
          this.hearingLoss = var1.hearingLoss;
          this.bodyTemp = var1.bodyTemp;
          this.knockedOut = var1.knockedOut;
+         this.lastLimbHitMillis = var1.lastLimbHitMillis;
+
+         for (BodyPart.BodyGroup var8 : BodyPart.BodyGroup.values()) {
+            this.limbHealth.put(var8, var1.getLimbHealth(var8));
+            this.limbInfection.put(var8, var1.getLimbInfection(var8));
+         }
       }
    }
 
@@ -286,6 +360,15 @@ public class BodyDamageCapability implements INBTSerializable<CompoundTag> {
       var1.putFloat("hearingLoss", this.hearingLoss);
       var1.putFloat("bodyTemp", this.bodyTemp);
       var1.putBoolean("knockedOut", this.knockedOut);
+      CompoundTag var7 = new CompoundTag();
+
+      for (BodyPart.BodyGroup var6 : BodyPart.BodyGroup.values()) {
+         var7.putFloat(var6.name().toLowerCase(), this.getLimbHealth(var6));
+         var7.putFloat(var6.name().toLowerCase() + "Infection", this.getLimbInfection(var6));
+      }
+
+      var1.put("limbs", var7);
+      var1.putLong("lastLimbHit", this.lastLimbHitMillis);
       return var1;
    }
 
@@ -333,6 +416,25 @@ public class BodyDamageCapability implements INBTSerializable<CompoundTag> {
 
       if (var1.contains("bodyTemp")) {
          this.bodyTemp = var1.getFloat("bodyTemp");
+      }
+
+      if (var1.contains("limbs")) {
+         CompoundTag var8 = var1.getCompound("limbs");
+
+         for (BodyPart.BodyGroup var9 : BodyPart.BodyGroup.values()) {
+            String var10 = var9.name().toLowerCase();
+            if (var8.contains(var10)) {
+               this.setLimbHealth(var9, var8.getFloat(var10));
+            }
+
+            if (var8.contains(var10 + "Infection")) {
+               this.setLimbInfection(var9, var8.getFloat(var10 + "Infection"));
+            }
+         }
+      }
+
+      if (var1.contains("lastLimbHit")) {
+         this.lastLimbHitMillis = var1.getLong("lastLimbHit");
       }
    }
 

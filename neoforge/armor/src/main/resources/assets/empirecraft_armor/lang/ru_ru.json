@@ -1,0 +1,17 @@
+{
+  "empirecraft.armor.title": "Слои брони",
+  "empirecraft.armor.button": "Одежда и броня",
+  "empirecraft.armor.conflict": "Снимите одежду с этой части тела, чтобы надеть туда броню.",
+  "empirecraft.armor.layers": "Надетые слои:",
+  "empirecraft.armor.order": "Сначала снимите внешнюю броню. Порядок: подкладка → кольчуга → панцирь.",
+  "empirecraft.armor.rank.0": "Подкладка",
+  "empirecraft.armor.rank.1": "Кольчуга",
+  "empirecraft.armor.rank.2": "Панцирь",
+  "empirecraft.armor.body.0": "Шлем",
+  "empirecraft.armor.body.1": "Нагрудник",
+  "empirecraft.armor.body.2": "Поножи",
+  "empirecraft.armor.body.3": "Ботинки",
+  "empirecraft.armor.curios": "Кольца, амулеты и одежда",
+  "curios.identifier.mittens": "Митенки",
+  "empirecraft.armor.limbhealth": "Травмы"
+}

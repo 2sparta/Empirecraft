@@ -68,10 +68,12 @@ public class BodyDamageEvents {
                if (BodyDamageAPI.isMonsterRole(var2)) {
                   LegInjuryMovementManager.releaseRestrictions(var2);
                   ArmInjuryAttackSpeedManager.release(var2);
+                  LimbHealthManager.onLogout(var2);
                   FracturePainManager.clear(var2);
                } else {
                   TreatmentManager.tick(var2);
                   BodyDamageHealthLimiter.tick(var2);
+                  LimbHealthManager.tick(var2);
                   LegInjuryMovementManager.tick(var2);
                   ArmInjuryAttackSpeedManager.tick(var2);
                   FracturePainManager.tick(var2);
@@ -104,6 +106,7 @@ public class BodyDamageEvents {
          BodyDamageHealthLimiter.onPlayerLogout(var2);
          LegInjuryMovementManager.releaseRestrictions(var2);
          ArmInjuryAttackSpeedManager.release(var2);
+         LimbHealthManager.onLogout(var2);
          FracturePainManager.clear(var2);
       }
    }

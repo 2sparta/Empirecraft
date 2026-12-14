@@ -40,6 +40,46 @@ public class BodyDamageAPI {
       return var1 != null ? var1.getShock() : 0.0F;
    }
 
+   public static float limbHealth(Player var0, BodyPart.BodyGroup var1) {
+      BodyDamageCapability var2 = getCapability(var0);
+      return var2 != null ? var2.getLimbHealth(var1) : BodyDamageCapability.maxLimbHealth(var1);
+   }
+
+   public static float maxLimbHealth(BodyPart.BodyGroup var0) {
+      return BodyDamageCapability.maxLimbHealth(var0);
+   }
+
+   public static void damageLimb(Player var0, BodyPart.BodyGroup var1, float var2) {
+      BodyDamageCapability var3 = getCapability(var0);
+      if (var3 != null && BodyDamageConfig.LIMB_HEALTH_ENABLED) {
+         var3.damageLimb(var1, var2 * BodyDamageConfig.LIMB_DAMAGE_FACTOR);
+      }
+   }
+
+   public static void healLimb(Player var0, BodyPart.BodyGroup var1, float var2) {
+      BodyDamageCapability var3 = getCapability(var0);
+      if (var3 != null) {
+         var3.setLimbHealth(var1, var3.getLimbHealth(var1) + var2);
+      }
+   }
+
+   public static boolean isLimbCrippled(Player var0, BodyPart.BodyGroup var1) {
+      BodyDamageCapability var2 = getCapability(var0);
+      return var2 != null && var2.isLimbCrippled(var1);
+   }
+
+   public static float limbInfection(Player var0, BodyPart.BodyGroup var1) {
+      BodyDamageCapability var2 = getCapability(var0);
+      return var2 != null ? var2.getLimbInfection(var1) : 0.0F;
+   }
+
+   public static void setLimbInfection(Player var0, BodyPart.BodyGroup var1, float var2) {
+      BodyDamageCapability var3 = getCapability(var0);
+      if (var3 != null) {
+         var3.setLimbInfection(var1, var2);
+      }
+   }
+
    public static float adrenaline(Player var0) {
       BodyDamageCapability var1 = getCapability(var0);
       return var1 != null ? var1.getAdrenaline() : 0.0F;

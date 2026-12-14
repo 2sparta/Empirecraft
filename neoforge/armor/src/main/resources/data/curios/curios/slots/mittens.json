@@ -1,0 +1,8 @@
+{
+  "order": 135,
+  "icon": "empirecraft_armor:slot/empty_mittens_slot",
+  "validators": [
+    "curios:tag"
+  ],
+  "size": 1
+}
