@@ -50,7 +50,7 @@ public class LimbHealthManager {
          var5 |= growInfection(var0, var1, var9);
       }
 
-      if (var5) {
+      if (var5 && var0.tickCount % 20 == 0) {
          BodyDamageSyncPacket.syncIfServer(var0);
       }
 
@@ -123,7 +123,10 @@ public class LimbHealthManager {
       updateSpeedModifier(var0, var2);
       boolean var3 = var1.isLimbCrippled(BodyPart.BodyGroup.LEFT_ARM) || var1.isLimbCrippled(BodyPart.BodyGroup.RIGHT_ARM);
       if (var3) {
-         var0.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 60, 0, false, false, false));
+         MobEffectInstance var4 = var0.getEffect(MobEffects.DIG_SLOWDOWN);
+         if (var4 == null || var4.getDuration() < 40) {
+            var0.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 80, 0, false, false, false));
+         }
       }
 
       if (var1.isLimbCrippled(BodyPart.BodyGroup.HEAD) && var1.getConsciousness() > 55.0F) {
