@@ -1,0 +1,17 @@
+{
+  "command.perelom.set": "§a[BodyDamage] %s -\u003e %s",
+  "key.perelom.openplayerhp": "Fenêtre de santé",
+  "gui.perelom.treatment.bandage": "§7- plaies, morsures, coupures",
+  "command.perelom.all_healthy": "§aTout est en bonne santé",
+  "item.perelom.bandage": "Pansement",
+  "command.perelom.unknown_part": "Partie du corps inconnue : %s",
+  "command.perelom.cleared_all": "§a[BodyDamage] Toutes les parties réinitialisées",
+  "gui.perelom.treatment.cloth": "§7- fractures (attelle)",
+  "item.perelom.plaster": "Pansement adhésif",
+  "command.perelom.cleared_part": "§a[BodyDamage] %s réinitialisé",
+  "gui.perelom.healing": "Guérison : %s%%",
+  "command.perelom.list_header": "§6\u003d\u003d\u003d Dégâts corporels \u003d\u003d\u003d",
+  "item.perelom.cloth": "Attelle",
+  "gui.perelom.treatment.plaster": "§7- éraflures",
+  "command.perelom.list_entry": "§e%s: §c%s"
+}

@@ -21,6 +21,8 @@ public final class StaminaConfig {
     public static final ModConfigSpec.DoubleValue BURNING_REGEN;
     public static final ModConfigSpec.DoubleValue COLD_REGEN;
     public static final ModConfigSpec.DoubleValue HUNGER_REGEN;
+    public static final ModConfigSpec.DoubleValue ADRENALINE_REGEN;
+    public static final ModConfigSpec.DoubleValue ADRENALINE_SAVING;
     public static final ModConfigSpec.DoubleValue FATIGUE_SPRINT;
     public static final ModConfigSpec.DoubleValue FATIGUE_HIT;
     public static final ModConfigSpec.DoubleValue FATIGUE_HEAT;
@@ -94,6 +96,8 @@ public final class StaminaConfig {
         BURNING_REGEN = b.defineInRange("burning_regen", 0.5, 0.05, 1.0);
         COLD_REGEN = b.defineInRange("cold_regen", 0.85, 0.05, 1.0);
         HUNGER_REGEN = b.comment("Recovery multiplier when hunger or thirst is below 30 percent").defineInRange("hunger_regen", 0.6, 0.05, 1.0);
+        ADRENALINE_REGEN = b.comment("Recovery multiplier at full adrenaline from the pain system").defineInRange("adrenaline_regen", 4.0, 1.0, 10.0);
+        ADRENALINE_SAVING = b.comment("Share of the movement cost full adrenaline pays for").defineInRange("adrenaline_saving", 0.6, 0.0, 0.9);
         b.pop();
 
         b.comment("Long-term fatigue").push("fatigue");

@@ -1,0 +1,17 @@
+{
+  "command.perelom.set": "§a[BodyDamage] %s -\u003e %s",
+  "key.perelom.openplayerhp": "Finestra salute",
+  "gui.perelom.treatment.bandage": "§7- ferite, morsi, tagli",
+  "command.perelom.all_healthy": "§aTutto in ordine",
+  "item.perelom.bandage": "Benda",
+  "command.perelom.unknown_part": "Parte del corpo sconosciuta: %s",
+  "command.perelom.cleared_all": "§a[BodyDamage] Tutte le parti cancellate",
+  "gui.perelom.treatment.cloth": "§7- fratture (gesso)",
+  "item.perelom.plaster": "Cerotto",
+  "command.perelom.cleared_part": "§a[BodyDamage] %s cancellata",
+  "gui.perelom.healing": "Guarigione: %s%%",
+  "command.perelom.list_header": "§6\u003d\u003d\u003d Danni al corpo \u003d\u003d\u003d",
+  "item.perelom.cloth": "Gesso",
+  "gui.perelom.treatment.plaster": "§7- graffi",
+  "command.perelom.list_entry": "§e%s: §c%s"
+}

@@ -107,10 +107,11 @@ public final class StaminaEngine {
         }
 
         if (cost > 0) {
-            StaminaData.spend(player, cost);
-        } else if (!StaminaData.inCombat(player)) {
+            StaminaData.spend(player, cost * Perelom.saving(player));
+        } else if (!StaminaData.inCombat(player) || Perelom.adrenaline(player) >= 50.0) {
             double regen = moving ? StaminaConfig.REGEN_WALK.get() : (sneaking ? StaminaConfig.REGEN_SNEAK.get() : StaminaConfig.REGEN_IDLE.get());
             regen *= recoveryMultiplier(player);
+            regen *= Perelom.boost(player);
             StaminaData.stamina(player, StaminaData.stamina(player) + regen / 20.0);
         }
 

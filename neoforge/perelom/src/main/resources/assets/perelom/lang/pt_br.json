@@ -1,0 +1,17 @@
+{
+  "command.perelom.set": "§a[BodyDamage] %s -\u003e %s",
+  "key.perelom.openplayerhp": "Janela de saúde",
+  "gui.perelom.treatment.bandage": "§7- ferimentos, mordidas, cortes",
+  "command.perelom.all_healthy": "§aTudo em ordem",
+  "item.perelom.bandage": "Bandagem",
+  "command.perelom.unknown_part": "Parte do corpo desconhecida: %s",
+  "command.perelom.cleared_all": "§a[BodyDamage] Todas as partes limpas",
+  "gui.perelom.treatment.cloth": "§7- fraturas (tala)",
+  "item.perelom.plaster": "Curativo",
+  "command.perelom.cleared_part": "§a[BodyDamage] %s limpo",
+  "gui.perelom.healing": "Cura: %s%%",
+  "command.perelom.list_header": "§6\u003d\u003d\u003d Dano corporal \u003d\u003d\u003d",
+  "item.perelom.cloth": "Tala",
+  "gui.perelom.treatment.plaster": "§7- arranhões",
+  "command.perelom.list_entry": "§e%s: §c%s"
+}

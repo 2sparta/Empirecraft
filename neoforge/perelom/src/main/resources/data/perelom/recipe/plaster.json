@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pp",
+    "pp"
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "perelom:plaster"
+  }
+}

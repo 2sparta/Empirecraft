@@ -1,0 +1,17 @@
+{
+  "command.perelom.set": "§a[BodyDamage] %s -\u003e %s",
+  "key.perelom.openplayerhp": "Gezondheidsvenster",
+  "gui.perelom.treatment.bandage": "§7- wonden, beten, snijwonden",
+  "command.perelom.all_healthy": "§aIedereen gezond",
+  "item.perelom.bandage": "Verband",
+  "command.perelom.unknown_part": "Onbekend lichaamsdeel: %s",
+  "command.perelom.cleared_all": "§a[BodyDamage] Alle lichaamsdelen gewist",
+  "gui.perelom.treatment.cloth": "§7- breuken (spalk)",
+  "item.perelom.plaster": "Pleister",
+  "command.perelom.cleared_part": "§a[BodyDamage] %s gewist",
+  "gui.perelom.healing": "Genezing: %s%%",
+  "command.perelom.list_header": "§6\u003d\u003d\u003d Lichaamsletsel \u003d\u003d\u003d",
+  "item.perelom.cloth": "Spalk",
+  "gui.perelom.treatment.plaster": "§7- schrammen",
+  "command.perelom.list_entry": "§e%s: §c%s"
+}

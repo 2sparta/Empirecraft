@@ -1,0 +1,17 @@
+﻿{
+  "command.perelom121.set": "В§a[BodyDamage] %s -\u003e %s",
+  "key.perelom121.openplayerhp": "РћРєРЅРѕ Р·РґРѕСЂРѕРІСЊСЏ",
+  "gui.perelom121.treatment.bandage": "В§7- СЂР°РЅС‹, СѓРєСѓСЃС‹, РїРѕСЂРµР·С‹",
+  "command.perelom121.all_healthy": "В§aР’СЃРµ Р·РґРѕСЂРѕРІС‹",
+  "item.perelom121.bandage": "Р‘РёРЅС‚",
+  "command.perelom121.unknown_part": "РќРµРёР·РІРµСЃС‚РЅР°СЏ С‡Р°СЃС‚СЊ С‚РµР»Р°: %s",
+  "command.perelom121.cleared_all": "В§a[BodyDamage] Р’СЃРµ С‡Р°СЃС‚Рё РѕС‡РёС‰РµРЅС‹",
+  "gui.perelom121.treatment.cloth": "В§7- РїРµСЂРµР»РѕРјС‹ (С€РёРЅР°)",
+  "item.perelom121.plaster": "РџР»Р°СЃС‚С‹СЂСЊ",
+  "command.perelom121.cleared_part": "В§a[BodyDamage] %s РѕС‡РёС‰РµРЅР°",
+  "gui.perelom121.healing": "Р›РµС‡РµРЅРёРµ: %s%%",
+  "command.perelom121.list_header": "В§6\u003d\u003d\u003d РџРѕРІСЂРµР¶РґРµРЅРёСЏ С‚РµР»Р° \u003d\u003d\u003d",
+  "item.perelom121.cloth": "РЁРёРЅР°",
+  "gui.perelom121.treatment.plaster": "В§7- С†Р°СЂР°РїРёРЅС‹",
+  "command.perelom121.list_entry": "В§e%s: В§c%s"
+}

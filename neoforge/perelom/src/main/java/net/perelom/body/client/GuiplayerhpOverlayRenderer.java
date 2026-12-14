@@ -1,0 +1,338 @@
+package net.perelom.body.client;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.math.Axis;
+import java.util.Locale;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.EventBusSubscriber.Bus;
+import net.neoforged.neoforge.client.event.ContainerScreenEvent.Render.Foreground;
+import net.perelom.body.BodyDamageAPI;
+import net.perelom.body.BodyDamageConfig;
+import net.perelom.body.BodyPart;
+import net.perelom.body.BodyPartData;
+import net.perelom.body.InjuryType;
+import net.perelom.body.PainManager;
+import net.perelom.body.TreatmentManager;
+import net.perelom.client.gui.GuiplayerhpScreen;
+import net.perelom.world.inventory.GuiplayerhpMenu;
+
+@EventBusSubscriber(bus = Bus.GAME, value = Dist.CLIENT)
+public class GuiplayerhpOverlayRenderer {
+   private static final int SLOT_SIZE = 16;
+   private static final ResourceLocation TEX_HEAD_ORANGE = ResourceLocation.parse("perelom:textures/screens/head_orange.png");
+   private static final ResourceLocation TEX_HEAD_RED = ResourceLocation.parse("perelom:textures/screens/head_red.png");
+   private static final ResourceLocation TEX_TORSO_ORANGE = ResourceLocation.parse("perelom:textures/screens/torso_orange.png");
+   private static final ResourceLocation TEX_TORSO_RED = ResourceLocation.parse("perelom:textures/screens/torso_red.png");
+   private static final ResourceLocation TEX_LEFT_ARM_ORANGE = ResourceLocation.parse("perelom:textures/screens/left_arm_orange.png");
+   private static final ResourceLocation TEX_LEFT_ARM_RED = ResourceLocation.parse("perelom:textures/screens/left_arm_red.png");
+   private static final ResourceLocation TEX_RIGHT_ARM_ORANGE = ResourceLocation.parse("perelom:textures/screens/right_arm_orange.png");
+   private static final ResourceLocation TEX_RIGHT_ARM_RED = ResourceLocation.parse("perelom:textures/screens/right_arm_red.png");
+   private static final ResourceLocation TEX_LEFT_LEG_ORANGE = ResourceLocation.parse("perelom:textures/screens/left_leg_orange.png");
+   private static final ResourceLocation TEX_LEFT_LEG_RED = ResourceLocation.parse("perelom:textures/screens/left_leg_red.png");
+   private static final ResourceLocation TEX_RIGHT_LEG_ORANGE = ResourceLocation.parse("perelom:textures/screens/right_leg_orange.png");
+   private static final ResourceLocation TEX_RIGHT_LEG_RED = ResourceLocation.parse("perelom:textures/screens/right_leg_red.png");
+   private static final ResourceLocation TEX_PAIN = ResourceLocation.parse("perelom:textures/gui/pain.png");
+   private static final ResourceLocation TEX_SHOCK = ResourceLocation.parse("perelom:textures/gui/opiate_meter.png");
+   private static final ResourceLocation TEX_ADRENALINE = ResourceLocation.parse("perelom:textures/gui/opiate_meter.png");
+   private static final ResourceLocation TEX_BLOOD = ResourceLocation.parse("perelom:textures/gui/blood_drop.png");
+   private static final ResourceLocation TEX_INFECTION = ResourceLocation.parse("perelom:textures/gui/inf.png");
+   private static final ResourceLocation TEX_CONSCIOUSNESS = ResourceLocation.parse("perelom:textures/gui/consciousness.png");
+   private static final ResourceLocation TEX_HEARING = ResourceLocation.parse("perelom:textures/gui/hearing.png");
+   private static final ResourceLocation TEX_TEMP = ResourceLocation.parse("perelom:textures/gui/temperature.png");
+
+   @SubscribeEvent
+   public static void onRenderForeground(Foreground var0) {
+      if (var0.getContainerScreen() instanceof GuiplayerhpScreen var2) {
+         LocalPlayer var3 = Minecraft.getInstance().player;
+         if (var3 != null) {
+            GuiGraphics var4 = var0.getGuiGraphics();
+            int var5 = var0.getMouseX() - var2.getGuiLeft();
+            int var6 = var0.getMouseY() - var2.getGuiTop();
+            boolean var7 = false;
+            BodyPart var8 = null;
+            BodyPartData var9 = null;
+
+            for (int var10 = 0; var10 < 22; var10++) {
+               BodyPart var15 = BodyPart.fromSlotIndex(var10);
+               InjuryType var12;
+               ResourceLocation var13;
+               BodyPartData var14;
+               if (var15 != null
+                  && (var14 = BodyDamageAPI.getPartData(var3, var15)) != null
+                  && var14.hasInjury()
+                  && (var13 = (var12 = var14.getInjuryType()).getTextureLocation()) != null
+                  && var10 < ((GuiplayerhpMenu)var2.getMenu()).slots.size()) {
+                  Slot var16 = (Slot)((GuiplayerhpMenu)var2.getMenu()).slots.get(var10);
+                  int var17 = var16.x;
+                  int var18 = var16.y;
+                  RenderSystem.enableBlend();
+                  RenderSystem.defaultBlendFunc();
+                  RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                  float var19 = 0.0F;
+                  if (var12 == InjuryType.SCRATCH || var12 == InjuryType.BITE || var12 == InjuryType.OPEN_WOUND) {
+                     var19 = Mth.clamp(var14.getInjuryRotation(), -180.0F, 180.0F);
+                  }
+
+                  if (var19 != 0.0F) {
+                     var4.pose().pushPose();
+                     var4.pose().translate(var17 + 8.0F, var18 + 8.0F, 0.0F);
+                     var4.pose().mulPose(Axis.ZP.rotationDegrees(var19));
+                     var4.pose().translate(-(var17 + 8.0F), -(var18 + 8.0F), 0.0F);
+                  }
+
+                  if (var12 == InjuryType.FRACTURE) {
+                     var4.blit(var13, var17, var18, 0.0F, 0.0F, 16, 16, 16, 16);
+                  } else {
+                     var4.blit(var13, var17 + 2, var18 + 2, 0.0F, 0.0F, 11, 11, 11, 11);
+                  }
+
+                  if (var19 != 0.0F) {
+                     var4.pose().popPose();
+                  }
+
+                  RenderSystem.disableBlend();
+                  if (var12 == InjuryType.OPEN_WOUND || var14.isBleeding()) {
+                     drawBloodDrops(var4, var17, var18, var14.isBleeding(), var12 == InjuryType.OPEN_WOUND);
+                  }
+
+                  if (var14.isTreated()) {
+                     float var20 = Mth.clamp(var14.getHealingProgress(), 0.0F, 1.0F);
+                     drawTreatmentIndicator(var4, var17, var18, var20);
+                  }
+
+                  boolean var21 = var5 >= var17 && var5 < var17 + 16 && var6 >= var18 && var6 < var18 + 16;
+                  if (var21) {
+                     var7 = true;
+                     var8 = var15;
+                     var9 = var14;
+                  }
+               }
+            }
+
+            if (var7 && var9 != null && var8 != null) {
+               drawInjuryTooltip(var4, var5, var6, var8, var9);
+            }
+         }
+      }
+   }
+
+   private static void drawBloodDrops(GuiGraphics var0, int var1, int var2, boolean var3, boolean var4) {
+      int var5 = var4 ? -7667712 : -5103070;
+      int var6 = -53200;
+      var0.fill(var1 + 11, var2 + 3, var1 + 13, var2 + 6, var5);
+      var0.fill(var1 + 3, var2 + 9, var1 + 5, var2 + 12, var5);
+      int var7 = var3 ? (int)(System.currentTimeMillis() / 160L % 4L) : 0;
+      var0.fill(var1 + 7, var2 + 6 + var7, var1 + 9, var2 + 9 + var7, var6);
+      if (var4) {
+         var0.fill(var1 + 2, var2 + 13, var1 + 14, var2 + 14, -9764864);
+      }
+   }
+
+   public static void drawTreatmentGuide(GuiGraphics var0, Font var1, int var2, int var3) {
+      LocalPlayer var4 = Minecraft.getInstance().player;
+      if (var1 != null && var4 != null) {
+         var0.fill(var2 - 2, var3 - 3, var2 + 161, var3 + 40, -1341124592);
+         int var5 = PainManager.pain(var4);
+         int var6 = Math.round(BodyDamageAPI.shock(var4));
+         int var7 = Math.round(BodyDamageAPI.adrenaline(var4));
+         float var8 = BodyDamageAPI.bloodLiters(var4);
+         float var9 = bleedingLitersPerMinute(var4);
+         int var10 = var5 >= 66 ? -35108 : (var5 >= 33 ? -171 : -11141291);
+         int var11 = var6 >= 50 ? -35108 : (var6 > 0 ? -171 : -6250336);
+         var0.fill(var2 - 4, var3 - 4, var2 + 162, var3 + 44, 0xE6101118);
+         var0.fill(var2 - 4, var3 - 5, var2 + 162, var3 - 4, 0x40FFFFFF);
+         drawVital(var0, var1, var2, var3, TEX_PAIN, I18n.get("gui.perelom.vitals.pain", new Object[]{var5}), var10);
+         drawVital(var0, var1, var2 + 82, var3, TEX_SHOCK, I18n.get("gui.perelom.vitals.shock", new Object[]{var6}), var11);
+         drawVital(var0, var1, var2, var3 + 11, TEX_ADRENALINE, I18n.get("gui.perelom.vitals.adrenaline", new Object[]{var7}), -6250336);
+         String var12 = I18n.get("gui.perelom.vitals.blood", new Object[]{String.format(Locale.ROOT, "%.2f", var8)});
+         if (var9 > 0.0F) {
+            var12 = var12 + " §c-" + String.format(Locale.ROOT, "%.2f", var9);
+         }
+
+         drawVital(var0, var1, var2 + 82, var3 + 11, TEX_BLOOD, var12, var8 < 2.5F ? -35108 : -6250336);
+         int var13 = PainManager.infectionPercent(var4);
+         if (var13 > 0) {
+            drawVital(var0, var1, var2, var3 + 22, TEX_INFECTION, I18n.get("gui.perelom.vitals.infection", new Object[]{var13}), -11141291);
+         }
+
+         float var14 = BodyDamageAPI.hearingLoss(var4);
+         if (var14 > 0.5F) {
+            drawVital(
+               var0,
+               var1,
+               var2 + 82,
+               var3 + 33,
+               TEX_HEARING,
+               I18n.get("gui.perelom.vitals.hearing", new Object[]{100 - Math.round(var14)}),
+               var14 > 50.0F ? -35108 : -6250336
+            );
+         }
+
+         float var15 = BodyDamageAPI.bodyTemp(var4);
+         int var16 = var15 >= 38.5F ? -35108 : (var15 <= 35.0F ? -11141291 : -6250336);
+         drawVital(var0, var1, var2, var3 + 33, TEX_TEMP, I18n.get("gui.perelom.vitals.temperature", new Object[]{String.format("%.1f", var15)}), var16);
+         int var17 = Math.round(BodyDamageAPI.consciousness(var4));
+         if (var17 < 100) {
+            drawVital(
+               var0,
+               var1,
+               var2 + 82,
+               var3 + 22,
+               TEX_CONSCIOUSNESS,
+               I18n.get("gui.perelom.vitals.consciousness", new Object[]{var17}),
+               var17 <= BodyDamageConfig.CONSCIOUSNESS_KNOCKOUT_THRESHOLD ? -35108 : (var17 < 60 ? -171 : -6250336)
+            );
+         }
+      }
+   }
+
+   private static void drawVital(GuiGraphics var0, Font var1, int var2, int var3, ResourceLocation var4, String var5, int var6) {
+      var0.blit(var4, var2, var3 - 1, 0.0F, 0.0F, 8, 8, 8, 8);
+      var0.drawString(var1, var5, var2 + 10, var3, var6, false);
+   }
+
+   private static float bleedingLitersPerMinute(LocalPlayer var0) {
+      float var1 = 0.0F;
+
+      for (BodyPart var5 : BodyPart.values()) {
+         BodyPartData var6 = BodyDamageAPI.getPartData(var0, var5);
+         if (var6 != null && var6.isBleeding()) {
+            var1 += 1.0F + var6.getSeverity() / 50.0F;
+         }
+      }
+
+      return var1 * BodyDamageConfig.BLOOD_LOSS_PER_BLEEDING_POINT_PER_MINUTE;
+   }
+
+   private static void drawTreatmentIndicator(GuiGraphics var0, int var1, int var2, float var3) {
+      int var4 = var1 + 2;
+      int var5 = var2 + 16 - 3;
+      byte var6 = 12;
+      var0.fill(var4, var5, var4 + var6, var5 + 2, -1442840576);
+      int var7 = Math.round(var6 * Mth.clamp(var3, 0.0F, 1.0F));
+      if (var7 > 0) {
+         var0.fill(var4, var5, var4 + var7, var5 + 2, -11740852);
+      }
+
+      int var8 = var1 + 16 - 6;
+      int var9 = var2 + 1;
+      var0.fill(var8 - 1, var9 - 1, var8 + 6, var9 + 6, -871757302);
+      var0.fill(var8, var9, var8 + 5, var9 + 5, -13654481);
+      var0.fill(var8 + 2, var9, var8 + 3, var9 + 5, -1);
+      var0.fill(var8, var9 + 2, var8 + 5, var9 + 3, -1);
+   }
+
+   private static void drawInjuryTooltip(GuiGraphics var0, int var1, int var2, BodyPart var3, BodyPartData var4) {
+      Font var5 = Minecraft.getInstance().font;
+      if (var5 != null) {
+         InjuryType var6 = var4.getInjuryType();
+         String var7 = I18n.get("gui.perelom.injury." + var6.name().toLowerCase(Locale.ROOT), new Object[0]);
+         Item var8 = TreatmentManager.getRequiredTreatmentItem(var6);
+         String var9 = var8 != null
+            ? I18n.get("gui.perelom.treat.hint", new Object[]{new ItemStack(var8).getHoverName().getString()})
+            : I18n.get("gui.perelom.treat.none", new Object[0]);
+         String var10;
+         if (var4.isTreated()) {
+            var10 = I18n.get("gui.perelom.treat.treated", new Object[]{Math.round(Mth.clamp(var4.getHealingProgress(), 0.0F, 1.0F) * 100.0F)});
+         } else {
+            int var11 = TreatmentManager.getHealTimeTicks(var6) * Math.max(1, BodyDamageConfig.NATURAL_HEAL_MULTIPLIER);
+            var10 = I18n.get("gui.perelom.treat.natural", new Object[]{Math.max(1, var11 / 1200)});
+         }
+
+         String[] var17 = new String[]{var7, "§7" + var9, "§7" + var10};
+         int var12 = 0;
+
+         for (String var16 : var17) {
+            var12 = Math.max(var12, var5.width(var16));
+         }
+
+         int var18 = var1 + 10;
+         int var19 = var2 + 8;
+         if (var18 + var12 + 6 > 256) {
+            var18 = Math.max(0, 256 - var12 - 6);
+         }
+
+         if (var19 + 30 > 166) {
+            var19 = Math.max(0, 134);
+         }
+
+         var0.fill(var18 - 2, var19 - 2, var18 + var12 + 4, var19 + 28, -267380704);
+
+         for (int var20 = 0; var20 < var17.length; var20++) {
+            var0.drawString(var5, var17[var20], var18, var19 + var20 * 9, -1, false);
+         }
+      }
+   }
+
+   public static void drawGroupOverlays(GuiGraphics var0, Player var1, int var2, int var3) {
+      if (var1 != null) {
+         RenderSystem.enableBlend();
+         RenderSystem.defaultBlendFunc();
+         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         drawGroup(var0, var1, BodyPart.BodyGroup.HEAD, TEX_HEAD_ORANGE, TEX_HEAD_RED, 25, 4, 39, 39, var2, var3);
+         drawGroup(var0, var1, BodyPart.BodyGroup.BODY, TEX_TORSO_ORANGE, TEX_TORSO_RED, 24, 44, 41, 58, var2, var3);
+         drawGroup(var0, var1, BodyPart.BodyGroup.LEFT_ARM, TEX_LEFT_ARM_ORANGE, TEX_LEFT_ARM_RED, 4, 44, 21, 58, var2, var3);
+         drawGroup(var0, var1, BodyPart.BodyGroup.RIGHT_ARM, TEX_RIGHT_ARM_ORANGE, TEX_RIGHT_ARM_RED, 64, 44, 21, 58, var2, var3);
+         drawGroup(var0, var1, BodyPart.BodyGroup.LEFT_LEG, TEX_LEFT_LEG_ORANGE, TEX_LEFT_LEG_RED, 24, 103, 21, 58, var2, var3);
+         drawGroup(var0, var1, BodyPart.BodyGroup.RIGHT_LEG, TEX_RIGHT_LEG_ORANGE, TEX_RIGHT_LEG_RED, 44, 103, 21, 58, var2, var3);
+         RenderSystem.disableBlend();
+      }
+   }
+
+   private static void drawGroup(
+      GuiGraphics var0,
+      Player var1,
+      BodyPart.BodyGroup var2,
+      ResourceLocation var3,
+      ResourceLocation var4,
+      int var5,
+      int var6,
+      int var7,
+      int var8,
+      int var9,
+      int var10
+   ) {
+      GuiplayerhpOverlayRenderer.GroupState var11 = getGroupState(var1, var2);
+      if (var11.any) {
+         boolean var12 = var11.maxSeverity >= BodyDamageConfig.OVERLAY_RED_SEVERITY_THRESHOLD || var11.fractures >= BodyDamageConfig.OVERLAY_RED_FRACTURE_COUNT;
+         ResourceLocation var13 = var12 ? var4 : var3;
+         var0.blit(var13, var9 + var5, var10 + var6, 0.0F, 0.0F, var7, var8, var7, var8);
+      }
+   }
+
+   private static GuiplayerhpOverlayRenderer.GroupState getGroupState(Player var0, BodyPart.BodyGroup var1) {
+      GuiplayerhpOverlayRenderer.GroupState var2 = new GuiplayerhpOverlayRenderer.GroupState();
+
+      for (BodyPart var6 : BodyPart.values()) {
+         BodyPartData var7;
+         if (var6.getGroup() == var1 && (var7 = BodyDamageAPI.getPartData(var0, var6)) != null && var7.hasInjury()) {
+            var2.any = true;
+            var2.maxSeverity = Math.max(var2.maxSeverity, var7.getSeverity());
+            if (var7.getInjuryType() == InjuryType.FRACTURE) {
+               var2.fractures++;
+            }
+         }
+      }
+
+      return var2;
+   }
+
+   private static final class GroupState {
+      boolean any;
+      float maxSeverity;
+      int fractures;
+   }
+}

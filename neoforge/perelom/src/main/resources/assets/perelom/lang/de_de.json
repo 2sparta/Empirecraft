@@ -1,0 +1,17 @@
+{
+  "command.perelom.set": "§a[BodyDamage] %s -\u003e %s",
+  "key.perelom.openplayerhp": "Gesundheitsfenster",
+  "gui.perelom.treatment.bandage": "§7- Wunden, Bisse, Schnitte",
+  "command.perelom.all_healthy": "§aAlles gesund",
+  "item.perelom.bandage": "Verband",
+  "command.perelom.unknown_part": "Unbekannter Körperteil: %s",
+  "command.perelom.cleared_all": "§a[BodyDamage] Alle Körperteile geleert",
+  "gui.perelom.treatment.cloth": "§7- Knochenbrüche (Schiene)",
+  "item.perelom.plaster": "Pflaster",
+  "command.perelom.cleared_part": "§a[BodyDamage] %s geleert",
+  "gui.perelom.healing": "Heilung: %s%%",
+  "command.perelom.list_header": "§6\u003d\u003d\u003d Körperverletzungen \u003d\u003d\u003d",
+  "item.perelom.cloth": "Schiene",
+  "gui.perelom.treatment.plaster": "§7- Kratzer",
+  "command.perelom.list_entry": "§e%s: §c%s"
+}

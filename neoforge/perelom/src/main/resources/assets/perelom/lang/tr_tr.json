@@ -1,0 +1,17 @@
+{
+  "command.perelom.set": "§a[BodyDamage] %s -\u003e %s",
+  "key.perelom.openplayerhp": "Sağlık penceresi",
+  "gui.perelom.treatment.bandage": "§7- yaralar, ısırıklar, kesikler",
+  "command.perelom.all_healthy": "§aHerkes sağlıklı",
+  "item.perelom.bandage": "Bandaj",
+  "command.perelom.unknown_part": "Bilinmeyen vücut bölümü: %s",
+  "command.perelom.cleared_all": "§a[BodyDamage] Tüm bölümler temizlendi",
+  "gui.perelom.treatment.cloth": "§7- kırıklar (atel)",
+  "item.perelom.plaster": "Yara bandı",
+  "command.perelom.cleared_part": "§a[BodyDamage] %s temizlendi",
+  "gui.perelom.healing": "İyileşme: %s%%",
+  "command.perelom.list_header": "§6\u003d\u003d\u003d Vücut Hasarları \u003d\u003d\u003d",
+  "item.perelom.cloth": "Atel",
+  "gui.perelom.treatment.plaster": "§7- çizikler",
+  "command.perelom.list_entry": "§e%s: §c%s"
+}

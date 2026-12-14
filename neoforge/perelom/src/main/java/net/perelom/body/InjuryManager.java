@@ -1,0 +1,108 @@
+package net.perelom.body;
+
+import net.minecraft.util.RandomSource;
+
+public class InjuryManager {
+   public static InjuryManager.InjuryResult calculateInjury(InjuryType var0, int var1, DamageAnalyzer.DamageCategory var2, float var3, RandomSource var4) {
+      return calculateInjury(var0, var1, var2, var3, var4, BodyDamageConfig.BITE_CHANCE);
+   }
+
+   public static InjuryManager.InjuryResult calculateInjury(
+      InjuryType var0, int var1, DamageAnalyzer.DamageCategory var2, float var3, RandomSource var4, float var5
+   ) {
+      int var6 = Math.max(5, Math.round(var3 * 6.0F));
+      InjuryType var7 = determineIncomingInjuryType(var2, var3, var4, var5);
+      if (var7 == InjuryType.NONE) {
+         return new InjuryManager.InjuryResult(var0, 0);
+      }
+
+      var7 = tryUpgradeToOpenWound(var7, var3, var4);
+      InjuryType var8 = escalate(var0, var7);
+      return new InjuryManager.InjuryResult(var8, var6);
+   }
+
+   private static InjuryType tryUpgradeToOpenWound(InjuryType var0, float var1, RandomSource var2) {
+      if (var1 < BodyDamageConfig.OPEN_WOUND_MIN_DAMAGE) {
+         return var0;
+      } else if (var0 == InjuryType.BITE && var2.nextFloat() < BodyDamageConfig.OPEN_WOUND_CHANCE_BITE) {
+         return InjuryType.OPEN_WOUND;
+      } else {
+         return var0 == InjuryType.SCRATCH && var2.nextFloat() < BodyDamageConfig.OPEN_WOUND_CHANCE_SCRATCH ? InjuryType.OPEN_WOUND : var0;
+      }
+   }
+
+   private static InjuryType determineIncomingInjuryType(DamageAnalyzer.DamageCategory var0, float var1, RandomSource var2, float var3) {
+      if (var0 == DamageAnalyzer.DamageCategory.FALL) {
+         return determineFallInjuryType(var1, var2);
+      }
+
+      if (var0 != DamageAnalyzer.DamageCategory.FALLING_BLOCK && var0 != DamageAnalyzer.DamageCategory.BLUNT_HEAVY) {
+         if (var0 == DamageAnalyzer.DamageCategory.BITE_OR_CLAW) {
+            return var2.nextFloat() < var3 ? InjuryType.BITE : InjuryType.SCRATCH;
+         } else if (var1 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD && var2.nextFloat() < 0.4F) {
+            return InjuryType.FRACTURE;
+         } else {
+            return var2.nextFloat() < BodyDamageConfig.CHANCE_SCRATCH_LIGHT ? InjuryType.SCRATCH : InjuryType.NONE;
+         }
+      } else {
+         return !(var1 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD) && !(var2.nextFloat() < BodyDamageConfig.CHANCE_FRACTURE_HEAVY)
+            ? InjuryType.SCRATCH
+            : InjuryType.FRACTURE;
+      }
+   }
+
+   private static InjuryType determineFallInjuryType(float var0, RandomSource var1) {
+      if (var0 < BodyDamageConfig.FALL_FRACTURE_START_DAMAGE) {
+         return var1.nextFloat() < BodyDamageConfig.FALL_LIGHT_SCRATCH_CHANCE ? InjuryType.SCRATCH : InjuryType.NONE;
+      } else if (var0 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD) {
+         return var1.nextFloat() < BodyDamageConfig.FALL_MAJOR_FRACTURE_CHANCE ? InjuryType.FRACTURE : InjuryType.SCRATCH;
+      } else {
+         return var1.nextFloat() < BodyDamageConfig.FALL_FRACTURE_CHANCE ? InjuryType.FRACTURE : InjuryType.SCRATCH;
+      }
+   }
+
+   private static int severityRank(InjuryType var0) {
+      if (var0 == null) {
+         return 0;
+      }
+
+      switch (var0) {
+         case SCRATCH:
+            return 1;
+         case BRUISE:
+            return 1;
+         case BURN:
+            return 3;
+         case DISLOCATION:
+            return 4;
+         case BITE:
+            return 2;
+         case OPEN_WOUND:
+            return 3;
+         case FRACTURE:
+            return 4;
+         default:
+            return 0;
+      }
+   }
+
+   private static InjuryType escalate(InjuryType var0, InjuryType var1) {
+      if (var0 == null) {
+         return var1;
+      } else if (var0 == InjuryType.NONE) {
+         return var1;
+      } else {
+         return severityRank(var1) > severityRank(var0) ? var1 : var0;
+      }
+   }
+
+   public static class InjuryResult {
+      public final InjuryType type;
+      public final int severityDelta;
+
+      public InjuryResult(InjuryType var1, int var2) {
+         this.type = var1;
+         this.severityDelta = var2;
+      }
+   }
+}

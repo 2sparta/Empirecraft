@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="perelom"
+version="1.3.0"
+displayName="Perelom"
+displayURL="https://modrinth.com/mod/perelom"
+credits="Body damage system for Minecraft"
+authors="GEM"
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[dependencies.perelom]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.perelom]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+
+
+
+# Start of user code block dependencies configuration
+# End of user code block dependencies configuration

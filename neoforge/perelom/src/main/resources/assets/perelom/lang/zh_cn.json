@@ -1,0 +1,17 @@
+{
+  "command.perelom.set": "§a[BodyDamage] %s -\u003e %s",
+  "key.perelom.openplayerhp": "健康面板",
+  "gui.perelom.treatment.bandage": "§7- 伤口、咬伤、割伤",
+  "command.perelom.all_healthy": "§a一切正常",
+  "item.perelom.bandage": "绷带",
+  "command.perelom.unknown_part": "未知身体部位: %s",
+  "command.perelom.cleared_all": "§a[BodyDamage] 所有部位已清除",
+  "gui.perelom.treatment.cloth": "§7- 骨折（夹板）",
+  "item.perelom.plaster": "创可贴",
+  "command.perelom.cleared_part": "§a[BodyDamage] %s 已清除",
+  "gui.perelom.healing": "治疗: %s%%",
+  "command.perelom.list_header": "§6\u003d\u003d\u003d 身体损伤 \u003d\u003d\u003d",
+  "item.perelom.cloth": "夹板",
+  "gui.perelom.treatment.plaster": "§7- 抓伤",
+  "command.perelom.list_entry": "§e%s: §c%s"
+}

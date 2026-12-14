@@ -1,0 +1,17 @@
+{
+  "command.perelom.set": "§a[BodyDamage] %s -\u003e %s",
+  "key.perelom.openplayerhp": "Egészségablak",
+  "gui.perelom.treatment.bandage": "§7- sebek, marások, vágások",
+  "command.perelom.all_healthy": "§aMindenki egészséges",
+  "item.perelom.bandage": "Kötés",
+  "command.perelom.unknown_part": "Ismeretlen testrész: %s",
+  "command.perelom.cleared_all": "§a[BodyDamage] Minden testrész törölve",
+  "gui.perelom.treatment.cloth": "§7- törések (sína)",
+  "item.perelom.plaster": "Ragtapasz",
+  "command.perelom.cleared_part": "§a[BodyDamage] %s törölve",
+  "gui.perelom.healing": "Gyógyulás: %s%%",
+  "command.perelom.list_header": "§6\u003d\u003d\u003d Testi sérülések \u003d\u003d\u003d",
+  "item.perelom.cloth": "Sína",
+  "gui.perelom.treatment.plaster": "§7- karcolások",
+  "command.perelom.list_entry": "§e%s: §c%s"
+}
