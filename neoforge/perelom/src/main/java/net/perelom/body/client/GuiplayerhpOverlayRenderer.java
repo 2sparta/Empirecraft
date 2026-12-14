@@ -126,14 +126,14 @@ public class GuiplayerhpOverlayRenderer {
                }
             }
 
-            BodyPart.BodyGroup var22 = hoveredGroup(var5, var6, var2.getGuiLeft(), var2.getGuiTop());
+            BodyPart.BodyGroup var22 = hoveredGroup(var0.getMouseX(), var0.getMouseY(), var2.getGuiLeft(), var2.getGuiTop());
             if (var7 && var9 != null && var8 != null) {
                drawInjuryTooltip(var4, var5, var6, var8, var9);
                if (var22 != null && Screen.hasAltDown()) {
-                  drawLimbTooltip(var4, Minecraft.getInstance().font, var3, var5, var6 + 34, var2.getGuiLeft(), var2.getGuiTop());
+                  drawLimbTooltip(var4, Minecraft.getInstance().font, var3, var0.getMouseX(), var0.getMouseY() + 34, var2.getGuiLeft(), var2.getGuiTop());
                }
             } else if (var22 != null) {
-               drawLimbTooltip(var4, Minecraft.getInstance().font, var3, var5, var6, var2.getGuiLeft(), var2.getGuiTop());
+               drawLimbTooltip(var4, Minecraft.getInstance().font, var3, var0.getMouseX(), var0.getMouseY(), var2.getGuiLeft(), var2.getGuiTop());
             }
          }
       }
@@ -244,17 +244,15 @@ public class GuiplayerhpOverlayRenderer {
          int var16 = var15 >= 38.5F ? -35108 : (var15 <= 35.0F ? -11141291 : -6250336);
          drawVital(var0, var1, var2, var3 + 33, TEX_TEMP, I18n.get("gui.perelom.vitals.temperature", new Object[]{String.format("%.1f", var15)}), var16);
          int var17 = Math.round(BodyDamageAPI.consciousness(var4));
-         if (var17 < 100) {
-            drawVital(
-               var0,
-               var1,
-               var2,
-               var3 + 44,
-               TEX_CONSCIOUSNESS,
-               I18n.get("gui.perelom.vitals.consciousness", new Object[]{var17}),
-               var17 <= BodyDamageConfig.CONSCIOUSNESS_KNOCKOUT_THRESHOLD ? -35108 : (var17 < 60 ? -171 : -6250336)
-            );
-         }
+         drawVital(
+            var0,
+            var1,
+            var2,
+            var3 + 44,
+            TEX_CONSCIOUSNESS,
+            I18n.get("gui.perelom.vitals.consciousness", new Object[]{var17}),
+            var17 <= BodyDamageConfig.CONSCIOUSNESS_KNOCKOUT_THRESHOLD ? -35108 : (var17 < 60 ? -171 : -6250336)
+         );
       }
    }
 

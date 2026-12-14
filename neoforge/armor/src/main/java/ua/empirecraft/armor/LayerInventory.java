@@ -27,8 +27,15 @@ public final class LayerInventory {
    private final Set<Integer> dirty = new HashSet<>();
    private final SimpleContainer views = new SimpleContainer(12) {
       public void setItem(int var1, ItemStack var2) {
+         ItemStack var3 = this.getItem(var1);
          if (!LayerInventory.this.syncing && var1 >= 0 && var1 < 12) {
             LayerInventory.this.dirty.add(var1 % 4);
+            if (!var3.isEmpty()
+               && !ItemStack.isSameItemSameComponents(var3, var2)
+               && LayerInventory.this.player != null
+               && !LayerInventory.this.player.level().isClientSide) {
+               LayerInventory.this.player.getInventory().placeItemBackInInventory(var3.copy());
+            }
          }
 
          super.setItem(var1, var2);

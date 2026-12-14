@@ -32,7 +32,16 @@ public final class InventoryClicks {
          }
       }
 
-      var0.set(LayerData.wrap(var6));
+      ItemStack var8 = LayerData.wrap(var6);
+      if (var8.isEmpty()) {
+         return ItemStack.EMPTY;
+      }
+
+      var0.set(var8);
+      if (var0.getItem().isEmpty()) {
+         return ItemStack.EMPTY;
+      }
+
       var1.shrink(1);
       var3.broadcastChanges();
       return var5;
@@ -166,7 +175,16 @@ public final class InventoryClicks {
                      var12 = var14[0];
                   }
 
-                  var15.set(LayerData.wrap(var13));
+                  ItemStack var28 = LayerData.wrap(var13);
+                  if (var28.isEmpty()) {
+                     return false;
+                  }
+
+                  var15.set(var28);
+                  if (var15.getItem().isEmpty()) {
+                     return false;
+                  }
+
                   var27.shrink(1);
                   ((LayerInventoryAccess)var0).empirecraft$layers().refresh();
                   if (!var12.isEmpty()) {

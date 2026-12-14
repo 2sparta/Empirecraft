@@ -49,16 +49,20 @@ public final class CuriosWear {
                for (int var9 = 0; var9 < var8.getSlots(); var9++) {
                   if (var8.getStacks().getStackInSlot(var9).isEmpty()) {
                      CuriosApi.getCuriosHelper().setEquippedCurio(var0, var7, var9, var1.copyWithCount(1));
-                     var1.shrink(1);
-                     return true;
+                     if (!var8.getStacks().getStackInSlot(var9).isEmpty()) {
+                        var1.shrink(1);
+                        return true;
+                     }
                   }
                }
 
                for (int var9 = 0; var9 < var8.getSlots(); var9++) {
                   if (ItemStack.isSameItemSameComponents(var8.getStacks().getStackInSlot(var9), var1.copyWithCount(1))) {
                      CuriosApi.getCuriosHelper().setEquippedCurio(var0, var7, var9, var1.copyWithCount(1));
-                     var1.shrink(1);
-                     return true;
+                     if (!var8.getStacks().getStackInSlot(var9).isEmpty()) {
+                        var1.shrink(1);
+                        return true;
+                     }
                   }
                }
             }
