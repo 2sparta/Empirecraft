@@ -154,6 +154,9 @@ public class GuiplayerhpOverlayRenderer {
    /** Hovering a limb on the body figure shows its pool, skin, muscle and infection. */
    public static void drawLimbTooltip(GuiGraphics var0, Font var1, Player var2, int var3, int var4, int var5, int var6) {
       if (var2 != null && var1 != null) {
+         int[] var10 = mouse(var3, var4);
+         var3 = var10[0];
+         var4 = var10[1];
          BodyPart.BodyGroup var7 = hoveredGroup(var3, var4, var5, var6);
          if (var7 != null) {
             java.util.List<Component> var8 = new java.util.ArrayList<>();
@@ -174,6 +177,18 @@ public class GuiplayerhpOverlayRenderer {
             var0.renderComponentTooltip(var1, var8, var3, var4);
          }
       }
+   }
+
+   private static int[] mouse(int var0, int var1) {
+      Minecraft var2 = Minecraft.getInstance();
+      int var3 = var2.getWindow().getGuiScaledWidth();
+      int var4 = var2.getWindow().getGuiScaledHeight();
+      if (var0 <= var3 && var1 <= var4) {
+         return new int[]{var0, var1};
+      }
+
+      double var5 = (double)var2.getWindow().getScreenWidth() / (double)Math.max(1, var3);
+      return new int[]{(int)Math.round(var0 / var5), (int)Math.round(var1 / var5)};
    }
 
    private static String nameKey(BodyPart.BodyGroup var0) {
