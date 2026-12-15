@@ -1,8 +1,10 @@
 package net.perelom.body;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
@@ -18,6 +20,8 @@ public class BodyDamageEventHandler {
             if (!BodyDamageAPI.isMonsterRole(var2)) {
                DamageSource var3 = var0.getSource();
                float var4 = var0.getNewDamage();
+               ChargedBeastManager.onPlayerAttackedBy(var2, var3);
+               checkInstantDeath(var2, var3, var4);
                if (!(var4 < BodyDamageConfig.MIN_DAMAGE_THRESHOLD)) {
                   RandomSource var5 = var2.getRandom();
                   DamageAnalyzer.DamageCategory var6 = DamageAnalyzer.categorize(var3);
@@ -30,7 +34,22 @@ public class BodyDamageEventHandler {
                      float var11 = BodyPartSelector.getBiteChance(var2, var7.getGroup());
                      InjuryManager.InjuryResult var12 = InjuryManager.calculateInjury(var9, var10, var6, var4, var5, var11);
                      int var13 = ArmorCover.level(var2, var7);
-                     if (var13 > 0 && (var12.type == InjuryType.SCRATCH || var12.type == InjuryType.BITE || var12.type == InjuryType.OPEN_WOUND)) {
+                     if (var6 == DamageAnalyzer.DamageCategory.PROJECTILE) {
+                        // A bullet or a grapeshot ball goes through padding: armour halves the
+                        // effect instead of erasing it, and the wound bleeds.
+                        if (var12.type == InjuryType.SCRATCH) {
+                           var12 = new InjuryManager.InjuryResult(InjuryType.OPEN_WOUND, var12.severityDelta);
+                        }
+
+                        if (var13 > 0) {
+                           var12 = new InjuryManager.InjuryResult(
+                              var12.type == InjuryType.NONE ? InjuryType.BRUISE : var12.type,
+                              Math.max(3, Math.round(var12.severityDelta * BodyDamageConfig.PROJECTILE_ARMOR_PENETRATION))
+                           );
+                        }
+
+                        var12 = new InjuryManager.InjuryResult(var12.type, Math.max(var12.severityDelta, Math.round(var4 * BodyDamageConfig.PROJECTILE_SEVERITY_MULTIPLIER)));
+                     } else if (var13 > 0 && (var12.type == InjuryType.SCRATCH || var12.type == InjuryType.BITE || var12.type == InjuryType.OPEN_WOUND)) {
                         if (var13 == 2) {
                            InjuryType var14 = InjuryType.BRUISE;
                            int var15 = Math.max(3, var12.severityDelta / 2);
@@ -75,6 +94,29 @@ public class BodyDamageEventHandler {
                      }
                   }
                }
+            }
+         }
+      }
+   }
+
+   /** Falls and crushing blows past the threshold kill outright: the body cannot survive them. */
+   private static void checkInstantDeath(ServerPlayer var0, DamageSource var1, float var2) {
+      if (var2 < BodyDamageConfig.FALL_INSTANT_DEATH_DAMAGE) {
+         return;
+      }
+
+      boolean var3 = var1.is(DamageTypes.FALL) || var1.is(DamageTypes.FALLING_BLOCK) || var1.is(DamageTypes.FALLING_ANVIL)
+         || var1.is(DamageTypes.FALLING_STALACTITE) || var1.is(DamageTypes.FLY_INTO_WALL) || var1.is(DamageTypeTags.IS_EXPLOSION);
+      if (var3) {
+         BodyDamageCapability var4 = BodyDamageAPI.getCapability(var0);
+         if (var4 != null) {
+            var4.setBlood(0.0F);
+            var4.setConsciousness(0.0F);
+            var4.setShock(100.0F);
+            BodyDamageSyncPacket.sendToPlayer(var0);
+            var0.hurt(var0.damageSources().fellOutOfWorld(), 10000.0F);
+            if (BodyDamageConfig.DEBUG_LOGGING) {
+               System.out.println("[BodyDamage] INSTANT DEATH | " + var0.getScoreboardName() + " | " + var1.getMsgId() + " | " + var2);
             }
          }
       }

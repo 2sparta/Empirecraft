@@ -148,6 +148,9 @@ public class BodyDamageAPI {
             var5.assignInjuryRotation(var6, var2, var0.getRandom());
             if (var2 == InjuryType.SCRATCH || var2 == InjuryType.BITE || var2 == InjuryType.OPEN_WOUND) {
                var5.setBleeding(true);
+            } else if (var2 == InjuryType.OPEN_FRACTURE) {
+               var5.setBleeding(true);
+               var5.setSeverity(Math.min(100.0F, var5.getSeverity() * (1.0F + BodyDamageConfig.OPEN_FRACTURE_BLEEDING_MULTIPLIER)));
             }
 
             var4.setAdrenaline(var4.getAdrenaline() + BodyDamageConfig.ADRENALINE_GAIN_ON_DAMAGE);

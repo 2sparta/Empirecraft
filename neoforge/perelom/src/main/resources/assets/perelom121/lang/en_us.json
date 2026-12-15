@@ -1,16 +1,16 @@
-﻿{
-  "command.perelom121.set": "В§a[BodyDamage] %s -\u003e %s",
+{
+  "command.perelom121.set": "В§a[BodyDamage] %s -> %s",
   "key.perelom121.openplayerhp": "Health window",
   "gui.perelom121.treatment.bandage": "В§7- wounds, bites, cuts",
   "command.perelom121.all_healthy": "В§aAll healthy",
   "item.perelom121.bandage": "Bandage",
   "command.perelom121.unknown_part": "Unknown part: %s",
   "command.perelom121.cleared_all": "В§a[BodyDamage] All parts cleared",
-  "gui.perelom121.treatment.cloth": "В§7- fractures (splint)",
+  "gui.perelom121.treatment.cloth": "§7- fractures (splint); open fractures need splint + dressing",
   "item.perelom121.plaster": "Plaster",
   "command.perelom121.cleared_part": "В§a[BodyDamage] %s cleared",
   "gui.perelom121.healing": "Healing: %s%%",
-  "command.perelom121.list_header": "В§6\u003d\u003d\u003d Body Damage \u003d\u003d\u003d",
+  "command.perelom121.list_header": "В§6=== Body Damage ===",
   "item.perelom121.cloth": "Splint",
   "gui.perelom121.treatment.plaster": "В§7- scratches",
   "command.perelom121.list_entry": "В§e%s: В§c%s"

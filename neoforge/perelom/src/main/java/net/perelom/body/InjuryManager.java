@@ -17,8 +17,23 @@ public class InjuryManager {
       }
 
       var7 = tryUpgradeToOpenWound(var7, var3, var4);
+      var7 = tryUpgradeToOpenFracture(var7, var2, var3, var4);
       InjuryType var8 = escalate(var0, var7);
       return new InjuryManager.InjuryResult(var8, var6);
+   }
+
+   /** A heavy blunt or projectile hit that breaks the bone through the skin: fracture plus bleeding. */
+   private static InjuryType tryUpgradeToOpenFracture(InjuryType var0, DamageAnalyzer.DamageCategory var1, float var2, RandomSource var3) {
+      if (var0 != InjuryType.FRACTURE || var2 < BodyDamageConfig.OPEN_FRACTURE_MIN_DAMAGE) {
+         return var0;
+      }
+
+      float var4 = BodyDamageConfig.OPEN_FRACTURE_CHANCE;
+      if (var1 == DamageAnalyzer.DamageCategory.PROJECTILE) {
+         var4 += 0.2F;
+      }
+
+      return var3.nextFloat() < var4 ? InjuryType.OPEN_FRACTURE : var0;
    }
 
    private static InjuryType tryUpgradeToOpenWound(InjuryType var0, float var1, RandomSource var2) {
@@ -37,6 +52,16 @@ public class InjuryManager {
       }
 
       if (var0 != DamageAnalyzer.DamageCategory.FALLING_BLOCK && var0 != DamageAnalyzer.DamageCategory.BLUNT_HEAVY) {
+         if (var0 == DamageAnalyzer.DamageCategory.PROJECTILE) {
+            // Arrows, bolts,CBC grapeshot and cannon shot punch through armour: high severity,
+            // a deep wound and heavy bleeding instead of a mere scratch.
+            if (var1 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD) {
+               return var2.nextFloat() < 0.5F ? InjuryType.FRACTURE : InjuryType.OPEN_WOUND;
+            }
+
+            return var2.nextFloat() < 0.8F ? InjuryType.OPEN_WOUND : InjuryType.SCRATCH;
+         }
+
          if (var0 == DamageAnalyzer.DamageCategory.BITE_OR_CLAW) {
             return var2.nextFloat() < var3 ? InjuryType.BITE : InjuryType.SCRATCH;
          } else if (var1 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD && var2.nextFloat() < 0.4F) {
@@ -81,6 +106,8 @@ public class InjuryManager {
             return 3;
          case FRACTURE:
             return 4;
+         case OPEN_FRACTURE:
+            return 5;
          default:
             return 0;
       }

@@ -26,6 +26,8 @@ public class BodyDamageConfig {
    public static float FALL_LIGHT_SCRATCH_CHANCE = 0.35F;
    public static float FALL_DOUBLE_LEG_FRACTURE_THRESHOLD = 12.0F;
    public static float FALL_DOUBLE_LEG_FRACTURE_CHANCE = 0.5F;
+   public static float FALL_INSTANT_DEATH_DAMAGE = 14.0F;
+   public static float FALL_INSTANT_DEATH_BODY_SEVERITY = 100.0F;
    public static int SCRATCH_HEAL_TIME_TICKS = 1200;
    public static int BITE_HEAL_TIME_TICKS = 60000;
    public static int FRACTURE_HEAL_TIME_TICKS = 7200;
@@ -35,6 +37,7 @@ public class BodyDamageConfig {
    public static float SCRATCH_HEALTH_CAP_PENALTY = 0.0F;
    public static float BITE_HEALTH_CAP_PENALTY = 0.1F;
    public static float FRACTURE_HEALTH_CAP_PENALTY = 0.25F;
+   public static float OPEN_FRACTURE_HEALTH_CAP_PENALTY = 0.35F;
    public static float HEALTH_CAP_MIN_FRACTION = 0.25F;
    public static float HEALTH_CAP_MIN_HEALTH = 1.0F;
    public static boolean HEALTH_SLOW_RECOVERY = true;
@@ -68,6 +71,14 @@ public class BodyDamageConfig {
    public static float OPEN_WOUND_CHANCE_BITE = 0.35F;
    public static float OPEN_WOUND_CHANCE_SCRATCH = 0.15F;
    public static float OPEN_WOUND_MIN_DAMAGE = 3.0F;
+   public static float OPEN_FRACTURE_MIN_DAMAGE = 6.0F;
+   public static float OPEN_FRACTURE_CHANCE = 0.3F;
+   public static float OPEN_FRACTURE_BLEEDING_MULTIPLIER = 2.0F;
+   public static int OPEN_FRACTURE_HEAL_TIME_TICKS = 12000;
+   public static float PROJECTILE_ARMOR_PENETRATION = 0.75F;
+   public static float PROJECTILE_SEVERITY_MULTIPLIER = 1.5F;
+   public static float PROJECTILE_OPEN_WOUND_CHANCE = 0.5F;
+   public static float CHARGED_BEAST_MIN_SPEED = 0.35F;
    public static float BLEEDING_DAMAGE_PER_INTERVAL = 0.5F;
    public static int BLEEDING_INTERVAL_TICKS = 40;
    public static float BLEEDING_MIN_HEALTH = 1.0F;

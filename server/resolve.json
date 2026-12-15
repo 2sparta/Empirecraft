@@ -1447,24 +1447,17 @@
     "sha256": "bac63ece90f1d3a667645d84950c3b194410fca0bfcae9b025e354270ed3c798"
   },
   {
-    "jar": "immersive-smithing-1.3.1-empirecraft.9.jar",
+    "jar": "immersive-smithing-neoforge-1.21.1-1.3.4.jar",
     "key": "immersive-smithing",
     "modrinth": null,
     "curseforge": "immersive-smithing",
     "kind": "third",
-    "cf_status": "NONE",
-    "cf_file": null,
-    "cf_count": 0,
-    "cf_latest": "immersive-smithing-1.3.2.jar",
-    "cf_latest_versions": [
-      "Client",
-      "1.20.1",
-      "Forge",
-      "Server"
-    ],
-    "resolution": "OWN_PORT",
-    "note": "апстрим 1.3.1 (GPL-3.0, otectus/ImmersiveSmithing) перепортирован на NeoForge 21.1: neoforge.mods.toml, pack_format 34, data/<ns>/recipe/advancement/loot_table/tags/item, neoforge:conditions вместо forge:conditions, loot-модификаторы в data/neoforge, компоненты предметов вместо nbt; .7 — ServerConfigSource.clearSynced больше не вызывает acceptConfig до загрузки конфига; .8 — clearSynced ловит RuntimeException от acceptConfig, выход из мира не падает, когда ModConfig ещё не зарегистрирован",
-    "sha256": "cac975627131102d05598476cd4bb84b08b1826b32d796382977d70b9d56fa0f"
+    "cf_status": "OK",
+    "cf_file": "immersive-smithing-neoforge-1.21.1-1.3.4.jar",
+    "cf_count": 1,
+    "resolution": "UPSTREAM_RELEASE",
+    "note": "наш неофорж-порт 1.3.1-empirecraft.9 заменён официальным 1.3.4 от автора (GPL-3.0, Otectus): тот же набор интеграций (Thirty Years War, Epic Fight, Boomsticks) уже в апстриме; наши зависимости geckolib/patchouli в паке есть",
+    "sha256": "fcaab7e64e460c1e3999ea048f1b514523305d2e5b433431c22d08e1100387df"
   },
   {
     "jar": "immersive-tanning-1.4.1-empirecraft.3.jar",
@@ -2470,12 +2463,12 @@
     "resolution": "OWN_PORT"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.11.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.12.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "9d320898e139e63ef4357d8df7c3280b5a9ac75e2b6d298cd0672cbbb3612e89",
+    "sha256": "c8b2c354a54fdcecdd8c0a8ec4007eb7d3bd3bc8f0e1cd1875b34f5e9dae67ef",
     "resolution": "OWN_PORT",
     "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional."
   },

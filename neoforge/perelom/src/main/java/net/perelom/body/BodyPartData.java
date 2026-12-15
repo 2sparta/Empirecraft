@@ -16,6 +16,8 @@ public class BodyPartData {
    private boolean bleeding = false;
    private Item treatmentItem = null;
    private float injuryRotation = 0.0F;
+   private boolean splintApplied = false;
+   private boolean dressingApplied = false;
 
    public BodyPartData(BodyPart var1) {
       this.bodyPart = var1;
@@ -102,6 +104,22 @@ public class BodyPartData {
       this.injuryRotation = var1;
    }
 
+   public boolean isSplintApplied() {
+      return this.splintApplied;
+   }
+
+   public void setSplintApplied(boolean var1) {
+      this.splintApplied = var1;
+   }
+
+   public boolean isDressingApplied() {
+      return this.dressingApplied;
+   }
+
+   public void setDressingApplied(boolean var1) {
+      this.dressingApplied = var1;
+   }
+
    public void assignInjuryRotation(InjuryType var1, InjuryType var2, RandomSource var3) {
       InjuryType var4 = var2 != null ? var2 : InjuryType.NONE;
       if (var4 != InjuryType.SCRATCH && var4 != InjuryType.BITE && var4 != InjuryType.OPEN_WOUND) {
@@ -131,6 +149,8 @@ public class BodyPartData {
       this.bleeding = false;
       this.treatmentItem = null;
       this.injuryRotation = 0.0F;
+      this.splintApplied = false;
+      this.dressingApplied = false;
    }
 
    public void copyFrom(BodyPartData var1) {
@@ -143,6 +163,8 @@ public class BodyPartData {
          this.bleeding = var1.bleeding;
          this.treatmentItem = var1.treatmentItem;
          this.injuryRotation = var1.injuryRotation;
+         this.splintApplied = var1.splintApplied;
+         this.dressingApplied = var1.dressingApplied;
       }
    }
 
@@ -158,6 +180,8 @@ public class BodyPartData {
       ResourceLocation var2 = this.treatmentItem != null ? BuiltInRegistries.ITEM.getKey(this.treatmentItem) : null;
       var1.putString("treatmentItem", var2 != null ? var2.toString() : "");
       var1.putFloat("injuryRotation", this.injuryRotation);
+      var1.putBoolean("splintApplied", this.splintApplied);
+      var1.putBoolean("dressingApplied", this.dressingApplied);
       return var1;
    }
 
@@ -170,6 +194,8 @@ public class BodyPartData {
          this.treatmentTimer = var1.getInt("treatmentTimer");
          this.bleeding = var1.getBoolean("bleeding");
          this.injuryRotation = var1.getFloat("injuryRotation");
+         this.splintApplied = var1.getBoolean("splintApplied");
+         this.dressingApplied = var1.getBoolean("dressingApplied");
          this.treatmentItem = null;
          String var3 = var1.getString("treatmentItem");
          ResourceLocation var2;

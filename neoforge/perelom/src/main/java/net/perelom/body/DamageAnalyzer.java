@@ -18,6 +18,12 @@ public class DamageAnalyzer {
          return DamageAnalyzer.DamageCategory.FALL;
       }
 
+      if (var0.is(DamageTypeTags.IS_PROJECTILE) || var0.is(DamageTypes.ARROW) || var0.is(DamageTypes.TRIDENT)
+         || var0.is(DamageTypes.MOB_PROJECTILE) || var0.getDirectEntity() != null
+         && var0.getDirectEntity() != var0.getEntity()) {
+         return DamageAnalyzer.DamageCategory.PROJECTILE;
+      }
+
       if (var0.is(DamageTypes.FALLING_BLOCK) || var0.is(DamageTypes.FALLING_ANVIL) || var0.is(DamageTypes.FALLING_STALACTITE)) {
          return DamageAnalyzer.DamageCategory.FALLING_BLOCK;
       }
@@ -40,6 +46,7 @@ public class DamageAnalyzer {
    public enum DamageCategory {
       FALL,
       FALLING_BLOCK,
+      PROJECTILE,
       BITE_OR_CLAW,
       BLUNT_HEAVY,
       GENERIC_HIT;

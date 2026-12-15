@@ -34,6 +34,12 @@ public class TreatmentManager {
             return salve == null
                ? new Item[]{(Item)PerelomModItems.CLOTH.get()}
                : new Item[]{(Item)PerelomModItems.CLOTH.get(), salve};
+         case OPEN_FRACTURE:
+            // Bone through the skin: needs both the splint (cloth) and the dressing (bandage);
+            // any single item is refused.
+            return salve == null
+               ? new Item[]{(Item)PerelomModItems.CLOTH.get(), (Item)PerelomModItems.BANDAGE.get()}
+               : new Item[]{(Item)PerelomModItems.CLOTH.get(), (Item)PerelomModItems.BANDAGE.get(), salve};
          default:
             return new Item[0];
       }
@@ -87,6 +93,35 @@ public class TreatmentManager {
 
          if (!isCorrectTreatmentItem(var4.getInjuryType(), var2)) {
             return false;
+         }
+
+         // An open fracture closes only when both the splint (cloth) and the dressing
+         // (bandage) have been applied; a single item is refused.
+         if (var4.getInjuryType() == InjuryType.OPEN_FRACTURE) {
+            Item var5 = var2.getItem();
+            boolean var6 = var4.isSplintApplied();
+            boolean var7 = var4.isDressingApplied();
+            if (var5 == PerelomModItems.CLOTH.get()) {
+               if (var6) {
+                  return false;
+               }
+
+               var4.setSplintApplied(true);
+               if (!var7) {
+                  BodyDamageSyncPacket.syncIfServer(var0);
+                  return false;
+               }
+            } else if (var5 == PerelomModItems.BANDAGE.get()) {
+               if (var7) {
+                  return false;
+               }
+
+               var4.setDressingApplied(true);
+               if (!var6) {
+                  BodyDamageSyncPacket.syncIfServer(var0);
+                  return false;
+               }
+            }
          }
 
          var4.setTreatmentItem(var2.getItem());
@@ -206,6 +241,8 @@ public class TreatmentManager {
             return BodyDamageConfig.BITE_HEAL_TIME_TICKS;
          case OPEN_WOUND:
             return BodyDamageConfig.OPEN_WOUND_HEAL_TIME_TICKS;
+         case OPEN_FRACTURE:
+            return BodyDamageConfig.OPEN_FRACTURE_HEAL_TIME_TICKS;
          case FRACTURE:
             return BodyDamageConfig.FRACTURE_HEAL_TIME_TICKS;
          default:

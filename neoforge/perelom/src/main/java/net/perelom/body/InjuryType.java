@@ -10,7 +10,8 @@ public enum InjuryType {
    OPEN_WOUND(ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/scratch.png")),
    BRUISE(ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/bruise.png")),
    BURN(ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/burn.png")),
-   DISLOCATION(ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/dislocation.png"));
+   DISLOCATION(ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/dislocation.png")),
+   OPEN_FRACTURE(ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/fracture.png"));
 
    private final ResourceLocation textureLocation;
 

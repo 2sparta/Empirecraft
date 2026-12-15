@@ -17,6 +17,7 @@ public final class PainManager {
          if (var6 != null && var6.hasInjury()) {
             float var7 = switch (var6.getInjuryType()) {
                case FRACTURE, DISLOCATION -> 0.7F;
+               case OPEN_FRACTURE -> 1.0F;
                case BURN -> 0.65F;
                case OPEN_WOUND -> 0.55F;
                case BITE -> 0.45F;
