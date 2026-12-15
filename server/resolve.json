@@ -2469,12 +2469,12 @@
     "resolution": "OWN_PORT"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.10.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.11.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "229eff33142da05aa3626b8d1c8083fb048e5893a9cab676cace4f6feef0df02",
+    "sha256": "9d320898e139e63ef4357d8df7c3280b5a9ac75e2b6d298cd0672cbbb3612e89",
     "resolution": "OWN_PORT",
     "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional."
   },

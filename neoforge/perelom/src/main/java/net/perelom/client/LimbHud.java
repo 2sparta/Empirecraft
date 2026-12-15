@@ -6,32 +6,42 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.perelom.body.BodyDamageAPI;
+import net.perelom.body.BodyDamageCapability;
+import net.perelom.body.BodyDamageConfig;
 import net.perelom.body.BodyPart.BodyGroup;
 import net.perelom.body.client.GuiplayerhpOverlayRenderer;
 
+/** Replaces the vanilla health bar with a small body figure showing limb condition. */
 @EventBusSubscriber(bus = Bus.GAME, value = Dist.CLIENT)
 public final class LimbHud {
-   private static final ResourceLocation HEAD_ORANGE = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/head_orange.png");
-   private static final ResourceLocation HEAD_RED = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/head_red.png");
-   private static final ResourceLocation TORSO_ORANGE = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/torso_orange.png");
-   private static final ResourceLocation TORSO_RED = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/torso_red.png");
-   private static final ResourceLocation LEFT_ARM_ORANGE = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/left_arm_orange.png");
-   private static final ResourceLocation LEFT_ARM_RED = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/left_arm_red.png");
-   private static final ResourceLocation RIGHT_ARM_ORANGE = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/right_arm_orange.png");
-   private static final ResourceLocation RIGHT_ARM_RED = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/right_arm_red.png");
-   private static final ResourceLocation LEFT_LEG_ORANGE = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/left_leg_orange.png");
-   private static final ResourceLocation LEFT_LEG_RED = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/left_leg_red.png");
-   private static final ResourceLocation RIGHT_LEG_ORANGE = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/right_leg_orange.png");
-   private static final ResourceLocation RIGHT_LEG_RED = ResourceLocation.fromNamespaceAndPath("perelom", "textures/screens/right_leg_red.png");
-
-   private static final int WIDTH = 25;
-   private static final int HEIGHT = 28;
+   private static final int HEAD_X = 6;
+   private static final int HEAD_Y = 0;
+   private static final int HEAD_W = 6;
+   private static final int HEAD_H = 6;
+   private static final int TORSO_X = 6;
+   private static final int TORSO_Y = 6;
+   private static final int TORSO_W = 6;
+   private static final int TORSO_H = 8;
+   private static final int ARM_W = 3;
+   private static final int ARM_H = 8;
+   private static final int LEFT_ARM_X = 3;
+   private static final int RIGHT_ARM_X = 12;
+   private static final int ARM_Y = 6;
+   private static final int LEG_W = 3;
+   private static final int LEG_H = 8;
+   private static final int LEFT_LEG_X = 6;
+   private static final int RIGHT_LEG_X = 9;
+   private static final int LEG_Y = 14;
+   private static final int WIDTH = 15;
+   private static final int HEIGHT = 22;
 
    private LimbHud() {
    }
@@ -39,9 +49,18 @@ public final class LimbHud {
    @SubscribeEvent
    public static void onLayerPre(RenderGuiLayerEvent.Pre var0) {
       ResourceLocation var1 = var0.getName();
-      if (VanillaGuiLayers.PLAYER_HEALTH.equals(var1) || VanillaGuiLayers.FOOD_LEVEL.equals(var1)) {
+      if (VanillaGuiLayers.PLAYER_HEALTH.equals(var1) || VanillaGuiLayers.FOOD_LEVEL.equals(var1) || isTfcHealth(var1)) {
          var0.setCanceled(true);
       }
+   }
+
+   private static boolean isTfcHealth(ResourceLocation var0) {
+      String var1 = var0.getNamespace();
+      if ("tfc".equals(var1)) {
+         return "health".equals(var0.getPath());
+      }
+
+      return "ihearttfc".equals(var1) && "health".equals(var0.getPath());
    }
 
    @SubscribeEvent
@@ -59,20 +78,38 @@ public final class LimbHud {
       GuiGraphics var3 = var0.getGuiGraphics();
       int var4 = var3.guiWidth();
       int var5 = var3.guiHeight();
-      int var6 = var4 / 2 - 91 - WIDTH - 4;
-      int var7 = var5 - 24;
+      int var6 = var4 / 2 - 91 - WIDTH - 3;
+      int var7 = var5 - 22 - HEIGHT - 3;
 
-      draw(var3, var2, var6, var7);
+      var3.fill(var6 - 2, var7 - 2, var6 + WIDTH + 2, var7 + HEIGHT + 2, 0x66101010);
+      float var8 = painMask(var2);
+      drawLimb(var3, var2, BodyGroup.HEAD, var6 + HEAD_X, var7 + HEAD_Y, HEAD_W, HEAD_H, var8);
+      drawLimb(var3, var2, BodyGroup.BODY, var6 + TORSO_X, var7 + TORSO_Y, TORSO_W, TORSO_H, var8);
+      drawLimb(var3, var2, BodyGroup.LEFT_ARM, var6 + LEFT_ARM_X, var7 + ARM_Y, ARM_W, ARM_H, var8);
+      drawLimb(var3, var2, BodyGroup.RIGHT_ARM, var6 + RIGHT_ARM_X, var7 + ARM_Y, ARM_W, ARM_H, var8);
+      drawLimb(var3, var2, BodyGroup.LEFT_LEG, var6 + LEFT_LEG_X, var7 + LEG_Y, LEG_W, LEG_H, var8);
+      drawLimb(var3, var2, BodyGroup.RIGHT_LEG, var6 + RIGHT_LEG_X, var7 + LEG_Y, LEG_W, LEG_H, var8);
       drawHoverTooltip(var3, var1, var2, var6, var7);
    }
 
-   private static void draw(GuiGraphics var0, LocalPlayer var1, int var2, int var3) {
-      GuiplayerhpOverlayRenderer.drawGroupMini(var0, var1, BodyGroup.HEAD, HEAD_ORANGE, HEAD_RED, var2 + 10, var3, 7, 7);
-      GuiplayerhpOverlayRenderer.drawGroupMini(var0, var1, BodyGroup.BODY, TORSO_ORANGE, TORSO_RED, var2 + 9, var3 + 8, 8, 10);
-      GuiplayerhpOverlayRenderer.drawGroupMini(var0, var1, BodyGroup.LEFT_ARM, LEFT_ARM_ORANGE, LEFT_ARM_RED, var2 + 4, var3 + 8, 4, 10);
-      GuiplayerhpOverlayRenderer.drawGroupMini(var0, var1, BodyGroup.RIGHT_ARM, RIGHT_ARM_ORANGE, RIGHT_ARM_RED, var2 + 21, var3 + 8, 4, 10);
-      GuiplayerhpOverlayRenderer.drawGroupMini(var0, var1, BodyGroup.LEFT_LEG, LEFT_LEG_ORANGE, LEFT_LEG_RED, var2 + 9, var3 + 19, 5, 9);
-      GuiplayerhpOverlayRenderer.drawGroupMini(var0, var1, BodyGroup.RIGHT_LEG, RIGHT_LEG_ORANGE, RIGHT_LEG_RED, var2 + 15, var3 + 19, 5, 9);
+   /** 0 = pain fully felt (true colour), 1 = pain fully masked by adrenaline or painkillers. */
+   private static float painMask(LocalPlayer var0) {
+      BodyDamageCapability var1 = BodyDamageAPI.getCapability(var0);
+      if (var1 != null && var1.getPainRelief() > 0) {
+         return 1.0F;
+      }
+
+      return Mth.clamp(BodyDamageConfig.ADRENALINE_PAIN_RELIEF * (BodyDamageAPI.adrenaline(var0) / 100.0F), 0.0F, 1.0F);
+   }
+
+   private static void drawLimb(GuiGraphics var0, LocalPlayer var1, BodyGroup var2, int var3, int var4, int var5, int var6, float var7) {
+      float var8 = BodyDamageAPI.maxLimbHealth(var2);
+      float var9 = var8 <= 0.0F ? 1.0F : Mth.clamp(BodyDamageAPI.limbHealth(var1, var2) / var8, 0.0F, 1.0F);
+      var9 = Mth.clamp(var9 + (1.0F - var9) * var7, 0.0F, 1.0F);
+      int var10 = Mth.lerpInt(var9, 190, 255);
+      int var11 = Mth.lerpInt(var9, 35, 255);
+      int var12 = Mth.lerpInt(var9, 35, 255);
+      var0.fill(var3, var4, var3 + var5, var4 + var6, 0xFF000000 | var10 << 16 | var11 << 8 | var12);
    }
 
    private static void drawHoverTooltip(GuiGraphics var0, Minecraft var1, LocalPlayer var2, int var3, int var4) {
@@ -88,18 +125,18 @@ public final class LimbHud {
    }
 
    private static BodyGroup hovered(int var0, int var1, int var2, int var3) {
-      if (in(var0, var1, var2 + 10, var3, 7, 7)) {
+      if (in(var0, var1, var2 + HEAD_X, var3 + HEAD_Y, HEAD_W, HEAD_H)) {
          return BodyGroup.HEAD;
-      } else if (in(var0, var1, var2 + 9, var3 + 8, 8, 10)) {
+      } else if (in(var0, var1, var2 + TORSO_X, var3 + TORSO_Y, TORSO_W, TORSO_H)) {
          return BodyGroup.BODY;
-      } else if (in(var0, var1, var2 + 4, var3 + 8, 4, 10)) {
+      } else if (in(var0, var1, var2 + LEFT_ARM_X, var3 + ARM_Y, ARM_W, ARM_H)) {
          return BodyGroup.LEFT_ARM;
-      } else if (in(var0, var1, var2 + 21, var3 + 8, 4, 10)) {
+      } else if (in(var0, var1, var2 + RIGHT_ARM_X, var3 + ARM_Y, ARM_W, ARM_H)) {
          return BodyGroup.RIGHT_ARM;
-      } else if (in(var0, var1, var2 + 9, var3 + 19, 5, 9)) {
+      } else if (in(var0, var1, var2 + LEFT_LEG_X, var3 + LEG_Y, LEG_W, LEG_H)) {
          return BodyGroup.LEFT_LEG;
       } else {
-         return in(var0, var1, var2 + 15, var3 + 19, 5, 9) ? BodyGroup.RIGHT_LEG : null;
+         return in(var0, var1, var2 + RIGHT_LEG_X, var3 + LEG_Y, LEG_W, LEG_H) ? BodyGroup.RIGHT_LEG : null;
       }
    }
 
