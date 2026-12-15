@@ -1041,19 +1041,20 @@
     "sha256": "3610bc854f41505cf6312f2e61ee8bfebe665326cc1fb231933bf0861e056f16"
   },
   {
-    "jar": "empirecraft-wildlife-1.0.0.jar",
+    "jar": "empirecraft-wildlife-1.0.1.jar",
     "key": "Empirecraft Wildlife",
     "kind": "own",
     "note": "Спавн животных и диких растений по TFC-климату (карты TFC Real World) и сезону TFC; замена полигонов earth-geography и таблицы nearby-fauna",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "74a432903597fa6c5f47c8369077d7be084ed5e057c09ea9dfd0bd256de5f1a8"
+    "sha256": "226c5376473652daf81843f92ad26eab82733e9a28e583e448932677b64536fd"
   },
   {
     "jar": "empirecraft-wildlife-1.0.1.jar",
     "kind": "own",
     "modrinth": null,
-    "curseforge": null
+    "curseforge": null,
+    "sha256": "226c5376473652daf81843f92ad26eab82733e9a28e583e448932677b64536fd"
   },
   {
     "jar": "empirecraft-workshop-1.0.0.jar",
