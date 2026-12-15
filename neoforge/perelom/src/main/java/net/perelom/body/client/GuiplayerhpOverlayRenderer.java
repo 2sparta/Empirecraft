@@ -25,6 +25,7 @@ import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent.Render.Foreground;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.perelom.body.BodyDamageAPI;
+import net.perelom.body.BodyDamageCapability;
 import net.perelom.body.BodyDamageConfig;
 import net.perelom.body.BodyPart;
 import net.perelom.body.BodyPartData;
@@ -396,8 +397,15 @@ public class GuiplayerhpOverlayRenderer {
       GuiGraphics var0, Player var1, BodyPart.BodyGroup var2, ResourceLocation var3, ResourceLocation var4, int var5, int var6, int var7, int var8
    ) {
       GuiplayerhpOverlayRenderer.GroupState var9 = getGroupState(var1, var2);
-      boolean var10 = var9.any && (var9.maxSeverity >= BodyDamageConfig.OVERLAY_RED_SEVERITY_THRESHOLD || var9.fractures >= BodyDamageConfig.OVERLAY_RED_FRACTURE_COUNT);
-      var0.blit(var10 ? var4 : var3, var5, var6, 0.0F, 0.0F, var7, var8, var7, var8);
+      float var10 = 1.0F - BodyDamageConfig.ADRENALINE_PAIN_RELIEF * (BodyDamageAPI.adrenaline(var1) / 100.0F);
+      BodyDamageCapability var11 = BodyDamageAPI.getCapability(var1);
+      if (var11 != null && var11.getPainRelief() > 0) {
+         var10 *= 0.15F;
+      }
+
+      boolean var12 = var9.any
+         && (var9.maxSeverity * var10 >= BodyDamageConfig.OVERLAY_RED_SEVERITY_THRESHOLD || var9.fractures >= BodyDamageConfig.OVERLAY_RED_FRACTURE_COUNT);
+      var0.blit(var12 ? var4 : var3, var5, var6, 0.0F, 0.0F, var7, var8, var7, var8);
    }
 
    public static List<Component> limbSummary(Player var0, BodyPart.BodyGroup var1) {

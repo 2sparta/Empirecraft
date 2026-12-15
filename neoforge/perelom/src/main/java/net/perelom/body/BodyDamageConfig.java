@@ -110,6 +110,7 @@ public class BodyDamageConfig {
    public static float LIMB_SKIN_DAMAGE_FACTOR = 2.0F;
    public static float LIMB_MUSCLE_DAMAGE_FACTOR = 2.0F;
    public static float LIMB_TISSUE_REGEN_PER_SECOND = 0.08F;
+   public static float LIMB_MUSCLE_REGEN_FACTOR = 0.25F;
    public static float LIMB_MUSCLE_STRENGTH_THRESHOLD = 40.0F;
    public static float LIMB_SKIN_INFECTION_PENALTY = 1.5F;
    public static float FRACTURE_JUMP_PAIN_PER_FRACTURE = 8.0F;

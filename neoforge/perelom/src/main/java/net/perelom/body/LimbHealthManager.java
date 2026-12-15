@@ -60,7 +60,7 @@ public class LimbHealthManager {
             }
 
             if (var13 < 100.0F) {
-               var1.setLimbMuscle(var9, var13 + BodyDamageConfig.LIMB_TISSUE_REGEN_PER_SECOND / 20.0F);
+               var1.setLimbMuscle(var9, var13 + BodyDamageConfig.LIMB_TISSUE_REGEN_PER_SECOND * BodyDamageConfig.LIMB_MUSCLE_REGEN_FACTOR / 20.0F);
                var5 = true;
             }
          }

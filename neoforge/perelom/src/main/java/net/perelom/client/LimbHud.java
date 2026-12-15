@@ -38,7 +38,8 @@ public final class LimbHud {
 
    @SubscribeEvent
    public static void onLayerPre(RenderGuiLayerEvent.Pre var0) {
-      if (VanillaGuiLayers.PLAYER_HEALTH.equals(var0.getName())) {
+      ResourceLocation var1 = var0.getName();
+      if (VanillaGuiLayers.PLAYER_HEALTH.equals(var1) || VanillaGuiLayers.FOOD_LEVEL.equals(var1)) {
          var0.setCanceled(true);
       }
    }
@@ -58,8 +59,8 @@ public final class LimbHud {
       GuiGraphics var3 = var0.getGuiGraphics();
       int var4 = var3.guiWidth();
       int var5 = var3.guiHeight();
-      int var6 = var4 / 2 - 91 - WIDTH - 8;
-      int var7 = var5 - 33;
+      int var6 = var4 / 2 - 91 - WIDTH - 4;
+      int var7 = var5 - 24;
 
       draw(var3, var2, var6, var7);
       drawHoverTooltip(var3, var1, var2, var6, var7);
