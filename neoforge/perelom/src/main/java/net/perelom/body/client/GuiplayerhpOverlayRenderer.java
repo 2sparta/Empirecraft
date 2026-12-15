@@ -347,28 +347,11 @@ public class GuiplayerhpOverlayRenderer {
             var10 = I18n.get("gui.perelom.treat.natural", new Object[]{Math.max(1, var11 / 1200)});
          }
 
-         String[] var17 = new String[]{var7, "§7" + var9, "§7" + var10};
-         int var12 = 0;
-
-         for (String var16 : var17) {
-            var12 = Math.max(var12, var5.width(var16));
-         }
-
-         int var18 = var1 + 10;
-         int var19 = var2 + 8;
-         if (var18 + var12 + 6 > 256) {
-            var18 = Math.max(0, 256 - var12 - 6);
-         }
-
-         if (var19 + 30 > 166) {
-            var19 = Math.max(0, 134);
-         }
-
-         var0.fill(var18 - 2, var19 - 2, var18 + var12 + 4, var19 + 28, -267380704);
-
-         for (int var20 = 0; var20 < var17.length; var20++) {
-            var0.drawString(var5, var17[var20], var18, var19 + var20 * 9, -1, false);
-         }
+         java.util.List<Component> var17 = new java.util.ArrayList<>(3);
+         var17.add(Component.literal(var7));
+         var17.add(Component.literal("§7" + var9));
+         var17.add(Component.literal("§7" + var10));
+         var0.renderComponentTooltip(var5, var17, var1 + 12, var2 + 12);
       }
    }
 
