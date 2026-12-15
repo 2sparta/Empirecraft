@@ -2283,13 +2283,13 @@
     "note": "прислан вручную"
   },
   {
-    "jar": "townyrecruits-1.5.1-empirecraft.3.jar",
+    "jar": "townyrecruits-1.5.1-empirecraft.6.jar",
     "key": "townyrecruits",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "415b2d0bd9c6de26f08a07d16d9c5553eb4d2eb0a5fcf7249eb787162c67fb32",
+    "sha256": "a72bba99364cd32f09a8425bcdfde322459c19a3d4a830b817b2acda49cb97e9",
     "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1: мережа на CustomPacketPayload/RegisterPayloadHandlersEvent, SavedData з HolderLookup.Provider, банер-патерни через DataComponents.BANNER_PATTERNS, заряд арбалета через CHARGED_PROJECTILES, EntityEvent.Size під 1.21, JourneyMap API 2.0; Supplementaries i medieval_boomsticks прибрано (бомби-заглушка)"
   },
   {
