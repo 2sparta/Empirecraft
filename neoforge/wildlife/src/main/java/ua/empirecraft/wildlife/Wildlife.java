@@ -13,6 +13,7 @@ public final class Wildlife {
     public Wildlife() {
         Rules.load();
         NeoForge.EVENT_BUS.register(new SpawnGate());
+        NeoForge.EVENT_BUS.register(new BeastHealth());
         NeoForge.EVENT_BUS.register(new NearbySpawner());
         NeoForge.EVENT_BUS.register(new PlantSeeder());
     }
