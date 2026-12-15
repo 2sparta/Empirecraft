@@ -2469,13 +2469,23 @@
     "resolution": "OWN_PORT"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.7.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.8.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "61b4d79d55b8db2dc1c0e2848dc02757c79879b9945a92efec9d866adc1ca68a",
+    "sha256": "57bcc0de758993fef6eb02dd92e598b1c9bf7be41d2641b9c3dc03a9949d61be",
     "resolution": "OWN_PORT",
     "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional."
+  },
+  {
+    "jar": "DragNs_Livestock_Overhaul-1.21.1-4.0.1.jar",
+    "key": "dragnlivestock",
+    "modrinth": null,
+    "curseforge": null,
+    "kind": "third",
+    "sha256": "1d6cb55eb9bd300f3f37abfcdf0f5dff6cd74feb5afed266a6c0cdf8a65e328e",
+    "resolution": "OK",
+    "note": "Замена животных TFC и ванилы (ModCompatSpawnReplacer, EntityJoinLevelEvent): tfc:cow/pig/sheep/chicken/horse/llama/camel/goat/rabbit/frog/salmon/cod -> dragnlivestock:o_*. Зависимости: geckolib>=4.9, patchouli>=1.21.1-93 (в паке есть)."
   }
 ]

@@ -408,6 +408,33 @@ public class GuiplayerhpOverlayRenderer {
       }
    }
 
+   /** Draws one limb of the HUD miniature; red when the limb is badly hurt. */
+   public static void drawGroupMini(
+      GuiGraphics var0, Player var1, BodyPart.BodyGroup var2, ResourceLocation var3, ResourceLocation var4, int var5, int var6, int var7, int var8
+   ) {
+      GuiplayerhpOverlayRenderer.GroupState var9 = getGroupState(var1, var2);
+      boolean var10 = var9.any && (var9.maxSeverity >= BodyDamageConfig.OVERLAY_RED_SEVERITY_THRESHOLD || var9.fractures >= BodyDamageConfig.OVERLAY_RED_FRACTURE_COUNT);
+      var0.blit(var10 ? var4 : var3, var5, var6, 0.0F, 0.0F, var7, var8, var7, var8);
+   }
+
+   public static List<Component> limbSummary(Player var0, BodyPart.BodyGroup var1) {
+      List<Component> var2 = new ArrayList<>();
+      var2.add(Component.translatable(nameKey(var1)));
+      var2.add(
+         Component.translatable(
+            "gui.perelom.limb.health", new Object[]{Math.round(BodyDamageAPI.limbHealth(var0, var1)), Math.round(BodyDamageAPI.maxLimbHealth(var1))}
+         )
+      );
+      var2.add(Component.translatable("gui.perelom.limb.skin", new Object[]{Math.round(BodyDamageAPI.limbSkin(var0, var1))}));
+      var2.add(Component.translatable("gui.perelom.limb.muscle", new Object[]{Math.round(BodyDamageAPI.limbMuscle(var0, var1))}));
+      float var3 = BodyDamageAPI.limbInfection(var0, var1);
+      if (var3 > 0.5F) {
+         var2.add(Component.translatable("gui.perelom.limb.infection", new Object[]{Math.round(var3)}));
+      }
+
+      return var2;
+   }
+
    private static GuiplayerhpOverlayRenderer.GroupState getGroupState(Player var0, BodyPart.BodyGroup var1) {
       GuiplayerhpOverlayRenderer.GroupState var2 = new GuiplayerhpOverlayRenderer.GroupState();
 
