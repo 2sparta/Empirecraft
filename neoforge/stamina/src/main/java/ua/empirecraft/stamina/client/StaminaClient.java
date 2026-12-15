@@ -127,12 +127,12 @@ public final class StaminaClient {
         double stamina = Math.min(Net.ClientState.stamina, ceiling);
         double fatigue = Net.ClientState.fatigue;
 
-        // Sits on the left of the air-bubble row, above the hearts, and never wider than them.
+        // Hugs the top edge of the hearts row (which starts at height - 39) and never gets wider.
         int barWidth = 81;
         int barHeight = 5;
         int x = screenWidth / 2 - 91;
-        int y = screenHeight - 49;
-        // the vanilla armour row lives on that line, so the bar steps above it
+        int y = screenHeight - 45;
+        // the armour row takes that line once something is worn, so the bar steps above it
         if (minecraft.player.getArmorValue() > 0) y -= 10;
         boolean settled = stamina >= max - 0.5 && fatigue < 0.5;
         int alpha = settled ? 0x60 : 0xE8;

@@ -955,12 +955,12 @@
     "note": "наш мод на VS-API; физику отдаём Sable (Create: Aeronautics)"
   },
   {
-    "jar": "empirecraft-stamina-1.4.4.jar",
+    "jar": "empirecraft-stamina-1.4.8.jar",
     "kind": "own",
     "note": "Спринт витрачає витривалість і в стіну/воду/драбину (не лише за рухом), удар цінується за фактичним ATTACK_DAMAGE (база зброї + модифікатори), а не лише за модифікаторами",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "016612270ce38974c0d8d8714d5e75e0422fad22138722a7142b44acbf0e2fc8"
+    "sha256": "f49f0d3f71c2452ed168bae3119b8c3e708b8ca27553444e1eefbcd0f2301446"
   },
   {
     "jar": "empirecraft-tfc-1.1.4.jar",
