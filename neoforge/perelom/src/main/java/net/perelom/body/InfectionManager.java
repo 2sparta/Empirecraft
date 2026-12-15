@@ -31,6 +31,7 @@ public class InfectionManager {
                if (var1.isInfectionNeutralized()) {
                   var1.clearInfection();
                   removeInfectionEffects(var0);
+                  LETHAL_FIRED.remove(var0.getUUID());
                   BodyDamageSyncPacket.syncIfServer(var0);
                   if (BodyDamageConfig.DEBUG_LOGGING) {
                      System.out.println("[BodyDamage] Infection neutralized - cleared Player=" + var0.getScoreboardName());
@@ -38,6 +39,7 @@ public class InfectionManager {
                } else if (!var1.isInfectionPermanent() && !hasActiveBites(var0)) {
                   var1.clearInfection();
                   removeInfectionEffects(var0);
+                  LETHAL_FIRED.remove(var0.getUUID());
                   BodyDamageSyncPacket.syncIfServer(var0);
                   if (BodyDamageConfig.DEBUG_LOGGING) {
                      System.out.println("[BodyDamage] Infection cleared Player=" + var0.getScoreboardName());

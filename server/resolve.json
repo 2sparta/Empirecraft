@@ -2474,7 +2474,7 @@
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "d2e5be140f6716fd76c3939a40c994f621c4599345e264e33f7131aad29f2c7d",
+    "sha256": "61b4d79d55b8db2dc1c0e2848dc02757c79879b9945a92efec9d866adc1ca68a",
     "resolution": "OWN_PORT",
     "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional."
   }
