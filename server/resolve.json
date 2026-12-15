@@ -435,7 +435,9 @@
     "mr_deps": [],
     "mr_status": "OK",
     "cf_status": "OK",
-    "cf_file": "create-1.21.1-6.0.10.jar"
+    "cf_file": "create-1.21.1-6.0.10.jar",
+    "sha256": "3e419d62ef0ea19986b07471460d1440d7c89368a0d469e547f9318784665fdf",
+    "note": "наш jar-патч под эпоху: из data/create/recipe/crafting/kinetics удалены рецепты steam_engine и empty_blaze_burner (предметы остаются в реестре, но их нельзя получить)"
   },
   {
     "jar": "create-drafting-posters-1.20.1-1.4.0.jar",
@@ -482,7 +484,9 @@
     ],
     "mr_status": "OK",
     "cf_status": "OK",
-    "cf_file": "createbigcannons-5.11.7+mc.1.21.1.jar"
+    "cf_file": "createbigcannons-5.11.7+mc.1.21.1.jar",
+    "sha256": "70386be84006dfee55944f58c79c0b536bd19450fd86ad7038f16e0e20b04a89",
+    "note": "наш jar-патч под эпоху: удалены рецепты стали, незерита, всех автопушек, AP/HE/шрапнель/дымовых/жидкостных снарядов, взрывателей, нитро-цепочки, скорострельных замков и cannon_welder; остались дерево, кованое железо, чугун и бронза с ядром, картечью и мортирной бомбой"
   },
   {
     "jar": "curios-forge-5.14.1+1.20.1.jar",

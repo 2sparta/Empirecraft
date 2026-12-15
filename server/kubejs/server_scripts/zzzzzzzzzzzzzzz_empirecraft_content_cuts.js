@@ -9,8 +9,9 @@ const REMOVED_OUTPUTS = [
   /(red_steel|blue_steel|bismuth_bronze|black_bronze)/,
   // TFC preserves: the pack has no sugar industry, so jars never appear.
   /^tfc:jar\//,
-  // Create Big Cannons: bronze is the ceiling, and only solid shot, mortar and grapeshot remain.
-  /^createbigcannons:(cast_iron|steel|nethersteel|built_up_steel|built_up_nethersteel)/,
+  // Create Big Cannons: cast iron is the ceiling, and only solid shot, mortar and grapeshot remain.
+  // Cast iron itself (ingots, blocks, barrels, breeches) stays, so it is not in this pattern.
+  /^createbigcannons:(steel|nethersteel|built_up_steel|built_up_nethersteel)/,
   /^createbigcannons:(ap_|he_|shrapnel|fluid_|smoke|autocannon)/
 ];
 
