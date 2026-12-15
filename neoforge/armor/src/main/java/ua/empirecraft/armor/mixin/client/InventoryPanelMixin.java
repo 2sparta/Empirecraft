@@ -206,7 +206,7 @@ public abstract class InventoryPanelMixin extends AbstractContainerScreen<Invent
          }
 
          Slot var16 = this.hoveredSlot;
-         if (var16 != null && var16.index >= 46 && var16.index < 58) {
+         if (var16 != null && var16.index >= 46 && var16.index < 58 && !var16.hasItem()) {
             int var17 = var16.index - 46;
             var1.renderTooltip(this.font, ArmorLabels.slot(var17 / 4, var17 % 4), var2, var3);
          }

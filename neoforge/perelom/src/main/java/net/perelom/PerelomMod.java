@@ -20,6 +20,7 @@ import net.perelom.init.PerelomModItems;
 import net.perelom.init.PerelomModTabs;
 import net.perelom.network.OpenplayerhpMessage;
 import net.perelom.registry.PerelomMenus;
+import net.perelom.world.RiverWaterNormalizer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -68,5 +69,9 @@ public class PerelomMod {
       }
 
       workQueue.removeAll(var2);
+
+      if (var1.getServer() != null) {
+         var1.getServer().getAllLevels().forEach(RiverWaterNormalizer::onServerTick);
+      }
    }
 }

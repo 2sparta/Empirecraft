@@ -19,6 +19,7 @@ public class LegInjuryMovementManager {
    };
    private static final ResourceLocation SPEED_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("perelom", "leg_fracture_slowdown");
    private static final Set<UUID> FORCED_CROUCH = Collections.newSetFromMap(new ConcurrentHashMap<>());
+   private static final Set<UUID> PRONE_PLAYERS = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
    public static int countLegFractures(Player var0) {
       if (var0 == null) {
@@ -97,24 +98,26 @@ public class LegInjuryMovementManager {
    }
 
    private static void updateForcedProne(ServerPlayer var0, boolean var1) {
-      Pose var2 = var0.getPose();
-      if (!DownedBridge.isDowned(var0)) {
-         if (var1) {
-            if (var2 != Pose.SWIMMING) {
-               var0.setPose(Pose.SWIMMING);
-               if (BodyDamageConfig.DEBUG_LOGGING) {
-                  System.out
-                     .println(
-                        "[BodyDamage] Leg restriction: PRONE (forced crawling) Player=" + var0.getScoreboardName() + " LegFractures=" + countLegFractures(var0)
-                     );
-               }
-            }
-         } else if (var2 != null) {
-            var0.setPose(Pose.STANDING);
+      if (DownedBridge.isDowned(var0)) {
+         return;
+      }
+
+      if (var1) {
+         if (var0.getPose() != Pose.SWIMMING) {
+            var0.setPose(Pose.SWIMMING);
+            PRONE_PLAYERS.add(var0.getUUID());
             if (BodyDamageConfig.DEBUG_LOGGING) {
                System.out
-                  .println("[BodyDamage] Leg restriction: PRONE released Player=" + var0.getScoreboardName() + " LegFractures=" + countLegFractures(var0));
+                  .println(
+                     "[BodyDamage] Leg restriction: PRONE (forced crawling) Player=" + var0.getScoreboardName() + " LegFractures=" + countLegFractures(var0)
+                  );
             }
+         }
+      } else if (PRONE_PLAYERS.remove(var0.getUUID())) {
+         var0.setPose(Pose.STANDING);
+         if (BodyDamageConfig.DEBUG_LOGGING) {
+            System.out
+               .println("[BodyDamage] Leg restriction: PRONE released Player=" + var0.getScoreboardName() + " LegFractures=" + countLegFractures(var0));
          }
       }
    }

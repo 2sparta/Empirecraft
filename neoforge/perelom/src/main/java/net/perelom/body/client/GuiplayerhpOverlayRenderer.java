@@ -23,6 +23,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent.Render.Foreground;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.perelom.body.BodyDamageAPI;
 import net.perelom.body.BodyDamageConfig;
 import net.perelom.body.BodyPart;
@@ -65,9 +66,6 @@ public class GuiplayerhpOverlayRenderer {
             GuiGraphics var4 = var0.getGuiGraphics();
             int var5 = var0.getMouseX() - var2.getGuiLeft();
             int var6 = var0.getMouseY() - var2.getGuiTop();
-            boolean var7 = false;
-            BodyPart var8 = null;
-            BodyPartData var9 = null;
 
             for (int var10 = 0; var10 < 22; var10++) {
                BodyPart var15 = BodyPart.fromSlotIndex(var10);
@@ -116,25 +114,51 @@ public class GuiplayerhpOverlayRenderer {
                      float var20 = Mth.clamp(var14.getHealingProgress(), 0.0F, 1.0F);
                      drawTreatmentIndicator(var4, var17, var18, var20);
                   }
+               }
+            }
+         }
+      }
+   }
 
-                  boolean var21 = var5 >= var17 && var5 < var17 + 16 && var6 >= var18 && var6 < var18 + 16;
-                  if (var21) {
-                     var7 = true;
-                     var8 = var15;
-                     var9 = var14;
+   /** Tooltips are drawn after the screen (and after vanilla item tooltips), next to the cursor. */
+   @SubscribeEvent
+   public static void onRenderPost(ScreenEvent.Render.Post var0) {
+      if (var0.getScreen() instanceof GuiplayerhpScreen var1) {
+         LocalPlayer var2 = Minecraft.getInstance().player;
+         if (var2 != null) {
+            GuiGraphics var3 = var0.getGuiGraphics();
+            int[] var4 = mouse(var0.getMouseX(), var0.getMouseY());
+            int var5 = var4[0] - var1.getGuiLeft();
+            int var6 = var4[1] - var1.getGuiTop();
+            BodyPart var7 = null;
+            BodyPartData var8 = null;
+
+            for (int var9 = 0; var9 < 22 && var9 < ((GuiplayerhpMenu)var1.getMenu()).slots.size(); var9++) {
+               BodyPart var10 = BodyPart.fromSlotIndex(var9);
+               if (var10 != null) {
+                  BodyPartData var11 = BodyDamageAPI.getPartData(var2, var10);
+                  if (var11 != null && var11.hasInjury() && var11.getInjuryType().getTextureLocation() != null) {
+                     Slot var12 = (Slot)((GuiplayerhpMenu)var1.getMenu()).slots.get(var9);
+                     if (var5 >= var12.x && var5 < var12.x + 16 && var6 >= var12.y && var6 < var12.y + 16) {
+                        var7 = var10;
+                        var8 = var11;
+                     }
                   }
                }
             }
 
-            BodyPart.BodyGroup var22 = hoveredGroup(var0.getMouseX(), var0.getMouseY(), var2.getGuiLeft(), var2.getGuiTop());
-            if (var7 && var9 != null && var8 != null) {
-               drawInjuryTooltip(var4, var5, var6, var8, var9);
-               if (var22 != null && Screen.hasAltDown()) {
-                  drawLimbTooltip(var4, Minecraft.getInstance().font, var3, var0.getMouseX(), var0.getMouseY() + 34, var2.getGuiLeft(), var2.getGuiTop());
+            var3.pose().pushPose();
+            var3.pose().translate((float)var1.getGuiLeft(), (float)var1.getGuiTop(), 0.0F);
+            if (var7 != null) {
+               drawInjuryTooltip(var3, var5, var6, var7, var8);
+               if (hoveredGroup(var5, var6, 0, 0) != null && Screen.hasAltDown()) {
+                  drawLimbTooltip(var3, Minecraft.getInstance().font, var2, var5, var6 + 34);
                }
-            } else if (var22 != null) {
-               drawLimbTooltip(var4, Minecraft.getInstance().font, var3, var0.getMouseX(), var0.getMouseY(), var2.getGuiLeft(), var2.getGuiTop());
+            } else if (hoveredGroup(var5, var6, 0, 0) != null) {
+               drawLimbTooltip(var3, Minecraft.getInstance().font, var2, var5, var6);
             }
+
+            var3.pose().popPose();
          }
       }
    }
@@ -152,12 +176,9 @@ public class GuiplayerhpOverlayRenderer {
    }
 
    /** Hovering a limb on the body figure shows its pool, skin, muscle and infection. */
-   public static void drawLimbTooltip(GuiGraphics var0, Font var1, Player var2, int var3, int var4, int var5, int var6) {
+   public static void drawLimbTooltip(GuiGraphics var0, Font var1, Player var2, int var3, int var4) {
       if (var2 != null && var1 != null) {
-         int[] var10 = mouse(var3, var4);
-         var3 = var10[0];
-         var4 = var10[1];
-         BodyPart.BodyGroup var7 = hoveredGroup(var3, var4, var5, var6);
+         BodyPart.BodyGroup var7 = hoveredGroup(var3, var4, 0, 0);
          if (var7 != null) {
             java.util.List<Component> var8 = new java.util.ArrayList<>();
             var8.add(Component.translatable(nameKey(var7)));
