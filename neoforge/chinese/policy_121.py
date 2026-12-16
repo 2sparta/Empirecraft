@@ -54,7 +54,10 @@ def policy(names):
             ("armorcastingtable", "empirecraft_armory:armorer_table"),
             ("ancient_gem_ore", "minecraft:stone"),
             ("deepslate_ancient_gem_ore", "minecraft:deepslate"),
-            ("ancient_gem_block", "minecraft:stone")]:
+            ("ancient_gem_block", "minecraft:stone"),
+            ("armorer_table", "empirecraft_armory:armorer_table"),
+            ("stone", "minecraft:stone"),
+            ("deepslate", "minecraft:deepslate")]:
         aliases[NS + name] = target
     return aliases
 

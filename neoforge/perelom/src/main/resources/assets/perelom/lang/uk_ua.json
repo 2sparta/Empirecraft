@@ -49,6 +49,7 @@
   "gui.perelom.injury.scratch": "Подряпина",
   "gui.perelom.injury.bite": "Укус",
   "gui.perelom.injury.fracture": "Перелом",
+  "gui.perelom.injury.open_fracture": "Відкритий перелом",
   "gui.perelom.injury.open_wound": "Відкрита рана",
   "gui.perelom.injury.bruise": "Забій",
   "gui.perelom.injury.burn": "Опік",

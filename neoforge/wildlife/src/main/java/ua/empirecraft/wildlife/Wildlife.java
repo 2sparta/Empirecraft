@@ -14,6 +14,7 @@ public final class Wildlife {
         Rules.load();
         NeoForge.EVENT_BUS.register(new SpawnGate());
         NeoForge.EVENT_BUS.register(new BeastHealth());
+        NeoForge.EVENT_BUS.register(new PredatorAggro());
         NeoForge.EVENT_BUS.register(new NearbySpawner());
         NeoForge.EVENT_BUS.register(new PlantSeeder());
     }

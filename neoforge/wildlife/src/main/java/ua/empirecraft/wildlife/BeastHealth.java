@@ -78,6 +78,8 @@ public final class BeastHealth {
     );
 
     private static final String FLAG = "empirecraft_beast_health";
+    private static final String BASE = "empirecraft_beast_base";
+    private static final double EXTRA = 2.0;
 
     @SubscribeEvent
     public void onEntityJoin(EntityJoinLevelEvent event) {
@@ -87,15 +89,26 @@ public final class BeastHealth {
 
     private static void applyTo(net.minecraft.world.entity.Entity entity) {
         if (!(entity instanceof LivingEntity living)) return;
-        if (living.getPersistentData().getBoolean(FLAG)) return;
         EntityType<?> type = living.getType();
         String id = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
         Double multiplier = HEALTH_MULTIPLIER.get(id);
         if (multiplier == null) return;
-        living.getPersistentData().putBoolean(FLAG, true);
         AttributeInstance health = living.getAttribute(Attributes.MAX_HEALTH);
-        if (health == null || health.getValue() >= 1000.0) return;
-        health.setBaseValue(Math.round(health.getValue() * multiplier));
+        if (health == null) return;
+        net.minecraft.nbt.CompoundTag data = living.getPersistentData();
+        double base;
+        if (data.contains(BASE)) {
+            base = data.getDouble(BASE);
+        } else if (data.getBoolean(FLAG)) {
+            base = health.getBaseValue() / multiplier;
+        } else {
+            base = health.getBaseValue();
+        }
+        data.putBoolean(FLAG, true);
+        data.putDouble(BASE, base);
+        double target = Math.round(base * multiplier * EXTRA);
+        if (target <= 0 || target >= 1000.0 || Math.abs(health.getBaseValue() - target) <= 0.5) return;
+        health.setBaseValue(target);
         living.setHealth(living.getMaxHealth());
     }
 }

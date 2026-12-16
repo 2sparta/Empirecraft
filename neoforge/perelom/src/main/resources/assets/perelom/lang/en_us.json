@@ -49,6 +49,7 @@
   "gui.perelom.injury.scratch": "Scratch",
   "gui.perelom.injury.bite": "Bite",
   "gui.perelom.injury.fracture": "Fracture",
+  "gui.perelom.injury.open_fracture": "Open fracture",
   "gui.perelom.injury.open_wound": "Open wound",
   "gui.perelom.injury.bruise": "Bruise",
   "gui.perelom.injury.burn": "Burn",

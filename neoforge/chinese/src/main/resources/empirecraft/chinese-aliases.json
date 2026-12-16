@@ -4,7 +4,9 @@
  "chineseweapons:ancient_gem_ore": "minecraft:stone",
  "chineseweapons:armor_casting_table": "empirecraft_armory:armorer_table",
  "chineseweapons:armorcastingtable": "empirecraft_armory:armorer_table",
+ "chineseweapons:armorer_table": "empirecraft_armory:armorer_table",
  "chineseweapons:black_chui_armor_forging_stone": "minecraft:paper",
+ "chineseweapons:deepslate": "minecraft:deepslate",
  "chineseweapons:deepslate_ancient_gem_ore": "minecraft:deepslate",
  "chineseweapons:diamond_armor_pieces": "empirecraft_armory:pattern_lamellar_panel",
  "chineseweapons:diamond_armor_pieces_plate": "empirecraft_armory:pattern_lamellar_panel",
@@ -129,6 +131,7 @@
  "chineseweapons:netherite_mountain_character_armor_pieces_plate": "empirecraft_armory:pattern_lamellar_panel",
  "chineseweapons:netherite_suanni_helmet": "chineseweapons:iron_suanni_helmet",
  "chineseweapons:netherite_tang_dynasty_horse_armor": "chineseweapons:iron_tang_dynasty_horse_armor",
+ "chineseweapons:stone": "minecraft:stone",
  "chineseweapons:stone_armor_pieces": "empirecraft_armory:pattern_lamellar_panel",
  "chineseweapons:stone_armor_pieces_plate": "empirecraft_armory:pattern_lamellar_panel",
  "chineseweapons:tang_dynasty_infantry_armor_forging_stone": "minecraft:paper"

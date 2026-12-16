@@ -47,7 +47,31 @@ public final class InventoryClicks {
       return var5;
    }
 
+   private static void removeCurio(Slot var0, Player var1) {
+      var0.set(ItemStack.EMPTY);
+      if (!var0.getItem().isEmpty() && var0 instanceof top.theillusivec4.curios.common.inventory.CurioSlot var2) {
+         top.theillusivec4.curios.api.CuriosApi.getCuriosHelper()
+            .setEquippedCurio(var1, var2.getIdentifier(), var2.getSlotContext().index(), ItemStack.EMPTY);
+      }
+   }
+
    public static boolean handle(AbstractContainerMenu var0, int var1, int var2, ClickType var3, Player var4) {
+      if (var3 == ClickType.QUICK_MOVE && var1 >= 0 && var1 < var0.slots.size()) {
+         Slot var30 = var0.getSlot(var1);
+         if (var30 instanceof top.theillusivec4.curios.common.inventory.CurioSlot) {
+            ItemStack var19 = var30.getItem();
+            if (!var19.isEmpty() && var30.mayPickup(var4)) {
+               removeCurio(var30, var4);
+               if (var30.getItem().isEmpty() && !var4.getInventory().add(var19.copy())) {
+                  var30.set(var19);
+               }
+
+               var0.broadcastChanges();
+               return true;
+            }
+         }
+      }
+
       if (var0 == var4.inventoryMenu && var1 >= 0 && var1 < var0.slots.size()) {
          Slot var5 = var0.getSlot(var1);
          if (var3 == ClickType.QUICK_MOVE || var3 == ClickType.THROW) {
@@ -55,14 +79,16 @@ public final class InventoryClicks {
             if (var6 != null && var6.owns(var5)) {
                ItemStack var19 = var5.getItem();
                if (!var19.isEmpty() && var5.mayPickup(var4)) {
-                  ItemStack var21 = var19.copy();
-                  if (var3 == ClickType.THROW) {
-                     var4.drop(var21, true);
-                  } else if (!var4.getInventory().add(var21)) {
-                     return true;
+                  removeCurio(var5, var4);
+                  if (var5.getItem().isEmpty()) {
+                     ItemStack var21 = var19.copy();
+                     if (var3 == ClickType.THROW) {
+                        var4.drop(var21, true);
+                     } else if (!var4.getInventory().add(var21)) {
+                        var5.set(var19);
+                     }
                   }
 
-                  var5.set(ItemStack.EMPTY);
                   var0.broadcastChanges();
                   return true;
                }

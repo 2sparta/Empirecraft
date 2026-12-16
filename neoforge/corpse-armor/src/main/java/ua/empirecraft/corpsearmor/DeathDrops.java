@@ -16,7 +16,6 @@ public final class DeathDrops {
             java.util.Collection<ItemEntity> drops = event.getDrops();
             if (!drops.isEmpty()) {
                 drops.clear();
-                event.setCanceled(true);
             }
         }
     }
