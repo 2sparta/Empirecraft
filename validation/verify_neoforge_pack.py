@@ -163,38 +163,63 @@ def check_jar(path: Path, problems: list, seen_ids: dict, classes_by_jar: dict):
 
 
 def check_contracts(classes_by_jar: dict, problems: list):
-    """townyrecruits ↔ townyforge: the recruits bridge must call methods the towns jar really has."""
-    towns = {jar: infos for jar, infos in classes_by_jar.items() if "ua/empirecraft/townyforge/TownyForge" in infos}
-    recruits = {jar: infos for jar, infos in classes_by_jar.items() if "ua/townyrecruits/TownyAccess" in infos}
-    if not recruits:
+    """Every mod that reaches into the towns mod must call members the installed towns jar really has.
+
+    townyrecruits must read TownyForge.integrationSnapshot(); the registry uses townyforge.api.Countries;
+    feudal uses TownStore and friends directly. A field or method referenced from any other jar under
+    ua/empirecraft/townyforge/ is looked up in that class and its supertypes inside the towns jar.
+    """
+    towns = [jar for jar, infos in classes_by_jar.items() if "ua/empirecraft/townyforge/TownyForge" in infos]
+    users = {jar: infos for jar, infos in classes_by_jar.items()
+             if jar not in towns and any(owner.startswith(TOWNS_PACKAGE) for info in infos.values() for owner, _ in info.member_refs)}
+    if not users:
         return
     if not towns:
-        problems.append("townyrecruits is installed but the towns mod (ua.empirecraft.townyforge) is not")
+        problems.append(f"{sorted(users)} use the towns mod (ua.empirecraft.townyforge), which is not installed")
         return
-    towns_jar = next(iter(towns))
-    declared = declared_methods(towns_jar)
-    for jar, infos in recruits.items():
-        access = infos["ua/townyrecruits/TownyAccess"]
-        used = {name for owner, name in access.member_refs if owner == "ua/empirecraft/townyforge/TownyForge"}
-        if "integrationSnapshot" not in used:
-            problems.append(f"{jar}: TownyAccess does not read TownyForge.integrationSnapshot()")
-        missing = used - declared
+    tables = _DECLARED[towns[0]]
+    for jar, infos in sorted(users.items()):
+        if "ua/townyrecruits/TownyAccess" in infos:
+            used = {name for owner, name in infos["ua/townyrecruits/TownyAccess"].member_refs if owner == "ua/empirecraft/townyforge/TownyForge"}
+            if "integrationSnapshot" not in used:
+                problems.append(f"{jar}: TownyAccess does not read TownyForge.integrationSnapshot()")
+        missing = set()
+        for info in infos.values():
+            for owner, name in info.member_refs:
+                if owner.startswith(TOWNS_PACKAGE) and not resolves(tables, owner, name):
+                    missing.add(f"{owner.rsplit('/', 1)[-1]}.{name}")
         if missing:
-            problems.append(f"{jar}: calls TownyForge methods missing from {towns_jar}: {sorted(missing)}")
+            problems.append(f"{jar}: uses members missing from {towns[0]}: {sorted(missing)[:8]}")
 
 
+TOWNS_PACKAGE = "ua/empirecraft/townyforge/"
+OBJECT_MEMBERS = {"<init>", "equals", "hashCode", "toString", "getClass", "clone", "notify", "notifyAll", "wait", "finalize"}
 _DECLARED = {}
 
 
-def declared_methods(jar_name):
-    """Method names declared by TownyForge, read from the method table of its class file."""
-    return _DECLARED.get(jar_name, set())
+def resolves(tables, owner, name):
+    """True when owner (or a supertype inside the towns jar) declares name; supertypes outside it are trusted."""
+    seen = set()
+    while owner and owner not in seen:
+        seen.add(owner)
+        if owner == "java/lang/Object":
+            return name in OBJECT_MEMBERS
+        if owner not in tables:
+            return not owner.startswith(TOWNS_PACKAGE)
+        names, parent = tables[owner]
+        if name in names:
+            return True
+        owner = parent
+    return False
 
 
 def method_table(data: bytes):
-    """Names of the fields and methods a class declares."""
+    """Names of the fields and methods a class declares, and its superclass."""
     pool, pos = constant_pool(data)
     text = {i: v for i, (tag, v) in pool.items() if tag == 1}
+    classes = {i: v for i, (tag, v) in pool.items() if tag == 7}
+    super_index = struct.unpack(">H", data[pos + 4:pos + 6])[0]
+    parent = text.get(classes.get(super_index), "")
     pos += 6
     interfaces = struct.unpack(">H", data[pos:pos + 2])[0]
     pos += 2 + 2 * interfaces
@@ -208,7 +233,7 @@ def method_table(data: bytes):
             pos += 8
             for _ in range(attributes):
                 pos += 6 + struct.unpack(">I", data[pos + 2:pos + 6])[0]
-    return names
+    return names, parent
 
 
 def main():
@@ -223,7 +248,8 @@ def main():
         check_jar(jar, problems, seen_ids, classes_by_jar)
         if any(name == "ua/empirecraft/townyforge/TownyForge" for name in classes_by_jar.get(jar.name, {})):
             with zipfile.ZipFile(jar) as archive:
-                _DECLARED[jar.name] = method_table(archive.read("ua/empirecraft/townyforge/TownyForge.class"))
+                _DECLARED[jar.name] = {entry[:-6]: method_table(archive.read(entry)) for entry in archive.namelist()
+                                       if entry.startswith(TOWNS_PACKAGE) and entry.endswith(".class")}
     check_contracts(classes_by_jar, problems)
     warnings = [p for p in problems if p.split(":", 1)[0] in KNOWN_ISSUES]
     problems = [p for p in problems if p not in warnings]
