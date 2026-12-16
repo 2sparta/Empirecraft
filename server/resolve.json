@@ -1223,12 +1223,12 @@
     "sha256": "9b4fa2e08b81248060d00fb6fe6358e309d3d64400a14377dc16583105b315f0"
   },
   {
-    "jar": "empirecraft-stamina-1.4.9.jar",
+    "jar": "empirecraft-stamina-1.4.10.jar",
     "kind": "own",
-    "note": "1.4.9: максимальна стаміна ×8 (100 → 800) у дефолті мода і серверному конфізі",
+    "note": "1.4.10: максимальна стаміна ×8 (100 → 800) у дефолті мода і серверному конфізі",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "30bb611a1b1cadffa37b69685550c29fa1fc376930ea00d1b7f1b79696defc38"
+    "sha256": "77d375e4760c3a8c78df205fee566f66c2a7018e47f4da7e3c6a832a115d9311"
   },
   {
     "jar": "empirecraft-tfc-1.1.4.jar",

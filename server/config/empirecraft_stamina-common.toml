@@ -43,13 +43,13 @@
 [recovery]
 	# Default: 2.16
 	# Range: 0.0 ~ 100.0
-	regen_idle = 6.0
-	# Default: 1.08
+	regen_idle = 18.0
+	# Default: 3.24
 	# Range: 0.0 ~ 100.0
-	regen_walk = 3.0
-	# Default: 0.86
+	regen_walk = 9.0
+	# Default: 2.58
 	# Range: 0.0 ~ 100.0
-	regen_sneak = 2.4
+	regen_sneak = 7.2
 	#Recovery multiplier with the visor down
 	# Default: 0.45
 	# Range: 0.05 ~ 1.0
