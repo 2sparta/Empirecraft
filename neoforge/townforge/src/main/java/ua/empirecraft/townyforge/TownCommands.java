@@ -27,7 +27,8 @@ public final class TownCommands {
                         .then(Commands.literal("status").executes(TownCommands::provisionStatus))
                         .then(Commands.literal("deposit").executes(TownCommands::provisionDeposit)))
                 .then(Commands.literal("new")
-                        .then(Commands.argument("name", StringArgumentType.word()).executes(TownCommands::create)))
+                        // greedyString: Brigadier's word() accepts only Latin letters, so «Розбійники_Назва» could not be typed.
+                        .then(Commands.argument("name", StringArgumentType.greedyString()).executes(TownCommands::create)))
                 .then(Commands.literal("claim").executes(TownCommands::claim))
                 .then(Commands.literal("unclaim").executes(TownCommands::unclaim))
                 .then(Commands.literal("info").executes(TownCommands::info))
@@ -174,6 +175,8 @@ public final class TownCommands {
         return context.getSource().getPlayerOrException();
     }
 
+    static final java.util.regex.Pattern NAME = java.util.regex.Pattern.compile("[\\p{L}\\p{N}_\\-]+");
+
     private static int create(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
         TownStore store = TownyForge.store();
@@ -181,6 +184,10 @@ public final class TownCommands {
         String name = StringArgumentType.getString(context, "name");
         if (name.length() < 3 || name.length() > 24) {
             say(context, "Назва міста — від 3 до 24 символів");
+            return 0;
+        }
+        if (!NAME.matcher(name).matches()) {
+            say(context, "Назва — лише літери (зокрема кирилиця), цифри, «_» і «-», без пробілів");
             return 0;
         }
         if (store.townByName(name) != null) {

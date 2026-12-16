@@ -71,6 +71,7 @@ public final class EmcDebug {
         lines.add(section("Календар TFC", () -> "доба " + TownyForge.calendarDay()));
         lines.add(section("Рекрути", () -> recruits()));
         lines.add(section("Discord", () -> discord(server)));
+        lines.add(section("Реєстр будівель", EmcDebug::registry));
         return lines;
     }
 
@@ -110,6 +111,17 @@ public final class EmcDebug {
             return "ще не перевірено: перший перепис іде за кілька секунд після старту, повторіть /emc debug";
         return (Boolean.TRUE.equals(ready) ? "готово" : "ПОМИЛКА не готово (див. лог 'Towns (townyforge) unavailable')")
                 + "; " + seen + (census == null || String.valueOf(census).isEmpty() ? "" : "; перепис: " + census);
+    }
+
+    /** {@code ua.empirecraft.registry.EmpireRegistry.status()}, when the registry mod is installed. */
+    static String registry() {
+        try {
+            return String.valueOf(Class.forName("ua.empirecraft.registry.EmpireRegistry").getMethod("status").invoke(null));
+        } catch (ClassNotFoundException absent) {
+            return "мода немає";
+        } catch (ReflectiveOperationException broken) {
+            return "ПОМИЛКА " + broken;
+        }
     }
 
     /** {@code ua.empirecraft.feudal.DiscordNotifications}: configuration state and the outbox size. */
