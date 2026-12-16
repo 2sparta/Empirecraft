@@ -40,6 +40,22 @@ public final class LayerInventory {
          }
       }
 
+      public ItemStack removeItem(int var1, int var2) {
+         if (LayerInventory.this.syncing || var1 < 0 || var1 >= 12) {
+            return super.removeItem(var1, var2);
+         }
+
+         ItemStack var3 = this.getItem(var1);
+         if (var3.isEmpty() || var2 <= 0) {
+            return ItemStack.EMPTY;
+         }
+
+         ItemStack var4 = var3.copyWithCount(Math.min(var2, var3.getCount()));
+         ItemStack var5 = var3.getCount() > var2 ? var3.copyWithCount(var3.getCount() - var2) : ItemStack.EMPTY;
+         this.setItem(var1, var5);
+         return var4;
+      }
+
       public void setChanged() {
          super.setChanged();
          if (!LayerInventory.this.syncing && LayerInventory.this.player != null && !LayerInventory.this.player.level().isClientSide) {

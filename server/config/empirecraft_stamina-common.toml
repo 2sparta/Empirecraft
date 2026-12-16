@@ -2,8 +2,8 @@
 [core]
 	#Size of the short-term breath bar
 	# Default: 100.0
-	# Range: 10.0 ~ 1000.0
-	max_stamina = 100.0
+	# Range: 10.0 ~ 8000.0
+	max_stamina = 800.0
 	#Share of the bar the long-term fatigue can take away at 100
 	# Default: 0.55
 	# Range: 0.0 ~ 0.9

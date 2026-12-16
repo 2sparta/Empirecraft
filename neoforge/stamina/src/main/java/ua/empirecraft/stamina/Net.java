@@ -126,7 +126,7 @@ public final class Net {
     }
 
     /** Values the HUD reads; filled by {@link Sync}. */    public static final class ClientState {
-        public static double stamina = 100.0, ceiling = 100.0, fatigue = 0.0;
+        public static double stamina = 800.0, ceiling = 800.0, fatigue = 0.0;
         public static boolean visor = false;
         /** False until a server has sent its first state: without it the bar would lie. */
         public static boolean synced = false;

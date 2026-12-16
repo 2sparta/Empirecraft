@@ -858,14 +858,14 @@
     "note": "1.21.1 port of the Thirty Years War aim overlay: cancels VanillaGuiLayers.CROSSHAIR for a charged GunItem and draws the pack crosshair plus elevation; RenderGuiLayerEvent.Pre (NeoForge 21.1), client only"
   },
   {
-    "jar": "empirecraft-armor-1.3.9.jar",
+    "jar": "empirecraft-armor-1.3.10.jar",
     "key": "empirecraft_armor",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "sha256": "2e9cfc526165526f90583b8e0cb79cd313e8a15c1866c56100fc0732de4ed781",
-    "note": "1.3.9: шари броні тепер знімаються/замінюються за слотом і рангом, а не за точною рівністю стаку — після зносу броні (урон) панель більше не копіює старі предмети в інвентар; після hurtArmor панель оновлюється; залишок стосу в руці при заміні не губиться"
+    "sha256": "696ff7e8fb252cd9b0af764d7fd2e0dfb569911095f7f1ccdc20a6a0ebe35c8d",
+    "note": "1.3.10: снятие шару броні зі слотів панелі (подкладки) більше не дюпає — removeItem тепер іде через сетItem/apply, тому шар справді знімається зі слоту броні"
   },
   {
     "jar": "empirecraft-armory-1.3.3.jar",
@@ -1223,12 +1223,12 @@
     "sha256": "9b4fa2e08b81248060d00fb6fe6358e309d3d64400a14377dc16583105b315f0"
   },
   {
-    "jar": "empirecraft-stamina-1.4.8.jar",
+    "jar": "empirecraft-stamina-1.4.9.jar",
     "kind": "own",
-    "note": "Спринт витрачає витривалість і в стіну/воду/драбину (не лише за рухом), удар цінується за фактичним ATTACK_DAMAGE (база зброї + модифікатори), а не лише за модифікаторами",
+    "note": "1.4.9: максимальна стаміна ×8 (100 → 800) у дефолті мода і серверному конфізі",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "f49f0d3f71c2452ed168bae3119b8c3e708b8ca27553444e1eefbcd0f2301446"
+    "sha256": "30bb611a1b1cadffa37b69685550c29fa1fc376930ea00d1b7f1b79696defc38"
   },
   {
     "jar": "empirecraft-tfc-1.1.4.jar",

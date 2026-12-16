@@ -72,7 +72,7 @@ public final class StaminaConfig {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Two-stage stamina model").push("core");
-        MAX_STAMINA = b.comment("Size of the short-term breath bar").defineInRange("max_stamina", 100.0, 10.0, 1000.0);
+        MAX_STAMINA = b.comment("Size of the short-term breath bar").defineInRange("max_stamina", 800.0, 10.0, 8000.0);
         CEILING_LOSS = b.comment("Share of the bar the long-term fatigue can take away at 100").defineInRange("ceiling_loss", 0.55, 0.0, 0.9);
         REGEN_COMBAT_DELAY = b.comment("Seconds without blows before recovery resumes").defineInRange("regen_combat_delay", 2, 0, 20);
         b.pop();
