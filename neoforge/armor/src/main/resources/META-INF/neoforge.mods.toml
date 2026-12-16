@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="empirecraft_armor"
-version="1.3.8"
+version="1.3.9"
 displayName="Empirecraft Layered Armor"
 description='''Wear padded armor, mail and outer armor sequentially with independent durability and a synchronized inventory view.'''
 [[mixins]]

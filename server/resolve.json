@@ -710,7 +710,7 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "createbigcannons-5.11.7+mc.1.21.1.jar",
-    "sha256": "70386be84006dfee55944f58c79c0b536bd19450fd86ad7038f16e0e20b04a89",
+    "sha256": "b56411f44aeaff615d22a560c69cc40c1590880944c3bba6e1ffebc2ca1473d3",
     "note": "наш jar-патч под эпоху: удалены рецепты стали, незерита, всех автопушек, AP/HE/шрапнель/дымовых/жидкостных снарядов, взрывателей, нитро-цепочки, скорострельных замков и cannon_welder; остались дерево, кованое железо, чугун и бронза с ядром, картечью и мортирной бомбой"
   },
   {
@@ -858,14 +858,14 @@
     "note": "1.21.1 port of the Thirty Years War aim overlay: cancels VanillaGuiLayers.CROSSHAIR for a charged GunItem and draws the pack crosshair plus elevation; RenderGuiLayerEvent.Pre (NeoForge 21.1), client only"
   },
   {
-    "jar": "empirecraft-armor-1.3.8.jar",
+    "jar": "empirecraft-armor-1.3.9.jar",
     "key": "empirecraft_armor",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "sha256": "00fc3bc1c0529acb8a3d404bd716c5539d47a66c3ca4771fd4932b1516d4b530",
-    "note": "Багатошаровий обладунок 1.3.0: кнопка травм — квадрат 14×14 під кнопкою розгортання шарів, іконка кістки, тріснута при травмі важчій за глибокий поріз; комірки шарів кладуть предмет через звичайну механіку слота (власний обробник кліку губив предмет), шари розкладаються за рангом. Внутрішні шари живуть у CUSTOM_DATA зовнішнього предмета, захист і атрибути враховуються."
+    "sha256": "2e9cfc526165526f90583b8e0cb79cd313e8a15c1866c56100fc0732de4ed781",
+    "note": "1.3.9: шари броні тепер знімаються/замінюються за слотом і рангом, а не за точною рівністю стаку — після зносу броні (урон) панель більше не копіює старі предмети в інвентар; після hurtArmor панель оновлюється; залишок стосу в руці при заміні не губиться"
   },
   {
     "jar": "empirecraft-armory-1.3.3.jar",

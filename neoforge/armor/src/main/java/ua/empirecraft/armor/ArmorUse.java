@@ -60,14 +60,20 @@ public final class ArmorUse {
                var3.shrink(1);
                var7 = true;
                if (!var8.isEmpty()) {
-                  var1.setItemInHand(var2, var8);
+                  if (var3.isEmpty()) {
+                     var1.setItemInHand(var2, var8);
+                  } else {
+                     var1.getInventory().placeItemBackInInventory(var8);
+                  }
                }
+
                ((LayerInventoryAccess)var1.inventoryMenu).empirecraft$layers().refresh();
             }
          }
 
          if (!var1.level().isClientSide) {
             if (var7) {
+               ((LayerInventoryAccess)var1.inventoryMenu).empirecraft$layers().refresh();
                var1.awardStat(Stats.ITEM_USED.get(var5));
                var1.inventoryMenu.broadcastChanges();
             } else {

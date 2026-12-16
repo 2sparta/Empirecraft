@@ -36,7 +36,7 @@ public final class LayerInventory {
          ItemStack var3 = this.getItem(var1);
          super.setItem(var1, var2);
          if (LayerInventory.this.player != null && !LayerInventory.this.player.level().isClientSide) {
-            LayerInventory.this.apply(var1 % 4, var3, var2);
+            LayerInventory.this.apply(var1, var3, var2);
          }
       }
 
@@ -168,29 +168,34 @@ public final class LayerInventory {
    }
 
    private void apply(int var1, ItemStack var2, ItemStack var3) {
-      if (var1 < 0 || var1 > 3) {
-         if (!var2.isEmpty() && !var3.isEmpty()) {
-            this.player.getInventory().placeItemBackInInventory(var2.copy());
-         }
-
+      if (var1 < 0 || var1 >= 12) {
          return;
       }
 
-      EquipmentSlot var4 = LayerData.SLOTS.get(var1);
+      int var11 = var1 % 4;
+      int var12 = var1 / 4;
+      EquipmentSlot var4 = LayerData.SLOTS.get(var11);
       List<ItemStack> var5 = LayerData.pieces(this.player.getItemBySlot(var4));
       if (!var2.isEmpty()) {
-         boolean var6 = false;
-
+         int var13 = -1;
          for (int var7 = 0; var7 < var5.size(); var7++) {
-            if (ItemStack.isSameItemSameComponents(var5.get(var7), LayerData.plain(var2))) {
-               var5.remove(var7);
-               var6 = true;
+            if (Math.max(0, LayerData.rank(var5.get(var7))) == var12) {
+               var13 = var7;
                break;
             }
          }
 
-         if (!var6) {
-            this.player.getInventory().placeItemBackInInventory(var2.copy());
+         if (var13 < 0) {
+            for (int var7 = 0; var7 < var5.size(); var7++) {
+               if (ItemStack.isSameItemSameComponents(var5.get(var7), LayerData.plain(var2))) {
+                  var13 = var7;
+                  break;
+               }
+            }
+         }
+
+         if (var13 >= 0) {
+            var5.remove(var13);
          }
       }
 

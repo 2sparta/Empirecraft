@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.empirecraft.armor.ArmorWear;
 import ua.empirecraft.armor.LayerData;
+import ua.empirecraft.armor.LayerInventoryAccess;
 
 @Mixin(value = Player.class, remap = false)
 public abstract class ArmorWearMixin {
@@ -37,6 +38,11 @@ public abstract class ArmorWearMixin {
       NonNullList var5 = var4.getInventory().armor;
       if (ArmorWear.anyPrevious()) {
          ArmorWear.restore(var5);
+      }
+
+      if (!var4.level().isClientSide && var4.inventoryMenu instanceof LayerInventoryAccess var6 && var6.empirecraft$layers() != null) {
+         var6.empirecraft$layers().refresh();
+         var4.inventoryMenu.broadcastChanges();
       }
    }
 }
