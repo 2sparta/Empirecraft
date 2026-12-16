@@ -1032,14 +1032,14 @@
     "sha256": "21dcf18f0ef737b97a02fd7d602cd26a56c335606786cb2c87995ca778616795"
   },
   {
-    "jar": "empirecraft-forging-1.2.2.jar",
+    "jar": "empirecraft-forging-1.2.3.jar",
     "key": "forging",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "порт forging-balance 1.2.1 на NeoForge 21.1: SRG→mojmap, CUSTOM_DATA замість тегів, DeferredHolder/Registries, LivingDamageEvent.Pre, BuildCreativeModeTabContentsEvent, MobEffectEvent.Applicable.Result; overgeared прибрано повністю — його роль на immersive_smithing (сталеві листи tfc:metal/sheet/steel, maximilian через immersive_smithing:smithing proto-рецепти); pack_format 34, neoforge.mods.toml",
-    "sha256": "03e0d006522e0fcae70c09fb88dc45afba1da49e535d937e5b6e8385c7b21453"
+    "note": "порт forging-balance 1.2.1 на NeoForge 21.1: SRG→mojmap, CUSTOM_DATA замість тегів, DeferredHolder/Registries, LivingDamageEvent.Pre, BuildCreativeModeTabContentsEvent, MobEffectEvent.Applicable.Result; overgeared прибрано повністю — його роль на immersive_smithing (сталеві листи tfc:metal/sheet/steel, maximilian через immersive_smithing:smithing proto-рецепти); pack_format 34, neoforge.mods.toml. 1.2.3: TfcMetals — інгредієнти рецептів Epic Knights та аддонів (сталь, бронза, залізо/wrought iron, золото, мідь, олово, срібло) переведено на метали TFC і empirecraft_armory:steel_nugget; Gunsmith без приватного CreativeModeTabs.TOOLS_AND_UTILITIES",
+    "sha256": "a059dbe8b467fdc2800c2bd4cf1d643da2dc4552207ba93ca28ddbd38949b840"
   },
   {
     "jar": "empirecraft-handbook-1.0.9-neoforge.jar",
@@ -2495,5 +2495,45 @@
     "cf_status": "NONE",
     "resolution": "REMOVED",
     "note": "сборки под 1.21.1 нет"
+  },
+  {
+    "jar": "epic-knights-slavic-armory-1.21.1-neoforge-2.4.jar",
+    "key": "epic-knights-slavic-armory",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "аддон Epic Knights (ARR, jar не змінено): Slavic Armory 2.4; рецепти переведено на метали TFC модулем empirecraft_forging",
+    "sha256": "c86463b311eb809d4294c66d398276158dd7188d97f661247a6885ca88506d0e"
+  },
+  {
+    "jar": "epic-knights-dark-ages-1.21.1-neoforge-1.6.jar",
+    "key": "epic-knights-dark-ages",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "аддон Epic Knights (ARR, jar не змінено): Dark Ages 1.6; рецепти переведено на метали TFC модулем empirecraft_forging",
+    "sha256": "4a53d77d788ec47acefc3d9aa8f9c00cbb2579355d5ad1d85c0f1b22d9124472"
+  },
+  {
+    "jar": "epic-knights-addon-1.21.1-neoforge-2.5.jar",
+    "key": "epic-knights-addon",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "аддон Epic Knights (ARR, jar не змінено): Epic Knights Addon 2.5 (modId magistuarmoryaddon); рецепти переведено на метали TFC модулем empirecraft_forging",
+    "sha256": "4795a2dc46c6275d8b75cc34895458fcc311f8092295abfe073870269ccfa8fc"
+  },
+  {
+    "jar": "epic-knights-antique-legacy-1.21.1-neoforge-1.14.jar",
+    "key": "epic-knights-antique-legacy",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "аддон Epic Knights (ARR, jar не змінено): Antique Legacy 1.14 (modId antiquelegacy); рецепти переведено на метали TFC модулем empirecraft_forging",
+    "sha256": "60d6ae3d6ac1b191799aa8a09b6c9cc85d3259b6ff6ee20e35cc6b927b859a8a"
   }
 ]

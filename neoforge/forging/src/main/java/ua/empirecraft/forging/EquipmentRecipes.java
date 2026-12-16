@@ -17,6 +17,7 @@ public final class EquipmentRecipes {
             JsonObject data = entry.getValue().getAsJsonObject().deepCopy();
             if (KnightItems.retiredOutput(data)) { iterator.remove(); continue; }
             data = KnightItems.canonicalPlates(data).getAsJsonObject();
+            data = TfcMetals.rewrite(data).getAsJsonObject();
             String type = data.has("type") ? data.get("type").getAsString() : "";
             if (forbidden(data)) iterator.remove();
             else entry.setValue(data);

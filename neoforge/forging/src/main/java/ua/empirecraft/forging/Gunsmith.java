@@ -48,7 +48,7 @@ public final class Gunsmith {
     static final String[] EASY_WHEEL={"siegeworks:firearm_lock","tfc:metal/sheet/steel","create:cogwheel","tfc:ore/pyrite"};
     public Gunsmith(IEventBus bus){
         BLOCKS.register(bus);ITEMS.register(bus);
-        bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e)->{if(e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES)for(var i:ITEMS.getEntries())e.accept(new ItemStack(i.get()),CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);});
+        bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e)->{if(e.getTabKey().location().toString().equals("minecraft:tools_and_utilities"))for(var i:ITEMS.getEntries())e.accept(new ItemStack(i.get()),CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);});
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,Gunsmith::use);
         NeoForge.EVENT_BUS.addListener(Gunsmith::tooltip);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW,Gunsmith::hurt);
