@@ -696,3 +696,18 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
   пробний запуск копії сервера в контейнері → `Done`, `/emc debug` → `Рекрути: готово; schema 2`,
   попереджень `townyforge) unavailable` немає. Гравцем у грі не перевірялось.
 - Збирання в Actions: `.github/workflows/neoforge-towns.yml`, артефакт `empirecraft-towns-stack`.
+
+## Реєстр поселень і будівель (16.12.2026)
+
+Деталі — `docs/design/etap-2-registry.md`, інструкція — `neoforge/registry/README.uk.md`.
+
+- Новий мод `empirecraft-registry-1.0.0` (`/emc buildings`): анкети на поселення (місто, фортеця,
+  село, лігво) і будівлі з вимогами, адмін-панель (нові/прийняті/відхилені, пошук, рішення з
+  причиною, телепорт), офлайн-сповіщення при вході, Discord через бота `feudal` (канал
+  `BUILDINGS` у `config/empirecraft-feudal-discord.json`, поки порожній), розбійницькі країни з
+  лігвом. Меню — серверна скриня, клієнтський мод не потрібен.
+- `empirecraft-towns-1.3.0`: кирилиця в `/town new`, API `ua.empirecraft.townyforge.api.Countries`.
+- Перевірки: `run_registry_tests.py` → `REGISTRY_TESTS_PASS checks=65`; `run_server_itest.py` →
+  `ITEST_PASS` (38 перевірок у першому запуску, 3 після рестарту); режим «лише для читання» при
+  новішій схемі перевірено запуском; `verify_neoforge_pack.py` тепер перевіряє, що кожен jar, який
+  звертається до класів `townyforge`, знаходить потрібні члени. Живим клієнтом не перевірялось.
