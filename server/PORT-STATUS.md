@@ -402,6 +402,14 @@ Jar ще не збирається.
 - `TownCommands.deposit` — `/town deposit <сума>`: списує ЗО з балансу гравця через `EconomyStore.debit` і додає в `town.treasury`, потім `setDirty()`; перевіряє, що гравець у місті і що в гаманці вистачає.
 - Verification: `build.py townforge` → PASS (13 sources, sha256 `da5f6ce2…`), склад jar (28 файлів) той самий, що в паковому 1.0.0; `verify_pack.py` → PACK_VERIFY_PASS; `verify_config.py` → CONFIG_KEYS_PASS files=6. У грі не перевірялося.
 
+## weaversparadise → `weaversparadise-1.6.4-empirecraft.10.jar` 1.6.4.10
+
+Чиста перезбірка `empirecraft.9`. У ньому лежало 67 класів від старішої збірки (Java 17, SRG, частина з `net/minecraftforge`).
+Серед них були `DyemakingMenu$1..$13`, і тому фільтри слотів фарбувальної станції не працювали.
+
+- `neoforge/weaversparadise`: `build.json` з новим режимом `base` у `build.py`. Береться `.9`; `DyemakingMenu` (відновлений декомпіляцією) і стаб `TieDyeBuiltInDyeTypes` компілюються заново; 53 осиротілі класи викидаються. Деталі в `neoforge/weaversparadise/README.uk.md`.
+- Verification: `build.py weaversparadise` → PASS (2 sources + 10807 base entries, sha256 `0949b69d…`). `verify_neoforge_pack.py` → `NEOFORGE_PACK_PASS` без WARN. У jar 561 клас, усі Java 21, без SRG і Forge, немає осиротілих вкладених класів і посилань на відсутні класи. Ресурси побайтно ті самі. Байткод `DyemakingMenu*` збігається з 1.21.1-класами з `.5`, крім переставлених гілок `if` у `removed()`. У грі не перевірялося.
+
 ## weavers-templates → `empirecraft-weavers-1.2.0.jar` 1.2.0
 
 Назви бутельок палітри. `dyeType` палітри не зареєстрований у `DyeTypeRegistry` апстріму (реєстрація тягне клієнтські `RenderType`), тому ім'я ставиться компонентом на самому стеку.

@@ -1,0 +1,400 @@
+/*
+ * Weavers' Paradise 1.6.4 (NeoForge 1.21.1), xox.labvorty.weaversparadise.gui.menu.DyemakingMenu.
+ *
+ * Upstream ships no sources. Recovered for Empirecraft by decompiling (Vineflower 1.11.1) the
+ * outer class of weaversparadise-1.6.4-empirecraft.9.jar together with the 1.21.1 inner classes
+ * of weaversparadise-1.6.4.1-empirecraft.5.jar (the outer class is byte-identical in both).
+ * empirecraft.9 had $1..$13 from an older SRG/Java 17 build, whose mayPlace/onTake overrides
+ * never applied on 1.21.1. Only change: @NotNull (CLASS retention) dropped, the jar is not on
+ * the classpath here.
+ */
+package xox.labvorty.weaversparadise.gui.menu;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.network.PacketDistributor;
+import xox.labvorty.weaversparadise.data.network.DyemakingNetworkMessage;
+import xox.labvorty.weaversparadise.init.WeaversParadiseInterfaces;
+import xox.labvorty.weaversparadise.init.WeaversParadiseItems;
+
+public class DyemakingMenu extends AbstractContainerMenu implements Supplier<Map<Integer, Slot>> {
+   public static final HashMap<String, Object> guistate = new HashMap<>();
+   public final Level world;
+   public final Player entity;
+   public int x;
+   public int y;
+   public int z;
+   private ContainerLevelAccess access = ContainerLevelAccess.NULL;
+   private IItemHandler internal;
+   private final Map<Integer, Slot> customSlots = new HashMap<>();
+   private boolean bound = false;
+   private Supplier<Boolean> boundItemMatcher = null;
+   private Entity boundEntity = null;
+   private BlockEntity boundBlockEntity = null;
+
+   public DyemakingMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
+      super((MenuType)WeaversParadiseInterfaces.DYEMAKING_MENU.get(), id);
+      this.entity = inv.player;
+      this.world = inv.player.level();
+      this.internal = new ItemStackHandler(13);
+      BlockPos pos = null;
+      if (extraData != null) {
+         pos = extraData.readBlockPos();
+         this.x = pos.getX();
+         this.y = pos.getY();
+         this.z = pos.getZ();
+         this.access = ContainerLevelAccess.create(this.world, pos);
+      }
+
+      if (pos != null) {
+         if (extraData.readableBytes() == 1) {
+            byte hand = extraData.readByte();
+            ItemStack itemstack = hand == 0 ? this.entity.getMainHandItem() : this.entity.getOffhandItem();
+            this.boundItemMatcher = () -> itemstack == (hand == 0 ? this.entity.getMainHandItem() : this.entity.getOffhandItem());
+            IItemHandler cap = (IItemHandler)itemstack.getCapability(ItemHandler.ITEM);
+            if (cap != null) {
+               this.internal = cap;
+               this.bound = true;
+            }
+         } else if (extraData.readableBytes() > 1) {
+            extraData.readByte();
+            this.boundEntity = this.world.getEntity(extraData.readVarInt());
+            if (this.boundEntity != null) {
+               IItemHandler cap = (IItemHandler)this.boundEntity.getCapability(ItemHandler.ENTITY);
+               if (cap != null) {
+                  this.internal = cap;
+                  this.bound = true;
+               }
+            }
+         } else {
+            this.boundBlockEntity = this.world.getBlockEntity(pos);
+            if (this.boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
+               this.internal = new InvWrapper(baseContainerBlockEntity);
+               this.bound = true;
+            }
+         }
+      }
+
+      this.customSlots.put(0, this.addSlot(new SlotItemHandler(this.internal, 0, 146, 34) {
+         public void onTake(Player player, ItemStack itemStack) {
+            super.onTake(player, itemStack);
+            DyemakingMenu.this.slotChanged(0, 1, 0);
+         }
+
+         public boolean mayPlace(ItemStack itemStack) {
+            return false;
+         }
+      }));
+      this.customSlots
+         .put(
+            1,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 1, 59, 13) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots
+         .put(
+            2,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 2, 77, 13) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots
+         .put(
+            3,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 3, 95, 13) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots
+         .put(
+            4,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 4, 59, 31) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots
+         .put(
+            5,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 5, 77, 31) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots
+         .put(
+            6,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 6, 95, 31) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots
+         .put(
+            7,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 7, 59, 49) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots
+         .put(
+            8,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 8, 77, 49) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots
+         .put(
+            9,
+            this.addSlot(
+               new SlotItemHandler(this.internal, 9, 95, 49) {
+                  public boolean mayPlace(ItemStack itemStack) {
+                     return itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:vanilla_dyes")))
+                        || itemStack.is(ItemTags.create(ResourceLocation.parse("weaversparadise:custom_dyes")));
+                  }
+               }
+            )
+         );
+      this.customSlots.put(10, this.addSlot(new SlotItemHandler(this.internal, 10, 21, 60) {
+         public boolean mayPlace(ItemStack itemStack) {
+            return itemStack.is(Items.GLASS_BOTTLE);
+         }
+      }));
+      this.customSlots.put(11, this.addSlot(new SlotItemHandler(this.internal, 11, 21, 78) {
+         public boolean mayPlace(ItemStack itemStack) {
+            return itemStack.is(Items.POTION) || itemStack.is(WeaversParadiseItems.BOTTLED_DYE) || itemStack.is(Items.GLASS_BOTTLE);
+         }
+      }));
+      this.customSlots.put(12, this.addSlot(new SlotItemHandler(this.internal, 12, 138, 72) {
+         public boolean mayPlace(ItemStack itemStack) {
+            return itemStack.is(WeaversParadiseItems.DYE_CORE);
+         }
+      }));
+
+      for (int si = 0; si < 3; si++) {
+         for (int sj = 0; sj < 9; sj++) {
+            this.addSlot(new Slot(inv, sj + (si + 1) * 9, 8 + sj * 18, 119 + si * 18));
+         }
+      }
+
+      for (int si = 0; si < 9; si++) {
+         this.addSlot(new Slot(inv, si, 8 + si * 18, 177));
+      }
+   }
+
+   public boolean stillValid(Player player) {
+      if (this.bound) {
+         if (this.boundItemMatcher != null) {
+            return this.boundItemMatcher.get();
+         }
+
+         if (this.boundBlockEntity != null) {
+            return AbstractContainerMenu.stillValid(this.access, player, this.boundBlockEntity.getBlockState().getBlock());
+         }
+
+         if (this.boundEntity != null) {
+            return this.boundEntity.isAlive();
+         }
+      }
+
+      return true;
+   }
+
+   public ItemStack quickMoveStack(Player playerIn, int index) {
+      ItemStack itemstack = ItemStack.EMPTY;
+      Slot slot = (Slot)this.slots.get(index);
+      if (slot != null && slot.hasItem()) {
+         ItemStack itemstack1 = slot.getItem();
+         itemstack = itemstack1.copy();
+         if (index < 13) {
+            if (!this.moveItemStackTo(itemstack1, 13, this.slots.size(), true)) {
+               return ItemStack.EMPTY;
+            }
+
+            slot.onQuickCraft(itemstack1, itemstack);
+         } else if (!this.moveItemStackTo(itemstack1, 0, 13, false)) {
+            if (index < 40) {
+               if (!this.moveItemStackTo(itemstack1, 40, this.slots.size(), true)) {
+                  return ItemStack.EMPTY;
+               }
+            } else if (!this.moveItemStackTo(itemstack1, 13, 40, false)) {
+               return ItemStack.EMPTY;
+            }
+
+            return ItemStack.EMPTY;
+         }
+
+         if (itemstack1.getCount() == 0) {
+            slot.set(ItemStack.EMPTY);
+         } else {
+            slot.setChanged();
+         }
+
+         if (itemstack1.getCount() == itemstack.getCount()) {
+            return ItemStack.EMPTY;
+         }
+
+         slot.onTake(playerIn, itemstack1);
+      }
+
+      return itemstack;
+   }
+
+   protected boolean moveItemStackTo(ItemStack p_38904_, int p_38905_, int p_38906_, boolean p_38907_) {
+      boolean flag = false;
+      int i = p_38905_;
+      if (p_38907_) {
+         i = p_38906_ - 1;
+      }
+
+      if (p_38904_.isStackable()) {
+         while (!p_38904_.isEmpty() && (p_38907_ ? i >= p_38905_ : i < p_38906_)) {
+            Slot slot = (Slot)this.slots.get(i);
+            ItemStack itemstack = slot.getItem();
+            if (slot.mayPlace(itemstack) && !itemstack.isEmpty() && ItemStack.isSameItemSameComponents(p_38904_, itemstack)) {
+               int j = itemstack.getCount() + p_38904_.getCount();
+               int k = slot.getMaxStackSize(itemstack);
+               if (j <= k) {
+                  p_38904_.setCount(0);
+                  itemstack.setCount(j);
+                  slot.set(itemstack);
+                  flag = true;
+               } else if (itemstack.getCount() < k) {
+                  p_38904_.shrink(k - itemstack.getCount());
+                  itemstack.setCount(k);
+                  slot.set(itemstack);
+                  flag = true;
+               }
+            }
+
+            if (p_38907_) {
+               i--;
+            } else {
+               i++;
+            }
+         }
+      }
+
+      if (!p_38904_.isEmpty()) {
+         if (p_38907_) {
+            i = p_38906_ - 1;
+         } else {
+            i = p_38905_;
+         }
+
+         while (p_38907_ ? i >= p_38905_ : i < p_38906_) {
+            Slot slot1 = (Slot)this.slots.get(i);
+            ItemStack itemstack1 = slot1.getItem();
+            if (itemstack1.isEmpty() && slot1.mayPlace(p_38904_)) {
+               int l = slot1.getMaxStackSize(p_38904_);
+               slot1.setByPlayer(p_38904_.split(Math.min(p_38904_.getCount(), l)));
+               slot1.setChanged();
+               flag = true;
+               break;
+            }
+
+            if (p_38907_) {
+               i--;
+            } else {
+               i++;
+            }
+         }
+      }
+
+      return flag;
+   }
+
+   public void removed(Player playerIn) {
+      super.removed(playerIn);
+      if (!this.bound && playerIn instanceof ServerPlayer serverPlayer) {
+         if (serverPlayer.isAlive() && !serverPlayer.hasDisconnected()) {
+            for (int i = 0; i < this.internal.getSlots(); i++) {
+               playerIn.getInventory().placeItemBackInInventory(this.internal.getStackInSlot(i));
+               if (this.internal instanceof IItemHandlerModifiable ihm) {
+                  ihm.setStackInSlot(i, ItemStack.EMPTY);
+               }
+            }
+         } else {
+            for (int j = 0; j < this.internal.getSlots(); j++) {
+               playerIn.drop(this.internal.getStackInSlot(j), false);
+               if (this.internal instanceof IItemHandlerModifiable ihm) {
+                  ihm.setStackInSlot(j, ItemStack.EMPTY);
+               }
+            }
+         }
+      }
+   }
+
+   public Map<Integer, Slot> get() {
+      return this.customSlots;
+   }
+
+   private void slotChanged(int slotid, int ctype, int meta) {
+      if (this.world != null && this.world.isClientSide()) {
+         PacketDistributor.sendToServer(new DyemakingNetworkMessage(slotid, this.x, this.y, this.z, ctype, meta), new CustomPacketPayload[0]);
+      }
+   }
+}

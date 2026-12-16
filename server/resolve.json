@@ -2468,7 +2468,7 @@
     "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
   },
   {
-    "jar": "weaversparadise-1.6.4-empirecraft.9.jar",
+    "jar": "weaversparadise-1.6.4-empirecraft.10.jar",
     "key": "weaversparadise",
     "modrinth": "weavers-paradise",
     "curseforge": "weavers-paradise",
@@ -2483,8 +2483,8 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "weaversparadise-1.6.4.jar",
-    "sha256": "b716cad758644321ae7a0e3b4c1ef437473440d9ea6b3872600830559389591b",
-    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді."
+    "sha256": "0949b69d9ad0115e556afe5ef92e593bc4610d184e7f2e0884cebe511f898dab",
+    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді. ; empirecraft.10 (1.6.4.10): збірка `neoforge/build.py neoforge/weaversparadise` поверх empirecraft.9 — 67 старих класів (Java 17, SRG) прибрано: DyemakingMenu (з $1..$13) відновлено декомпіляцією й перекомпільовано, TieDyeBuiltInDyeTypes зібрано зі стаба, 53 осиротілі класи викинуто; ресурси без змін."
   },
   {
     "jar": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",

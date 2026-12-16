@@ -41,10 +41,6 @@ FORGE_REF_ALLOW = {
 # Known broken jars that are outside the task at hand. They are reported as WARN instead of FAIL so
 # the check stays useful for everything else; remove the entry once the jar is rebuilt.
 KNOWN_ISSUES = {
-    "weaversparadise-1.6.4-empirecraft.9.jar":
-        "anonymous classes DyemakingMenu$1..$13, ClothcraftingStationBlock$1 and others are stale Forge 1.20 "
-        "bytecode (SRG names, Java 17) used by NeoForge outer classes; the dyemaking station is likely to "
-        "throw NoSuchMethodError when opened. Needs a clean rebuild of the jar.",
 }
 
 
