@@ -1,9 +1,11 @@
-name: NeoForge towns stack (townyforge + townyrecruits)
+name: NeoForge towns stack (townyforge + townyrecruits + registry)
 on:
   pull_request:
     paths:
       - 'neoforge/townforge/**'
       - 'neoforge/towny-recruits/**'
+      - 'neoforge/registry/**'
+      - 'server/config/empirecraft-feudal-discord.json'
       - 'neoforge/build.py'
       - 'neoforge/sdk.py'
       - 'neoforge/tests/**'
@@ -15,6 +17,7 @@ on:
     paths:
       - 'neoforge/townforge/**'
       - 'neoforge/towny-recruits/**'
+      - 'neoforge/registry/**'
       - 'neoforge/tests/**'
       - 'server/mods/**'
   workflow_dispatch:
@@ -47,6 +50,12 @@ jobs:
         run: python3 neoforge/build.py neoforge/townforge
       - name: Build townyrecruits against the towns jar just built
         run: python3 neoforge/build.py neoforge/towny-recruits
+      - name: Build empirecraft-registry against the towns jar just built
+        run: python3 neoforge/build.py neoforge/registry
+      - name: Registry rules tests (limits, bandits, anti-spam, migration)
+        run: python3 neoforge/tests/run_registry_tests.py --registry neoforge/dist/empirecraft-registry-1.0.0.jar
+      - name: Build the in-game test mod (compile check only, not installed)
+        run: python3 neoforge/build.py neoforge/tests/ingame
       - name: Contract test townyforge → townyrecruits (built jars)
         run: |
           python3 neoforge/tests/run_contract_tests.py \
@@ -64,10 +73,12 @@ jobs:
             neoforge/dist/empirecraft-towns-*.jar.sha256
             neoforge/dist/townyrecruits-*.jar
             neoforge/dist/townyrecruits-*.jar.sha256
+            neoforge/dist/empirecraft-registry-*.jar
+            neoforge/dist/empirecraft-registry-*.jar.sha256
           if-no-files-found: error
       - name: Built jars match the ones committed in server/mods
         run: |
-          for jar in neoforge/dist/empirecraft-towns-*.jar neoforge/dist/townyrecruits-*.jar; do
+          for jar in neoforge/dist/empirecraft-towns-*.jar neoforge/dist/townyrecruits-*.jar neoforge/dist/empirecraft-registry-*.jar; do
             installed="server/mods/$(basename "$jar")"
             if [ ! -f "$installed" ]; then echo "::error::$installed is missing: copy the built jar into server/mods"; exit 1; fi
             if ! cmp -s "$jar" "$installed"; then
