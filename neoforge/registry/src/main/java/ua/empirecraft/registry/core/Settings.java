@@ -39,6 +39,8 @@ public final class Settings {
     /** Села без фортеці, прямо під першим містом. */
     public int villagesUnderFirstCity = 6;
     public int lairsPerCountry = 1;
+    /** Resource buildings (sawmill, farm, mine, quarry, pier, clay pit) per village, each type once; 0 = no cap. */
+    public int maxResourceBuildingsPerVillage = 3;
 
     /** Відстані з правил сервера. За замовчуванням лише попередження для адміністратора, не заборона. */
     public boolean enforceDistances = false;

@@ -184,6 +184,13 @@ public final class Rules {
         if (building.limit() > 0 && built >= building.limit())
             errors.add("«" + building.name() + "» у «" + settlement.name + "» — " + building.limitText()
                     + (accepting ? ", уже прийнято " : ", уже є (разом із заявками) ") + built + ".");
+        if (!building.resource().isBlank() && settings.maxResourceBuildingsPerVillage > 0) {
+            long resources = ledger.find(a -> a.id != self && a.kind == Application.Kind.BUILDING && a.settlement == settlement.id
+                    && counts(a, accepting) && isResource(a.buildingType)).size();
+            if (resources >= settings.maxResourceBuildingsPerVillage)
+                errors.add("У «" + settlement.name + "» уже " + resources + " ресурсних будівель"
+                        + (accepting ? "" : " (разом із заявками)") + ", максимум " + settings.maxResourceBuildingsPerVillage + ".");
+        }
         for (Application other : ledger.find(a -> a.id != self && a.kind == Application.Kind.BUILDING && counts(a, accepting))) {
             if (other.distanceTo(at(form)) < settings.duplicateRadiusBuilding)
                 errors.add("Ці координати вже зайняті будівлею з заявки #" + other.id + " (" + catalogName(other.buildingType) + ").");
@@ -204,6 +211,11 @@ public final class Rules {
 
     private static void limit(List<String> errors, long have, int max, String what) {
         if (have >= max) errors.add("Досягнуто ліміту " + what + ": " + max + ".");
+    }
+
+    private boolean isResource(String building) {
+        Catalog.BuildingType type = catalog.buildings.get(building);
+        return type != null && !type.resource().isBlank();
     }
 
     private String catalogName(String building) {

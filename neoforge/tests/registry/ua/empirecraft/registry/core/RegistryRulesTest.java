@@ -113,6 +113,14 @@ public final class RegistryRulesTest {
         check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "mill", 602, 21), 0, 0), "зайняті"), "duplicate building coordinates");
         check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "mill", 640, 0), 0, 0).ok(), "mill is free");
         check(ledger.buildings(village.id).size() == 5, "five accepted buildings in the village");
+        String[] resources = {"sawmill", "farm", "mine"};
+        for (int i = 0; i < 3; i++) accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, resources[i], 700 + i * 20, 0)));
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "sawmill", 700, 60), 0, 0), "лише один раз"),
+                "each resource building once");
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "quarry", 760, 60), 0, 0), "максимум 3"),
+                "at most 3 resource buildings per village");
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "chapel", 800, 60), 0, 0).ok(),
+                "the resource cap does not touch other buildings");
     }
 
     static void bandits(Catalog c) {
