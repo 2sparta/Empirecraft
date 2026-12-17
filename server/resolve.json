@@ -341,7 +341,12 @@
     "curseforge": "accurate-hitboxes",
     "kind": "third",
     "mr_status": "NONE",
-    "cf_status": "NONE"
+    "cf_status": "NONE",
+    "resolution": "REPLACED",
+    "mr_file": "accurate_hitboxes-neoforge-2.1.1.jar",
+    "mr_version": "2.1.1",
+    "sha256": "a995c6a1bcc76d6689944a690f5ae5865ec80e87e9e02c9d5cabca41c3726e7c",
+    "note": "1.21.1: замінено Accurate Hitboxes 2.1.1 (Countered!, MIT, modId accurate_hitboxes), рішення власника 2026-12-17."
   },
   {
     "jar": "admanticheat-1.9.3-RELEASE.jar",
@@ -2683,16 +2688,6 @@
     "resolution": "ADDED",
     "note": "Locks 1.8.3 (Melonslise, CC BY-NC 3.0): основа, на якій працює наш empirecraft_locks (див. записи locks-steel-only і empirecraft-locks-compat).",
     "sha256": "38b9b3f2d1a61d94d74ce5a7f97a4458abe561bf2a69b1b4d68f2b8f77f3b5a8"
-  },
-  {
-    "jar": "accurate_hitboxes-neoforge-2.1.1.jar",
-    "key": "accurate_hitboxes",
-    "kind": "third",
-    "modrinth": null,
-    "curseforge": null,
-    "resolution": "ADDED",
-    "note": "Accurate Hitboxes 2.1.1 (Countered!, MIT), modId accurate_hitboxes. Чи це заміна запису accuratehitboxes-neoforge-2.4.2-empirecraft.1-1.20.1, з jar не видно.",
-    "sha256": "a995c6a1bcc76d6689944a690f5ae5865ec80e87e9e02c9d5cabca41c3726e7c"
   },
   {
     "jar": "better-advanced-tooltips-2101.1.0-build.5.jar",
