@@ -1,7 +1,8 @@
 name: Steel lockpicking and saved-world upgrade
+# Вимкнено: збирає або звіряє vs_sails / Valkyrien Skies під Forge 1.20.1. На NeoForge 1.21.1 їх прибрано з паку
+# (див. server/PORT-STATUS.md), відповідних jar немає, тож перевірка не має що перевіряти.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['steel-lockpicking/**', 'mods/locks-steel-only-*.jar*', 'server/mods/locks-steel-only-*.jar*', 'locks-compat/**', '.github/workflows/steel-lockpicking.yml']
   workflow_dispatch:
 permissions:
   contents: read

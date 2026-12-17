@@ -1,7 +1,8 @@
 name: Armor balance, recruit eggs and repeated player respawns
+# Вимкнено: збирає або звіряє vs_sails / Valkyrien Skies під Forge 1.20.1. На NeoForge 1.21.1 їх прибрано з паку
+# (див. server/PORT-STATUS.md), відповідних jar немає, тож перевірка не має що перевіряти.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['combat-fixes/**','world-rules/**','forging-balance/**','towny-recruits/**','server/config/epicknights/**','config/epicknights/**','.github/workflows/combat-fixes.yml']
   workflow_dispatch:
 permissions:
   contents: read
