@@ -70,6 +70,7 @@ public final class EmpireRegistry {
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onLogin);
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onChat);
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onPermissions);
+        NeoForge.EVENT_BUS.addListener(StatsSync::onTick);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> Menus.forget(e.getEntity().getUUID()));
     }
 
@@ -99,6 +100,7 @@ public final class EmpireRegistry {
 
     private static void onStopped(ServerStoppedEvent event) {
         server = null;
+        StatsSync.reset();
         LAST_SUBMIT.clear();
         Menus.clear();
     }
@@ -140,7 +142,16 @@ public final class EmpireRegistry {
         Path catalogFile = dir.resolve("empirecraft-registry-catalog.json");
         try {
             if (!Files.exists(catalogFile)) Files.writeString(catalogFile, defaultCatalog(), StandardCharsets.UTF_8);
-            catalog = Catalog.parse(Files.readString(catalogFile, StandardCharsets.UTF_8));
+            String text = Files.readString(catalogFile, StandardCharsets.UTF_8);
+            String upgraded = Catalog.upgrade(text, defaultCatalog());
+            if (upgraded != null) {
+                Path backup = dir.resolve("empirecraft-registry-catalog.before-upgrade.json");
+                if (!Files.exists(backup)) Files.writeString(backup, text, StandardCharsets.UTF_8);
+                Files.writeString(catalogFile, upgraded, StandardCharsets.UTF_8);
+                LOG.info("Catalog upgraded: new built-in buildings added, existing entries kept (backup {})", backup.getFileName());
+                text = upgraded;
+            }
+            catalog = Catalog.parse(text);
         } catch (IOException | RuntimeException ex) {
             problems.append("каталог: ").append(ex.getMessage());
             LOG.error("Could not read {}, using the built-in catalog: {}", catalogFile, ex.toString());
@@ -315,6 +326,7 @@ public final class EmpireRegistry {
         a.decidedBy = actor;
         a.history.add(new Application.Event(now, actor, status.label + (note.isEmpty() ? "" : ": " + note)));
         dirty();
+        StatsSync.request();
         LOG.info("Application #{} {} by {}{}", a.id, status, actor, note.isEmpty() ? "" : " (" + note + ")");
     }
 

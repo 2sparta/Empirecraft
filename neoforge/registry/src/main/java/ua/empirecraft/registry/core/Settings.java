@@ -42,6 +42,17 @@ public final class Settings {
     /** Resource buildings (sawmill, farm, mine, quarry, pier, clay pit) per village, each type once; 0 = no cap. */
     public int maxResourceBuildingsPerVillage = 3;
 
+    // ---- Growth of countries (stage 3): what accepted buildings give to the town stats ----
+    /** Village development needed for levels 2, 3, 4, 5. */
+    public double[] villageLevels = {3, 6, 9, 12};
+    /** Militia comes only from villages of this level and above; base militia of such a village. */
+    public int militiaMinLevel = 3;
+    public double villageMilitiaBase = 2;
+    /** People a level-1 village gives every cycle («4 людини раз на 3 дні»), +25% per level above 1. */
+    public double villageManpowerPerCycle = 4;
+    public double villageManpowerCycleDays = 3;
+    public double villageManpowerPerLevel = 0.25;
+
     /** Відстані з правил сервера. За замовчуванням лише попередження для адміністратора, не заборона. */
     public boolean enforceDistances = false;
     public int cityMinDistance = 1000;
@@ -55,7 +66,9 @@ public final class Settings {
 
     public static Settings parse(String text) {
         Settings settings = GSON.fromJson(text, Settings.class);
-        return settings == null ? new Settings() : settings;
+        if (settings == null) return new Settings();
+        if (settings.villageLevels == null) settings.villageLevels = new Settings().villageLevels;
+        return settings;
     }
 
     public String write() {

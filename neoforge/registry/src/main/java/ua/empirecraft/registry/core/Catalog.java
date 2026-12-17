@@ -54,7 +54,8 @@ public final class Catalog {
 
     /** {@code limit} 0 means «без обмежень». */
     public record BuildingType(String id, String settlement, String name, String group, int limit, String icon,
-                               String description, String requirements, String resource, Bonus once, Bonus daily) {
+                               String description, String requirements, String resource, Bonus once, Bonus daily,
+                               String unlocks) {
         public String limitText() {
             return limit == 0 ? "без обмежень" : limit == 1 ? "лише один раз" : "до " + limit + " разів";
         }
@@ -88,7 +89,7 @@ public final class Catalog {
             catalog.buildings.put(id, new BuildingType(id, settlement, str(b, "name", id), str(b, "group", ""),
                     b.has("limit") ? b.get("limit").getAsInt() : 1, str(b, "icon", "minecraft:bricks"),
                     str(b, "description", ""), str(b, "requirements", ""), str(b, "resource", ""),
-                    Bonus.read(bonus.getAsJsonObject("once")), Bonus.read(bonus.getAsJsonObject("daily"))));
+                    Bonus.read(bonus.getAsJsonObject("once")), Bonus.read(bonus.getAsJsonObject("daily")), str(b, "unlocks", "")));
         }
         return catalog;
     }
@@ -112,5 +113,29 @@ public final class Catalog {
     public static String signed(double value) {
         String text = value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value).replace('.', ',');
         return value >= 0 ? "+" + text : text;
+    }
+
+    /**
+     * When the built-in catalog has a newer {@code schema} than the server's file, returns the file with the
+     * built-in settlement types and buildings it lacks appended (nothing it has is changed); otherwise null.
+     */
+    public static String upgrade(String file, String builtIn) {
+        com.google.gson.JsonObject mine = com.google.gson.JsonParser.parseString(file).getAsJsonObject();
+        com.google.gson.JsonObject fresh = com.google.gson.JsonParser.parseString(builtIn).getAsJsonObject();
+        int have = mine.has("schema") ? mine.get("schema").getAsInt() : 1;
+        int want = fresh.has("schema") ? fresh.get("schema").getAsInt() : 1;
+        if (have >= want) return null;
+        com.google.gson.JsonObject settlements = mine.has("settlements") ? mine.getAsJsonObject("settlements") : new com.google.gson.JsonObject();
+        for (var entry : fresh.getAsJsonObject("settlements").entrySet())
+            if (!settlements.has(entry.getKey())) settlements.add(entry.getKey(), entry.getValue());
+        mine.add("settlements", settlements);
+        com.google.gson.JsonArray buildings = mine.has("buildings") ? mine.getAsJsonArray("buildings") : new com.google.gson.JsonArray();
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (var b : buildings) ids.add(b.getAsJsonObject().get("id").getAsString());
+        for (var b : fresh.getAsJsonArray("buildings"))
+            if (!ids.contains(b.getAsJsonObject().get("id").getAsString())) buildings.add(b);
+        mine.add("buildings", buildings);
+        mine.addProperty("schema", want);
+        return new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(mine);
     }
 }
