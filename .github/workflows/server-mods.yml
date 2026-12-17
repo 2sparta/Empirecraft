@@ -3,6 +3,8 @@ name: NeoForge server mods and resolve.json
 # і у правильних версіях (з урахуванням jar-in-jar), несумісних модів немає, а моди, прибрані
 # в server/resolve.json, не повернулися. Без завантажень і без запуску Minecraft. Подробиці —
 # у docstring validation/check_server_mods.py.
+# З --strict-resolve кожен jar у server/mods має бути описаний у server/resolve.json: додаєте jar —
+# додайте й запис (resolution ADDED або оновіть jar/sha256 наявного).
 on:
   pull_request:
     paths:
@@ -45,4 +47,4 @@ jobs:
       - name: Unit tests (Maven version order, synthetic server)
         run: python3 validation/test_check_server_mods.py
       - name: Dependencies of server/mods and consistency with server/resolve.json
-        run: python3 validation/check_server_mods.py
+        run: python3 validation/check_server_mods.py --strict-resolve
