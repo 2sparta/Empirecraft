@@ -1,7 +1,8 @@
 name: Verify layered armor client and inventory hooks
+# Вимкнено: збірка вимагає рантайм Forge 1.20.1 (server-1.20.1-...-srg.jar), якого в server/libraries
+# NeoForge немає; ручний запуск 2026-12-17 падає. Броня для 1.21.1 збирається через neoforge/armor.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['layered-armor/**', 'horse-genetics/**', 'native-content/test_horse_markings.py', 'native-content/build.py', 'native-content/policy.py', 'sails/src/main/java/com/quintonc/vs_sails/protection/**', 'fauna/src/**', 'feudal/src/main/java/ua/empirecraft/feudal/Provision*', 'forging-balance/src/**', '.github/workflows/layered-armor.yml']
   workflow_dispatch:
 permissions:
   contents: read

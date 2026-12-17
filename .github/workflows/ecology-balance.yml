@@ -1,10 +1,8 @@
 name: Verify ecology and solid-shot balance
+# Вимкнено: компілює під Forge 1.20.1 (server-1.20.1-...-srg.jar), якого в server/libraries NeoForge немає.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    branches: ['codex/ecology-balance-20261029']
-    paths: ['ecology-balance/**', 'world-rules/src/**', 'seasonal-calendar/src/**', 'config/sereneseasons/**', 'server/config/sereneseasons/**', '.github/workflows/ecology-balance.yml']
-  pull_request:
-    paths: ['ecology-balance/**', 'world-rules/src/**', 'seasonal-calendar/src/**', 'config/sereneseasons/**', 'server/config/sereneseasons/**', '.github/workflows/ecology-balance.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

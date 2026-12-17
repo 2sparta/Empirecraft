@@ -140,7 +140,12 @@
     "cf_latest_versions": [
       "1.16.5",
       "Forge"
-    ]
+    ],
+    "resolution": "REPLACED",
+    "mr_file": "DumplingsDelightRewrapped-1.21.1-1.4.1.jar",
+    "mr_version": "1.4.1",
+    "sha256": "a377ad9735a6a975afe0ce20c04f514bbd55daf307bbdbd4616203987f2baf84",
+    "note": "1.21.1: замінено портом Dumpling's Delight Rewrapped 1.4.1 (Joshcraft2002, MIT), modId dumplings_delight."
   },
   {
     "jar": "FarmersDelight-1.20.1-1.3.4-empirecraft.1.jar",
@@ -336,7 +341,12 @@
     "curseforge": "accurate-hitboxes",
     "kind": "third",
     "mr_status": "NONE",
-    "cf_status": "NONE"
+    "cf_status": "NONE",
+    "resolution": "REPLACED",
+    "mr_file": "accurate_hitboxes-neoforge-2.1.1.jar",
+    "mr_version": "2.1.1",
+    "sha256": "a995c6a1bcc76d6689944a690f5ae5865ec80e87e9e02c9d5cabca41c3726e7c",
+    "note": "1.21.1: замінено Accurate Hitboxes 2.1.1 (Countered!, MIT, modId accurate_hitboxes), рішення власника 2026-12-17."
   },
   {
     "jar": "admanticheat-1.9.3-RELEASE.jar",
@@ -408,7 +418,12 @@
       "1.19.2",
       "Forge",
       "Server"
-    ]
+    ],
+    "resolution": "REPLACED",
+    "mr_file": "astikorcartsredux-1.2.4.jar",
+    "mr_version": "1.2.4",
+    "sha256": "eb03ea0c246df3d465e7a7634e283c80489df91399075191f815f1b954a5e3fe",
+    "note": "1.21.1: замінено форком AstikorCarts Redux 1.2.4 (MIT, modId astikorcartsredux); потрібен TFC Astikor Carts. Залежність додано під час перенесення (server/PORT-STATUS.md)."
   },
   {
     "jar": "athena-forge-1.20.1-3.1.2.jar",
@@ -768,7 +783,10 @@
       "1.20.4"
     ],
     "resolution": "REPLACED",
-    "note": "заменён одним модом empirecraft_locks поверх locks_reforged 1.21.1 (только стальные замки + фикс сундука)"
+    "note": "1.21.1: замінено форком Decorative Blocks Reborn 6.0.2 (Lilypuree, Stohun, Big_Energy; MIT) з тим самим modId decorative_blocks. Попередня примітка про empirecraft_locks була скопійована із записів замків (locks-steel-only, empirecraft-locks-compat).",
+    "mr_file": "DecorativeBlocks-Reborn-neoforge-1.21.1-6.0.2.jar",
+    "mr_version": "6.0.2",
+    "sha256": "b45af6e2cc1e1d6e78a4ef4a89d256d067c4f3711ce9153e048a2acd2db59dac"
   },
   {
     "jar": "diegesis-forge-1.20.1-1.0.0-beta.11-empirecraft.1.jar",
@@ -884,14 +902,14 @@
     "curseforge": null
   },
   {
-    "jar": "empirecraft-casting-1.4.0.jar",
+    "jar": "empirecraft-casting-1.4.1.jar",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "key": "casting",
     "resolution": "OWN_PORT",
     "note": "порт casting 1.4.0 на NeoForge 21.1/TFC 4.2.16: DeferredRegister/Registries, IMold+HeatCapability из component.*, casting-рецепт через registry access, ресурси перегенеровано під pack_format 34 (recipe/, tags/item, c:-теги), рецепти/теги з overgeared та відсутніх у паку модів вирізано; CrucibleRefining зведено до isFlux (сталь у 1.21 задається даними)",
-    "sha256": "89e94cb04565060db52d8fd7f2723f4a95660d10c4129bdb0e85e106a4609c40"
+    "sha256": "7b26367e7f1a326a2d3b05874d140cc4fc47a518e0f3e36c39feb7b459bcd4d4"
   },
   {
     "jar": "empirecraft-chinese-1.1.2.jar",
@@ -1069,13 +1087,13 @@
     "note": "1.21.1 port: hide mounting, silver frames (tfc silver), gem tags on c:, conditions on neoforge:conditions, mixin treats immersive_tanning:finished_leather as harness leather (ModTags, binding leather and scraps excluded)"
   },
   {
-    "jar": "empirecraft-interactions-1.2.2.jar",
+    "jar": "empirecraft-interactions-1.2.3.jar",
     "key": "gameplay-interactions",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "86a529487661b63cfbc1917f2dca50c0aea299f6ba46a088eaf7e826a2f3e6eb"
+    "sha256": "1e7639f2c83c9df5e502ed9099b7d8185075072212e2b982ff5f6d16d87f6edd"
   },
   {
     "jar": "empirecraft-interactions-1.2.2.jar",
@@ -1133,13 +1151,13 @@
     "curseforge": null
   },
   {
-    "jar": "empirecraft-no-end-1.1.1.jar",
+    "jar": "empirecraft-no-end-1.1.2.jar",
     "key": "Empirecraft No End",
     "kind": "own",
     "note": "repacked to 1.21 data layout (152 recipe stubs -> recipe/, result.id, neoforge:conditions); dropped 3 stale fruitsdelight jelly recipes that overrode the 1.21 ones; empty loot table for ecologics pale_moss_layer (missing item)",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "326cb6d5b6922989e80a9b22681430456aa52b05474391adfa22ee551605d9a5"
+    "sha256": "84f9898b9f506a9e706c4569442a1bd1f1a9d25044749f34a2396d9ee7dc2fcf"
   },
   {
     "jar": "empirecraft-ore-retrogen-1.1.1.jar",
@@ -1231,14 +1249,14 @@
     "sha256": "77d375e4760c3a8c78df205fee566f66c2a7018e47f4da7e3c6a832a115d9311"
   },
   {
-    "jar": "empirecraft-tfc-1.1.4.jar",
+    "jar": "empirecraft-tfc-1.1.5.jar",
     "key": "tfc-integration",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
     "note": "порт tfc-integration на NeoForge 21.1/TFC 4.2.16: кап",
-    "sha256": "96e9ee215ea3b1eee92832945ada78a4f52e3d9657e4d48b0f95039a29a97ffe"
+    "sha256": "4f9c9eb8f5fd4bb4d743d88be0e7ee25ad3b0afee5efd394532c78f63b1c6106"
   },
   {
     "jar": "empirecraft-titles-resources-1.0.0.jar",
@@ -1460,7 +1478,12 @@
       "1.20.1",
       "Forge",
       "Server"
-    ]
+    ],
+    "resolution": "OK",
+    "mr_file": "farmersrespite-1.21.1-3.0.1.jar",
+    "mr_version": "3.0.1",
+    "sha256": "12d80f652a2983d8324aa3afe0d35af63afd4db40a2004e924570e71ea3097ee",
+    "note": "1.21.1: порт Farmer's Respite 3.0.1 (TylerCross, MIT); потрібен empirecraft_interactions."
   },
   {
     "jar": "ferritecore-6.0.1-forge.jar",
@@ -1621,7 +1644,12 @@
     "modrinth": null,
     "curseforge": "handson-delight",
     "kind": "third",
-    "cf_status": "NONE"
+    "cf_status": "NONE",
+    "resolution": "OK",
+    "mr_file": "handson_delight-neoforge-1.21.1-1.8.0.jar",
+    "mr_version": "1.8.0",
+    "sha256": "a227090996bc8f15cfbf4b2865fba43c4d62061949e9f41b72d46450d8e05143",
+    "note": "1.21.1: Hands-On Delight 1.8.0 (Pocky, MIT); необов'язкова залежність empirecraft_kitchen."
   },
   {
     "jar": "hearth_and_home-forge-1.20.1-2.0.3.jar",
@@ -1644,23 +1672,23 @@
     "note": "сборки под 1.21.1 нет"
   },
   {
-    "jar": "ihearttfc-1.21.1-1.1.2.jar",
+    "jar": "ihearttfc-1.21.1-1.1.3.jar",
     "key": "ihearttfc",
     "kind": "third",
     "modrinth": null,
     "curseforge": null,
     "note": "ванильні 20 сердець у TFC: скасовує бар здоров'я TFC і малює серця; замінює наш VanillaHearts, tfc-client.toml enableHealthBar=true",
-    "sha256": "b935bf4a3cbb5742fa6652b3caff058468cdd4dd060cdf2ed5bd46d3362a6c4c"
+    "sha256": "2fabbba54e7b36ae5548e3e4c8416a63f146bda0420259b697c8356d0e9fdf65"
   },
   {
-    "jar": "immersive-jewelry-1.2.1-empirecraft.2.jar",
+    "jar": "immersive-jewelry-1.2.1-empirecraft.3.jar",
     "key": "immersive_jewelry",
     "kind": "own",
     "resolution": "OWN_FORK",
     "modrinth": null,
     "curseforge": "immersive-jewelry",
     "note": "перенос 1.20.1 Forge → 1.21.1 NeoForge: neoforge.mods.toml, pack_format 34, data/<ns>/recipe и advancement, теги c:, neoforge:conditions, компоненты вместо nbt, loot_modifiers в data/neoforge",
-    "sha256": "bac63ece90f1d3a667645d84950c3b194410fca0bfcae9b025e354270ed3c798"
+    "sha256": "ff67cf3e1439bedf4659da3da3b29f0460b1d4dba6ef25ce9b9064ab44aeaca2"
   },
   {
     "jar": "immersive-smithing-neoforge-1.21.1-1.3.4.jar",
@@ -2204,7 +2232,12 @@
     "curseforge": "ritchies-projectile-lib",
     "kind": "third",
     "mr_status": "NONE",
-    "cf_status": "NONE"
+    "cf_status": "NONE",
+    "resolution": "OK",
+    "mr_file": "ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar",
+    "mr_version": "2.1.2",
+    "sha256": "cc509060833736fb650aa4c36b1ce33a7eeeb9ca6e9f8e80a7c951c9e7487b24",
+    "note": "1.21.1: Ritchie's Projectile Library 2.1.2 (rbasamoyai, MIT); потрібна createbigcannons."
   },
   {
     "jar": "rusticdelight-forge-1.20.1-1.5.1.jar",
@@ -2259,7 +2292,12 @@
       "1.21.1",
       "NeoForge",
       "Server"
-    ]
+    ],
+    "resolution": "OK",
+    "mr_file": "selling_bin-1.6-NEOFORGE-1.21.1.jar",
+    "mr_version": "1.6-NEOFORGE-1.21.1",
+    "sha256": "025c96f5cf1ab531e75d11ef9ed655fe64878dd4228d73b26c419b688e3abf7d",
+    "note": "1.21.1: встановлено і wd's Selling Bin 1.6 (modId selling_bin, MIT), і cf_file — Selling Bin від KaptainWutax (modId sellingbin): це два різні моди. Обидва залишено свідомо (рішення власника 2026-12-17)."
   },
   {
     "jar": "siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.4.jar",
@@ -2324,7 +2362,12 @@
     "curseforge": "spawn",
     "kind": "third",
     "mr_status": "NONE",
-    "cf_status": "NONE"
+    "cf_status": "NONE",
+    "resolution": "OK",
+    "mr_file": "spawn-4.0.8-1.21.1.jar",
+    "mr_version": "4.0.8-1.21.1",
+    "sha256": "e0159e36a57ca7318d7f24514ca19f11573d5d6242d2a3bbd36cda7b61e3bb8b",
+    "note": "1.21.1: Spawn 4.0.8 (Ninni, All Rights Reserved); потрібна Teal Lib."
   },
   {
     "jar": "structure_layout_optimizer-forge-1.0.11.jar",
@@ -2535,5 +2578,145 @@
     "resolution": "ADDED",
     "note": "аддон Epic Knights (ARR, jar не змінено): Antique Legacy 1.14 (modId antiquelegacy); рецепти переведено на метали TFC модулем empirecraft_forging",
     "sha256": "60d6ae3d6ac1b191799aa8a09b6c9cc85d3259b6ff6ee20e35cc6b927b859a8a"
+  },
+  {
+    "jar": "TFCRegistryAPI-1.21.x-1.2.jar",
+    "key": "tfcregistryapi",
+    "kind": "dependency",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "TFC Registry API 1.2 (Verph, BSD 2): бібліотека, потрібна TFC Astikor Carts. Залежність додано під час перенесення (server/PORT-STATUS.md).",
+    "sha256": "c546be1e27e78786a1c0b8749a41765824aab8fdd79ed31fcf01690e6335ada8"
+  },
+  {
+    "jar": "TFCAstikorCarts-1.21.x-1.2.4.jar",
+    "key": "tfcastikorcarts",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "TFC Astikor Carts 1.2.4 (Verph, BSD 2): вози AstikorCarts Redux для TFC; потребує astikorcartsredux і tfcregistryapi.",
+    "sha256": "692ead4bc518a142c288c9709ce4cdb49a42c0bc62ffdd65a9ea8a343e97bcfc"
+  },
+  {
+    "jar": "teallib-1.3.teal.jar",
+    "key": "teallib",
+    "kind": "dependency",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Teal Lib 1.3 (_Ninni, All Rights Reserved): бібліотека, потрібна Spawn. Залежність додано під час перенесення (server/PORT-STATUS.md).",
+    "sha256": "297004b131df16839a09f97ecd703ea20e89937289e5613d3711e385f9377218"
+  },
+  {
+    "jar": "bookshelf-neoforge-1.21.1-21.1.81.jar",
+    "key": "bookshelf",
+    "kind": "dependency",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Bookshelf 21.1.81 (Darkhax, LGPL 2.1): бібліотека, потрібна Anvil Repairing.",
+    "sha256": "19e88d40da2b6a114c2b808f7fb469d96e66a5379df0a8a43fcb7834498b3e76"
+  },
+  {
+    "jar": "prickle-neoforge-1.21.1-21.1.11.jar",
+    "key": "prickle",
+    "kind": "dependency",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "PrickleMC 21.1.11 (Darkhax, LGPL 2.1): формат конфігів, потрібний Anvil Repairing.",
+    "sha256": "ccf46c442ed3c7fe41ad056f0940560829ec4dd88360985dfacd78f4614eb167"
+  },
+  {
+    "jar": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+    "key": "mezz_config",
+    "kind": "dependency",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "mezz_config 0.7.1 standalone: бібліотека конфігів без neoforge.mods.toml (лише класи); у validation/check_server_mods.py вона в LIBRARIES.",
+    "sha256": "c42510938584eda0aae134003e367d745fd32ceac1836221cecac4cbc7bfa3a1"
+  },
+  {
+    "jar": "sable-neoforge-1.21.1-2.0.6.jar",
+    "key": "sable",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Sable 2.0.6 (RyanHCode, PolyForm Shield 1.0.0): фізика рухомих конструкцій, замість Valkyrien Skies. Потрібна для Create: Atmospherics, Create Aeronautics Impact і Create High Seas; необов'язкова для createbigcannons, betsyross, empirecraft_feudal.",
+    "sha256": "9c199157843bf953a47dff625fc5bb41c01a90538d35ad18e6996bbcb8a617c2"
+  },
+  {
+    "jar": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+    "key": "aeronautics_bundled",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Create Aeronautics 1.3.3 (Simulated Team, ліцензія в LICENSE.md усередині jar): фізичні конструкції для Create, збірка з вкладеними модулями; паруса й корпуси замість vs_sails.",
+    "sha256": "f430c52eedc1a20f7458c9f5b07cc212fe90869bd302c69c6dedf7b75a2a5c9f"
+  },
+  {
+    "jar": "create_atmospherics-2.1.0.jar",
+    "key": "aeronauticswinds",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Create: Atmospherics 2.1.0 (Enzonic Studios; MIT, залежить від Sable під PolyForm Shield): вітер, погода, море й сезони для Create і Sable.",
+    "sha256": "ed5b869358f95a955c1e1ebe2a1c87131ec60644897b4211bae16a3a09912382"
+  },
+  {
+    "jar": "highseas-0.2.2.jar",
+    "key": "highseas",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Create High Seas 0.2.2 (Kaneuss, All Rights Reserved); потрібен Sable.",
+    "sha256": "81c084703bae5347021e96044de16fa010c16d5f6c2f5df92ad33b4b38ca7663"
+  },
+  {
+    "jar": "locks_reforged-neoforge-1.21.1-1.8.3.jar",
+    "key": "locks",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Locks 1.8.3 (Melonslise, CC BY-NC 3.0): основа, на якій працює наш empirecraft_locks (див. записи locks-steel-only і empirecraft-locks-compat).",
+    "sha256": "38b9b3f2d1a61d94d74ce5a7f97a4458abe561bf2a69b1b4d68f2b8f77f3b5a8"
+  },
+  {
+    "jar": "better-advanced-tooltips-2101.1.0-build.5.jar",
+    "key": "betteradvancedtooltips",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Better Advanced Tooltips 2101.1.0-build.5 (latvian.dev, MIT): теги й компоненти предметів у F3+H; необов'язкова залежність KubeJS.",
+    "sha256": "0f76d46f2f18eb67e67c7974170d7b27deb66473396461c8dc50d6949de1449b"
+  },
+  {
+    "jar": "fieldguide-1.27.2+1.21.1-neoforge.jar",
+    "key": "fieldguide",
+    "kind": "third",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Field Guide 1.27.2 (Evan, Kobber; MIT): довідник рослин і тварин через підзорну трубу.",
+    "sha256": "72a8ad4f641f800ce98d912ebef933f479a70eee685cab7ad6b604cd2b49cdc0"
+  },
+  {
+    "jar": "empirecraft-fauna-1.0.0.jar",
+    "key": "empirecraft_fauna",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "ADDED",
+    "note": "Empirecraft Fauna 1.0.0 (коміт 0ddf7a0cc, 2026-12-13): мирні тварини тікають від гравців. Новий мод, не порт empirecraft-fauna-1.2.0 (регіональний спавн перенесено в empirecraft-wildlife).",
+    "sha256": "09b15ecf20d61a9b52ef933db81d2c7970f83d9446fe452b0ec4e98843188e92"
   }
 ]

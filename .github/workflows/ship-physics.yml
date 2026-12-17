@@ -1,7 +1,8 @@
 name: Verify overboard water, heeling, flooding, mooring and ship damage
+# Вимкнено: збирає або звіряє vs_sails / Valkyrien Skies під Forge 1.20.1. На NeoForge 1.21.1 їх прибрано з паку
+# (див. server/PORT-STATUS.md), відповідних jar немає, тож перевірка не має що перевіряти.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['ship-physics/**', 'sails/**', 'mods/empirecraft-ship-physics-*', 'server/mods/empirecraft-ship-physics-*', 'config/valkyrienskies/**', 'defaultconfigs/valkyrienskies/**', 'server/defaultconfigs/valkyrienskies/**', 'server/world/serverconfig/valkyrienskies/**', '.github/workflows/ship-physics.yml']
   workflow_dispatch:
 permissions:
   contents: read

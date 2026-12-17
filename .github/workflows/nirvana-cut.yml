@@ -1,7 +1,8 @@
 name: Verify native Nirvana creeper removal
+# Вимкнено: звіряє server/mods із modpack-lock.json пака 1.20.1 і падає на кожному jar 1.21.1
+# («Unrecognized library»). Склад NeoForge-сервера описує server/resolve.json.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['nirvana-cut/**', 'mods/nirvana*', 'server/mods/nirvana*', '.github/workflows/nirvana-cut.yml']
   workflow_dispatch:
 permissions:
   contents: read

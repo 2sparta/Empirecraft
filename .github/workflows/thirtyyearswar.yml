@@ -1,7 +1,8 @@
 name: Thirty Years War client integration
+# Вимкнено: запускає клієнт Forge 1.20.1 через launcher/tools/runtime_smoke.py із jar старого клієнтського
+# набору; на NeoForge-паку це не перевіряє нічого актуального.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['thirtyyearswar-integration/**', 'mods/epic-knights-thirty-years-war-*.jar', '.github/workflows/thirtyyearswar.yml']
   workflow_dispatch:
 permissions:
   contents: read

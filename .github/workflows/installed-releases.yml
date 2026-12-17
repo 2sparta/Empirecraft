@@ -1,25 +1,10 @@
 name: Check installed release artifacts
+# Вимкнено: перевіряє листопадовий реліз під Forge 1.20.1 — modpack-lock.json,
+# ADM-список (server/config/admanticheat уже видалено), побайтовий збіг старих клієнтських mods/ із server/mods
+# і Forge-профіль запуску Recruits у server/libraries. Сервер тепер NeoForge 1.21.1 (склад — server/resolve.json),
+# тож ці інваріанти більше не діють. Потрібна нова перевірка під NeoForge, а не латання цієї.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths:
-      - 'mods/**'
-      - 'server/mods/**'
-      - 'server/plugins/TownyRecruitsBridge*'
-      - 'server/config/admanticheat/idfile/**'
-      - 'create-posters/dist/**'
-      - 'seasonal-leaves/dist/**'
-      - 'towny-recruits/dist/**'
-      - 'disabled-mods/replaced-2026-11-01/**'
-      - 'disabled-mods/startup-fixes-1/**'
-      - 'modpack-lock.json'
-      - 'strategy-map/build_recruits_compat.py'
-      - 'strategy-map/check_recruits_compat.py'
-      - 'strategy-map/tools/ForgeRecruitsDependencyProbe.java'
-      - 'ship-cannons/release.py'
-      - 'validation/check_installed_releases.py'
-      - 'validation/reconcile_modpack.py'
-      - 'validation/installed-releases-2026-11-01.json'
-      - '.github/workflows/installed-releases.yml'
   workflow_dispatch:
 permissions:
   contents: read

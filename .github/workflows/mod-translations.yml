@@ -1,10 +1,10 @@
 name: Mod translations
+# Вимкнено: пакет перекладів зібраний під Minecraft 1.20.1 (pack_format 15) і зводить мови
+# зі старих клієнтських jar у mods/ разом із server/mods 1.21.1; ключі нових версій модів (chatplus тощо)
+# не збігаються з review.py. Перенос перекладів на 1.21.1 — окреме завдання.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    branches: [codex/uk-ru-translations, codex/currency-market]
-    paths: ['translations/**', '.github/workflows/mod-translations.yml', 'mods/**', 'server/mods/**']
-  pull_request:
-    paths: ['translations/**', '.github/workflows/mod-translations.yml', 'mods/**', 'server/mods/**']
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:

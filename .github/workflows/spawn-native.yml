@@ -1,10 +1,10 @@
 name: Verify native Spawn removal
+# Вимкнено: падає на звірці закріплених jar Forge 1.20.1 (напр. mods/musketmod-1.20.1-forge-1.5.4.jar,
+# mods/nirvana-forge-1.2.5 (1).jar), яких у репозиторії вже немає. Решта кроків теж перевіряє збірку 1.20.1;
+# на паку NeoForge 1.21.1 ця перевірка не застосовна.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    branches: [codex/spawn-native-removal-20261026]
-    paths: ['spawn-native/**', 'content-policy/**', '.github/workflows/spawn-native.yml']
-  pull_request:
-    paths: ['spawn-native/**', 'mods/spawn-*', 'server/mods/spawn-*', '.github/workflows/spawn-native.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

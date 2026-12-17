@@ -1,7 +1,8 @@
 name: Verify curated Alex wildlife
+# Вимкнено: код компілюється проти Forge 1.20.1 (net.minecraftforge.*) і падає на CI (ручний запуск 2026-12-17);
+# Alex's Mobs у паку NeoForge немає — диких тварин дає empirecraft-wildlife (див. server/PORT-STATUS.md).
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['alexs-wildlife/**', '.github/workflows/alexs-wildlife.yml']
   workflow_dispatch:
 permissions:
   contents: read
