@@ -311,8 +311,15 @@ public final class InGameTest {
             ids[6] = idFrom(mayor.last());
             clearCooldown();
             run(mayor, "emc buildings building " + ids[0] + " shieldmen_school at 1000 70 1060");
+            check(idFrom(mayor.last()) == 0 && mayor.heardText("Спершу має бути прийнята «Ратуша»"), "a city building needs the town hall first: " + mayor.last());
+            clearCooldown();
+            run(mayor, "emc buildings building " + ids[0] + " town_hall at 1000 70 1030");
+            ids[8] = idFrom(mayor.last());
+            runConsole(console, "emc buildings admin accept " + ids[8]);
+            clearCooldown();
+            run(mayor, "emc buildings building " + ids[0] + " shieldmen_school at 1000 70 1060");
             ids[7] = idFrom(mayor.last());
-            check(ids[6] > 0 && ids[7] > 0, "hut and shieldmen school filed");
+            check(ids[6] > 0 && ids[7] > 0 && ids[8] > 0, "hut, town hall and shieldmen school filed");
             runConsole(console, "emc buildings admin accept " + ids[6]);
             runConsole(console, "emc buildings admin accept " + ids[7]);
         });
@@ -321,16 +328,16 @@ public final class InGameTest {
             call("ua.empirecraft.registry.StatsSync", "syncAll");
             Stats.View v = Stats.view(town[0]);
             check(v.armyLimit() == 15 + 3 + 2, "army limit 15 + village 3 + school 2: " + v.armyLimit());
-            check(v.manpower() == 1 && v.development() == 1.5, "one-off: hut 1 manpower 0.5 development, school 1 development: " + v);
-            check(Math.abs(v.manpowerDaily() - 4.0 / 3) < 1e-9 && v.developmentDaily() == 0, "daily: +4 people per 3 days, no development");
+            check(v.manpower() == 2 && v.development() == 3.5, "one-off: hut 1/0.5, town hall 1/2, school 0/1: " + v);
+            check(Math.abs(v.manpowerDaily() - 4.0 / 3) < 1e-9 && Math.abs(v.developmentDaily() - 0.1) < 1e-9, "daily: +4 people per 3 days, town hall +0.1 development");
             check(v.shieldmen(), "the shieldmen school opens shieldmen");
             call("ua.empirecraft.registry.StatsSync", "syncAll");
-            check(Stats.view(town[0]).development() == 1.5, "publishing again credits nothing twice");
+            check(Stats.view(town[0]).development() == 3.5, "publishing again credits nothing twice");
             run(mayor, "t info");
-            check(mayor.heardText("Розвиток: 1,5 / +0") && mayor.heardText("Людський ресурс: 1 / +1,33"), "/t info shows development and manpower");
+            check(mayor.heardText("Розвиток: 3,5 / +0,1") && mayor.heardText("Людський ресурс: 2 / +1,33"), "/t info shows development and manpower");
             check(mayor.heardText("Ліміт армії: 0 / 20") && mayor.heardText("Ополчення: 0 / 0"), "/t info shows army and militia");
             run(mayor, "t menu");
-            check(name(mayor, 19).startsWith("Розвиток: 1,5") && name(mayor, 23).startsWith("Ліміт армії"), "/t menu shows the stats");
+            check(name(mayor, 19).startsWith("Розвиток: 3,5") && name(mayor, 23).startsWith("Ліміт армії"), "/t menu shows the stats");
             click(mayor, 41);
         });
         STEPS.add(() -> {
@@ -345,17 +352,25 @@ public final class InGameTest {
             check(name(mayor, 0).contains("Вишгород — рівень 1") && lore(mayor, 0).contains("До рівня 2: розвиток 3"), "village page shows level: " + name(mayor, 0));
             mayor.closeContainer();
             runConsole(console, "emc stats show Тестова_Русь");
-            check(console.heardText("Розвиток: 1,5"), "admin sees the stats");
+            check(console.heardText("Розвиток: 3,5"), "admin sees the stats");
             runConsole(console, "emc stats log Тестова_Русь");
             check(console.heardText("заявка #" + ids[6]), "the log names the application that paid");
             run(mayor, "emc stats add 100 100 Тестова_Русь");
-            check(Stats.view(town[0]).development() == 1.5, "players cannot change stats");
-            runConsole(console, "emc stats add 0 -1.5 Тестова_Русь");
+            check(Stats.view(town[0]).development() == 3.5, "players cannot change stats");
+            runConsole(console, "emc stats add 0 -3.5 Тестова_Русь");
             check(Stats.view(town[0]).development() == 0, "admin correction applied");
             // Villager Recruits hires only for towns in a nation (rule from before stage 3).
             run(mayor, "nation new Русь_Тестова");
             check(mayor.heardText("Націю Русь_Тестова засновано"), "Cyrillic nation name accepted: " + mayor.last());
             run(chief, "nation new Вовча_Зграя");
+            run(mayor, "diplo war \"Вовча_Зграя\"");
+            check(mayor.heardText("Війну оголошує лише адміністрація"), "players cannot declare war: " + mayor.last());
+            run(mayor, "diplo offer \"Вовча_Зграя\" alliance 7");
+            check(mayor.heardText("Стіл дипломатії"), "no diplomacy table, no treaties: " + mayor.last());
+            runConsole(console, "emc diplo war Русь_Тестова Вовча_Зграя");
+            check(console.heardText("Війна: Русь_Тестова — Вовча_Зграя"), "admin declares war");
+            runConsole(console, "emc diplo peace Русь_Тестова Вовча_Зграя");
+            check(console.heardText("Мир: Русь_Тестова — Вовча_Зграя"), "admin makes peace");
             wait = 60; // townyrecruits refreshes its index every 40 ticks
         });
         STEPS.add(() -> {
@@ -392,6 +407,17 @@ public final class InGameTest {
             double expected = before[0] + 4.0 / 3 * Math.min(day - (long) before[2], 7);
             check(Math.abs(Stats.view(town[0]).manpower() - expected) < 1e-6,
                     "a TFC day passed: +4/3 people (" + Stats.view(town[0]).manpower() + " vs " + expected + ")");
+        });
+        STEPS.add(() -> {
+            clearCooldown();
+            run(mayor, "emc buildings building " + ids[0] + " diplomacy_table at 1000 70 1090");
+            ids[9] = idFrom(mayor.last());
+            check(ids[9] > 0, "diplomacy table filed after the town hall: " + mayor.last());
+            runConsole(console, "emc buildings admin accept " + ids[9]);
+            call("ua.empirecraft.registry.StatsSync", "syncAll");
+            check(Stats.unlocked(town[0], "diplomacy"), "the diplomacy table unlocks treaties");
+            run(mayor, "diplo offer \"Вовча_Зграя\" alliance 7");
+            check(mayor.heardText("Договір ALLIANCE з Вовча_Зграя створено"), "with the table the alliance is offered: " + mayor.last());
         });
     }
 

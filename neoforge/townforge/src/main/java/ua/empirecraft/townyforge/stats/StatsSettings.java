@@ -32,6 +32,11 @@ public final class StatsSettings {
     public boolean shieldmenNeedUnlock = true;
     public String shieldmanUnit = "recruit_shieldman";
 
+    /** Wars are declared only by admins ({@code /emc diplo war}); /diplo war and council war votes are refused. */
+    public boolean warNeedsAdmin = true;
+    /** Treaties (/diplo offer|sign) need this unlock from an accepted building, e.g. the diplomacy table. Empty = no gate. */
+    public String treatyUnlock = "diplomacy";
+
     public Map<String, Cost> costs = defaults();
 
     public static final class Cost {

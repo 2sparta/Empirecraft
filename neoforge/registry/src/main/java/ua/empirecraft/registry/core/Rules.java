@@ -179,6 +179,11 @@ public final class Rules {
             errors.add("«" + building.name() + "» не будується в цьому типі поселення.");
             return;
         }
+        String first = settings.firstBuilding.getOrDefault(settlement.settlementType, "");
+        if (first != null && !first.isBlank() && !first.equals(building.id())
+                && ledger.find(a -> a.kind == Application.Kind.BUILDING && a.settlement == settlement.id
+                && first.equals(a.buildingType) && a.status == Application.Status.ACCEPTED).isEmpty())
+            errors.add("Спершу має бути прийнята «" + catalogName(first) + "» у «" + settlement.name + "»: вона відкриває інші будівлі.");
         long built = ledger.find(a -> a.id != self && a.kind == Application.Kind.BUILDING && a.settlement == settlement.id
                 && a.buildingType.equals(building.id()) && counts(a, accepting)).size();
         if (building.limit() > 0 && built >= building.limit())

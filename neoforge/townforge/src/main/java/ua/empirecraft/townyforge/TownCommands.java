@@ -131,15 +131,16 @@ public final class TownCommands {
                                         .executes(TownCommands::bondBuy))))
                 .then(Commands.literal("list").executes(TownCommands::bondList)));
         dispatcher.register(Commands.literal("diplo")
+                // string(): a Cyrillic nation name is typed in quotes, "Назва"
                 .then(Commands.literal("offer")
-                        .then(Commands.argument("nation", StringArgumentType.word())
+                        .then(Commands.argument("nation", StringArgumentType.string())
                                 .then(Commands.argument("kind", StringArgumentType.word())
                                         .then(Commands.argument("days", StringArgumentType.word())
                                                 .executes(TownCommands::offerTreaty)))))
                 .then(Commands.literal("war")
-                        .then(Commands.argument("nation", StringArgumentType.word()).executes(TownCommands::declareWar)))
+                        .then(Commands.argument("nation", StringArgumentType.string()).executes(TownCommands::declareWar)))
                 .then(Commands.literal("peace")
-                        .then(Commands.argument("nation", StringArgumentType.word()).executes(TownCommands::offerPeace)))
+                        .then(Commands.argument("nation", StringArgumentType.string()).executes(TownCommands::offerPeace)))
                 .then(Commands.literal("sign")
                         .then(Commands.argument("id", StringArgumentType.word()).executes(TownCommands::signTreaty)))
                 .then(Commands.literal("list").executes(TownCommands::diploList)));
@@ -1330,6 +1331,11 @@ public final class TownCommands {
             say(context, failure);
             return 0;
         }
+        String locked = DiploRules.treatyLocked(town);
+        if (locked != null) {
+            say(context, locked);
+            return 0;
+        }
         TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
         if (other == null || other.id.equals(mine.id)) {
             say(context, "Такої нації немає");
@@ -1376,6 +1382,10 @@ public final class TownCommands {
         String failure = crownError(store, town, mine);
         if (failure != null) {
             say(context, failure);
+            return 0;
+        }
+        if (DiploRules.warNeedsAdmin(player)) {
+            say(context, DiploRules.WAR_BY_ADMIN);
             return 0;
         }
         TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
@@ -1441,6 +1451,11 @@ public final class TownCommands {
         String failure = crownError(store, town, mine);
         if (failure != null) {
             say(context, failure);
+            return 0;
+        }
+        String locked = DiploRules.treatyLocked(town);
+        if (locked != null) {
+            say(context, locked);
             return 0;
         }
         String key = StringArgumentType.getString(context, "id");

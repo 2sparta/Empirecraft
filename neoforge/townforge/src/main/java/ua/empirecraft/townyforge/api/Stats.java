@@ -27,7 +27,20 @@ public final class Stats {
 
     /** All a source knows about a town; each publish replaces the previous one. */
     public record Profile(boolean bandit, boolean shieldmen, double armyBonus, double militia, double dailyManpower,
-                          double dailyDevelopment, Map<String, Grant> grants) {}
+                          double dailyDevelopment, Map<String, Grant> grants, java.util.Set<String> unlocks) {
+        /** Registry 1.1.0 and older: no unlocks. */
+        public Profile(boolean bandit, boolean shieldmen, double armyBonus, double militia, double dailyManpower,
+                       double dailyDevelopment, Map<String, Grant> grants) {
+            this(bandit, shieldmen, armyBonus, militia, dailyManpower, dailyDevelopment, grants, java.util.Set.of());
+        }
+    }
+
+    /** True when an accepted building of this town opened {@code key} (for example {@code diplomacy}). */
+    public static boolean unlocked(UUID town, String key) {
+        TownStats data = data();
+        if (data == null || town == null || key == null) return false;
+        return data.book.town(town.toString()).profile.unlocks.contains(key);
+    }
 
     /** Price of one unit of the given recruits entity id (e.g. {@code recruit}, {@code recruit_shieldman}). */
     public record Cost(double manpower, double development) {}
@@ -84,6 +97,7 @@ public final class Stats {
         StatsBook.Profile p = new StatsBook.Profile();
         p.bandit = profile.bandit();
         p.shieldmen = profile.shieldmen();
+        if (profile.unlocks() != null) p.unlocks.addAll(profile.unlocks());
         p.armyBonus = profile.armyBonus();
         p.militia = profile.militia();
         p.dailyManpower = profile.dailyManpower();

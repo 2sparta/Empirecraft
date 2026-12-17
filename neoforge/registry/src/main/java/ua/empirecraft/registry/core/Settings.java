@@ -41,6 +41,8 @@ public final class Settings {
     public int lairsPerCountry = 1;
     /** Resource buildings (sawmill, farm, mine, quarry, pier, clay pit) per village, each type once; 0 = no cap. */
     public int maxResourceBuildingsPerVillage = 3;
+    /** Settlement type → building that must be accepted there before any other building (city: town hall). */
+    public java.util.Map<String, String> firstBuilding = new java.util.LinkedHashMap<>(java.util.Map.of("city", "town_hall"));
 
     // ---- Growth of countries (stage 3): what accepted buildings give to the town stats ----
     /** Village development needed for levels 2, 3, 4, 5. */
@@ -68,6 +70,7 @@ public final class Settings {
         Settings settings = GSON.fromJson(text, Settings.class);
         if (settings == null) return new Settings();
         if (settings.villageLevels == null) settings.villageLevels = new Settings().villageLevels;
+        if (settings.firstBuilding == null) settings.firstBuilding = new java.util.LinkedHashMap<>();
         return settings;
     }
 
