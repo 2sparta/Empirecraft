@@ -1,21 +1,10 @@
 name: Verify seasonal calendar
+# Вимкнено: empirecraft-calendar лишився тільки в старих клієнтських mods/ 1.20.1, на сервері
+# NeoForge його немає; SereneSeasons прибрано з паку (сезони дає TFC Real World). Перевірка тестує
+# збірку Forge 1.20.1 і падає ще на native-content (відсутній nirvana-forge-1.2.5).
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths:
-      - 'seasonal-calendar/**'
-      - 'mods/empirecraft-calendar-*.jar*'
-      - 'server/mods/**'
-      - 'server/config/sereneseasons/**'
-      - 'config/sereneseasons/**'
-      - 'ship-cannons/release.json'
-      - 'ore-retrogen/release.json'
-      - 'seasonal-leaves/release.json'
-      - 'recipe-whales/release.json'
-      - 'spawn-native/release.json'
-      - 'drinks-balance/release.json'
-      - '.github/workflows/seasonal-calendar.yml'
-  push:
-    branches: ['codex/seasonal-calendar']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
