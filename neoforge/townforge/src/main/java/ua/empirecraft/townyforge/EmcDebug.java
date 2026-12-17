@@ -43,7 +43,8 @@ public final class EmcDebug {
         dispatcher.register(Commands.literal("emc")
                 .then(Commands.literal("debug")
                         .requires(source -> source.hasPermission(2))
-                        .executes(EmcDebug::run)));
+                        .executes(EmcDebug::run))
+                .then(ua.empirecraft.townyforge.stats.StatsCommands.node()));
     }
 
     private static int run(CommandContext<CommandSourceStack> context) {
@@ -71,6 +72,7 @@ public final class EmcDebug {
         lines.add(section("Календар TFC", () -> "доба " + TownyForge.calendarDay()));
         lines.add(section("Рекрути", () -> recruits()));
         lines.add(section("Discord", () -> discord(server)));
+        lines.add(section("Показники міст", () -> ua.empirecraft.townyforge.stats.StatsCommands.status(server)));
         lines.add(section("Реєстр будівель", EmcDebug::registry));
         return lines;
     }

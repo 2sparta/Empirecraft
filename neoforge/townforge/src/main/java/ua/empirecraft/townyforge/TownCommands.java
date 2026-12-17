@@ -53,9 +53,9 @@ public final class TownCommands {
                 .then(Commands.literal("delete").executes(TownCommands::delete)));
         dispatcher.register(Commands.literal("nation")
                 .then(Commands.literal("new")
-                        .then(Commands.argument("name", StringArgumentType.word()).executes(TownCommands::foundNation)))
+                        .then(Commands.argument("name", StringArgumentType.greedyString()).executes(TownCommands::foundNation)))
                 .then(Commands.literal("join")
-                        .then(Commands.argument("name", StringArgumentType.word()).executes(TownCommands::joinNation)))
+                        .then(Commands.argument("name", StringArgumentType.greedyString()).executes(TownCommands::joinNation)))
                 .then(Commands.literal("leave").executes(TownCommands::leaveNation))
                 .then(Commands.literal("info").executes(TownCommands::nationInfo))
                 .then(Commands.literal("list").executes(TownCommands::nationList)));
@@ -287,6 +287,7 @@ public final class TownCommands {
         TownStore.Nation nation = town.nation == null ? null : store.nations.get(town.nation);
         say(context, town.name + " · жителів " + town.residents.size() + " · чанків " + town.claims.size()
                 + " · нація: " + (nation == null ? "немає" : nation.name));
+        for (String line : ua.empirecraft.townyforge.api.Stats.lines(town.id)) say(context, line);
         return 1;
     }
 
@@ -556,6 +557,10 @@ public final class TownCommands {
             return 0;
         }
         String name = StringArgumentType.getString(context, "name");
+        if (!NAME.matcher(name).matches()) {
+            say(context, "Назва — лише літери (зокрема кирилиця), цифри, «_» і «-», без пробілів");
+            return 0;
+        }
         if (name.length() < 3 || name.length() > 24 || store.nationByName(name) != null) {
             say(context, "Назва нації вільна й від 3 до 24 символів");
             return 0;

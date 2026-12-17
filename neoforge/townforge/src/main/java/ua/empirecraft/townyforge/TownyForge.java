@@ -62,6 +62,7 @@ public final class TownyForge {
 
     private void started(ServerStartedEvent event) {
         server = event.getServer();
+        ua.empirecraft.townyforge.stats.TownStats.reload();
     }
 
     private void stopping(ServerStoppingEvent event) {
@@ -92,6 +93,13 @@ public final class TownyForge {
             Bonds.tick(store, System.currentTimeMillis());
         }
         long day = calendarDay();
+        // Town stats keep their own last day in the world save, so a restart neither skips nor repeats a day.
+        ua.empirecraft.townyforge.stats.TownStats stats = ua.empirecraft.townyforge.stats.TownStats.get(event.getServer());
+        if (stats.frozen == null && stats.book.lastDay != day) {
+            long accrued = stats.book.accrue(day, ua.empirecraft.townyforge.stats.TownStats.settings().catchUpDays);
+            stats.setDirty();
+            if (accrued > 0) ua.empirecraft.townyforge.stats.TownStats.LOG.info("Town stats: {} day(s) accrued, calendar day {}", accrued, day);
+        }
         if (lastTaxDay == Long.MIN_VALUE) {
             lastTaxDay = day;
             return;
