@@ -1,7 +1,8 @@
 name: Optional potato client
+# Вимкнено: збирає й запускає клієнтський мод під Forge 1.20.1 і читає ADM-конфіг
+# server/config/admanticheat, якого вже немає; ручний запуск 2026-12-17 падає. Для 1.21.1 є neoforge/potato.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['potato-client/**', '.github/workflows/potato-client.yml', 'OPTIMIZATION.md']
   workflow_dispatch:
 permissions:
   contents: read

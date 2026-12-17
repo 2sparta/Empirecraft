@@ -1,9 +1,9 @@
 name: Forge town and market menus
+# Вимкнено: forge-migration збирається проти forge-1.20.1-47.4.28 (SRG-артефакту немає), ручний запуск
+# 2026-12-17 падає. Меню міст для 1.21.1 збираються через neoforge/town-menus.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['town-menus/**', 'forge-migration/**', 'feudal/src/main/java/ua/empirecraft/feudal/Guild*.java', 'feudal/src/main/java/ua/empirecraft/feudal/CityMarketService.java', '.github/workflows/town-menus.yml']
   workflow_dispatch:
-
 permissions:
   contents: read
 
