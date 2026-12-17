@@ -1,12 +1,9 @@
 name: Verify World Rules content restrictions
+# Вимкнено: падає на звірці закріплених jar Forge 1.20.1 (напр. mods/musketmod-1.20.1-forge-1.5.4.jar,
+# mods/nirvana-forge-1.2.5 (1).jar), яких у репозиторії вже немає. Решта кроків теж перевіряє збірку 1.20.1;
+# на паку NeoForge 1.21.1 ця перевірка не застосовна.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths:
-      - world-rules/**
-      - server/mods/empirecraft-world-rules-*
-      - server/kubejs/server_scripts/zzzzz_empirecraft_content.js
-      - kubejs/client_scripts/empirecraft_content.js
-      - .github/workflows/content-restrictions.yml
   workflow_dispatch:
 permissions:
   contents: read
