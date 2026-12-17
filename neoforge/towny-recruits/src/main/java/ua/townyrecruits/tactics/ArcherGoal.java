@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.phys.Vec3;
 import ua.townyrecruits.Bridge;
-import ua.townyrecruits.GunGoal;
+import ua.townyrecruits.Guns;
 
 public final class ArcherGoal extends Goal {
    final AbstractRecruitEntity r;
@@ -33,7 +33,7 @@ public final class ArcherGoal extends Goal {
    }
 
    public static boolean weapon(ItemStack var0) {
-      return !GunGoal.gun(var0) && (var0.getItem() instanceof BowItem || var0.getItem() instanceof CrossbowItem);
+      return !Guns.gun(var0) && (var0.getItem() instanceof BowItem || var0.getItem() instanceof CrossbowItem);
    }
 
    public static boolean arrows(AbstractRecruitEntity var0) {

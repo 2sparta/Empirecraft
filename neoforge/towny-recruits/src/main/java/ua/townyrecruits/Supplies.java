@@ -17,7 +17,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 final class Supplies {
    static void tick(Bridge var0, AbstractRecruitEntity var1) {
-      if (var1.needsToGetFood() || GunGoal.gun(var1.getMainHandItem())) {
+      if (var1.needsToGetFood() || Guns.gun(var1.getMainHandItem())) {
          Container var2 = null;
          BlockPos var3 = var1.getUpkeepPos();
          Entity var4 = null;
@@ -67,8 +67,8 @@ final class Supplies {
             } else {
                int var19 = 0;
                int var21 = 0;
-               boolean var23 = GunGoal.gun(var1.getMainHandItem());
-               String var25 = var23 ? GunGoal.ammo(var1.getMainHandItem()) : "";
+               boolean var23 = Guns.gun(var1.getMainHandItem());
+               String var25 = var23 ? Guns.ammo(var1.getMainHandItem()) : "";
 
                for (int var26 = 6; var26 < var1.getInventory().getContainerSize(); var26++) {
                   ItemStack var29 = var1.getInventory().getItem(var26);

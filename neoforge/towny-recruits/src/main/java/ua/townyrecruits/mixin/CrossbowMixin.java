@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import ua.townyrecruits.GunGoal;
+import ua.townyrecruits.Guns;
 
 @Mixin(
    value = {RecruitRangedCrossbowAttackGoal.class},
@@ -37,7 +37,7 @@ public abstract class CrossbowMixin {
       cancellable = true
    )
    private static void gun(ItemStack var0, CallbackInfoReturnable<Boolean> var1) {
-      if (GunGoal.gun(var0)) {
+      if (Guns.gun(var0)) {
          var1.setReturnValue(false);
       }
    }

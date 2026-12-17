@@ -119,7 +119,7 @@ public final class TownyRecruits {
                Bridge.INSTANCE.updateUnit(var2);
             }
 
-            var2.goalSelector.addGoal(0, new GunGoal(var2));
+            if (Guns.present()) var2.goalSelector.addGoal(0, new GunGoal(var2));
             var2.goalSelector.addGoal(0, new ArcherGoal(var2));
          }
       }
