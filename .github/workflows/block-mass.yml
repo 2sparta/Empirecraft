@@ -1,17 +1,8 @@
 name: Block material mass tables
+# Вимкнено: генерує server/config/empirecraft-ship-physics.json для empirecraft-ship-physics, який прибрано
+# з паку NeoForge разом із Valkyrien Skies.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths:
-      - 'block-mass/**'
-      - 'config/empirecraft-ship-physics.json'
-      - 'server/config/empirecraft-ship-physics.json'
-      - 'kubejs/data/empirecraft_mass/**'
-      - 'server/kubejs/data/empirecraft_mass/**'
-      - 'kubejs/assets/empirecraft_ship_physics/**'
-      - 'server/kubejs/assets/empirecraft_ship_physics/**'
-      - '.github/workflows/block-mass.yml'
-  push:
-    branches: ['codex/block-mass']
   workflow_dispatch:
 permissions:
   contents: read

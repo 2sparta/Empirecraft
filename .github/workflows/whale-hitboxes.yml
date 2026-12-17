@@ -1,7 +1,8 @@
 name: Verify whale model hitboxes and Better Combat compatibility
+# Вимкнено: вимагає однаковий jar accuratehitboxes 1.20.1 у mods/ і server/mods; на сервері 1.21.1 стоїть
+# accurate_hitboxes-neoforge-2.1.1, тож перевірка хибна за визначенням.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['accurate-hitboxes/**', 'mods/accuratehitboxes-*', 'server/mods/accuratehitboxes-*', '.github/workflows/whale-hitboxes.yml']
   workflow_dispatch:
 permissions:
   contents: read

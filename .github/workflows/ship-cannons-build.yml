@@ -1,10 +1,8 @@
 name: Build and validate Ship Cannons
+# Вимкнено: збирає empirecraft-ship-cannons (Forge 1.20.1), який прибрано з паку NeoForge —
+# гармати тепер CBC + Siegeworks (див. server/PORT-STATUS.md).
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    branches: ['codex/fix-land-cannon-recoil-20261029']
-    paths: ['ship-cannons/**', '.github/workflows/ship-cannons-build.yml']
-  pull_request:
-    paths: ['ship-cannons/**', '.github/workflows/ship-cannons-build.yml']
   workflow_dispatch:
 permissions:
   contents: read

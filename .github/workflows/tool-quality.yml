@@ -1,10 +1,9 @@
 name: Verify tool quality, broken feedback and vanilla mining parity
+# Вимкнено: той самий конвеєр forging-balance під Forge 1.20.1 (Java 17, Overgeared, ADM-список у
+# server/config/admanticheat, якого вже немає). Forging для 1.21.1 збирається через neoforge/forging.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['forging-balance/**', 'config/overgeared-common.toml', 'server/config/overgeared-common.toml', '.github/workflows/tool-quality.yml']
-  push:
-    branches: [codex/overgeared-tools]
-    paths: ['forging-balance/**', 'config/overgeared-common.toml', 'server/config/overgeared-common.toml', '.github/workflows/tool-quality.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
