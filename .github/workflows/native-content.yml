@@ -1,11 +1,9 @@
 name: Build and verify native content exclusions
+# Вимкнено: тулчейн Forge 1.20.1 (47.4.23, Java 17) і базовий коміт 7cb7eb03 з jar 1.20.1,
+# частини яких уже немає в репозиторії (git show падає). На NeoForge 1.21.1 ці нативні збірки не використовуються.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    branches: [codex/native-metals-dimensions]
-    paths: ['native-content/**', '.github/workflows/native-content.yml', 'server/kubejs/server_scripts/empirecraft_plate_compat.js']
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['native-content/**', '.github/workflows/native-content.yml', 'mods/**', 'server/mods/**', 'server/kubejs/**', 'kubejs/**', 'modpack-lock.json']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
