@@ -87,6 +87,11 @@ final class RegistryCommands {
                             return say(c, problems.isEmpty() ? "Налаштування й каталог перечитано." : "Перечитано з помилками: " + problems);
                         })));
         dispatcher.register(Commands.literal("emc").then(buildings));
+        // Merged into townyforge's /town (and so /t, which redirects to it): the country page with its stats.
+        dispatcher.register(Commands.literal("town").then(Commands.literal("menu").executes(c -> {
+            Menus.openTown(c.getSource().getPlayerOrException());
+            return 1;
+        })));
     }
 
     private static ArgumentBuilder<CommandSourceStack, ?> name(com.mojang.brigadier.Command<CommandSourceStack> run) {

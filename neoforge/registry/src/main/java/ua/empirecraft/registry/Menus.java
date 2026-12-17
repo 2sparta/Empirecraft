@@ -43,7 +43,8 @@ final class Menus {
     enum Page {
         HOME("Реєстр будівель"), SETTLEMENT("Анкета 1: поселення"), BUILDING("Анкета 2: будівля"),
         PICK_PARENT("Кому підпорядковане"), PICK_SETTLEMENT("Оберіть поселення"), PICK_BUILDING("Оберіть будівлю"),
-        MINE("Мої заявки"), ADMIN("Панель адміністратора"), VIEW("Заявка");
+        MINE("Мої заявки"), ADMIN("Панель адміністратора"), VIEW("Заявка"),
+        TOWN("Держава"), RECRUITS("Рекрути"), VILLAGES("Села й рівні");
 
         final String title;
 
@@ -101,6 +102,17 @@ final class Menus {
         Session session = new Session();
         SESSIONS.put(player.getUUID(), session);
         show(player, session, Page.HOME);
+    }
+
+    /** {@code /t menu}: the country's page with its four stats. */
+    static void openTown(ServerPlayer player) {
+        Session session = new Session();
+        SESSIONS.put(player.getUUID(), session);
+        show(player, session, Page.TOWN);
+    }
+
+    static void open(ServerPlayer player, Session session, Page page) {
+        show(player, session, page);
     }
 
     static void openAdmin(ServerPlayer player) {
@@ -210,6 +222,9 @@ final class Menus {
             case MINE -> mine(player, session, menu);
             case ADMIN -> admin(player, session, menu);
             case VIEW -> view(player, session, menu);
+            case TOWN -> TownPages.town(player, session, menu);
+            case RECRUITS -> TownPages.recruits(player, session, menu);
+            case VILLAGES -> TownPages.villages(player, session, menu);
         }
     }
 
@@ -526,7 +541,7 @@ final class Menus {
 
     // ---- shared pieces ----
 
-    private static <T> void list(ServerPlayer player, Session session, RegistryMenu menu, List<T> rows,
+    static <T> void list(ServerPlayer player, Session session, RegistryMenu menu, List<T> rows,
                                  java.util.function.Function<T, ItemStack> icon, java.util.function.Consumer<T> action, String empty) {
         if (rows.isEmpty()) {
             menu.put(22, icon("help", Items.OAK_SIGN, "Порожньо", wrap(empty).toArray(String[]::new)), null);
