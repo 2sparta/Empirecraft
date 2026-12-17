@@ -1,18 +1,10 @@
 name: Validate Earth geography and regional soils
 
+# Вимкнено: empirecraft-earth не переноситься на 1.21.1 (рельєф і клімат дає TFC Real World), а перевірка
+# збирає його проти базового коміту з jar 1.20.1.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths:
-      - 'earth-geography/**'
-      - 'tfc-integration/src/main/java/ua/empirecraft/tfc/RegionalSoil*.java'
-      - '.github/workflows/earth-geography.yml'
-  push:
-    paths:
-      - 'earth-geography/**'
-      - 'tfc-integration/src/main/java/ua/empirecraft/tfc/RegionalSoil*.java'
-      - '.github/workflows/earth-geography.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
 

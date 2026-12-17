@@ -1,9 +1,8 @@
 name: Validate seasonal leaves
+# Вимкнено: збирає й запускає seasonal-leaves на рантаймі Forge 1.20.1 з ADM-списком, якого вже немає;
+# seasonal-leaves/test.py падає і локально. На NeoForge цей мод не портовано.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['seasonal-leaves/**', '.github/workflows/seasonal-leaves.yml']
-  push:
-    paths: ['seasonal-leaves/**', '.github/workflows/seasonal-leaves.yml']
   workflow_dispatch:
 permissions:
   contents: read
