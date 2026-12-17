@@ -22,13 +22,21 @@ public final class RegistryRulesTest {
         spam(catalog);
         acceptanceRechecksLimits(catalog);
         ledgerStorage();
+        catalogUpgrade();
+        growth(catalog);
         System.out.println("REGISTRY_TESTS_PASS checks=" + checks);
     }
 
     static void catalogMatchesServerTexts(Catalog c) {
         check(c.settlements.keySet().equals(java.util.Set.of("city", "fortress", "village", "lair")), "four settlement types");
         check(c.settlements.get("lair").bandit() && !c.settlements.get("village").bandit(), "lair is the bandit type");
-        check(c.buildingsFor("village").size() == 17 && c.buildingsFor("lair").size() == 15, "17 village and 15 lair buildings");
+        check(c.buildingsFor("village").size() == 22 && c.buildingsFor("lair").size() == 15, "22 village and 15 lair buildings");
+        check(c.buildingsFor("city").size() == 26 && c.buildingsFor("fortress").size() == 11, "26 city and 11 fortress buildings");
+        check("shieldmen".equals(c.buildings.get("shieldmen_school").unlocks()), "the shieldmen school unlocks shieldmen");
+        long unlocking = c.buildings.values().stream().filter(b -> !b.unlocks().isBlank()).count();
+        check(unlocking == 1, "only one building unlocks something");
+        for (Catalog.BuildingType b : c.buildings.values())
+            check(b.icon().startsWith("minecraft:") && !b.requirements().isBlank() && !b.description().isBlank(), "icon, requirements and description of " + b.id());
         check(c.buildings.get("hut").limit() == 4 && c.buildings.get("field").limit() == 3 && c.buildings.get("well").limit() == 1, "village limits");
         check(c.buildings.get("barracks_tent").limit() == 8 && c.buildings.get("forest_outpost").limit() == 5, "lair repeat limits");
         check(c.buildings.get("training_ground").once().equals(new Catalog.Bonus(2, 1, 2, 1)), "training ground bonus");
@@ -195,6 +203,56 @@ public final class RegistryRulesTest {
         }
         check(refused, "a save from a newer version is refused, not silently damaged");
         check(Ledger.read("").applications.isEmpty(), "empty save is an empty ledger");
+    }
+
+    static void catalogUpgrade() {
+        String old = "{\"schema\":1,\"settlements\":{\"city\":{\"name\":\"Місто (моє)\"}},\"buildings\":[{\"id\":\"hut\",\"settlement\":\"city\",\"name\":\"Моя хата\"}]}";
+        String fresh = "{\"schema\":2,\"settlements\":{\"city\":{\"name\":\"Місто\"},\"village\":{\"name\":\"Село\"}},"
+                + "\"buildings\":[{\"id\":\"hut\",\"settlement\":\"village\",\"name\":\"Хата\"},{\"id\":\"church\",\"settlement\":\"city\",\"name\":\"Церква\"}]}";
+        String merged = Catalog.upgrade(old, fresh);
+        check(merged != null, "an older catalog file is upgraded");
+        Catalog c = Catalog.parse(merged);
+        check("Місто (моє)".equals(c.settlements.get("city").name()) && "Моя хата".equals(c.buildings.get("hut").name()), "the owner's entries are kept");
+        check(c.settlements.containsKey("village") && c.buildings.containsKey("church"), "new built-in entries are added");
+        check(Catalog.upgrade(merged, fresh) == null, "an up-to-date catalog is left alone");
+    }
+
+    static void growth(Catalog c) {
+        Settings s = new Settings();
+        Ledger ledger = new Ledger();
+        UUID country = UUID.randomUUID();
+        Rules.Who mayor = new Rules.Who(UUID.randomUUID(), "Мер", country, "Русь", true);
+        Application kyiv = accept(add(ledger, mayor, city("Київ", 0, 0)));
+        Application fortress = accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "fortress", "Застава", kyiv.id, 0, "", 400, 0)));
+        Application village = accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "village", "Вишгород", fortress.id, 0, "", 600, 0)));
+        Growth.Result g = Growth.of(ledger, c, s, country);
+        check(g.armyBonus() == 8, "fortress +5 and village +3 to the army limit");
+        check(g.villages().get(0).level() == 1 && g.militia() == 0, "a new village is level 1 and gives no militia");
+        check(Math.abs(g.dailyManpower() - 4.0 / 3) < 1e-9, "a level-1 village gives 4 people every 3 days");
+        check(g.dailyDevelopment() == 0, "village buildings give no development per day");
+        for (int i = 0; i < 4; i++) accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "hut", 600 + i * 10, 20)));
+        for (String b : new String[]{"tavern", "market", "smithy", "training_ground"})
+            accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, b, 600, 40)));
+        g = Growth.of(ledger, c, s, country);
+        Growth.Village v = g.villages().get(0);
+        check(v.development() == 7 && v.level() == 3, "development 7 = level 3 (thresholds 3/6/9/12)");
+        check(g.militia() == 2 + 1 + 1 + 2, "level 3 opens militia: base 2 plus tavern, smithy, training ground");
+        check(g.armyBonus() == 8 + 1 + 2, "smithy +1 and training ground +2 to the army limit");
+        check(g.grants().size() == 8, "each accepted building with manpower or development is one grant");
+        double granted = g.grants().values().stream().mapToDouble(Growth.Grant::development).sum();
+        check(granted == 7, "one-off development equals the village's development");
+        check(Math.abs(g.dailyManpower() - 4.0 / 3 * 1.5) < 1e-9, "level 3 village: +50% people");
+        check(g.unlocks().isEmpty(), "nothing unlocked yet");
+        accept(add(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "shieldmen_school", 0, 60)));
+        accept(add(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "town_hall", 0, 90)));
+        g = Growth.of(ledger, c, s, country);
+        check(g.unlocks().contains("shieldmen"), "the shieldmen school unlocks shieldmen");
+        check(Math.abs(g.dailyDevelopment() - 0.1) < 1e-9, "the town hall gives 0.1 development per day");
+        Application pending = add(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "library", 0, 120));
+        check(Growth.of(ledger, c, s, country).grants().size() == g.grants().size(), "an application not yet accepted gives nothing");
+        pending.status = Application.Status.REJECTED;
+        check(Growth.of(ledger, c, s, country).grants().size() == g.grants().size(), "a rejected application gives nothing");
+        check(Growth.of(ledger, c, s, UUID.randomUUID()).armyBonus() == 0, "another country gets nothing");
     }
 
     // ---- helpers ----
