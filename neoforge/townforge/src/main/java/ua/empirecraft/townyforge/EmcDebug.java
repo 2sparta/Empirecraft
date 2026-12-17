@@ -44,7 +44,8 @@ public final class EmcDebug {
                 .then(Commands.literal("debug")
                         .requires(source -> source.hasPermission(2))
                         .executes(EmcDebug::run))
-                .then(ua.empirecraft.townyforge.stats.StatsCommands.node()));
+                .then(ua.empirecraft.townyforge.stats.StatsCommands.node())
+                .then(DiploRules.node()));
     }
 
     private static int run(CommandContext<CommandSourceStack> context) {

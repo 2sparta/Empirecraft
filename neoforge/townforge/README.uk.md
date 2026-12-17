@@ -111,6 +111,14 @@
 | `/emc stats army <число>\|auto <місто>` | ручний ліміт армії / повернути розрахунок |
 | `/emc stats reload` | перечитати конфіг |
 
+### Дипломатія (правила власника)
+
+- `warNeedsAdmin` (true): `/diplo war` і війна через раду (`/council propose war`) гравцям заборонені. Війну
+  й мир оголошує адмін: `/emc diplo war <нація> <нація>`, `/emc diplo peace <нація> <нація>` (кирилицею, через пробіл).
+- `treatyUnlock` (`diplomacy`): `/diplo offer|sign` (союз, ненапад, торгівля, прохід) працюють лише тоді, коли в столиці
+  прийнято «Стіл дипломатії». Порожнє значення знімає обмеження.
+- У `/diplo` назву нації кирилицею пишуть у лапках: `/diplo offer "Вовча_Зграя" alliance 7`.
+
 API для інших модів — `ua.empirecraft.townyforge.api.Stats`: `view(town)`, `lines(town)`,
 `publish(town, Profile)`, `spend/refund`, `cost(unit)`, `reportArmy`.
 

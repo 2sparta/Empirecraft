@@ -55,6 +55,8 @@ public final class StatsBook {
         public double dailyDevelopment;
         /** Stable key (for example {@code registry:17}) → one-off credit. */
         public Map<String, Grant> grants = new LinkedHashMap<>();
+        /** What accepted buildings opened for the country, e.g. {@code diplomacy}. */
+        public java.util.Set<String> unlocks = new java.util.TreeSet<>();
     }
 
     public static final class Entry {
