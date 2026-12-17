@@ -21,7 +21,11 @@ public final class TownCommands {
 
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
-        dispatcher.register(Commands.literal("town")
+        var town = dispatcher.register(Commands.literal("town")
+                .then(Commands.literal("provision")
+                        .executes(TownCommands::provisionStatus)
+                        .then(Commands.literal("status").executes(TownCommands::provisionStatus))
+                        .then(Commands.literal("deposit").executes(TownCommands::provisionDeposit)))
                 .then(Commands.literal("new")
                         .then(Commands.argument("name", StringArgumentType.word()).executes(TownCommands::create)))
                 .then(Commands.literal("claim").executes(TownCommands::claim))
@@ -84,7 +88,10 @@ public final class TownCommands {
                                         .then(Commands.argument("right", StringArgumentType.word())
                                                 .executes(TownCommands::fealtyTerms)))))
                 .then(Commands.literal("list").executes(TownCommands::fealtyList)));
+        // Players were taught Towny's short form: /t info, /t provision, /t claim …
+        dispatcher.register(Commands.literal("t").executes(TownCommands::info).redirect(town));
         dispatcher.register(Commands.literal("provision")
+                .executes(TownCommands::provisionStatus)
                 .then(Commands.literal("status").executes(TownCommands::provisionStatus))
                 .then(Commands.literal("deposit").executes(TownCommands::provisionDeposit)));
         dispatcher.register(Commands.literal("council")
@@ -187,6 +194,7 @@ public final class TownCommands {
         TownStore.Town town = new TownStore.Town(UUID.randomUUID(), name, player.getUUID());
         town.spawnDimension = player.level().dimension().location().toString();
         town.spawnX = player.getX();
+        town.spawnY = player.getY();
         town.spawnZ = player.getZ();
         ChunkPos chunk = player.chunkPosition();
         town.claims.add(TownStore.claimKey(player.level().dimension().location().toString(), chunk.x, chunk.z));

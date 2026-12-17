@@ -402,6 +402,14 @@ Jar ще не збирається.
 - `TownCommands.deposit` — `/town deposit <сума>`: списує ЗО з балансу гравця через `EconomyStore.debit` і додає в `town.treasury`, потім `setDirty()`; перевіряє, що гравець у місті і що в гаманці вистачає.
 - Verification: `build.py townforge` → PASS (13 sources, sha256 `da5f6ce2…`), склад jar (28 файлів) той самий, що в паковому 1.0.0; `verify_pack.py` → PACK_VERIFY_PASS; `verify_config.py` → CONFIG_KEYS_PASS files=6. У грі не перевірялося.
 
+## weaversparadise → `weaversparadise-1.6.4-empirecraft.10.jar` 1.6.4.10
+
+Чиста перезбірка `empirecraft.9`. У ньому лежало 67 класів від старішої збірки (Java 17, SRG, частина з `net/minecraftforge`).
+Серед них були `DyemakingMenu$1..$13`, і тому фільтри слотів фарбувальної станції не працювали.
+
+- `neoforge/weaversparadise`: `build.json` з новим режимом `base` у `build.py`. Береться `.9`; `DyemakingMenu` (відновлений декомпіляцією) і стаб `TieDyeBuiltInDyeTypes` компілюються заново; 53 осиротілі класи викидаються. Деталі в `neoforge/weaversparadise/README.uk.md`.
+- Verification: `build.py weaversparadise` → PASS (2 sources + 10807 base entries, sha256 `0949b69d…`). `verify_neoforge_pack.py` → `NEOFORGE_PACK_PASS` без WARN. У jar 561 клас, усі Java 21, без SRG і Forge, немає осиротілих вкладених класів і посилань на відсутні класи. Ресурси побайтно ті самі. Байткод `DyemakingMenu*` збігається з 1.21.1-класами з `.5`, крім переставлених гілок `if` у `removed()`. У грі не перевірялося.
+
 ## weavers-templates → `empirecraft-weavers-1.2.0.jar` 1.2.0
 
 Назви бутельок палітри. `dyeType` палітри не зареєстрований у `DyeTypeRegistry` апстріму (реєстрація тягне клієнтські `RenderType`), тому ім'я ставиться компонентом на самому стеку.
@@ -678,3 +686,21 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
 `verify_pack.py` → `PACK_VERIFY_PASS` (174 jar), `verify_config.py` → `CONFIG_KEYS_PASS files=6`, `verify_mixins.py` → `MIXINS_PASS configs_entries=2964 problems=0`.
 
 Лишається: 375 рецептів не парсяться (датапак-файли 1.20.1 у сторонніх модах: `farmersdelight`, `rusticdelight`, `hamzabus_ottoman_mod`, `mcwfences` та ін.), частина наших рецептів посилається на `overgeared:` предмети, яких у паку немає; у живому клієнті механіки не перевірялись.
+
+## Міста й рекрути: ремонт заміни Towny (16.12.2026)
+
+Деталі й таблиця помилок — `docs/design/etap-1-towny.md`.
+
+- `townyrecruits-1.5.2-empirecraft.7` замість `.6`. `.6` був зібраний зі старих Forge 1.20.1 джерел
+  (`net/minecraftforge`, SRG-імена, Java 17) і на NeoForge не працював; `.3`–`.5` шукали Bukkit-Towny
+  і раз на хвилину писали `ClassNotFoundException: org.bukkit.Bukkit`. NeoForge-джерела відновлені
+  в `neoforge/towny-recruits` (з `.5`), `TownyAccess` читає лише `townyforge`.
+- `empirecraft-towns-1.2.0`: знімок схеми 2 (`residents`, `allies`/`enemies`, `spawn.y`), `/t`,
+  `/town provision`, `/emc debug` (оператор).
+- `empirecraft-forging-1.2.4` (окремий PR): діапазон `siegeworks` знову `[0.1.0-beta.11,0.2)` — з 1.2.3
+  сервер не стартував.
+- Перевірки: `neoforge/tests/run_contract_tests.py` → `CONTRACT_PASS checks=21`;
+  `validation/verify_neoforge_pack.py` → `NEOFORGE_PACK_PASS jars=178` (попередження: `weaversparadise`);
+  пробний запуск копії сервера в контейнері → `Done`, `/emc debug` → `Рекрути: готово; schema 2`,
+  попереджень `townyforge) unavailable` немає. Гравцем у грі не перевірялось.
+- Збирання в Actions: `.github/workflows/neoforge-towns.yml`, артефакт `empirecraft-towns-stack`.

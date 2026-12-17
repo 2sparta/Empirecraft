@@ -1257,14 +1257,14 @@
     "sha256": "58edbdca9cdcb5fc3ba03db8d2860d02bd6cb7c1f3d69486229b3dd0cb729e02"
   },
   {
-    "jar": "empirecraft-towns-1.1.0.jar",
+    "jar": "empirecraft-towns-1.2.0.jar",
     "key": "townyforge",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "замена Towny-плагина на мод: міста, нації, клейми по чанках, захист лома/ставки/використання, /town і /nation, торговий центр; SavedData у світі, JSON-снапшот для карті (integrationSnapshot) і feudal-шар; публічний API townAt/isClaimed/mayBuild; нативна економіка (Markets/EconomyStore): золотий резерв, ЗО/ЗГ, обмін з 2% комісією, внесок і погашення злитками; податок з жителів у касу міста раз на добу, /town tax|treasury|withdraw; податок збирається за календарною добою TFC (48 хв), зависимість tfc; провінції feudal: графства/герцогства з центром і васалами, /realm found|join|leave|dissolve|list, feudal-шар з COUNTY/DUCHY; дипломатія feudal: договори ALLIANCE/NONAGGRESSION/TRADE/PASSAGE, війна/мир, /diplo, облога чужих клеймів під час війни; спадкування feudal: спадкоємець з підтвердженням, /town heir|abdicate, автопередача після 14 діб неактивності мера; союзи feudal: Union зі статутом, запрошенням і лідером, /union, заборона війни між членами; титули feudal: Король/Герцог/Граф/Барон за фактичним естейтом, префікс у чаті й /town title; друк валют: кожна нація карбує власну монету з резервом у касі столиці (/mint new|issue), обмін між будь-якими кодами; політичний ранг feudal: Stage (поселення…імперія, вільне місто/торговельна республіка) у нації, /realm stage показує чек-лист (міста, герцогства, ринки, мешканці, скарбниця столиці), /realm advance confirm підвищує ранг володарем столиці; титул правителя береться з рангу, centralization у відсотках; васалітет feudal: Fealty (данина з казни столиці васала до казни сюзерена кожні N реальних діб, 3 прострочення = BROKEN, права alliance/diplomacy/war/vassals ALLOW|CONSENT|DENY, CONSENT забороняє васалу самостійно оголошувати війну), команди /fealty offer|accept|end|terms|list; провізія feudal: Provisions (комора міста в одиницях голоду, доба коштує чанки x сезонний тариф 80/40/64/120, /provision status|deposit, голод >=2 днів блокує /town add і вішає Slowness на мешканців, місто не видаляється); рада нації feudal: Council (голосування мерів міст: tax, levy, war, peace; строк 1 реальна доба, кворум половина міст, більшість за; рішення застосовується саме: податок, разовий збір у казну столиці, війна/мир; /council propose|vote|list|close); дошка замовлень feudal: Orders (мер виставляє замовлення на предмет з казни міста в заставу, будь-хто здає предмети й отримує оплату на баланс ЗО, скасування повертає невитрачену заставу; /order post|deliver|cancel|list); облігації feudal: Bonds (мер випускає облігації, жителі купують за баланс ЗО в казну міста, у строк місто платить номінал+відсоток з казни, нестача позначається DEFAULTED з сумою боргу; /bond issue|buy|list)",
-    "sha256": "da5f6ce295b49da0825f5e338c2e677b7187e40c9b3a6d5497c95877b72704cf"
+    "note": "замена Towny-плагина на мод: міста, нації, клейми по чанках, захист лома/ставки/використання, /town і /nation, торговий центр; SavedData у світі, JSON-снапшот для карті (integrationSnapshot) і feudal-шар; публічний API townAt/isClaimed/mayBuild; нативна економіка (Markets/EconomyStore): золотий резерв, ЗО/ЗГ, обмін з 2% комісією, внесок і погашення злитками; податок з жителів у касу міста раз на добу, /town tax|treasury|withdraw; податок збирається за календарною добою TFC (48 хв), зависимість tfc; провінції feudal: графства/герцогства з центром і васалами, /realm found|join|leave|dissolve|list, feudal-шар з COUNTY/DUCHY; дипломатія feudal: договори ALLIANCE/NONAGGRESSION/TRADE/PASSAGE, війна/мир, /diplo, облога чужих клеймів під час війни; спадкування feudal: спадкоємець з підтвердженням, /town heir|abdicate, автопередача після 14 діб неактивності мера; союзи feudal: Union зі статутом, запрошенням і лідером, /union, заборона війни між членами; титули feudal: Король/Герцог/Граф/Барон за фактичним естейтом, префікс у чаті й /town title; друк валют: кожна нація карбує власну монету з резервом у касі столиці (/mint new|issue), обмін між будь-якими кодами; політичний ранг feudal: Stage (поселення…імперія, вільне місто/торговельна республіка) у нації, /realm stage показує чек-лист (міста, герцогства, ринки, мешканці, скарбниця столиці), /realm advance confirm підвищує ранг володарем столиці; титул правителя береться з рангу, centralization у відсотках; васалітет feudal: Fealty (данина з казни столиці васала до казни сюзерена кожні N реальних діб, 3 прострочення = BROKEN, права alliance/diplomacy/war/vassals ALLOW|CONSENT|DENY, CONSENT забороняє васалу самостійно оголошувати війну), команди /fealty offer|accept|end|terms|list; провізія feudal: Provisions (комора міста в одиницях голоду, доба коштує чанки x сезонний тариф 80/40/64/120, /provision status|deposit, голод >=2 днів блокує /town add і вішає Slowness на мешканців, місто не видаляється); рада нації feudal: Council (голосування мерів міст: tax, levy, war, peace; строк 1 реальна доба, кворум половина міст, більшість за; рішення застосовується саме: податок, разовий збір у казну столиці, війна/мир; /council propose|vote|list|close); дошка замовлень feudal: Orders (мер виставляє замовлення на предмет з казни міста в заставу, будь-хто здає предмети й отримує оплату на баланс ЗО, скасування повертає невитрачену заставу; /order post|deliver|cancel|list); облігації feudal: Bonds (мер випускає облігації, жителі купують за баланс ЗО в казну міста, у строк місто платить номінал+відсоток з казни, нестача позначається DEFAULTED з сумою боргу; /bond issue|buy|list); 1.2.0: integrationSnapshot схеми 2 (residents, allies/enemies націй, spawn.y), висота спавну міста, команда /emc debug для адмінів, /t як скорочення /town, /town provision",
+    "sha256": "9b23abd1704b3306f926ed774570be2fc523a6849b3a0644ab00bca19551eb90"
   },
   {
     "jar": "empirecraft-towny-forge-0.6.0.jar",
@@ -2385,14 +2385,14 @@
     "note": "прислан вручную"
   },
   {
-    "jar": "townyrecruits-1.5.1-empirecraft.6.jar",
+    "jar": "townyrecruits-1.5.2-empirecraft.7.jar",
     "key": "townyrecruits",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "a72bba99364cd32f09a8425bcdfde322459c19a3d4a830b817b2acda49cb97e9",
-    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1: мережа на CustomPacketPayload/RegisterPayloadHandlersEvent, SavedData з HolderLookup.Provider, банер-патерни через DataComponents.BANNER_PATTERNS, заряд арбалета через CHARGED_PROJECTILES, EntityEvent.Size під 1.21, JourneyMap API 2.0; Supplementaries i medieval_boomsticks прибрано (бомби-заглушка)"
+    "sha256": "a9863d73cf4cb98021ad21adfe68aa3f37a7936fdfaed301ce5f2a17ec314f13",
+    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював"
   },
   {
     "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.2.jar",
@@ -2468,7 +2468,7 @@
     "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
   },
   {
-    "jar": "weaversparadise-1.6.4-empirecraft.9.jar",
+    "jar": "weaversparadise-1.6.4-empirecraft.10.jar",
     "key": "weaversparadise",
     "modrinth": "weavers-paradise",
     "curseforge": "weavers-paradise",
@@ -2483,8 +2483,8 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "weaversparadise-1.6.4.jar",
-    "sha256": "b716cad758644321ae7a0e3b4c1ef437473440d9ea6b3872600830559389591b",
-    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді."
+    "sha256": "0949b69d9ad0115e556afe5ef92e593bc4610d184e7f2e0884cebe511f898dab",
+    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді. ; empirecraft.10 (1.6.4.10): збірка `neoforge/build.py neoforge/weaversparadise` поверх empirecraft.9 — 67 старих класів (Java 17, SRG) прибрано: DyemakingMenu (з $1..$13) відновлено декомпіляцією й перекомпільовано, TieDyeBuiltInDyeTypes зібрано зі стаба, 53 осиротілі класи викинуто; ресурси без змін."
   },
   {
     "jar": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
