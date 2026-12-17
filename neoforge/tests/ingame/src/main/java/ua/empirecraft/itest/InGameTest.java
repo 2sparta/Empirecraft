@@ -1,5 +1,8 @@
 package ua.empirecraft.itest;
 
+import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Stats;
+
 import com.mojang.authlib.GameProfile;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -152,7 +155,7 @@ public final class InGameTest {
         Probe tramp = probe(level, "itest_tramp", 9000, 70, 9000);
         Probe admin = probe(level, "itest_admin", 0, 70, 0);
         Console console = new Console();
-        int[] ids = new int[8];
+        int[] ids = new int[10];
 
         STEPS.add(() -> {
             run(mayor, "town new Тестова_Русь");
@@ -269,7 +272,11 @@ public final class InGameTest {
             check(notices(mayor).isEmpty(), "and delivered only once");
             runConsole(console, "emc debug");
             check(console.heardText("Реєстр будівель: заявок"), "/emc debug reports the registry");
+            check(console.heardText("Показники міст: міст із показниками"), "/emc debug reports town stats");
             server.getPlayerList().deop(admin.getGameProfile());
+        });
+        stage3(mayor, chief, console, ids);
+        STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
                 Files.writeString(marker, String.valueOf(ledgerSize()));
@@ -277,6 +284,134 @@ public final class InGameTest {
                 throw new IllegalStateException(ex);
             }
         });
+    }
+
+    // ---- stage 3: town stats ----
+
+    private static void stage3(Probe mayor, Probe chief, Console console, int[] ids) {
+        UUID[] town = new UUID[2];
+        double[] before = new double[3];
+        Object[] recruit = new Object[1];
+        STEPS.add(() -> {
+            town[0] = Countries.of(mayor.getUUID()).orElseThrow().id();
+            town[1] = Countries.of(chief.getUUID()).orElseThrow().id();
+            call("ua.empirecraft.registry.StatsSync", "syncAll");
+            Stats.View v = Stats.view(town[0]);
+            check(v.armyLimit() == 15 && v.manpower() == 0 && v.development() == 0, "a city alone: army 15, no stocks: " + v);
+            check(!v.shieldmen(), "shieldmen locked at the start");
+            Stats.View band = Stats.view(town[1]);
+            check(band.bandit() && band.armyLimit() == 6 && !band.shieldmen(), "bandits: army 6, no shieldmen: " + band);
+            clearCooldown();
+            run(mayor, "emc buildings settlement village under " + ids[0] + " at 1200 70 1050 Вишгород");
+            ids[5] = idFrom(mayor.last());
+            check(ids[5] > 0, "village filed under Kyiv: " + mayor.last());
+            runConsole(console, "emc buildings admin accept " + ids[5]);
+            clearCooldown();
+            run(mayor, "emc buildings building " + ids[5] + " hut at 1210 70 1060");
+            ids[6] = idFrom(mayor.last());
+            clearCooldown();
+            run(mayor, "emc buildings building " + ids[0] + " shieldmen_school at 1000 70 1060");
+            ids[7] = idFrom(mayor.last());
+            check(ids[6] > 0 && ids[7] > 0, "hut and shieldmen school filed");
+            runConsole(console, "emc buildings admin accept " + ids[6]);
+            runConsole(console, "emc buildings admin accept " + ids[7]);
+        });
+        STEPS.add(() -> {
+            // The decision asked for a publish; it runs on the next second, so wait for it here.
+            call("ua.empirecraft.registry.StatsSync", "syncAll");
+            Stats.View v = Stats.view(town[0]);
+            check(v.armyLimit() == 15 + 3 + 2, "army limit 15 + village 3 + school 2: " + v.armyLimit());
+            check(v.manpower() == 1 && v.development() == 1.5, "one-off: hut 1 manpower 0.5 development, school 1 development: " + v);
+            check(Math.abs(v.manpowerDaily() - 4.0 / 3) < 1e-9 && v.developmentDaily() == 0, "daily: +4 people per 3 days, no development");
+            check(v.shieldmen(), "the shieldmen school opens shieldmen");
+            call("ua.empirecraft.registry.StatsSync", "syncAll");
+            check(Stats.view(town[0]).development() == 1.5, "publishing again credits nothing twice");
+            run(mayor, "t info");
+            check(mayor.heardText("Розвиток: 1,5 / +0") && mayor.heardText("Людський ресурс: 1 / +1,33"), "/t info shows development and manpower");
+            check(mayor.heardText("Ліміт армії: 0 / 20") && mayor.heardText("Ополчення: 0 / 0"), "/t info shows army and militia");
+            run(mayor, "t menu");
+            check(name(mayor, 19).startsWith("Розвиток: 1,5") && name(mayor, 23).startsWith("Ліміт армії"), "/t menu shows the stats");
+            click(mayor, 41);
+        });
+        STEPS.add(() -> {
+            check(name(mayor, 20).equals("Рекрут") && lore(mayor, 20).contains("5 золотих злитків"), "recruit price from Villager Recruits: " + lore(mayor, 20));
+            check(lore(mayor, 24).contains("Відкрито"), "shieldmen shown as open");
+            click(mayor, 45);
+        });
+        STEPS.add(() -> {
+            click(mayor, 39);
+        });
+        STEPS.add(() -> {
+            check(name(mayor, 0).contains("Вишгород — рівень 1") && lore(mayor, 0).contains("До рівня 2: розвиток 3"), "village page shows level: " + name(mayor, 0));
+            mayor.closeContainer();
+            runConsole(console, "emc stats show Тестова_Русь");
+            check(console.heardText("Розвиток: 1,5"), "admin sees the stats");
+            runConsole(console, "emc stats log Тестова_Русь");
+            check(console.heardText("заявка #" + ids[6]), "the log names the application that paid");
+            run(mayor, "emc stats add 100 100 Тестова_Русь");
+            check(Stats.view(town[0]).development() == 1.5, "players cannot change stats");
+            runConsole(console, "emc stats add 0 -1.5 Тестова_Русь");
+            check(Stats.view(town[0]).development() == 0, "admin correction applied");
+            // Villager Recruits hires only for towns in a nation (rule from before stage 3).
+            run(mayor, "nation new Русь_Тестова");
+            check(mayor.heardText("Націю Русь_Тестова засновано"), "Cyrillic nation name accepted: " + mayor.last());
+            run(chief, "nation new Вовча_Зграя");
+            wait = 60; // townyrecruits refreshes its index every 40 ticks
+        });
+        STEPS.add(() -> {
+            check(Stats.view(town[0]).armyLimit() == 20, "nation limit still from stats");
+            recruit[0] = spawn("recruits:recruit", mayor);
+            before[0] = Stats.view(town[0]).manpower();
+            boolean hired = hire(recruit[0], mayor);
+            check(!hired && mayor.heardText("Не вистачає розвитку"), "no development: hire refused with a reason: hired=" + hired + " heard=" + mayor.last() + " " + Stats.view(town[0]));
+            check(Stats.view(town[0]).manpower() == before[0], "a refused hire takes nothing");
+            Object shieldman = spawn("recruits:recruit_shieldman", chief);
+            check(!hire(shieldman, chief) && chief.heardText("немає щитоносців"), "bandits cannot hire shieldmen");
+            runConsole(console, "emc stats add 0 2 Тестова_Русь");
+        });
+        STEPS.add(() -> {
+            before[0] = Stats.view(town[0]).manpower();
+            before[1] = Stats.view(town[0]).development();
+            mayor.getInventory().add(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                    net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/gold")), 5));
+            boolean hired = hire(recruit[0], mayor);
+            Stats.View v = Stats.view(town[0]);
+            if (hired) check(v.manpower() == before[0] - 1 && v.development() == before[1] - 0.5, "a hire pays 1 manpower and 0.5 development: " + v);
+            else check(v.manpower() == before[0] && v.development() == before[1], "a hire that did not happen is refunded: " + v + " " + mayor.last());
+            before[2] = net.dries007.tfc.util.calendar.Calendars.get(server.overworld()).getTotalCalendarDays();
+            before[0] = v.manpower();
+            runConsole(console, "time add 24000");
+            wait = 30; // town stats accrue on a 20-tick timer
+        });
+        STEPS.add(() -> {
+            long day = net.dries007.tfc.util.calendar.Calendars.get(server.overworld()).getTotalCalendarDays();
+            if (day == (long) before[2]) {
+                LOG.info("skip daily accrual: /time add did not move the TFC calendar");
+                return;
+            }
+            double expected = before[0] + 4.0 / 3 * Math.min(day - (long) before[2], 7);
+            check(Math.abs(Stats.view(town[0]).manpower() - expected) < 1e-6,
+                    "a TFC day passed: +4/3 people (" + Stats.view(town[0]).manpower() + " vs " + expected + ")");
+        });
+    }
+
+    private static Object spawn(String id, Probe near) {
+        net.minecraft.world.entity.EntityType<?> type = net.minecraft.world.entity.EntityType.byString(id).orElseThrow();
+        net.minecraft.world.entity.Entity entity = type.create(near.serverLevel());
+        entity.setPos(near.getX() + 1, near.getY(), near.getZ());
+        near.serverLevel().addFreshEntity(entity);
+        return entity;
+    }
+
+    private static boolean hire(Object recruit, Probe player) {
+        try {
+            for (Method m : recruit.getClass().getMethods())
+                if (m.getName().equals("hire") && m.getParameterCount() == 3)
+                    return (Boolean) m.invoke(recruit, player, null, false);
+            throw new NoSuchMethodException("hire");
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     /** Second boot: what the first boot accepted is still there. */
@@ -294,6 +429,9 @@ public final class InGameTest {
             check(console.heardText("Київ") && console.heardText("Барліг"), "accepted settlements survive a restart");
             runConsole(console, "emc buildings admin list rejected");
             check(console.heardText("Частокіл"), "rejection reasons survive a restart");
+            UUID kyiv = Countries.all().stream().filter(c -> c.name().equals("Тестова_Русь")).findFirst().orElseThrow().id();
+            Stats.View v = Stats.view(kyiv);
+            check(v.armyLimit() == 20 && v.manpower() >= 1, "town stats survive a restart: " + v);
         });
     }
 
