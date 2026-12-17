@@ -34,7 +34,8 @@ public final class RegistryRulesTest {
         check(c.buildingsFor("city").size() == 26 && c.buildingsFor("fortress").size() == 11, "26 city and 11 fortress buildings");
         check("shieldmen".equals(c.buildings.get("shieldmen_school").unlocks()), "the shieldmen school unlocks shieldmen");
         long unlocking = c.buildings.values().stream().filter(b -> !b.unlocks().isBlank()).count();
-        check(unlocking == 1, "only one building unlocks something");
+        check(unlocking == 2, "two buildings unlock something");
+        check("diplomacy".equals(c.buildings.get("diplomacy_table").unlocks()), "the diplomacy table unlocks treaties");
         for (Catalog.BuildingType b : c.buildings.values())
             check(b.icon().startsWith("minecraft:") && !b.requirements().isBlank() && !b.description().isBlank(), "icon, requirements and description of " + b.id());
         check(c.buildings.get("hut").limit() == 4 && c.buildings.get("field").limit() == 3 && c.buildings.get("well").limit() == 1, "village limits");
@@ -120,6 +121,15 @@ public final class RegistryRulesTest {
         check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "well", 600, 80), 0, 0), "лише один раз"), "well once");
         check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "mill", 602, 21), 0, 0), "зайняті"), "duplicate building coordinates");
         check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "mill", 640, 0), 0, 0).ok(), "mill is free");
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "church", 0, 60), 0, 0), "Спершу має бути прийнята «Ратуша»"),
+                "a city building needs the town hall first");
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "town_hall", 0, 90), 0, 0).ok(), "the town hall itself is free");
+        Application hall = add(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "town_hall", 0, 90));
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "church", 0, 60), 0, 0), "Ратуша"),
+                "a town hall still under review does not open other buildings");
+        accept(hall);
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "church", 0, 60), 0, 0).ok(), "after the town hall the church is free");
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "fortress", "", 0, fortress.id, "keep", 400, 30), 0, 0).ok(), "fortress buildings need no town hall");
         check(ledger.buildings(village.id).size() == 5, "five accepted buildings in the village");
         String[] resources = {"sawmill", "farm", "mine"};
         for (int i = 0; i < 3; i++) accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, resources[i], 700 + i * 20, 0)));
