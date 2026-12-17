@@ -2292,7 +2292,7 @@
     "mr_file": "selling_bin-1.6-NEOFORGE-1.21.1.jar",
     "mr_version": "1.6-NEOFORGE-1.21.1",
     "sha256": "025c96f5cf1ab531e75d11ef9ed655fe64878dd4228d73b26c419b688e3abf7d",
-    "note": "1.21.1: встановлено і wd's Selling Bin 1.6 (modId selling_bin, MIT), і cf_file — Selling Bin від KaptainWutax (modId sellingbin): це два різні моди."
+    "note": "1.21.1: встановлено і wd's Selling Bin 1.6 (modId selling_bin, MIT), і cf_file — Selling Bin від KaptainWutax (modId sellingbin): це два різні моди. Обидва залишено свідомо (рішення власника 2026-12-17)."
   },
   {
     "jar": "siegeworks-forge-0.1.0-beta.11-1.20.1-empirecraft.4.jar",
