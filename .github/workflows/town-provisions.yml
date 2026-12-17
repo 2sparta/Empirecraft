@@ -1,10 +1,8 @@
 name: Verify Feudal politics, provisions and packages
+# Вимкнено: працює з Bukkit/Towny-плагінами в server/plugins і рантаймом Forge 1.20.1 (Mohist).
+# На NeoForge-сервері server/plugins немає, а TownyRecruits/feudal цього виду не входять до паку.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    branches: [codex/realtime-calendar-provisions, codex/towny-political-development]
-    paths: ['feudal/**', 'seasonal-calendar/**', 'provisions/**', '.github/workflows/town-provisions.yml']
-  pull_request:
-    paths: ['feudal/**', 'provisions/**', 'server/plugins/empirecraft-feudal-*.jar*', '.github/workflows/town-provisions.yml']
   workflow_dispatch:
 permissions:
   contents: read

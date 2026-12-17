@@ -1,10 +1,9 @@
 name: Verify currency market and native screens
+# Вимкнено: працює з Bukkit/Towny-плагінами в server/plugins і рантаймом Forge 1.20.1 (Mohist).
+# На NeoForge-сервері server/plugins немає, а TownyRecruits/feudal цього виду не входять до паку.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    branches: [codex/derived-kingdoms, codex/bombs-reserve-40s, codex/currency-market, codex/currency-exchange, codex/currency-screen-fixes, docs/towny-currency-ru-20261029]
-    paths: ['feudal/**', 'bridge/**', '.github/workflows/currency-market.yml']
-  pull_request:
-    paths: ['feudal/**', 'bridge/**', '.github/workflows/currency-market.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

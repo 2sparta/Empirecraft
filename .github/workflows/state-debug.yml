@@ -1,10 +1,8 @@
 name: Verify and package state debug commands
+# Вимкнено: працює з Bukkit/Towny-плагінами в server/plugins і рантаймом Forge 1.20.1 (Mohist).
+# На NeoForge-сервері server/plugins немає, а TownyRecruits/feudal цього виду не входять до паку.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    branches: [codex/towny-state-debug]
-    paths: ['feudal/src/**', 'feudal/build.py', 'feudal/STATE-DEBUG.md', '.github/workflows/state-debug.yml']
-  pull_request:
-    paths: ['feudal/src/**', 'feudal/build.py', '.github/workflows/state-debug.yml']
   workflow_dispatch:
 permissions:
   contents: read

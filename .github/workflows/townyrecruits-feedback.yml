@@ -1,9 +1,8 @@
 name: TownyRecruits feedback regression and native build
+# Вимкнено: працює з Bukkit/Towny-плагінами в server/plugins і рантаймом Forge 1.20.1 (Mohist).
+# На NeoForge-сервері server/plugins немає, а TownyRecruits/feudal цього виду не входять до паку.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths:
-      - 'towny-recruits/**'
-      - '.github/workflows/townyrecruits-feedback.yml'
   workflow_dispatch:
 permissions:
   contents: read
