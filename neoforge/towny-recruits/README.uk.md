@@ -23,6 +23,25 @@
 
 Ролі офіцерів з `feudal` поки не враховуються (джерел NeoForge-`feudal` у репозиторії немає).
 
+## Найм і показники держави (з …empirecraft.8)
+
+- **Ліміт армії** нації — сума лімітів армії її міст із `empirecraft-towns` (база 15, плюс будівлі).
+  Ручний `/townyrecruits limit` (override) як і раніше має перевагу.
+- **Ціна найму**: золото й кількість — у `config/recruits-server.toml` (`RecruitCurrency =
+  "tfc:metal/ingot/gold"`, рекрут 5, щитоносець 10). Людський ресурс і розвиток беруться з
+  `config/empirecraft-town-stats.json` (рекрут 1 + 0,5, щитоносець 1 + 1). Спершу списуються показники,
+  а якщо найм не відбувся (немає золота, ліміт), вони повертаються.
+- Відмови пишуться гравцю в чат з префіксом `[Рекрути]`: не житель держави, бракує людей чи розвитку
+  (скільки є й скільки треба), щитоносці ще не відкриті, у розбійників щитоносців немає.
+- Наймати можна лише місту в нації (`/nation new`), як і раніше.
+
+## Мушкети
+
+`musketmod` у паку немає. До .8 найманий рекрут з будь-якою зброєю валив сервер на наступному
+тіку (`NoClassDefFoundError: ewewukek/musketmod/GunItem`): готовий клас `GunGoal` звертався до
+мушкетів без перевірки. Тепер усі виклики йдуть через `ua.townyrecruits.Guns`, який спершу перевіряє,
+чи завантажено `musketmod`. `validation/verify_neoforge_pack.py` стежить, щоб прямих викликів не з'явилось.
+
 ## Перевірка стану
 
 `/emc debug` (оператор) — рядок `Рекрути: готово; schema 2, towns …` означає, що міст
@@ -38,7 +57,7 @@ python3 neoforge/sdk.py --local
 python3 neoforge/build.py towny-recruits
 ```
 
-Результат — `neoforge/dist/townyrecruits-1.5.2-empirecraft.7.jar`. Клієнтські класи,
+Результат — `neoforge/dist/townyrecruits-1.5.2-empirecraft.8.jar`. Клієнтські класи,
 `GunGoal` і міксини `PikePoseMixin`/`ProjectileMixin` беруться готовими з
 `prebuilt/townyrecruits-1.5.1-empirecraft.5.jar` (локально немає клієнтських класів Minecraft,
 а `musketmod` з паку прибрано). У GitHub Actions це робить workflow `neoforge-towns.yml`,
@@ -46,6 +65,6 @@ jar з `.sha256` — в артефакті `empirecraft-towns-stack`.
 
 ## Встановлення й відкат
 
-- Встановити: `townyrecruits-1.5.2-empirecraft.7.jar` у `server/mods` (потрібен `townyforge` ≥ 1.2.0).
-- Відкат: повернути попередній jar з історії git. Не ставити `…empirecraft.6` — він зібраний
+- Встановити: `townyrecruits-1.5.2-empirecraft.8.jar` у `server/mods` (потрібен `townyforge` ≥ 1.4.0).
+- Відкат: повернути попередній jar з історії git (.7 разом з `empirecraft-towns` 1.3.0). Увага: у .7 є падіння через мушкети, див. вище. Не ставити `…empirecraft.6` — він зібраний
   з Forge 1.20.1 джерел і на NeoForge не працює.

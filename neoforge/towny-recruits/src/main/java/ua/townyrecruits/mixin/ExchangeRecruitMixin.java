@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.townyrecruits.ExchangeGuards;
 import ua.townyrecruits.RegimentExchange;
+import ua.townyrecruits.StatsLink;
 
 @Mixin(
    value = {AbstractRecruitEntity.class},
@@ -49,7 +50,17 @@ public abstract class ExchangeRecruitMixin {
    private void hire(Player var1, RecruitsGroup var2, boolean var3, CallbackInfoReturnable<Boolean> var4) {
       if (RegimentExchange.captain(var1.getUUID()) || var2 != null && RegimentExchange.locked(var2.getUUID())) {
          var4.setReturnValue(false);
+      } else if (!StatsLink.charge(var1, (AbstractRecruitEntity)(Object)this)) {
+         var4.setReturnValue(false);
       }
+   }
+
+   @Inject(
+      method = {"hire"},
+      at = {@At("RETURN")}
+   )
+   private void hired(Player var1, RecruitsGroup var2, boolean var3, CallbackInfoReturnable<Boolean> var4) {
+      StatsLink.settle(Boolean.TRUE.equals(var4.getReturnValue()));
    }
 
    @Inject(

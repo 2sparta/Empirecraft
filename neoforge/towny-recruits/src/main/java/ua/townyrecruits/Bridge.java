@@ -159,6 +159,7 @@ public final class Bridge {
 
             if (this.ticks % 40L == 0L) {
                this.towny.claims.clear();
+               if (this.indexOk) StatsLink.report(this.data);
             }
 
             if (var2 || this.factionsNeedRepair()) {
@@ -303,7 +304,9 @@ public final class Bridge {
 
    public int limit(UUID var1) {
       Policy.Nation var2 = this.snapshot.nations().get(var1);
-      return var2 == null ? 0 : Policy.limit(var2.towns(), this.data.overrides.get(var1));
+      if (var2 == null) return 0;
+      Integer override = this.data.overrides.get(var1);
+      return override != null ? Policy.limit(var2.towns(), override) : StatsLink.limit(var1, var2.towns());
    }
 
    public int count(UUID var1) {
