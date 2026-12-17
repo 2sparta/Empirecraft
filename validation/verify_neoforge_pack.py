@@ -192,6 +192,28 @@ def check_contracts(classes_by_jar: dict, problems: list):
             problems.append(f"{jar}: uses members missing from {towns[0]}: {sorted(missing)[:8]}")
 
 
+def check_optional_muskets(classes_by_jar: dict, seen_ids: dict, problems: list):
+    """townyrecruits: GunGoal is prebuilt against musketmod, which the pack does not ship.
+
+    Calling GunGoal.gun/ammo or building a GunGoal without musketmod threw NoClassDefFoundError in the server
+    tick as soon as a hired recruit existed (found in the stage 3 in-game test). Everything must go through
+    ua.townyrecruits.Guns, which checks that musketmod is loaded.
+    """
+    if "musketmod" in seen_ids:
+        return
+    for jar, infos in sorted(classes_by_jar.items()):
+        if "ua/townyrecruits/GunGoal" not in infos:
+            continue
+        if "ua/townyrecruits/Guns" not in infos:
+            problems.append(f"{jar}: no ua.townyrecruits.Guns guard, GunGoal would crash the server without musketmod")
+            continue
+        direct = sorted({name for name, info in infos.items() if name not in ("ua/townyrecruits/GunGoal", "ua/townyrecruits/Guns")
+                         and not name.startswith("ua/townyrecruits/GunGoal$")
+                         and any(owner == "ua/townyrecruits/GunGoal" and member in ("gun", "ammo") for owner, member in info.member_refs)})
+        if direct:
+            problems.append(f"{jar}: {direct[:5]} call GunGoal.gun/ammo directly; use Guns (musketmod is not installed)")
+
+
 TOWNS_PACKAGE = "ua/empirecraft/townyforge/"
 OBJECT_MEMBERS = {"<init>", "equals", "hashCode", "toString", "getClass", "clone", "notify", "notifyAll", "wait", "finalize"}
 _DECLARED = {}
@@ -251,6 +273,7 @@ def main():
                 _DECLARED[jar.name] = {entry[:-6]: method_table(archive.read(entry)) for entry in archive.namelist()
                                        if entry.startswith(TOWNS_PACKAGE) and entry.endswith(".class")}
     check_contracts(classes_by_jar, problems)
+    check_optional_muskets(classes_by_jar, seen_ids, problems)
     warnings = [p for p in problems if p.split(":", 1)[0] in KNOWN_ISSUES]
     problems = [p for p in problems if p not in warnings]
     for jar in sorted({w.split(":", 1)[0] for w in warnings}):
