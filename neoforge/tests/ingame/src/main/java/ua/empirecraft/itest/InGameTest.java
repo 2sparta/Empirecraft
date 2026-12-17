@@ -376,7 +376,7 @@ public final class InGameTest {
                     net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/gold")), 5));
             boolean hired = hire(recruit[0], mayor);
             Stats.View v = Stats.view(town[0]);
-            if (hired) check(v.manpower() == before[0] - 1 && v.development() == before[1] - 0.5, "a hire pays 1 manpower and 0.5 development: " + v);
+            if (hired) check(v.manpower() == before[0] - 1 && v.development() == before[1] - 1, "a hire pays 1 manpower and 1 development: " + v);
             else check(v.manpower() == before[0] && v.development() == before[1], "a hire that did not happen is refunded: " + v + " " + mayor.last());
             before[2] = net.dries007.tfc.util.calendar.Calendars.get(server.overworld()).getTotalCalendarDays();
             before[0] = v.manpower();

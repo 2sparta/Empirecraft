@@ -98,7 +98,7 @@
 | `maxMilitia` | 100 | стеля ополчення |
 | `catchUpDays` | 7 | скільки пропущених діб доплатити максимум |
 | `shieldmenNeedUnlock`, `shieldmanUnit` | true, `recruit_shieldman` | щитоносці лише після розблокування |
-| `costs` | `recruit` 1 / 0,5; `recruit_shieldman` 1 / 1; `default` 1 / 0,5 | людський ресурс / розвиток за найм; золото — у `recruits-server.toml` |
+| `costs` | `recruit` 1 / 1; `recruit_shieldman` 1 / 2; `default` 1 / 1 | людський ресурс / розвиток за найм; золото — у `recruits-server.toml` |
 
 Команди адміністратора (оператор рівня 2; назву міста пишуть останньою, кирилицею, без лапок):
 

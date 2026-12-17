@@ -65,8 +65,8 @@ public final class StatsBookTest {
         StatsSettings s = StatsSettings.parse("{\"costs\": {\"recruit\": {\"manpower\": 2, \"development\": 1}}}");
         check(s.cost("recruit").development == 1 && s.cost("bowman").manpower == 0, "configured costs; unknown unit without default costs nothing");
         StatsSettings d = new StatsSettings();
-        check(d.cost("recruit").manpower == 1 && d.cost("recruit").development == 0.5, "default recruit: 1 manpower, 0.5 development");
-        check(d.cost("recruit_shieldman").development == 1 && d.cost("bowman").development == 0.5, "default shieldman 1, other units as a recruit");
+        check(d.cost("recruit").manpower == 1 && d.cost("recruit").development == 1, "default recruit: 1 manpower, 1 development");
+        check(d.cost("recruit_shieldman").development == 2 && d.cost("bowman").development == 1, "default shieldman 2, other units as a recruit");
         System.out.println("STATS_TESTS_PASS checks=" + checks);
     }
 

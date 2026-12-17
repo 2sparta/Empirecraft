@@ -48,9 +48,10 @@ public final class StatsSettings {
 
     private static Map<String, Cost> defaults() {
         Map<String, Cost> map = new LinkedHashMap<>();
-        map.put("recruit", new Cost(1, 0.5));
-        map.put("recruit_shieldman", new Cost(1, 1));
-        map.put("default", new Cost(1, 0.5));
+        // Development prices doubled at the owner's request (stage 3): recruit 1, shieldman 2.
+        map.put("recruit", new Cost(1, 1));
+        map.put("recruit_shieldman", new Cost(1, 2));
+        map.put("default", new Cost(1, 1));
         return map;
     }
 
