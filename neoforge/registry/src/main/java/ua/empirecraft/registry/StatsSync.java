@@ -40,7 +40,7 @@ final class StatsSync {
             growth.grants().forEach((key, g) -> grants.put(key, new Stats.Grant(g.manpower(), g.development(), g.label())));
             Stats.publish(country.id(), new Stats.Profile(EmpireRegistry.rules().bandit(country.name()),
                     growth.unlocks().contains("shieldmen"), growth.armyBonus(),
-                    growth.militia(), growth.dailyManpower(), growth.dailyDevelopment(), grants));
+                    growth.militia(), growth.dailyManpower(), growth.dailyDevelopment(), grants, growth.unlocks()));
         }
     }
 
