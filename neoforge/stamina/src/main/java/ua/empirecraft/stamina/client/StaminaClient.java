@@ -131,9 +131,9 @@ public final class StaminaClient {
         int barWidth = 81;
         int barHeight = 5;
         int x = screenWidth / 2 - 91;
-        int y = screenHeight - 45;
+        int y = screenHeight - 42;
         // the armour row takes that line once something is worn, so the bar steps above it
-        if (minecraft.player.getArmorValue() > 0) y -= 10;
+        if (minecraft.player.getArmorValue() > 0) y -= 3;
         boolean settled = stamina >= max - 0.5 && fatigue < 0.5;
         int alpha = settled ? 0x60 : 0xE8;
 
