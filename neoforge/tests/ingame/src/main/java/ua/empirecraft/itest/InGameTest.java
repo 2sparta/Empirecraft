@@ -280,6 +280,7 @@ public final class InGameTest {
         stage4(mayor, tramp, console, ids);
         stage5(mayor, chief, console, ids);
         captures(mayor, chief, console, ids);
+        recruitSpawn(mayor, chief, console, ids);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -633,6 +634,49 @@ public final class InGameTest {
             online(mayor, false);
             online(chief, false);
         });
+    }
+
+    /** Stage 6: the player picks the city or fortress where hired recruits appear; otherwise the capital. */
+    private static void recruitSpawn(Probe mayor, Probe chief, Console console, int[] ids) {
+        STEPS.add(() -> {
+            var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
+            fresh(mayor, "emc recruit spawn");
+            check(mayor.heardText("Рекрути з'являються") && mayor.heardText("Київ") && mayor.heardText("головне поселення"), "nothing picked: the capital: " + mayor.last());
+            fresh(mayor, "emc recruit spawn " + ids[5]);
+            check(mayor.heardText("лише в містах і фортецях") && !ledger.recruitSpawn.containsKey(mayor.getUUID()), "a village cannot be picked: " + mayor.last());
+            fresh(mayor, "emc recruit spawn " + ids[1]);
+            check(mayor.heardText("лише в містах і фортецях"), "someone else's lair cannot be picked");
+            fresh(mayor, "emc recruit spawn Острог");
+            check(mayor.heardText("Острог") && mayor.heardText("ваш вибір"), "a fortress picked by name: " + mayor.last());
+            fresh(chief, "emc recruit spawn");
+            check(chief.heardText("Барліг"), "a band's recruits appear in its lair: " + chief.last());
+            // the hire itself: spawn in Ostrog, the gold goes only if Villager Recruits accepted the hire
+            runConsole(console, "emc stats add 5 5 Тестова_Русь");
+            var gold = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/gold"));
+            mayor.getInventory().clearContent();
+            fresh(mayor, "emc recruit hire recruit");
+            check(mayor.heardText("Не вистачає"), "no gold, no hire: " + mayor.last());
+            mayor.getInventory().add(new ItemStack(gold, 7));
+            var app = ledger.get(ledger.recruitSpawn.get(mayor.getUUID()));
+            var area = new net.minecraft.world.phys.AABB(app.x - 3, -64, app.z - 3, app.x + 4, 320, app.z + 4);
+            int before = server.overworld().getEntities((net.minecraft.world.entity.Entity) null, area, e -> e.getType().toString().contains("recruit")).size();
+            fresh(mayor, "emc recruit hire recruit");
+            int after = server.overworld().getEntities((net.minecraft.world.entity.Entity) null, area, e -> e.getType().toString().contains("recruit")).size();
+            int left = mayor.getInventory().countItem(gold);
+            if (mayor.heardText("Найнято")) check(after == before + 1 && left == 2 && mayor.heardText("Острог"), "a hired recruit stands in Ostrog and 5 gold is paid: " + after + " " + left);
+            else check(after == before && left == 7, "a refused hire leaves no recruit and takes no gold: " + mayor.last() + " " + after + " " + left);
+            LOG.info("menu hire: {}", mayor.last());
+            fresh(mayor, "emc recruit spawn auto");
+            check(!ledger.recruitSpawn.containsKey(mayor.getUUID()) && mayor.heardText("головне поселення"), "back to the capital");
+            ledger.recruitSpawn.put(mayor.getUUID(), 99999);
+            fresh(mayor, "emc recruit spawn");
+            check(mayor.heardText("недоступне") && mayor.heardText("Київ"), "a lost pick falls back to the capital: " + mayor.last());
+        });
+    }
+
+    private static void fresh(Probe player, String command) {
+        player.heard.clear();
+        run(player, command);
     }
 
     private static UUID holder(int id) {
