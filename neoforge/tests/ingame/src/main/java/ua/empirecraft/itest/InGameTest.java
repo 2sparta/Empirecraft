@@ -278,6 +278,7 @@ public final class InGameTest {
         });
         stage3(mayor, chief, console, ids);
         stage4(mayor, tramp, console, ids);
+        stage5(mayor, chief, console, ids);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -491,6 +492,110 @@ public final class InGameTest {
         });
     }
 
+    // ---- stage 5: bandit raids ----
+
+    private static void stage5(Probe mayor, Probe chief, Console console, int[] ids) {
+        long[] t = new long[1];
+        Probe[] band = new Probe[8];
+        STEPS.add(() -> {
+            ua.empirecraft.registry.core.Raids.Config c = (ua.empirecraft.registry.core.Raids.Config) call("ua.empirecraft.registry.Raiding", "config");
+            c.warnMinutes = 0;
+            c.holdMinutes = 1;
+            runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
+            check(console.heardText("ніхто не онлайн"), "no resident of the village country online: no raid");
+            runConsole(console, "emc raid start " + ids[5] + " Тестова_Русь");
+            check(console.heardText("лише розбійники"), "a normal country cannot raid");
+            online(mayor, true);
+            online(chief, true);
+            runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
+            check(console.heardText("оголошено"), "with the mayor online the raid is announced");
+            check(mayor.heardText("Увага! Банда «Розбійники_Вовки» нападе на село «Вишгород»"), "the village country is warned");
+            check(chief.heardText("дозволила рейд"), "the band is told");
+            runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
+            check(console.heardText("вже йде"), "one raid per village at a time");
+            online(mayor, false);
+            online(chief, false);
+        });
+        STEPS.add(() -> {
+            online(mayor, true);
+            online(chief, true);
+            chief.setPos(1203, 200, 1052);
+            t[0] = System.currentTimeMillis();
+            call("ua.empirecraft.registry.Raiding", "stepAll", server, t[0] + 1000);
+            check(mayor.heardText("Рейд на село «Вишгород» почався"), "after the warning the raid starts");
+            int before = logs(chief);
+            call("ua.empirecraft.registry.Raiding", "stepAll", server, t[0] + 31_000);
+            call("ua.empirecraft.registry.Raiding", "stepAll", server, t[0] + 61_000);
+            check(chief.heardText("вдався") && logs(chief) - before >= 36, "a band holding the village wins and takes 3 cycles of logs: " + (logs(chief) - before));
+            check(state(ids[5]).skipCycles == 4, "the village gives its country nothing for 4 cycles");
+            check(mayor.heardText("пограбувала село «Вишгород»"), "the village country is told");
+            online(mayor, false);
+            online(chief, false);
+        });
+        STEPS.add(() -> {
+            online(mayor, true);
+            online(chief, true);
+            runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
+            chief.setPos(5000, 200, 5000);
+            long t1 = System.currentTimeMillis();
+            call("ua.empirecraft.registry.Raiding", "stepAll", server, t1 + 1000);
+            call("ua.empirecraft.registry.Raiding", "stepAll", server, t1 + 40_000);
+            call("ua.empirecraft.registry.Raiding", "stepAll", server, t1 + 80_000);
+            check(mayor.heardText("відбито"), "no raider in the village for over a minute: the raid fails");
+            run(mayor, "emc raid status " + ids[5]);
+            check(mayor.heardText("немає рейду") && mayor.last().contains("4 цикли"), "raid status for players: " + mayor.last());
+            runConsole(console, "emc raid list");
+            check(console.heardText("вдався") && console.heardText("провалився"), "admin raid history");
+            online(mayor, false);
+            online(chief, false);
+        });
+        STEPS.add(() -> {
+            ServerLevel level = server.overworld();
+            for (int i = 0; i < band.length; i++) {
+                band[i] = probe(level, "itest_bandit" + i, -4000, 70, 4000);
+                online(band[i], true);
+            }
+            for (int i = 0; i < 7; i++) run(chief, "town add itest_bandit" + i);
+            check(Countries.of(band[6].getUUID()).isPresent(), "a band takes up to 8 members");
+            run(chief, "town add itest_bandit7");
+            check(chief.last().contains("не більше 8") && Countries.of(band[7].getUUID()).isEmpty(), "the 9th is refused: " + chief.last());
+            for (Probe p : band) online(p, false);
+        });
+    }
+
+    private static int logs(Probe p) {
+        int n = 0;
+        for (ItemStack stack : p.getInventory().items)
+            if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("tfc:wood/log/oak")) n += stack.getCount();
+        return n;
+    }
+
+    /**
+     * Probes are not in the player list; raids count residents online, so the test puts them there and takes them out
+     * within one step: other mods (JourneyMap) must not see a fake player in their own tick, it has no network channel.
+     */
+    @SuppressWarnings("unchecked")
+    private static void online(Probe p, boolean on) {
+        try {
+            var list = server.getPlayerList();
+            Field players = net.minecraft.server.players.PlayerList.class.getDeclaredField("players");
+            Field byId = net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");
+            players.setAccessible(true);
+            byId.setAccessible(true);
+            List<net.minecraft.server.level.ServerPlayer> l = (List<net.minecraft.server.level.ServerPlayer>) players.get(list);
+            java.util.Map<UUID, net.minecraft.server.level.ServerPlayer> m = (java.util.Map<UUID, net.minecraft.server.level.ServerPlayer>) byId.get(list);
+            if (on) {
+                if (!l.contains(p)) l.add(p);
+                m.put(p.getUUID(), p);
+            } else {
+                l.remove(p);
+                m.remove(p.getUUID());
+            }
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
     private static ua.empirecraft.registry.core.VillageEconomy.State state(int id) {
         return ((ua.empirecraft.registry.core.Ledger) ledger()).villages.get(id);
     }
@@ -543,6 +648,7 @@ public final class InGameTest {
             var village = ((ua.empirecraft.registry.core.Ledger) ledger()).villages.values().stream().filter(st -> "wood".equals(st.resource)).findFirst();
             check(village.isPresent() && village.get().chests.size() == 1 && village.get().chests.get(0).confirmed && !village.get().log.isEmpty(),
                     "village resource, chest and log survive a restart");
+            check(((ua.empirecraft.registry.core.Ledger) ledger()).raids.size() == 2, "raid history survives a restart");
         });
     }
 

@@ -121,6 +121,8 @@ public final class VillageEconomy {
         public final List<Chest> chests = new ArrayList<>();
         public final List<String> log = new ArrayList<>();
         public long dropped;
+        /** Cycles after a successful raid in which the village gives its country nothing. */
+        public int skipCycles;
 
         public int buffered() {
             int sum = 0;
@@ -180,6 +182,40 @@ public final class VillageEconomy {
         return config.level(level) * (1 + config.buildingBonus * buildings) * seasonal * holding;
     }
 
+    /** Goods of {@code cycles} cycles; fractions go to and come from {@code carry}. */
+    static Map<String, Integer> make(Config config, State state, String season, int level,
+                                     java.util.function.ToIntFunction<String> buildingsOf, double hold, int cycles, Map<String, Double> carry) {
+        Map<String, Integer> made = new LinkedHashMap<>();
+        if (cycles <= 0) return made;
+        List<String> types = new ArrayList<>(List.of(state.resource));
+        if (!state.resource2.isBlank() && level >= config.secondResourceLevel && !state.resource2.equals(state.resource))
+            types.add(state.resource2);
+        for (String type : types) {
+            Resource resource = config.resources.get(type);
+            if (resource == null) continue;
+            int buildings = 0;
+            for (String key : resource.buildings) buildings += buildingsOf.applyAsInt(key);
+            double mult = multiplier(config, resource, level, buildings, season, hold);
+            for (Map.Entry<String, Double> item : resource.items.entrySet()) {
+                double exact = item.getValue() * mult * cycles + carry.getOrDefault(item.getKey(), 0.0);
+                int whole = (int) Math.floor(exact + 1e-9);
+                carry.put(item.getKey(), exact - whole);
+                if (whole > 0) made.merge(item.getKey(), whole, Integer::sum);
+            }
+        }
+        return made;
+    }
+
+    /**
+     * What a successful raid takes: the goods of {@code cycles} cycles at the village's own rate (holding factor of its
+     * owner), whole items only. The village's carry and buffer are not touched.
+     */
+    public static Map<String, Integer> loot(Config config, State state, String season, int level,
+                                            java.util.function.ToIntFunction<String> buildingsOf, Holding holding, int cycles) {
+        if (state.resource.isBlank()) return Map.of();
+        return make(config, state, season, level, buildingsOf, holding(config, state, holding), cycles, new LinkedHashMap<>());
+    }
+
     /** What one village made in this pass. Empty when no cycle is due. */
     public record Output(int cycles, Map<String, Integer> items, long dropped, String note) {
         static final Output NONE = new Output(0, Map.of(), 0, "");
@@ -202,23 +238,12 @@ public final class VillageEconomy {
         state.lastCycleDay += due * interval;
         int cycles = (int) Math.min(due, Math.max(1, config.maxCatchUpCycles));
         double hold = holding(config, state, holding);
-        Map<String, Integer> made = new LinkedHashMap<>();
-        List<String> types = new ArrayList<>(List.of(state.resource));
-        if (!state.resource2.isBlank() && level >= config.secondResourceLevel && !state.resource2.equals(state.resource))
-            types.add(state.resource2);
-        for (String type : types) {
-            Resource resource = config.resources.get(type);
-            if (resource == null) continue;
-            int buildings = 0;
-            for (String key : resource.buildings) buildings += buildingsOf.applyAsInt(key);
-            double mult = multiplier(config, resource, level, buildings, season, hold);
-            for (Map.Entry<String, Double> item : resource.items.entrySet()) {
-                double exact = item.getValue() * mult * cycles + state.carry.getOrDefault(item.getKey(), 0.0);
-                int whole = (int) Math.floor(exact + 1e-9);
-                state.carry.put(item.getKey(), exact - whole);
-                if (whole > 0) made.merge(item.getKey(), whole, Integer::sum);
-            }
+        int skipped = Math.min(cycles, Math.max(0, state.skipCycles));
+        if (skipped > 0) {
+            state.skipCycles -= skipped;
+            state.note(day, skipped + " цикл(и) без видобутку після рейду, лишилось " + state.skipCycles);
         }
+        Map<String, Integer> made = make(config, state, season, level, buildingsOf, hold, cycles - skipped, state.carry);
         long dropped = 0;
         for (Map.Entry<String, Integer> item : made.entrySet()) {
             int room = Math.max(0, config.bufferCap - state.buffered());

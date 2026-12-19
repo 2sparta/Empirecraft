@@ -30,6 +30,13 @@ public final class Ledger {
     public final Map<UUID, List<String>> notices = new LinkedHashMap<>();
     /** Village id → economy state (resource type, chests, buffer, last cycle). Schema 2. */
     public final Map<Integer, VillageEconomy.State> villages = new LinkedHashMap<>();
+    /** Raids on villages (stage 5): live ones and the finished history. An optional field: no schema change. */
+    public final List<Raids.Raid> raids = new ArrayList<>();
+
+    public Raids.Raid liveRaid(int village) {
+        for (Raids.Raid r : raids) if (r.village == village && r.phase.live()) return r;
+        return null;
+    }
 
     public VillageEconomy.State village(int id) {
         return villages.computeIfAbsent(id, k -> new VillageEconomy.State());

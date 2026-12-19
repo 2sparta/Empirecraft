@@ -119,6 +119,11 @@
   прийнято «Стіл дипломатії». Порожнє значення знімає обмеження.
 - У `/diplo` назву нації кирилицею пишуть у лапках: `/diplo offer "Вовча_Зграя" alliance 7`.
 
+### Розбійники (з 1.4.1)
+
+- `banditMembers` (8): у розбійницькій країні (банді) не більше стількох жителів; `/town add` відмовляє
+  «У банді не більше 8 учасників». 0 — без обмеження. Чи країна розбійницька, вирішує реєстр за назвою.
+
 API для інших модів — `ua.empirecraft.townyforge.api.Stats`: `view(town)`, `lines(town)`,
 `publish(town, Profile)`, `spend/refund`, `cost(unit)`, `reportArmy`.
 
@@ -132,7 +137,7 @@ python3 neoforge/sdk.py --local
 python3 neoforge/build.py townforge
 ```
 
-Результат — `neoforge/dist/empirecraft-towns-1.4.0.jar` (у GitHub Actions — артефакт
+Результат — `neoforge/dist/empirecraft-towns-1.4.1.jar` (у GitHub Actions — артефакт
 `empirecraft-towns-stack` з `.sha256`, workflow `neoforge-towns.yml`). Встановлення — замінити
 jar у `server/mods`; формат `empirecraft_towns.dat` не змінювався, лише додано необов'язкове
 поле `SpawnY`, тож відкат на 1.1.0 безпечний (поле ігнорується). 1.3.0 формат даних не міняє; відкат на 1.2.0 можливий,
@@ -140,3 +145,4 @@ jar у `server/mods`; формат `empirecraft_towns.dat` не змінював
 1.4.0 додає окремий файл `empirecraft_town_stats.dat`, а `empirecraft_towns.dat` не змінює. Відкат на 1.3.0:
 файл показників просто ігнорується й повернеться разом з 1.4.0. Але `empirecraft-registry` 1.1.0 і
 `townyrecruits` …empirecraft.8 потребують 1.4.0, тож їх теж треба повернути на 1.0.0 і .7.
+1.4.1 лише додає ліміт банди; формат даних той самий, відкат на 1.4.0 безпечний.
