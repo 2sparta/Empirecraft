@@ -19,7 +19,8 @@ import java.util.function.Predicate;
  * saves readable.
  */
 public final class Ledger {
-    public static final int SCHEMA = 1;
+    /** 2: village economy ({@link #villages}). */
+    public static final int SCHEMA = 2;
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
 
     public int schema = SCHEMA;
@@ -27,6 +28,12 @@ public final class Ledger {
     public final List<Application> applications = new ArrayList<>();
     /** Messages for players who were offline when their application was decided; delivered at next login. */
     public final Map<UUID, List<String>> notices = new LinkedHashMap<>();
+    /** Village id → economy state (resource type, chests, buffer, last cycle). Schema 2. */
+    public final Map<Integer, VillageEconomy.State> villages = new LinkedHashMap<>();
+
+    public VillageEconomy.State village(int id) {
+        return villages.computeIfAbsent(id, k -> new VillageEconomy.State());
+    }
 
     public static Ledger read(String json) {
         if (json == null || json.isBlank()) return new Ledger();
@@ -38,7 +45,7 @@ public final class Ledger {
         return ledger;
     }
 
-    /** Upgrades an older save in place. Schema 0 (no field) is the same layout as 1. */
+    /** Upgrades an older save in place. Schema 0 (no field) is the same layout as 1; 1 → 2 only adds villages. */
     static void migrate(JsonObject root) {
         int from = root.has("schema") ? root.get("schema").getAsInt() : 0;
         if (from > SCHEMA)
