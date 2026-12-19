@@ -747,3 +747,7 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
   доплачується не більше 2 циклів. Другий тип — з 5-го рівня. Конфіг `config/empirecraft-villages.json`.
   Дані — та сама `empirecraft_registry.dat`, схема 2, копія схеми 1 перед міграцією. Залежність від TFC.
 
+- Перевірки: `run_registry_tests.py` → `REGISTRY_TESTS_PASS checks=237`; `check_village_items.py` → 23 id є в паку;
+  `verify_neoforge_pack.py` → 179 jar; `run_contract_tests.py` → 21; `run_stats_tests.py` → 28;
+  `run_server_itest.py` → `ITEST_PASS` (90 у першому запуску, з них 16 етапу 4; 5 після рестарту, зокрема стан
+  сіл). Живим клієнтом не перевірялось.
