@@ -1,0 +1,37 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ua.townyrecruits.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RecruitMixin",
+    "CombatMixin",
+    "UpkeepMixin",
+    "UnitLimitMixin",
+    "NativeGunMixin",
+    "CrossbowMixin",
+    "AuthorityMixin",
+    "PacketMixin",
+    "BombSlotMixin",
+    "BombEquipmentSlotMixin",
+    "TacticalCommandMixin",
+    "BombContainerMixin",
+    "FormationCollisionMixin",
+    "TacticalArcherMixin",
+    "TacticalSpeedMixin",
+    "RegimentalGroupMixin",
+    "RegimentalDismissMixin",
+    "ExchangeRecruitMixin",
+    "ExchangeMenuMixin",
+    "ExchangePacketMixin",
+    "RecruitSpawnEggMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "HumanAppearanceMixin",
+    "TacticalScreenMixin",
+    "PikePoseMixin"
+  ]
+}

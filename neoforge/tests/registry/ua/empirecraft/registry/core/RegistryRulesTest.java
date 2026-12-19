@@ -1,0 +1,319 @@
+package ua.empirecraft.registry.core;
+
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.UUID;
+
+/** Rules of /emc buildings against the catalog shipped in the jar. Plain Java, no server. */
+public final class RegistryRulesTest {
+    private static int checks;
+
+    public static void main(String[] args) throws Exception {
+        Catalog catalog;
+        try (InputStream in = RegistryRulesTest.class.getResourceAsStream("/empirecraft_registry/default-catalog.json")) {
+            catalog = Catalog.parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        catalogMatchesServerTexts(catalog);
+        banditNames();
+        settlements(catalog);
+        buildings(catalog);
+        bandits(catalog);
+        spam(catalog);
+        acceptanceRechecksLimits(catalog);
+        ledgerStorage();
+        catalogUpgrade();
+        growth(catalog);
+        System.out.println("REGISTRY_TESTS_PASS checks=" + checks);
+    }
+
+    static void catalogMatchesServerTexts(Catalog c) {
+        check(c.settlements.keySet().equals(java.util.Set.of("city", "fortress", "village", "lair")), "four settlement types");
+        check(c.settlements.get("lair").bandit() && !c.settlements.get("village").bandit(), "lair is the bandit type");
+        check(c.buildingsFor("village").size() == 22 && c.buildingsFor("lair").size() == 15, "22 village and 15 lair buildings");
+        check(c.buildingsFor("city").size() == 26 && c.buildingsFor("fortress").size() == 11, "26 city and 11 fortress buildings");
+        check("shieldmen".equals(c.buildings.get("shieldmen_school").unlocks()), "the shieldmen school unlocks shieldmen");
+        long unlocking = c.buildings.values().stream().filter(b -> !b.unlocks().isBlank()).count();
+        check(unlocking == 2, "two buildings unlock something");
+        check("diplomacy".equals(c.buildings.get("diplomacy_table").unlocks()), "the diplomacy table unlocks treaties");
+        for (Catalog.BuildingType b : c.buildings.values())
+            check(b.icon().startsWith("minecraft:") && !b.requirements().isBlank() && !b.description().isBlank(), "icon, requirements and description of " + b.id());
+        check(c.buildings.get("hut").limit() == 4 && c.buildings.get("field").limit() == 3 && c.buildings.get("well").limit() == 1, "village limits");
+        check(c.buildings.get("barracks_tent").limit() == 8 && c.buildings.get("forest_outpost").limit() == 5, "lair repeat limits");
+        check(c.buildings.get("training_ground").once().equals(new Catalog.Bonus(2, 1, 2, 1)), "training ground bonus");
+        check(c.buildings.get("pot_bellied_hut").once().equals(new Catalog.Bonus(8, 3, 0, 1.5)), "pot-bellied hut bonus");
+        Catalog.BuildingType den = c.buildings.get("gambling_den");
+        check(den.limit() == 0 && den.once().empty() && den.daily().equals(new Catalog.Bonus(0, 0.5, 0, 0.25)), "gambling den is daily and unlimited");
+        check(c.buildings.get("hut").daily().empty(), "village buildings give nothing per day");
+        check(c.settlements.get("fortress").once().armyLimit() == 5 && c.settlements.get("village").once().armyLimit() == 3, "fortress +5, village +3");
+        check("+0,5".equals(Catalog.signed(0.5)) && "+3".equals(Catalog.signed(3)), "signed numbers in Ukrainian format");
+    }
+
+    static void banditNames() {
+        List<String> words = new Settings().banditWords;
+        for (String name : List.of("Розбійники_Вовки", "Вовки_Розбійники", "Rozbiynyky_Wolves", "wolves_rozbiynyky", "Разбойники_Волки", "Волки_Разбойники"))
+            check(Bandits.is(name, words), "bandit: " + name);
+        for (String name : List.of("Розбійники", "Розбійники_", "_Розбійники", "Вовки", "РозбійникиВовки", "Київ"))
+            check(!Bandits.is(name, words), "not bandit: " + name);
+    }
+
+    static void settlements(Catalog c) {
+        Settings s = new Settings();
+        Rules rules = new Rules(c, s);
+        Ledger ledger = new Ledger();
+        Rules.Who nobody = new Rules.Who(UUID.randomUUID(), "Бродяга", null, "", false);
+        check(has(rules.check(ledger, nobody, city("Київ", 0, 0), 0, 0), "не належите"), "no country, no form");
+
+        UUID country = UUID.randomUUID();
+        Rules.Who mayor = new Rules.Who(UUID.randomUUID(), "Мер", country, "Русь", true);
+        Rules.Result first = rules.check(ledger, mayor, city("Київ", 0, 0), 0, 0);
+        check(first.ok(), "first city is fine: " + first.errors());
+        Application kyiv = accept(add(ledger, mayor, city("Київ", 0, 0)));
+        check(has(rules.check(ledger, mayor, city("київ", 5000, 0), 0, 0), "уже є"), "names are unique, case aside");
+        check(has(rules.check(ledger, mayor, city("Ки*в", 5000, 0), 0, 0), "літери"), "odd characters refused");
+        Rules.Result near = rules.check(ledger, mayor, city("Чернігів", 500, 0), 0, 0);
+        check(near.ok() && near.warnings().stream().anyMatch(w -> w.contains("1000")), "close cities are a warning by default");
+        s.enforceDistances = true;
+        check(has(rules.check(ledger, mayor, city("Чернігів", 500, 0), 0, 0), "1000"), "and an error when enforced");
+        s.enforceDistances = false;
+        accept(add(ledger, mayor, city("Чернігів", 3000, 0)));
+        accept(add(ledger, mayor, city("Галич", 6000, 0)));
+        check(has(rules.check(ledger, mayor, city("Львів", 9000, 0), 0, 0), "ліміту міст"), "three cities per country");
+
+        Rules.Form fortressNoParent = form(Application.Kind.SETTLEMENT, "fortress", "Застава", 0, 0, "", 400, 0);
+        check(has(rules.check(ledger, mayor, fortressNoParent, 0, 0), "місто вашої країни"), "fortress needs a city");
+        Rules.Form fortress = form(Application.Kind.SETTLEMENT, "fortress", "Застава", kyiv.id, 0, "", 400, 0);
+        check(rules.check(ledger, mayor, fortress, 0, 0).ok(), "fortress under Kyiv");
+        Application zastava = accept(add(ledger, mayor, fortress));
+        Rules.Form village = form(Application.Kind.SETTLEMENT, "village", "Вишгород", zastava.id, 0, "", 600, 0);
+        check(rules.check(ledger, mayor, village, 0, 0).ok(), "village under the fortress");
+        Rules.Form farVillage = form(Application.Kind.SETTLEMENT, "village", "Далеке", zastava.id, 0, "", 1400, 0);
+        check(rules.check(ledger, mayor, farVillage, 0, 0).warnings().stream().anyMatch(w -> w.contains("100–300")), "village distance warning");
+        Rules.Form underSecondCity = form(Application.Kind.SETTLEMENT, "village", "Глухе", ledger.settlementByName("Чернігів").id, 0, "", 3200, 0);
+        check(has(rules.check(ledger, mayor, underSecondCity, 0, 0), "першим містом"), "only the first city has villages without a fortress");
+        for (int i = 0; i < 3; i++)
+            accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "village", "Село" + i, zastava.id, 0, "", 600 + i * 200, 200)));
+        check(has(rules.check(ledger, mayor, form(Application.Kind.SETTLEMENT, "village", "Четверте", zastava.id, 0, "", 600, 900), 0, 0),
+                "ліміту сіл"), "three villages per fortress");
+
+        UUID stranger = UUID.randomUUID();
+        Rules.Who other = new Rules.Who(UUID.randomUUID(), "Чужий", stranger, "Литва", true);
+        check(has(rules.check(ledger, other, form(Application.Kind.SETTLEMENT, "village", "Чуже", zastava.id, 0, "", 700, -300), 0, 0),
+                "вашої країни"), "cannot hang a village on someone else's fortress");
+        check(has(rules.check(ledger, other, city("Вільнюс", 10, 10), 0, 0), "Ближче"), "duplicate settlement coordinates");
+    }
+
+    static void buildings(Catalog c) {
+        Rules rules = new Rules(c, new Settings());
+        Ledger ledger = new Ledger();
+        UUID country = UUID.randomUUID();
+        Rules.Who mayor = new Rules.Who(UUID.randomUUID(), "Мер", country, "Русь", true);
+        Application kyiv = accept(add(ledger, mayor, city("Київ", 0, 0)));
+        Application fortress = accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "fortress", "Застава", kyiv.id, 0, "", 400, 0)));
+        Application village = accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "village", "Вишгород", fortress.id, 0, "", 600, 0)));
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "pot_bellied_hut", 610, 0), 0, 0),
+                "не будується"), "lair building cannot go into a village");
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, 999, "hut", 610, 0), 0, 0),
+                "прийняте поселення"), "unknown settlement");
+        for (int i = 0; i < 4; i++) accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "hut", 600 + i * 10, 20)));
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "hut", 600, 60), 0, 0), "до 4 разів"), "hut up to 4");
+        accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "well", 620, 40)));
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "well", 600, 80), 0, 0), "лише один раз"), "well once");
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "mill", 602, 21), 0, 0), "зайняті"), "duplicate building coordinates");
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "mill", 640, 0), 0, 0).ok(), "mill is free");
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "church", 0, 60), 0, 0), "Спершу має бути прийнята «Ратуша»"),
+                "a city building needs the town hall first");
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "town_hall", 0, 90), 0, 0).ok(), "the town hall itself is free");
+        Application hall = add(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "town_hall", 0, 90));
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "church", 0, 60), 0, 0), "Ратуша"),
+                "a town hall still under review does not open other buildings");
+        accept(hall);
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "church", 0, 60), 0, 0).ok(), "after the town hall the church is free");
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "fortress", "", 0, fortress.id, "keep", 400, 30), 0, 0).ok(), "fortress buildings need no town hall");
+        check(ledger.buildings(village.id).size() == 5, "five accepted buildings in the village");
+        String[] resources = {"sawmill", "farm", "mine"};
+        for (int i = 0; i < 3; i++) accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, resources[i], 700 + i * 20, 0)));
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "sawmill", 700, 60), 0, 0), "лише один раз"),
+                "each resource building once");
+        check(has(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "quarry", 760, 60), 0, 0), "максимум 3"),
+                "at most 3 resource buildings per village");
+        check(rules.check(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "chapel", 800, 60), 0, 0).ok(),
+                "the resource cap does not touch other buildings");
+    }
+
+    static void bandits(Catalog c) {
+        Rules rules = new Rules(c, new Settings());
+        Ledger ledger = new Ledger();
+        Rules.Who band = new Rules.Who(UUID.randomUUID(), "Отаман", UUID.randomUUID(), "Розбійники_Вовки", true);
+        check(has(rules.check(ledger, band, city("Притон", 0, 0), 0, 0), "Лігво"), "bandits cannot register a city");
+        Rules.Form lair = form(Application.Kind.SETTLEMENT, "lair", "Барліг", 0, 0, "", 0, 0);
+        check(rules.check(ledger, band, lair, 0, 0).ok(), "bandits register a lair");
+        Application barlig = accept(add(ledger, band, lair));
+        check(has(rules.check(ledger, band, form(Application.Kind.SETTLEMENT, "lair", "Друге", 0, 0, "", 2000, 0), 0, 0), "ліміту лігв"), "one lair");
+        for (int i = 0; i < 8; i++) accept(add(ledger, band, form(Application.Kind.BUILDING, "lair", "", 0, barlig.id, "barracks_tent", i * 10, 50)));
+        check(has(rules.check(ledger, band, form(Application.Kind.BUILDING, "lair", "", 0, barlig.id, "barracks_tent", 0, 90), 0, 0), "до 8"), "tent up to 8");
+        for (int i = 0; i < 12; i++) accept(add(ledger, band, form(Application.Kind.BUILDING, "lair", "", 0, barlig.id, "gambling_den", i * 10, 150)));
+        check(rules.check(ledger, band, form(Application.Kind.BUILDING, "lair", "", 0, barlig.id, "gambling_den", 0, 300), 0, 0).ok(), "unlimited stays unlimited");
+        Rules.Who lord = new Rules.Who(UUID.randomUUID(), "Князь", UUID.randomUUID(), "Русь", true);
+        check(has(rules.check(ledger, lord, form(Application.Kind.SETTLEMENT, "lair", "Схрон", 0, 0, "", 5000, 0), 0, 0), "лише розбійницьким"), "ordinary countries do not see lairs");
+    }
+
+    static void spam(Catalog c) {
+        Settings s = new Settings();
+        Rules rules = new Rules(c, s);
+        Ledger ledger = new Ledger();
+        Rules.Who mayor = new Rules.Who(UUID.randomUUID(), "Мер", UUID.randomUUID(), "Русь", true);
+        check(has(rules.check(ledger, mayor, city("Київ", 0, 0), 10_000, 5_000), "Зачекайте"), "cooldown between forms");
+        check(rules.check(ledger, mayor, city("Київ", 0, 0), 100_000, 5_000).ok(), "cooldown passes");
+        for (int i = 0; i < 3; i++) add(ledger, mayor, city("Місто" + i, i * 5000, 0));
+        check(has(rules.check(ledger, mayor, city("Зайве", 50_000, 0), 0, 0), "на розгляді"), "three open forms per player");
+        check(has(rules.check(ledger, mayor, form(Application.Kind.SETTLEMENT, "city", "Небо", 0, 0, "", 0, 0, 400), 0, 0), "Висота"), "height inside the world");
+    }
+
+    static void acceptanceRechecksLimits(Catalog c) {
+        Rules rules = new Rules(c, new Settings());
+        Ledger ledger = new Ledger();
+        Rules.Who mayor = new Rules.Who(UUID.randomUUID(), "Мер", UUID.randomUUID(), "Русь", true);
+        Application kyiv = accept(add(ledger, mayor, city("Київ", 0, 0)));
+        Application fortress = accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "fortress", "Застава", kyiv.id, 0, "", 400, 0)));
+        Application village = accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "village", "Вишгород", fortress.id, 0, "", 600, 0)));
+        Application a = add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "well", 600, 10));
+        Application b = add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "well", 640, 10));
+        check(rules.checkAccept(ledger, a).ok(), "first well can be accepted");
+        accept(a);
+        check(has(rules.checkAccept(ledger, b), "лише один раз"), "second well cannot be accepted afterwards");
+    }
+
+    static void ledgerStorage() {
+        Ledger ledger = new Ledger();
+        Application a = new Application();
+        a.id = ledger.nextId++;
+        a.kind = Application.Kind.SETTLEMENT;
+        a.name = "Київ «Стольний»";
+        a.player = UUID.randomUUID();
+        a.country = UUID.randomUUID();
+        a.history.add(new Application.Event(1L, "Мер", "подано"));
+        a.extra.put("resource", "wood");
+        ledger.applications.add(a);
+        ledger.notice(a.player, "Заявку #1 відхилено");
+        Ledger back = Ledger.read(ledger.write());
+        Application b = back.get(1);
+        check(b != null && b.name.equals(a.name) && b.history.size() == 1 && b.history.get(0).what.equals("подано"), "round trip keeps history");
+        check(b.owner != null && b.owner.equals(a.country), "owner defaults to the registering country");
+        check("wood".equals(b.extra.get("resource")), "extra fields survive");
+        check(back.takeNotices(a.player).equals(List.of("Заявку #1 відхилено")) && back.takeNotices(a.player).isEmpty(), "notices are delivered once");
+        check(back.nextId == 2, "id counter survives");
+        Ledger old = Ledger.read("{\"nextId\":5,\"applications\":[]}");
+        check(old.schema == Ledger.SCHEMA && old.nextId == 5, "schema 0 save migrates");
+        boolean refused = false;
+        try {
+            Ledger.read("{\"schema\":99}");
+        } catch (IllegalStateException future) {
+            refused = true;
+        }
+        check(refused, "a save from a newer version is refused, not silently damaged");
+        check(Ledger.read("").applications.isEmpty(), "empty save is an empty ledger");
+    }
+
+    static void catalogUpgrade() {
+        String old = "{\"schema\":1,\"settlements\":{\"city\":{\"name\":\"Місто (моє)\"}},\"buildings\":[{\"id\":\"hut\",\"settlement\":\"city\",\"name\":\"Моя хата\"}]}";
+        String fresh = "{\"schema\":2,\"settlements\":{\"city\":{\"name\":\"Місто\"},\"village\":{\"name\":\"Село\"}},"
+                + "\"buildings\":[{\"id\":\"hut\",\"settlement\":\"village\",\"name\":\"Хата\"},{\"id\":\"church\",\"settlement\":\"city\",\"name\":\"Церква\"}]}";
+        String merged = Catalog.upgrade(old, fresh);
+        check(merged != null, "an older catalog file is upgraded");
+        Catalog c = Catalog.parse(merged);
+        check("Місто (моє)".equals(c.settlements.get("city").name()) && "Моя хата".equals(c.buildings.get("hut").name()), "the owner's entries are kept");
+        check(c.settlements.containsKey("village") && c.buildings.containsKey("church"), "new built-in entries are added");
+        check(Catalog.upgrade(merged, fresh) == null, "an up-to-date catalog is left alone");
+    }
+
+    static void growth(Catalog c) {
+        Settings s = new Settings();
+        Ledger ledger = new Ledger();
+        UUID country = UUID.randomUUID();
+        Rules.Who mayor = new Rules.Who(UUID.randomUUID(), "Мер", country, "Русь", true);
+        Application kyiv = accept(add(ledger, mayor, city("Київ", 0, 0)));
+        Application fortress = accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "fortress", "Застава", kyiv.id, 0, "", 400, 0)));
+        Application village = accept(add(ledger, mayor, form(Application.Kind.SETTLEMENT, "village", "Вишгород", fortress.id, 0, "", 600, 0)));
+        Growth.Result g = Growth.of(ledger, c, s, country);
+        check(g.armyBonus() == 8, "fortress +5 and village +3 to the army limit");
+        check(g.villages().get(0).level() == 1 && g.militia() == 0, "a new village is level 1 and gives no militia");
+        check(Math.abs(g.dailyManpower() - 4.0 / 3) < 1e-9, "a level-1 village gives 4 people every 3 days");
+        check(g.dailyDevelopment() == 0, "village buildings give no development per day");
+        for (int i = 0; i < 4; i++) accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, "hut", 600 + i * 10, 20)));
+        for (String b : new String[]{"tavern", "market", "smithy", "training_ground"})
+            accept(add(ledger, mayor, form(Application.Kind.BUILDING, "village", "", 0, village.id, b, 600, 40)));
+        g = Growth.of(ledger, c, s, country);
+        Growth.Village v = g.villages().get(0);
+        check(v.development() == 7 && v.level() == 3, "development 7 = level 3 (thresholds 3/6/9/12)");
+        check(g.militia() == 2 + 1 + 1 + 2, "level 3 opens militia: base 2 plus tavern, smithy, training ground");
+        check(g.armyBonus() == 8 + 1 + 2, "smithy +1 and training ground +2 to the army limit");
+        check(g.grants().size() == 8, "each accepted building with manpower or development is one grant");
+        double granted = g.grants().values().stream().mapToDouble(Growth.Grant::development).sum();
+        check(granted == 7, "one-off development equals the village's development");
+        check(Math.abs(g.dailyManpower() - 4.0 / 3 * 1.5) < 1e-9, "level 3 village: +50% people");
+        check(g.unlocks().isEmpty(), "nothing unlocked yet");
+        accept(add(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "shieldmen_school", 0, 60)));
+        accept(add(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "town_hall", 0, 90)));
+        g = Growth.of(ledger, c, s, country);
+        check(g.unlocks().contains("shieldmen"), "the shieldmen school unlocks shieldmen");
+        check(Math.abs(g.dailyDevelopment() - 0.1) < 1e-9, "the town hall gives 0.1 development per day");
+        Application pending = add(ledger, mayor, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "library", 0, 120));
+        check(Growth.of(ledger, c, s, country).grants().size() == g.grants().size(), "an application not yet accepted gives nothing");
+        pending.status = Application.Status.REJECTED;
+        check(Growth.of(ledger, c, s, country).grants().size() == g.grants().size(), "a rejected application gives nothing");
+        check(Growth.of(ledger, c, s, UUID.randomUUID()).armyBonus() == 0, "another country gets nothing");
+    }
+
+    // ---- helpers ----
+
+    static Rules.Form city(String name, int x, int z) {
+        return form(Application.Kind.SETTLEMENT, "city", name, 0, 0, "", x, z);
+    }
+
+    static Rules.Form form(Application.Kind kind, String type, String name, int parent, int settlement, String building, int x, int z) {
+        return form(kind, type, name, parent, settlement, building, x, z, 64);
+    }
+
+    static Rules.Form form(Application.Kind kind, String type, String name, int parent, int settlement, String building, int x, int z, int y) {
+        return new Rules.Form(kind, type, name, parent, settlement, building, "minecraft:overworld", x, y, z);
+    }
+
+    /** Files a form the way EmpireRegistry.submit does, without the checks. */
+    static Application add(Ledger ledger, Rules.Who who, Rules.Form f) {
+        Application a = new Application();
+        a.id = ledger.nextId++;
+        a.kind = f.kind();
+        a.player = who.player();
+        a.playerName = who.playerName();
+        a.country = who.country();
+        a.countryName = who.countryName();
+        a.settlementType = f.settlementType();
+        a.parent = f.parent();
+        a.settlement = f.settlement();
+        a.buildingType = f.buildingType();
+        Application s = f.kind() == Application.Kind.BUILDING ? ledger.get(f.settlement()) : null;
+        a.name = s != null ? s.name : f.name();
+        a.dimension = f.dimension();
+        a.x = f.x();
+        a.y = f.y();
+        a.z = f.z();
+        if (a.kind == Application.Kind.SETTLEMENT) a.owner = a.country;
+        ledger.applications.add(a);
+        return a;
+    }
+
+    static Application accept(Application a) {
+        a.status = Application.Status.ACCEPTED;
+        return a;
+    }
+
+    static boolean has(Rules.Result result, String fragment) {
+        return result.errors().stream().anyMatch(e -> e.contains(fragment));
+    }
+
+    static void check(boolean ok, String what) {
+        checks++;
+        if (!ok) throw new AssertionError("FAILED: " + what);
+    }
+}

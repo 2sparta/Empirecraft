@@ -12,7 +12,7 @@
 	#Currency
 	#	(takes effect after restart)
 	#	The Item defined here, will be used to hire recruits. For example: ["minecraft:diamond"]	default: ["minecraft:emerald"]
-	RecruitCurrency = "minecraft:emerald"
+	RecruitCurrency = "tfc:metal/ingot/gold"
 	#
 	#Max XP a Recruit needs to Level Up.
 	#	(takes effect after restart)
@@ -55,7 +55,7 @@
 	#	default: 4
 	# Default: 4
 	# Range: 0 ~ 1453
-	RecruitCost = 4
+	RecruitCost = 5
 	#
 	#The amount of currency required to hire a bowman.
 	#	(takes effect after restart)
