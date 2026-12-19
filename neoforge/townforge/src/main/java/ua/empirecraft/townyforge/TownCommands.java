@@ -21,9 +21,14 @@ public final class TownCommands {
 
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
-        dispatcher.register(Commands.literal("town")
+        var town = dispatcher.register(Commands.literal("town")
+                .then(Commands.literal("provision")
+                        .executes(TownCommands::provisionStatus)
+                        .then(Commands.literal("status").executes(TownCommands::provisionStatus))
+                        .then(Commands.literal("deposit").executes(TownCommands::provisionDeposit)))
                 .then(Commands.literal("new")
-                        .then(Commands.argument("name", StringArgumentType.word()).executes(TownCommands::create)))
+                        // greedyString: Brigadier's word() accepts only Latin letters, so «Розбійники_Назва» could not be typed.
+                        .then(Commands.argument("name", StringArgumentType.greedyString()).executes(TownCommands::create)))
                 .then(Commands.literal("claim").executes(TownCommands::claim))
                 .then(Commands.literal("unclaim").executes(TownCommands::unclaim))
                 .then(Commands.literal("info").executes(TownCommands::info))
@@ -48,9 +53,9 @@ public final class TownCommands {
                 .then(Commands.literal("delete").executes(TownCommands::delete)));
         dispatcher.register(Commands.literal("nation")
                 .then(Commands.literal("new")
-                        .then(Commands.argument("name", StringArgumentType.word()).executes(TownCommands::foundNation)))
+                        .then(Commands.argument("name", StringArgumentType.greedyString()).executes(TownCommands::foundNation)))
                 .then(Commands.literal("join")
-                        .then(Commands.argument("name", StringArgumentType.word()).executes(TownCommands::joinNation)))
+                        .then(Commands.argument("name", StringArgumentType.greedyString()).executes(TownCommands::joinNation)))
                 .then(Commands.literal("leave").executes(TownCommands::leaveNation))
                 .then(Commands.literal("info").executes(TownCommands::nationInfo))
                 .then(Commands.literal("list").executes(TownCommands::nationList)));
@@ -84,7 +89,10 @@ public final class TownCommands {
                                         .then(Commands.argument("right", StringArgumentType.word())
                                                 .executes(TownCommands::fealtyTerms)))))
                 .then(Commands.literal("list").executes(TownCommands::fealtyList)));
+        // Players were taught Towny's short form: /t info, /t provision, /t claim …
+        dispatcher.register(Commands.literal("t").executes(TownCommands::info).redirect(town));
         dispatcher.register(Commands.literal("provision")
+                .executes(TownCommands::provisionStatus)
                 .then(Commands.literal("status").executes(TownCommands::provisionStatus))
                 .then(Commands.literal("deposit").executes(TownCommands::provisionDeposit)));
         dispatcher.register(Commands.literal("council")
@@ -123,15 +131,16 @@ public final class TownCommands {
                                         .executes(TownCommands::bondBuy))))
                 .then(Commands.literal("list").executes(TownCommands::bondList)));
         dispatcher.register(Commands.literal("diplo")
+                // string(): a Cyrillic nation name is typed in quotes, "Назва"
                 .then(Commands.literal("offer")
-                        .then(Commands.argument("nation", StringArgumentType.word())
+                        .then(Commands.argument("nation", StringArgumentType.string())
                                 .then(Commands.argument("kind", StringArgumentType.word())
                                         .then(Commands.argument("days", StringArgumentType.word())
                                                 .executes(TownCommands::offerTreaty)))))
                 .then(Commands.literal("war")
-                        .then(Commands.argument("nation", StringArgumentType.word()).executes(TownCommands::declareWar)))
+                        .then(Commands.argument("nation", StringArgumentType.string()).executes(TownCommands::declareWar)))
                 .then(Commands.literal("peace")
-                        .then(Commands.argument("nation", StringArgumentType.word()).executes(TownCommands::offerPeace)))
+                        .then(Commands.argument("nation", StringArgumentType.string()).executes(TownCommands::offerPeace)))
                 .then(Commands.literal("sign")
                         .then(Commands.argument("id", StringArgumentType.word()).executes(TownCommands::signTreaty)))
                 .then(Commands.literal("list").executes(TownCommands::diploList)));
@@ -167,6 +176,8 @@ public final class TownCommands {
         return context.getSource().getPlayerOrException();
     }
 
+    static final java.util.regex.Pattern NAME = java.util.regex.Pattern.compile("[\\p{L}\\p{N}_\\-]+");
+
     private static int create(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
         TownStore store = TownyForge.store();
@@ -174,6 +185,10 @@ public final class TownCommands {
         String name = StringArgumentType.getString(context, "name");
         if (name.length() < 3 || name.length() > 24) {
             say(context, "Назва міста — від 3 до 24 символів");
+            return 0;
+        }
+        if (!NAME.matcher(name).matches()) {
+            say(context, "Назва — лише літери (зокрема кирилиця), цифри, «_» і «-», без пробілів");
             return 0;
         }
         if (store.townByName(name) != null) {
@@ -187,6 +202,7 @@ public final class TownCommands {
         TownStore.Town town = new TownStore.Town(UUID.randomUUID(), name, player.getUUID());
         town.spawnDimension = player.level().dimension().location().toString();
         town.spawnX = player.getX();
+        town.spawnY = player.getY();
         town.spawnZ = player.getZ();
         ChunkPos chunk = player.chunkPosition();
         town.claims.add(TownStore.claimKey(player.level().dimension().location().toString(), chunk.x, chunk.z));
@@ -272,6 +288,7 @@ public final class TownCommands {
         TownStore.Nation nation = town.nation == null ? null : store.nations.get(town.nation);
         say(context, town.name + " · жителів " + town.residents.size() + " · чанків " + town.claims.size()
                 + " · нація: " + (nation == null ? "немає" : nation.name));
+        for (String line : ua.empirecraft.townyforge.api.Stats.lines(town.id)) say(context, line);
         return 1;
     }
 
@@ -305,6 +322,11 @@ public final class TownCommands {
         ServerPlayer guest = EntityArgument.getPlayer(context, "player");
         if (store.townOf(guest.getUUID()) != null) {
             say(context, "Гравець уже в місті");
+            return 0;
+        }
+        int bandLimit = ua.empirecraft.townyforge.stats.TownStats.settings().banditMembers;
+        if (bandLimit > 0 && ua.empirecraft.townyforge.api.Stats.view(town.id).bandit() && town.residents.size() >= bandLimit) {
+            say(context, "У банді не більше " + bandLimit + " учасників");
             return 0;
         }
         town.residents.add(guest.getUUID());
@@ -541,6 +563,10 @@ public final class TownCommands {
             return 0;
         }
         String name = StringArgumentType.getString(context, "name");
+        if (!NAME.matcher(name).matches()) {
+            say(context, "Назва — лише літери (зокрема кирилиця), цифри, «_» і «-», без пробілів");
+            return 0;
+        }
         if (name.length() < 3 || name.length() > 24 || store.nationByName(name) != null) {
             say(context, "Назва нації вільна й від 3 до 24 символів");
             return 0;
@@ -1310,6 +1336,11 @@ public final class TownCommands {
             say(context, failure);
             return 0;
         }
+        String locked = DiploRules.treatyLocked(town);
+        if (locked != null) {
+            say(context, locked);
+            return 0;
+        }
         TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
         if (other == null || other.id.equals(mine.id)) {
             say(context, "Такої нації немає");
@@ -1356,6 +1387,10 @@ public final class TownCommands {
         String failure = crownError(store, town, mine);
         if (failure != null) {
             say(context, failure);
+            return 0;
+        }
+        if (DiploRules.warNeedsAdmin(player)) {
+            say(context, DiploRules.WAR_BY_ADMIN);
             return 0;
         }
         TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
@@ -1421,6 +1456,11 @@ public final class TownCommands {
         String failure = crownError(store, town, mine);
         if (failure != null) {
             say(context, failure);
+            return 0;
+        }
+        String locked = DiploRules.treatyLocked(town);
+        if (locked != null) {
+            say(context, locked);
             return 0;
         }
         String key = StringArgumentType.getString(context, "id");

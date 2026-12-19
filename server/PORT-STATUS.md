@@ -678,3 +678,90 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
 `verify_pack.py` → `PACK_VERIFY_PASS` (174 jar), `verify_config.py` → `CONFIG_KEYS_PASS files=6`, `verify_mixins.py` → `MIXINS_PASS configs_entries=2964 problems=0`.
 
 Лишається: 375 рецептів не парсяться (датапак-файли 1.20.1 у сторонніх модах: `farmersdelight`, `rusticdelight`, `hamzabus_ottoman_mod`, `mcwfences` та ін.), частина наших рецептів посилається на `overgeared:` предмети, яких у паку немає; у живому клієнті механіки не перевірялись.
+
+## Міста й рекрути: ремонт заміни Towny (16.12.2026)
+
+Деталі й таблиця помилок — `docs/design/etap-1-towny.md`.
+
+- `townyrecruits-1.5.2-empirecraft.7` замість `.6`. `.6` був зібраний зі старих Forge 1.20.1 джерел
+  (`net/minecraftforge`, SRG-імена, Java 17) і на NeoForge не працював; `.3`–`.5` шукали Bukkit-Towny
+  і раз на хвилину писали `ClassNotFoundException: org.bukkit.Bukkit`. NeoForge-джерела відновлені
+  в `neoforge/towny-recruits` (з `.5`), `TownyAccess` читає лише `townyforge`.
+- `empirecraft-towns-1.2.0`: знімок схеми 2 (`residents`, `allies`/`enemies`, `spawn.y`), `/t`,
+  `/town provision`, `/emc debug` (оператор).
+- `empirecraft-forging-1.2.4` (окремий PR): діапазон `siegeworks` знову `[0.1.0-beta.11,0.2)` — з 1.2.3
+  сервер не стартував.
+- Перевірки: `neoforge/tests/run_contract_tests.py` → `CONTRACT_PASS checks=21`;
+  `validation/verify_neoforge_pack.py` → `NEOFORGE_PACK_PASS jars=178` (попередження: `weaversparadise`);
+  пробний запуск копії сервера в контейнері → `Done`, `/emc debug` → `Рекрути: готово; schema 2`,
+  попереджень `townyforge) unavailable` немає. Гравцем у грі не перевірялось.
+- Збирання в Actions: `.github/workflows/neoforge-towns.yml`, артефакт `empirecraft-towns-stack`.
+
+## Реєстр поселень і будівель (16.12.2026)
+
+Деталі — `docs/design/etap-2-registry.md`, інструкція — `neoforge/registry/README.uk.md`.
+
+- Новий мод `empirecraft-registry-1.0.0` (`/emc buildings`): анкети на поселення (місто, фортеця,
+  село, лігво) і будівлі з вимогами, адмін-панель (нові/прийняті/відхилені, пошук, рішення з
+  причиною, телепорт), офлайн-сповіщення при вході, Discord через бота `feudal` (канал
+  `BUILDINGS` у `config/empirecraft-feudal-discord.json`, ID 1576672793133711370 — той самий, що в CASTLE), розбійницькі країни з
+  лігвом. Меню — серверна скриня, клієнтський мод не потрібен.
+- `empirecraft-towns-1.3.0`: кирилиця в `/town new`, API `ua.empirecraft.townyforge.api.Countries`.
+- Перевірки: `run_registry_tests.py` → `REGISTRY_TESTS_PASS checks=68`; `run_server_itest.py` →
+  `ITEST_PASS` (38 перевірок у першому запуску, 3 після рестарту); режим «лише для читання» при
+  новішій схемі перевірено запуском; `verify_neoforge_pack.py` тепер перевіряє, що кожен jar, який
+  звертається до класів `townyforge`, знаходить потрібні члени. Живим клієнтом не перевірялось.
+
+## Показники держави (17.12.2026)
+
+Деталі й таблиця балансу — `docs/design/etap-3-stats.md`.
+
+- `empirecraft-towns-1.4.0`: показники «Розвиток», «Людський ресурс», «Ліміт армії», «Ополчення» у `/t info`.
+  Окремий `world/data/empirecraft_town_stats.dat` (схема 1, копія перед міграцією, «лише для читання» при новішій
+  схемі). Нарахування раз на добу TFC (48 хв), разові бонуси — один раз за ключем заявки, `/emc stats`,
+  API `ua.empirecraft.townyforge.api.Stats`. `/nation new|join` приймають кирилицю.
+- `empirecraft-registry-1.1.0`: будівлі й поселення публікують бонуси в показники; рівні сіл (3/6/9/12),
+  ополчення з 3-го рівня, люди від сіл щодоби; меню `/t menu` (держава, рекрути, села); каталог схеми 2 з
+  74 будівлями (26 міських: ратуша, стіл дипломатії, церква, собор, школа щитоносців…, 11 фортечних, нові
+  сільські); оновлення каталогу на сервері лише дописує бракуюче.
+- `townyrecruits-1.5.2-empirecraft.8`: ліміт армії нації = сума лімітів її міст; найм списує людей і розвиток
+  та повертає їх, якщо найм не відбувся; щитоносці після розблокування, у розбійників — ніколи.
+  **Виправлено падіння сервера** `NoClassDefFoundError: ewewukek/musketmod/GunItem`: воно траплялося, щойно
+  з'являвся найманий рекрут, бо `musketmod` у паку немає. Знайдено в ігровому тесті цього етапу.
+- `config/recruits-server.toml`: валюта найму `tfc:metal/ingot/gold`, рекрут 5, щитоносець 10.
+- Перевірки: `run_stats_tests.py` → `STATS_TESTS_PASS checks=28`; `run_registry_tests.py` → 165;
+  `run_contract_tests.py` → 21; `verify_neoforge_pack.py` → 179 jar (нова перевірка мушкетів);
+  `run_server_itest.py` → `ITEST_PASS` (66 у першому запуску з реальним наймом і добою TFC, 4 після рестарту).
+  Живим клієнтом не перевірялось.
+
+## Видобуток сіл (19.12.2026)
+
+Деталі, формула й таблиця балансу — `docs/design/etap-4-villages.md`.
+
+- `empirecraft-registry-1.2.0`: кожне прийняте село кожні 3 доби TFC (взимку 4 і ×0,7) кладе ресурси свого типу
+  в підтверджені скрині села. Типи: дерево, сільське господарство (TFC), м'ясо, шкіра, барвники, риба, руда й
+  вугілля, камінь, глина — лише справжні id з паку. Обсяг = база × рівень × будівлі × сезон × володіння;
+  розбійники й захоплення ×0,5; `/emc village debuff`. Скрині — лише в клеймі країни-власника, до 4 на село;
+  додані під час заявки підтверджуються з селом, пізніші — адміном. Повні скрині — склад села (до 1024),
+  незавантажений чанк — видача чекає, знищена скриня — пауза й повідомлення меру та адмінам. Після простою
+  доплачується не більше 2 циклів. Другий тип — з 5-го рівня. Конфіг `config/empirecraft-villages.json`.
+  Дані — та сама `empirecraft_registry.dat`, схема 2, копія схеми 1 перед міграцією. Залежність від TFC.
+
+- Перевірки: `run_registry_tests.py` → `REGISTRY_TESTS_PASS checks=237`; `check_village_items.py` → 23 id є в паку;
+  `verify_neoforge_pack.py` → 179 jar; `run_contract_tests.py` → 21; `run_stats_tests.py` → 28;
+  `run_server_itest.py` → `ITEST_PASS` (90 у першому запуску, з них 16 етапу 4; 5 після рестарту, зокрема стан
+  сіл). Живим клієнтом не перевірялось.
+
+## Розбійники: рейди (19.12.2026)
+
+Деталі — `docs/design/etap-5-bandits.md`.
+
+- `empirecraft-registry-1.3.0`: рейд банди на село (`/emc raid start|stop|status|list`). Запускає лише адмін після
+  тікета; потрібен хоча б один житель країни села онлайн; попередження 10 хв; банда стоїть у селі 15 хв (без
+  розбійника понад 60 с — провал); успіх — товар села за 3 цикли в інвентар розбійників, село 4 цикли нічого не дає.
+  Правила після вайпу (`wipeDate`: 3 дні миру, до 7-го дня лише рейди). Конфіг `config/empirecraft-raids.json`.
+  Повідомлення обом країнам, меру офлайн — при вході, Discord-канал реєстру. Війни й армія `feudal` не змінювались.
+- `empirecraft-towns-1.4.1`: у розбійницькій країні не більше 8 жителів (`banditMembers`).
+- Перевірки: `run_registry_tests.py` → 262; `run_stats_tests.py` → 28; `run_contract_tests.py` → 21;
+  `verify_neoforge_pack.py` → 179 jar; `run_server_itest.py` → `ITEST_PASS` (105 у першому запуску, з них 15 етапу 5;
+  6 після рестарту). Живим клієнтом не перевірялось.

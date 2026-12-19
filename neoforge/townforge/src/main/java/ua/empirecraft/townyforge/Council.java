@@ -49,6 +49,8 @@ public final class Council {
                             long amount, String target, long now) {
         String upper = kind.toUpperCase(Locale.ROOT);
         if (!KINDS.contains(upper)) throw new IllegalArgumentException("Рішення: tax, levy, war, peace");
+        if ("WAR".equals(upper) && ua.empirecraft.townyforge.stats.TownStats.settings().warNeedsAdmin)
+            throw new IllegalArgumentException(DiploRules.WAR_BY_ADMIN);
         if ("WAR".equals(upper) || "PEACE".equals(upper)) {
             TownStore.Nation other = store.nationByName(target);
             if (other == null || other.id.equals(nation.id))
