@@ -4,9 +4,9 @@ license="All rights reserved"
 
 [[mods]]
 modId="empirecraft_registry"
-version="1.1.0"
+version="1.2.0"
 displayName="Реєстр будівель EmpireCraft"
-description='''/emc buildings: анкети на поселення й будівлі, панель адміністратора, сповіщення в Discord через feudal, розбійницькі країни.'''
+description='''/emc buildings: анкети на поселення й будівлі, панель адміністратора, сповіщення в Discord через feudal, розбійницькі країни. /emc village: видобуток сіл у їхні скрині.'''
 # Лише сервер: меню — звичайна скриня, клієнтові мод не потрібен.
 displayTest="IGNORE_SERVER_VERSION"
 
@@ -35,5 +35,13 @@ side="SERVER"
 modId="empirecraft_feudal"
 type="optional"
 versionRange="[1.3.3,)"
+ordering="AFTER"
+side="SERVER"
+
+# Сезон і дні для економіки сіл (етап 4) беруться з календаря TFC.
+[[dependencies.empirecraft_registry]]
+modId="tfc"
+type="required"
+versionRange="[4.2,)"
 ordering="AFTER"
 side="SERVER"

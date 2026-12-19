@@ -71,6 +71,7 @@ public final class EmpireRegistry {
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onChat);
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onPermissions);
         NeoForge.EVENT_BUS.addListener(StatsSync::onTick);
+        NeoForge.EVENT_BUS.addListener(Villages::onTick);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> Menus.forget(e.getEntity().getUUID()));
     }
 
@@ -157,6 +158,7 @@ public final class EmpireRegistry {
             LOG.error("Could not read {}, using the built-in catalog: {}", catalogFile, ex.toString());
             if (catalog == null) catalog = Catalog.parse(defaultCatalog());
         }
+        Villages.reload(dir, problems);
         loadError = problems.toString();
         return loadError;
     }
@@ -327,6 +329,7 @@ public final class EmpireRegistry {
         a.history.add(new Application.Event(now, actor, status.label + (note.isEmpty() ? "" : ": " + note)));
         dirty();
         StatsSync.request();
+        if (status == Application.Status.ACCEPTED) Villages.accepted(a, actor);
         LOG.info("Application #{} {} by {}{}", a.id, status, actor, note.isEmpty() ? "" : " (" + note + ")");
     }
 
