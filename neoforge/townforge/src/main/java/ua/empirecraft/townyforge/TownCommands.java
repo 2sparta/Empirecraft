@@ -324,6 +324,11 @@ public final class TownCommands {
             say(context, "Гравець уже в місті");
             return 0;
         }
+        int bandLimit = ua.empirecraft.townyforge.stats.TownStats.settings().banditMembers;
+        if (bandLimit > 0 && ua.empirecraft.townyforge.api.Stats.view(town.id).bandit() && town.residents.size() >= bandLimit) {
+            say(context, "У банді не більше " + bandLimit + " учасників");
+            return 0;
+        }
         town.residents.add(guest.getUUID());
         store.setDirty();
         say(context, guest.getGameProfile().getName() + " приєднався до " + town.name);
