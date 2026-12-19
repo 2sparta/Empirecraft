@@ -1,0 +1,64 @@
+package ua.townyrecruits.tactics;
+
+import com.talhanation.recruits.entities.AbstractRecruitEntity;
+import java.util.Set;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.minecraft.core.registries.BuiltInRegistries;
+import ua.townyrecruits.Guns;
+
+public final class TacticalEquipment {
+   private static final TagKey<Item> PIKES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("townyrecruits", "pikes"));
+
+   private TacticalEquipment() {
+   }
+
+   public static boolean pike(AbstractRecruitEntity var0) {
+      ItemStack var1 = var0.getMainHandItem();
+      if (var1.is(PIKES)) {
+         return true;
+      } else {
+         ResourceLocation var2 = BuiltInRegistries.ITEM.getKey(var1.getItem());
+         return var2 == null
+            ? false
+            : Set.of("magistuarmory", "magistuarmoryaddon", "darkagesarmory", "antiquelegacy", "slavicarmory").contains(var2.getNamespace())
+               && (var2.getPath().endsWith("_pike") || var2.getPath().endsWith("_spear"));
+      }
+   }
+
+   public static boolean shield(AbstractRecruitEntity var0) {
+      return var0.getOffhandItem().canPerformAction(ItemAbilities.SHIELD_BLOCK);
+   }
+
+   public static boolean ranged(AbstractRecruitEntity var0) {
+      ItemStack var1 = var0.getMainHandItem();
+      return var1.getItem() instanceof BowItem || var1.getItem() instanceof CrossbowItem || Guns.gun(var1);
+   }
+
+   public static boolean ammunition(AbstractRecruitEntity var0) {
+      boolean var1 = Guns.gun(var0.getMainHandItem());
+      String var2 = var1 ? Guns.ammo(var0.getMainHandItem()) : "";
+
+      for (int var3 = 6; var3 < var0.getInventory().getContainerSize(); var3++) {
+         ItemStack var4 = var0.getInventory().getItem(var3);
+         if (!var4.isEmpty()) {
+            if (!var1 && var4.is(ItemTags.ARROWS)) {
+               return true;
+            }
+
+            if (var1 && var2.equals(String.valueOf(BuiltInRegistries.ITEM.getKey(var4.getItem())))) {
+               return true;
+            }
+         }
+      }
+
+      return false;
+   }
+}

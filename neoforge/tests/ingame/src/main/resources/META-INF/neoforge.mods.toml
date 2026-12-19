@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All rights reserved"
+
+# Тестовий мод: лише для neoforge/tests/run_server_itest.py, у server/mods не ставиться.
+[[mods]]
+modId="empirecraft_itest"
+version="1.0.0"
+displayName="EmpireCraft in-game test"
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.empirecraft_itest]]
+modId="empirecraft_registry"
+type="required"
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="SERVER"

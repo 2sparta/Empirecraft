@@ -21,14 +21,91 @@ BUILD = HERE / "build"
 LIBS = HERE / "libs"
 
 
-def classpath():
+MODS = HERE.parent / "server" / "mods"
+
+
+def pack_jars(config):
+    """Compile-only jars taken from the pack itself (`server/mods`).
+
+    `compile_mods` lists glob patterns of jars in `neoforge/dist` or `server/mods`; `compile_nested` maps such a
+    pattern to the prefix of a JarJar entry inside it (JourneyMap ships its API that way).
+    Nothing from here is packaged into the built mod.
+    """
+    entries = []
+    for pattern in config.get("compile_mods", []):
+        # A jar just built into dist/ wins over the installed one, so a chain of our own mods
+        # (towns → recruits) compiles against the new API in one CI run.
+        found = sorted((HERE / "dist").glob(pattern)) or sorted(MODS.glob(pattern))
+        if not found:
+            sys.exit(f"compile_mods: nothing in dist/ or server/mods matches {pattern}")
+        entries.append(str(found[-1]))
+    for pattern, prefix in config.get("compile_nested", {}).items():
+        found = sorted(MODS.glob(pattern))
+        if not found:
+            sys.exit(f"compile_nested: nothing in server/mods matches {pattern}")
+        with zipfile.ZipFile(found[-1]) as outer:
+            nested = [n for n in outer.namelist() if n.startswith(prefix) and n.endswith(".jar")]
+            if not nested:
+                sys.exit(f"compile_nested: {found[-1].name} has no {prefix}*.jar")
+            target = BUILD / "nested" / Path(nested[0]).name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(outer.read(nested[0]))
+            entries.append(str(target))
+    return entries
+
+
+def classpath(config=None):
     base = BUILD / "classpath.txt"
     if not base.exists():
-        sys.exit("run sdk.py first: no build/classpath.txt")
+        sys.exit("run sdk.py (or sdk.py --local) first: no build/classpath.txt")
     entries = [base.read_text()]
     if LIBS.is_dir():
         entries += [str(path) for path in sorted(LIBS.glob("*.jar"))]
+    entries += pack_jars(config or {})
     return os.pathsep.join(entries)
+
+
+class Reproducible(zipfile.ZipFile):
+    """Same inputs → same bytes: fixed timestamps and modes, so CI and a local build agree."""
+    STAMP = (2026, 1, 1, 0, 0, 0)
+
+    def __init__(self, target):
+        super().__init__(target, "w", zipfile.ZIP_DEFLATED)
+
+    def write(self, filename, arcname=None, *args, **kwargs):
+        self.writestr(str(arcname or filename).replace(os.sep, "/"), Path(filename).read_bytes())
+
+    def writestr(self, name, data, *args, **kwargs):
+        if isinstance(name, zipfile.ZipInfo):
+            name = name.filename
+        info = zipfile.ZipInfo(name, self.STAMP)
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o100644 << 16
+        super().writestr(info, data)
+
+
+def prebuilt_split(mod, config, sources):
+    """`prebuilt` = {"jar": "...", "sources": ["ua/x/client/*.java", ...]}.
+
+    The listed sources are not compiled: their classes (with inner classes) are copied from the
+    prebuilt jar, which itself was built from exactly these files. Used where the compile classpath
+    cannot be had here — Minecraft client classes, or optional mods no longer in the pack.
+    """
+    spec = config.get("prebuilt")
+    if not spec:
+        return sources, None, set()
+    root = mod / "src" / "main" / "java"
+    jar = mod / spec["jar"]
+    if not jar.exists():
+        sys.exit(f"missing prebuilt jar {jar}")
+    frozen = set()
+    for pattern in spec.get("sources", []):
+        matched = sorted(root.glob(pattern))
+        if not matched:
+            sys.exit(f"prebuilt pattern matches no source: {pattern}")
+        frozen.update(matched)
+    stems = {str(path.relative_to(root))[:-5].replace(os.sep, "/") for path in frozen}
+    return [path for path in sources if path not in frozen], jar, stems
 
 
 def build(mod):
@@ -40,12 +117,14 @@ def build(mod):
     if (mod / "build.json").exists():
         config = json.loads((mod / "build.json").read_text())
     name = config.get("name") or f"{mod.name}.jar"
+    sources, prebuilt, stems = prebuilt_split(mod, config, sources)
+    extra_cp = [str(prebuilt)] if prebuilt else []
 
     classes = BUILD / "classes" / mod.name
     shutil.rmtree(classes, ignore_errors=True)
     classes.mkdir(parents=True)
     command = ["javac", "-encoding", "UTF-8", "-nowarn", "-proc:none",
-               "-d", str(classes), "-cp", classpath(), "-sourcepath", "", "-implicit:none", *map(str, sources)]
+               "--release", "21", "-d", str(classes), "-cp", os.pathsep.join([classpath(config), *extra_cp]), "-sourcepath", "", "-implicit:none", *map(str, sources)]
     result = subprocess.run(command, text=True, capture_output=True)
     if result.returncode:
         print(result.stdout, result.stderr, sep="\n")
@@ -55,10 +134,19 @@ def build(mod):
     dist = HERE / "dist"
     dist.mkdir(exist_ok=True)
     target = dist / name
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as jar:
+    with Reproducible(target) as jar:
         for path in sorted(classes.rglob("*")):
             if path.is_file():
                 jar.write(path, path.relative_to(classes))
+        if prebuilt:
+            copied = 0
+            with zipfile.ZipFile(prebuilt) as base:
+                for entry in base.namelist():
+                    if entry.endswith(".class") and entry[:-6].split("$", 1)[0] in stems:
+                        jar.writestr(entry, base.read(entry))
+                        copied += 1
+            if not copied:
+                sys.exit("prebuilt: no classes copied")
         if resources.is_dir():
             for path in sorted(resources.rglob("*")):
                 if path.is_file():
@@ -90,7 +178,7 @@ def build(mod):
 
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
     (dist / (name + ".sha256")).write_text(f"{digest}  {name}\n")
-    print(f"PASS {name}: {len(sources)} sources, {target.stat().st_size} bytes, sha256 {digest[:8]}…")
+    print(f"PASS {name}: {len(sources)} sources" + (f" + {len(stems)} prebuilt" if stems else "") + f", {target.stat().st_size} bytes, sha256 {digest[:8]}…")
 
 
 if __name__ == "__main__":
