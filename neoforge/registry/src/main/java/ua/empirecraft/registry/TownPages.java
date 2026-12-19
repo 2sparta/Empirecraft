@@ -8,6 +8,7 @@ import net.minecraft.world.item.Items;
 import ua.empirecraft.registry.Menus.Page;
 import ua.empirecraft.registry.Menus.RegistryMenu;
 import ua.empirecraft.registry.Menus.Session;
+import ua.empirecraft.registry.core.Application;
 import ua.empirecraft.registry.core.Growth;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Stats;
@@ -100,8 +101,59 @@ final class TownPages {
             return Menus.glint(Menus.icon(null, Items.HAY_BLOCK, village.name() + " — рівень " + village.level(),
                     "Розвиток села: " + num(village.development()), next,
                     "Ополчення: " + num(village.militia()) + (village.level() < EmpireRegistry.settings().militiaMinLevel ? " (з 3-го рівня)" : ""),
-                    "Людей за добу: +" + num(village.manpowerDaily())), village.level() >= 5);
-        }, village -> {}, "Прийнятих сіл ще немає. Подайте анкету на село: /emc buildings");
+                    "Людей за добу: +" + num(village.manpowerDaily()), resourceLine(village.id()), "Клік — ресурси й скрині села"), village.level() >= 5);
+        }, village -> {
+            session.view = village.id();
+            Menus.open(player, session, Page.VILLAGE);
+        }, "Прийнятих сіл ще немає. Подайте анкету на село: /emc buildings");
+    }
+
+    private static String resourceLine(int id) {
+        ua.empirecraft.registry.core.VillageEconomy.State state = EmpireRegistry.ledger().villages.get(id);
+        if (state == null || state.resource.isBlank()) return "Ресурс: не вибрано";
+        var r = Villages.config().resources.get(state.resource);
+        return "Ресурс: " + (r == null ? state.resource : r.name) + ", скринь " + state.chests.size();
+    }
+
+    /** One village: resource type, chests, what waits in the village store. */
+    static void village(ServerPlayer player, Session session, RegistryMenu menu) {
+        Application a = EmpireRegistry.ledger().get(session.view);
+        menu.put(45, Menus.icon("back", Items.ARROW, "До сіл"), () -> Menus.open(player, session, Page.VILLAGES));
+        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити"), player::closeContainer);
+        if (!Villages.isVillage(a)) return;
+        List<String> info = Villages.describe(a);
+        menu.put(4, Menus.icon("map", Items.HAY_BLOCK, info.get(0), info.subList(1, info.size()).toArray(String[]::new)), null);
+        ua.empirecraft.registry.core.VillageEconomy.State state = EmpireRegistry.ledger().village(a.id);
+        int slot = 18;
+        for (var entry : Villages.config().resources.entrySet()) {
+            if (slot > 26) break;
+            String key = entry.getKey();
+            boolean chosen = key.equals(state.resource) || key.equals(state.resource2);
+            menu.put(slot++, Menus.glint(Menus.icon(null, chosen ? Items.CHEST_MINECART : Items.MINECART,
+                    entry.getValue().name + (chosen ? " (вибрано)" : ""), Villages.itemsText(entry.getValue().items),
+                    "Клік — зробити основним типом", "(потім змінює лише адміністрація)"), chosen),
+                    () -> exec(player, session, "emc village resource " + a.id + " " + key));
+        }
+        for (int i = 0; i < 4; i++) {
+            if (i < state.chests.size()) {
+                var chest = state.chests.get(i);
+                int n = i + 1;
+                menu.put(37 + i, Menus.icon(null, chest.missing ? Items.BARRIER : Items.CHEST, "Скриня №" + n + " " + chest.where(),
+                        chest.missing ? "Не знайдено: видача на паузі" : chest.confirmed ? "Підтверджено" : "Чекає підтвердження адміністрації",
+                        "Клік — прибрати зі списку села", "(вміст лишається у скрині)"),
+                        () -> exec(player, session, "emc village chest remove " + a.id + " " + n));
+            }
+        }
+        menu.put(43, Menus.icon(null, Items.SPYGLASS, "Додати скриню, на яку дивитесь",
+                "Стоячи біля скрині в клеймі вашої країни", "(до " + Villages.config().chestRadius + " блоків від села) подивіться на неї,",
+                "відкрийте меню й натисніть тут.", "Або: /emc village chest add " + a.id),
+                () -> exec(player, session, "emc village chest add " + a.id));
+    }
+
+    /** Runs a command as the player and shows the village page again with the answer in chat. */
+    private static void exec(ServerPlayer player, Session session, String command) {
+        player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), command);
+        Menus.open(player, session, Page.VILLAGE);
     }
 
     private static boolean afford(Stats.View v, Stats.Cost cost) {

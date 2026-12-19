@@ -44,7 +44,7 @@ final class Menus {
         HOME("Реєстр будівель"), SETTLEMENT("Анкета 1: поселення"), BUILDING("Анкета 2: будівля"),
         PICK_PARENT("Кому підпорядковане"), PICK_SETTLEMENT("Оберіть поселення"), PICK_BUILDING("Оберіть будівлю"),
         MINE("Мої заявки"), ADMIN("Панель адміністратора"), VIEW("Заявка"),
-        TOWN("Держава"), RECRUITS("Рекрути"), VILLAGES("Села й рівні");
+        TOWN("Держава"), RECRUITS("Рекрути"), VILLAGES("Села й рівні"), VILLAGE("Село: ресурси й скрині");
 
         final String title;
 
@@ -225,6 +225,7 @@ final class Menus {
             case TOWN -> TownPages.town(player, session, menu);
             case RECRUITS -> TownPages.recruits(player, session, menu);
             case VILLAGES -> TownPages.villages(player, session, menu);
+            case VILLAGE -> TownPages.village(player, session, menu);
         }
     }
 
