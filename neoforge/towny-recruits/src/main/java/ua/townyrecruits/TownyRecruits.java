@@ -65,7 +65,8 @@ public final class TownyRecruits {
 
    static void forceSettings() {
       RecruitsServerConfig.RecruitsPayment.set(false);
-      RecruitsServerConfig.RecruitCurrency.set("minecraft:gold_ingot");
+      // EmpireCraft runs on TerraFirmaCraft: hires are paid in TFC gold ingots (vanilla gold is not obtainable there)
+      RecruitsServerConfig.RecruitCurrency.set(net.neoforged.fml.ModList.get().isLoaded("tfc") ? "tfc:metal/ingot/gold" : "minecraft:gold_ingot");
       RecruitsServerConfig.MaxPlayersInFaction.set(0);
       RecruitsServerConfig.ShouldFactionEditingBeAllowed.set(false);
       RecruitsServerConfig.ShouldFactionManagingBeAllowed.set(false);
