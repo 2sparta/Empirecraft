@@ -279,6 +279,7 @@ public final class InGameTest {
         stage3(mayor, chief, console, ids);
         stage4(mayor, tramp, console, ids);
         stage5(mayor, chief, console, ids);
+        captures(mayor, chief, console, ids);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -563,6 +564,81 @@ public final class InGameTest {
         });
     }
 
+    // ---- stage 5: captures ----
+
+    private static void captures(Probe mayor, Probe chief, Console console, int[] ids) {
+        int[] fort = new int[2];
+        STEPS.add(() -> {
+            ua.empirecraft.registry.core.Raids.Config c = (ua.empirecraft.registry.core.Raids.Config) call("ua.empirecraft.registry.Raiding", "config");
+            c.captureVillageWarnMinutes = 0;
+            c.captureFortressWarnMinutes = 0;
+            c.lairAttackWarnMinutes = 0;
+            online(mayor, true);
+            online(chief, true);
+            runConsole(console, "emc capture start " + ids[0] + " Розбійники_Вовки");
+            check(console.heardText("міста не захоплюються"), "cities are never captured");
+            c.wipeDate = java.time.LocalDate.now().toString();
+            runConsole(console, "emc capture start " + ids[5] + " Розбійники_Вовки");
+            check(console.heardText("мир"), "peace right after a wipe");
+            c.wipeDate = "";
+            runConsole(console, "emc capture start " + ids[5] + " Розбійники_Вовки");
+            check(console.heardText("відкрито") && mayor.heardText("Увага! Захоплення села «Вишгород»"), "a band's capture of a village is opened, the owner warned");
+            runConsole(console, "emc capture win " + ids[5]);
+            check(console.heardText("ще не скінчилося"), "no result before the warning is over");
+            call("ua.empirecraft.registry.Capturing", "stepAll", server, System.currentTimeMillis() + 1000);
+            check(chief.heardText("можна починати штурм"), "after the warning the assault may start");
+            runConsole(console, "emc capture win " + ids[5]);
+            UUID band = Countries.of(chief.getUUID()).orElseThrow().id();
+            check(holder(ids[5]).equals(band), "a won capture gives the village to the band");
+            check(!state(ids[5]).chests.get(0).confirmed, "the village chests on the old owner's land are paused");
+            check(mayor.heardText("тепер належить «Розбійники_Вовки»"), "the old owner is told");
+            runConsole(console, "emc capture start " + ids[5] + " Тестова_Русь");
+            call("ua.empirecraft.registry.Capturing", "stepAll", server, System.currentTimeMillis() + 1000);
+            runConsole(console, "emc capture win " + ids[5]);
+            check(holder(ids[5]).equals(Countries.of(mayor.getUUID()).orElseThrow().id()), "a country takes its village back from the band");
+            online(mayor, false);
+            online(chief, false);
+        });
+        STEPS.add(() -> {
+            clearCooldown();
+            run(mayor, "emc buildings settlement fortress under " + ids[0] + " at 1600 70 1000 Острог");
+            fort[0] = idFrom(mayor.last());
+            runConsole(console, "emc buildings admin accept " + fort[0]);
+            clearCooldown();
+            run(mayor, "emc buildings settlement village under " + fort[0] + " at 1750 70 1000 Слобода");
+            fort[1] = idFrom(mayor.last());
+            runConsole(console, "emc buildings admin accept " + fort[1]);
+            check(fort[0] > 0 && fort[1] > 0, "a fortress with a village under it: " + mayor.last());
+            online(mayor, true);
+            online(chief, true);
+            runConsole(console, "emc capture start " + fort[0] + " Розбійники_Вовки");
+            check(console.heardText("лише клан") && console.heardText("зараз 1"), "a band without a clan cannot storm a fortress");
+            runConsole(console, "emc capture give " + fort[0] + " Розбійники_Вовки");
+            UUID band = Countries.of(chief.getUUID()).orElseThrow().id();
+            check(holder(fort[0]).equals(band) && holder(fort[1]).equals(band), "the fortress goes with its village");
+            runConsole(console, "emc capture start " + fort[0] + " Тестова_Русь");
+            call("ua.empirecraft.registry.Capturing", "stepAll", server, System.currentTimeMillis() + 1000);
+            runConsole(console, "emc capture win " + fort[0]);
+            UUID rus = Countries.of(mayor.getUUID()).orElseThrow().id();
+            check(holder(fort[0]).equals(rus) && holder(fort[1]).equals(rus) && console.heardText("разом із 1 селами"),
+                    "a country storms the bandits' fortress and gets its village back");
+            runConsole(console, "emc capture start " + ids[1] + " Тестова_Русь");
+            call("ua.empirecraft.registry.Capturing", "stepAll", server, System.currentTimeMillis() + 1000);
+            runConsole(console, "emc capture win " + ids[1]);
+            check(console.heardText("Лігво не захоплюється") && holder(ids[1]).equals(band), "a lair attack never changes the owner");
+            run(mayor, "emc capture status " + fort[0]);
+            check(mayor.heardText("власник: Тестова_Русь"), "capture status for players");
+            run(mayor, "emc capture give " + ids[5] + " Розбійники_Вовки");
+            check(holder(ids[5]).equals(rus), "players cannot give settlements away");
+            online(mayor, false);
+            online(chief, false);
+        });
+    }
+
+    private static UUID holder(int id) {
+        return ((ua.empirecraft.registry.core.Ledger) ledger()).get(id).holder();
+    }
+
     private static int logs(Probe p) {
         int n = 0;
         for (ItemStack stack : p.getInventory().items)
@@ -646,9 +722,10 @@ public final class InGameTest {
             Stats.View v = Stats.view(kyiv);
             check(v.armyLimit() == 20 && v.manpower() >= 1, "town stats survive a restart: " + v);
             var village = ((ua.empirecraft.registry.core.Ledger) ledger()).villages.values().stream().filter(st -> "wood".equals(st.resource)).findFirst();
-            check(village.isPresent() && village.get().chests.size() == 1 && village.get().chests.get(0).confirmed && !village.get().log.isEmpty(),
-                    "village resource, chest and log survive a restart");
+            check(village.isPresent() && village.get().chests.size() == 1 && !village.get().chests.get(0).confirmed && !village.get().log.isEmpty(),
+                    "village resource, chest (paused after the capture) and log survive a restart");
             check(((ua.empirecraft.registry.core.Ledger) ledger()).raids.size() == 2, "raid history survives a restart");
+            check(((ua.empirecraft.registry.core.Ledger) ledger()).captures.size() == 4, "capture history survives a restart");
         });
     }
 
