@@ -24,6 +24,7 @@ public final class RegistryRulesTest {
         ledgerStorage();
         catalogUpgrade();
         growth(catalog);
+        villageEconomy(catalog);
         System.out.println("REGISTRY_TESTS_PASS checks=" + checks);
     }
 
@@ -301,6 +302,78 @@ public final class RegistryRulesTest {
         if (a.kind == Application.Kind.SETTLEMENT) a.owner = a.country;
         ledger.applications.add(a);
         return a;
+    }
+
+    static void villageEconomy(Catalog catalog) {
+        VillageEconomy.Config c = new VillageEconomy.Config();
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        for (Catalog.BuildingType b : catalog.buildings.values()) if (b.resource() != null) keys.add(b.resource());
+        for (var e : c.resources.entrySet()) {
+            check(!e.getValue().name.isBlank() && !e.getValue().items.isEmpty(), "resource " + e.getKey() + " has a name and items");
+            for (String key : e.getValue().buildings) check(keys.contains(key), e.getKey() + " is boosted by a real catalog resource: " + key);
+            for (String id : e.getValue().items.keySet()) check(id.matches("(tfc|minecraft):[a-z0-9_/]+"), "item id " + id);
+        }
+        check(c.resources.keySet().containsAll(java.util.List.of("wood", "fish", "meat", "ore", "stone", "clay", "agriculture", "dyes", "leather")), "all types of the spec");
+        // formula: base x level x buildings x season x holding
+        VillageEconomy.Resource wood = c.resources.get("wood");
+        check(Math.abs(VillageEconomy.multiplier(c, wood, 1, 0, "SUMMER", 1) - 1) < 1e-9, "level 1, no buildings, summer, own = x1");
+        check(Math.abs(VillageEconomy.multiplier(c, wood, 3, 2, "WINTER", 0.5) - 1.5 * 2 * 0.7 * 0.5) < 1e-9, "level 3, 2 sawmills, winter, bandits");
+        check(Math.abs(VillageEconomy.multiplier(c, c.resources.get("agriculture"), 1, 0, "WINTER", 1) - 0.4) < 1e-9, "fields freeze harder in winter");
+        check(c.level(0) == 1.0 && c.level(9) == 2.0, "level multiplier is clamped");
+
+        VillageEconomy.State st = new VillageEconomy.State();
+        java.util.function.ToIntFunction<String> none = k -> 0;
+        check(VillageEconomy.cycle(c, st, 10, "SUMMER", 1, none, VillageEconomy.Holding.OWN).cycles() == 0 && st.lastCycleDay == Long.MIN_VALUE, "no type, no production");
+        st.resource = "wood";
+        check(VillageEconomy.cycle(c, st, 10, "SUMMER", 1, none, VillageEconomy.Holding.OWN).cycles() == 0 && st.lastCycleDay == 10, "first pass only starts the clock");
+        check(VillageEconomy.cycle(c, st, 12, "SUMMER", 1, none, VillageEconomy.Holding.OWN).cycles() == 0, "not due after 2 days");
+        VillageEconomy.Output out = VillageEconomy.cycle(c, st, 13, "SUMMER", 1, none, VillageEconomy.Holding.OWN);
+        check(out.cycles() == 1 && st.buffer.get("tfc:wood/log/oak") == 12 && st.lastCycleDay == 13, "summer: every 3 days, 12 logs");
+        out = VillageEconomy.cycle(c, st, 16, "WINTER", 1, none, VillageEconomy.Holding.OWN);
+        check(out.cycles() == 0, "winter: not due after 3 days");
+        out = VillageEconomy.cycle(c, st, 17, "WINTER", 1, k -> k.equals("wood") ? 1 : 0, VillageEconomy.Holding.OWN);
+        check(out.cycles() == 1 && out.items().get("tfc:wood/log/oak") == 12, "winter: 12 x 1.5 sawmill x 0.7 = 12.6 -> 12, carry kept");
+        check(Math.abs(st.carry.get("tfc:wood/log/oak") - 0.6) < 1e-6, "fraction carried to the next cycle");
+        out = VillageEconomy.cycle(c, st, 17 + 300, "SUMMER", 1, none, VillageEconomy.Holding.OWN);
+        check(out.cycles() == 2 && st.lastCycleDay == 317 && out.note().contains("пропущено"), "downtime catch-up capped at 2 cycles");
+        check(VillageEconomy.cycle(c, st, 100, "SUMMER", 1, none, VillageEconomy.Holding.OWN).cycles() == 0 && st.lastCycleDay == 100, "calendar going back restarts the clock, no payout");
+        // holding and admin debuff
+        st.buffer.clear();
+        st.carry.clear();
+        out = VillageEconomy.cycle(c, st, 103, "SUMMER", 1, none, VillageEconomy.Holding.BANDITS);
+        check(out.items().get("tfc:wood/log/oak") == 6, "bandit-held village makes half");
+        st.debuff = 25;
+        check(VillageEconomy.holding(c, st, VillageEconomy.Holding.BANDITS) == 0.25, "admin debuff replaces the holding factor");
+        st.debuff = null;
+        check(VillageEconomy.holding(c, st, VillageEconomy.Holding.OTHER_COUNTRY) == c.capturedByCountry, "captured by a country: config factor");
+        // second type only from level 5
+        st.resource2 = "stone";
+        st.buffer.clear();
+        out = VillageEconomy.cycle(c, st, 106, "SUMMER", 4, none, VillageEconomy.Holding.OWN);
+        check(!out.items().containsKey("tfc:rock/cobble/granite"), "second type is off below level 5");
+        out = VillageEconomy.cycle(c, st, 109, "SUMMER", 5, none, VillageEconomy.Holding.OWN);
+        check(out.items().get("tfc:rock/cobble/granite") == 16 && out.items().get("tfc:wood/log/oak") == 24, "level 5: two types, x2");
+        // buffer cap
+        c.bufferCap = 30;
+        st.buffer.clear();
+        st.resource2 = "";
+        st.buffer.put("tfc:wood/log/oak", 25);
+        out = VillageEconomy.cycle(c, st, 112, "SUMMER", 1, none, VillageEconomy.Holding.OWN);
+        check(st.buffered() == 30 && out.dropped() == 7, "buffer capped, the rest counted as lost");
+        check(st.log.size() <= 30 && !st.log.isEmpty(), "village log is kept short");
+        // config round trip and bad values
+        VillageEconomy.Config back = VillageEconomy.Config.parse(c.write());
+        check(back.bufferCap == 30 && back.resources.size() == c.resources.size(), "config round trip");
+        VillageEconomy.Config bad = VillageEconomy.Config.parse("{\"intervalDays\":0,\"resources\":null}");
+        check(bad.intervalDays >= 1 && !bad.resources.isEmpty(), "bad config values fall back");
+        // ledger keeps village state; schema 1 saves migrate
+        Ledger l = new Ledger();
+        l.village(7).resource = "fish";
+        l.village(7).chests.add(new VillageEconomy.Chest("minecraft:overworld", 1, 2, 3));
+        Ledger l2 = Ledger.read(l.write());
+        check("fish".equals(l2.villages.get(7).resource) && l2.villages.get(7).chests.get(0).y == 2, "village state is saved");
+        Ledger v1 = Ledger.read("{\"schema\":1,\"nextId\":3,\"applications\":[]}");
+        check(v1.schema == Ledger.SCHEMA && v1.villages.isEmpty() && v1.nextId == 3, "schema 1 save migrates to 2");
     }
 
     static Application accept(Application a) {

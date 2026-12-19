@@ -19,6 +19,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
@@ -276,6 +277,7 @@ public final class InGameTest {
             server.getPlayerList().deop(admin.getGameProfile());
         });
         stage3(mayor, chief, console, ids);
+        stage4(mayor, tramp, console, ids);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -421,6 +423,86 @@ public final class InGameTest {
         });
     }
 
+    // ---- stage 4: village economy ----
+
+    private static void stage4(Probe mayor, Probe tramp, Console console, int[] ids) {
+        BlockPos[] at = new BlockPos[2];
+        STEPS.add(() -> {
+            ServerLevel level = server.overworld();
+            // high in the air, clear of TFC terrain, so the mayor sees the chest; the chunks stay loaded for delivery
+            at[0] = new BlockPos(1205, 200, 1055);
+            at[1] = new BlockPos(1250, 200, 1100);
+            for (BlockPos p : at) level.setChunkForced(p.getX() >> 4, p.getZ() >> 4, true);
+            BlockPos chest = at[0], outside = at[1];
+            level.setBlockAndUpdate(chest, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            level.setBlockAndUpdate(outside, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            // the village land is part of the town (a claim test outside of this stage)
+            ua.empirecraft.townyforge.TownStore store = ua.empirecraft.townyforge.TownyForge.store();
+            store.townOf(mayor.getUUID()).claims.add(ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", chest.getX() >> 4, chest.getZ() >> 4));
+            run(tramp, "emc village resource " + ids[5] + " wood");
+            check(!tramp.heardText("встановлено"), "a stranger cannot pick the resource: " + tramp.last());
+            run(mayor, "emc village resource " + ids[5] + " wood");
+            check(mayor.heardText("встановлено тип ресурсу: Дерево"), "the mayor picks wood: " + mayor.last());
+            run(mayor, "emc village resource " + ids[5] + " fish");
+            check(mayor.last().contains("лише адміністрація"), "after that only an admin changes it: " + mayor.last());
+            run(mayor, "emc village resource2 " + ids[5] + " stone");
+            check(mayor.last().contains("рівні села 5"), "second type waits for level 5: " + mayor.last());
+            run(tramp, "emc village list");
+            check(!tramp.heardText("Вишгород"), "admin village list is hidden from players");
+        });
+        STEPS.add(() -> {
+            BlockPos chest = at[0], outside = at[1];
+            mayor.setPos(outside.getX() + 0.5, outside.getY() + 1, outside.getZ() + 0.5);
+            mayor.setXRot(90);
+            mayor.xRotO = 90;
+            run(mayor, "emc village chest add " + ids[5]);
+            check(mayor.last().contains("клеймі"), "a chest outside the town land is refused: " + mayor.last());
+            mayor.setPos(chest.getX() + 0.5, chest.getY() + 1, chest.getZ() + 0.5);
+            mayor.setXRot(90);
+            mayor.xRotO = 90;
+            run(mayor, "emc village chest add " + ids[5]);
+            check(mayor.heardText("Скриню №1 додано") && mayor.last().contains("підтвердить"), "the mayor adds the chest he looks at: " + mayor.last());
+            runConsole(console, "emc village produce " + ids[5]);
+            check(stock(chest, "tfc:wood/log/oak") == 0 && state(ids[5]).buffered() >= 12, "an unconfirmed chest gets nothing, goods wait in the village store");
+            runConsole(console, "emc village chest confirm " + ids[5] + " 1");
+            check(console.heardText("підтверджено"), "admin confirms the chest");
+            call("ua.empirecraft.registry.Villages", "runAll", server);
+            check(stock(chest, "tfc:wood/log/oak") >= 12 && state(ids[5]).buffer.isEmpty(), "logs delivered into the village chest: " + stock(chest, "tfc:wood/log/oak"));
+        });
+        STEPS.add(() -> {
+            BlockPos chest = at[0];
+            int before = stock(chest, "tfc:wood/log/oak");
+            runConsole(console, "emc village debuff " + ids[5] + " 0");
+            runConsole(console, "emc village produce " + ids[5]);
+            check(stock(chest, "tfc:wood/log/oak") == before, "debuff 0% stops the payout");
+            runConsole(console, "emc village debuff " + ids[5] + " auto");
+            check(state(ids[5]).debuff == null, "debuff auto goes back to the holding factor");
+            server.overworld().setBlockAndUpdate(chest, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            call("ua.empirecraft.registry.Villages", "runAll", server);
+            check(state(ids[5]).chests.get(0).missing && (mayor.heardText("не знайдено") || notices(mayor).stream().anyMatch(n -> n.contains("не знайдено"))),
+                    "a destroyed chest is paused and the mayor is told (the probe is offline: a login notice)");
+            runConsole(console, "emc village produce " + ids[5]);
+            check(state(ids[5]).buffered() >= 12, "while the chest is missing, goods wait in the store");
+            server.overworld().setBlockAndUpdate(chest, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            call("ua.empirecraft.registry.Villages", "runAll", server);
+            check(!state(ids[5]).chests.get(0).missing && stock(chest, "tfc:wood/log/oak") >= 12, "a rebuilt chest gets the waiting goods");
+            run(mayor, "emc village info " + ids[5]);
+            check(mayor.heardText("Ресурс: Дерево") && mayor.heardText("№1"), "village info for the mayor");
+        });
+    }
+
+    private static ua.empirecraft.registry.core.VillageEconomy.State state(int id) {
+        return ((ua.empirecraft.registry.core.Ledger) ledger()).villages.get(id);
+    }
+
+    private static int stock(BlockPos pos, String item) {
+        if (!(server.overworld().getBlockEntity(pos) instanceof net.minecraft.world.Container c)) return -1;
+        int n = 0;
+        for (int i = 0; i < c.getContainerSize(); i++)
+            if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(c.getItem(i).getItem()).toString().equals(item)) n += c.getItem(i).getCount();
+        return n;
+    }
+
     private static Object spawn(String id, Probe near) {
         net.minecraft.world.entity.EntityType<?> type = net.minecraft.world.entity.EntityType.byString(id).orElseThrow();
         net.minecraft.world.entity.Entity entity = type.create(near.serverLevel());
@@ -458,6 +540,9 @@ public final class InGameTest {
             UUID kyiv = Countries.all().stream().filter(c -> c.name().equals("Тестова_Русь")).findFirst().orElseThrow().id();
             Stats.View v = Stats.view(kyiv);
             check(v.armyLimit() == 20 && v.manpower() >= 1, "town stats survive a restart: " + v);
+            var village = ((ua.empirecraft.registry.core.Ledger) ledger()).villages.values().stream().filter(st -> "wood".equals(st.resource)).findFirst();
+            check(village.isPresent() && village.get().chests.size() == 1 && village.get().chests.get(0).confirmed && !village.get().log.isEmpty(),
+                    "village resource, chest and log survive a restart");
         });
     }
 

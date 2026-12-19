@@ -10,6 +10,7 @@ on:
       - 'neoforge/sdk.py'
       - 'neoforge/tests/**'
       - 'validation/verify_neoforge_pack.py'
+      - 'validation/check_village_items.py'
       - 'server/mods/**'
       - '.github/workflows/neoforge-towns.yml'
   push:
@@ -54,6 +55,8 @@ jobs:
         run: python3 neoforge/build.py neoforge/registry
       - name: Registry rules tests (limits, bandits, anti-spam, migration)
         run: python3 neoforge/tests/run_registry_tests.py --registry neoforge/dist/empirecraft-registry-*.jar
+      - name: Village items exist in the pack
+        run: python3 validation/check_village_items.py
       - name: Town stats tests (daily accrual, one-off bonuses, spending, schema)
         run: python3 neoforge/tests/run_stats_tests.py --towns neoforge/dist/empirecraft-towns-*.jar
       - name: Build the in-game test mod (compile check only, not installed)
