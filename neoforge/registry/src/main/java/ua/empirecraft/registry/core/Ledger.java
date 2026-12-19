@@ -32,6 +32,13 @@ public final class Ledger {
     public final Map<Integer, VillageEconomy.State> villages = new LinkedHashMap<>();
     /** Raids on villages (stage 5): live ones and the finished history. An optional field: no schema change. */
     public final List<Raids.Raid> raids = new ArrayList<>();
+    /** Captures and lair attacks (stage 5). Optional field: no schema change. */
+    public final List<Captures.Capture> captures = new ArrayList<>();
+
+    public Captures.Capture liveCapture(int target) {
+        for (Captures.Capture c : captures) if (c.target == target && c.phase.live()) return c;
+        return null;
+    }
 
     public Raids.Raid liveRaid(int village) {
         for (Raids.Raid r : raids) if (r.village == village && r.phase.live()) return r;

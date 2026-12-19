@@ -86,7 +86,7 @@ final class RegistryCommands {
                             String problems = EmpireRegistry.reload();
                             return say(c, problems.isEmpty() ? "Налаштування й каталог перечитано." : "Перечитано з помилками: " + problems);
                         })));
-        dispatcher.register(Commands.literal("emc").then(buildings).then(Villages.node()).then(Raiding.node()));
+        dispatcher.register(Commands.literal("emc").then(buildings).then(Villages.node()).then(Raiding.node()).then(Capturing.node()));
         // Merged into townyforge's /town (and so /t, which redirects to it): the country page with its stats.
         dispatcher.register(Commands.literal("town").then(Commands.literal("menu").executes(c -> {
             Menus.openTown(c.getSource().getPlayerOrException());
