@@ -678,3 +678,21 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
 `verify_pack.py` → `PACK_VERIFY_PASS` (174 jar), `verify_config.py` → `CONFIG_KEYS_PASS files=6`, `verify_mixins.py` → `MIXINS_PASS configs_entries=2964 problems=0`.
 
 Лишається: 375 рецептів не парсяться (датапак-файли 1.20.1 у сторонніх модах: `farmersdelight`, `rusticdelight`, `hamzabus_ottoman_mod`, `mcwfences` та ін.), частина наших рецептів посилається на `overgeared:` предмети, яких у паку немає; у живому клієнті механіки не перевірялись.
+
+## Міста й рекрути: ремонт заміни Towny (16.12.2026)
+
+Деталі й таблиця помилок — `docs/design/etap-1-towny.md`.
+
+- `townyrecruits-1.5.2-empirecraft.7` замість `.6`. `.6` був зібраний зі старих Forge 1.20.1 джерел
+  (`net/minecraftforge`, SRG-імена, Java 17) і на NeoForge не працював; `.3`–`.5` шукали Bukkit-Towny
+  і раз на хвилину писали `ClassNotFoundException: org.bukkit.Bukkit`. NeoForge-джерела відновлені
+  в `neoforge/towny-recruits` (з `.5`), `TownyAccess` читає лише `townyforge`.
+- `empirecraft-towns-1.2.0`: знімок схеми 2 (`residents`, `allies`/`enemies`, `spawn.y`), `/t`,
+  `/town provision`, `/emc debug` (оператор).
+- `empirecraft-forging-1.2.4` (окремий PR): діапазон `siegeworks` знову `[0.1.0-beta.11,0.2)` — з 1.2.3
+  сервер не стартував.
+- Перевірки: `neoforge/tests/run_contract_tests.py` → `CONTRACT_PASS checks=21`;
+  `validation/verify_neoforge_pack.py` → `NEOFORGE_PACK_PASS jars=178` (попередження: `weaversparadise`);
+  пробний запуск копії сервера в контейнері → `Done`, `/emc debug` → `Рекрути: готово; schema 2`,
+  попереджень `townyforge) unavailable` немає. Гравцем у грі не перевірялось.
+- Збирання в Actions: `.github/workflows/neoforge-towns.yml`, артефакт `empirecraft-towns-stack`.

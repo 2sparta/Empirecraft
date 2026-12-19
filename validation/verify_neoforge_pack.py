@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Checks that every jar in server/mods can actually load on NeoForge 1.21.1.
+
+Why this exists: in December 2026 `townyrecruits-1.5.1-empirecraft.6.jar` was built from the old
+Forge 1.20.1 sources (net.minecraftforge classes, SRG names like m_20148_, Java 17) and shipped with
+a NeoForge mods.toml copied in. Nothing complained until the server ran. This script reads the class
+files themselves, so such a jar fails here, in CI, before anyone installs it.
+
+Errors (exit 1):
+  * jar is not a valid zip, or has only a Forge META-INF/mods.toml;
+  * a class references a net/minecraftforge/* class (Forge API, absent on NeoForge);
+  * our own jars (name contains "empirecraft" or listed in OWN) reference SRG names (m_123_/f_123_)
+    or Bukkit classes (org/bukkit/*), or are compiled for a Java newer than 21;
+  * two jars declare the same modId;
+  * a .sha256 file next to a jar does not match it;
+  * integration contracts: townyrecruits must read towns through ua/empirecraft/townyforge/TownyForge,
+    and every TownyForge method it calls must exist in the installed towns jar.
+
+usage: python3 validation/verify_neoforge_pack.py [--mods server/mods]
+Prints NEOFORGE_PACK_PASS on success.
+"""
+import argparse
+import hashlib
+import re
+import struct
+import sys
+import tomllib
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OWN = re.compile(r"(empirecraft|townyrecruits|^recruits-.*empirecraft)", re.I)
+SRG = re.compile(r"^[mf]_\d+_$")
+JAVA_21 = 65
+
+# Third-party jars that legitimately mention Forge classes for optional compat code paths that
+# never load on NeoForge. Keep the reason next to each entry.
+FORGE_REF_ALLOW = {
+}
+
+# Known broken jars that are outside the task at hand. They are reported as WARN instead of FAIL so
+# the check stays useful for everything else; remove the entry once the jar is rebuilt.
+KNOWN_ISSUES = {
+    "weaversparadise-1.6.4-empirecraft.9.jar":
+        "anonymous classes DyemakingMenu$1..$13, ClothcraftingStationBlock$1 and others are stale Forge 1.20 "
+        "bytecode (SRG names, Java 17) used by NeoForge outer classes; the dyemaking station is likely to "
+        "throw NoSuchMethodError when opened. Needs a clean rebuild of the jar.",
+}
+
+
+def constant_pool(data: bytes):
+    """Constant pool entries by index, and the offset where the pool ends."""
+    if data[:4] != b"\xca\xfe\xba\xbe":
+        raise ValueError("not a class file")
+    count = struct.unpack(">H", data[8:10])[0]
+    pool, pos, index = {}, 10, 1
+    while index < count:
+        tag = data[pos]
+        if tag == 1:
+            length = struct.unpack(">H", data[pos + 1:pos + 3])[0]
+            pool[index] = (1, data[pos + 3:pos + 3 + length].decode("utf-8", "replace"))
+            pos += 3 + length
+        elif tag in (7, 8, 16, 19, 20):
+            pool[index] = (tag, struct.unpack(">H", data[pos + 1:pos + 3])[0])
+            pos += 3
+        elif tag in (9, 10, 11, 12):
+            pool[index] = (tag, struct.unpack(">HH", data[pos + 1:pos + 5]))
+            pos += 5
+        elif tag in (3, 4, 17, 18):
+            pos += 5
+        elif tag in (5, 6):
+            pos += 9
+            index += 1
+        elif tag == 15:
+            pos += 4
+        else:
+            raise ValueError(f"unknown constant tag {tag}")
+        index += 1
+    return pool, pos
+
+
+class ClassInfo:
+    """The parts of a class file this check needs: version, referenced classes and member refs."""
+
+    def __init__(self, data: bytes):
+        pool, _ = constant_pool(data)
+        self.major = struct.unpack(">H", data[6:8])[0]
+        text = {i: v for i, (tag, v) in pool.items() if tag == 1}
+        class_name = {i: text.get(v, "") for i, (tag, v) in pool.items() if tag == 7}
+        self.classes = set(class_name.values())
+        self.member_names, self.member_refs = set(), set()
+        for tag, value in pool.values():
+            if tag not in (9, 10, 11):
+                continue
+            owner, name_type = value
+            nt = pool.get(name_type)
+            if not nt or nt[0] != 12:
+                continue
+            name = text.get(nt[1][0], "")
+            self.member_names.add(name)
+            self.member_refs.add((class_name.get(owner, ""), name))
+
+
+def mod_ids(archive):
+    names = archive.namelist()
+    if "META-INF/neoforge.mods.toml" in names:
+        text = archive.read("META-INF/neoforge.mods.toml").decode("utf-8", "replace")
+        try:
+            return [m.get("modId") for m in tomllib.loads(text).get("mods", [])], None
+        except tomllib.TOMLDecodeError as error:
+            return [], f"neoforge.mods.toml does not parse: {error}"
+    if "META-INF/mods.toml" in names:
+        return [], "only a Forge META-INF/mods.toml (no neoforge.mods.toml)"
+    return [], None  # plain library jar (JarJar dependency installed directly)
+
+
+def check_jar(path: Path, problems: list, seen_ids: dict, classes_by_jar: dict):
+    own = bool(OWN.search(path.name))
+    sidecar = path.with_name(path.name + ".sha256")
+    if sidecar.exists():
+        expected = sidecar.read_text().split()[0] if sidecar.read_text().split() else ""
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if expected != actual:
+            problems.append(f"{path.name}: .sha256 says {expected[:12]}…, jar is {actual[:12]}…")
+    try:
+        archive = zipfile.ZipFile(path)
+    except zipfile.BadZipFile:
+        problems.append(f"{path.name}: not a zip file")
+        return
+    with archive:
+        ids, error = mod_ids(archive)
+        if error:
+            problems.append(f"{path.name}: {error}")
+        for mod_id in ids:
+            if mod_id in seen_ids:
+                problems.append(f"{path.name}: modId {mod_id} also declared by {seen_ids[mod_id]}")
+            seen_ids[mod_id] = path.name
+        forge_refs, srg, bukkit, majors = set(), set(), set(), set()
+        infos = {}
+        for name in archive.namelist():
+            if not name.endswith(".class") or name.startswith("META-INF/versions/"):
+                continue
+            try:
+                info = ClassInfo(archive.read(name))
+            except (ValueError, IndexError, struct.error) as broken:
+                problems.append(f"{path.name}: {name} unreadable ({broken})")
+                continue
+            infos[name[:-6]] = info
+            majors.add(info.major)
+            forge_refs.update(c for c in info.classes if c.startswith("net/minecraftforge/"))
+            if own:
+                srg.update(n for n in info.member_names if SRG.match(n))
+                bukkit.update(c for c in info.classes if c.startswith(("org/bukkit/", "com/palmergames/")))
+        classes_by_jar[path.name] = infos
+        if forge_refs and path.name not in FORGE_REF_ALLOW:
+            problems.append(f"{path.name}: references Forge classes absent on NeoForge, e.g. {sorted(forge_refs)[:3]}")
+        if own and srg:
+            problems.append(f"{path.name}: SRG member names (Forge 1.20 bytecode), e.g. {sorted(srg)[:3]}")
+        if own and bukkit:
+            problems.append(f"{path.name}: hard references to Bukkit/Towny plugin classes {sorted(bukkit)[:3]}")
+        if majors and max(majors) > JAVA_21:
+            problems.append(f"{path.name}: class file version {max(majors)} is newer than Java 21")
+
+
+def check_contracts(classes_by_jar: dict, problems: list):
+    """townyrecruits ↔ townyforge: the recruits bridge must call methods the towns jar really has."""
+    towns = {jar: infos for jar, infos in classes_by_jar.items() if "ua/empirecraft/townyforge/TownyForge" in infos}
+    recruits = {jar: infos for jar, infos in classes_by_jar.items() if "ua/townyrecruits/TownyAccess" in infos}
+    if not recruits:
+        return
+    if not towns:
+        problems.append("townyrecruits is installed but the towns mod (ua.empirecraft.townyforge) is not")
+        return
+    towns_jar = next(iter(towns))
+    declared = declared_methods(towns_jar)
+    for jar, infos in recruits.items():
+        access = infos["ua/townyrecruits/TownyAccess"]
+        used = {name for owner, name in access.member_refs if owner == "ua/empirecraft/townyforge/TownyForge"}
+        if "integrationSnapshot" not in used:
+            problems.append(f"{jar}: TownyAccess does not read TownyForge.integrationSnapshot()")
+        missing = used - declared
+        if missing:
+            problems.append(f"{jar}: calls TownyForge methods missing from {towns_jar}: {sorted(missing)}")
+
+
+_DECLARED = {}
+
+
+def declared_methods(jar_name):
+    """Method names declared by TownyForge, read from the method table of its class file."""
+    return _DECLARED.get(jar_name, set())
+
+
+def method_table(data: bytes):
+    """Names of the fields and methods a class declares."""
+    pool, pos = constant_pool(data)
+    text = {i: v for i, (tag, v) in pool.items() if tag == 1}
+    pos += 6
+    interfaces = struct.unpack(">H", data[pos:pos + 2])[0]
+    pos += 2 + 2 * interfaces
+    names = set()
+    for _ in range(2):  # fields, then methods
+        total = struct.unpack(">H", data[pos:pos + 2])[0]
+        pos += 2
+        for _ in range(total):
+            names.add(text.get(struct.unpack(">H", data[pos + 2:pos + 4])[0], ""))
+            attributes = struct.unpack(">H", data[pos + 6:pos + 8])[0]
+            pos += 8
+            for _ in range(attributes):
+                pos += 6 + struct.unpack(">I", data[pos + 2:pos + 6])[0]
+    return names
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--mods", type=Path, default=ROOT / "server" / "mods")
+    options = parser.parse_args()
+    jars = sorted(options.mods.glob("*.jar"))
+    if not jars:
+        sys.exit(f"no jars in {options.mods}")
+    problems, seen_ids, classes_by_jar = [], {}, {}
+    for jar in jars:
+        check_jar(jar, problems, seen_ids, classes_by_jar)
+        if any(name == "ua/empirecraft/townyforge/TownyForge" for name in classes_by_jar.get(jar.name, {})):
+            with zipfile.ZipFile(jar) as archive:
+                _DECLARED[jar.name] = method_table(archive.read("ua/empirecraft/townyforge/TownyForge.class"))
+    check_contracts(classes_by_jar, problems)
+    warnings = [p for p in problems if p.split(":", 1)[0] in KNOWN_ISSUES]
+    problems = [p for p in problems if p not in warnings]
+    for jar in sorted({w.split(":", 1)[0] for w in warnings}):
+        print("WARN", jar + ":", KNOWN_ISSUES[jar])
+    for problem in problems:
+        print("FAIL", problem)
+    if problems:
+        print(f"NEOFORGE_PACK_FAIL problems={len(problems)} jars={len(jars)}")
+        sys.exit(1)
+    print(f"NEOFORGE_PACK_PASS jars={len(jars)} modids={len(seen_ids)}")
+
+
+if __name__ == "__main__":
+    main()
