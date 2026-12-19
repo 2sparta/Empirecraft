@@ -784,4 +784,7 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
   «Щитоносець» наймають нового рекрута в цьому місці: злитки з інвентаря, а нація, ліміт армії, людський ресурс і
   розвиток перевіряє власний `hire` Villager Recruits з міксинами `townyrecruits`. Команди `/emc recruit spawn|hire`.
   Вибір — необов'язкове поле в `empirecraft_registry.dat`, схема не змінилась. Деталі — `docs/design/etap-6-recruit-spawn.md`.
-- Перевірки: `run_registry_tests.py` → 299; `run_server_itest.py` — див. PR. Живим клієнтом не перевірялось.
+- Перевірки: `run_registry_tests.py` → 299; `run_server_itest.py` → `ITEST_PASS` (133 у першому запуску, з них 12
+  етапу 6: найнятий рекрут стоїть у вибраній фортеці й належить гравцю; 7 після рестарту). Живим клієнтом не перевірялось.
+- Помічено (не етап 6): `townyrecruits` при старті сервера ставить валюту найму `minecraft:gold_ingot`, хоча в
+  `config/recruits-server.toml` записано `tfc:metal/ingot/gold`. Найм із меню бере ту саму валюту, що й звичайний.
