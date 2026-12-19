@@ -32,6 +32,7 @@ public final class TownyForge {
         NeoForge.EVENT_BUS.addListener(this::stopping);
         NeoForge.EVENT_BUS.addListener(this::chat);
         NeoForge.EVENT_BUS.addListener(TownCommands::register);
+        NeoForge.EVENT_BUS.addListener(EmcDebug::register);
         NeoForge.EVENT_BUS.addListener(ClaimGuard::breakBlock);
         NeoForge.EVENT_BUS.addListener(ClaimGuard::placeBlock);
         NeoForge.EVENT_BUS.addListener(ClaimGuard::rightClick);
@@ -163,11 +164,32 @@ public final class TownyForge {
         return townAt(level, pos) != null;
     }
 
-    /** Towny's JSON view; the bridge parses it into its own records. */
+    /**
+     * Version of the {@link #integrationSnapshot()} contract. 1: towns, nations, claims.
+     * 2: adds {@code residents}, nation {@code allies}/{@code enemies} and {@code spawn.y}.
+     * Readers must ignore fields they do not know; fields are never renamed within a version.
+     */
+    public static final int SNAPSHOT_SCHEMA = 2;
+
+    /** Towny's JSON view; the bridge and the recruits mod parse it into their own records. */
     public static String integrationSnapshot() {
         TownStore store = store();
         if (store == null) return null;
+        return integrationSnapshot(store, TownyForge::playerName);
+    }
+
+    /** Name from the server profile cache, or the id when the player was never seen. */
+    static String playerName(UUID id) {
+        MinecraftServer current = server;
+        var cache = current == null ? null : current.getProfileCache();
+        if (cache == null) return id.toString();
+        return cache.get(id).map(com.mojang.authlib.GameProfile::getName).orElse(id.toString());
+    }
+
+    /** Pure form, so the JSON contract can be checked without a running server. */
+    public static String integrationSnapshot(TownStore store, java.util.function.Function<UUID, String> names) {
         JsonObject root = new JsonObject();
+        root.addProperty("schema", SNAPSHOT_SCHEMA);
         JsonObject towns = new JsonObject();
         for (TownStore.Town town : store.towns.values()) {
             JsonObject entry = new JsonObject();
@@ -179,6 +201,7 @@ public final class TownyForge {
             JsonObject spawn = new JsonObject();
             spawn.addProperty("dimension", town.spawnDimension);
             spawn.addProperty("x", town.spawnX);
+            spawn.addProperty("y", town.spawnY);
             spawn.addProperty("z", town.spawnZ);
             entry.add("spawn", spawn);
             towns.add(town.id.toString(), entry);
@@ -191,9 +214,32 @@ public final class TownyForge {
             entry.addProperty("name", nation.name);
             entry.addProperty("capital", nation.capital == null ? null : nation.capital.toString());
             entry.addProperty("color", nation.color == null ? "" : nation.color);
+            JsonArray allies = new JsonArray();
+            JsonArray enemies = new JsonArray();
+            for (TownStore.Treaty treaty : store.treaties.values()) {
+                if (!"ACTIVE".equals(treaty.status)) continue;
+                UUID other = nation.id.equals(treaty.a) ? treaty.b : nation.id.equals(treaty.b) ? treaty.a : null;
+                if (other == null) continue;
+                if ("ALLIANCE".equals(treaty.kind)) allies.add(other.toString());
+                else if ("WAR".equals(treaty.kind)) enemies.add(other.toString());
+            }
+            entry.add("allies", allies);
+            entry.add("enemies", enemies);
             nations.add(nation.id.toString(), entry);
         }
         root.add("nations", nations);
+        JsonObject residents = new JsonObject();
+        for (TownStore.Town town : store.towns.values()) {
+            for (UUID resident : town.residents) {
+                JsonObject entry = new JsonObject();
+                entry.addProperty("id", resident.toString());
+                entry.addProperty("name", names.apply(resident));
+                entry.addProperty("town", town.id.toString());
+                entry.add("nationRanks", new JsonArray());
+                residents.add(resident.toString(), entry);
+            }
+        }
+        root.add("residents", residents);
         JsonArray claims = new JsonArray();
         for (TownStore.Town town : store.towns.values()) {
             for (String claim : town.claims) {

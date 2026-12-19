@@ -678,3 +678,36 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
 `verify_pack.py` → `PACK_VERIFY_PASS` (174 jar), `verify_config.py` → `CONFIG_KEYS_PASS files=6`, `verify_mixins.py` → `MIXINS_PASS configs_entries=2964 problems=0`.
 
 Лишається: 375 рецептів не парсяться (датапак-файли 1.20.1 у сторонніх модах: `farmersdelight`, `rusticdelight`, `hamzabus_ottoman_mod`, `mcwfences` та ін.), частина наших рецептів посилається на `overgeared:` предмети, яких у паку немає; у живому клієнті механіки не перевірялись.
+
+## Міста й рекрути: ремонт заміни Towny (16.12.2026)
+
+Деталі й таблиця помилок — `docs/design/etap-1-towny.md`.
+
+- `townyrecruits-1.5.2-empirecraft.7` замість `.6`. `.6` був зібраний зі старих Forge 1.20.1 джерел
+  (`net/minecraftforge`, SRG-імена, Java 17) і на NeoForge не працював; `.3`–`.5` шукали Bukkit-Towny
+  і раз на хвилину писали `ClassNotFoundException: org.bukkit.Bukkit`. NeoForge-джерела відновлені
+  в `neoforge/towny-recruits` (з `.5`), `TownyAccess` читає лише `townyforge`.
+- `empirecraft-towns-1.2.0`: знімок схеми 2 (`residents`, `allies`/`enemies`, `spawn.y`), `/t`,
+  `/town provision`, `/emc debug` (оператор).
+- `empirecraft-forging-1.2.4` (окремий PR): діапазон `siegeworks` знову `[0.1.0-beta.11,0.2)` — з 1.2.3
+  сервер не стартував.
+- Перевірки: `neoforge/tests/run_contract_tests.py` → `CONTRACT_PASS checks=21`;
+  `validation/verify_neoforge_pack.py` → `NEOFORGE_PACK_PASS jars=178` (попередження: `weaversparadise`);
+  пробний запуск копії сервера в контейнері → `Done`, `/emc debug` → `Рекрути: готово; schema 2`,
+  попереджень `townyforge) unavailable` немає. Гравцем у грі не перевірялось.
+- Збирання в Actions: `.github/workflows/neoforge-towns.yml`, артефакт `empirecraft-towns-stack`.
+
+## Реєстр поселень і будівель (16.12.2026)
+
+Деталі — `docs/design/etap-2-registry.md`, інструкція — `neoforge/registry/README.uk.md`.
+
+- Новий мод `empirecraft-registry-1.0.0` (`/emc buildings`): анкети на поселення (місто, фортеця,
+  село, лігво) і будівлі з вимогами, адмін-панель (нові/прийняті/відхилені, пошук, рішення з
+  причиною, телепорт), офлайн-сповіщення при вході, Discord через бота `feudal` (канал
+  `BUILDINGS` у `config/empirecraft-feudal-discord.json`, ID 1576672793133711370 — той самий, що в CASTLE), розбійницькі країни з
+  лігвом. Меню — серверна скриня, клієнтський мод не потрібен.
+- `empirecraft-towns-1.3.0`: кирилиця в `/town new`, API `ua.empirecraft.townyforge.api.Countries`.
+- Перевірки: `run_registry_tests.py` → `REGISTRY_TESTS_PASS checks=68`; `run_server_itest.py` →
+  `ITEST_PASS` (38 перевірок у першому запуску, 3 після рестарту); режим «лише для читання» при
+  новішій схемі перевірено запуском; `verify_neoforge_pack.py` тепер перевіряє, що кожен jar, який
+  звертається до класів `townyforge`, знаходить потрібні члени. Живим клієнтом не перевірялось.

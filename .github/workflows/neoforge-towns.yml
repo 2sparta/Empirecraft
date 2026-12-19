@@ -1,0 +1,87 @@
+name: NeoForge towns stack (townyforge + townyrecruits + registry)
+on:
+  pull_request:
+    paths:
+      - 'neoforge/townforge/**'
+      - 'neoforge/towny-recruits/**'
+      - 'neoforge/registry/**'
+      - 'server/config/empirecraft-feudal-discord.json'
+      - 'neoforge/build.py'
+      - 'neoforge/sdk.py'
+      - 'neoforge/tests/**'
+      - 'validation/verify_neoforge_pack.py'
+      - 'server/mods/**'
+      - '.github/workflows/neoforge-towns.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'neoforge/townforge/**'
+      - 'neoforge/towny-recruits/**'
+      - 'neoforge/registry/**'
+      - 'neoforge/tests/**'
+      - 'server/mods/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: neoforge-towns-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /neoforge/
+            /validation/
+            /server/libraries/
+            /server/mods/
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: SDK from the server's own NeoForge 21.1.268 libraries (no maven.neoforged.net)
+        run: python3 neoforge/sdk.py --local
+      - name: Build empirecraft-towns (townyforge)
+        run: python3 neoforge/build.py neoforge/townforge
+      - name: Build townyrecruits against the towns jar just built
+        run: python3 neoforge/build.py neoforge/towny-recruits
+      - name: Build empirecraft-registry against the towns jar just built
+        run: python3 neoforge/build.py neoforge/registry
+      - name: Registry rules tests (limits, bandits, anti-spam, migration)
+        run: python3 neoforge/tests/run_registry_tests.py --registry neoforge/dist/empirecraft-registry-1.0.0.jar
+      - name: Build the in-game test mod (compile check only, not installed)
+        run: python3 neoforge/build.py neoforge/tests/ingame
+      - name: Contract test townyforge → townyrecruits (built jars)
+        run: |
+          python3 neoforge/tests/run_contract_tests.py \
+            --towns neoforge/dist/empirecraft-towns-*.jar \
+            --recruits neoforge/dist/townyrecruits-*.jar
+      - name: Contract test on the jars installed in server/mods
+        run: python3 neoforge/tests/run_contract_tests.py
+      - name: Every jar in server/mods is NeoForge bytecode (no Forge/SRG/Bukkit leftovers)
+        run: python3 validation/verify_neoforge_pack.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: empirecraft-towns-stack
+          path: |
+            neoforge/dist/empirecraft-towns-*.jar
+            neoforge/dist/empirecraft-towns-*.jar.sha256
+            neoforge/dist/townyrecruits-*.jar
+            neoforge/dist/townyrecruits-*.jar.sha256
+            neoforge/dist/empirecraft-registry-*.jar
+            neoforge/dist/empirecraft-registry-*.jar.sha256
+          if-no-files-found: error
+      - name: Built jars match the ones committed in server/mods
+        run: |
+          for jar in neoforge/dist/empirecraft-towns-*.jar neoforge/dist/townyrecruits-*.jar neoforge/dist/empirecraft-registry-*.jar; do
+            installed="server/mods/$(basename "$jar")"
+            if [ ! -f "$installed" ]; then echo "::error::$installed is missing: copy the built jar into server/mods"; exit 1; fi
+            if ! cmp -s "$jar" "$installed"; then
+              echo "::warning::$(basename "$jar") differs from server/mods (different JDK build?). Use the artifact of this run."
+            fi
+          done

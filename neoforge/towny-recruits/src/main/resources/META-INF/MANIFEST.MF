@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+MixinConfigs: townyrecruits.mixins.json
+Implementation-Version: 1.5.2
+
