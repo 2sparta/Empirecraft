@@ -2395,7 +2395,7 @@
     "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1: мережа на CustomPacketPayload/RegisterPayloadHandlersEvent, SavedData з HolderLookup.Provider, банер-патерни через DataComponents.BANNER_PATTERNS, заряд арбалета через CHARGED_PROJECTILES, EntityEvent.Size під 1.21, JourneyMap API 2.0; Supplementaries i medieval_boomsticks прибрано (бомби-заглушка)"
   },
   {
-    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.2.jar",
+    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.3.jar",
     "key": "trmt",
     "modrinth": "trmt",
     "curseforge": "trmt",
@@ -2403,8 +2403,8 @@
     "resolution": "OWN_PATCH",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "1a50e2da54e6b90195e0e8af425f265dda41fd87504fc0a3bc540b1ad4a39c7d",
-    "note": "патч поверх upstream 0.6 (1.21.1): tfc/empirecraft_tfc поверхности; трава, земля и глина TFC считаются ванильными grass/dirt, тропинка образуется только на жёлтом песке TFC — остальные цвета сохраняют свою текстуру (не белеют)"
+    "sha256": "2580b76c2bf9fe5095ac4cbabd260913217e343cd46f387ceae59deea9fcff85",
+    "note": "патч поверх upstream 0.6 (1.21.1): tfc/empirecraft_tfc поверхности; трава, земля и глина TFC считаются ванильными grass/dirt, тропинка образуется только на жёлтом песке TFC — остальные цвета сохраняют свою текстуру (не белеют); память исходного грунта (TrailMemory): восстановление и мотыга/лопата возвращают TFC farmland/grass_path исходного грунта, модели eroded_grass_block разведены без перекрытия граней"
   },
   {
     "jar": "ultrafastpregen-neoforge-1.21-1.21.1-16.jar",
