@@ -1,11 +1,11 @@
-[11:11:18] [INIT] KubeJS 2101.7.2-build.381; MC 2101 NeoForge
-[11:11:18] [INIT] Loaded plugins:
-[11:11:18] [INIT] - dev.latvian.mods.kubejs.plugin.builtin.BuiltinKubeJSPlugin
-[11:11:18] [INIT] - dev.latvian.mods.kubejs.integration.architectury.ArchitecturyIntegration
-[11:11:18] [INIT] - com.evandev.fieldguide.neoforge.compat.kubejs.FieldGuideKubeJSPlugin
-[11:11:18] [INIT] - net.mirrorloong.chineseweapons.compat.kubejs.ChineseWeaponsKubeJSPlugin
-[11:11:18] [INIT] - xox.labvorty.weaversparadise.compat.kubejs.KubeJSCompat
-[11:11:19] [INFO] startup_scripts:main.js#2: Hello, World! (Loaded startup example script)
-[11:11:19] [INFO] Loaded script startup_scripts:main.js in 0.085 s
-[11:11:19] [INFO] Loaded 1/1 KubeJS startup scripts in 1.038 s with 0 errors and 0 warnings
-[11:11:19] [INFO] Validated 347 files in kubejs/data/ in 117ms
+[11:54:40] [INIT] KubeJS 2101.7.2-build.381; MC 2101 NeoForge
+[11:54:40] [INIT] Loaded plugins:
+[11:54:40] [INIT] - dev.latvian.mods.kubejs.plugin.builtin.BuiltinKubeJSPlugin
+[11:54:40] [INIT] - dev.latvian.mods.kubejs.integration.architectury.ArchitecturyIntegration
+[11:54:40] [INIT] - com.evandev.fieldguide.neoforge.compat.kubejs.FieldGuideKubeJSPlugin
+[11:54:40] [INIT] - net.mirrorloong.chineseweapons.compat.kubejs.ChineseWeaponsKubeJSPlugin
+[11:54:40] [INIT] - xox.labvorty.weaversparadise.compat.kubejs.KubeJSCompat
+[11:54:41] [INFO] startup_scripts:main.js#2: Hello, World! (Loaded startup example script)
+[11:54:41] [INFO] Loaded script startup_scripts:main.js in 0.089 s
+[11:54:41] [INFO] Loaded 1/1 KubeJS startup scripts in 1.45 s with 0 errors and 0 warnings
+[11:54:41] [INFO] Validated 353 files in kubejs/data/ in 90ms

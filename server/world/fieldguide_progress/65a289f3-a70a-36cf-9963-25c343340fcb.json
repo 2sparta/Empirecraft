@@ -1,17 +1,26 @@
 {
   "unlocked": [
+    "block:tfc/plant/oxeye_daisy",
     "block:tfc/wood/sapling/palm",
+    "block:tfc/plant/athyrium_fern",
+    "block:tfc/plant/butterfly_milkweed",
     "block:tfc/wood/sapling/rosewood",
     "block:tfc/wood/sapling/acacia"
   ],
   "seen": [],
   "times": {
+    "block:tfc/plant/oxeye_daisy": 1797673519529,
     "block:tfc/wood/sapling/palm": 1797153490040,
+    "block:tfc/plant/athyrium_fern": 1797673282582,
+    "block:tfc/plant/butterfly_milkweed": 1797673284632,
     "block:tfc/wood/sapling/rosewood": 1797148331603,
     "block:tfc/wood/sapling/acacia": 1797148915500
   },
   "gameTimes": {
+    "block:tfc/plant/oxeye_daisy": 1151038,
     "block:tfc/wood/sapling/palm": 1120259,
+    "block:tfc/plant/athyrium_fern": 1129503,
+    "block:tfc/plant/butterfly_milkweed": 1129537,
     "block:tfc/wood/sapling/rosewood": 1086646,
     "block:tfc/wood/sapling/acacia": 1096378
   },

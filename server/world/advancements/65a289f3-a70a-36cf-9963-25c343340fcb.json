@@ -351,6 +351,7 @@
   "tfc:world/adventuring_time": {
     "criteria": {
       "highlands": "2026-12-13 10:11:05 +0200",
+      "low_canyons": "2026-12-19 11:38:42 +0200",
       "doline_hills": "2026-12-12 18:13:25 +0200",
       "coastal_dunes": "2026-12-12 17:39:47 +0200",
       "deep_ocean": "2026-12-12 17:44:50 +0200",
@@ -818,6 +819,153 @@
   "tfc:world/seeds": {
     "criteria": {
       "seeds": "2026-12-13 09:54:57 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/building_blocks/steel_scrap": {
+    "criteria": {
+      "has_steel_ingot": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/building_blocks/steel_block": {
+    "criteria": {
+      "has_steel_ingot": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/misc/nethersteel_ingot_from_block": {
+    "criteria": {
+      "has_nethersteel_block": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/misc/nethersteel_ingot_from_nuggets": {
+    "criteria": {
+      "has_nethersteel_nugget": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/misc/autocannon_ammo_container": {
+    "criteria": {
+      "has_machine_gun_round": "2026-12-19 11:34:14 +0200",
+      "has_autocannon_cartridge": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/misc/delayed_inertia_fuze": {
+    "criteria": {
+      "has_inertia_fuze": "2026-12-19 11:34:14 +0200",
+      "has_timed_fuze": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "dragnlivestock:recipes/misc/vara": {
+    "criteria": {
+      "has_stick": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/misc/delayed_impact_fuze": {
+    "criteria": {
+      "has_impact_fuze": "2026-12-19 11:34:14 +0200",
+      "has_timed_fuze": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/misc/steel_ingot_from_block": {
+    "criteria": {
+      "has_steel_block": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/building_blocks/nethersteel_nugget": {
+    "criteria": {
+      "has_nethersteel_ingot": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/building_blocks/nethersteel_block": {
+    "criteria": {
+      "has_nethersteel_ingot": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "dragnlivestock:recipes/misc/spindle": {
+    "criteria": {
+      "has_stick": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/misc/steel_ingot_from_nuggets": {
+    "criteria": {
+      "has_steel_scrap": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "createbigcannons:recipes/misc/nethersteel_screw_lock": {
+    "criteria": {
+      "has_nethersteel_ingot": "2026-12-19 11:34:14 +0200"
+    },
+    "done": true
+  },
+  "dragnlivestock:grant_book_on_first_join": {
+    "criteria": {
+      "tick": "2026-12-19 11:34:15 +0200"
+    },
+    "done": true
+  },
+  "tfc_real_world:geography/waypoint/default/warsaw": {
+    "criteria": {
+      "visited": "2026-12-19 11:38:42 +0200"
+    },
+    "done": true
+  },
+  "tfc:story/get_straw": {
+    "criteria": {
+      "straw": "2026-12-19 11:41:16 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/mossy_cobblestone_stairs_from_mossy_cobblestone_stonecutting": {
+    "criteria": {
+      "has_mossy_cobblestone": "2026-12-19 11:42:59 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/mossy_cobblestone_slab": {
+    "criteria": {
+      "has_mossy_cobblestone": "2026-12-19 11:42:59 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/mossy_cobblestone_stairs": {
+    "criteria": {
+      "has_mossy_cobblestone": "2026-12-19 11:42:59 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/mossy_cobblestone_slab_from_mossy_cobblestone_stonecutting": {
+    "criteria": {
+      "has_mossy_cobblestone": "2026-12-19 11:42:59 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/mossy_cobblestone_wall": {
+    "criteria": {
+      "has_mossy_cobblestone": "2026-12-19 11:42:59 +0200"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/mossy_cobblestone_wall_from_mossy_cobblestone_stonecutting": {
+    "criteria": {
+      "has_mossy_cobblestone": "2026-12-19 11:42:59 +0200"
+    },
+    "done": true
+  },
+  "vinery:main/the_magic_of_the_barrel": {
+    "criteria": {
+      "fermentation_barrel": "2026-12-19 11:43:34 +0200"
     },
     "done": true
   },

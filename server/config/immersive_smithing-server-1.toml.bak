@@ -1,0 +1,325 @@
+#Recipe replacement and automatic compatibility
+[recipes]
+	#Disable ordinary crafting recipes for metal equipment that can be smithed.
+	replaceMetalEquipmentRecipes = true
+	#Keep the original crafting recipes. Smithing remains available as an alternative.
+	allowVanillaCraftingAlongsideSmithing = false
+	#Also disable smithing-table upgrade recipes (such as netherite upgrades) whose result can be smithed directly.
+	suppressSmithingTableUpgrades = true
+	#Generate smithing recipes by analysing crafting recipes of weapons, tools, armor and metal shields.
+	autoDetectEquipment = true
+	#Create material families from c:ingots/<metal> tags that no datapack defines (ids keep the forge: namespace the datapacks use).
+	autoDetectModdedMetals = true
+	#Metals (as in c:ingots/<name>) that are never turned into material families.
+	autoMetalExclusions = ["brick", "nether_brick"]
+	#Native recipe ids (crafting or smithing table, e.g. minecraft:iron_sword) that automatic detection never
+	#converts and that are never disabled. Another recipe for the same item may still be converted; this one stays.
+	recipeBlacklist = []
+	#Material family ids (e.g. forge:steel) that do not exist for Immersive Smithing: the metal cannot be
+	#melted and every smithing recipe in it is inactive. The only material-level switch.
+	materialFamilyBlacklist = []
+	#Mod ids (item namespaces) whose equipment is neither auto-detected nor disabled, whichever mod's recipe
+	#makes it. Explicit smithing recipes for its items (datapacks, built-in data) still apply.
+	modBlacklist = []
+	#Item ids and #tags (e.g. examplemod:steel_dagger, #examplemod:ceremonial_armor) that automatic detection
+	#makes no smithing recipe for: crafting recipes, smithing-table upgrades and upgrade chains. Their native recipes
+	#stay, explicit smithing recipes are unaffected, and the items can still be melted down. Tags are read at every reload.
+	autoDetectExclusions = []
+	#Exact smithing recipe ids to switch off: explicit ones (immersive_smithing:smithing/netherite_helmet,
+	#immersive_smithing:compat/..., a datapack's) or generated ones (immersive_smithing:auto/<namespace>/<item>). The
+	#native recipes they would have replaced stay, and automatic detection does not stand in for an explicit one.
+	smithingRecipeBlacklist = []
+	#Log every detection decision at INFO level instead of DEBUG.
+	debugLogging = false
+
+#Smith's Forge
+[forge]
+	#Ticks needed to melt a batch before the material family multiplier is applied.
+	# Default: 160
+	# Range: 20 ~ 12000
+	baseMeltTimeTicks = 160
+	#Maximum material units (nugget = 1, ingot = 9, block = 81) a forge holds.
+	# Default: 648
+	# Range: 9 ~ 100000
+	forgeCapacityUnits = 648
+	#How much faster than a furnace the forge burns solid fuel.
+	# Default: 4.0
+	# Range: 0.1 ~ 100.0
+	fuelConsumptionMultiplier = 4.0
+	#Accept every furnace fuel, not only items in #immersive_smithing:forge_fuels.
+	acceptAnyFurnaceFuel = false
+	#Melting ticks provided by one bucket of lava.
+	# Default: 4000
+	# Range: 20 ~ 1000000
+	lavaBucketHeatTicks = 4000
+	#How many buckets of lava the forge can hold.
+	# Default: 4
+	# Range: 1 ~ 64
+	maxLavaBuckets = 4
+
+#Casting molten metal back into ingots and nuggets at the forge (empty Smithing Tongs, the Cast panel). No hands-on work,
+#quality or experience: 9 units make an ingot, 1 unit a nugget. Ignores the recipe options and exclusions.
+[casting]
+	#Offer casting at the forge.
+	enabled = true
+	#Also cast nuggets, for metal that does not make a whole ingot (only families with nugget items).
+	allowNuggets = true
+	#When several ingots (or nuggets) of one metal exist, mods listed here come first, in this order;
+	#then the metal's own namespace, then item ids alphabetically. A material file's "casting" entry overrides this.
+	preferredNamespaces = ["minecraft"]
+
+#Smithing tool tiers: durability and how quickly a hammer recovers between blows. Stone tools complete every
+#process; better tools are more durable and slightly quicker, never better at quality.
+[tools]
+	#Deprecated in 1.3.0, no effect: the forge and anvil no longer have deadlines. Kept so existing files stay valid.
+	# Default: 30
+	# Range: 5 ~ 600
+	stoneForgeTimeSeconds = 30
+	#Deprecated in 1.3.0, no effect: the forge and anvil no longer have deadlines. Kept so existing files stay valid.
+	# Default: 35
+	# Range: 5 ~ 600
+	ironForgeTimeSeconds = 35
+	#Deprecated in 1.3.0, no effect: the forge and anvil no longer have deadlines. Kept so existing files stay valid.
+	# Default: 40
+	# Range: 5 ~ 600
+	diamondForgeTimeSeconds = 40
+	#Deprecated in 1.3.0, no effect: the forge and anvil no longer have deadlines. Kept so existing files stay valid.
+	# Default: 45
+	# Range: 5 ~ 600
+	netheriteForgeTimeSeconds = 45
+	#Deprecated in 1.3.0, no effect: the forge and anvil no longer have deadlines. Kept so existing files stay valid.
+	# Default: 30
+	# Range: 5 ~ 600
+	stoneAnvilTimeSeconds = 30
+	#Deprecated in 1.3.0, no effect: the forge and anvil no longer have deadlines. Kept so existing files stay valid.
+	# Default: 35
+	# Range: 5 ~ 600
+	ironAnvilTimeSeconds = 35
+	#Deprecated in 1.3.0, no effect: the forge and anvil no longer have deadlines. Kept so existing files stay valid.
+	# Default: 40
+	# Range: 5 ~ 600
+	diamondAnvilTimeSeconds = 40
+	#Deprecated in 1.3.0, no effect: the forge and anvil no longer have deadlines. Kept so existing files stay valid.
+	# Default: 45
+	# Range: 5 ~ 600
+	netheriteAnvilTimeSeconds = 45
+	#Ticks a stone hammer needs between accepted blows (a heavy blow takes half again as long).
+	# Default: 12
+	# Range: 4 ~ 40
+	stoneBlowRecoveryTicks = 12
+	# Default: 11
+	# Range: 4 ~ 40
+	ironBlowRecoveryTicks = 11
+	# Default: 10
+	# Range: 4 ~ 40
+	diamondBlowRecoveryTicks = 10
+	# Default: 9
+	# Range: 4 ~ 40
+	netheriteBlowRecoveryTicks = 9
+	# Default: 512
+	# Range: 1 ~ 100000
+	stoneToolDurability = 512
+	# Default: 1024
+	# Range: 1 ~ 100000
+	ironToolDurability = 1024
+	# Default: 2048
+	# Range: 1 ~ 100000
+	diamondToolDurability = 2048
+	# Default: 4096
+	# Range: 1 ~ 100000
+	netheriteToolDurability = 4096
+
+#Station reach and validation. (The section keeps its old name so existing files stay valid.)
+[minigames]
+	#Deprecated in 1.3.0, no effect: station work is simulated on server ticks, without client timestamps.
+	# Default: 1500
+	# Range: 0 ~ 10000
+	readyDelayMs = 1500
+	#Deprecated in 1.3.0, no effect: station work is simulated on server ticks, without client timestamps.
+	# Default: 120
+	# Range: 0 ~ 2000
+	timingToleranceMs = 120
+	#Deprecated in 1.3.0, no effect: station work is simulated on server ticks, without client timestamps.
+	# Default: 400
+	# Range: 0 ~ 5000
+	maxLatencyCompensationMs = 400
+	#Maximum distance in blocks between a player's eyes and the station they are working at.
+	# Default: 6.0
+	# Range: 2.0 ~ 32.0
+	maxStationDistance = 6.0
+	#Ceiling on the assistance other mods may grant a smith (ISmithingAssistSource). Since 1.3.0 it
+	#shortens the hammer's recovery between blows instead of extending a deadline. 1 refuses all assistance.
+	# Default: 1.5
+	# Range: 1.0 ~ 3.0
+	maxAssistTimeMultiplier = 1.5
+
+#Hands-on station work: heat, shaping, quality and who may work where.
+[work]
+	#Share of the forge score that comes from heat preparation; the rest is quench control.
+	# Default: 0.7
+	# Range: 0.0 ~ 1.0
+	heatPreparationWeight = 0.7
+	#How fast hot pieces cool in air (applied when a job is committed).
+	# Default: 1.0
+	# Range: 0.25 ~ 4.0
+	coolingMultiplier = 1.0
+	#How fast the forge heats a billet or a piece on the reheat rest (applied when a job is committed).
+	# Default: 1.0
+	# Range: 0.25 ~ 4.0
+	heatingMultiplier = 1.0
+	#A smith's hold on a station lapses after this long without an action. The work itself stays.
+	# Default: 30
+	# Range: 5 ~ 600
+	leaseIdleSeconds = 30
+	#A committed forge job belongs to its smith for this long after they last worked it (online or not);
+	#after that anyone may work, draw or cancel it (components cancelled by someone else drop at the forge).
+	# Default: 300
+	# Range: 0 ~ 86400
+	jobPrioritySeconds = 300
+	#Destructive overheating: metal held above 0.95 heat for three seconds burns and the piece will be Faulty.
+	#A warning is shown first. Off: overheating only builds scale, a bounded and recoverable quality loss.
+	overheatBurns = false
+
+#Quality multipliers. A score of 50 is the midpoint between minimum and maximum.
+[quality]
+	# Default: 0.75
+	# Range: 0.05 ~ 10.0
+	minimumDurabilityMultiplier = 0.75
+	# Default: 1.25
+	# Range: 0.05 ~ 10.0
+	maximumDurabilityMultiplier = 1.25
+	# Default: 0.5
+	# Range: 0.05 ~ 10.0
+	faultyDurabilityMultiplier = 0.5
+	# Default: 0.85
+	# Range: 0.05 ~ 10.0
+	minimumEfficacyMultiplier = 0.85
+	# Default: 1.15
+	# Range: 0.05 ~ 10.0
+	maximumEfficacyMultiplier = 1.15
+	# Default: 0.7
+	# Range: 0.05 ~ 10.0
+	faultyEfficacyMultiplier = 0.7
+	#Share of the efficacy deviation applied to the attack damage of mining tools.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	toolAttackEfficacyFactor = 0.5
+	#Scale armor toughness with efficacy when the item already has toughness.
+	scaleArmorToughness = true
+
+[recycling]
+	#Share of an item's metal recovered when it is melted down.
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	recyclingEfficiency = 1.0
+
+[trough]
+	# Default: 4
+	# Range: 1 ~ 64
+	troughQuenchesPerBucket = 4
+	# Default: 2
+	# Range: 1 ~ 16
+	troughCapacityBuckets = 2
+	#Scales every process profile's quench duration.
+	# Default: 1.0
+	# Range: 0.25 ~ 4.0
+	quenchTimeMultiplier = 1.0
+
+[grindstone]
+	enableSmithGrindstone = true
+	#Score gained per refinement.
+	# Default: 5
+	# Range: 1 ~ 100
+	scorePerRefinement = 5
+	#XP levels charged for a refinement of a score of 0.
+	# Default: 1
+	# Range: 0 ~ 100
+	baseLevelCost = 1
+	#Every this many score points add one XP level to the cost.
+	# Default: 20
+	# Range: 1 ~ 100
+	scorePerExtraLevel = 20
+	#How long an edge must be held to the wheel for one refinement, in ticks.
+	# Default: 40
+	# Range: 10 ~ 400
+	passTicks = 40
+
+[villagers]
+	enableVillagerTrades = true
+	allowFaultyVillagerItems = false
+
+#Automation. Hoppers and pipes can supply stations (metal, fuel, water) but never do the hands-on work.
+[automation]
+	enableAutomation = true
+	#Faces of the Smith's Forge that accept metal (up, down, north, south, east, west, relative to a north-facing forge).
+	forgeMetalFaces = ["up", "east", "west"]
+	#Faces of the Smith's Forge that accept fuel.
+	forgeFuelFaces = ["down", "south"]
+	#Allow pipes to fill the Smith's Trough with water.
+	troughFluidInput = true
+
+[guide]
+	#Give players the Smithing Guide when they first obtain smithing tools.
+	grantGuideBookAutomatically = true
+
+#Built-in support for other mods. Changes need /reload.
+[integrations]
+	#Smith every Spartan Weaponry metal weapon with the built-in recipes. When off, Spartan Weaponry is left to automatic detection like any other mod.
+	spartanWeaponry = true
+	#Smith Epic Fight's metal weapons with the built-in recipes (the uchigatana included) and disable the crafting
+	#and smithing-table recipes they replace; adds a crafting recipe for the bokken. When off, every Epic Fight recipe is
+	#left exactly as Epic Fight ships it (automatic detection skips the mod too); weapons already graded keep their quality.
+	epicFight = true
+	#Smith Epic Knights and its add-ons' metal weapons, armour and shields with the built-in recipes and disable the
+	#native recipes they replace. Gilding, darkening, visor swaps, decorations and unique relics keep their own acquisition.
+	#When off, Epic Knights and every add-on are left exactly as they ship; pieces already graded keep their quality.
+	epicKnights = true
+	#Epic Knights mods (mod ids, e.g. "slavicarmory") to leave exactly as they ship while the others are integrated.
+	epicKnightsDisabledAddons = []
+	#Apply quality once at supported Epic Knights firearm/projectile launch boundaries. Does not change ammunition, spread, reload or armor piercing.
+	epicKnightsRangedEfficacy = true
+	#Server-authorized Swappable Helms pairs (item_A-item_B, both directions). Its own HelmetPairs is CLIENT-only.
+	#Defaults match the pinned addon. Configure custom pairs here and in each client's quick_swap config.
+	#Only registered head armor is accepted. Equal durability preserves damage; other pairs round proportional wear up.
+	epicKnightsHelmetPairs = ["epicknights_open_helms:exquisite_maximilian_helmet_helmet-magistuarmoryaddon:exquisite_maximilian_helmet", "epicknights_open_helms:open_bellows_maximilian_helmet-magistuarmoryaddon:bellows_maximilian_helmet", "epicknights_open_helms:open_blued_maximilian_helmet-magistuarmoryaddon:darkblued_maximilian_helmet", "epicknights_open_helms:open_burgonet_maximilian_helmet-magistuarmoryaddon:maximilian_burgonet", "epicknights_open_helms:open_close_helm_helmet-magistuarmoryaddon:close_helmet", "epicknights_open_helms:open_dark_grand_bascinet_helmet-magistuarmoryaddon:dark_grand_bascinet", "epicknights_open_helms:open_dark_maximilian_helmet-magistuarmoryaddon:dark_maximilian_helmet", "epicknights_open_helms:open_devilish_grotesque_maximilian_helmet-magistuarmoryaddon:devilish_grotesque_maximilian_helmet", "epicknights_open_helms:open_fox_grotesque_maximilian_helmet-magistuarmoryaddon:fox_grotesque_maximilian_helmet", "epicknights_open_helms:open_fully_glided_grand_bascinet_helmet-magistuarmoryaddon:fully_gilded_grand_bascinet", "epicknights_open_helms:open_german_bascinet_helmet-magistuarmoryaddon:german_bascinet", "epicknights_open_helms:open_glided_close_helm_helmet-magistuarmoryaddon:gilded_close_helmet", "epicknights_open_helms:open_glided_fox_grotesque_maximilian_helmet-magistuarmoryaddon:gilded_fox_grotesque_maximilian_helmet", "epicknights_open_helms:open_glided_grand_bascinet_helmet-magistuarmoryaddon:gilded_grand_bascinet", "epicknights_open_helms:open_glided_maximilian_helmet-magistuarmoryaddon:gilded_maximilian_helmet", "epicknights_open_helms:open_klappvisor_helmet-magistuarmoryaddon:klappvisor_bascinet", "epicknights_open_helms:open_latebascinet_helmet-magistuarmoryaddon:late_bascinet", "epicknights_open_helms:open_silvered_dark_bellows_maximilian_helmet-magistuarmoryaddon:silvered_dark_bellows_maximilian_helmet", "epicknights_open_helms:open_silvered_maximilian_helmet-magistuarmoryaddon:silvered_dark_maximilian_helmet", "magistuarmory:armet-epicknights_open_helms:open_armet_helmet", "magistuarmory:bascinet-epicknights_open_helms:open_bascinet_helmet", "magistuarmory:ceremonialarmet-epicknights_open_helms:open_ceremonial_armet_helmet", "magistuarmory:grand_bascinet-epicknights_open_helms:open_grand_bascinet_helmet", "magistuarmory:maximilian_helmet-epicknights_open_helms:open_maximilian_helmet_helmet", "magistuarmory:sallet-magistuarmoryaddon:opened_sallet", "magistuarmoryaddon:bicoque-epicknights_open_helms:open_bicoque_helmet", "magistuarmoryaddon:british_armet-epicknights_open_helms:open_british_armet_helmet", "magistuarmoryaddon:dark_gilded_greenwich_armet-epicknights_open_helms:open_gilded_dark_greenwich_helmet", "magistuarmoryaddon:dark_gothic_helmet-epicknights_open_helms:open_glided_dark_sallet_helmet", "magistuarmoryaddon:dark_greenwich_armet-epicknights_open_helms:open_dark_greenwich_helmet", "magistuarmoryaddon:dark_knight_helmet-epicknights_open_helms:open_dark_armet_helmet", "magistuarmoryaddon:dark_late_sallet-epicknights_open_helms:open_late_dark_sallet_helmet", "magistuarmoryaddon:darkblued_greenwich_armet-epicknights_open_helms:open_blue_greenwich_helmet", "magistuarmoryaddon:darkblued_sallet-epicknights_open_helms:open_blued_sallet_helmet", "magistuarmoryaddon:engraved_close_helmet-epicknights_open_helms:open_engraved_close_helm_helmet", "magistuarmoryaddon:facial_grotesque_maximilian_helmet-epicknights_open_helms:facial_grotesque_maximillian_helmet", "magistuarmoryaddon:fully_gilded_armet-epicknights_open_helms:open_fully_glided_armet_helmet", "magistuarmoryaddon:fully_gilded_greenwich_armet-epicknights_open_helms:open_fully_glided_greenwich_helmet", "magistuarmoryaddon:fully_gilded_maximilian_helmet-epicknights_open_helms:open_fully_glided_maximilian_helmet", "magistuarmoryaddon:fully_gilded_milanese_armet-epicknights_open_helms:open_glided_milanese_helmet", "magistuarmoryaddon:fully_gilded_sallet-epicknights_open_helms:open_fully_glided_sallet_helmet", "magistuarmoryaddon:gilded_dark_close_helmet-epicknights_open_helms:open_glided_dark_helm_helmet", "magistuarmoryaddon:gilded_dark_sallet-epicknights_open_helms:open_dark_sallet_helmet", "magistuarmoryaddon:gilded_darkblued_greenwich_armet-epicknights_open_helms:open_glided_blue_greenwich_helmet", "magistuarmoryaddon:gilded_greenwich_armet-epicknights_open_helms:open_glided_greenwich_helmet", "magistuarmoryaddon:gilded_sallet-epicknights_open_helms:open_glided_sallet_helmet", "magistuarmoryaddon:gilded_sugarloaf_helmet-epicknights_open_helms:open_glided_sugarloaf_helmet", "magistuarmoryaddon:greenwich_armet-epicknights_open_helms:open_greenwich_helmet", "magistuarmoryaddon:late_sallet-epicknights_open_helms:open_late_sallet_helmet", "magistuarmoryaddon:milanese_armet-epicknights_open_helms:open_milanese_helmet", "magistuarmoryaddon:sallet_without_neck_protection-epicknights_open_helms:open_sallet_without_neck_helmet", "magistuarmoryaddon:savoyard_helmet-epicknights_open_helms:open_savoyard_helmet", "magistuarmoryaddon:sugarloaf_helmet-epicknights_open_helms:open_sugarloaf_helmet", "magistuarmoryaddon:two_eye_slits_sallet-epicknights_open_helms:open_two_eye_sallet_helmet"]
+	#TerraFirmaCraft and Epic Knights of TerraFirma have their own metalworking. While false, Immersive Smithing never
+	#converts, disables or grades their equipment. True treats them like any other mod (automatic detection).
+	terraFirmaCraft = false
+	#Smith Simply Swords' metal weapons: automatic detection and suppression of its crafting and smithing-table
+	#recipes, and quality on its runic and unique weapons. Runic upgrades, rerolls and unique weapons always keep their
+	#native acquisition. When off, every Simply Swords recipe is left as shipped; weapons already graded keep their quality.
+	simplySwords = true
+	#Also fire the vanilla ItemCraftedEvent when a piece is quenched, so mods that reward crafting see forged items. ItemSmithedEvent is always posted.
+	fireVanillaCraftEvent = true
+	#When a crafting recipe turns exactly one graded piece into other equipment (dyeing, an elemental upgrade, a sword
+	#made into a spear), the result keeps the quality and the maker's mark, already in the crafting preview.
+	#Smithing-table upgrades and rerolls carry the piece's data natively and are not affected by this option.
+	inheritQualityOnCraft = true
+
+#Quality on gear found in the world (chests, mob loot tables, treasure bags). Graded: items the forge can make, plus
+##immersive_smithing:quality_eligible (loot, runic and unique weapons of the supported weapon mods).
+[lootQuality]
+	#OFF: loot stays ungraded. STANDARD: scores stay inside the Standard band, so Fine and Masterwork are always someone's work. RANDOM: the villager distribution, Masterwork included.
+	#Allowed Values: OFF, STANDARD, RANDOM
+	mode = "STANDARD"
+	#Loot table ids (namespace:path) or whole namespaces that are never graded.
+	excludedLootTables = []
+
+#The Maker's Mark: every finished piece records its smith; the smith may title and inscribe it.
+[signing]
+	enableSigning = true
+	#Legacy preference: open the engraving screen as soon as a piece is finished (collected from the anvil, or
+	#lifted from the trough). Off by default since 1.3.0; existing files keep their saved value. Engrave any time by
+	#sneak-using the Smith's Anvil with the piece in hand.
+	openAfterQuench = false
+	#Let the smith change a title or inscription they already wrote.
+	allowResigning = true
+	# Default: 32
+	# Range: 1 ~ 64
+	maxTitleLength = 32
+	# Default: 3
+	# Range: 0 ~ 6
+	maxInscriptionLines = 3
+	# Default: 48
+	# Range: 8 ~ 128
+	maxInscriptionLineLength = 48

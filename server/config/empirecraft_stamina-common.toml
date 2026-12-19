@@ -1,7 +1,7 @@
 #Two-stage stamina model
 [core]
 	#Size of the short-term breath bar
-	# Default: 100.0
+	# Default: 800.0
 	# Range: 10.0 ~ 8000.0
 	max_stamina = 800.0
 	#Share of the bar the long-term fatigue can take away at 100
@@ -41,7 +41,7 @@
 
 #Recovery per second
 [recovery]
-	# Default: 2.16
+	# Default: 6.48
 	# Range: 0.0 ~ 100.0
 	regen_idle = 18.0
 	# Default: 3.24
@@ -68,6 +68,14 @@
 	# Default: 0.6
 	# Range: 0.05 ~ 1.0
 	hunger_regen = 0.6
+	#Recovery multiplier at full adrenaline from the pain system
+	# Default: 4.0
+	# Range: 1.0 ~ 10.0
+	adrenaline_regen = 4.0
+	#Share of the movement cost full adrenaline pays for
+	# Default: 0.6
+	# Range: 0.0 ~ 0.9
+	adrenaline_saving = 0.6
 
 #Long-term fatigue
 [fatigue]

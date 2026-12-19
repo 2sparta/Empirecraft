@@ -316,10 +316,7 @@
 			#[in Stress Units]
 			#Configure the individual stress impact of mechanical blocks. Note that this cost is doubled for every speed increase it receives.
 			[kinetics.stressValues.v2.impact]
-				steel_sliding_breech = 32.0
 				cannon_drill = 8.0
-				nethersteel_screw_breech = 40.0
-				steel_screw_breech = 16.0
 				bronze_sliding_breech = 12.0
 				cannon_loader = 4.0
 				cannon_builder = 8.0

@@ -8,14 +8,14 @@
 	suppressSmithingTableUpgrades = true
 	#Generate smithing recipes by analysing crafting recipes of weapons, tools, armor and metal shields.
 	autoDetectEquipment = true
-	#Create material families from c:ingots/<metal> tags that no datapack defines (ids keep the forge: namespace the datapacks use).
+	#Create material families from c:ingots/<metal> tags that no datapack defines.
 	autoDetectModdedMetals = true
-	#Metals (as in c:ingots/<name>) that are never turned into material families.
+	#c:ingots/<name> tags that are never turned into material families.
 	autoMetalExclusions = ["brick", "nether_brick"]
 	#Native recipe ids (crafting or smithing table, e.g. minecraft:iron_sword) that automatic detection never
 	#converts and that are never disabled. Another recipe for the same item may still be converted; this one stays.
 	recipeBlacklist = []
-	#Material family ids (e.g. forge:steel) that do not exist for Immersive Smithing: the metal cannot be
+	#Material family ids (e.g. c:steel) that do not exist for Immersive Smithing: the metal cannot be
 	#melted and every smithing recipe in it is inactive. The only material-level switch.
 	materialFamilyBlacklist = []
 	#Mod ids (item namespaces) whose equipment is neither auto-detected nor disabled, whichever mod's recipe
@@ -212,6 +212,8 @@
 	# Default: 1.0
 	# Range: 0.0 ~ 1.0
 	recyclingEfficiency = 1.0
+	#Scale recovered units by remaining durability ((maxDamage - damage) / maxDamage) when recycling damaged equipment.
+	scaleRecyclingByDurability = true
 
 [trough]
 	# Default: 4
@@ -295,6 +297,28 @@
 	#made into a spear), the result keeps the quality and the maker's mark, already in the crafting preview.
 	#Smithing-table upgrades and rerolls carry the piece's data natively and are not affected by this option.
 	inheritQualityOnCraft = true
+	#Coordinate heated metals, active forging/casting recipes, quality and repair with Overgeared and its add-ons.
+	overgeared = true
+	#Coordinate station progression, fuel heat minimums, preheated ingots and kiln/bloomery bridges with Mazu's Furnaces.
+	mazusFurnaces = true
+	#Enable built-in smithing compatibility for Simple Weapons for Better Combat.
+	simpleWeapons = true
+	#Enable built-in metal families, upgrades and quality integration for Advanced Netherite.
+	advancedNetherite = true
+	#Enable built-in metal families and equipment compatibility for The Twilight Forest.
+	twilightForest = true
+	#Enable built-in metal families and equipment compatibility for Ice and Fire.
+	iceAndFire = true
+	#Enable built-in metal families and equipment compatibility for L_Ender's Cataclysm.
+	cataclysm = true
+	#Enable spell data preservation and equipment compatibility for Iron's Spells 'n Spellbooks.
+	ironsSpellbooks = true
+	#Isolate modular Silent Gear items from smithing quality and recycling while supporting its metal ingots.
+	silentGear = true
+	#Isolate modular Tetra tools from smithing quality and recycling while supporting its metal ingots.
+	tetra = true
+	#Isolate Tinkers' Construct modular tools from smithing quality and recycling while supporting its metal ingots.
+	tinkersConstruct = true
 
 #Quality on gear found in the world (chests, mob loot tables, treasure bags). Graded: items the forge can make, plus
 ##immersive_smithing:quality_eligible (loot, runic and unique weapons of the supported weapon mods).

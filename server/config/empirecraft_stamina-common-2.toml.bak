@@ -115,6 +115,26 @@
 	# Default: 25.0
 	# Range: 0.0 ~ 500.0
 	heavy_load_threshold = 25.0
+	#Extra run cost per kilogram of leggings
+	# Default: 0.06
+	# Range: 0.0 ~ 2.0
+	legs_sprint_per_kg = 0.06
+	#Extra step, trot and jump cost per kilogram of boots
+	# Default: 0.05
+	# Range: 0.0 ~ 2.0
+	feet_step_per_kg = 0.05
+	#Extra cost of blows struck and taken per kilogram of cuirass
+	# Default: 0.02
+	# Range: 0.0 ~ 2.0
+	chest_strain_per_kg = 0.02
+	#Recovery lost per kilogram of helmet, visor up
+	# Default: 0.015
+	# Range: 0.0 ~ 1.0
+	head_open_per_kg = 0.015
+	#Extra recovery lost per kilogram of helmet, visor down
+	# Default: 0.03
+	# Range: 0.0 ~ 1.0
+	visor_weight_per_kg = 0.03
 
 #One-off and held actions
 [actions]
