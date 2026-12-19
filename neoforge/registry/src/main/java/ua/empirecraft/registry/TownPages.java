@@ -76,17 +76,58 @@ final class TownPages {
         menu.put(20, Menus.icon(null, Items.IRON_SWORD, "Рекрут",
                 "Ціна: " + gold("RecruitCost") + ", людський ресурс " + num(recruit.manpower()) + ", розвиток " + num(recruit.development()),
                 "Звичайний військовий, основа армії.",
-                afford(v, recruit) ? "Вистачає на найм." : "Зараз не вистачає людей або розвитку."), null);
+                afford(v, recruit) ? "Вистачає на найм." : "Зараз не вистачає людей або розвитку.",
+                "Клік — найняти: з'явиться в місці появи"), () -> hire(player, session, "recruit"));
         List<String> shield = new ArrayList<>(List.of(
                 "Ціна: " + gold("ShieldmanCost") + ", людський ресурс " + num(shieldman.manpower()) + ", розвиток " + num(shieldman.development()),
                 "Більше здоров'я й шкоди, але повільніший."));
         shield.add(v.bandit() ? "У розбійників щитоносців немає." : v.shieldmen() ? "Відкрито для вашої держави."
                 : "Закрито: збудуйте «Школу щитоносців» у місті.");
+        if (v.shieldmen()) shield.add("Клік — найняти: з'явиться в місці появи");
         menu.put(24, Menus.glint(Menus.icon(null, v.shieldmen() ? Items.SHIELD : Items.BARRIER, "Щитоносець", shield.toArray(String[]::new)),
-                v.shieldmen()), null);
+                v.shieldmen()), v.shieldmen() ? () -> hire(player, session, "recruit_shieldman") : null);
+        spawnPoints(player, session, menu, found.get());
         menu.put(40, Menus.icon("help", Items.OAK_SIGN, "Як найняти",
-                "Підійдіть до рекрута в місті чи фортеці", "і клацніть по ньому правою кнопкою.",
-                "Злитки бере сам найм, а людський ресурс", "і розвиток — з запасу держави."), null);
+                "Натисніть на рекрута чи щитоносця вище:", "новий найманець з'явиться у вибраному",
+                "місті чи фортеці (або в головному поселенні).", "Злитки беруться з інвентаря, людський ресурс",
+                "і розвиток — з запасу держави.", "Можна й по-старому: клік по рекруту в місті."), null);
+    }
+
+    /** Stage 6: where hired recruits appear. Only cities and fortresses (a band: its lair); none picked → the main one. */
+    private static void spawnPoints(ServerPlayer player, Session session, RegistryMenu menu, Countries.Country country) {
+        List<Application> options = RecruitHire.options(country);
+        Integer chosen = RecruitHire.chosen(player);
+        Application main = ua.empirecraft.registry.core.RecruitPoints.main(options);
+        boolean auto = chosen == null || options.stream().noneMatch(a -> a.id == chosen);
+        menu.put(28, Menus.glint(Menus.icon(null, Items.COMPASS, "Головне поселення" + (auto ? " (вибрано)" : ""),
+                main == null ? "Міст і фортець немає" : Capturing.typeName(main) + " «" + main.name + "»",
+                "Столиця: найстаріше місто держави.", RecruitHire.where(player, country), "Клік — з'являтися тут"), auto),
+                () -> spawnExec(player, session, null));
+        int slot = 29;
+        for (Application a : options) {
+            if (slot > 35) break;
+            boolean picked = !auto && a.id == chosen;
+            menu.put(slot++, Menus.glint(Menus.icon(null, "fortress".equals(a.settlementType) ? Items.STONE_BRICKS : Items.BELL,
+                    Capturing.typeName(a) + " «" + a.name + "»" + (picked ? " (вибрано)" : ""),
+                    a.x + " " + a.y + " " + a.z, "Клік — рекрути з'являтимуться тут"), picked),
+                    () -> spawnExec(player, session, String.valueOf(a.id)));
+        }
+        if (options.isEmpty())
+            menu.put(29, Menus.icon("help", Items.OAK_SIGN, "Немає міст і фортець", "Рекрутів можна викликати лише в містах",
+                    "і фортецях. Зареєструйте поселення: /emc buildings"), null);
+    }
+
+    private static void spawnExec(ServerPlayer player, Session session, String settlement) {
+        String error = RecruitHire.choose(player, settlement);
+        player.sendSystemMessage(error == null ? EmpireRegistry.header(RecruitHire.where(player, Countries.of(player.getUUID()).orElseThrow()))
+                : net.minecraft.network.chat.Component.literal(error).withStyle(net.minecraft.ChatFormatting.RED));
+        Menus.open(player, session, Page.RECRUITS);
+    }
+
+    private static void hire(ServerPlayer player, Session session, String unit) {
+        String error = RecruitHire.hire(player, unit);
+        if (error != null) player.sendSystemMessage(net.minecraft.network.chat.Component.literal(error).withStyle(net.minecraft.ChatFormatting.RED));
+        Menus.open(player, session, Page.RECRUITS);
     }
 
     static void villages(ServerPlayer player, Session session, RegistryMenu menu) {

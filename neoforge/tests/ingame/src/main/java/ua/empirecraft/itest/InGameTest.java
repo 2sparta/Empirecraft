@@ -280,6 +280,7 @@ public final class InGameTest {
         stage4(mayor, tramp, console, ids);
         stage5(mayor, chief, console, ids);
         captures(mayor, chief, console, ids);
+        recruitSpawn(mayor, chief, console, ids);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -635,6 +636,82 @@ public final class InGameTest {
         });
     }
 
+    /** Stage 6: the player picks the city or fortress where hired recruits appear; otherwise the capital. */
+    private static void recruitSpawn(Probe mayor, Probe chief, Console console, int[] ids) {
+        int[] counted = new int[1];
+        STEPS.add(() -> {
+            var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
+            fresh(mayor, "emc recruit spawn");
+            check(mayor.heardText("Рекрути з'являються") && mayor.heardText("Київ") && mayor.heardText("головне поселення"), "nothing picked: the capital: " + mayor.last());
+            fresh(mayor, "emc recruit spawn " + ids[5]);
+            check(mayor.heardText("лише в містах і фортецях") && !ledger.recruitSpawn.containsKey(mayor.getUUID()), "a village cannot be picked: " + mayor.last());
+            fresh(mayor, "emc recruit spawn " + ids[1]);
+            check(mayor.heardText("лише в містах і фортецях"), "someone else's lair cannot be picked");
+            fresh(mayor, "emc recruit spawn Острог");
+            check(mayor.heardText("Острог") && mayor.heardText("ваш вибір"), "a fortress picked by name: " + mayor.last());
+            fresh(chief, "emc recruit spawn");
+            check(chief.heardText("Барліг"), "a band's recruits appear in its lair: " + chief.last());
+            // the hire itself: spawn in Ostrog, the gold goes only if Villager Recruits accepted the hire
+            runConsole(console, "emc stats add 5 5 Тестова_Русь");
+            // the currency in force: townyrecruits sets it at server start, whatever recruits-server.toml says
+            var gold = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(currency()));
+            mayor.getInventory().clearContent();
+            fresh(mayor, "emc recruit hire recruit");
+            check(mayor.heardText("Не вистачає"), "no gold, no hire: " + mayor.last());
+            mayor.getInventory().add(new ItemStack(gold, 7));
+            var app = ledger.get(ledger.recruitSpawn.get(mayor.getUUID()));
+            var area = new net.minecraft.world.phys.AABB(app.x - 3, -64, app.z - 3, app.x + 4, 320, app.z + 4);
+            int before = server.overworld().getEntities((net.minecraft.world.entity.Entity) null, area, e -> net.minecraft.world.entity.EntityType.getKey(e.getType()).getNamespace().equals("recruits")).size();
+            fresh(mayor, "emc recruit hire recruit");
+            int left = mayor.getInventory().countItem(gold);
+            check(mayor.heardText("Найнято") && mayor.heardText("Острог"), "hired from the menu command: " + mayor.last());
+            check(left == 2, "5 gold is paid: " + left);
+            counted[0] = before;
+            wait = 5;
+        });
+        STEPS.add(() -> {
+            var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
+            var app = ledger.get(ledger.recruitSpawn.get(mayor.getUUID()));
+            var area = new net.minecraft.world.phys.AABB(app.x - 3, -64, app.z - 3, app.x + 4, 320, app.z + 4);
+            net.minecraft.world.entity.Entity hired;
+            try {
+                Field f = Class.forName("ua.empirecraft.registry.RecruitHire").getDeclaredField("lastHired");
+                f.setAccessible(true);
+                hired = (net.minecraft.world.entity.Entity) f.get(null);
+            } catch (ReflectiveOperationException ex) {
+                throw new IllegalStateException(ex);
+            }
+            check(hired != null && !hired.isRemoved() && area.contains(hired.position()),
+                    "the hired recruit stands in Ostrog: " + hired + (hired == null ? "" : " removed=" + hired.getRemovalReason()));
+            Object owner;
+            try {
+                owner = hired.getClass().getMethod("getOwnerUUID").invoke(hired);
+            } catch (ReflectiveOperationException ex) {
+                throw new IllegalStateException(ex);
+            }
+            check(String.valueOf(owner).contains(mayor.getUUID().toString()), "the recruit belongs to the player who hired it: " + owner);
+            fresh(mayor, "emc recruit spawn auto");
+            check(!ledger.recruitSpawn.containsKey(mayor.getUUID()) && mayor.heardText("головне поселення"), "back to the capital");
+            ledger.recruitSpawn.put(mayor.getUUID(), 99999);
+            fresh(mayor, "emc recruit spawn");
+            check(mayor.heardText("недоступне") && mayor.heardText("Київ"), "a lost pick falls back to the capital: " + mayor.last());
+        });
+    }
+
+    private static String currency() {
+        try {
+            Object value = Class.forName("com.talhanation.recruits.config.RecruitsServerConfig").getField("RecruitCurrency").get(null);
+            return String.valueOf(value.getClass().getMethod("get").invoke(value));
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    private static void fresh(Probe player, String command) {
+        player.heard.clear();
+        run(player, command);
+    }
+
     private static UUID holder(int id) {
         return ((ua.empirecraft.registry.core.Ledger) ledger()).get(id).holder();
     }
@@ -720,7 +797,7 @@ public final class InGameTest {
             check(console.heardText("Частокіл"), "rejection reasons survive a restart");
             UUID kyiv = Countries.all().stream().filter(c -> c.name().equals("Тестова_Русь")).findFirst().orElseThrow().id();
             Stats.View v = Stats.view(kyiv);
-            check(v.armyLimit() == 20 && v.manpower() >= 1, "town stats survive a restart: " + v);
+            check(v.armyLimit() >= 20 && v.manpower() >= 1, "town stats survive a restart (the captured fortress adds army): " + v);
             var village = ((ua.empirecraft.registry.core.Ledger) ledger()).villages.values().stream().filter(st -> "wood".equals(st.resource)).findFirst();
             check(village.isPresent() && village.get().chests.size() == 1 && !village.get().chests.get(0).confirmed && !village.get().log.isEmpty(),
                     "village resource, chest (paused after the capture) and log survive a restart");
