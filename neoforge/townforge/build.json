@@ -1,0 +1,4 @@
+{
+  "name": "empirecraft-towns-1.4.0.jar",
+  "compile_mods": ["TerraFirmaCraft-NeoForge-1.21.1-*.jar"]
+}
