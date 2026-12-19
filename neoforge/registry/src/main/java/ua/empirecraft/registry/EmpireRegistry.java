@@ -72,6 +72,7 @@ public final class EmpireRegistry {
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onPermissions);
         NeoForge.EVENT_BUS.addListener(StatsSync::onTick);
         NeoForge.EVENT_BUS.addListener(Villages::onTick);
+        NeoForge.EVENT_BUS.addListener(Raiding::onTick);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> Menus.forget(e.getEntity().getUUID()));
     }
 
@@ -159,6 +160,7 @@ public final class EmpireRegistry {
             if (catalog == null) catalog = Catalog.parse(defaultCatalog());
         }
         Villages.reload(dir, problems);
+        Raiding.reload(dir, problems);
         loadError = problems.toString();
         return loadError;
     }
