@@ -25,6 +25,7 @@ public final class RegistryRulesTest {
         catalogUpgrade();
         growth(catalog);
         villageEconomy(catalog);
+        raids();
         System.out.println("REGISTRY_TESTS_PASS checks=" + checks);
     }
 
@@ -374,6 +375,73 @@ public final class RegistryRulesTest {
         check("fish".equals(l2.villages.get(7).resource) && l2.villages.get(7).chests.get(0).y == 2, "village state is saved");
         Ledger v1 = Ledger.read("{\"schema\":1,\"nextId\":3,\"applications\":[]}");
         check(v1.schema == Ledger.SCHEMA && v1.villages.isEmpty() && v1.nextId == 3, "schema 1 save migrates to 2");
+    }
+
+    static void raids() {
+        Raids.Config c = new Raids.Config();
+        UUID band = UUID.randomUUID(), owner = UUID.randomUUID();
+        long t0 = 1_000_000_000L;
+        Raids.Raid r = Raids.start(c, 5, "Вишгород", band, "Розбійники_Вовки", owner, "Русь", "адмін", t0);
+        check(r.phase == Raids.Phase.WARNING && r.activeAt == t0 + 10 * 60_000L, "raid starts with a 10-minute warning");
+        check(Raids.step(c, r, t0 + 5 * 60_000L, 3) == Raids.Event.NONE && r.heldMs == 0, "standing in the village during the warning does not count");
+        check(Raids.step(c, r, t0 + 10 * 60_000L, 0) == Raids.Event.ACTIVE, "after the warning the raid is active");
+        long t = r.activeAt;
+        Raids.Event last = Raids.Event.NONE;
+        int progress = 0;
+        for (int i = 1; i <= 14 * 60; i++) {
+            last = Raids.step(c, r, t + i * 1000L, 1);
+            if (last == Raids.Event.PROGRESS) progress++;
+        }
+        check(last != Raids.Event.WON && r.phase == Raids.Phase.ACTIVE && progress == 14, "14 minutes held: not yet, progress told each minute");
+        t += 14 * 60_000L;
+        check(Raids.step(c, r, t + 30_000L, 0) == Raids.Event.NONE && r.emptyMs == 30_000L, "30 s without raiders is within the grace");
+        check(r.heldMs == 14 * 60_000L, "an empty village does not add to the hold");
+        t += 30_000L;
+        for (int i = 1; i <= 60; i++) last = Raids.step(c, r, t + i * 1000L, 2);
+        check(last == Raids.Event.WON && r.phase == Raids.Phase.WON, "15 minutes held in total: the raid succeeds");
+        check(Raids.step(c, r, t + 120_000L, 1) == Raids.Event.NONE, "a finished raid does not step");
+
+        Raids.Raid f = Raids.start(c, 5, "Вишгород", band, "Б", owner, "Р", "адмін", t0);
+        Raids.step(c, f, f.activeAt, 0);
+        Raids.step(c, f, f.activeAt + 30_000L, 0);
+        check(Raids.step(c, f, f.activeAt + 61_000L, 0) == Raids.Event.FAILED && f.phase == Raids.Phase.FAILED, "no raider for over 60 s: the raid fails");
+        Raids.Raid lag = Raids.start(c, 5, "В", band, "Б", owner, "Р", "адмін", t0);
+        Raids.step(c, lag, lag.activeAt, 1);
+        Raids.step(c, lag, lag.activeAt + 3_600_000L, 1);
+        check(lag.heldMs == 60_000L && lag.phase == Raids.Phase.ACTIVE, "a restart or lag gap counts at most one minute");
+
+        check(Raids.refuse(c, Raids.Season.OPEN, true, true, 1, false, false) == null, "a band, an accepted village, a defender online: allowed");
+        check(Raids.refuse(c, Raids.Season.OPEN, true, true, 0, false, false).contains("ніхто не онлайн"), "nobody of the village country online: refused");
+        check(Raids.refuse(c, Raids.Season.OPEN, false, true, 1, false, false).contains("лише розбійники"), "only bandits raid");
+        check(Raids.refuse(c, Raids.Season.PEACE, true, true, 1, false, false).contains("мир"), "peace after a wipe");
+        check(Raids.refuse(c, Raids.Season.RAIDS_ONLY, true, true, 1, false, false) == null, "raids are allowed before captures are");
+        check(Raids.refuse(c, Raids.Season.OPEN, true, true, 1, true, false).contains("вже йде"), "one raid per village at a time");
+        c.wipeDate = "2026-12-01";
+        check(Raids.afterWipe(c, java.time.LocalDate.of(2026, 12, 3)) == Raids.Season.PEACE, "days 0-2 after the wipe: peace");
+        check(Raids.afterWipe(c, java.time.LocalDate.of(2026, 12, 4)) == Raids.Season.RAIDS_ONLY, "day 3: raids only");
+        check(Raids.afterWipe(c, java.time.LocalDate.of(2026, 12, 8)) == Raids.Season.OPEN, "day 7: captures too");
+        c.wipeDate = "не дата";
+        check(Raids.afterWipe(c, java.time.LocalDate.of(2026, 12, 3)) == Raids.Season.OPEN, "a broken date does not block anything");
+        check(Raids.Config.parse("{\"holdMinutes\":0,\"radius\":1}").holdMinutes == 1, "bad raid config values are clamped");
+
+        // loot and the cycles without production
+        VillageEconomy.Config vc = new VillageEconomy.Config();
+        VillageEconomy.State st = new VillageEconomy.State();
+        st.resource = "wood";
+        var loot = VillageEconomy.loot(vc, st, "SUMMER", 1, k -> 0, VillageEconomy.Holding.OWN, 3);
+        check(loot.get("tfc:wood/log/oak") == 36 && st.carry.isEmpty() && st.buffer.isEmpty(), "loot = 3 cycles of the village, store untouched");
+        st.skipCycles = 4;
+        VillageEconomy.cycle(vc, st, 0, "SUMMER", 1, k -> 0, VillageEconomy.Holding.OWN);
+        VillageEconomy.Output o = VillageEconomy.cycle(vc, st, 6, "SUMMER", 1, k -> 0, VillageEconomy.Holding.OWN);
+        check(o.items().isEmpty() && st.skipCycles == 2, "after a raid: 2 due cycles give nothing, 2 more to go");
+        VillageEconomy.cycle(vc, st, 12, "SUMMER", 1, k -> 0, VillageEconomy.Holding.OWN);
+        o = VillageEconomy.cycle(vc, st, 15, "SUMMER", 1, k -> 0, VillageEconomy.Holding.OWN);
+        check(st.skipCycles == 0 && o.items().get("tfc:wood/log/oak") == 12, "then production comes back");
+        Ledger l = new Ledger();
+        l.raids.add(r);
+        l.raids.add(Raids.start(c, 9, "X", band, "Б", owner, "Р", "a", t0));
+        Ledger back = Ledger.read(l.write());
+        check(back.raids.size() == 2 && back.liveRaid(9) != null && back.liveRaid(5) == null && back.raids.get(0).phase == Raids.Phase.WON, "raids are saved");
     }
 
     static Application accept(Application a) {
