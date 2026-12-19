@@ -655,6 +655,7 @@ public final class InGameTest {
             runConsole(console, "emc stats add 5 5 Тестова_Русь");
             // the currency in force: townyrecruits sets it at server start, whatever recruits-server.toml says
             var gold = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(currency()));
+            check(currency().equals("tfc:metal/ingot/gold"), "recruits are paid in TFC gold ingots: " + currency());
             mayor.getInventory().clearContent();
             fresh(mayor, "emc recruit hire recruit");
             check(mayor.heardText("Не вистачає"), "no gold, no hire: " + mayor.last());

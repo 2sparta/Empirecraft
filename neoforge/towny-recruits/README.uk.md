@@ -27,8 +27,9 @@
 
 - **Ліміт армії** нації — сума лімітів армії її міст із `empirecraft-towns` (база 15, плюс будівлі).
   Ручний `/townyrecruits limit` (override) як і раніше має перевагу.
-- **Ціна найму**: золото й кількість — у `config/recruits-server.toml` (`RecruitCurrency =
-  "tfc:metal/ingot/gold"`, рекрут 5, щитоносець 10). Людський ресурс і розвиток беруться з
+- **Ціна найму**: кількість — у `config/recruits-server.toml` (рекрут 5, щитоносець 10). Валюту мод ставить сам
+  при старті сервера: золотий злиток TerraFirmaCraft `tfc:metal/ingot/gold` (до .9 тут примусово стояв ванільний
+  `minecraft:gold_ingot`, якого в TFC не дістати). Без TFC — ванільний злиток. Людський ресурс і розвиток беруться з
   `config/empirecraft-town-stats.json` (рекрут 1 + 1, щитоносець 1 + 2). Спершу списуються показники,
   а якщо найм не відбувся (немає золота, ліміт), вони повертаються.
 - Відмови пишуться гравцю в чат з префіксом `[Рекрути]`: не житель держави, бракує людей чи розвитку
@@ -57,7 +58,7 @@ python3 neoforge/sdk.py --local
 python3 neoforge/build.py towny-recruits
 ```
 
-Результат — `neoforge/dist/townyrecruits-1.5.2-empirecraft.8.jar`. Клієнтські класи,
+Результат — `neoforge/dist/townyrecruits-1.5.2-empirecraft.9.jar`. Клієнтські класи,
 `GunGoal` і міксини `PikePoseMixin`/`ProjectileMixin` беруться готовими з
 `prebuilt/townyrecruits-1.5.1-empirecraft.5.jar` (локально немає клієнтських класів Minecraft,
 а `musketmod` з паку прибрано). У GitHub Actions це робить workflow `neoforge-towns.yml`,
@@ -65,6 +66,7 @@ jar з `.sha256` — в артефакті `empirecraft-towns-stack`.
 
 ## Встановлення й відкат
 
-- Встановити: `townyrecruits-1.5.2-empirecraft.8.jar` у `server/mods` (потрібен `townyforge` ≥ 1.4.0).
-- Відкат: повернути попередній jar з історії git (.7 разом з `empirecraft-towns` 1.3.0). Увага: у .7 є падіння через мушкети, див. вище. Не ставити `…empirecraft.6` — він зібраний
+- Встановити: `townyrecruits-1.5.2-empirecraft.9.jar` у `server/mods` (потрібен `townyforge` ≥ 1.4.0).
+- Відкат на .8: повернути jar .8 з історії git — найм знову проситиме ванільний золотий злиток.
+- Відкат на .7: повернути попередній jar з історії git (.7 разом з `empirecraft-towns` 1.3.0). Увага: у .7 є падіння через мушкети, див. вище. Не ставити `…empirecraft.6` — він зібраний
   з Forge 1.20.1 джерел і на NeoForge не працює.
