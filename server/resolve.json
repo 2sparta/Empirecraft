@@ -2395,17 +2395,17 @@
     "note": "прислан вручную"
   },
   {
-    "jar": "townyrecruits-1.5.2-empirecraft.8.jar",
+    "jar": "townyrecruits-1.5.2-empirecraft.9.jar",
     "key": "townyrecruits",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "0d72267ecf1c0569318c5b80a6dd89568e8a5590b97c91ca1aaeb495c98189c5",
+    "sha256": "08e8aaf81f075118a5e8677ca9f784d7494007688b514132d79b8c781e10edbf",
     "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено"
   },
   {
-    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.2.jar",
+    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.2.jar; .9: валюта найму — золотий злиток TFC (tfc:metal/ingot/gold) замість ванільного",
     "key": "trmt",
     "modrinth": "trmt",
     "curseforge": "trmt",
