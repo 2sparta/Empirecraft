@@ -34,6 +34,9 @@ import java.util.Optional;
 final class RecruitHire {
     private RecruitHire() {}
 
+    /** The last recruit hired from the menu (for the in-game test and /emc debug). */
+    static Entity lastHired;
+
     /** A spot where a recruit appears: the settlement, or the country's town spawn when it has no settlement. */
     record Point(String name, String dimension, double x, double y, double z, boolean fallback) {}
 
@@ -83,12 +86,15 @@ final class RecruitHire {
         Optional<EntityType<?>> type = EntityType.byString("recruits:" + unit);
         if (type.isEmpty()) return "Немає такого рекрута: " + unit;
         Price price = price(unit);
-        if (price.item != null && count(player, price.item) < price.amount)
-            return "Не вистачає: потрібно " + price.amount + " " + price.label + " в інвентарі.";
+        int have = price.item == null ? 0 : count(player, price.item);
+        if (price.item != null && have < price.amount)
+            return "Не вистачає: потрібно " + price.amount + " " + price.label + " в інвентарі, у вас " + have + ".";
 
         BlockPos column = BlockPos.containing(p.x(), p.y(), p.z());
         level.getChunk(column.getX() >> 4, column.getZ() >> 4); // load it: the recruit has to stand on real ground
         BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
+        // keep the settlement loaded for a moment (a portal ticket, 15 s), so the recruit enters the live world
+        level.getChunkSource().addRegionTicket(net.minecraft.server.level.TicketType.PORTAL, new net.minecraft.world.level.ChunkPos(ground), 3, ground);
         Entity entity = type.get().create(level);
         if (entity == null) return "Не вдалося створити рекрута.";
         entity.moveTo(ground.getX() + 0.5, ground.getY(), ground.getZ() + 0.5, player.getRandom().nextFloat() * 360f, 0f);
@@ -107,6 +113,7 @@ final class RecruitHire {
             return "Найм не відбувся (причину написано вище).";
         }
         if (price.item != null) take(player, price.item, price.amount);
+        lastHired = entity;
         player.sendSystemMessage(EmpireRegistry.header("Найнято! Рекрут чекає: " + p.name() + " (" + ground.getX() + " " + ground.getY() + " " + ground.getZ() + ")."));
         return null;
     }
@@ -128,7 +135,7 @@ final class RecruitHire {
             int amount = ((Number) ((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField(key).get(null)).get()).intValue();
             String currency = String.valueOf(((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField("RecruitCurrency").get(null)).get());
             Optional<Item> item = Villages.item(currency);
-            return new Price(item.orElse(null), amount, currency.contains("gold") ? "золотих злитків" : currency);
+            return new Price(item.orElse(null), amount, (currency.contains("gold") ? "золотих злитків " : "шт. ") + "(" + currency + ")");
         } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) {
             return new Price(null, 0, "");
         }
@@ -136,14 +143,19 @@ final class RecruitHire {
 
     static int count(ServerPlayer player, Item item) {
         int n = 0;
-        for (ItemStack stack : player.getInventory().items) if (stack.is(item)) n += stack.getCount();
+        for (ItemStack stack : player.getInventory().items) if (same(stack, item)) n += stack.getCount();
         return n;
+    }
+
+    private static boolean same(ItemStack stack, Item item) {
+        return !stack.isEmpty() && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())
+                .equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item));
     }
 
     static void take(ServerPlayer player, Item item, int amount) {
         for (ItemStack stack : player.getInventory().items) {
             if (amount <= 0) break;
-            if (!stack.is(item)) continue;
+            if (!same(stack, item)) continue;
             int n = Math.min(amount, stack.getCount());
             stack.shrink(n);
             amount -= n;
