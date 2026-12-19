@@ -34,6 +34,8 @@ public final class Ledger {
     public final List<Raids.Raid> raids = new ArrayList<>();
     /** Captures and lair attacks (stage 5). Optional field: no schema change. */
     public final List<Captures.Capture> captures = new ArrayList<>();
+    /** Stage 6: where each player's hired recruits appear (settlement id). Optional field: no schema change. */
+    public final Map<UUID, Integer> recruitSpawn = new LinkedHashMap<>();
 
     public Captures.Capture liveCapture(int target) {
         for (Captures.Capture c : captures) if (c.target == target && c.phase.live()) return c;

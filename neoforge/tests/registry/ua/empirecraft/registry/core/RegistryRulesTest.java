@@ -27,6 +27,7 @@ public final class RegistryRulesTest {
         villageEconomy(catalog);
         raids();
         captures();
+        recruitPoints();
         System.out.println("REGISTRY_TESTS_PASS checks=" + checks);
     }
 
@@ -480,6 +481,47 @@ public final class RegistryRulesTest {
         l.captures.add(cap);
         Ledger back = Ledger.read(l.write());
         check(back.liveCapture(4) != null && back.captures.get(0).moved.equals(List.of(4)), "captures are saved");
+    }
+
+    static void recruitPoints() {
+        UUID me = UUID.randomUUID(), other = UUID.randomUUID();
+        Ledger l = new Ledger();
+        Application fort = point(l, 1, "fortress", me, true);
+        Application city = point(l, 2, "city", me, true);
+        Application city2 = point(l, 3, "city", me, true);
+        point(l, 4, "village", me, true);
+        point(l, 5, "city", other, true);
+        point(l, 6, "city", me, false);
+        Application lair = point(l, 7, "lair", me, true);
+        List<Application> opts = RecruitPoints.options(l, me, false);
+        check(opts.equals(List.of(fort, city, city2)), "only own accepted cities and fortresses");
+        check(RecruitPoints.main(opts) == city, "the capital is the oldest city");
+        check(RecruitPoints.pick(opts, null) == city, "nothing chosen: the capital");
+        check(RecruitPoints.pick(opts, 1) == fort, "a chosen fortress");
+        check(RecruitPoints.pick(opts, 4) == city, "a village cannot be chosen");
+        check(RecruitPoints.pick(opts, 5) == city, "someone else's city falls back to the capital");
+        check(RecruitPoints.pick(opts, 99) == city, "a removed settlement falls back to the capital");
+        check(RecruitPoints.options(l, me, true).contains(lair) && !opts.contains(lair), "a lair only for bandits");
+        check(RecruitPoints.main(List.of(fort)) == fort, "no city: a fortress");
+        check(RecruitPoints.main(List.of(fort, lair)) == lair, "a band: its lair first");
+        check(RecruitPoints.main(List.of()) == null, "no settlement at all");
+        fort.owner = other;
+        check(!RecruitPoints.options(l, me, false).contains(fort) && RecruitPoints.options(l, other, false).contains(fort), "a captured fortress moves to its new owner");
+        l.recruitSpawn.put(me, 3);
+        check(Ledger.read(l.write()).recruitSpawn.get(me) == 3, "the choice is saved");
+        check(Ledger.read("{\"schema\":2}").recruitSpawn.isEmpty(), "older saves read with no choice");
+    }
+
+    static Application point(Ledger l, int id, String type, UUID country, boolean accepted) {
+        Application a = new Application();
+        a.id = id;
+        a.kind = Application.Kind.SETTLEMENT;
+        a.settlementType = type;
+        a.name = type + id;
+        a.country = country;
+        a.status = accepted ? Application.Status.ACCEPTED : Application.Status.NEW;
+        l.applications.add(a);
+        return a;
     }
 
     static Application accept(Application a) {
