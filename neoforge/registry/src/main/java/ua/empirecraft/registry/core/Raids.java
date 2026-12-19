@@ -22,7 +22,9 @@ public final class Raids {
                 + "lootCycles — за скільки циклів видобутку банда забирає товар; skipCycles — скільки наступних циклів село нічого не дає своїй країні; "
                 + "needDefenderOnline — мінімум один житель країни села онлайн (будь-де на сервері); "
                 + "wipeDate — дата вайпу РРРР-ММ-ДД (порожньо — без обмежень); peaceDays — дні миру після вайпу; captureFromDay — з якого дня "
-                + "дозволені захоплення (до того лише рейди). Ліміт учасників банди — у config/empirecraft-town-stats.json (banditMembers).";
+                + "дозволені захоплення (до того лише рейди). Ліміт учасників банди — у config/empirecraft-town-stats.json (banditMembers). "
+                + "Захоплення: captureVillageWarnMinutes і captureFortressWarnMinutes — попередження перед штурмом села й фортеці, "
+                + "lairAttackWarnMinutes — перед нападом на лігво; clanBands — скільки банд у нації (клані) потрібно для штурму фортеці.";
         public int warnMinutes = 10;
         public int holdMinutes = 15;
         public int graceSeconds = 60;
@@ -33,6 +35,10 @@ public final class Raids {
         public String wipeDate = "";
         public int peaceDays = 3;
         public int captureFromDay = 7;
+        public int captureVillageWarnMinutes = 30;
+        public int captureFortressWarnMinutes = 60;
+        public int lairAttackWarnMinutes = 7;
+        public int clanBands = 3;
 
         public static Config parse(String text) {
             Config c = VillageEconomy.GSON.fromJson(text, Config.class);

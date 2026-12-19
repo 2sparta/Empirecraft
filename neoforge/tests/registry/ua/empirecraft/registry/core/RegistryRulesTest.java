@@ -26,6 +26,7 @@ public final class RegistryRulesTest {
         growth(catalog);
         villageEconomy(catalog);
         raids();
+        captures();
         System.out.println("REGISTRY_TESTS_PASS checks=" + checks);
     }
 
@@ -442,6 +443,43 @@ public final class RegistryRulesTest {
         l.raids.add(Raids.start(c, 9, "X", band, "Б", owner, "Р", "a", t0));
         Ledger back = Ledger.read(l.write());
         check(back.raids.size() == 2 && back.liveRaid(9) != null && back.liveRaid(5) == null && back.raids.get(0).phase == Raids.Phase.WON, "raids are saved");
+    }
+
+    static void captures() {
+        Raids.Config c = new Raids.Config();
+        Raids.Season open = Raids.Season.OPEN;
+        check(Captures.refuse(c, open, "city", true, false, true, 3, false, 1, false).contains("міста"), "cities are never captured");
+        check(Captures.refuse(c, open, "village", true, false, true, 1, false, 1, false) == null, "a band takes a village");
+        check(Captures.refuse(c, open, "fortress", true, false, true, 2, false, 1, false).contains("клан"), "a fortress needs a clan of 3 bands");
+        check(Captures.refuse(c, open, "fortress", true, false, true, 3, false, 1, false) == null, "a clan of 3 bands storms a fortress");
+        check(Captures.refuse(c, open, "village", true, false, false, 0, false, 1, false).contains("війна"), "country vs country goes through war, not here");
+        check(Captures.refuse(c, open, "village", true, false, false, 0, true, 1, false) == null, "a country takes a village back from bandits");
+        check(Captures.refuse(c, open, "fortress", true, false, false, 0, true, 1, false) == null, "a country takes a fortress from bandits");
+        check(Captures.refuse(c, open, "lair", true, false, false, 0, true, 1, false) == null, "a country attacks a lair");
+        check(Captures.refuse(c, open, "lair", true, false, true, 1, true, 1, false).contains("лігво"), "bands do not attack lairs");
+        check(Captures.refuse(c, open, "lair", true, false, false, 0, true, 0, false).contains("жодного розбійника"), "a lair attack needs one bandit online");
+        check(Captures.refuse(c, open, "village", true, false, true, 1, false, 0, false).contains("ніхто не онлайн"), "the owner country must have someone online");
+        check(Captures.refuse(c, Raids.Season.RAIDS_ONLY, "village", true, false, true, 1, false, 1, false).contains("7-го"), "until day 7 only raids");
+        check(Captures.refuse(c, Raids.Season.RAIDS_ONLY, "lair", true, false, false, 0, true, 1, false) == null, "a lair attack is not a capture");
+        check(Captures.refuse(c, Raids.Season.PEACE, "lair", true, false, false, 0, true, 1, false).contains("мир"), "peace after a wipe stops lair attacks too");
+        check(Captures.refuse(c, open, "village", true, true, true, 1, false, 1, false).contains("вже ваше"), "your own settlement");
+        check(Captures.refuse(c, open, "village", true, false, true, 1, false, 1, true).contains("вже йде"), "one assault at a time");
+        check(Captures.refuse(c, open, "village", false, false, true, 1, false, 1, false).contains("не прийняте"), "only accepted settlements");
+        check(Captures.warnMinutes(c, "village") == 30 && Captures.warnMinutes(c, "fortress") == 60 && Captures.warnMinutes(c, "lair") == 7, "warnings 30 / 60 / 7 min");
+        check(Captures.takes("village") && Captures.takes("fortress") && !Captures.takes("lair") && !Captures.takes("city"), "only villages and fortresses change hands");
+        Application v = new Application();
+        v.id = 4;
+        v.name = "Вишгород";
+        v.settlementType = "village";
+        Captures.Capture cap = Captures.start(c, v, UUID.randomUUID(), "Б", UUID.randomUUID(), "Р", "адмін", 1000);
+        check(!Captures.step(cap, 1000 + 29 * 60_000L) && cap.phase == Captures.Phase.WARNING, "the warning runs 30 min");
+        check(Captures.step(cap, 1000 + 30 * 60_000L) && cap.phase == Captures.Phase.ASSAULT, "then the assault may start");
+        check(!Captures.step(cap, 1000 + 31 * 60_000L), "the assault starts once");
+        Ledger l = new Ledger();
+        cap.moved.add(4);
+        l.captures.add(cap);
+        Ledger back = Ledger.read(l.write());
+        check(back.liveCapture(4) != null && back.captures.get(0).moved.equals(List.of(4)), "captures are saved");
     }
 
     static Application accept(Application a) {
