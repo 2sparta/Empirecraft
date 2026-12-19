@@ -138,7 +138,7 @@ final class TownPages {
             if (i < state.chests.size()) {
                 var chest = state.chests.get(i);
                 int n = i + 1;
-                menu.put(37 + i, Menus.icon(null, chest.missing ? Items.BARRIER : Items.CHEST, "Скриня №" + n + " " + chest.where(),
+                menu.put(37 + i, Menus.icon(null, chest.missing ? Items.BARRIER : Items.CHEST, "Скриня №" + n + " " + chest.coords(),
                         chest.missing ? "Не знайдено: видача на паузі" : chest.confirmed ? "Підтверджено" : "Чекає підтвердження адміністрації",
                         "Клік — прибрати зі списку села", "(вміст лишається у скрині)"),
                         () -> exec(player, session, "emc village chest remove " + a.id + " " + n));

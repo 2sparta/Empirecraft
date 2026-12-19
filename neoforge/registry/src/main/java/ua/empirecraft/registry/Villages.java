@@ -160,9 +160,9 @@ final class Villages {
             BlockEntity entity = level.getBlockEntity(pos);
             if (!(entity instanceof Container container)) {
                 if (!chest.missing) {
+                    String text = "Скриню №" + (i + 1) + " села «" + a.name + "» (" + chest.where() + ") не знайдено. Видобуток у неї призупинено, товар чекає на складі села.";
                     chest.missing = true;
                     changed = true;
-                    String text = "Скриню №" + (i + 1) + " села «" + a.name + "» (" + chest.where() + ") не знайдено. Видобуток у неї призупинено, товар чекає на складі села.";
                     state.note(TownyForge.calendarDay(), text);
                     tellMayor(server, a, text);
                     tellAdmins(server, text + " Заявка #" + a.id + ".");
@@ -392,7 +392,7 @@ final class Villages {
             out.add("Скрині (" + state.chests.size() + "/" + config.maxChests + "):");
             for (int i = 0; i < state.chests.size(); i++) {
                 Chest chest = state.chests.get(i);
-                out.add("  №" + (i + 1) + " " + chest.where() + " — " + (chest.missing ? "НЕ ЗНАЙДЕНО, призупинено" : chest.confirmed ? "підтверджено" : "чекає підтвердження адміністрації"));
+                out.add("  №" + (i + 1) + " " + chest.coords() + " — " + (chest.missing ? "НЕ ЗНАЙДЕНО, призупинено" : chest.confirmed ? "підтверджено" : "чекає підтвердження адміністрації"));
             }
             out.add("Склад села: " + state.buffered() + "/" + config.bufferCap + (state.buffer.isEmpty() ? "" : " (" + itemsText(state.buffer) + ")"));
             if (state.lastCycleDay != Long.MIN_VALUE) out.add("Останній цикл: день " + state.lastCycleDay);

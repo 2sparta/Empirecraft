@@ -149,6 +149,10 @@ public final class VillageEconomy {
             this.z = z;
         }
 
+        public String coords() {
+            return x + " " + y + " " + z;
+        }
+
         public String where() {
             return x + " " + y + " " + z + (confirmed ? "" : " (чекає підтвердження)") + (missing ? " (не знайдено)" : "");
         }
