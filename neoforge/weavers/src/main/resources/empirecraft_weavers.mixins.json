@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "ua.empirecraft.weavers.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DyemakingBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

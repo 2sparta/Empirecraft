@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:glass_bottle",
+    {
+      "id": "tfc:silica_glass_bottle",
+      "required": false
+    },
+    {
+      "id": "tfc:hematitic_glass_bottle",
+      "required": false
+    },
+    {
+      "id": "tfc:olivine_glass_bottle",
+      "required": false
+    },
+    {
+      "id": "tfc:volcanic_glass_bottle",
+      "required": false
+    }
+  ]
+}

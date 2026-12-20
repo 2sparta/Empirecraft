@@ -89,9 +89,23 @@ final class RegistryCommands {
         dispatcher.register(Commands.literal("emc").then(buildings));
         // Merged into townyforge's /town (and so /t, which redirects to it): the country page with its stats.
         dispatcher.register(Commands.literal("town").then(Commands.literal("menu").executes(c -> {
-            Menus.openTown(c.getSource().getPlayerOrException());
+            ServerPlayer player = c.getSource().getPlayerOrException();
+            if (!openFeudalTownMenu(player)) Menus.openTown(player);
             return 1;
         })));
+    }
+
+    /** Opens the feudal mod's own town screen; falls back to the registry menu when that mod is absent. */
+    private static boolean openFeudalTownMenu(ServerPlayer player) {
+        try {
+            Class<?> menus = Class.forName("ua.empirecraft.feudal.FeudalMenus");
+            Class<?> page = Class.forName("ua.empirecraft.feudal.TownMenu$Page");
+            Object home = Enum.valueOf(page.asSubclass(Enum.class), "HOME");
+            menus.getMethod("open", ServerPlayer.class, page).invoke(null, player, home);
+            return true;
+        } catch (ReflectiveOperationException | LinkageError absent) {
+            return false;
+        }
     }
 
     private static ArgumentBuilder<CommandSourceStack, ?> name(com.mojang.brigadier.Command<CommandSourceStack> run) {

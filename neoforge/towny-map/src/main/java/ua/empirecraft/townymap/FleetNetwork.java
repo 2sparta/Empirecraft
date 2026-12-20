@@ -44,13 +44,15 @@ public final class FleetNetwork {
 
     private static Object ui(Object plugin, UUID player, Request r) throws Exception { return plugin.getClass().getMethod("fleetUi", UUID.class, String.class, String.class, String.class, String.class, List.class, String.class, int.class).invoke(plugin, player, r.session, r.action, r.section, r.form, r.values, r.token, r.page); }
 
-    private static void send(net.minecraft.server.level.ServerPlayer player, Object data, boolean open, String screen) { Net.send(player, new Reply(JSON.toJson(data), open, screen)); }
+    static void send(net.minecraft.server.level.ServerPlayer player, Object data, boolean open, String screen) { Net.send(player, new Reply(JSON.toJson(data), open, screen)); }
+    static void sendNative(net.minecraft.server.level.ServerPlayer player, Object data, boolean open, String screen) { send(player, data, open, screen); }
 
     private static void request(Request p, IPayloadContext context) {
         if (!(context.player() instanceof net.minecraft.server.level.ServerPlayer player)) return;
         context.enqueueWork(() -> {
             try {
-                Object plugin = CurrencyNetwork.plugin(); if (plugin == null) throw new IllegalStateException("Fleet unavailable");
+                Object plugin = null; try { plugin = CurrencyNetwork.plugin(); } catch (ClassNotFoundException noBukkit) { /* NeoForge server */ }
+                if (plugin == null) { if (!p.action.equals("view-fov") && !p.action.equals("map-hide")) send(player, NativeMarket.fleet(player, p.session, p.action, p.section), false, p.screen); return; }
                 if (p.action.equals("view-fov")) {
                     if (p.values.size() != 2) return; double h = Double.parseDouble(p.values.get(0)), v = Double.parseDouble(p.values.get(1)); if (!Double.isFinite(h) || !Double.isFinite(v)) return;
                     plugin.getClass().getMethod("fleetRequest", String.class, Map.class).invoke(plugin, "view", Map.of("player", player.getUUID().toString(), "horizontal", h, "vertical", v)); return;
@@ -72,7 +74,8 @@ public final class FleetNetwork {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         if (++ticks % 10 != 0) return; var server = ServerLifecycleHooks.getCurrentServer(); if (server == null) return;
         try {
-            Object plugin = CurrencyNetwork.plugin(); if (plugin == null) return;
+            Object plugin = null; try { plugin = CurrencyNetwork.plugin(); } catch (ClassNotFoundException noBukkit) { return; }
+            if (plugin == null) return;
             for (Object raw : (List<?>) plugin.getClass().getMethod("fleetPoll").invoke(plugin)) {
                 var entry = (Map<?, ?>) raw; var player = server.getPlayerList().getPlayer(UUID.fromString(entry.get("player").toString())); if (player == null) continue;
                 if (!Net.present(player)) { player.sendSystemMessage(Component.literal("Для меню флоту встановіть міст Empirecraft 1.11.0 на клієнті й сервері.")); continue; }

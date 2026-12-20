@@ -1264,7 +1264,7 @@
     "curseforge": null,
     "resolution": "OWN_PORT",
     "note": "замена Towny-плагина на мод: міста, нації, клейми по чанках, захист лома/ставки/використання, /town і /nation, торговий центр; SavedData у світі, JSON-снапшот для карті (integrationSnapshot) і feudal-шар; публічний API townAt/isClaimed/mayBuild; нативна економіка (Markets/EconomyStore): золотий резерв, ЗО/ЗГ, обмін з 2% комісією, внесок і погашення злитками; податок з жителів у касу міста раз на добу, /town tax|treasury|withdraw; податок збирається за календарною добою TFC (48 хв), зависимість tfc; провінції feudal: графства/герцогства з центром і васалами, /realm found|join|leave|dissolve|list, feudal-шар з COUNTY/DUCHY; дипломатія feudal: договори ALLIANCE/NONAGGRESSION/TRADE/PASSAGE, війна/мир, /diplo, облога чужих клеймів під час війни; спадкування feudal: спадкоємець з підтвердженням, /town heir|abdicate, автопередача після 14 діб неактивності мера; союзи feudal: Union зі статутом, запрошенням і лідером, /union, заборона війни між членами; титули feudal: Король/Герцог/Граф/Барон за фактичним естейтом, префікс у чаті й /town title; друк валют: кожна нація карбує власну монету з резервом у касі столиці (/mint new|issue), обмін між будь-якими кодами; політичний ранг feudal: Stage (поселення…імперія, вільне місто/торговельна республіка) у нації, /realm stage показує чек-лист (міста, герцогства, ринки, мешканці, скарбниця столиці), /realm advance confirm підвищує ранг володарем столиці; титул правителя береться з рангу, centralization у відсотках; васалітет feudal: Fealty (данина з казни столиці васала до казни сюзерена кожні N реальних діб, 3 прострочення = BROKEN, права alliance/diplomacy/war/vassals ALLOW|CONSENT|DENY, CONSENT забороняє васалу самостійно оголошувати війну), команди /fealty offer|accept|end|terms|list; провізія feudal: Provisions (комора міста в одиницях голоду, доба коштує чанки x сезонний тариф 80/40/64/120, /provision status|deposit, голод >=2 днів блокує /town add і вішає Slowness на мешканців, місто не видаляється); рада нації feudal: Council (голосування мерів міст: tax, levy, war, peace; строк 1 реальна доба, кворум половина міст, більшість за; рішення застосовується саме: податок, разовий збір у казну столиці, війна/мир; /council propose|vote|list|close); дошка замовлень feudal: Orders (мер виставляє замовлення на предмет з казни міста в заставу, будь-хто здає предмети й отримує оплату на баланс ЗО, скасування повертає невитрачену заставу; /order post|deliver|cancel|list); облігації feudal: Bonds (мер випускає облігації, жителі купують за баланс ЗО в казну міста, у строк місто платить номінал+відсоток з казни, нестача позначається DEFAULTED з сумою боргу; /bond issue|buy|list); 1.2.0: integrationSnapshot схеми 2 (residents, allies/enemies націй, spawn.y), висота спавну міста, команда /emc debug для адмінів, /t як скорочення /town, /town provision; 1.3.0: назви міст кирилицею в /town new (літери, цифри, _ і -), публічний API ua.empirecraft.townyforge.api.Countries для інших модів (країна гравця, лідер, жителі, нація, спавн), рядок «Реєстр будівель» у /emc debug; 1.4.0: показники держави (розвиток, людський ресурс, ліміт армії, ополчення) у /t info і SavedData empirecraft_town_stats зі схемою, щоденне нарахування за добою TFC, разові бонуси нараховуються один раз, API ua.empirecraft.townyforge.api.Stats (view/publish/spend/refund), /emc stats для адмінів, конфіг config/empirecraft-town-stats.json; /nation new і join приймають кирилицю; війну оголошує лише адмін (/emc diplo war|peace), договори /diplo лише після «Столу дипломатії» у столиці",
-    "sha256": "9b3e3e932f81c4e205212ed2f025770efe7d502e96f5e08d9325b741fd7213af"
+    "sha256": "45d40c3dc13fc18c6a6d19a034c334f0f0a1ac2ae7645e53a902834e953fa976"
   },
   {
     "jar": "empirecraft-towny-forge-0.6.0.jar",
@@ -1286,7 +1286,7 @@
     "curseforge": null,
     "resolution": "OWN_PORT",
     "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap; 1.14.5 — пересобрано из исправленного источника (климат и осадки берутся по коду Кёппена (getSerializedName) вместо ordinal; TFC 4.x отдаёт 31 класс вместо 12)",
-    "sha256": "3610bc854f41505cf6312f2e61ee8bfebe665326cc1fb231933bf0861e056f16"
+    "sha256": "83f3a891c21208ad0c40df7fab2276b757b5946e22b802edffc567fdfd68b442"
   },
   {
     "jar": "empirecraft-weavers-1.2.2.jar",
@@ -1295,7 +1295,7 @@
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "sha256": "826f9d1da7e3b1ec7749e62b27d86a0cd29f4a8b9ae84b8f4fa3f78c89e2bda7",
+    "sha256": "1e08b4b885645ced79418a4ae4f507f541c6924ea12a1af30ba6c163454d87fe",
     "note": "Шаблони середньовічної палітри (19+1) для фарбувального чану weaversparadise + реєстрація льняних матеріалів і одягу (weaversparadise:linen_*, shirt_linen, pants_linen, skirt_linen, long_sleeve_linen, linen_cape) у вкладках креативу."
   },
   {
@@ -2544,6 +2544,6 @@
     "curseforge": null,
     "resolution": "OWN_PORT",
     "note": "реєстр поселень і будівель (/emc buildings): анкети гравців на місто/фортецю/село/лігво й будівлі з вимогами, адмін-панель (нові/прийняті/відхилені, пошук, прийняти/відхилити з причиною, телепорт), сповіщення гравцю й офлайн при вході, Discord через бота feudal (канал BUILDINGS), розбійницькі країни з лігвом і лімітами будівель, SavedData зі схемою й міграцією, історія не видаляється; серверне меню-скриня без клієнтського мода + команди; 1.1.0: внесок поселень і будівель у показники держави (рівні сіл за розвитком 3/6/9/12, ополчення з 3-го рівня, люди від сіл щодоби), меню /t menu (держава, рекрути, села й рівні), каталог схеми 2 з 74 будівлями (міські: ратуша, стіл дипломатії, палац, церква, собор, школа щитоносців тощо; фортечні; нові сільські), оновлення каталогу без втрати правок адміна; у місті спершу ратуша (firstBuilding), «Стіл дипломатії» відкриває договори; залежить від empirecraft-towns 1.4.0",
-    "sha256": "dc9fa3e28d69bb147f9e4627b9b38136eaaaa97c08e2497acdde78865065d54f"
+    "sha256": "1835cde481411199fe076f310268b2376fc477c88207caf5664024198e013941"
   }
 ]

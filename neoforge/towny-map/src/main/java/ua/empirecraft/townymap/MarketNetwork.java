@@ -58,7 +58,8 @@ public final class MarketNetwork {
         if (!(context.player() instanceof ServerPlayer sender)) return;
         context.enqueueWork(() -> {
             try {
-                Object plugin = CurrencyNetwork.plugin(); if (plugin == null) throw new IllegalStateException("Market plugin unavailable");
+                Object plugin = null; try { plugin = CurrencyNetwork.plugin(); } catch (ClassNotFoundException noBukkit) { /* NeoForge server */ }
+                if (plugin == null) { send(sender, NativeMarket.market(sender, packet.session, packet.action, packet.section), false, packet.screen); return; }
                 if (packet.action.equals("item")) {
                     if (packet.values.size() != 1) throw new IllegalArgumentException("Select one item");
                     Object item = plugin.getClass().getMethod("marketItem", UUID.class, String.class, String.class).invoke(plugin, sender.getUUID(), packet.session, packet.values.get(0));
@@ -79,7 +80,8 @@ public final class MarketNetwork {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         if (++ticks % 5 != 0) return; var server = ServerLifecycleHooks.getCurrentServer(); if (server == null) return;
         try {
-            Object plugin = CurrencyNetwork.plugin(); if (plugin == null) return;
+            Object plugin = null; try { plugin = CurrencyNetwork.plugin(); } catch (ClassNotFoundException noBukkit) { return; }
+            if (plugin == null) return;
             if (mailPlugin != plugin) { try { plugin.getClass().getMethod("contactMailGateway", java.util.function.Function.class).invoke(plugin, (java.util.function.Function<Map<String, Object>, Map<String, Object>>) ua.empirecraft.townymap.contact.ContactMail::handle); } catch (NoSuchMethodException ignored) { /* Older market plugin. */ } mailPlugin = plugin; }
             for (Object raw : (List<?>) plugin.getClass().getMethod("marketPoll").invoke(plugin)) {
                 Map<?, ?> open = (Map<?, ?>) raw; var player = server.getPlayerList().getPlayer(UUID.fromString(open.get("player").toString())); if (player == null || ((Number) open.get("expires")).longValue() < System.currentTimeMillis()) continue;

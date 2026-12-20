@@ -286,9 +286,29 @@ public final class TownCommands {
             return 0;
         }
         TownStore.Nation nation = town.nation == null ? null : store.nations.get(town.nation);
-        say(context, town.name + " · жителів " + town.residents.size() + " · чанків " + town.claims.size()
-                + " · нація: " + (nation == null ? "немає" : nation.name));
-        for (String line : ua.empirecraft.townyforge.api.Stats.lines(town.id)) say(context, line);
+        var server = context.getSource().getServer();
+        java.util.function.Function<UUID, String> nameOf = id -> {
+            var online = server.getPlayerList().getPlayer(id);
+            return online != null ? online.getGameProfile().getName() : id.toString().substring(0, 8);
+        };
+        java.util.List<String> residentNames = new java.util.ArrayList<>();
+        for (UUID id : town.residents) residentNames.add(nameOf.apply(id));
+        String province = "";
+        for (TownStore.Province p : store.provinces.values()) {
+            if (town.id.equals(p.center)) { province = p.name; break; }
+        }
+        say(context, "§6===== [ §e" + town.name + " §6] =====");
+        say(context, "§7Мер: §f" + nameOf.apply(town.mayor));
+        say(context, "§7Жителі §8(§f" + town.residents.size() + "§8): §f" + String.join("§7, §f", residentNames));
+        say(context, "§7Нація: §f" + (nation == null ? "немає" : nation.name)
+                + (province.isEmpty() ? "" : " §7· Провінція: §f" + province));
+        say(context, "§7Чанки: §f" + town.claims.size() + " §7· Скарбниця: §f" + Markets.format(town.treasury) + " ЗО"
+                + " §7· Податок: §f" + Markets.format(town.tax) + " ЗО" + "§7/день");
+        for (String line : ua.empirecraft.townyforge.api.Stats.lines(town.id)) {
+            int colon = line.indexOf(": ");
+            say(context, colon > 0 ? "§7" + line.substring(0, colon + 1) + " §f" + line.substring(colon + 2) : "§7" + line);
+        }
+        say(context, "§8======================");
         return 1;
     }
 
