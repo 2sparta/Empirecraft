@@ -57,5 +57,19 @@
   "gui.perelom.treat.hint": "Treat with: %s",
   "gui.perelom.treat.none": "No suitable item",
   "gui.perelom.treat.treated": "Treated: %s%%",
-  "gui.perelom.treat.natural": "Heals by itself in ≈ %s min"
+  "gui.perelom.treat.natural": "Heals by itself in ≈ %s min",
+  "gui.perelom.armor.button.on": "Body part protection: on",
+  "gui.perelom.armor.button.off": "Body part protection: off",
+  "gui.perelom.armor.percent": "Protection: %s%",
+  "gui.perelom.armor.type.melee": "Slashes and blows",
+  "gui.perelom.armor.type.projectile": "Arrows and bullets",
+  "gui.perelom.armor.type.explosion": "Explosions",
+  "gui.perelom.armor.type.bite": "Bites and claws",
+  "gui.perelom.armor.type.fire": "Fire",
+  "gui.perelom.armor.type.falling_block": "Falling blocks",
+  "gui.perelom.armor.type.fall": "Fall",
+  "gui.perelom.armor.rating.excellent": "Excellent",
+  "gui.perelom.armor.rating.good": "Good",
+  "gui.perelom.armor.rating.average": "Average",
+  "gui.perelom.armor.rating.poor": "Poor"
 }

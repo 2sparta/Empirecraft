@@ -11,6 +11,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.util.thread.SidedThreadGroups;
 import net.neoforged.neoforge.common.NeoForge;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent.Post;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -51,6 +53,13 @@ public class PerelomMod {
    public static void queueServerWork(int var0, Runnable var1) {
       if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) {
          workQueue.add(new SimpleEntry<>(var1, var0));
+      }
+   }
+
+   @SubscribeEvent
+   public void onChunkLoad(ChunkEvent.Load var1) {
+      if (var1.getLevel() instanceof ServerLevel var2) {
+         RiverWaterNormalizer.onChunkLoad(var2, var1.getChunk().getPos().x, var1.getChunk().getPos().z);
       }
    }
 

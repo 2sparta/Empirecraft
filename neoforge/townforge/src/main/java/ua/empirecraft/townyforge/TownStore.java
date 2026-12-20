@@ -44,6 +44,8 @@ public final class TownStore extends SavedData {
         public boolean heirAccepted;
         public String spawnDimension = "minecraft:overworld";
         public double spawnX, spawnZ;
+        /** Height of the town spawn; worlds saved before 1.2.0 have none and read as 64. */
+        public double spawnY = 64;
         public final Set<UUID> residents = new LinkedHashSet<>();
         public final Set<String> claims = new LinkedHashSet<>();
 
@@ -364,6 +366,7 @@ public final class TownStore extends SavedData {
             entry.putString("SpawnDimension", town.spawnDimension);
             entry.putDouble("SpawnX", town.spawnX);
             entry.putDouble("SpawnZ", town.spawnZ);
+            entry.putDouble("SpawnY", town.spawnY);
             ListTag residents = new ListTag();
             for (UUID resident : town.residents) residents.add(StringTag.valueOf(resident.toString()));
             entry.put("Residents", residents);
@@ -553,6 +556,7 @@ public final class TownStore extends SavedData {
             town.spawnDimension = entry.contains("SpawnDimension") ? entry.getString("SpawnDimension") : "minecraft:overworld";
             town.spawnX = entry.getDouble("SpawnX");
             town.spawnZ = entry.getDouble("SpawnZ");
+            if (entry.contains("SpawnY")) town.spawnY = entry.getDouble("SpawnY");
             store.towns.put(town.id, town);
         }
         ListTag nations = tag.getList("Nations", CompoundTag.TAG_COMPOUND);

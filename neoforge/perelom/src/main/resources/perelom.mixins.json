@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "net.perelom.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LevelFluidMixin",
+    "LevelChunkFluidMixin"
+  ],
+  "client": [
+    "RenderChunkRegionFluidMixin",
+    "SectionCompilerFluidMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1156,14 +1156,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.13.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.15.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "a2f4b60bad9ac862e5ea32e4479c89d2ebe2138841b30711b08213625763439e",
+    "sha256": "c02570ed01751cae349173d7bbeaad0acf54ec6baf79782bd4d88dee788d759f",
     "resolution": "OWN_PORT",
-    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional."
+    "note": "1.4.15: показ захисту по частинах тіла в меню організму (кнопка, відсотки, оцінки за типами урону), решта — 1.4.14"
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",
@@ -1223,12 +1223,12 @@
     "sha256": "9b4fa2e08b81248060d00fb6fe6358e309d3d64400a14377dc16583105b315f0"
   },
   {
-    "jar": "empirecraft-stamina-1.4.10.jar",
+    "jar": "empirecraft-stamina-1.4.11.jar",
     "kind": "own",
-    "note": "1.4.10: максимальна стаміна ×8 (100 → 800); смуга стаміни опущена (нижче, і з бронею, і без), реген ×3; вимкнено щосекундні удари BleedEffect (NoBleedTick + NoChineseEffects)",
+    "note": "1.4.11: смужка стаміни вище над бронею і нижче без броні",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "6b711c2e49eb56aec7c455082878b46f5abd522c573835643177b204a89c4d30"
+    "sha256": "395f712e6d854c09304f8a24b031211212909772148477de3ac0d0d3552adf66"
   },
   {
     "jar": "empirecraft-tfc-1.1.4.jar",
@@ -1257,14 +1257,14 @@
     "sha256": "58edbdca9cdcb5fc3ba03db8d2860d02bd6cb7c1f3d69486229b3dd0cb729e02"
   },
   {
-    "jar": "empirecraft-towns-1.1.0.jar",
+    "jar": "empirecraft-towns-1.4.0.jar",
     "key": "townyforge",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "замена Towny-плагина на мод: міста, нації, клейми по чанках, захист лома/ставки/використання, /town і /nation, торговий центр; SavedData у світі, JSON-снапшот для карті (integrationSnapshot) і feudal-шар; публічний API townAt/isClaimed/mayBuild; нативна економіка (Markets/EconomyStore): золотий резерв, ЗО/ЗГ, обмін з 2% комісією, внесок і погашення злитками; податок з жителів у касу міста раз на добу, /town tax|treasury|withdraw; податок збирається за календарною добою TFC (48 хв), зависимість tfc; провінції feudal: графства/герцогства з центром і васалами, /realm found|join|leave|dissolve|list, feudal-шар з COUNTY/DUCHY; дипломатія feudal: договори ALLIANCE/NONAGGRESSION/TRADE/PASSAGE, війна/мир, /diplo, облога чужих клеймів під час війни; спадкування feudal: спадкоємець з підтвердженням, /town heir|abdicate, автопередача після 14 діб неактивності мера; союзи feudal: Union зі статутом, запрошенням і лідером, /union, заборона війни між членами; титули feudal: Король/Герцог/Граф/Барон за фактичним естейтом, префікс у чаті й /town title; друк валют: кожна нація карбує власну монету з резервом у касі столиці (/mint new|issue), обмін між будь-якими кодами; політичний ранг feudal: Stage (поселення…імперія, вільне місто/торговельна республіка) у нації, /realm stage показує чек-лист (міста, герцогства, ринки, мешканці, скарбниця столиці), /realm advance confirm підвищує ранг володарем столиці; титул правителя береться з рангу, centralization у відсотках; васалітет feudal: Fealty (данина з казни столиці васала до казни сюзерена кожні N реальних діб, 3 прострочення = BROKEN, права alliance/diplomacy/war/vassals ALLOW|CONSENT|DENY, CONSENT забороняє васалу самостійно оголошувати війну), команди /fealty offer|accept|end|terms|list; провізія feudal: Provisions (комора міста в одиницях голоду, доба коштує чанки x сезонний тариф 80/40/64/120, /provision status|deposit, голод >=2 днів блокує /town add і вішає Slowness на мешканців, місто не видаляється); рада нації feudal: Council (голосування мерів міст: tax, levy, war, peace; строк 1 реальна доба, кворум половина міст, більшість за; рішення застосовується саме: податок, разовий збір у казну столиці, війна/мир; /council propose|vote|list|close); дошка замовлень feudal: Orders (мер виставляє замовлення на предмет з казни міста в заставу, будь-хто здає предмети й отримує оплату на баланс ЗО, скасування повертає невитрачену заставу; /order post|deliver|cancel|list); облігації feudal: Bonds (мер випускає облігації, жителі купують за баланс ЗО в казну міста, у строк місто платить номінал+відсоток з казни, нестача позначається DEFAULTED з сумою боргу; /bond issue|buy|list)",
-    "sha256": "da5f6ce295b49da0825f5e338c2e677b7187e40c9b3a6d5497c95877b72704cf"
+    "note": "замена Towny-плагина на мод: міста, нації, клейми по чанках, захист лома/ставки/використання, /town і /nation, торговий центр; SavedData у світі, JSON-снапшот для карті (integrationSnapshot) і feudal-шар; публічний API townAt/isClaimed/mayBuild; нативна економіка (Markets/EconomyStore): золотий резерв, ЗО/ЗГ, обмін з 2% комісією, внесок і погашення злитками; податок з жителів у касу міста раз на добу, /town tax|treasury|withdraw; податок збирається за календарною добою TFC (48 хв), зависимість tfc; провінції feudal: графства/герцогства з центром і васалами, /realm found|join|leave|dissolve|list, feudal-шар з COUNTY/DUCHY; дипломатія feudal: договори ALLIANCE/NONAGGRESSION/TRADE/PASSAGE, війна/мир, /diplo, облога чужих клеймів під час війни; спадкування feudal: спадкоємець з підтвердженням, /town heir|abdicate, автопередача після 14 діб неактивності мера; союзи feudal: Union зі статутом, запрошенням і лідером, /union, заборона війни між членами; титули feudal: Король/Герцог/Граф/Барон за фактичним естейтом, префікс у чаті й /town title; друк валют: кожна нація карбує власну монету з резервом у касі столиці (/mint new|issue), обмін між будь-якими кодами; політичний ранг feudal: Stage (поселення…імперія, вільне місто/торговельна республіка) у нації, /realm stage показує чек-лист (міста, герцогства, ринки, мешканці, скарбниця столиці), /realm advance confirm підвищує ранг володарем столиці; титул правителя береться з рангу, centralization у відсотках; васалітет feudal: Fealty (данина з казни столиці васала до казни сюзерена кожні N реальних діб, 3 прострочення = BROKEN, права alliance/diplomacy/war/vassals ALLOW|CONSENT|DENY, CONSENT забороняє васалу самостійно оголошувати війну), команди /fealty offer|accept|end|terms|list; провізія feudal: Provisions (комора міста в одиницях голоду, доба коштує чанки x сезонний тариф 80/40/64/120, /provision status|deposit, голод >=2 днів блокує /town add і вішає Slowness на мешканців, місто не видаляється); рада нації feudal: Council (голосування мерів міст: tax, levy, war, peace; строк 1 реальна доба, кворум половина міст, більшість за; рішення застосовується саме: податок, разовий збір у казну столиці, війна/мир; /council propose|vote|list|close); дошка замовлень feudal: Orders (мер виставляє замовлення на предмет з казни міста в заставу, будь-хто здає предмети й отримує оплату на баланс ЗО, скасування повертає невитрачену заставу; /order post|deliver|cancel|list); облігації feudal: Bonds (мер випускає облігації, жителі купують за баланс ЗО в казну міста, у строк місто платить номінал+відсоток з казни, нестача позначається DEFAULTED з сумою боргу; /bond issue|buy|list); 1.2.0: integrationSnapshot схеми 2 (residents, allies/enemies націй, spawn.y), висота спавну міста, команда /emc debug для адмінів, /t як скорочення /town, /town provision; 1.3.0: назви міст кирилицею в /town new (літери, цифри, _ і -), публічний API ua.empirecraft.townyforge.api.Countries для інших модів (країна гравця, лідер, жителі, нація, спавн), рядок «Реєстр будівель» у /emc debug; 1.4.0: показники держави (розвиток, людський ресурс, ліміт армії, ополчення) у /t info і SavedData empirecraft_town_stats зі схемою, щоденне нарахування за добою TFC, разові бонуси нараховуються один раз, API ua.empirecraft.townyforge.api.Stats (view/publish/spend/refund), /emc stats для адмінів, конфіг config/empirecraft-town-stats.json; /nation new і join приймають кирилицю; війну оголошує лише адмін (/emc diplo war|peace), договори /diplo лише після «Столу дипломатії» у столиці",
+    "sha256": "9b3e3e932f81c4e205212ed2f025770efe7d502e96f5e08d9325b741fd7213af"
   },
   {
     "jar": "empirecraft-towny-forge-0.6.0.jar",
@@ -2385,17 +2385,17 @@
     "note": "прислан вручную"
   },
   {
-    "jar": "townyrecruits-1.5.1-empirecraft.6.jar",
+    "jar": "townyrecruits-1.5.2-empirecraft.8.jar",
     "key": "townyrecruits",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "a72bba99364cd32f09a8425bcdfde322459c19a3d4a830b817b2acda49cb97e9",
-    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1: мережа на CustomPacketPayload/RegisterPayloadHandlersEvent, SavedData з HolderLookup.Provider, банер-патерни через DataComponents.BANNER_PATTERNS, заряд арбалета через CHARGED_PROJECTILES, EntityEvent.Size під 1.21, JourneyMap API 2.0; Supplementaries i medieval_boomsticks прибрано (бомби-заглушка)"
+    "sha256": "0d72267ecf1c0569318c5b80a6dd89568e8a5590b97c91ca1aaeb495c98189c5",
+    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено"
   },
   {
-    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.3.jar",
+    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.4.jar",
     "key": "trmt",
     "modrinth": "trmt",
     "curseforge": "trmt",
@@ -2403,7 +2403,7 @@
     "resolution": "OWN_PATCH",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "2580b76c2bf9fe5095ac4cbabd260913217e343cd46f387ceae59deea9fcff85",
+    "sha256": "405667f24e909f8b6d2816d33d2778ea21507a2dc5db30117a02e5f90ac3b3be",
     "note": "патч поверх upstream 0.6 (1.21.1): tfc/empirecraft_tfc поверхности; трава, земля и глина TFC считаются ванильными grass/dirt, тропинка образуется только на жёлтом песке TFC — остальные цвета сохраняют свою текстуру (не белеют); память исходного грунта (TrailMemory): восстановление и мотыга/лопата возвращают TFC farmland/grass_path исходного грунта, модели eroded_grass_block разведены без перекрытия граней"
   },
   {
@@ -2535,5 +2535,15 @@
     "resolution": "ADDED",
     "note": "аддон Epic Knights (ARR, jar не змінено): Antique Legacy 1.14 (modId antiquelegacy); рецепти переведено на метали TFC модулем empirecraft_forging",
     "sha256": "60d6ae3d6ac1b191799aa8a09b6c9cc85d3259b6ff6ee20e35cc6b927b859a8a"
+  },
+  {
+    "jar": "empirecraft-registry-1.1.0.jar",
+    "key": "empirecraft_registry",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "note": "реєстр поселень і будівель (/emc buildings): анкети гравців на місто/фортецю/село/лігво й будівлі з вимогами, адмін-панель (нові/прийняті/відхилені, пошук, прийняти/відхилити з причиною, телепорт), сповіщення гравцю й офлайн при вході, Discord через бота feudal (канал BUILDINGS), розбійницькі країни з лігвом і лімітами будівель, SavedData зі схемою й міграцією, історія не видаляється; серверне меню-скриня без клієнтського мода + команди; 1.1.0: внесок поселень і будівель у показники держави (рівні сіл за розвитком 3/6/9/12, ополчення з 3-го рівня, люди від сіл щодоби), меню /t menu (держава, рекрути, села й рівні), каталог схеми 2 з 74 будівлями (міські: ратуша, стіл дипломатії, палац, церква, собор, школа щитоносців тощо; фортечні; нові сільські), оновлення каталогу без втрати правок адміна; у місті спершу ратуша (firstBuilding), «Стіл дипломатії» відкриває договори; залежить від empirecraft-towns 1.4.0",
+    "sha256": "dc9fa3e28d69bb147f9e4627b9b38136eaaaa97c08e2497acdde78865065d54f"
   }
 ]

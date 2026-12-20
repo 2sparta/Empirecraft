@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.perelom.body.client.ArmorProtection;
 import net.perelom.body.client.GuiplayerhpOverlayRenderer;
 import net.perelom.world.inventory.GuiplayerhpMenu;
 
@@ -35,7 +36,17 @@ public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> 
    public void render(GuiGraphics var1, int var2, int var3, float var4) {
       this.renderBackground(var1, var2, var3, var4);
       super.render(var1, var2, var3, var4);
+      ArmorProtection.renderButton(var1, this.leftPos, this.topPos, var2, var3, this.font);
       this.renderTooltip(var1, var2, var3);
+      ArmorProtection.renderButtonTooltip(var1, this.leftPos, this.topPos, var2, var3, this.font);
+   }
+
+   public boolean mouseClicked(double var1, double var2, int var3) {
+      if (var3 == 0 && ArmorProtection.isButton((int)var1 - this.leftPos, (int)var2 - this.topPos)) {
+         ArmorProtection.enabled = !ArmorProtection.enabled;
+         return true;
+      }
+      return super.mouseClicked(var1, var2, var3);
    }
 
    protected void renderBg(GuiGraphics var1, float var2, int var3, int var4) {
@@ -44,6 +55,7 @@ public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> 
       RenderSystem.defaultBlendFunc();
       var1.blit(texture, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
       var1.blit(ResourceLocation.parse("perelom:textures/screens/player_fuuuuull.png"), this.leftPos + 3, this.topPos + 4, 0.0F, 0.0F, 85, 157, 85, 157);
+      ArmorProtection.renderOverlays(var1, this.entity, this.leftPos, this.topPos, this.font);
       GuiplayerhpOverlayRenderer.drawGroupOverlays(var1, this.entity, this.leftPos, this.topPos);
       RenderSystem.disableBlend();
    }

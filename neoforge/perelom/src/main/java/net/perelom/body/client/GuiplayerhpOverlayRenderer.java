@@ -152,7 +152,7 @@ public class GuiplayerhpOverlayRenderer {
             var3.pose().translate((float)var1.getGuiLeft(), (float)var1.getGuiTop(), 0.0F);
             if (var7 != null) {
                drawInjuryTooltip(var3, var5, var6, var7, var8);
-               if (hoveredGroup(var5, var6, 0, 0) != null && Screen.hasAltDown()) {
+               if (hoveredGroup(var5, var6, 0, 0) != null && (Screen.hasAltDown() || ArmorProtection.enabled)) {
                   drawLimbTooltip(var3, Minecraft.getInstance().font, var2, var5, var6 + 34);
                }
             } else if (hoveredGroup(var5, var6, 0, 0) != null) {
@@ -194,6 +194,10 @@ public class GuiplayerhpOverlayRenderer {
             float var9 = BodyDamageAPI.limbInfection(var2, var7);
             if (var9 > 0.5F) {
                var8.add(Component.translatable("gui.perelom.limb.infection", new Object[]{Math.round(var9)}));
+            }
+
+            if (ArmorProtection.enabled && var2 instanceof Player) {
+               var8.addAll(ArmorProtection.summary(var2, var7));
             }
 
             int var11 = var3 + 12;

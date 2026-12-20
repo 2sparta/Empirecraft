@@ -57,5 +57,19 @@
   "gui.perelom.treat.hint": "Лечить: %s",
   "gui.perelom.treat.none": "Нет подходящего предмета",
   "gui.perelom.treat.treated": "Обработано: %s%%",
-  "gui.perelom.treat.natural": "Заживёт само ≈ %s мин"
+  "gui.perelom.treat.natural": "Заживёт само ≈ %s мин",
+  "gui.perelom.armor.button.on": "Защита по частям тела: вкл",
+  "gui.perelom.armor.button.off": "Защита по частям тела: выкл",
+  "gui.perelom.armor.percent": "Защита: %s%",
+  "gui.perelom.armor.type.melee": "Удары и порезы",
+  "gui.perelom.armor.type.projectile": "Стрелы и пули",
+  "gui.perelom.armor.type.explosion": "Взрывы",
+  "gui.perelom.armor.type.bite": "Укусы и когти",
+  "gui.perelom.armor.type.fire": "Огонь",
+  "gui.perelom.armor.type.falling_block": "Падающие блоки",
+  "gui.perelom.armor.type.fall": "Падение",
+  "gui.perelom.armor.rating.excellent": "Отлично",
+  "gui.perelom.armor.rating.good": "Хорошо",
+  "gui.perelom.armor.rating.average": "Средне",
+  "gui.perelom.armor.rating.poor": "Плохо"
 }
