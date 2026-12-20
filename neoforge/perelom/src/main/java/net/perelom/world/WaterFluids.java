@@ -18,6 +18,7 @@ import net.minecraft.world.level.material.Fluids;
 
 public final class WaterFluids {
    private static final Map<Class<?>, Method> SOURCE_BY_POS = new ConcurrentHashMap<>();
+   private static final ThreadLocal<Boolean> RESOLVING = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
    private WaterFluids() {
    }
@@ -31,10 +32,14 @@ public final class WaterFluids {
                return null;
             }
          });
-         if (var4 != null && var1 instanceof LevelReader) {
+         if (var4 != null && var1 instanceof LevelReader && !RESOLVING.get()) {
+            RESOLVING.set(Boolean.TRUE);
+
             try {
                return (FluidState)var4.invoke(var3, var1, var2, false);
             } catch (Exception var5) {
+            } finally {
+               RESOLVING.set(Boolean.FALSE);
             }
          }
 

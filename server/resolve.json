@@ -1156,14 +1156,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.17.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.18.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "8aa14d905e2f630a97cd36a87f046a94d6e589d96c68d5e4114a3b249f67eee1",
+    "sha256": "102635239fd19d2bbb7a183530a7acfb6d40a973d217199eae7a3b236f96fc56",
     "resolution": "OWN_PORT",
-    "note": "1.4.17: хук рендера воды перенесён с SectionCompiler.compile (ломался на патче NeoForge) на BlockRenderDispatcher.renderLiquid"
+    "note": "1.4.18: защита от рекурсии в WaterFluids.sourceState (зависание сервера); 1.4.17: хук рендера воды перенесён с SectionCompiler.compile на BlockRenderDispatcher.renderLiquid"
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",
@@ -2395,7 +2395,7 @@
     "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено"
   },
   {
-    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.4.jar",
+    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.5.jar",
     "key": "trmt",
     "modrinth": "trmt",
     "curseforge": "trmt",
@@ -2403,8 +2403,8 @@
     "resolution": "OWN_PATCH",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "405667f24e909f8b6d2816d33d2778ea21507a2dc5db30117a02e5f90ac3b3be",
-    "note": "патч поверх upstream 0.6 (1.21.1): tfc/empirecraft_tfc поверхности; трава, земля и глина TFC считаются ванильными grass/dirt, тропинка образуется только на жёлтом песке TFC — остальные цвета сохраняют свою текстуру (не белеют); память исходного грунта (TrailMemory): восстановление и мотыга/лопата возвращают TFC farmland/grass_path исходного грунта, модели eroded_grass_block разведены без перекрытия граней"
+    "sha256": "6b68b88cb842fd6edd4383e87cfadd153f82acbd5f490ed9edf735443857ddee",
+    "note": "патч поверх upstream 0.6 (1.21.1): tfc/empirecraft_tfc поверхности; трава, земля и глина TFC считаются ванильными grass/dirt, тропинка образуется только на жёлтом песке TFC — остальные цвета сохраняют свою текстуру (не белеют); память исходного грунта (TrailMemory): восстановление и мотыга/лопата возвращают TFC farmland/grass_path исходного грунта, модели eroded_grass_block разведены без перекрытия граней; 0.6-EmpireCraft.5: верх eroded_grass_block — одна единая непрозрачная текстура (трава + земля в одном изображении), без отдельного слоя земли и щелей"
   },
   {
     "jar": "ultrafastpregen-neoforge-1.21-1.21.1-16.jar",
