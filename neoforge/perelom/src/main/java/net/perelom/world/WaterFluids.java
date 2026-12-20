@@ -8,7 +8,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -74,6 +76,18 @@ public final class WaterFluids {
       return var2.startsWith("salt_water") || var2.startsWith("river_water") ? var2 : null;
    }
 
+   private static boolean neighborAvailable(BlockGetter var0, BlockPos var1, BlockPos var2) {
+      if (var0 instanceof Level var3) {
+         return var3.isLoaded(var2);
+      }
+
+      if (var0 instanceof LevelChunk var4) {
+         return (var2.getX() >> 4) == var4.getPos().x && (var2.getZ() >> 4) == var4.getPos().z;
+      }
+
+      return true;
+   }
+
    public static FluidState resolve(BlockGetter var0, BlockPos var1, FluidState var2) {
       if (var2.isEmpty() || !isVanillaWater(var2.getType())) {
          return var2;
@@ -83,7 +97,7 @@ public final class WaterFluids {
 
       for (Direction var7 : Direction.values()) {
          var3.setWithOffset(var1, var7);
-         if (var0.isOutsideBuildHeight(var3)) {
+         if (var0.isOutsideBuildHeight(var3) || !neighborAvailable(var0, var1, var3)) {
             continue;
          }
 

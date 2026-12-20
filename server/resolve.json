@@ -1156,14 +1156,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.15.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.16.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "c02570ed01751cae349173d7bbeaad0acf54ec6baf79782bd4d88dee788d759f",
+    "sha256": "f65796578992047fd16522fe939d15fcbcb5d3c56ae67bd34dedddae4f966b1f",
     "resolution": "OWN_PORT",
-    "note": "1.4.15: показ захисту по частинах тіла в меню організму (кнопка, відсотки, оцінки за типами урону), решта — 1.4.14"
+    "note": "1.4.16: нормалізатор річкової води більше не вішає сервер на старті (бюджет на тік, без завантаження сусідніх чанків)"
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",
