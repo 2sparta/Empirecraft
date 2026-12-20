@@ -146,11 +146,8 @@ public final class LayerInventory {
 
    public LayerInventory expanded(boolean var1) {
       this.expanded = var1;
-      if (var1) {
-         this.refresh();
-      } else {
-         this.dirty.clear();
-      }
+      this.refresh();
+      this.dirty.clear();
       return this;
    }
 
@@ -185,6 +182,11 @@ public final class LayerInventory {
 
    private void apply(int var1, ItemStack var2, ItemStack var3) {
       if (var1 < 0 || var1 >= 12) {
+         return;
+      }
+
+      if (!this.expanded) {
+         this.refresh();
          return;
       }
 
@@ -239,7 +241,7 @@ public final class LayerInventory {
    }
 
    public void flush() {
-      if (this.expanded && !this.player.level().isClientSide) {
+      if (!this.player.level().isClientSide) {
          this.refresh();
       }
    }

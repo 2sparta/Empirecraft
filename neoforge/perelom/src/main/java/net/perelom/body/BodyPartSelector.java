@@ -111,7 +111,7 @@ public class BodyPartSelector {
       if (var0 != null && var1 != null) {
          switch (var1) {
             case HEAD:
-               return armorValue(var0, EquipmentSlot.HEAD);
+               return armorValue(var0, EquipmentSlot.HEAD) * headFactor(var0);
             case BODY:
                return armorValue(var0, EquipmentSlot.CHEST) * 0.8F + armorValue(var0, EquipmentSlot.LEGS) * 0.2F;
             case LEFT_ARM:
@@ -142,15 +142,75 @@ public class BodyPartSelector {
       return getArmorValue(var0, var1) > 0.5F ? BodyDamageConfig.BITE_CHANCE_ARMORED : BodyDamageConfig.BITE_CHANCE;
    }
 
-   private static float armorValue(Player var0, EquipmentSlot var1) {
-      ItemStack var3 = var0.getItemBySlot(var1);
-      Item var2;
-      if (!var3.isEmpty() && (var2 = var3.getItem()) instanceof ArmorItem) {
-         ArmorItem var4 = (ArmorItem)var2;
-         return var4.getDefense();
-      } else {
-         return 0.0F;
+   private static final java.util.Set<String> NON_PLATE = java.util.Set.of("chainmail", "rusted", "leather", "linen", "coif", "gambeson", "hat", "cap", "hood");
+
+   /** 1.0 with a closed plate helmet, 0.7 without a plate helmet or with the visor raised. */
+   public static float headFactor(Player player) {
+      boolean plate = false;
+      for (ItemStack piece : pieces(player.getItemBySlot(EquipmentSlot.HEAD))) {
+         String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(piece.getItem()).toString();
+         String ns = id.substring(0, Math.max(0, id.indexOf(':')));
+         String path = id.substring(id.indexOf(':') + 1);
+         if (ns.equals("epicknights_open_helms")) {
+            return 0.7F;
+         }
+         if (path.contains("helmet")) {
+            boolean nonPlate = false;
+            for (String w : NON_PLATE) {
+               if (path.contains(w)) {
+                  nonPlate = true;
+                  break;
+               }
+            }
+            if (!nonPlate) {
+               plate = true;
+            }
+         }
       }
+      return plate ? 1.0F : 0.7F;
+   }
+
+   private static java.lang.reflect.Method piecesMethod;
+   private static boolean piecesLookedUp;
+
+   private static java.util.List<ItemStack> pieces(ItemStack stack) {
+      java.util.List<ItemStack> out = new java.util.ArrayList<>();
+      if (stack.isEmpty()) {
+         return out;
+      }
+      try {
+         if (!piecesLookedUp) {
+            piecesLookedUp = true;
+            Class<?> cls = Class.forName("ua.empirecraft.armor.LayerData");
+            piecesMethod = cls.getMethod("pieces", ItemStack.class);
+         }
+         if (piecesMethod != null) {
+            Object res = piecesMethod.invoke(null, stack);
+            if (res instanceof java.util.List<?> list) {
+               for (Object o : list) {
+                  if (o instanceof ItemStack s2 && !s2.isEmpty()) {
+                     out.add(s2);
+                  }
+               }
+               if (!out.isEmpty()) {
+                  return out;
+               }
+            }
+         }
+      } catch (Throwable ignored) {
+      }
+      out.add(stack);
+      return out;
+   }
+
+   private static float armorValue(Player var0, EquipmentSlot var1) {
+      float def = 0.0F;
+      for (ItemStack var3 : pieces(var0.getItemBySlot(var1))) {
+         if (var3.getItem() instanceof ArmorItem var4) {
+            def += var4.getDefense();
+         }
+      }
+      return def;
    }
 
    private static int applyArmorWeight(Player var0, BodyPart.BodyGroup var1, int var2) {

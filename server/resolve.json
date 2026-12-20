@@ -858,14 +858,14 @@
     "note": "1.21.1 port of the Thirty Years War aim overlay: cancels VanillaGuiLayers.CROSSHAIR for a charged GunItem and draws the pack crosshair plus elevation; RenderGuiLayerEvent.Pre (NeoForge 21.1), client only"
   },
   {
-    "jar": "empirecraft-armor-1.3.11.jar",
+    "jar": "empirecraft-armor-1.3.12.jar",
     "key": "empirecraft_armor",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "sha256": "3254d3d3895f3de62283251782bf03adf8227b710e7a58e76aad02be78be9242",
-    "note": "1.3.10: снятие шару броні зі слотів панелі (подкладки) більше не дюпає — removeItem тепер іде через сетItem/apply, тому шар справді знімається зі слоту броні"
+    "sha256": "be5f718781afbceef05cb0ada78fef6a93133e56f36c5b728173c32940201d09",
+    "note": "1.3.10: снятие шару броні зі слотів панелі (подкладки) більше не дюпає — removeItem тепер іде через сетItem/apply, тому шар справді знімається зі слоту броні; 1.3.12: фикс дублирования слоя при свёрнутой панели"
   },
   {
     "jar": "empirecraft-armory-1.3.3.jar",
@@ -1156,14 +1156,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.18.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.19.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "102635239fd19d2bbb7a183530a7acfb6d40a973d217199eae7a3b236f96fc56",
+    "sha256": "9d5cc12a71757ac502baa154f62bb73c7d60f13f41da650fe019cd0335d8c55a",
     "resolution": "OWN_PORT",
-    "note": "1.4.18: защита от рекурсии в WaterFluids.sourceState (зависание сервера); 1.4.17: хук рендера воды перенесён с SectionCompiler.compile на BlockRenderDispatcher.renderLiquid"
+    "note": "1.4.18: защита от рекурсии в WaterFluids.sourceState (зависание сервера); 1.4.17: хук рендера воды перенесён с SectionCompiler.compile на BlockRenderDispatcher.renderLiquid; 1.4.19: защита по частям — шкала защиты ×2 ( шлем-комплект = 70%), бонус ботинок, скрыто падение, −30% голове без латного шлема/с поднятым забралом"
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",
@@ -1289,14 +1289,14 @@
     "sha256": "3610bc854f41505cf6312f2e61ee8bfebe665326cc1fb231933bf0861e056f16"
   },
   {
-    "jar": "empirecraft-weavers-1.2.1.jar",
+    "jar": "empirecraft-weavers-1.2.2.jar",
     "key": "weavers-templates",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "sha256": "30c30bea11b44c5d127aeb367844f362ef06d1dc3b2e768c49832ca20e42230c",
-    "note": "Шаблони середньовічної палітри (20 шт) для фарбувального чану weaversparadise: у 1.21.1-jar ассети шаблонів є, але жоден предмет не зареєстрований (рецепти лишились у мертвій розкладці recipes/). Цей мод реєструє empirecraft_weavers:dye_template_* з текстурами weaversparadise:item/medieval/*, дає 20 рецептів (папір + нитка + пігмент + додаток, для візерунків — ще й другий пігмент) і власну вкладку креативу"
+    "sha256": "826f9d1da7e3b1ec7749e62b27d86a0cd29f4a8b9ae84b8f4fa3f78c89e2bda7",
+    "note": "Шаблони середньовічної палітри (19+1) для фарбувального чану weaversparadise + реєстрація льняних матеріалів і одягу (weaversparadise:linen_*, shirt_linen, pants_linen, skirt_linen, long_sleeve_linen, linen_cape) у вкладках креативу."
   },
   {
     "jar": "empirecraft-wildlife-1.0.2.jar",
@@ -2468,7 +2468,7 @@
     "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
   },
   {
-    "jar": "weaversparadise-1.6.4-empirecraft.9.jar",
+    "jar": "weaversparadise-1.6.4-empirecraft.10.jar",
     "key": "weaversparadise",
     "modrinth": "weavers-paradise",
     "curseforge": "weavers-paradise",
@@ -2483,8 +2483,8 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "weaversparadise-1.6.4.jar",
-    "sha256": "b716cad758644321ae7a0e3b4c1ef437473440d9ea6b3872600830559389591b",
-    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді."
+    "sha256": "ef5655d60bd9323e86cebdcd2e95b52d8323ea042b55629a1b682f57ebc0f234",
+    "note": "Апстрім 1.6.4 патчено під Empirecraft: вбудовані красители weaversparadise (BuiltInDyeTypes) вимкнено в байткоді, лишились середньовічні шаблони з empirecraft_weavers; рецепти modern/pride/jeans вирізано."
   },
   {
     "jar": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",

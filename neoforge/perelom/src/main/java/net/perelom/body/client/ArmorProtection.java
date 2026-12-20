@@ -151,9 +151,50 @@ public final class ArmorProtection {
       return def;
    }
 
+   private static final java.util.Set<String> NON_PLATE = java.util.Set.of("chainmail", "rusted", "leather", "linen", "coif", "gambeson", "hat", "cap", "hood");
+
+   /** 1.0 when a closed plate helmet is worn, 0.7 when there is no plate helmet or the visor is raised. */
+   public static float headFactor(Player player) {
+      boolean plate = false;
+      for (ItemStack piece : pieces(player.getItemBySlot(EquipmentSlot.HEAD))) {
+         String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(piece.getItem()).toString();
+         String ns = id.substring(0, Math.max(0, id.indexOf(':')));
+         String path = id.substring(id.indexOf(':') + 1);
+         if (ns.equals("epicknights_open_helms")) {
+            return 0.7F;
+         }
+         if (path.contains("helmet")) {
+            boolean nonPlate = false;
+            for (String w : NON_PLATE) {
+               if (path.contains(w)) {
+                  nonPlate = true;
+                  break;
+               }
+            }
+            if (!nonPlate) {
+               plate = true;
+            }
+         }
+      }
+      return plate ? 1.0F : 0.7F;
+   }
+
+   private static float groupFactor(Player player, BodyPart.BodyGroup group) {
+      return group == BodyPart.BodyGroup.HEAD ? headFactor(player) : 1.0F;
+   }
+
    public static float percent(Player player, BodyPart.BodyGroup group) {
-      float p = defense(player, group) / 20.0F;
+      float p = defense(player, group) * groupFactor(player, group) / 10.0F;
       return Math.max(0.0F, Math.min(1.0F, p));
+   }
+
+   /** Extra protection boots give against damage kinds that hit the whole leg: explosions, bites, falling blocks. */
+   private static float bootsKindFactor(Kind kind) {
+      return switch (kind) {
+         case EXPLOSION, BITE, FALLING_BLOCK -> 1.5F;
+         case PROJECTILE -> 0.75F;
+         default -> 0.0F;
+      };
    }
 
    public static float protection(Player player, BodyPart.BodyGroup group, Kind kind) {
@@ -166,7 +207,11 @@ public final class ArmorProtection {
             epf += slotEnchant(player, slot, kind) * w[0];
          }
       }
-      float armorPart = Math.min(20.0F, def * kind.armorFactor) / 25.0F;
+      def *= groupFactor(player, group);
+      if (group == BodyPart.BodyGroup.LEFT_LEG || group == BodyPart.BodyGroup.RIGHT_LEG) {
+         def += slotDefense(player, EquipmentSlot.FEET) * bootsKindFactor(kind);
+      }
+      float armorPart = Math.min(20.0F, def * 2.0F * kind.armorFactor) / 25.0F;
       float enchPart = Math.min(20.0F, epf) / 25.0F;
       return 1.0F - (1.0F - armorPart) * (1.0F - enchPart);
    }
@@ -195,6 +240,9 @@ public final class ArmorProtection {
       List<Component> lines = new ArrayList<>();
       lines.add(Component.translatable("gui.perelom.armor.percent", Math.round(percent(player, group) * 100.0F)).withColor(ratingColor(percent(player, group))));
       for (Kind kind : Kind.values()) {
+         if (kind == Kind.FALL) {
+            continue;
+         }
          float score = protection(player, group, kind);
          lines.add(Component.translatable(kind.key).append(": ").append(Component.translatable(ratingKey(score))).withColor(ratingColor(score)));
       }

@@ -74,6 +74,12 @@ public final class InventoryClicks {
 
       if (var0 == var4.inventoryMenu && var1 >= 0 && var1 < var0.slots.size()) {
          Slot var5 = var0.getSlot(var1);
+         LayerInventory varLayers = ((LayerInventoryAccess)var0).empirecraft$layers();
+         if (varLayers != null && varLayers.owns(var5) && !varLayers.expanded()) {
+            varLayers.refresh();
+            var0.broadcastChanges();
+            return true;
+         }
          if (var3 == ClickType.QUICK_MOVE || var3 == ClickType.THROW) {
             PanelCurios var6 = var0 instanceof PanelCuriosAccess var7 ? var7.empirecraft$curios() : null;
             if (var6 != null && var6.owns(var5)) {
@@ -181,6 +187,7 @@ public final class InventoryClicks {
                      }
 
                      var15.set(LayerData.wrap(var24));
+                     ((LayerInventoryAccess)var0).empirecraft$layers().refresh();
                      var0.broadcastChanges();
                      return true;
                   } else {
