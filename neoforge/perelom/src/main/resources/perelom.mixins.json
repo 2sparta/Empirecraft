@@ -9,7 +9,7 @@
   ],
   "client": [
     "RenderChunkRegionFluidMixin",
-    "SectionCompilerFluidMixin"
+    "BlockRenderDispatcherFluidMixin"
   ],
   "injectors": {
     "defaultRequire": 1
