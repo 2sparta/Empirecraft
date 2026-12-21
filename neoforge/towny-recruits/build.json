@@ -1,8 +1,9 @@
 {
-  "name": "townyrecruits-1.5.2-empirecraft.9.jar",
+  "name": "townyrecruits-1.5.2-empirecraft.10.jar",
   "compile_mods": [
     "recruits-1.21.1-*.jar",
-    "empirecraft-towns-*.jar"
+    "empirecraft-towns-*.jar",
+    "epic-knights-thirty-years-war-*.jar"
   ],
   "compile_nested": {
     "journeymap-neoforge-1.21.1-*.jar": "META-INF/jarjar/journeymap-api-"

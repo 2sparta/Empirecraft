@@ -281,6 +281,7 @@ public final class InGameTest {
         stage5(mayor, chief, console, ids);
         captures(mayor, chief, console, ids);
         recruitSpawn(mayor, chief, console, ids);
+        weapons(mayor, chief, console);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -697,6 +698,101 @@ public final class InGameTest {
             fresh(mayor, "emc recruit spawn");
             check(mayor.heardText("недоступне") && mayor.heardText("Київ"), "a lost pick falls back to the capital: " + mayor.last());
         });
+    }
+
+    /** Recruits with Thirty Years War firearms and polearms, and Siegeworks' siege engineers. */
+    private static void weapons(Probe mayor, Probe chief, Console console) {
+        Object[] unit = new Object[3]; // musketeer, target, pikeman
+        float[] health = new float[1];
+        STEPS.add(() -> {
+            // fake players hold no chunks: keep the firing line loaded first, or the units unload and drop out of the army
+            for (int dx = -1; dx <= 1; dx++) mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + dx, mayor.getBlockZ() >> 4, true);
+            wait = 40;
+        });
+        STEPS.add(() -> {
+            runConsole(console, "emc stats add 5 5 Тестова_Русь");
+            var level = mayor.serverLevel();
+            var shooter = (net.minecraft.world.entity.Mob) spawn("recruits:crossbowman", mayor);
+            // a stone range high above the town: open sky between the lines, and nobody falls to death
+            int ground = 250;
+            for (int dx = -3; dx <= 9; dx++) level.setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX() + dx, ground - 1, mayor.getBlockZ()),
+                    net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            shooter.moveTo(mayor.getBlockX() + 0.5, ground, mayor.getBlockZ() + 0.5, 0, 0);
+            check(hire(shooter, mayor), "a crossbowman is hired: " + mayor.last());
+            shooter.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(item("thirtyyearswar:baroque_matchlock_musket")));
+            var inventory = (net.minecraft.world.SimpleContainer) invoke(shooter, "getInventory");
+            inventory.setItem(10, new ItemStack(item("thirtyyearswar:paper_cartridge"), 3));
+            invoke(shooter, "setShouldRanged", true);
+            // the target: a bandit's recruit while the two nations are at war (vanilla monsters are trimmed from the pack)
+            runConsole(console, "emc stats add 5 5 Розбійники_Вовки");
+            runConsole(console, "emc diplo war Русь_Тестова Вовча_Зграя");
+            var foe = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+            check(hire(foe, chief), "the bandits hire a recruit: " + chief.last());
+            foe.moveTo(shooter.getX() + 8, ground, shooter.getZ(), 0, 0);
+            foe.setNoAi(true);
+            unit[0] = shooter;
+            unit[1] = foe;
+            check(Boolean.TRUE.equals(call("ua.townyrecruits.Guns", "gun", shooter.getMainHandItem())), "the TYW musket is a gun for recruits");
+            check("thirtyyearswar:paper_cartridge".equals(call("ua.townyrecruits.Guns", "ammo", shooter.getMainHandItem())), "it is loaded with paper cartridges");
+            // a pikeman: Epic Knights / TYW polearms are swords for Villager Recruits
+            var pikeman = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+            var pike = new ItemStack(item("thirtyyearswar:baroque_steel_pike"));
+            check(pike.getItem() instanceof net.minecraft.world.item.SwordItem, "a TYW pike is a melee weapon");
+            pikeman.moveTo(shooter.getX() - 2, ground, shooter.getZ(), 0, 0);
+            pikeman.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, pike);
+            unit[2] = pikeman;
+            // Siegeworks: siege engines are crewed by Villager Recruits' siege engineers
+            var engineer = (net.minecraft.world.entity.LivingEntity) spawn("recruits:siege_engineer", mayor);
+            check(Boolean.TRUE.equals(call("me.mss1r.siegeworks.api.SiegeOperatorRegistry", "isRegisteredOperator", engineer)),
+                    "Siegeworks accepts the recruits' siege engineer as a crew");
+            var culverin = net.minecraft.world.entity.EntityType.byString("siegeworks:culverin").orElseThrow().create(level);
+            culverin.moveTo(engineer.getX() + 2, engineer.getY(), engineer.getZ(), 0, 0);
+            level.addFreshEntity(culverin);
+            check(culverin.isAlive(), "a culverin stands next to the engineer");
+            engineer.discard();
+            culverin.discard();
+            wait = 80; // the army register picks both units up every 40 ticks
+        });
+        STEPS.add(() -> {
+            var shooter = (net.minecraft.world.entity.Mob) unit[0];
+            var foe = (net.minecraft.world.entity.LivingEntity) unit[1];
+            shooter.setTarget(foe);
+            health[0] = foe.getHealth();
+            LOG.info("musketeer at start: {}", call("ua.townyrecruits.TywGunGoal", "why", shooter));
+            check(shooter.getTarget() == foe, "at war, the musketeer takes the bandit as a target");
+            LOG.info("musket reload ticks: {}", call("ua.townyrecruits.TywGuns", "reload", shooter.getMainHandItem()));
+            wait = 160; // a matchlock takes 52 ticks to load
+        });
+        STEPS.add(() -> {
+            var shooter = (net.minecraft.world.entity.Mob) unit[0];
+            var foe = (net.minecraft.world.entity.LivingEntity) unit[1];
+            var inventory = (net.minecraft.world.SimpleContainer) invoke(shooter, "getInventory");
+            int left = inventory.getItem(10).getCount();
+            LOG.info("musketeer: cartridges {}, foe {} -> {} alive={}; {}", left, health[0], foe.getHealth(), foe.isAlive(),
+                    call("ua.townyrecruits.TywGunGoal", "why", shooter));
+            check(left < 3, "the musketeer spent a cartridge: " + left);
+            check(!foe.isAlive() || foe.getHealth() < health[0], "the shot hit the target: " + foe.getHealth());
+            check(((net.minecraft.world.entity.Mob) unit[2]).getMainHandItem().getItem() instanceof net.minecraft.world.item.SwordItem, "the pikeman keeps the pike");
+            for (Object o : unit) ((net.minecraft.world.entity.Entity) o).discard();
+            for (int dx = -3; dx <= 9; dx++) mayor.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX() + dx, 249, mayor.getBlockZ()),
+                    net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            for (int dx = -1; dx <= 1; dx++) mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + dx, mayor.getBlockZ() >> 4, false);
+            runConsole(console, "emc diplo peace Русь_Тестова Вовча_Зграя");
+        });
+    }
+
+    private static net.minecraft.world.item.Item item(String id) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(id)).orElseThrow(() -> new IllegalStateException("no item " + id));
+    }
+
+    private static Object invoke(Object target, String method, Object... args) {
+        try {
+            for (Method m : target.getClass().getMethods())
+                if (m.getName().equals(method) && m.getParameterCount() == args.length) return m.invoke(target, args);
+            throw new NoSuchMethodException(method);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     private static String currency() {

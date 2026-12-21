@@ -789,3 +789,17 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
 - Помічено (не етап 6): `townyrecruits` при старті сервера ставив валюту найму `minecraft:gold_ingot`, хоча в
   `config/recruits-server.toml` записано `tfc:metal/ingot/gold`. Виправлено в `townyrecruits-1.5.2-empirecraft.9`
   (рішення власника: золото TFC). Найм із меню бере ту саму валюту, що й звичайний.
+
+## Рекрути зі зброєю Thirty Years War і облогові машини Siegeworks
+
+- `townyrecruits-1.5.2-empirecraft.10`: найманий рекрут з мушкетом або пістолем `thirtyyearswar` у руці стріляє
+  паперовими патронами з рюкзака (новий `TywGunGoal`, тактика залпів спільна з лучниками). Класи TYW зачіпає
+  лише `TywGuns`; без мода поведінка та сама, що в .9. Холодна зброя TYW/Epic Knights для рекрутів і так мечі.
+- Siegeworks: машини обслуговують облогові інженери Villager Recruits через власну інтеграцію Siegeworks,
+  нового коду не треба. Знайдено помилку в самому Siegeworks (`siegeworks-neoforge-0.1.0-beta.11`, клієнт):
+  «повернути рекрута на машину» (`SiegeClientPlatformImpl$RecruitsBridge.returnToMount`) кличе
+  `com.talhanation.recruits.network.RecruitsNetwork` і `MessageBackToMountEntity`, яких у нашому форку
+  Villager Recruits немає, буде `NoClassDefFoundError` у клієнта. Решту 115 звертань Siegeworks до рекрутів
+  перевірено, вони є. Не виправлено: це чужий jar, а сорців форка рекрутів у репозиторії немає. Деталі — `docs/design/recruit-weapons.md`.
+- Перевірки: `run_server_itest.py` → `ITEST_PASS` (145 + 7): мушкетер на війні влучає в рекрута банди й витрачає патрон,
+  пікінер тримає піку, Siegeworks визнає інженера екіпажем. Живим клієнтом не перевірялось.
