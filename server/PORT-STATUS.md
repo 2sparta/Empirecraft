@@ -21,6 +21,9 @@
 | Оптимизация | добавлены Lithium, BadOptimizations, Saturn, FastSuite, Particle Core (+Fzzy Config), Krypton Reno; Ultra Fast Pregen — как инструмент предгенерации; Async отклонён (альфа). Разбор — `OPTIMIZATION.uk.md` |
 | `fauna`, `flora-integration` (региональный спавн) | перенесены в свой мод `mods/empirecraft-wildlife-1.0.0.jar`: спавн по TFC-климату карт и сезону TFC, правила в `wildlife_rules.json` |
 
+
+- `empirecraft-wildlife-1.0.3.jar` Правила видів завантажуються на старті сервера після реєстрації. Додано сезонні спроби появи оленя, кроля, тетерука й перепілки TFC з перевіркою SpawnPlacements. Водні види з’являються під поверхнею води.
+
 После переноса не хватало трёх зависимостей — скачаны и добавлены:
 `astikorcartsredux-1.2.4`, `teallib-1.3.teal`, `TFCRegistryAPI-1.21.x-1.2`.
 `verify_pack.py` → `PACK_VERIFY_PASS`, 123 jar, exit 0.
