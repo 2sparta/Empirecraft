@@ -68,6 +68,12 @@ Siegeworks уже вміє працювати з Villager Recruits: машину
 (посадити екіпаж на машину, цілитись, стріляти, зійти). Від нас тут нових кодів немає,
 in-game тест перевіряє, що Siegeworks визнає інженера екіпажем і що кульверина ставиться поруч.
 
+Кнопка «повернути рекрута на машину» в Siegeworks beta.11 кликала клас `RecruitsNetwork`, якого в нашому
+форку рекрутів немає, і клієнт падав з `NoClassDefFoundError`. З .11 клієнтський міксин `SiegeMountMixin`
+замінює цей метод: той самий пакет `MessageBackToMountEntity` іде через рідний канал рекрутів.
+Без Siegeworks міксин нічого не робить. Якщо Siegeworks оновиться і метод зміниться,
+`validation/verify_neoforge_pack.py` про це скаже.
+
 ## Перевірка стану
 
 `/emc debug` (оператор) — рядок `Рекрути: готово; schema 2, towns …` означає, що міст
@@ -83,7 +89,7 @@ python3 neoforge/sdk.py --local
 python3 neoforge/build.py towny-recruits
 ```
 
-Результат — `neoforge/dist/townyrecruits-1.5.2-empirecraft.10.jar`. Клієнтські класи,
+Результат — `neoforge/dist/townyrecruits-1.5.2-empirecraft.11.jar`. Клієнтські класи,
 `GunGoal` і міксини `PikePoseMixin`/`ProjectileMixin` беруться готовими з
 `prebuilt/townyrecruits-1.5.1-empirecraft.5.jar` (локально немає клієнтських класів Minecraft,
 а `musketmod` з паку прибрано). У GitHub Actions це робить workflow `neoforge-towns.yml`,
@@ -91,7 +97,8 @@ jar з `.sha256` — в артефакті `empirecraft-towns-stack`.
 
 ## Встановлення й відкат
 
-- Встановити: `townyrecruits-1.5.2-empirecraft.10.jar` у `server/mods` (потрібен `townyforge` ≥ 1.4.0).
+- Встановити: `townyrecruits-1.5.2-empirecraft.11.jar` у `server/mods` (потрібен `townyforge` ≥ 1.4.0).
+- Відкат на .10: повернути jar .10 з історії git, кнопка повернення на машину в Siegeworks знову валитиме клієнт.
 - Відкат на .9: повернути jar .9 з історії git, рекрути з рушницями TYW знову стоятимуть без пострілу.
 - Відкат на .8: повернути jar .8 з історії git — найм знову проситиме ванільний золотий злиток.
 - Відкат на .7: повернути попередній jar з історії git (.7 разом з `empirecraft-towns` 1.3.0). Увага: у .7 є падіння через мушкети, див. вище. Не ставити `…empirecraft.6` — він зібраний
