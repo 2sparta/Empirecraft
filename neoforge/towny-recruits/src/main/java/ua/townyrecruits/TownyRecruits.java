@@ -51,6 +51,7 @@ public final class TownyRecruits {
    public static final Logger LOG = LogUtils.getLogger();
 
    public TownyRecruits(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
+      container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, AppearanceEvents.CONFIG, "townyrecruits-appearance.toml");
       modBus.addListener(TacticalNetwork::init);
       modBus.addListener(ArmyMapNetwork::init);
       NeoForge.EVENT_BUS.register(this);

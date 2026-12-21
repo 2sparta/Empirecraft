@@ -1,49 +1,39 @@
 package ua.townyrecruits;
 
-import java.util.UUID;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
 
+/** The generator cycles eight palettes for each set of eight skins. */
 public final class Appearance {
-   public static final int SKIN_COUNT = 128;
+    public static final int SKIN_COUNT = 128;
 
-   private Appearance() {
-   }
+    public interface SyncedSkin {
+        int townyrecruits$getSkin();
+        void townyrecruits$setSkin(int skin);
+    }
 
-   private static long mix(long var0) {
-      var0 = (var0 ^ var0 >>> 30) * -4658895280553007687L;
-      var0 = (var0 ^ var0 >>> 27) * -7723592293110705685L;
-      return var0 ^ var0 >>> 31;
-   }
+    private final Random random = new Random();
+    private final List<Integer> common = new ArrayList<>();
+    private final List<Integer> uncommon = new ArrayList<>();
 
-   private static long seed(UUID var0, long var1) {
-      return mix(var0.getMostSignificantBits() ^ Long.rotateLeft(var0.getLeastSignificantBits(), 23) ^ var1);
-   }
+    // Draw without replacement within each palette pool.
+    int skin(double uncommonChance) {
+        boolean rare = random.nextDouble() < uncommonChance;
+        List<Integer> pool = rare ? uncommon : common;
+        if (pool.isEmpty()) {
+            for (int i = 0; i < SKIN_COUNT; i++) {
+                int tone = i % 8;
+                if ((tone >= 2 && tone <= 6) == rare) pool.add(i);
+            }
+            Collections.shuffle(pool, random);
+        }
+        return pool.removeLast();
+    }
 
-   public static int skin(UUID var0) {
-      return (int)Long.remainderUnsigned(seed(var0, -8247011489761232455L), 128L);
-   }
-
-   public static float height(UUID var0) {
-      long var1 = seed(var0, 7546944370292980417L);
-      int var3 = (int)Long.remainderUnsigned(var1, 10000L);
-      float var4 = (float)(mix(var1 ^ 3257665815644502181L) >>> 40) / 1.6777215E7F;
-      if (var3 < 9200) {
-         return 1.86F + 0.08F * var4;
-      } else if (var3 < 9700) {
-         return 1.98F + 0.14F * var4;
-      } else {
-         return var3 < 9900 ? 1.5F + 0.24F * var4 : 2.12F + 0.38F * var4;
-      }
-   }
-
-   public static float renderScale(UUID var0) {
-      return height(var0) / 2.0F;
-   }
-
-   public static float scale(UUID var0, float var1) {
-      return var1 > 0.0F ? height(var0) / var1 : 1.0F;
-   }
-
-   public static float eyeHeight(float var0, float var1, float var2) {
-      return Math.max(0.05F, Math.min(var2 - 0.1F, var0 * var1));
-   }
+    double scale(double chance) {
+        if (random.nextDouble() >= chance) return 1.0;
+        return 1.0 + (random.nextBoolean() ? 1 : -1) * (2 + random.nextInt(7)) / 100.0;
+    }
 }

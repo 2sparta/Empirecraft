@@ -1,7 +1,17 @@
 package ua.townyrecruits.mixin;
 
 import com.talhanation.recruits.client.gui.CommandScreen;
+import com.talhanation.recruits.client.gui.commandscreen.ICommandCategory;
+import com.talhanation.recruits.world.RecruitsGroup;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import ua.townyrecruits.client.TacticalCategory;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -13,6 +23,40 @@ import ua.townyrecruits.tactics.TacticalOrder;
    remap = false
 )
 public abstract class TacticalScreenMixin {
+   @Shadow private ICommandCategory currentCategory;
+   @Shadow @Final public Player player;
+   @Shadow private void setButtons() { throw new AssertionError(); }
+   @Shadow private List<RecruitsGroup> getGroups() { throw new AssertionError(); }
+   @Unique private List<UUID> townyrecruits$visible = List.of();
+   @Unique private List<UUID> townyrecruits$selected = List.of();
+
+   // The fork updates counts every tick, but the prebuilt category sets active only at creation.
+   @Inject(method = "setButtons", at = @At("TAIL"))
+   private void townyrecruits$rememberGroups(CallbackInfo ci) {
+      if (!(currentCategory instanceof TacticalCategory)) return;
+      var groups = getGroups();
+      townyrecruits$visible = groups.stream().map(RecruitsGroup::getUUID).toList();
+      townyrecruits$selected = townyrecruits$active(groups);
+      if (townyrecruits$selected.isEmpty()) {
+         player.displayClientMessage(Component.literal(groups.isEmpty()
+               ? "Тактика: підійдіть до рекрутів свого загону."
+               : "Тактика: виберіть хоча б один загін."), true);
+      }
+   }
+
+   @Unique
+   private static List<UUID> townyrecruits$active(List<RecruitsGroup> groups) {
+      return groups.stream().filter(g -> !g.isDisabled()).map(RecruitsGroup::getUUID).toList();
+   }
+
+   @Inject(method = "containerTick", at = @At("TAIL"))
+   private void townyrecruits$refreshGroups(CallbackInfo ci) {
+      if (!(currentCategory instanceof TacticalCategory)) return;
+      var groups = getGroups();
+      if (!townyrecruits$visible.equals(groups.stream().map(RecruitsGroup::getUUID).toList())
+            || !townyrecruits$selected.equals(townyrecruits$active(groups))) setButtons();
+   }
+
    @Inject(
       method = {"sendMovementCommandToServer"},
       at = {@At("HEAD")},

@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/2sparta/EmpirecraftPack/issues"
 
 [[mods]]
 modId="townyrecruits"
-version="1.5.2.11"
+version="1.5.2.12"
 displayName="Towny Recruits Bridge"
 displayTest="MATCH_VERSION"
 description='''Factions, formations, terrain previews, routes, cavalry manoeuvres, disciplined volleys, national regiments, morale, desertion, JourneyMap armies and regimental banners on top of the Recruits mod, wired to the Empirecraft towns mod instead of the Towny plugin.'''
