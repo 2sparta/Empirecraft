@@ -227,6 +227,34 @@ def check_optional_tyw(classes_by_jar: dict, problems: list):
             problems.append(f"{jar}: {direct[:5]} name Thirty Years War classes; only TywGuns may (the mod is optional)")
 
 
+SIEGE_BRIDGE = "me/mss1r/siegeworks/platform/neoforge/SiegeClientPlatformImpl$RecruitsBridge.class"
+BACK_TO_MOUNT = "com/talhanation/recruits/network/MessageBackToMountEntity.class"
+UUID_PAIR = b"(Ljava/util/UUID;Ljava/util/UUID;)V"
+
+
+def check_siege_mount(jars, problems):
+    """Siegeworks' "return to the engine" calls RecruitsNetwork, missing in our recruits fork; townyrecruits'
+    client mixin SiegeMountMixin replaces it. Fail when the mixin is gone or its target / message changed shape."""
+    found = {}
+    for jar in jars:
+        with zipfile.ZipFile(jar) as archive:
+            names = set(archive.namelist())
+            for entry in (SIEGE_BRIDGE, BACK_TO_MOUNT):
+                if entry in names:
+                    found[entry] = (jar.name, archive.read(entry))
+            if "townyrecruits.mixins.json" in names:
+                found["mixins"] = (jar.name, archive.read("townyrecruits.mixins.json"))
+    if SIEGE_BRIDGE not in found:
+        return
+    jar, data = found[SIEGE_BRIDGE]
+    if b"returnToMount" not in data or UUID_PAIR not in data:
+        problems.append(f"{jar}: RecruitsBridge.returnToMount(UUID, UUID) changed; check townyrecruits SiegeMountMixin")
+    if BACK_TO_MOUNT not in found or UUID_PAIR not in found[BACK_TO_MOUNT][1]:
+        problems.append("recruits: MessageBackToMountEntity(UUID, UUID) is missing; Siegeworks cannot return crews to engines")
+    if "mixins" not in found or b"SiegeMountMixin" not in found["mixins"][1]:
+        problems.append("townyrecruits: SiegeMountMixin is missing; Siegeworks' return-to-engine button crashes the client")
+
+
 TOWNS_PACKAGE = "ua/empirecraft/townyforge/"
 OBJECT_MEMBERS = {"<init>", "equals", "hashCode", "toString", "getClass", "clone", "notify", "notifyAll", "wait", "finalize"}
 _DECLARED = {}
@@ -288,6 +316,7 @@ def main():
     check_contracts(classes_by_jar, problems)
     check_optional_muskets(classes_by_jar, seen_ids, problems)
     check_optional_tyw(classes_by_jar, problems)
+    check_siege_mount(jars, problems)
     warnings = [p for p in problems if p.split(":", 1)[0] in KNOWN_ISSUES]
     problems = [p for p in problems if p not in warnings]
     for jar in sorted({w.split(":", 1)[0] for w in warnings}):
