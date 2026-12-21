@@ -142,6 +142,9 @@ python3 build.py provenance
 
 ## Towny → `townyforge` (мод вместо плагина), 05.12.2026
 
+
+- `empirecraft-towns-1.4.3.jar` Команда /provision deposit приймає їжу TFC за показником голоду (100 одиниць за бал), відхиляє зіпсовану без списання. Без TFC діють ванільна їжа й доба у 24 000 тактів.
+
 Бридж `empirecraft_townymap` переносился с расчётом на нативный провайдер
 `ua.empirecraft.townyforge.TownyForge` (`integrationSnapshot()`/`feudalMap()`); провайдера
 не существовало ни в паке, ни в исходниках. Написан мод `mods/empirecraft-towns-1.0.0.jar`

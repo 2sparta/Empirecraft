@@ -1092,7 +1092,7 @@ public final class TownCommands {
         }
         long added = Provisions.deposit(town, player);
         if (added <= 0) {
-            say(context, "У руці немає їжі");
+            say(context, added < 0 ? "Зіпсовану їжу не можна здати в комору" : "У руці немає їжі");
             return 0;
         }
         store.setDirty();

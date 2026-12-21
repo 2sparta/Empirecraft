@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="townyforge"
-version = "1.4.2"
+version = "1.4.3"
 displayName="Empirecraft Towns"
 description='''Міста, нації та захист землі в самому моді: /town і /nation без Bukkit-плагіна. Дані віддає карті через integrationSnapshot().'''
 [[dependencies.townyforge]]
@@ -20,7 +20,7 @@ ordering="NONE"
 side="BOTH"
 [[dependencies.townyforge]]
 modId="tfc"
-type="required"
+type="optional"
 versionRange="[4.0.0,)"
 ordering="AFTER"
 side="BOTH"

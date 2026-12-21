@@ -79,7 +79,8 @@ public final class TownyForge {
     public static long calendarDay() {
         MinecraftServer current = server;
         if (current == null) return 0;
-        return net.dries007.tfc.util.calendar.Calendars.get(current.overworld()).getTotalCalendarDays();
+        return net.neoforged.fml.ModList.get().isLoaded("tfc")
+                ? TfcSupport.calendarDay(current) : current.overworld().getDayTime() / 24000L;
     }
 
     private void ticking(ServerTickEvent.Post event) {
