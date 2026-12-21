@@ -227,13 +227,6 @@ public final class TownCommands {
         }
         String dimension = player.level().dimension().location().toString();
         ChunkPos chunk = player.chunkPosition();
-        // Claims are a cost and a border: one chunk per resident, and every new
-        // chunk has to touch the town or it turns into a scatter of outposts.
-        int limit = Math.max(4, town.residents.size() * 4);
-        if (town.claims.size() >= limit) {
-            say(context, "Ліміт міста — " + limit + " чанків; приймайте жителів, щоб розширити");
-            return 0;
-        }
         if (store.townAt(dimension, chunk.x, chunk.z) != null) {
             say(context, "Цей чанк уже зайнятий");
             return 0;
