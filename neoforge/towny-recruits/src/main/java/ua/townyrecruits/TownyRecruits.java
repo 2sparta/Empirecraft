@@ -121,6 +121,7 @@ public final class TownyRecruits {
             }
 
             if (Guns.present()) var2.goalSelector.addGoal(0, new GunGoal(var2));
+            if (Guns.tyw()) var2.goalSelector.addGoal(0, new TywGunGoal(var2));
             var2.goalSelector.addGoal(0, new ArcherGoal(var2));
          }
       }
