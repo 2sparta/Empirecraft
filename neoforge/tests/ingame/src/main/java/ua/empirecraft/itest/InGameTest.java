@@ -343,8 +343,8 @@ public final class InGameTest {
             check(mayor.heardText("Розвиток: 3,5 / +0,1") && mayor.heardText("Людський ресурс: 2 / +1,33"), "/t info shows development and manpower");
             check(mayor.heardText("Ліміт армії: 0 / 20") && mayor.heardText("Ополчення: 0 / 0"), "/t info shows army and militia");
             run(mayor, "t menu");
-            check(name(mayor, 19).startsWith("Розвиток: 3,5") && name(mayor, 23).startsWith("Ліміт армії"), "/t menu shows the stats");
-            click(mayor, 41);
+            check(name(mayor, 10).startsWith("Розвиток: 3,5") && name(mayor, 14).startsWith("Ліміт армії"), "/t menu shows the stats");
+            click(mayor, 32);
         });
         STEPS.add(() -> {
             check(name(mayor, 20).equals("Рекрут") && lore(mayor, 20).contains("5 золотих злитків"), "recruit price from Villager Recruits: " + lore(mayor, 20));
@@ -352,10 +352,10 @@ public final class InGameTest {
             click(mayor, 45);
         });
         STEPS.add(() -> {
-            click(mayor, 39);
+            click(mayor, 30);
         });
         STEPS.add(() -> {
-            check(name(mayor, 0).contains("Вишгород — рівень 1") && lore(mayor, 0).contains("До рівня 2: розвиток 3"), "village page shows level: " + name(mayor, 0));
+            check(name(mayor, 0).contains("Вишгород - рівень 1") && lore(mayor, 0).contains("До рівня 2: розвиток 3"), "village page shows level: " + name(mayor, 0));
             mayor.closeContainer();
             runConsole(console, "emc stats show Тестова_Русь");
             check(console.heardText("Розвиток: 3,5"), "admin sees the stats");
@@ -661,12 +661,20 @@ public final class InGameTest {
             fresh(mayor, "emc recruit hire recruit");
             check(mayor.heardText("Не вистачає"), "no gold, no hire: " + mayor.last());
             mayor.getInventory().add(new ItemStack(gold, 7));
+            fresh(mayor, "t menu");
+            click(mayor, 32);
+        });
+        STEPS.add(() -> {
+            var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
+            var gold = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(currency()));
             var app = ledger.get(ledger.recruitSpawn.get(mayor.getUUID()));
             var area = new net.minecraft.world.phys.AABB(app.x - 3, -64, app.z - 3, app.x + 4, 320, app.z + 4);
             int before = server.overworld().getEntities((net.minecraft.world.entity.Entity) null, area, e -> net.minecraft.world.entity.EntityType.getKey(e.getType()).getNamespace().equals("recruits")).size();
-            fresh(mayor, "emc recruit hire recruit");
+            mayor.heard.clear();
+            click(mayor, 20);
+            mayor.closeContainer();
             int left = mayor.getInventory().countItem(gold);
-            check(mayor.heardText("Найнято") && mayor.heardText("Острог"), "hired from the menu command: " + mayor.last());
+            check(mayor.heardText("Найнято") && mayor.heardText("Острог"), "hired by menu click: " + mayor.last());
             check(left == 2, "5 gold is paid: " + left);
             counted[0] = before;
             wait = 5;

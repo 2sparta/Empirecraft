@@ -28,6 +28,12 @@ public final class RegistryRulesTest {
         raids();
         captures();
         recruitPoints();
+        int[] main = {2}, other = {64}, offhand = {4};
+        var payment = new HirePayment<>(java.util.List.of(main, other, offhand),
+                stack -> stack == other ? 0 : stack[0]);
+        check(payment.count() == 6, "gold across main inventory and offhand");
+        payment.take(5, (stack, amount) -> stack[0] -= amount);
+        check(payment.count() == 1 && offhand[0] == 1 && other[0] == 64, "only gold debited once");
         System.out.println("REGISTRY_TESTS_PASS checks=" + checks);
     }
 

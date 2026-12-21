@@ -22,7 +22,7 @@ final class TownPages {
 
     static void town(ServerPlayer player, Session session, RegistryMenu menu) {
         Optional<Countries.Country> found = Countries.of(player.getUUID());
-        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити"), player::closeContainer);
+        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
         if (found.isEmpty()) {
             menu.put(22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі",
                     "Заснуйте свою: /town new <назва>", "або попросіть мера прийняти вас."), null);
@@ -35,39 +35,42 @@ final class TownPages {
         menu.put(4, Menus.icon(bandit ? "red_flag" : "crown", Items.WHITE_BANNER, country.name() + (bandit ? " (розбійники)" : ""),
                 "Жителів: " + country.residents().size(),
                 "Нація: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName())), null);
-        menu.put(19, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
-                "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби — ратуша, бібліотека, будівлі лігва.",
+        menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
+                "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша, бібліотека, будівлі лігва.",
                 "Витрачається на найм рекрутів."), null);
-        menu.put(21, Menus.icon("people", Items.PLAYER_HEAD, lines.get(1),
-                "Поточний запас / приріст за добу.", "Села дають людей щодоби (більше з рівнем),", "хати й казарми — разово.",
+        menu.put(12, Menus.icon("people", Items.PLAYER_HEAD, lines.get(1),
+                "Поточний запас / приріст за добу.", "Села дають людей щодоби (більше з рівнем),", "хати й казарми - разово.",
                 "Витрачається на найм рекрутів."), null);
-        menu.put(23, Menus.icon("garrison", Items.IRON_SWORD, lines.get(2),
+        menu.put(14, Menus.icon("garrison", Items.IRON_SWORD, lines.get(2),
                 "Рекрутів у держави / ліміт.", "Старт " + (bandit ? 6 : 15) + ", максимум " + (bandit ? 120 : 240) + ".",
                 "Фортеця +5, село +3, військові будівлі."), null);
-        menu.put(25, Menus.icon("wheat", Items.WOODEN_SWORD, lines.get(3),
+        menu.put(16, Menus.icon("wheat", Items.WOODEN_SWORD, lines.get(3),
                 "Скликане ополчення / скільки можна скликати.", "Лише села 3-го рівня й вище:", "база 2 + корчма, кузня, вежа, майданчик.",
                 "Максимум 100."), null);
-        menu.put(37, Menus.icon("castle", Items.STONE_BRICKS, "Будівлі й заявки", "Реєстр поселень і будівель: /emc buildings"),
+        menu.put(28, Menus.icon("castle", Items.STONE_BRICKS, "Будівлі й заявки", "Реєстр поселень і будівель: /emc buildings"),
                 () -> Menus.openHome(player));
-        menu.put(39, Menus.icon("map", Items.HAY_BLOCK, "Села й рівні", "Рівень кожного села, ополчення й люди."), () -> {
+        menu.put(30, Menus.icon("map", Items.HAY_BLOCK, "Села й рівні", "Рівень кожного села, ополчення й люди."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.VILLAGES);
         });
-        menu.put(41, Menus.icon("recruitment", Items.IRON_HELMET, "Рекрути", "Ціни найму й доступні загони."),
+        menu.put(32, Menus.icon("recruitment", Items.IRON_HELMET, "Рекрути", "Ціни найму й доступні загони."),
                 () -> Menus.open(player, session, Page.RECRUITS));
-        menu.put(43, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
+        menu.put(34, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
         if (net.neoforged.fml.ModList.get().isLoaded("empirecraft_feudal"))
-            menu.put(31, Menus.icon("treaty", Items.WRITABLE_BOOK, "Казна, ринок, договори", "Меню Feudal: /feudal menu"), () -> run(player, "feudal menu"));
+            menu.put(40, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
     }
 
     static void recruits(ServerPlayer player, Session session, RegistryMenu menu) {
-        menu.put(45, Menus.icon("back", Items.ARROW, "Назад"), () -> Menus.open(player, session, Page.TOWN));
+        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", "До меню держави"), () -> Menus.open(player, session, Page.TOWN));
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         if (found.isEmpty()) {
             menu.put(22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі"), null);
             return;
         }
         Stats.View v = Stats.view(found.get().id());
+        if (RecruitHire.requiresNation(found.get()))
+            menu.put(13, Menus.icon("locked", Items.BARRIER, "Місто не в нації",
+                    "Для найму створіть націю або вступіть до неї."), null);
         Stats.Cost recruit = Stats.cost("recruit");
         Stats.Cost shieldman = Stats.cost("recruit_shieldman");
         menu.put(4, Menus.icon("garrison", Items.IRON_SWORD, "Армія: " + v.armyUsed() + " / " + v.armyLimit(),
@@ -77,20 +80,20 @@ final class TownPages {
                 "Ціна: " + gold("RecruitCost") + ", людський ресурс " + num(recruit.manpower()) + ", розвиток " + num(recruit.development()),
                 "Звичайний військовий, основа армії.",
                 afford(v, recruit) ? "Вистачає на найм." : "Зараз не вистачає людей або розвитку.",
-                "Клік — найняти: з'явиться в місці появи"), () -> hire(player, session, "recruit"));
+                "Клік - найняти: з'явиться в місці появи"), () -> hire(player, session, "recruit"));
         List<String> shield = new ArrayList<>(List.of(
                 "Ціна: " + gold("ShieldmanCost") + ", людський ресурс " + num(shieldman.manpower()) + ", розвиток " + num(shieldman.development()),
                 "Більше здоров'я й шкоди, але повільніший."));
         shield.add(v.bandit() ? "У розбійників щитоносців немає." : v.shieldmen() ? "Відкрито для вашої держави."
                 : "Закрито: збудуйте «Школу щитоносців» у місті.");
-        if (v.shieldmen()) shield.add("Клік — найняти: з'явиться в місці появи");
+        if (v.shieldmen()) shield.add("Клік - найняти: з'явиться в місці появи");
         menu.put(24, Menus.glint(Menus.icon(null, v.shieldmen() ? Items.SHIELD : Items.BARRIER, "Щитоносець", shield.toArray(String[]::new)),
                 v.shieldmen()), v.shieldmen() ? () -> hire(player, session, "recruit_shieldman") : null);
         spawnPoints(player, session, menu, found.get());
         menu.put(40, Menus.icon("help", Items.OAK_SIGN, "Як найняти",
                 "Натисніть на рекрута чи щитоносця вище:", "новий найманець з'явиться у вибраному",
                 "місті чи фортеці (або в головному поселенні).", "Злитки беруться з інвентаря, людський ресурс",
-                "і розвиток — з запасу держави.", "Можна й по-старому: клік по рекруту в місті."), null);
+                "і розвиток - з запасу держави.", "Можна й по-старому: клік по рекруту в місті."), null);
     }
 
     /** Stage 6: where hired recruits appear. Only cities and fortresses (a band: its lair); none picked → the main one. */
@@ -101,7 +104,7 @@ final class TownPages {
         boolean auto = chosen == null || options.stream().noneMatch(a -> a.id == chosen);
         menu.put(28, Menus.glint(Menus.icon(null, Items.COMPASS, "Головне поселення" + (auto ? " (вибрано)" : ""),
                 main == null ? "Міст і фортець немає" : Capturing.typeName(main) + " «" + main.name + "»",
-                "Столиця: найстаріше місто держави.", RecruitHire.where(player, country), "Клік — з'являтися тут"), auto),
+                "Столиця: найстаріше місто держави.", RecruitHire.where(player, country), "Клік - з'являтися тут"), auto),
                 () -> spawnExec(player, session, null));
         int slot = 29;
         for (Application a : options) {
@@ -109,7 +112,7 @@ final class TownPages {
             boolean picked = !auto && a.id == chosen;
             menu.put(slot++, Menus.glint(Menus.icon(null, "fortress".equals(a.settlementType) ? Items.STONE_BRICKS : Items.BELL,
                     Capturing.typeName(a) + " «" + a.name + "»" + (picked ? " (вибрано)" : ""),
-                    a.x + " " + a.y + " " + a.z, "Клік — рекрути з'являтимуться тут"), picked),
+                    a.x + " " + a.y + " " + a.z, "Клік - рекрути з'являтимуться тут"), picked),
                     () -> spawnExec(player, session, String.valueOf(a.id)));
         }
         if (options.isEmpty())
@@ -131,7 +134,7 @@ final class TownPages {
     }
 
     static void villages(ServerPlayer player, Session session, RegistryMenu menu) {
-        menu.put(49, Menus.icon("back", Items.ARROW, "Назад"), () -> Menus.open(player, session, Page.TOWN));
+        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", "До меню держави"), () -> Menus.open(player, session, Page.TOWN));
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         List<Growth.Village> villages = found.isEmpty() ? List.of()
                 : Growth.of(EmpireRegistry.ledger(), EmpireRegistry.catalog(), EmpireRegistry.settings(), found.get().id()).villages();
@@ -139,10 +142,10 @@ final class TownPages {
         Menus.list(player, session, menu, villages, village -> {
             String next = village.level() - 1 < levels.length
                     ? "До рівня " + (village.level() + 1) + ": розвиток " + num(levels[village.level() - 1]) : "Максимальний рівень";
-            return Menus.glint(Menus.icon(null, Items.HAY_BLOCK, village.name() + " — рівень " + village.level(),
+            return Menus.glint(Menus.icon(null, Items.HAY_BLOCK, village.name() + " - рівень " + village.level(),
                     "Розвиток села: " + num(village.development()), next,
                     "Ополчення: " + num(village.militia()) + (village.level() < EmpireRegistry.settings().militiaMinLevel ? " (з 3-го рівня)" : ""),
-                    "Людей за добу: +" + num(village.manpowerDaily()), resourceLine(village.id()), "Клік — ресурси й скрині села"), village.level() >= 5);
+                    "Людей за добу: +" + num(village.manpowerDaily()), resourceLine(village.id()), "Клік - ресурси й скрині села"), village.level() >= 5);
         }, village -> {
             session.view = village.id();
             Menus.open(player, session, Page.VILLAGE);
@@ -159,8 +162,8 @@ final class TownPages {
     /** One village: resource type, chests, what waits in the village store. */
     static void village(ServerPlayer player, Session session, RegistryMenu menu) {
         Application a = EmpireRegistry.ledger().get(session.view);
-        menu.put(45, Menus.icon("back", Items.ARROW, "До сіл"), () -> Menus.open(player, session, Page.VILLAGES));
-        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити"), player::closeContainer);
+        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", "До списку сіл"), () -> Menus.open(player, session, Page.VILLAGES));
+        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
         if (!Villages.isVillage(a)) return;
         List<String> info = Villages.describe(a);
         menu.put(4, Menus.icon("map", Items.HAY_BLOCK, info.get(0), info.subList(1, info.size()).toArray(String[]::new)), null);
@@ -172,7 +175,7 @@ final class TownPages {
             boolean chosen = key.equals(state.resource) || key.equals(state.resource2);
             menu.put(slot++, Menus.glint(Menus.icon(null, chosen ? Items.CHEST_MINECART : Items.MINECART,
                     entry.getValue().name + (chosen ? " (вибрано)" : ""), Villages.itemsText(entry.getValue().items),
-                    "Клік — зробити основним типом", "(потім змінює лише адміністрація)"), chosen),
+                    "Клік - зробити основним типом", "(потім змінює лише адміністрація)"), chosen),
                     () -> exec(player, session, "emc village resource " + a.id + " " + key));
         }
         for (int i = 0; i < 4; i++) {
@@ -181,7 +184,7 @@ final class TownPages {
                 int n = i + 1;
                 menu.put(37 + i, Menus.icon(null, chest.missing ? Items.BARRIER : Items.CHEST, "Скриня №" + n + " " + chest.coords(),
                         chest.missing ? "Не знайдено: видача на паузі" : chest.confirmed ? "Підтверджено" : "Чекає підтвердження адміністрації",
-                        "Клік — прибрати зі списку села", "(вміст лишається у скрині)"),
+                        "Клік - прибрати зі списку села", "(вміст лишається у скрині)"),
                         () -> exec(player, session, "emc village chest remove " + a.id + " " + n));
             }
         }
