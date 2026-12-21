@@ -43,13 +43,16 @@ public final class Provisions {
         return (long) town.claims.size() * rate(day, monthLength);
     }
 
-    /** Feeds the town from the held stack; returns hunger units added (0 if not food). */
+    /** Feeds the town from the held stack; returns hunger units added (0 if not food, -1 if rotten). */
     public static long deposit(TownStore.Town town, ServerPlayer player) {
         ItemStack stack = player.getMainHandItem();
         if (stack.isEmpty()) return 0;
         FoodProperties food = stack.get(DataComponents.FOOD);
-        if (food == null) return 0;
-        long units = (long) food.nutrition() * stack.getCount() * UNIT_PER_NUTRITION;
+        int nutrition = food == null ? 0 : food.nutrition();
+        if (net.neoforged.fml.ModList.get().isLoaded("tfc"))
+            nutrition = TfcSupport.nutrition(stack, nutrition);
+        if (nutrition < 0) return -1;
+        long units = (long) nutrition * stack.getCount() * UNIT_PER_NUTRITION;
         if (units <= 0) return 0;
         town.foodReserve += units;
         stack.shrink(stack.getCount());
