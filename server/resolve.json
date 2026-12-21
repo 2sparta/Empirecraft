@@ -1032,14 +1032,14 @@
     "sha256": "21dcf18f0ef737b97a02fd7d602cd26a56c335606786cb2c87995ca778616795"
   },
   {
-    "jar": "empirecraft-forging-1.2.3.jar",
+    "jar": "empirecraft-forging-1.2.4.jar",
     "key": "forging",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "порт forging-balance 1.2.1 на NeoForge 21.1: SRG→mojmap, CUSTOM_DATA замість тегів, DeferredHolder/Registries, LivingDamageEvent.Pre, BuildCreativeModeTabContentsEvent, MobEffectEvent.Applicable.Result; overgeared прибрано повністю — його роль на immersive_smithing (сталеві листи tfc:metal/sheet/steel, maximilian через immersive_smithing:smithing proto-рецепти); pack_format 34, neoforge.mods.toml. 1.2.3: TfcMetals — інгредієнти рецептів Epic Knights та аддонів (сталь, бронза, залізо/wrought iron, золото, мідь, олово, срібло) переведено на метали TFC і empirecraft_armory:steel_nugget; Gunsmith без приватного CreativeModeTabs.TOOLS_AND_UTILITIES",
-    "sha256": "a059dbe8b467fdc2800c2bd4cf1d643da2dc4552207ba93ca28ddbd38949b840"
+    "note": "порт forging-balance 1.2.1 на NeoForge 21.1: SRG→mojmap, CUSTOM_DATA замість тегів, DeferredHolder/Registries, LivingDamageEvent.Pre, BuildCreativeModeTabContentsEvent, MobEffectEvent.Applicable.Result; overgeared прибрано повністю — його роль на immersive_smithing (сталеві листи tfc:metal/sheet/steel, maximilian через immersive_smithing:smithing proto-рецепти); pack_format 34, neoforge.mods.toml. 1.2.3: TfcMetals — інгредієнти рецептів Epic Knights та аддонів (сталь, бронза, залізо/wrought iron, золото, мідь, олово, срібло) переведено на метали TFC і empirecraft_armory:steel_nugget; Gunsmith без приватного CreativeModeTabs.TOOLS_AND_UTILITIES. 1.2.4: повернуто діапазон siegeworks [0.1.0-beta.11,0.2) (у 1.2.3 з джерела повернувся [0.1,), і beta.11 < 0.1 — сервер падав на завантаженні модів); класи ті самі, що в 1.2.3",
+    "sha256": "4bcf6defb04df085dc9d5fb7893f076adc1cefd0748107dcf88c0d47e6899f4c"
   },
   {
     "jar": "empirecraft-handbook-1.0.9-neoforge.jar",
