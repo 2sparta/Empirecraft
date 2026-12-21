@@ -173,6 +173,9 @@ final class Menus {
         RegistryMenu(int id, Inventory inventory, String token) {
             super(MenuType.GENERIC_9x6, id, inventory, new SimpleContainer(54), 6);
             this.token = token;
+            ItemStack filler = new ItemStack(Items.GRAY_STAINED_GLASS_PANE);
+            filler.set(DataComponents.HIDE_TOOLTIP, net.minecraft.util.Unit.INSTANCE);
+            for (int i = 0; i < actions.length; i++) put(i, filler.copy(), null);
         }
 
         void put(int slot, ItemStack icon, Runnable action) {
@@ -183,7 +186,7 @@ final class Menus {
         @Override
         public void clicked(int slot, int button, ClickType type, Player player) {
             // Nothing in this menu can be taken or moved: every click is a button press or nothing.
-            if (player instanceof ServerPlayer server && slot >= 0 && slot < 54 && actions[slot] != null
+            if (player instanceof ServerPlayer server && server.containerMenu == this && slot >= 0 && slot < 54 && actions[slot] != null
                     && (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE)) {
                 Session session = SESSIONS.get(server.getUUID());
                 long now = System.nanoTime();
@@ -252,7 +255,8 @@ final class Menus {
                         show(player, session, Page.ADMIN);
                     });
         }
-        menu.put(49, icon("close", Items.BARRIER, "Закрити"), player::closeContainer);
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До меню держави"), () -> show(player, session, Page.TOWN));
+        menu.put(49, icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
     }
 
     private static void settlementForm(ServerPlayer player, Session session, RegistryMenu menu) {
@@ -283,7 +287,7 @@ final class Menus {
                 }));
         positionButtons(player, session, menu, draft, Page.SETTLEMENT);
         submitButton(player, session, menu, draft, Page.SETTLEMENT);
-        menu.put(45, icon("back", Items.ARROW, "Назад"), () -> show(player, session, Page.HOME));
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До попереднього меню"), () -> show(player, session, Page.HOME));
     }
 
     private static void buildingForm(ServerPlayer player, Session session, RegistryMenu menu) {
@@ -314,14 +318,14 @@ final class Menus {
         List<String> lore = new ArrayList<>();
         if (building == null) lore.add("Натисніть, щоб обрати зі списку.");
         else lore.addAll(buildingLore(building, settlement));
-        menu.put(26, icon(building == null ? "help" : null, building == null ? Items.OAK_SIGN : item(building.icon()),
+        menu.put(25, icon(building == null ? "help" : null, building == null ? Items.OAK_SIGN : item(building.icon()),
                 "Будівля: " + (building == null ? "не вибрано" : building.name()), lore.toArray(String[]::new)), () -> {
             session.offset = 0;
             show(player, session, Page.PICK_BUILDING);
         });
         positionButtons(player, session, menu, draft, Page.BUILDING);
         submitButton(player, session, menu, draft, Page.BUILDING);
-        menu.put(45, icon("back", Items.ARROW, "Назад"), () -> show(player, session, Page.HOME));
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До попереднього меню"), () -> show(player, session, Page.HOME));
     }
 
     private static void typeButtons(ServerPlayer player, Session session, RegistryMenu menu, Draft draft, List<Catalog.SettlementType> types) {
@@ -348,7 +352,7 @@ final class Menus {
             draft.z = player.getBlockZ();
             show(player, session, back);
         });
-        menu.put(32, icon("map", Items.MAP, "Ввести координати вручну", where, "Формат: x y z (у поточному світі)."),
+        menu.put(33, icon("map", Items.MAP, "Ввести координати вручну", where, "Формат: x y z (у поточному світі)."),
                 () -> Prompts.ask(player, "Координати через пробіл: x y z", (p, text) -> {
                     String[] parts = text.replace(',', ' ').trim().split("\\s+");
                     try {
@@ -409,7 +413,7 @@ final class Menus {
             draft.parent = a.id;
             show(player, session, Page.SETTLEMENT);
         }, "Немає прийнятих поселень, яким можна підпорядкувати " + (type == null ? "це" : type.name().toLowerCase(Locale.ROOT)) + ".");
-        menu.put(49, icon("back", Items.ARROW, "До анкети"), () -> show(player, session, Page.SETTLEMENT));
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До анкети"), () -> show(player, session, Page.SETTLEMENT));
     }
 
     private static void pickSettlement(ServerPlayer player, Session session, RegistryMenu menu) {
@@ -421,7 +425,7 @@ final class Menus {
             draft.settlement = a.id;
             show(player, session, Page.BUILDING);
         }, "Немає прийнятих поселень цього типу. Спершу зареєструйте поселення (анкета 1).");
-        menu.put(49, icon("back", Items.ARROW, "До анкети"), () -> show(player, session, Page.BUILDING));
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До анкети"), () -> show(player, session, Page.BUILDING));
     }
 
     private static void pickBuilding(ServerPlayer player, Session session, RegistryMenu menu) {
@@ -432,7 +436,7 @@ final class Menus {
             draft.buildingType = b.id();
             show(player, session, Page.BUILDING);
         }, "Перелік будівель для цього типу поселення ще не затверджено (config/empirecraft-registry-catalog.json).");
-        menu.put(49, icon("back", Items.ARROW, "До анкети"), () -> show(player, session, Page.BUILDING));
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До анкети"), () -> show(player, session, Page.BUILDING));
     }
 
     private static void mine(ServerPlayer player, Session session, RegistryMenu menu) {
@@ -443,7 +447,7 @@ final class Menus {
             session.back = Page.MINE;
             show(player, session, Page.VIEW);
         }, "Заявок ще немає.");
-        menu.put(49, icon("back", Items.ARROW, "Назад"), () -> show(player, session, Page.HOME));
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До попереднього меню"), () -> show(player, session, Page.HOME));
     }
 
     private static void admin(ServerPlayer player, Session session, RegistryMenu menu) {
@@ -465,12 +469,12 @@ final class Menus {
         filter(player, session, menu, 46, "yellow_flag", Items.YELLOW_BANNER, "Нові", Application.Status.NEW);
         filter(player, session, menu, 47, "confirm", Items.LIME_DYE, "Прийняті", Application.Status.ACCEPTED);
         filter(player, session, menu, 48, "reject", Items.RED_DYE, "Відхилені", Application.Status.REJECTED);
-        menu.put(50, glint(icon("history", Items.CLOCK, "Усі заявки", "Разом із відкликаними."), session.all), () -> {
+        menu.put(49, glint(icon("history", Items.CLOCK, "Усі заявки", "Разом із відкликаними."), session.all), () -> {
             session.all = true;
             session.offset = 0;
             show(player, session, Page.ADMIN);
         });
-        menu.put(51, icon("name", Items.NAME_TAG, "Пошук: " + (session.search.isEmpty() ? "—" : session.search),
+        menu.put(50, icon("name", Items.NAME_TAG, "Пошук: " + (session.search.isEmpty() ? "-" : session.search),
                 "Назва, країна, гравець, тип або #номер.", "Якщо пошук задано, натискання його скидає."), () -> {
             if (!session.search.isEmpty()) {
                 session.search = "";
@@ -484,13 +488,13 @@ final class Menus {
                 });
             }
         });
-        menu.put(49, icon("back", Items.ARROW, "Назад"), () -> show(player, session, Page.HOME));
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До попереднього меню"), () -> show(player, session, Page.HOME));
     }
 
     private static void filter(ServerPlayer player, Session session, RegistryMenu menu, int slot, String art, Item fallback,
                                String label, Application.Status status) {
         long count = EmpireRegistry.ledger().find(a -> a.status == status).size();
-        menu.put(slot, glint(icon(art, fallback, label + " (" + count + ")"), !session.all && session.filter == status), () -> {
+        menu.put(slot, glint(icon(art, fallback, label + " (" + count + ")", "Показати заявки цього стану"), !session.all && session.filter == status), () -> {
             session.all = false;
             session.filter = status;
             session.offset = 0;
@@ -525,12 +529,12 @@ final class Menus {
             });
         }
         if (a.status.open() && player.getUUID().equals(a.player)) {
-            menu.put(40, icon("remove", Items.BARRIER, "Відкликати заявку"), () -> {
+            menu.put(40, icon("remove", Items.BARRIER, "Відкликати заявку", "Зняти власну заявку з розгляду"), () -> {
                 player.sendSystemMessage(EmpireRegistry.header(EmpireRegistry.withdraw(player, a.id)));
                 show(player, session, Page.VIEW);
             });
         }
-        menu.put(45, icon("back", Items.ARROW, "Назад"), () -> show(player, session, session.back));
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До попереднього меню"), () -> show(player, session, session.back));
     }
 
     static String teleport(ServerPlayer player, Application a) {
@@ -555,7 +559,7 @@ final class Menus {
             menu.put(i, icon.apply(row), () -> action.accept(row));
         }
         Page page = session.page;
-        if (from > 0) menu.put(45, icon("back", Items.ARROW, "Попередня сторінка"), () -> {
+        if (from > 0) menu.put(52, icon("back", Items.ARROW, "Попередня сторінка", "Показати попередні записи"), () -> {
             session.offset = Math.max(0, from - PAGE);
             show(player, session, page);
         });
@@ -634,7 +638,7 @@ final class Menus {
             return icon("help", Items.OAK_SIGN, "Країна: немає", "Створіть країну (/town new <назва>)", "або вступіть до наявної.");
         return icon(bandit ? "red_flag" : "crown", bandit ? Items.RED_BANNER : Items.GOLDEN_HELMET, "Країна: " + who.countryName(),
                 bandit ? "Розбійницька країна: лігво й будівлі лігва." : "Звичайна країна: села, міста, фортеці.",
-                who.leader() ? "Ви — голова країни." : "Ви — житель країни.", "Підставляється автоматично.");
+                who.leader() ? "Ви - голова країни." : "Ви - житель країни.", "Підставляється автоматично.");
     }
 
     private static String parentNames(Catalog.SettlementType type) {

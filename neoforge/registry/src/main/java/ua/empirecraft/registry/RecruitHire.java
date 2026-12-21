@@ -24,6 +24,7 @@ import ua.empirecraft.townyforge.api.Countries;
 
 import java.lang.reflect.Method;
 import java.util.List;
+import ua.empirecraft.registry.core.HirePayment;
 import java.util.Optional;
 
 /**
@@ -79,6 +80,7 @@ final class RecruitHire {
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         if (found.isEmpty()) return "Ви не в державі.";
         Countries.Country country = found.get();
+        if (requiresNation(country)) return NO_NATION;
         Point p = point(player, country);
         if (p == null) return "Немає міста чи фортеці, де могли б з'явитися рекрути.";
         ServerLevel level = Villages.level(player.server, p.dimension());
@@ -86,9 +88,18 @@ final class RecruitHire {
         Optional<EntityType<?>> type = EntityType.byString("recruits:" + unit);
         if (type.isEmpty()) return "Немає такого рекрута: " + unit;
         Price price = price(unit);
-        int have = price.item == null ? 0 : count(player, price.item);
-        if (price.item != null && have < price.amount)
+        if (price.item == null || price.amount < 0) return "Не вдалося визначити валюту або ціну найму.";
+        var inventory = player.getInventory();
+        var slots = new java.util.ArrayList<>(inventory.items);
+        slots.addAll(inventory.offhand);
+        var payment = new HirePayment<>(slots, stack -> stack.is(price.item) ? stack.getCount() : 0);
+        int have = payment.count();
+        if (have < price.amount) {
+            EmpireRegistry.LOG.debug("Hire UUID={} currency={} held={} count={}", player.getUUID(),
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(price.item),
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()), have);
             return "Не вистачає: потрібно " + price.amount + " " + price.label + " в інвентарі, у вас " + have + ".";
+        }
 
         BlockPos column = BlockPos.containing(p.x(), p.y(), p.z());
         level.getChunk(column.getX() >> 4, column.getZ() >> 4); // load it: the recruit has to stand on real ground
@@ -112,7 +123,8 @@ final class RecruitHire {
             entity.discard();
             return "Найм не відбувся (причину написано вище).";
         }
-        if (price.item != null) take(player, price.item, price.amount);
+        payment.take(price.amount, ItemStack::shrink);
+        inventory.setChanged();
         lastHired = entity;
         player.sendSystemMessage(EmpireRegistry.header("Найнято! Рекрут чекає: " + p.name() + " (" + ground.getX() + " " + ground.getY() + " " + ground.getZ() + ")."));
         return null;
@@ -123,6 +135,12 @@ final class RecruitHire {
             if (m.getName().equals("hire") && m.getParameterCount() == 3 && m.getParameterTypes()[2] == boolean.class)
                 return (Boolean) m.invoke(recruit, player, null, false); // false: our own message below
         throw new NoSuchMethodException("hire");
+    }
+
+    static final String NO_NATION = "Місто не в нації: для найму створіть націю або вступіть до неї.";
+
+    static boolean requiresNation(Countries.Country country) {
+        return country.nation() == null && net.neoforged.fml.ModList.get().isLoaded("townyrecruits");
     }
 
     record Price(Item item, int amount, String label) {}
@@ -139,28 +157,6 @@ final class RecruitHire {
         } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) {
             return new Price(null, 0, "");
         }
-    }
-
-    static int count(ServerPlayer player, Item item) {
-        int n = 0;
-        for (ItemStack stack : player.getInventory().items) if (same(stack, item)) n += stack.getCount();
-        return n;
-    }
-
-    private static boolean same(ItemStack stack, Item item) {
-        return !stack.isEmpty() && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())
-                .equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item));
-    }
-
-    static void take(ServerPlayer player, Item item, int amount) {
-        for (ItemStack stack : player.getInventory().items) {
-            if (amount <= 0) break;
-            if (!same(stack, item)) continue;
-            int n = Math.min(amount, stack.getCount());
-            stack.shrink(n);
-            amount -= n;
-        }
-        player.getInventory().setChanged();
     }
 
     // ---- commands ----
