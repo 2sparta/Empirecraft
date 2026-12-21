@@ -214,6 +214,19 @@ def check_optional_muskets(classes_by_jar: dict, seen_ids: dict, problems: list)
             problems.append(f"{jar}: {direct[:5]} call GunGoal.gun/ammo directly; use Guns (musketmod is not installed)")
 
 
+def check_optional_tyw(classes_by_jar: dict, problems: list):
+    """townyrecruits: Thirty Years War guns are optional too. Only ua.townyrecruits.TywGuns may name the mod's
+    classes; everyone else goes through Guns, which checks that thirtyyearswar is loaded."""
+    for jar, infos in sorted(classes_by_jar.items()):
+        if "ua/townyrecruits/TywGuns" not in infos:
+            continue
+        direct = sorted(name for name, info in infos.items()
+                        if name != "ua/townyrecruits/TywGuns"
+                        and any(c.startswith("com/magistuarmory/thirtyyearswar/") for c in info.classes))
+        if direct:
+            problems.append(f"{jar}: {direct[:5]} name Thirty Years War classes; only TywGuns may (the mod is optional)")
+
+
 TOWNS_PACKAGE = "ua/empirecraft/townyforge/"
 OBJECT_MEMBERS = {"<init>", "equals", "hashCode", "toString", "getClass", "clone", "notify", "notifyAll", "wait", "finalize"}
 _DECLARED = {}
@@ -274,6 +287,7 @@ def main():
                                        if entry.startswith(TOWNS_PACKAGE) and entry.endswith(".class")}
     check_contracts(classes_by_jar, problems)
     check_optional_muskets(classes_by_jar, seen_ids, problems)
+    check_optional_tyw(classes_by_jar, problems)
     warnings = [p for p in problems if p.split(":", 1)[0] in KNOWN_ISSUES]
     problems = [p for p in problems if p not in warnings]
     for jar in sorted({w.split(":", 1)[0] for w in warnings}):
