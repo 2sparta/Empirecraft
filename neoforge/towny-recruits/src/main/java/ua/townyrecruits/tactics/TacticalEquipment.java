@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.minecraft.core.registries.BuiltInRegistries;
 import ua.townyrecruits.Guns;
+import ua.townyrecruits.SiegeGuns;
 
 public final class TacticalEquipment {
    private static final TagKey<Item> PIKES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("townyrecruits", "pikes"));
@@ -43,6 +44,7 @@ public final class TacticalEquipment {
    }
 
    public static boolean ammunition(AbstractRecruitEntity var0) {
+      if (Guns.siege() && SiegeGuns.gun(var0.getMainHandItem())) return SiegeGuns.hasAmmo(var0);
       boolean var1 = Guns.gun(var0.getMainHandItem());
       String var2 = var1 ? Guns.ammo(var0.getMainHandItem()) : "";
 

@@ -782,6 +782,51 @@ public final class InGameTest {
             check(!foe.isAlive() || foe.getHealth() < health[0], "the shot hit the target: " + foe.getHealth());
             check(((net.minecraft.world.entity.Mob) unit[2]).getMainHandItem().getItem() instanceof net.minecraft.world.item.SwordItem, "the pikeman keeps the pike");
             for (Object o : unit) ((net.minecraft.world.entity.Entity) o).discard();
+        });
+        // Reuse the forced chunks, stone range and war from the musket test.
+        for (String weapon : new String[]{"siegeworks:arquebus", "siegeworks:hand_cannon"}) {
+            STEPS.add(() -> {
+                runConsole(console, "emc stats add 5 5 Тестова_Русь");
+                runConsole(console, "emc stats add 5 5 Розбійники_Вовки");
+                var shooter = (net.minecraft.world.entity.Mob) spawn("recruits:crossbowman", mayor);
+                shooter.moveTo(mayor.getBlockX() + 0.5, 250, mayor.getBlockZ() + 0.5, 0, 0);
+                check(hire(shooter, mayor), weapon + " shooter hired");
+                ItemStack gun = new ItemStack(item(weapon));
+                shooter.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, gun);
+                int caliber = (int) call("me.mss1r.siegeworks.gameplay.firearm.FirearmActions", "caliber", gun.getItem());
+                var inventory = (net.minecraft.world.SimpleContainer) invoke(shooter, "getInventory");
+                inventory.setItem(10, new ItemStack(item("siegeworks:black_powder"), 3));
+                inventory.setItem(11, (ItemStack) call("me.mss1r.siegeworks.item.RoundShotItem", "withCaliber",
+                        new ItemStack(item("siegeworks:cannon_ball"), 3), caliber));
+                check(inventory.getItem(11).getCount() == 3, weapon + " starts with three balls");
+                invoke(shooter, "setShouldRanged", true);
+                var foe = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+                check(hire(foe, chief), weapon + " target hired");
+                foe.moveTo(shooter.getX() + 8, 250, shooter.getZ(), 0, 0);
+                foe.setNoAi(true);
+                unit[0] = shooter;
+                unit[1] = foe;
+                health[0] = foe.getHealth();
+                wait = 80;
+            });
+            STEPS.add(() -> {
+                var shooter = (net.minecraft.world.entity.Mob) unit[0];
+                shooter.setTarget((net.minecraft.world.entity.LivingEntity) unit[1]);
+                check(shooter.getTarget() == unit[1], weapon + " acquired target");
+                wait = 450;
+            });
+            STEPS.add(() -> {
+                var shooter = (net.minecraft.world.entity.Mob) unit[0];
+                var foe = (net.minecraft.world.entity.LivingEntity) unit[1];
+                var inventory = (net.minecraft.world.SimpleContainer) invoke(shooter, "getInventory");
+                check(inventory.getItem(10).getCount() < 3, weapon + " spent powder");
+                check(inventory.getItem(11).getCount() < 3, weapon + " spent a ball");
+                check(!foe.isAlive() || foe.getHealth() < health[0], weapon + " hit the target");
+                shooter.discard();
+                foe.discard();
+            });
+        }
+        STEPS.add(() -> {
             for (int dx = -3; dx <= 9; dx++) mayor.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX() + dx, 249, mayor.getBlockZ()),
                     net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
             for (int dx = -1; dx <= 1; dx++) mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + dx, mayor.getBlockZ() >> 4, false);

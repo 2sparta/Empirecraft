@@ -4,7 +4,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
 /**
- * Firearms are optional. Two kinds are known: musketmod muskets ({@link GunGoal}) and the Thirty Years War guns of
+ * Firearms are optional. Supported guns include Siegeworks ({@link SiegeGuns}), musketmod muskets ({@link GunGoal}) and the Thirty Years War guns of
  * Epic Knights ({@link TywGuns}, {@link TywGunGoal}). Muskets are optional (musketmod), and the EmpireCraft pack does not ship them. {@link GunGoal} is a prebuilt
  * class that refers to {@code ewewukek.musketmod.GunItem}; calling it without musketmod threw
  * NoClassDefFoundError in the server tick as soon as a hired recruit existed. Everything goes through here.
@@ -26,11 +26,16 @@ public final class Guns {
         return tyw;
     }
 
+    public static boolean siege() {
+        return ModList.get() != null && ModList.get().isLoaded("siegeworks");
+    }
+
     public static boolean gun(ItemStack stack) {
-        return (present() && GunGoal.gun(stack)) || (tyw() && TywGuns.gun(stack));
+        return (siege() && SiegeGuns.gun(stack)) || (present() && GunGoal.gun(stack)) || (tyw() && TywGuns.gun(stack));
     }
 
     public static String ammo(ItemStack stack) {
+        if (siege() && SiegeGuns.gun(stack)) return "siegeworks:black_powder";
         if (tyw() && TywGuns.gun(stack)) return TywGuns.AMMO;
         return present() ? GunGoal.ammo(stack) : "";
     }

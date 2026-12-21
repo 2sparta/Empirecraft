@@ -1,6 +1,9 @@
 {
-  "name": "townyrecruits-1.5.2-empirecraft.12.jar",
+  "name": "townyrecruits-1.5.2-empirecraft.13.jar",
   "compile_mods": [
+    "siegeworks-neoforge-*.jar",
+    "axiomata-neoforge-*.jar",
+    "architectury-*.jar",
     "recruits-1.21.1-*.jar",
     "empirecraft-towns-*.jar",
     "epic-knights-thirty-years-war-*.jar"
