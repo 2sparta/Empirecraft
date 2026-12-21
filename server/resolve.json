@@ -2395,17 +2395,17 @@
     "note": "прислан вручную"
   },
   {
-    "jar": "townyrecruits-1.5.2-empirecraft.9.jar",
+    "jar": "townyrecruits-1.5.2-empirecraft.10.jar",
     "key": "townyrecruits",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "08e8aaf81f075118a5e8677ca9f784d7494007688b514132d79b8c781e10edbf",
-    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено"
+    "sha256": "d67f42348aad9fcd3a34000e39bad7eb1744093e86243187cfa670a6fc64ff46",
+    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено; .9: валюта найму — золотий злиток TFC (tfc:metal/ingot/gold) замість ванільного; .10: рекрути стріляють з мушкета й пістоля Epic Knights: Thirty Years War (паперові патрони в рюкзаку, перезаряджання за налаштуваннями мода), класи TYW зачіпає лише TywGuns, без мода нічого не змінюється"
   },
   {
-    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.2.jar; .9: валюта найму — золотий злиток TFC (tfc:metal/ingot/gold) замість ванільного",
+    "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.2.jar",
     "key": "trmt",
     "modrinth": "trmt",
     "curseforge": "trmt",
