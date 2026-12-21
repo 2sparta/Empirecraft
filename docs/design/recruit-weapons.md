@@ -38,15 +38,23 @@
   `TywGuns`, з посиланням на `com/magistuarmory/thirtyyearswar/` це помилка перевірки. Так ми не
   повторимо падіння сервера, як було з `musketmod`.
 
-## Знайдена помилка в Siegeworks (не виправлено)
+## Помилка в Siegeworks і виправлення (.11)
 
-`siegeworks-neoforge-0.1.0-beta.11`, клієнт: `SiegeClientPlatformImpl$RecruitsBridge.returnToMount`
-кличе `com.talhanation.recruits.network.RecruitsNetwork.sendToServer` і
-`MessageBackToMountEntity`. У нашому форку Villager Recruits (`recruits-1.21.1-1.15.2-empirecraft.1`)
-цих класів немає, мережа там через `Main.SIMPLE_CHANNEL`. Наслідок: кнопка повернення рекрута на
-машину дасть `NoClassDefFoundError` у клієнта. Решту 115 звертань Siegeworks до рекрутів перевірено
-статично, вони існують. Виправити можна або в форку рекрутів (додати сумісний `RecruitsNetwork`),
-або в Siegeworks; сорців форка рекрутів у репозиторії немає, тому лишено як питання.
+`siegeworks-neoforge-0.1.0-beta.11`, клієнт: `SiegeClientPlatformImpl$RecruitsBridge.returnToMount(recruit, group)`
+створює `MessageBackToMountEntity` і кличе `com.talhanation.recruits.network.RecruitsNetwork.sendToServer(Message)`.
+Сам пакет у нашому форку Villager Recruits (`recruits-1.21.1-1.15.2-empirecraft.1`) є, а `RecruitsNetwork` і
+інтерфейсу `com.talhanation.recruits.network.Message` немає: мережа там через `Main.SIMPLE_CHANNEL`. Наслідок:
+кнопка повернення рекрута на машину давала `NoClassDefFoundError` у клієнта. Решту 115 звертань Siegeworks
+до рекрутів перевірено статично, вони існують.
+
+`townyrecruits-1.5.2-empirecraft.11` додає клієнтський міксин `SiegeMountMixin`:
+
+- `@Pseudo`, ціль задано рядком: без Siegeworks міксин нічого не робить;
+- `@Overwrite` методу `returnToMount(UUID, UUID)`: тіло стає `Main.SIMPLE_CHANNEL.sendToServer(new MessageBackToMountEntity(recruit, group))`;
+- чому не `@Inject` на початку методу: перевірено на сервері, старе тіло лишається в класі, і JVM при
+  перевірці байткоду шукає інтерфейс `Message` та падає з `ClassNotFoundException` ще до виклику;
+- `verify_neoforge_pack.py` (`check_siege_mount`): провал, якщо метод Siegeworks змінив форму, пакет
+  `MessageBackToMountEntity(UUID, UUID)` зник з рекрутів або міксина немає в `townyrecruits`.
 
 ## Перевірки
 
@@ -58,10 +66,15 @@
 - Siegeworks визнає `recruits:siege_engineer` екіпажем (`SiegeOperatorRegistry.isRegisteredOperator`),
   кульверина ставиться поруч.
 
-Не перевірено: живий клієнт, екран команд облоги, стрільба машин з екіпажем рекрутів, пістоль
+Разова перевірка міксина: на тимчасовій збірці (міксин у загальному списку) сервер викликав
+`returnToMount`; клас Siegeworks завантажився, а виклик дійшов до `Main.SIMPLE_CHANNEL.sendToServer`
+(на сервері той слушно відмовляє: «Cannot send serverbound payloads on the server»).
+
+Не перевірено: живий клієнт, сама кнопка повернення на машину, екран команд облоги, стрільба машин з екіпажем рекрутів, пістоль
 (той самий клас `GunItem`, окремо не стріляли).
 
 ## Відкат
 
-Повернути `townyrecruits-1.5.2-empirecraft.9.jar` з історії git у `server/mods`, прибрати .10.
+Повернути `townyrecruits-1.5.2-empirecraft.9.jar` (або .10, лише без виправлення Siegeworks) з історії git у
+`server/mods`, прибрати .11.
 Дані світу не змінюються.
