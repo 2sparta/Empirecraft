@@ -2395,14 +2395,14 @@
     "note": "прислан вручную"
   },
   {
-    "jar": "townyrecruits-1.5.2-empirecraft.12.jar",
+    "jar": "townyrecruits-1.5.2-empirecraft.13.jar",
     "key": "townyrecruits",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "de8e542810a99df2d421a9204070c906e28973b223ad6ba621f200da33d4ed68",
-    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено; .9: валюта найму — золотий злиток TFC (tfc:metal/ingot/gold) замість ванільного; .10: рекрути стріляють з мушкета й пістоля Epic Knights: Thirty Years War (паперові патрони в рюкзаку, перезаряджання за налаштуваннями мода), класи TYW зачіпає лише TywGuns, без мода нічого не змінюється; .11: клієнтський міксин SiegeMountMixin замінює в Siegeworks beta.11 кнопку повернення рекрута на машину, яка кликала відсутній у форку RecruitsNetwork і падала з NoClassDefFoundError. 1.5.2.12: Вигляд рекрута зберігається в даних сутності, а масштаб змінює модель і хітбокс. Вкладка «Тактика» оновлює кнопки після зміни складу доступних загонів"
+    "sha256": "6dba6046a4e0811d5012d8ab96a60a23a58c51ec9d5824c39ec2053c0a4f9ba3",
+    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено; .9: валюта найму — золотий злиток TFC (tfc:metal/ingot/gold) замість ванільного; .10: рекрути стріляють з мушкета й пістоля Epic Knights: Thirty Years War (паперові патрони в рюкзаку, перезаряджання за налаштуваннями мода), класи TYW зачіпає лише TywGuns, без мода нічого не змінюється; .11: клієнтський міксин SiegeMountMixin замінює в Siegeworks beta.11 кнопку повернення рекрута на машину, яка кликала відсутній у форку RecruitsNetwork і падала з NoClassDefFoundError. 1.5.2.12: Вигляд рекрута зберігається в даних сутності, а масштаб змінює модель і хітбокс. Вкладка «Тактика» оновлює кнопки після зміни складу доступних загонів. .13: аркебуза й ручна гармата Siegeworks для рекрутів, приховано кнопку «Ембарго» посланця"
   },
   {
     "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.2.jar",
