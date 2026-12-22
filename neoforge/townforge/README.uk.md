@@ -181,3 +181,7 @@ jar у `server/mods`; формат `empirecraft_towns.dat` не змінював
 
 `/diplo offer`, `/diplo sign` і `/diplo peace` гравцям відмовляють: договори укладають аркушем із печатками
 (empirecraft-diplomacy). Повернути команди: `treatiesOnPaper: false` у `config/empirecraft-town-stats.json`.
+
+## 1.8.0
+
+`api.Testing`: держави й жителі для тестових команд адміністратора (`/emc test` у реєстрі).
