@@ -25,7 +25,8 @@
     "ExchangeRecruitMixin",
     "ExchangeMenuMixin",
     "ExchangePacketMixin",
-    "RecruitSpawnEggMixin"
+    "RecruitSpawnEggMixin",
+    "DownedSizeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
