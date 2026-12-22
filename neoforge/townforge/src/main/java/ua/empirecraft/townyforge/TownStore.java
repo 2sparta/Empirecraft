@@ -160,6 +160,12 @@ public final class TownStore extends SavedData {
         return town == null || town.nation == null ? null : nations.get(town.nation);
     }
 
+    public boolean atWarAny(UUID nation) {
+        for (Treaty t : treaties.values())
+            if ("WAR".equals(t.kind) && "ACTIVE".equals(t.status) && (t.a.equals(nation) || t.b.equals(nation))) return true;
+        return false;
+    }
+
     /** Removes a nation nobody belongs to any more, with its treaties, union seats and provinces. */
     public void dissolveNation(UUID id) {
         nations.remove(id);

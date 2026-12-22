@@ -579,39 +579,11 @@ public final class TownCommands {
         return 1;
     }
 
-    private static int joinNation(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer player = player(context);
-        TownStore store = TownyForge.store();
-        if (store == null) return 0;
-        TownStore.Town town = store.townOf(player.getUUID());
-        if (town == null || !town.mayor.equals(player.getUUID())) {
-            say(context, "До нації місто приводить мер");
-            return 0;
-        }
-        TownStore.Nation nation = store.nationByName(StringArgumentType.getString(context, "name"));
-        if (nation == null || !store.isAlliance(nation)) {
-            say(context, "Такої нації немає");
-            return 0;
-        }
-        TownStore.Nation own = town.nation == null ? null : store.nations.get(town.nation);
-        if (own == nation) {
-            say(context, "Місто вже в " + nation.name);
-            return 0;
-        }
-        if (own != null && town.id.equals(own.capital) && store.townsIn(own.id) > 1) {
-            say(context, "Ви столиця альянсу " + own.name + ": спершу інші міста мають з нього вийти");
-            return 0;
-        }
-        if (own != null && store.townsIn(own.id) == 1 && store.treaties.values().stream()
-                .anyMatch(t -> "WAR".equals(t.kind) && "ACTIVE".equals(t.status) && (own.id.equals(t.a) || own.id.equals(t.b)))) {
-            say(context, "Ви воюєте: спершу укладіть мир");
-            return 0;
-        }
-        town.nation = nation.id;
-        if (own != null && store.townsIn(own.id) == 0) store.dissolveNation(own.id);
-        store.setDirty();
-        say(context, town.name + " увійшло до " + nation.name);
-        return 1;
+    /** Nobody walks into an alliance: the newcomer and every country already in it sign a treaty paper. */
+    private static int joinNation(CommandContext<CommandSourceStack> context) {
+        say(context, "Вступ до альянсу лише за договором: §e/t menu§r, «Дипломатія: аркуш договору», вид «Договір про вступ "
+                + "до альянсу». Його підписують держава, що вступає, і всі держави альянсу.");
+        return 0;
     }
 
     private static int leaveNation(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

@@ -15,7 +15,7 @@ import ua.empirecraft.townyforge.TownyForge;
  * other than peace need the capital's diplomacy table, peace ends a war.
  */
 public final class Treaties {
-    public static final Set<String> KINDS = Set.of("ALLIANCE", "NONAGGRESSION", "TRADE", "PASSAGE", "PEACE");
+    public static final Set<String> KINDS = Set.of("ALLIANCE", "NONAGGRESSION", "TRADE", "PASSAGE", "PEACE", "UNION_FOUND", "UNION_JOIN");
 
     private Treaties() {}
 
@@ -102,6 +102,14 @@ public final class Treaties {
             return "Потрібні дві різні держави.";
         if ("PEACE".equals(kind)) return store.atWar(a, b) ? null : "Мир укладають лише держави, що воюють.";
         if (store.atWar(a, b)) return "Держави воюють: спершу укладіть мир.";
+        if ("UNION_FOUND".equals(kind)) {
+            if (alliance(a) || alliance(b)) return "Одна зі сторін уже в альянсі: для неї є договір про вступ до альянсу.";
+            return store.atWarAny(b) ? "Друга держава з кимось воює: спершу вона укладає мир." : null;
+        }
+        if ("UNION_JOIN".equals(kind)) {
+            if (alliance(a) == alliance(b)) return "Потрібні альянс і держава, яка ще не в альянсі.";
+            return store.atWarAny(alliance(a) ? b : a) ? "Держава, що вступає, з кимось воює: спершу вона укладає мир." : null;
+        }
         if (store.treatyBetween(a, b, Set.of(kind)) != null) return "Такий договір між цими державами вже чинний.";
         return null;
     }
@@ -111,6 +119,10 @@ public final class Treaties {
         String problem = check(a, b, kind);
         if (problem != null) return problem;
         TownStore store = TownyForge.store();
+        if (kind.startsWith("UNION_")) {
+            merge(store, a, b, kind);
+            return null;
+        }
         TownStore.Treaty treaty = store.newTreaty(a, b, kind);
         treaty.terms = terms == null ? "" : terms.length() > 200 ? terms.substring(0, 200) : terms;
         if ("PEACE".equals(kind)) {
@@ -122,6 +134,25 @@ public final class Treaties {
         }
         store.setDirty();
         return null;
+    }
+
+    /** True for a nation of several countries (or one a player founded), false for a country on its own. */
+    public static boolean alliance(UUID nation) {
+        TownStore store = TownyForge.store();
+        return store != null && nation != null && store.isAlliance(store.nations.get(nation));
+    }
+
+    /**
+     * Founding: {@code b} joins the nation of {@code a}, which becomes the alliance. Joining: the side that is not yet
+     * an alliance moves into the other. The emptied nation goes. Who has to sign is the caller's business.
+     */
+    private static void merge(TownStore store, UUID a, UUID b, String kind) {
+        UUID into = "UNION_JOIN".equals(kind) && alliance(b) ? b : a;
+        UUID from = into.equals(a) ? b : a;
+        store.nations.get(into).own = false;
+        for (TownStore.Town town : store.towns.values()) if (from.equals(town.nation)) town.nation = into;
+        store.dissolveNation(from);
+        store.setDirty();
     }
 
     private static Nation view(TownStore store, TownStore.Nation nation) {
