@@ -1,4 +1,4 @@
-# Preview of menu-art Ledger pages (recruits, village, list, long list): same coordinates as Ledger.pageLayout; text widths approximate.
+# Preview of menu-art Ledger pages (country page, first set-up, cultures, a long list): same coordinates as Ledger.pageLayout; text widths approximate.
 from PIL import Image, ImageDraw, ImageFont
 import os, sys
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../neoforge/town-menu-art/src/main/resources/assets/empirecraft_menu_art/textures/')+'/'
@@ -24,41 +24,61 @@ def icon(n,x,y): img.alpha_composite(Image.open(R+'item/'+n+'.png').convert('RGB
 def rule(y):
     fill(18,y,83,y+1,FADED+(255,)); fill(93,y,158,y+1,FADED+(255,)); fill(87,y-2,90,y+3,INK+(255,)); fill(86,y-1,91,y+2,INK+(255,))
 
-base=img.copy()
-def page(title, sub, headicon, body, nav, out):
+def small_icon(n, x, y):
+    img.alpha_composite(Image.open(R + 'item/' + n + '.png').convert('RGBA').resize((12 * S, 12 * S), Image.NEAREST), (int(ox + x * S), int(oy + y * S)))
+
+base = img.copy()
+BODY, PITCH, SHOWN = 44, 22, 6
+def cross(x=151, y=9):
+    fill(x + 1, y + 1, x + 13, y + 13, (96, 56, 24, 0x1e)); frame(x, y, 14, 14, INK)
+    for i in range(6): fill(x + 4 + i, y + 4 + i, x + 5 + i, y + 5 + i, INK + (255,)); fill(x + 9 - i, y + 4 + i, x + 10 - i, y + 5 + i, INK + (255,))
+def box(x, y, w, h, urgent):
+    col = RED if urgent else INK
+    fill(x + 1, y + 1, x + w - 1, y + h - 1, (96, 56, 24, 0x1e)); frame(x, y, w, h, col); return col
+def head(title, sub, headicon):
     global img, d
     img = base.copy(); d = ImageDraw.Draw(img)
     k = max(.75, min(1.5, 118 / mcw(title)))
     text(title, 88 - mcw(title) * k / 2, 9 + (1.5 - k) * 4, INK, k)
-    if headicon: icon(headicon, 12, 9); icon(headicon, 148, 9); text(sub, 88 - mcw(sub) / 2, 26, FADED)
-    rule(38)
-    n = len(body)
-    for i, (ic, t, st) in enumerate(body):
-        if n <= 10: x = 10 + (i % 2) * 82; y = 44 + (i // 2) * 23; w, h = 74, 20
-        elif n <= 16: x = 10 + (i % 2) * 80; y = 44 + (i // 2) * 17; w, h = 76, 15
-        elif n <= 24: x = 10 + (i % 3) * 53; y = 44 + (i // 3) * 17; w, h = 50, 15
-        else: x = 11 + (i % 8) * 19 + (i % 8) // 2; y = 44 + (i // 8) * 20; w, h = 18, 18
-        col = RED if st == 'u' else FADED if st == 'l' else INK
-        fill(x + 1, y + 1, x + w - 1, y + h - 1, (48, 32, 16, 0x30) if st == 'l' else (96, 56, 24, 0x1e)); frame(x, y, w, h, col)
-        if n <= 10: icon(ic, x + 3, y + 2); fitted(t, x + 21, y + 6, w - 23, 1, col)
-        elif n <= 24: small_icon(ic, x + 2, y + 1.5); fitted(t, x + 16, y + 4, w - 18, .85, col, .6)
-        else: icon(ic, x + 1, y + 1)
-    if nav:
-        rule(180); kk = len(nav); w = (156 - (kk - 1) * 3) // kk
-        for i, (ic, t) in enumerate(nav):
-            x = 10 + i * (w + 3)
-            fill(x + 1, 186, x + w - 1, 199, (96, 56, 24, 0x1e)); frame(x, 185, w, 15, INK)
-            if w < 44: small_icon(ic, x + (w - 12) / 2, 186.5)
-            else: small_icon(ic, x + 2, 186.5); fitted(t, x + 16, 189, w - 18, .85, INK, .6)
-    h = 'Підказка: наведіть на кнопку.'; text(h, 88 - mcw(h) * .75 / 2, 206, FADED, .75)
-    img.save(out)
-def small_icon(n, x, y):
-    img.alpha_composite(Image.open(R + 'item/' + n + '.png').convert('RGBA').resize((12 * S, 12 * S), Image.NEAREST), (int(ox + x * S), int(oy + y * S)))
+    if headicon: icon(headicon, 12, 9); text(sub, 88 - mcw(sub) / 2, 26, FADED)
+    rule(38); cross()
+def hint(h): text(h, 88 - mcw(h) * .75 / 2, 206, FADED, .75)
+def row(i, ic, t, about, urgent=False, w=156):
+    y = BODY + i * PITCH; col = box(10, y, w, 20, urgent)
+    icon(ic, 13, y + 2); fitted(t, 32, y + (3 if about else 6), w - 25, 1, col)
+    if about: fitted(about, 32, y + 12, w - 25, .65, FADED, .6)
+def nav(buttons):
+    rule(180); k = len(buttons); w = min(76, (156 - (k - 1) * 3) // k)
+    for i, (ic, t) in enumerate(buttons):
+        x = 10 + i * (w + 3); box(x, 185, w, 15, False); small_icon(ic, x + 2, 186.5); fitted(t, x + 16, 189, w - 18, .85, INK, .6)
+def bar(n, columns):
+    more = -(-n // columns) - SHOWN; h = SHOWN * PITCH - 3; thumb = max(12, h * SHOWN // (SHOWN + more))
+    fill(164, BODY, 165, BODY + h, FADED + (255,)); fill(163, BODY, 166, BODY + thumb, INK + (255,))
 out = sys.argv[1] if len(sys.argv) > 1 else '.'
-page('Рекрути', 'Армія: 4 / 20', 'garrison', [('recruitment', 'Рекрут', ''), ('garrison', 'Щитоносець', 'u'), ('help', 'Як найняти', '')], [('back', 'Назад')], out + '/recruits.png')
-page('Село: ресурси й скрині', 'Село «Липове», рівень 2', 'map', [('wheat', 'Пшениця', ''), ('storage', 'Деревина', 'u'), ('storage', 'Камінь', ''),
-     ('provisions', 'Риба', ''), ('storage', 'Скриня №1 (120 64 -40)', ''), ('storage', 'Скриня №2', ''), ('locked', 'Скриня №3 зникла', 'l'),
-     ('storage', 'Скриня №4', ''), ('storage', 'Скриня №5', ''), ('storage', 'Скриня №6', ''), ('compass', 'Додати скриню', '')],
-     [('back', 'Назад'), ('close', 'Закрити')], out + '/village.png')
-page('Панель адміністратора', '', '', [(['parchment', 'confirm', 'reject', 'neutral'][i % 4], '', '') for i in range(30)],
-     [('back', 'Назад'), ('close', 'Закрити'), ('refresh', 'Оновити'), ('next', 'Далі')], out + '/admin.png')
+
+head('Київська Русь', 'Ваш титул: Великий князь', 'crown')
+for i, (ic, t, v) in enumerate([('ascend', 'Розвиток', '19,6 / +0,1'), ('people', 'Люди', '19 / +2,7'), ('garrison', 'Армія', '3 / 28'), ('wheat', 'Ополчення', '0 / 12')]):
+    x, y = 10 + i % 2 * 82, 44 + i // 2 * 28
+    fill(x + 1, y + 1, x + 73, y + 23, (96, 56, 24, 0x16)); frame(x, y, 74, 24, FADED); icon(ic, x + 3, y + 4); text(t, x + 21, y + 3, INK, .9); text(v, x + 21, y + 14, GREEN, .75)
+rule(103)
+town = [('castle', 'Будівлі'), ('document/holdings', 'Володіння'), ('recruitment', 'Рекрути'), ('provisions', 'Провізія'), ('document/residents', 'Жителі'),
+        ('document/petition', 'Папери'), ('document/treaty', 'Дипломатія'), ('treaty', 'Феодальне меню'), ('settings', 'Налаштування держави')]
+for i, (ic, t) in enumerate(town):
+    x, y, w = 10 + i % 2 * 82, 109 + i // 2 * 19, 156 if i == 8 else 74
+    col = box(x, y, w, 17, False); icon(ic, x + 3, y); fitted(t, x + 21, y + 4, w - 23, 1, col)
+hint('Підказка: наведіть на кнопку.'); img.save(out + '/town.png')
+
+head('Налаштування держави', 'Київська Русь', 'crown')
+for i, r in enumerate([('state/culture_rus', 'Руська культура', 'Вишиті сорочки, свити, хутряні шапки'), ('state/religion_orthodox', "Православ'я", "Християнство східного обряду."),
+        ('state/government_monarchy', 'Монархія', 'Править один володар, влада переходить спадкоємцю.'), ('document/seal', 'Печатка держави: намалюйте', 'Намалюйте знак своєї держави на воску.', True)]): row(i, *r)
+nav([('back', 'Назад')]); hint('Підказка: наведіть на кнопку.'); img.save(out + '/setup.png')
+
+head('Культура', 'Зараз: не обрано', 'help')
+for i, r in enumerate([('rus', 'Руська', 'Вишиті сорочки, свити, хутряні шапки, кольчуги й шоломи.'), ('western', 'Західна лицарська', 'Гербові накидки, стьобані куртки, кольчужні капюшони.'), ('northern', 'Північна', 'Довгі бороди, хутряні плащі, обмотки,'),
+        ('steppe', 'Степова', 'Халати навскіс, пояси-кушаки, хутряні шапки,'), ('eastern', 'Східна', 'Тюрбани, довгі шати, золота облямівка,'), ('eastern', 'Африканська', 'Яскраві ткані шати, намисто з бурштину')]): row(i, 'state/culture_' + r[0], r[1], r[2], w=151)
+bar(9, 1); nav([('back', 'Назад')]); hint('Крутіть коліщатко: записів 9.'); img.save(out + '/culture.png')
+
+head('Володіння', '', None)
+for i in range(12):
+    x, y = 10 + i % 2 * 76, BODY + i // 2 * PITCH; box(x, y, 74, 20, False); icon(['castle', 'town', 'wheat'][i % 3], x + 3, y + 2); fitted(['Київ', 'Вишгород', 'Село Липове'][i % 3], x + 21, y + 6, 51, 1, INK)
+bar(30, 2); nav([('back', 'Назад'), ('next', 'Наступна')]); hint('Крутіть коліщатко: записів 30.'); img.save(out + '/list.png')
