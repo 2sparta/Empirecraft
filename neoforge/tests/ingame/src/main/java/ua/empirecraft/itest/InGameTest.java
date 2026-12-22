@@ -674,7 +674,6 @@ public final class InGameTest {
             mayor.getInventory().add(new ItemStack(gold, 7));
             fresh(mayor, "t menu");
             click(mayor, 32);
-            wait = 4; // menu clicks are rate-limited to one per 150 ms
         });
         STEPS.add(() -> {
             var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
@@ -1205,8 +1204,26 @@ public final class InGameTest {
         server.getCommands().performPrefixedCommand(source, command);
     }
 
+    private static final java.util.Map<UUID, Long> LAST_CLICK = new java.util.HashMap<>();
+
+    /**
+     * A left click on a menu slot. Menus take one click per 150 ms of wall-clock time, and a server catching up runs
+     * the 5 ticks between steps faster than that, so the click waits out the rest of the 150 ms first.
+     */
     private static void click(Probe player, int slot) {
+        Long last = LAST_CLICK.get(player.getUUID());
+        if (last != null) {
+            long left = last + 170_000_000L - System.nanoTime();
+            if (left > 0) {
+                try {
+                    Thread.sleep(left / 1_000_000L + 1);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
         player.containerMenu.clicked(slot, 0, ClickType.PICKUP, player);
+        LAST_CLICK.put(player.getUUID(), System.nanoTime());
     }
 
     private static String name(Probe player, int slot) {
