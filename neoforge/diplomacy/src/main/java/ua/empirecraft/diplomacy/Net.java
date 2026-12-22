@@ -1,0 +1,95 @@
+package ua.empirecraft.diplomacy;
+
+import java.util.UUID;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+/**
+ * Four messages: the server opens the signature canvas or a treaty paper; the client saves a signature
+ * or acts on a paper. Client handlers only touch {@code client.ClientHooks}, loaded on the client alone.
+ */
+public final class Net {
+    private Net() {}
+
+    private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> typeOf(String path) {
+        return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(Diplomacy.MODID, path));
+    }
+
+    public record OpenSignature(byte[] ink) implements CustomPacketPayload {
+        public static final Type<OpenSignature> TYPE = typeOf("open_signature");
+        public static final StreamCodec<FriendlyByteBuf, OpenSignature> CODEC = StreamCodec.of(
+                (buf, v) -> buf.writeByteArray(v.ink), buf -> new OpenSignature(buf.readByteArray(Ink.BYTES)));
+
+        @Override
+        public Type<OpenSignature> type() {
+            return TYPE;
+        }
+    }
+
+    public record SaveSignature(byte[] ink) implements CustomPacketPayload {
+        public static final Type<SaveSignature> TYPE = typeOf("save_signature");
+        public static final StreamCodec<FriendlyByteBuf, SaveSignature> CODEC = StreamCodec.of(
+                (buf, v) -> buf.writeByteArray(v.ink), buf -> new SaveSignature(buf.readByteArray(Ink.BYTES)));
+
+        @Override
+        public Type<SaveSignature> type() {
+            return TYPE;
+        }
+    }
+
+    public record OpenDocument(DocView view) implements CustomPacketPayload {
+        public static final Type<OpenDocument> TYPE = typeOf("open_document");
+        public static final StreamCodec<FriendlyByteBuf, OpenDocument> CODEC = StreamCodec.of(
+                (buf, v) -> v.view.write(buf), buf -> new OpenDocument(DocView.read(buf)));
+
+        @Override
+        public Type<OpenDocument> type() {
+            return TYPE;
+        }
+    }
+
+    /** {@code action}: see {@link Papers#SAVE} and the rest. */
+    public record DocAction(UUID id, int action, String arg, String text) implements CustomPacketPayload {
+        public static final Type<DocAction> TYPE = typeOf("doc_action");
+        public static final StreamCodec<FriendlyByteBuf, DocAction> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeUUID(v.id);
+            buf.writeVarInt(v.action);
+            buf.writeUtf(v.arg, 64);
+            buf.writeUtf(v.text, DocView.MAX_TEXT * 4);
+        }, buf -> new DocAction(buf.readUUID(), buf.readVarInt(), buf.readUtf(64), buf.readUtf(DocView.MAX_TEXT * 4)));
+
+        @Override
+        public Type<DocAction> type() {
+            return TYPE;
+        }
+    }
+
+    static void register(RegisterPayloadHandlersEvent event) {
+        // Optional: a player without the mod can still join; the server then tells them to install it.
+        PayloadRegistrar registrar = event.registrar("1").optional();
+        registrar.playToClient(OpenSignature.TYPE, OpenSignature.CODEC,
+                (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.signature(msg.ink())));
+        registrar.playToClient(OpenDocument.TYPE, OpenDocument.CODEC,
+                (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.document(msg.view())));
+        registrar.playToServer(SaveSignature.TYPE, SaveSignature.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer player) Papers.saveSignature(player, msg.ink());
+        }));
+        registrar.playToServer(DocAction.TYPE, DocAction.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer player) Papers.act(player, msg.id(), msg.action(), msg.arg(), msg.text());
+        }));
+    }
+
+    /** False for players whose client has no copy of this mod (and for fake players). */
+    static boolean reachable(ServerPlayer player, CustomPacketPayload.Type<?> type) {
+        try {
+            return player.connection != null && player.connection.hasChannel(type);
+        } catch (RuntimeException noChannel) {
+            return false;
+        }
+    }
+}

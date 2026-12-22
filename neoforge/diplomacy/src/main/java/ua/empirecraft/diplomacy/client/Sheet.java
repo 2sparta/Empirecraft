@@ -1,0 +1,112 @@
+package ua.empirecraft.diplomacy.client;
+
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * A parchment sheet drawn as one picture and scaled to the screen; all layout is in sheet units.
+ * Buttons are ink frames on the paper, not vanilla widgets.
+ */
+final class Sheet {
+    static final int INK = 0xFF3A2614, FADED = 0xFF7D6347, RED = 0xFF8E2B1C, GREEN = 0xFF3E5E22;
+    static final int MARGIN = 8;
+    final ResourceLocation texture;
+    final int w, h;
+    float scale = 1;
+    float left, top;
+
+    Sheet(String texture, int w, int h) {
+        this.texture = ResourceLocation.fromNamespaceAndPath("empirecraft_diplomacy", "textures/gui/" + texture + ".png");
+        this.w = w;
+        this.h = h;
+    }
+
+    /** As large as the screen allows, in quarter steps so the font stays crisp; never above 2.5×. */
+    void fit(int screenW, int screenH) {
+        float s = Math.min((screenW - 12f) / (w + 2 * MARGIN), (screenH - 12f) / (h + 2 * MARGIN));
+        scale = s >= 1 ? Math.min(2.5f, (float) Math.floor(s * 4) / 4) : Math.max(0.4f, s);
+        left = (screenW - w * scale) / 2;
+        top = (screenH - h * scale) / 2;
+    }
+
+    double x(double mouseX) {
+        return (mouseX - left) / scale;
+    }
+
+    double y(double mouseY) {
+        return (mouseY - top) / scale;
+    }
+
+    void begin(GuiGraphics g) {
+        g.pose().pushPose();
+        g.pose().translate(left, top, 0);
+        g.pose().scale(scale, scale, 1);
+        g.blit(texture, -MARGIN, -MARGIN, 0, 0, w + 2 * MARGIN, h + 2 * MARGIN, w + 2 * MARGIN, h + 2 * MARGIN);
+    }
+
+    void end(GuiGraphics g) {
+        g.pose().popPose();
+    }
+
+    static boolean inside(double x, double y, int bx, int by, int bw, int bh) {
+        return x >= bx && y >= by && x < bx + bw && y < by + bh;
+    }
+
+    static void frame(GuiGraphics g, int x, int y, int w, int h, int color) {
+        g.fill(x, y, x + w, y + 1, color);
+        g.fill(x, y + h - 1, x + w, y + h, color);
+        g.fill(x, y + 1, x + 1, y + h - 1, color);
+        g.fill(x + w - 1, y + 1, x + w, y + h - 1, color);
+    }
+
+    /** An ink-framed button; a darker wash when hovered, faded when it cannot be pressed. */
+    static void button(GuiGraphics g, Font font, int x, int y, int w, int h, String label, boolean hover, boolean enabled) {
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, enabled && hover ? 0x40603818 : 0x1E603818);
+        frame(g, x, y, w, h, enabled ? INK : FADED);
+        g.fill(x + 2, y + h, x + w, y + h + 1, 0x30402010);
+        centered(g, font, label, x + w / 2, y + (h - 8) / 2, enabled ? INK : FADED);
+    }
+
+    static void centered(GuiGraphics g, Font font, String text, int cx, int y, int color) {
+        g.drawString(font, text, cx - font.width(text) / 2, y, color, false);
+    }
+
+    /** Text cut to a width, with an ellipsis. */
+    static String fit(Font font, String text, int width) {
+        if (font.width(text) <= width) return text;
+        String cut = text;
+        while (!cut.isEmpty() && font.width(cut + "…") > width) cut = cut.substring(0, cut.length() - 1);
+        return cut + "…";
+    }
+
+    /** Words wrapped to a width (no line breaks inside the text). */
+    static java.util.List<String> wrap(Font font, String text, int width) {
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        StringBuilder line = new StringBuilder();
+        for (String word : text.split(" ")) {
+            String next = line.length() == 0 ? word : line + " " + word;
+            if (line.length() > 0 && font.width(next) > width) {
+                lines.add(line.toString());
+                line = new StringBuilder(word);
+            } else {
+                line = new StringBuilder(next);
+            }
+        }
+        if (line.length() > 0) lines.add(line.toString());
+        return lines;
+    }
+
+    /** A signature from its runs ({@link ua.empirecraft.diplomacy.Ink#runs}), one pixel per unit. */
+    static void ink(GuiGraphics g, int[] runs, int x, int y, int color) {
+        for (int i = 0; i + 2 < runs.length; i += 3) g.fill(x + runs[i + 1], y + runs[i], x + runs[i + 2], y + runs[i] + 1, color);
+    }
+
+    /** A small ink flourish across the sheet. */
+    static void rule(GuiGraphics g, int cx, int y, int half) {
+        g.fill(cx - half, y, cx - 5, y + 1, FADED);
+        g.fill(cx + 5, y, cx + half, y + 1, FADED);
+        g.fill(cx - 1, y - 2, cx + 2, y + 3, INK);
+        g.fill(cx - 2, y - 1, cx + 3, y + 2, INK);
+    }
+}

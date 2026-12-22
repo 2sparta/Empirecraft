@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
+import ua.empirecraft.diplomacy.Papers;
 import ua.empirecraft.registry.Menus.Page;
 import ua.empirecraft.registry.Menus.RegistryMenu;
 import ua.empirecraft.registry.Menus.Session;
@@ -23,6 +24,7 @@ final class TownPages {
     static void town(ServerPlayer player, Session session, RegistryMenu menu) {
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
+        signatureButton(player, menu);
         if (found.isEmpty()) {
             menu.put(22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі",
                     "Заснуйте свою: /town new <назва>", "або попросіть мера прийняти вас."), null);
@@ -58,6 +60,21 @@ final class TownPages {
         menu.put(34, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
         if (net.neoforged.fml.ModList.get().isLoaded("empirecraft_feudal"))
             menu.put(40, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
+        menu.put(42, Menus.icon("union", Items.PAPER, "Дипломатія: аркуш договору",
+                "Чистий пергамент для договору з іншою державою:", "союз, ненапад, торгівля, прохід або мир.",
+                "Складають і підписують глава держави та її радники.", "Радник: /diplo adviser add <гравець>"), () -> {
+            Papers.giveBlank(player);
+            player.closeContainer();
+        });
+    }
+
+    /** The player's hand-drawn signature; until there is one, the rest of the menu is locked. */
+    static void signatureButton(ServerPlayer player, RegistryMenu menu) {
+        boolean signed = Papers.hasSignature(player.getUUID());
+        menu.put(38, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Підпис" : "Підпис: створіть його",
+                signed ? new String[] {"Ваш намальований підпис для договорів.", "Натисніть, щоб змінити його."}
+                        : new String[] {"Без підпису решта меню закрита.", "Намалюйте підпис мишкою на пергаменті."}), !signed),
+                () -> Papers.openSignature(player));
     }
 
     static void recruits(ServerPlayer player, Session session, RegistryMenu menu) {

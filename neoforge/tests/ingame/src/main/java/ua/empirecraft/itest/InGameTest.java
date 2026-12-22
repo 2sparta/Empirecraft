@@ -1,6 +1,10 @@
 package ua.empirecraft.itest;
 
+import ua.empirecraft.diplomacy.DocView;
+import ua.empirecraft.diplomacy.Ink;
+import ua.empirecraft.diplomacy.Papers;
 import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Treaties;
 import ua.empirecraft.townyforge.api.Stats;
 
 import com.mojang.authlib.GameProfile;
@@ -164,6 +168,7 @@ public final class InGameTest {
             run(chief, "town new Розбійники_Вовки");
             check(chief.heardText("засновано"), "bandit country created");
         });
+        STEPS.add(() -> signatures(mayor, chief, tramp, admin));
         STEPS.add(() -> {
             run(tramp, "emc buildings settlement city here Нікуди");
             check(tramp.heardText("не належите"), "no country, no application");
@@ -283,6 +288,7 @@ public final class InGameTest {
         recruitSpawn(mayor, chief, console, ids);
         weapons(mayor, chief, console);
         knockout(mayor, chief);
+        papers(mayor, chief, tramp, console);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -664,6 +670,7 @@ public final class InGameTest {
             mayor.getInventory().add(new ItemStack(gold, 7));
             fresh(mayor, "t menu");
             click(mayor, 32);
+            wait = 4; // menu clicks are rate-limited to one per 150 ms
         });
         STEPS.add(() -> {
             var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
@@ -905,6 +912,131 @@ public final class InGameTest {
     }
 
     /** Right click on an entity as the network handler does it: the NeoForge event first, then the vanilla interaction. */
+    // ---- signatures and treaty papers (empirecraft_diplomacy) ----
+
+    /** A wavy line across the canvas: enough ink, wide and tall enough. */
+    private static byte[] scribble() {
+        byte[] ink = Ink.blank();
+        int px = 10, py = 24;
+        for (int x = 11; x < 150; x++) {
+            int y = 24 + (int) Math.round(10 * Math.sin(x / 7.0));
+            Ink.line(ink, px, py, x, y);
+            px = x;
+            py = y;
+        }
+        return ink;
+    }
+
+    private static void signatures(Probe mayor, Probe chief, Probe tramp, Probe admin) {
+        call("ua.empirecraft.registry.Menus", "openTown", mayor);
+        check(lore(mayor, 28).contains("Закрито") && name(mayor, 38).contains("Підпис"), "without a signature the town menu is locked: " + lore(mayor, 28));
+        click(mayor, 28);
+        check(mayor.heardText("спершу створіть свій підпис"), "a locked button says why: " + mayor.last());
+        call("ua.empirecraft.registry.Menus", "openHome", mayor);
+        check(mayor.containerMenu.getSlot(38).getItem().getHoverName().getString().contains("Підпис"), "other menus fall back to the town page until signed");
+        byte[] dot = Ink.blank();
+        Ink.line(dot, 50, 20, 53, 21);
+        Papers.saveSignature(mayor, dot);
+        check(!Papers.hasSignature(mayor.getUUID()) && mayor.heardText("Замало чорнила"), "a dot is not a signature: " + mayor.last());
+        byte[] good = scribble();
+        check(Ink.problem(good) == null, "the test scribble is a proper signature: " + Ink.problem(good) + " ink=" + Ink.count(good));
+        for (Probe p : List.of(mayor, chief, tramp, admin)) Papers.saveSignature(p, good);
+        check(Papers.hasSignature(mayor.getUUID()) && mayor.heardText("Підпис збережено"), "a proper signature is saved: " + mayor.last());
+        byte[] blank = Ink.blank();
+        Papers.saveSignature(mayor, blank);
+        check(Papers.hasSignature(mayor.getUUID()) && java.util.Arrays.equals(Papers.signature(mayor.getUUID()), good),
+                "wiping the canvas never removes the stored signature");
+        mayor.closeContainer();
+        call("ua.empirecraft.registry.Menus", "openTown", mayor);
+        check(!lore(mayor, 28).contains("Закрито"), "with a signature the menu opens: " + lore(mayor, 28));
+        mayor.closeContainer();
+    }
+
+    private static UUID paperIn(Probe player) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            UUID id = Papers.docId(player.getInventory().getItem(i));
+            if (id != null) return id;
+        }
+        return null;
+    }
+
+    /** Moves every copy of the paper from one player to another: papers are handed over in person. */
+    private static void hand(Probe from, Probe to, UUID id) {
+        for (int i = 0; i < from.getInventory().getContainerSize(); i++) {
+            ItemStack stack = from.getInventory().getItem(i);
+            if (id.equals(Papers.docId(stack))) {
+                to.getInventory().add(stack.copy());
+                from.getInventory().setItem(i, ItemStack.EMPTY);
+            }
+        }
+    }
+
+    private static void papers(Probe mayor, Probe chief, Probe tramp, Console console) {
+        UUID[] doc = new UUID[2];
+        STEPS.add(() -> {
+            Papers.giveBlank(tramp);
+            check(tramp.heardText("не в державі") && paperIn(tramp) == null, "no nation, no treaty paper: " + tramp.last());
+            Papers.giveBlank(mayor);
+            doc[0] = paperIn(mayor);
+            check(doc[0] != null && mayor.heardText("чистий аркуш"), "the head of a nation gets a blank paper: " + mayor.last());
+            UUID a = Treaties.of(mayor.getUUID()).orElseThrow().id(), b = Treaties.of(chief.getUUID()).orElseThrow().id();
+            Papers.act(chief, doc[0], Papers.SIGN, "B", "");
+            check(chief.heardText("тримайте аркуш"), "signing needs the paper in hand: " + chief.last());
+            Papers.act(mayor, doc[0], Papers.KIND, "NONAGGRESSION", "");
+            DocView view = Papers.view(mayor, doc[0]);
+            check("NONAGGRESSION".equals(view.kind()) && view.text().contains("не нападати"), "choosing the kind fills in its text: " + view.text());
+            Papers.act(mayor, doc[0], Papers.PARTY, "Вовча_Зграя", view.text());
+            view = Papers.view(mayor, doc[0]);
+            check("Вовча_Зграя".equals(view.nationB()) && view.text().contains("Вовча_Зграя"), "the other nation goes into the text: " + view.text());
+            Papers.act(mayor, doc[0], Papers.SAVE, "", "Русь і Вовки не воюють.\nКордон по річці.");
+            check(Papers.view(mayor, doc[0]).text().equals("Русь і Вовки не воюють.\nКордон по річці."), "the drafter rewrites the text");
+            Papers.act(mayor, doc[0], Papers.SIGN, "B", "");
+            check(mayor.heardText("Спершу договір підписує"), "side B cannot sign before side A: " + mayor.last());
+            Papers.act(mayor, doc[0], Papers.SIGN, "A", "Русь і Вовки не воюють.\nКордон по річці.");
+            check(mayor.heardText("Ви підписали") && !Papers.view(mayor, doc[0]).editable(), "side A signs and the text freezes: " + mayor.last());
+            Papers.act(mayor, doc[0], Papers.SAVE, "", "Інший текст");
+            check(Papers.view(mayor, doc[0]).text().startsWith("Русь і Вовки"), "a signed text cannot be changed");
+            hand(mayor, tramp, doc[0]);
+            Papers.act(tramp, doc[0], Papers.SIGN, "B", "");
+            check(tramp.heardText("Ви не можете підписати"), "a nobody cannot sign for a nation: " + tramp.last());
+            hand(tramp, chief, doc[0]);
+            check(Papers.view(chief, doc[0]).canSignB(), "the other head may sign the right side");
+            Papers.act(chief, doc[0], Papers.SIGN, "B", "");
+            check(chief.heardText("Стіл дипломатії") && !Treaties.active(a, b, "NONAGGRESSION"),
+                    "no diplomacy table on side B, no treaty: " + chief.last());
+            Papers.appoint(mayor, tramp, true);
+            check(mayor.heardText("лише житель"), "only a resident can be an adviser: " + mayor.last());
+            // Peace needs no table: a war, a paper, two signatures.
+            runConsole(console, "emc diplo war Русь_Тестова Вовча_Зграя");
+            check(Treaties.atWar(a, b), "admin declares war for the peace paper");
+            Papers.giveBlank(mayor);
+            doc[1] = null;
+            for (int i = 0; i < mayor.getInventory().getContainerSize(); i++) {
+                UUID id = Papers.docId(mayor.getInventory().getItem(i));
+                if (id != null && !id.equals(doc[0])) doc[1] = id;
+            }
+            Papers.act(mayor, doc[1], Papers.KIND, "PEACE", "");
+            Papers.act(mayor, doc[1], Papers.PARTY, "Вовча_Зграя", Papers.view(mayor, doc[1]).text());
+            Papers.act(mayor, doc[1], Papers.SIGN, "A", Papers.view(mayor, doc[1]).text());
+            hand(mayor, chief, doc[1]);
+            Papers.act(chief, doc[1], Papers.SIGN, "B", "");
+            check(chief.heardText("набув чинності") && !Treaties.atWar(a, b) && Papers.view(chief, doc[1]).status().contains("чинний"),
+                    "both signatures make peace: " + chief.last());
+            ItemStack paper = ItemStack.EMPTY;
+            for (int i = 0; i < chief.getInventory().getContainerSize(); i++)
+                if (doc[1].equals(Papers.docId(chief.getInventory().getItem(i)))) paper = chief.getInventory().getItem(i);
+            check(paper.getHoverName().getString().equals("Мирний договір") && lore(paper).contains("Чинний"), "the paper shows it is in force: " + lore(paper));
+        });
+    }
+
+    private static String lore(ItemStack stack) {
+        ItemLore lore = stack.get(DataComponents.LORE);
+        if (lore == null) return "";
+        StringBuilder text = new StringBuilder();
+        for (Component line : lore.lines()) text.append(line.getString()).append(' ');
+        return text.toString();
+    }
+
     private static void interact(Probe player, net.minecraft.world.entity.Entity target) {
         var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
         if (net.neoforged.neoforge.common.CommonHooks.onInteractEntity(player, target, hand) == null) player.interactOn(target, hand);
@@ -1039,6 +1171,8 @@ public final class InGameTest {
                     "village resource, chest (paused after the capture) and log survive a restart");
             check(((ua.empirecraft.registry.core.Ledger) ledger()).raids.size() == 2, "raid history survives a restart");
             check(((ua.empirecraft.registry.core.Ledger) ledger()).captures.size() == 4, "capture history survives a restart");
+            UUID mayorId = UUID.nameUUIDFromBytes("itest:itest_mayor".getBytes(StandardCharsets.UTF_8));
+            check(Papers.hasSignature(mayorId), "signatures survive a restart");
         });
     }
 

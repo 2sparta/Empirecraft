@@ -6,6 +6,11 @@ usage: python3 build.py <mod-dir>
 `<mod-dir>` holds `src/main/java`, `src/main/resources` and an optional
 `build.json` with `{"name": "empirecraft-foo.jar", "jarjars": [...]}`.
 Extra compile-time jars (Sable, Create, …) are read from `libs/`.
+
+Client code: `"client_stubs": "stubs"` compiles `<mod-dir>/stubs/**.java` (signature-only copies of the few
+Minecraft client classes the mod uses) onto the compile classpath, never into the jar. With
+`--client <jar>` (or EMPIRECRAFT_CLIENT_JAR) the real client classes are used instead; CI does that and
+compares the result with the stub build (`tests/check_client_build.py`).
 """
 import hashlib
 import json
@@ -108,6 +113,31 @@ def prebuilt_split(mod, config, sources):
     return [path for path in sources if path not in frozen], jar, stems
 
 
+def client_classpath(mod, config):
+    """Stubs or the real client jar, for mods with client screens."""
+    stubs = config.get("client_stubs")
+    if not stubs:
+        return []
+    real = CLIENT_JAR or os.environ.get("EMPIRECRAFT_CLIENT_JAR")
+    if real:
+        return [real]
+    sources = sorted((mod / stubs).rglob("*.java"))
+    if not sources:
+        sys.exit(f"client_stubs: no sources in {mod / stubs}")
+    out = BUILD / "stubs" / mod.name
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    result = subprocess.run(["javac", "-encoding", "UTF-8", "-nowarn", "-proc:none", "--release", "21", "-d", str(out),
+                             "-cp", classpath(config), *map(str, sources)], text=True, capture_output=True)
+    if result.returncode:
+        print(result.stdout, result.stderr, sep="\n")
+        sys.exit(f"FAIL compile client stubs of {mod.name}")
+    return [str(out)]
+
+
+CLIENT_JAR = None
+
+
 def build(mod):
     mod = mod.resolve()
     sources = sorted((mod / "src" / "main" / "java").rglob("*.java"))
@@ -119,6 +149,7 @@ def build(mod):
     name = config.get("name") or f"{mod.name}.jar"
     sources, prebuilt, stems = prebuilt_split(mod, config, sources)
     extra_cp = [str(prebuilt)] if prebuilt else []
+    extra_cp += client_classpath(mod, config)
 
     classes = BUILD / "classes" / mod.name
     shutil.rmtree(classes, ignore_errors=True)
@@ -182,6 +213,10 @@ def build(mod):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    if len(args) == 3 and args[0] == "--client":
+        CLIENT_JAR = str(Path(args[1]).resolve())
+        args = args[2:]
+    if len(args) != 1:
         sys.exit(__doc__)
-    build(Path(sys.argv[1]))
+    build(Path(args[0]))
