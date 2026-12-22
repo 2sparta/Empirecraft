@@ -50,6 +50,10 @@ public final class TownStore extends SavedData {
         public double spawnY = 64;
         /** Chosen by the head in «Налаштування держави» (ids from api.States); empty until chosen. */
         public String culture = "", religion = "", government = "";
+        /** The person the head trusts to run the country with them, see api.Ranks. */
+        public UUID deputy;
+        /** The country's own names of titles: api.Ranks.Title id to name; absent = the usual one. */
+        public final Map<String, String> titles = new LinkedHashMap<>();
         public final Set<UUID> residents = new LinkedHashSet<>();
         public final Set<String> claims = new LinkedHashSet<>();
 
@@ -451,6 +455,10 @@ public final class TownStore extends SavedData {
             entry.putString("Culture", town.culture);
             entry.putString("Religion", town.religion);
             entry.putString("Government", town.government);
+            if (town.deputy != null) entry.putUUID("Deputy", town.deputy);
+            CompoundTag titles = new CompoundTag();
+            town.titles.forEach(titles::putString);
+            entry.put("Titles", titles);
             ListTag residents = new ListTag();
             for (UUID resident : town.residents) residents.add(StringTag.valueOf(resident.toString()));
             entry.put("Residents", residents);
@@ -645,6 +653,9 @@ public final class TownStore extends SavedData {
             town.culture = entry.getString("Culture");
             town.religion = entry.getString("Religion");
             town.government = entry.getString("Government");
+            town.deputy = entry.hasUUID("Deputy") ? entry.getUUID("Deputy") : null;
+            CompoundTag titles = entry.getCompound("Titles");
+            for (String key : titles.getAllKeys()) town.titles.put(key, titles.getString(key));
             store.towns.put(town.id, town);
         }
         ListTag nations = tag.getList("Nations", CompoundTag.TAG_COMPOUND);
