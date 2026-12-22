@@ -77,6 +77,7 @@ public final class Knockout {
     static void down(AbstractRecruitEntity r) {
         r.getPersistentData().putInt(TAG, BLEEDOUT.get() * 20);
         hold(r);
+        Voices.say(r, Voices.DOWNED);
         Player owner = r.getOwner();
         if (owner != null) tell(owner, Component.literal("§c" + r.getName().getString()
                 + " впав і стікає кров'ю. Shift + ПКМ, щоб підняти."), true);
@@ -101,6 +102,7 @@ public final class Knockout {
         r.setHealth(Math.max(1F, (float) (r.getMaxHealth() * HEALTH.get())));
         r.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 1));
         r.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 0));
+        Voices.say(r, Voices.REVIVED);
         if (rescuer != null) tell(rescuer, Component.literal("§aВи підняли " + r.getName().getString()), true);
     }
 

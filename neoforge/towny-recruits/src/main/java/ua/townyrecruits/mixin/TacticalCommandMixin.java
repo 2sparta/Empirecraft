@@ -21,6 +21,7 @@ public abstract class TacticalCommandMixin {
    )
    private static void nativeMovement(ServerPlayer var0, List<AbstractRecruitEntity> var1, int var2, int var3, boolean var4, boolean var5, CallbackInfo var6) {
       TacticalOrders.nativeMovement(var1);
+      ua.townyrecruits.Voices.ordered(var0, var1);
    }
 
    @Inject(

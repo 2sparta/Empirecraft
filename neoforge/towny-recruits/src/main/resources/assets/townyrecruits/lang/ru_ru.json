@@ -119,5 +119,12 @@
   "map.townyrecruits.routing": "Убегают",
   "map.townyrecruits.visible": "Видимых бойцов",
   "map.townyrecruits.bearer": "Знаменосец",
-  "map.townyrecruits.regiment": "Метка полка"
+  "map.townyrecruits.regiment": "Метка полка",
+  "subtitles.townyrecruits.voice.hurt": "Рекрут ранен",
+  "subtitles.townyrecruits.voice.death": "Рекрут погибает",
+  "subtitles.townyrecruits.voice.hire": "Рекрут нанят",
+  "subtitles.townyrecruits.voice.order": "Рекрут принял приказ",
+  "subtitles.townyrecruits.voice.attack": "Рекрут идёт в бой",
+  "subtitles.townyrecruits.voice.downed": "Рекрут упал",
+  "subtitles.townyrecruits.voice.revived": "Рекрут поднялся"
 }

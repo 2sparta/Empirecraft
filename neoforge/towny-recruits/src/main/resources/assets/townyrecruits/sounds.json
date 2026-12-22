@@ -1,0 +1,40 @@
+{
+  "voice.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "voice.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.death",
+        "type": "event"
+      }
+    ]
+  },
+  "voice.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": []
+  },
+  "voice.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": []
+  },
+  "voice.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": []
+  },
+  "voice.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": []
+  },
+  "voice.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": []
+  }
+}

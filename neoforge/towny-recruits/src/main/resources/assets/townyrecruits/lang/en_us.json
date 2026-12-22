@@ -119,5 +119,12 @@
   "map.townyrecruits.routing": "Fleeing",
   "map.townyrecruits.visible": "Visible troops",
   "map.townyrecruits.bearer": "Standard bearer",
-  "map.townyrecruits.regiment": "Regimental marker"
+  "map.townyrecruits.regiment": "Regimental marker",
+  "subtitles.townyrecruits.voice.hurt": "Recruit hurts",
+  "subtitles.townyrecruits.voice.death": "Recruit dies",
+  "subtitles.townyrecruits.voice.hire": "Recruit hired",
+  "subtitles.townyrecruits.voice.order": "Recruit acknowledges",
+  "subtitles.townyrecruits.voice.attack": "Recruit attacks",
+  "subtitles.townyrecruits.voice.downed": "Recruit falls",
+  "subtitles.townyrecruits.voice.revived": "Recruit gets up"
 }

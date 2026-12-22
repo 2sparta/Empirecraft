@@ -32,10 +32,11 @@ public final class Appearance {
         return pool.removeLast();
     }
 
-    /** Usually the player's height; of the others, two in three differ a little (3-5%), one in three clearly (8-12%). */
-    double scale(double chance) {
-        if (random.nextDouble() >= chance) return 1.0;
-        int percent = random.nextInt(3) < 2 ? 3 + random.nextInt(3) : 8 + random.nextInt(5);
-        return 1.0 + (random.nextBoolean() ? percent : -percent) / 100.0;
+    /** Height against the player's: exactly 1 for most, 0.60-0.70 for dwarfs, 1.25-1.35 for giants. */
+    double height(double dwarfChance, double giantChance) {
+        double roll = random.nextDouble();
+        if (roll < dwarfChance) return (60 + random.nextInt(11)) / 100.0;
+        if (roll < dwarfChance + giantChance) return (125 + random.nextInt(11)) / 100.0;
+        return 1.0;
     }
 }

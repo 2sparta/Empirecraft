@@ -119,5 +119,12 @@
   "map.townyrecruits.routing": "Утікають",
   "map.townyrecruits.visible": "Видимих бійців",
   "map.townyrecruits.bearer": "Знаменосець",
-  "map.townyrecruits.regiment": "Позначка полку"
+  "map.townyrecruits.regiment": "Позначка полку",
+  "subtitles.townyrecruits.voice.hurt": "Рекрута поранено",
+  "subtitles.townyrecruits.voice.death": "Рекрут гине",
+  "subtitles.townyrecruits.voice.hire": "Рекрут найнявся",
+  "subtitles.townyrecruits.voice.order": "Рекрут прийняв наказ",
+  "subtitles.townyrecruits.voice.attack": "Рекрут іде в бій",
+  "subtitles.townyrecruits.voice.downed": "Рекрут упав",
+  "subtitles.townyrecruits.voice.revived": "Рекрут піднявся"
 }
