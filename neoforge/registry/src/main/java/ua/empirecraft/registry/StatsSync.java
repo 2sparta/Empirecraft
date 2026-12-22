@@ -42,8 +42,6 @@ final class StatsSync {
             Stats.publish(country.id(), new Stats.Profile(EmpireRegistry.rules().bandit(country.name()),
                     growth.unlocks().contains("shieldmen"), growth.armyBonus(),
                     growth.militia(), growth.dailyManpower(), growth.dailyDevelopment(), grants, growth.unlocks()));
-            String seal = ua.empirecraft.diplomacy.Seals.news(country.id());
-            if (seal != null) LandPages.tell(country.leader(), seal);
         }
     }
 
