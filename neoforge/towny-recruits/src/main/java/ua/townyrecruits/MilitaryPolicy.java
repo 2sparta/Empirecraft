@@ -41,7 +41,7 @@ public final class MilitaryPolicy {
          for (UUID var9 : var7) {
             ArmyData.Unit var10 = var0.units.get(var9);
             if (var10 != null && !var10.retired() && !var3.nation().equals(var10.nation())) {
-               throw new IllegalArgumentException("У загоні є солдат іншої нації.");
+               throw new IllegalArgumentException("У загоні є солдат іншої держави.");
             }
          }
 

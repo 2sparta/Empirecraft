@@ -36,7 +36,7 @@ final class TownPages {
         boolean bandit = v.bandit();
         menu.put(4, Menus.icon(bandit ? "red_flag" : "crown", Items.WHITE_BANNER, country.name() + (bandit ? " (розбійники)" : ""),
                 "Жителів: " + country.residents().size(),
-                "Нація: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName())), null);
+                "Альянс: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName())), null);
         menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
                 "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша, бібліотека, будівлі лігва.",
                 "Витрачається на найм рекрутів."), null);
@@ -85,9 +85,6 @@ final class TownPages {
             return;
         }
         Stats.View v = Stats.view(found.get().id());
-        if (RecruitHire.requiresNation(found.get()))
-            menu.put(13, Menus.icon("locked", Items.BARRIER, "Місто не в нації",
-                    "Для найму створіть націю або вступіть до неї."), null);
         Stats.Cost recruit = Stats.cost("recruit");
         Stats.Cost shieldman = Stats.cost("recruit_shieldman");
         menu.put(4, Menus.icon("garrison", Items.IRON_SWORD, "Армія: " + v.armyUsed() + " / " + v.armyLimit(),

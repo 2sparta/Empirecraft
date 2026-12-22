@@ -80,7 +80,6 @@ final class RecruitHire {
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         if (found.isEmpty()) return "Ви не в державі.";
         Countries.Country country = found.get();
-        if (requiresNation(country)) return NO_NATION;
         Point p = point(player, country);
         if (p == null) return "Немає міста чи фортеці, де могли б з'явитися рекрути.";
         ServerLevel level = Villages.level(player.server, p.dimension());
@@ -135,12 +134,6 @@ final class RecruitHire {
             if (m.getName().equals("hire") && m.getParameterCount() == 3 && m.getParameterTypes()[2] == boolean.class)
                 return (Boolean) m.invoke(recruit, player, null, false); // false: our own message below
         throw new NoSuchMethodException("hire");
-    }
-
-    static final String NO_NATION = "Місто не в нації: для найму створіть націю або вступіть до неї.";
-
-    static boolean requiresNation(Countries.Country country) {
-        return country.nation() == null && net.neoforged.fml.ModList.get().isLoaded("townyrecruits");
     }
 
     record Price(Item item, int amount, String label) {}

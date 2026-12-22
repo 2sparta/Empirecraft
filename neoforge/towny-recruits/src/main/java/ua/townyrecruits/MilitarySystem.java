@@ -434,7 +434,7 @@ public final class MilitarySystem {
          UUID var4 = var1.getUUID();
          UUID var5 = this.bridge.snapshot.residents().get(var4);
          if (var5 == null && this.data.regiments.values().stream().noneMatch(var1x -> var1x.leader().equals(var4))) {
-            throw new IllegalArgumentException("Потрібно бути жителем нації Towny або призначеним командиром полку.");
+            throw new IllegalArgumentException("Потрібно бути жителем держави або призначеним командиром полку.");
          }
 
          if (var3.length > 6 || Arrays.stream(var3).anyMatch(var0 -> var0.length() > 64)) {
@@ -454,7 +454,7 @@ public final class MilitarySystem {
          if (var6.equals("create")) {
             require(manages(var5, var4, null, this.bridge.towny.officer(var4), this.bridge.snapshot));
             if (this.data.regiments.values().stream().filter(var1x -> var1x.nation().equals(var5)).count() >= 64L) {
-               throw new IllegalArgumentException("Нація вже має 64 полки.");
+               throw new IllegalArgumentException("Держава вже має 64 полки.");
             }
 
             if (name(var3[1])
@@ -579,7 +579,7 @@ public final class MilitarySystem {
                }
 
                if (var10.members.stream().anyMatch(var2x -> this.active(var2x) && !var7.nation().equals(this.bridge.data.units.get(var2x).nation()))) {
-                  throw new IllegalArgumentException("У загоні є солдати іншої нації.");
+                  throw new IllegalArgumentException("У загоні є солдати іншої держави.");
                }
 
                this.sameCity(var7, var10.getPlayerUUID());
@@ -617,7 +617,7 @@ public final class MilitarySystem {
 
    static void require(boolean var0) {
       if (!var0) {
-         throw new IllegalArgumentException("Керування дозволене королю, уповноваженому офіцеру нації або командиру цього полку.");
+         throw new IllegalArgumentException("Керування дозволене королю, уповноваженому офіцеру держави або командиру цього полку.");
       }
    }
 
@@ -650,7 +650,7 @@ public final class MilitarySystem {
          .filter(var2x -> var2x.nation().equals(var2) || var2x.leader().equals(var1.getUUID()))
          .limit(32L)
          .forEach(var2x -> this.info(var1, var2x));
-      say(var1, "Загони нації (назва / ID / чисельність / командир):");
+      say(var1, "Загони держави (назва / ID / чисельність / командир):");
       RecruitEvents.recruitsGroupsManager
          .getAllGroups()
          .stream()

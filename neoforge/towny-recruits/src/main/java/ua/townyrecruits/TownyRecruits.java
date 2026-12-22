@@ -233,6 +233,10 @@ public final class TownyRecruits {
       if (Bridge.INSTANCE != null) {
          Bridge.INSTANCE.dirty = true;
       }
+
+      if (var1.getEntity() instanceof net.minecraft.server.level.ServerPlayer var2) {
+         DefaultGroup.adopt(var2);
+      }
    }
 
    @SubscribeEvent(
@@ -250,7 +254,7 @@ public final class TownyRecruits {
             && Set.of("factionManager", "diplomacyManager", "claimManager", "unitsManager").contains(((ParsedCommandNode)var2.get(2)).getNode().getName())) {
             var1.setCanceled(true);
             ((CommandSourceStack)var1.getParseResults().getContext().getSource())
-               .sendFailure(Component.literal("Керуйте націями через Towny, лімітами через /townyrecruits."));
+               .sendFailure(Component.literal("Керуйте державами через /t, лімітами через /townyrecruits."));
          }
       }
    }
@@ -341,7 +345,7 @@ public final class TownyRecruits {
             .findFirst()
             .orElse(null);
          if (var6 == null) {
-            var1.sendFailure(Component.literal("Націю не знайдено: " + var2));
+            var1.sendFailure(Component.literal("Державу не знайдено: " + var2));
             return 0;
          } else {
             if (var4) {
