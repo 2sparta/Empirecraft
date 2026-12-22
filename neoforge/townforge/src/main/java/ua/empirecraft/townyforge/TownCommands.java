@@ -209,7 +209,8 @@ public final class TownCommands {
         store.towns.put(town.id, town);
         store.wrap(town);
         store.setDirty();
-        say(context, "Місто " + name + " засновано, чанк під вами закріплено");
+        say(context, "§6Державу «" + name + "» засновано! §rВи її правитель, а ділянка під вами тепер ваша земля. "
+                + "Далі: §e/t claim§r, щоб розширити землі, і §e/t menu§r, щоб керувати державою.");
         return 1;
     }
 
