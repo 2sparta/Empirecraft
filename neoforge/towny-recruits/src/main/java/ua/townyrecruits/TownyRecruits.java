@@ -52,6 +52,7 @@ public final class TownyRecruits {
 
    public TownyRecruits(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
       container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, AppearanceEvents.CONFIG, "townyrecruits-appearance.toml");
+      container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Knockout.CONFIG, "townyrecruits-knockout.toml");
       modBus.addListener(TacticalNetwork::init);
       modBus.addListener(ArmyMapNetwork::init);
       NeoForge.EVENT_BUS.register(this);
