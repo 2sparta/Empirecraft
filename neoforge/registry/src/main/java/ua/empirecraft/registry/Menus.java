@@ -173,9 +173,8 @@ final class Menus {
         RegistryMenu(int id, Inventory inventory, String token) {
             super(MenuType.GENERIC_9x6, id, inventory, new SimpleContainer(54), 6);
             this.token = token;
-            ItemStack filler = new ItemStack(Items.GRAY_STAINED_GLASS_PANE);
-            filler.set(DataComponents.HIDE_TOOLTIP, net.minecraft.util.Unit.INSTANCE);
-            for (int i = 0; i < actions.length; i++) put(i, filler.copy(), null);
+            // Empty cells stay empty: on the client the menu is a parchment sheet (empirecraft_menu_art), and grey glass
+            // panes would sit on the paper like stains.
         }
 
         void put(int slot, ItemStack icon, Runnable action) {
