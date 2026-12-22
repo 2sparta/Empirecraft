@@ -116,6 +116,131 @@ def crozier(p):
 e.CHARGES.update(trident=trident, knight=knight, dragonship=dragonship, horsebow=horsebow, dome=dome, orthodox=orthodox,
                  latin=latin, crescent=crescent, sunwheel=sunwheel, council=council, ballot=ballot, purse=purse, crozier=crozier)
 
+def savanna_guard(p):
+    for left, right in ((5, 26), (27, 6)):
+        p.line([(left, 6), (right, 28)], 2.5, GOLD)
+        p.poly([(left, 2), (left + 2, 6), (left, 10), (left - 2, 6)])
+    p.poly([(16, 4), (23, 9), (23, 18), (20, 25), (16, 29), (12, 25), (9, 18), (9, 9)])
+    p.poly([(16, 7), (19, 12), (18, 22), (16, 26), (14, 22), (13, 12)], GOLD)
+    p.line([(16, 10), (16, 23)], 1.4, GLINT)
+
+
+def city_gate(p):
+    p.rect(6, 17, 26, 27, GOLD)
+    p.poly([(2, 17), (6, 17), (10, 12), (22, 12), (26, 17), (30, 17), (25, 20), (7, 20)])
+    p.rect(10, 9, 22, 13, GOLD)
+    p.poly([(5, 9), (9, 9), (13, 4), (19, 4), (23, 9), (27, 9), (22, 12), (10, 12)])
+    p.poly([(12, 27), (12, 23), (16, 21), (20, 23), (20, 27)], INK)
+    p.line([(8, 25), (8, 22)], 1.4, GLINT)
+    p.line([(24, 25), (24, 22)], 1.4, GLINT)
+
+
+def torii(p):
+    p.poly([(5, 8), (9, 10), (8, 28), (4, 28)], GOLD)
+    p.poly([(23, 10), (27, 8), (28, 28), (24, 28)], GOLD)
+    p.poly([(1, 4), (8, 6), (24, 6), (31, 4), (29, 9), (3, 9)])
+    p.rect(3, 13, 29, 16)
+    p.rect(14, 9, 18, 13, GOLD)
+    p.line([(7, 8), (25, 8)], 1.2, GLINT)
+
+
+def twin_eagle(p):
+    p.poly([(16, 27), (9, 27), (11, 22), (6, 22), (2, 16), (3, 11), (7, 16),
+            (12, 18), (13, 13), (11, 10), (7, 10), (5, 8), (9, 5), (13, 5), (16, 10),
+            (19, 5), (23, 5), (27, 8), (25, 10), (21, 10), (19, 13), (20, 18),
+            (25, 16), (29, 11), (30, 16), (26, 22), (21, 22), (23, 27)], GOLD)
+    p.poly([(13, 17), (16, 13), (19, 17), (19, 23), (16, 28), (13, 23)])
+    p.line([(5, 16), (8, 19), (11, 20)], 1.35, GLINT)
+    p.line([(27, 16), (24, 19), (21, 20)], 1.35, GLINT)
+    p.oval(9.5, 6, 11.5, 8, INK, None)
+    p.oval(20.5, 6, 22.5, 8, INK, None)
+
+
+def menorah(p):
+    p.line([(16, 5), (16, 26)], 2.2, CREAM)
+    for x in (4, 8, 12):
+        reach = (16 - x) // 2
+        p.line([(x, 8), (x, 14), (x + 2, 17), (16, 18 + reach)], 1.65, GOLD)
+        p.line([(32 - x, 8), (32 - x, 14), (30 - x, 17), (16, 18 + reach)], 1.65, GOLD)
+    for x in (4, 8, 12, 16, 20, 24, 28):
+        p.poly([(x, 3), (x + 1.2, 5), (x, 7), (x - 1.2, 5)], GLINT, None)
+    p.poly([(14, 23), (18, 23), (21, 27), (24, 28), (8, 28), (11, 27)])
+
+
+def dharma(p):
+    p.oval(5, 5, 27, 27)
+    p.oval(8, 8, 24, 24, "#223450")
+    for x, y in ((16, 2), (26, 6), (30, 16), (26, 26), (16, 30), (6, 26), (2, 16), (6, 6)):
+        p.line([(16, 16), (x, y)], 1.9, GOLD)
+        p.oval(x - 1.3, y - 1.3, x + 1.3, y + 1.3, GLINT, None)
+    p.oval(11, 11, 21, 21)
+    p.oval(14, 14, 18, 18, GOLD)
+
+
+def sky_and_steppe(p):
+    p.oval(10, 9, 22, 21, GLINT)
+    for x, y in ((16, 4), (6, 9), (26, 9), (4, 16), (28, 16)):
+        p.line([(16 + (x - 16) * .73, 15 + (y - 15) * .73), (x, y)], 1.7, CREAM)
+    p.poly([(2, 23), (8, 20), (14, 22), (21, 19), (29, 21), (30, 26), (21, 27), (13, 28), (5, 26)], GOLD)
+    p.line([(4, 24), (11, 24), (16, 25), (24, 22), (28, 23)], 1.5, GLINT)
+
+
+def scroll_and_brush(p):
+    p.poly([(7, 5), (22, 5), (21, 10), (19, 12), (19, 23), (16, 27), (6, 27), (8, 22), (8, 9)])
+    p.oval(3, 4, 11, 10, GOLD)
+    p.oval(3, 21, 11, 27, GOLD)
+    p.line([(12, 11), (15, 11)], 1.4, GOLD)
+    p.line([(11, 16), (15, 16)], 1.4, GOLD)
+    p.poly([(14, 24), (25, 6), (28, 8), (18, 26)], GOLD)
+    p.poly([(14, 21), (17, 25), (15, 28), (10, 29), (11, 25)], CREAM)
+
+
+def closed_crown(p):
+    p.poly([(5, 20), (6, 13), (10, 10), (16, 9), (22, 10), (26, 13), (27, 20), (24, 25), (8, 25)], GOLD)
+    p.poly([(7, 13), (11, 11), (16, 10), (21, 11), (25, 13), (24, 19), (8, 19)], INK)
+    p.line([(16, 10), (16, 21)], 2.8, CREAM)
+    p.line([(11, 12), (11, 18)], 1.3, GOLD)
+    p.line([(21, 12), (21, 18)], 1.3, GOLD)
+    p.oval(13, 3, 19, 9, GLINT)
+    p.line([(16, 2), (16, 6)], 1.15, GOLD)
+    p.rect(7, 21, 25, 26)
+
+
+def horsetail_standard(p):
+    p.line([(15, 5), (15, 29)], 3, GOLD)
+    p.poly([(15, 2), (18, 5), (15, 9), (12, 5)], GLINT)
+    p.poly([(6, 10), (24, 10), (25, 13), (5, 13)])
+    p.poly([(8, 13), (14, 13), (13, 17), (11, 21), (7, 25), (4, 24), (7, 20)])
+    p.poly([(19, 13), (24, 13), (25, 20), (29, 24), (26, 25), (21, 22), (19, 17)], GOLD)
+    p.line([(9, 15), (9, 19), (7, 22)], 1.1, GOLD)
+    p.line([(22, 15), (23, 20), (26, 23)], 1.1, GLINT)
+
+
+def merchants_scales(p):
+    p.line([(16, 6), (16, 26)], 2.5, CREAM)
+    p.line([(5, 10), (27, 10)], 2.2, CREAM)
+    for center in (7, 25):
+        p.line([(center - 4, 18), (center, 10), (center + 4, 18)], 1.35, GOLD)
+        p.poly([(center - 5, 17), (center + 5, 17), (center + 3, 21), (center - 3, 21)])
+    p.oval(11, 21, 21, 30, GOLD)
+    p.oval(14, 23, 19, 28, GLINT)
+    p.oval(14, 4, 18, 8, GLINT)
+
+
+def cossack_mace(p):
+    p.poly([(6, 25), (17, 13), (21, 17), (10, 29)], GOLD)
+    p.oval(16, 3, 29, 17)
+    p.poly([(22, 1), (26, 6), (22, 10), (18, 6)], GOLD)
+    p.poly([(29, 6), (31, 10), (28, 13), (25, 9)], GOLD)
+    p.poly([(20, 8), (24, 11), (21, 15), (17, 12)], GLINT)
+    p.line([(10, 25), (14, 21), (18, 17)], 1.3, GLINT)
+
+
+e.CHARGES.update(savanna_guard=savanna_guard, city_gate=city_gate, torii=torii, twin_eagle=twin_eagle,
+                 menorah=menorah, dharma=dharma, sky_and_steppe=sky_and_steppe, scroll_and_brush=scroll_and_brush,
+                 closed_crown=closed_crown, horsetail_standard=horsetail_standard,
+                 merchants_scales=merchants_scales, cossack_mace=cossack_mace)
+
 STATE = {  # id: (name, field, charges)
     "culture_rus": ("Руська культура", "military", (("trident", 0, 0, 1),)),
     "culture_western": ("Західна лицарська культура", "authority", (("knight", 0, 0, 1),)),
@@ -132,6 +257,18 @@ STATE = {  # id: (name, field, charges)
     "government_oligarchy": ("Олігархія", "authority", (("purse", 0, 0, 1),)),
     "government_theocracy": ("Теократія", "authority", (("crozier", 0, 0, 1),)),
     "government_military": ("Військова держава", "authority", (("swords", 0, 0, 1),)),
+    "culture_african": ("Африканська культура", "trade", (("savanna_guard", 0, 0, 1),)),
+    "culture_chinese": ("Китайська культура", "military", (("city_gate", 0, 0, 1),)),
+    "culture_japanese": ("Японська культура", "economy", (("torii", 0, 0, 1),)),
+    "culture_byzantine": ("Ромейська культура", "authority", (("twin_eagle", 0, 0, 1),)),
+    "religion_judaism": ("Юдаїзм", "learning", (("menorah", 0, 0, 1),)),
+    "religion_buddhism": ("Буддизм", "learning", (("dharma", 0, 0, 1),)),
+    "religion_tengri": ("Тенгріанство", "learning", (("sky_and_steppe", 0, 0, 1),)),
+    "religion_confucian": ("Конфуціанство", "learning", (("scroll_and_brush", 0, 0, 1),)),
+    "government_empire": ("Імперія", "authority", (("closed_crown", 0, 0, 1),)),
+    "government_khanate": ("Ханство", "authority", (("horsetail_standard", 0, 0, 1),)),
+    "government_merchant": ("Торгова республіка", "authority", (("merchants_scales", 0, 0, 1),)),
+    "government_cossack": ("Козацька республіка", "authority", (("cossack_mace", 0, 0, 1),)),
 }
 SETTLEMENT = {
     "village": ("Село", "economy", (("house", -3, 5, .72), ("house", 11, 9, .6), ("wheat", 9, -4, .5))),
