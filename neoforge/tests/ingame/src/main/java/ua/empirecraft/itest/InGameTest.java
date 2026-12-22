@@ -294,6 +294,7 @@ public final class InGameTest {
         recruitSpawn(mayor, chief, console, ids);
         weapons(mayor, chief, console);
         knockout(mayor, chief);
+        orders(mayor);
         papers(mayor, chief, tramp, console);
         mirror(console);
         STEPS.add(() -> {
@@ -941,6 +942,74 @@ public final class InGameTest {
             py = y;
         }
         return ink;
+    }
+
+    /** The command screen's own packet: one message per group the screen lists, as the client sends it. */
+    private static void orders(Probe mayor) {
+        Object[] r = new Object[3];
+        int ground = 250;
+        STEPS.add(() -> {
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 2; dz++)
+                mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + dx, (mayor.getBlockZ() >> 4) + dz, true);
+            wait = 40;
+        });
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            for (int dx = -6; dx <= 8; dx++) for (int dz = 3; dz <= 15; dz++)
+                level.setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX() + dx, ground - 1, mayor.getBlockZ() + dz),
+                        net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            chance(1.0);
+            for (int i = 0; i < r.length; i++) {
+                var unit = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+                unit.moveTo(mayor.getBlockX() + 0.5 + i, ground, mayor.getBlockZ() + 8.5, 0, 0);
+                check(hire(unit, mayor), "ordered recruit " + i + " hired: " + mayor.last());
+                r[i] = unit;
+            }
+            wait = 5;
+        });
+        STEPS.add(() -> {
+            for (int state : new int[] {1, 3, 2, 1}) {
+                order(mayor, state);
+                for (Object unit : r) check((int) invoke(unit, "getFollowState") == state, "order " + state + " reaches the recruit: follow="
+                        + invoke(unit, "getFollowState") + " listen=" + invoke(unit, "getListen") + " alive=" + invoke(unit, "isAlive"));
+            }
+            wait = 100;
+        });
+        STEPS.add(() -> {
+            for (Object unit : r) {
+                var data = ((net.minecraft.world.entity.Entity) unit).getPersistentData();
+                check(data.getDouble("TRHeight") >= 0.88 && data.getDouble("TRHeight") <= 1.12 && data.contains("TRSkin"),
+                        "a recruit has a skin and a height: " + data.getInt("TRSkin") + " " + data.getDouble("TRHeight"));
+            }
+            // the order stays: nothing of ours resets it a few seconds later
+            for (Object unit : r) check(!(boolean) invoke(unit, "isAlive") || (int) invoke(unit, "getFollowState") == 1,
+                    "the follow order holds: follow=" + invoke(unit, "getFollowState") + " listen=" + invoke(unit, "getListen"));
+            for (Object unit : r) ((net.minecraft.world.entity.Entity) unit).discard();
+        });
+    }
+
+    private static void order(Probe player, int state) {
+        try {
+            Object manager = Class.forName("com.talhanation.recruits.RecruitEvents").getField("recruitsGroupsManager").get(null);
+            var groups = (List<?>) invoke(manager, "getPlayerGroups", player);
+            Class<?> context = Class.forName("net.neoforged.neoforge.network.handling.IPayloadContext");
+            Object proxy = java.lang.reflect.Proxy.newProxyInstance(context.getClassLoader(), new Class<?>[] {context}, (self, method, args) -> switch (method.getName()) {
+                case "player" -> player;
+                case "enqueueWork" -> {
+                    if (args[0] instanceof Runnable run) run.run();
+                    yield java.util.concurrent.CompletableFuture.completedFuture(null);
+                }
+                default -> null;
+            });
+            var message = Class.forName("com.talhanation.recruits.network.MessageMovement")
+                    .getConstructor(UUID.class, int.class, UUID.class, int.class, boolean.class, boolean.class);
+            for (Object group : groups) {
+                Object packet = message.newInstance(player.getUUID(), state, (UUID) invoke(group, "getUUID"), 0, false, false);
+                packet.getClass().getMethod("executeServerSide", context).invoke(packet, proxy);
+            }
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     private static void signatures(Probe mayor, Probe chief, Probe tramp, Probe admin) {
