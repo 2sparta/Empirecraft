@@ -44,6 +44,7 @@ public final class ProvisionChest extends ChestMenu {
         TownStore.Town target = store == null ? null : store.towns.get(town);
         long added = 0;
         int food = 0, rotten = 0, other = 0;
+        java.util.Set<String> refused = new java.util.LinkedHashSet<>();
         for (int slot = 0; slot < box.getContainerSize(); slot++) {
             ItemStack stack = box.removeItemNoUpdate(slot);
             if (stack.isEmpty()) continue;
@@ -54,7 +55,10 @@ public final class ProvisionChest extends ChestMenu {
                 continue;
             }
             if (units < 0) rotten += stack.getCount();
-            else other += stack.getCount();
+            else {
+                other += stack.getCount();
+                refused.add(stack.getHoverName().getString());
+            }
             if (!server.getInventory().add(stack)) server.drop(stack, false);
         }
         if (target == null) {
@@ -68,7 +72,7 @@ public final class ProvisionChest extends ChestMenu {
                     + " шт. їжі), запас " + target.foodReserve + "."));
         }
         if (rotten > 0) server.sendSystemMessage(Component.literal("§eЗіпсовану їжу не прийнято (" + rotten + " шт.), її повернено."));
-        if (other > 0) server.sendSystemMessage(Component.literal("§7Не їжу повернено (" + other + " шт.)."));
+        if (other > 0) server.sendSystemMessage(Component.literal("§7Не їжу повернено (" + other + " шт.): " + String.join(", ", refused) + "."));
         if (added == 0 && rotten == 0 && other == 0) server.sendSystemMessage(Component.literal("§7Комору закрито: нічого не покладено."));
     }
 }

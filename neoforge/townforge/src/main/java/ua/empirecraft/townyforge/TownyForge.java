@@ -204,7 +204,8 @@ public final class TownyForge {
             JsonObject entry = new JsonObject();
             entry.addProperty("id", town.id.toString());
             entry.addProperty("name", town.name);
-            entry.addProperty("nation", town.nation == null ? null : town.nation.toString());
+            UUID alliance = store.alliance(town);
+            entry.addProperty("nation", alliance == null ? null : alliance.toString());
             entry.addProperty("mayor", town.mayor.toString());
             entry.addProperty("color", town.color == null ? "" : town.color);
             JsonObject spawn = new JsonObject();
@@ -218,6 +219,7 @@ public final class TownyForge {
         root.add("towns", towns);
         JsonObject nations = new JsonObject();
         for (TownStore.Nation nation : store.nations.values()) {
+            if (!store.isAlliance(nation)) continue;
             JsonObject entry = new JsonObject();
             entry.addProperty("id", nation.id.toString());
             entry.addProperty("name", nation.name);
@@ -232,6 +234,8 @@ public final class TownyForge {
                 if ("ALLIANCE".equals(treaty.kind)) allies.add(other.toString());
                 else if ("WAR".equals(treaty.kind)) enemies.add(other.toString());
             }
+            for (UUID other : store.nations.keySet())
+                if (!other.equals(nation.id) && store.sameUnion(nation.id, other)) allies.add(other.toString());
             entry.add("allies", allies);
             entry.add("enemies", enemies);
             nations.add(nation.id.toString(), entry);
@@ -281,6 +285,7 @@ public final class TownyForge {
         JsonArray points = new JsonArray();
         if (store != null) {
             for (TownStore.Nation nation : store.nations.values()) {
+                if (!store.isAlliance(nation)) continue;
                 JsonObject estate = new JsonObject();
                 estate.addProperty("id", "n:" + nation.id);
                 estate.addProperty("name", nation.name);
@@ -293,13 +298,13 @@ public final class TownyForge {
                 estate.addProperty("id", "p:" + province.id);
                 estate.addProperty("name", province.name);
                 estate.addProperty("kind", province.kind);
-                estate.addProperty("parent", province.nation == null ? "" : "n:" + province.nation);
+                estate.addProperty("parent", store.isAlliance(store.nations.get(province.nation)) ? "n:" + province.nation : "");
                 estates.add(estate);
             }
             for (TownStore.Town town : store.towns.values()) {
                 TownStore.Province province = store.provinceOf(town.id);
                 String parent = province != null ? "p:" + province.id
-                        : town.nation == null ? "" : "n:" + town.nation;
+                        : store.alliance(town) == null ? "" : "n:" + town.nation;
                 JsonObject estate = new JsonObject();
                 estate.addProperty("id", "t:" + town.id);
                 estate.addProperty("name", town.name);

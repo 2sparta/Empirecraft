@@ -65,7 +65,7 @@ public final class Countries {
     private static Country view(TownStore store, TownStore.Town town) {
         if (town == null) return null;
         TownStore.Nation nation = town.nation == null ? null : store.nations.get(town.nation);
-        return new Country(town.id, town.name, town.mayor, town.nation, nation == null ? null : nation.name,
+        return new Country(town.id, town.name, town.mayor, town.nation, store.isAlliance(nation) ? nation.name : null,
                 List.copyOf(town.residents), town.spawnDimension, town.spawnX, town.spawnY, town.spawnZ);
     }
 }

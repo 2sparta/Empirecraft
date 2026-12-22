@@ -61,8 +61,20 @@ public final class Provisions {
         if (net.neoforged.fml.ModList.get().isLoaded("tfc"))
             nutrition = TfcSupport.nutrition(stack, nutrition);
         if (nutrition < 0) return -1;
+        // Edible (it has food properties, or a common food tag) but the pack set its nutrition to 0: still a meal.
+        if (nutrition == 0 && (food != null || stack.is(COMMON_FOODS))) nutrition = DEFAULT_NUTRITION;
+        if (nutrition == 0) {
+            org.slf4j.LoggerFactory.getLogger("EmpireCraft/provisions").info("{} is not food (food component: {})",
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()), food);
+            return 0;
+        }
         return (long) nutrition * stack.getCount() * UNIT_PER_NUTRITION;
     }
+
+    /** What an edible item counts as when the pack gives it no nutrition number: a plain meal. */
+    static final int DEFAULT_NUTRITION = 4;
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> COMMON_FOODS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "foods"));
 
     /** Charges every town for one day and applies the consequences of an empty reserve. */
     public static void tick(TownStore store, long day, int monthLength, Iterable<ServerPlayer> online) {

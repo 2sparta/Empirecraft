@@ -207,8 +207,10 @@ public final class TownCommands {
         ChunkPos chunk = player.chunkPosition();
         town.claims.add(TownStore.claimKey(player.level().dimension().location().toString(), chunk.x, chunk.z));
         store.towns.put(town.id, town);
+        store.wrap(town);
         store.setDirty();
-        say(context, "Місто " + name + " засновано, чанк під вами закріплено");
+        say(context, "§6Державу «" + name + "» засновано! §rВи її правитель, а ділянка під вами тепер ваша земля. "
+                + "Далі: §e/t claim§r, щоб розширити землі, і §e/t menu§r, щоб керувати державою.");
         return 1;
     }
 
@@ -280,7 +282,7 @@ public final class TownCommands {
         }
         TownStore.Nation nation = town.nation == null ? null : store.nations.get(town.nation);
         say(context, town.name + " · жителів " + town.residents.size() + " · чанків " + town.claims.size()
-                + " · нація: " + (nation == null ? "немає" : nation.name));
+                + " · нація: " + (store.isAlliance(nation) ? nation.name : "немає"));
         for (String line : ua.empirecraft.townyforge.api.Stats.lines(town.id)) say(context, line);
         return 1;
     }
@@ -551,8 +553,9 @@ public final class TownCommands {
             say(context, "Націю засновує мер міста");
             return 0;
         }
-        if (town.nation != null) {
-            say(context, "Місто вже в нації");
+        TownStore.Nation own = town.nation == null ? null : store.nations.get(town.nation);
+        if (store.isAlliance(own)) {
+            say(context, "Місто вже в альянсі");
             return 0;
         }
         String name = StringArgumentType.getString(context, "name");
@@ -560,13 +563,17 @@ public final class TownCommands {
             say(context, "Назва — лише літери (зокрема кирилиця), цифри, «_» і «-», без пробілів");
             return 0;
         }
-        if (name.length() < 3 || name.length() > 24 || store.nationByName(name) != null) {
+        TownStore.Nation taken = store.nationByName(name);
+        if (name.length() < 3 || name.length() > 24 || taken != null && taken != own) {
             say(context, "Назва нації вільна й від 3 до 24 символів");
             return 0;
         }
-        TownStore.Nation nation = new TownStore.Nation(UUID.randomUUID(), name, town.id);
-        store.nations.put(nation.id, nation);
-        town.nation = nation.id;
+        if (own != null) { // the country's own nation becomes the alliance: wars and treaties stay
+            own.name = name;
+            own.own = false;
+        } else {
+            store.newNation(name, town);
+        }
         store.setDirty();
         say(context, "Націю " + name + " засновано, столиця — " + town.name);
         return 1;
@@ -582,11 +589,26 @@ public final class TownCommands {
             return 0;
         }
         TownStore.Nation nation = store.nationByName(StringArgumentType.getString(context, "name"));
-        if (nation == null) {
+        if (nation == null || !store.isAlliance(nation)) {
             say(context, "Такої нації немає");
             return 0;
         }
+        TownStore.Nation own = town.nation == null ? null : store.nations.get(town.nation);
+        if (own == nation) {
+            say(context, "Місто вже в " + nation.name);
+            return 0;
+        }
+        if (own != null && town.id.equals(own.capital) && store.townsIn(own.id) > 1) {
+            say(context, "Ви столиця альянсу " + own.name + ": спершу інші міста мають з нього вийти");
+            return 0;
+        }
+        if (own != null && store.townsIn(own.id) == 1 && store.treaties.values().stream()
+                .anyMatch(t -> "WAR".equals(t.kind) && "ACTIVE".equals(t.status) && (own.id.equals(t.a) || own.id.equals(t.b)))) {
+            say(context, "Ви воюєте: спершу укладіть мир");
+            return 0;
+        }
         town.nation = nation.id;
+        if (own != null && store.townsIn(own.id) == 0) store.dissolveNation(own.id);
         store.setDirty();
         say(context, town.name + " увійшло до " + nation.name);
         return 1;
@@ -602,12 +624,17 @@ public final class TownCommands {
             return 0;
         }
         TownStore.Nation nation = store.nations.get(town.nation);
-        if (nation != null && town.id.equals(nation.capital)) {
+        if (!store.isAlliance(nation)) {
+            say(context, "Ваша держава не в альянсі");
+            return 0;
+        }
+        if (town.id.equals(nation.capital)) {
             say(context, "Столиця не виходить із власної нації");
             return 0;
         }
-        say(context, town.name + " вийшло з " + (nation == null ? "нації" : nation.name));
+        say(context, town.name + " вийшло з " + nation.name);
         town.nation = null;
+        store.wrap(town);
         store.setDirty();
         return 1;
     }
@@ -618,7 +645,7 @@ public final class TownCommands {
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
         TownStore.Nation nation = town == null || town.nation == null ? null : store.nations.get(town.nation);
-        if (nation == null) {
+        if (!store.isAlliance(nation)) {
             say(context, "Ваше місто не в нації");
             return 0;
         }
@@ -633,12 +660,13 @@ public final class TownCommands {
     private static int nationList(CommandContext<CommandSourceStack> context) {
         TownStore store = TownyForge.store();
         if (store == null) return 0;
-        if (store.nations.isEmpty()) {
+        if (store.nations.values().stream().noneMatch(store::isAlliance)) {
             say(context, "Націй ще немає");
             return 1;
         }
         StringBuilder text = new StringBuilder("Нації: ");
-        for (TownStore.Nation nation : store.nations.values()) text.append(nation.name).append(' ');
+        for (TownStore.Nation nation : store.nations.values())
+            if (store.isAlliance(nation)) text.append(nation.name).append(' ');
         say(context, text.toString().trim());
         return 1;
     }
@@ -1347,9 +1375,9 @@ public final class TownCommands {
             say(context, locked);
             return 0;
         }
-        TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
+        TownStore.Nation other = store.realm(StringArgumentType.getString(context, "nation"));
         if (other == null || other.id.equals(mine.id)) {
-            say(context, "Такої нації немає");
+            say(context, "Такої держави немає");
             return 0;
         }
         String kind = switch (StringArgumentType.getString(context, "kind").toLowerCase(java.util.Locale.ROOT)) {
@@ -1399,7 +1427,7 @@ public final class TownCommands {
             say(context, DiploRules.WAR_BY_ADMIN);
             return 0;
         }
-        TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
+        TownStore.Nation other = store.realm(StringArgumentType.getString(context, "nation"));
         if (other == null || other.id.equals(mine.id)) {
             say(context, "Такої нації немає");
             return 0;
@@ -1440,7 +1468,7 @@ public final class TownCommands {
             say(context, failure);
             return 0;
         }
-        TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
+        TownStore.Nation other = store.realm(StringArgumentType.getString(context, "nation"));
         if (other == null || !store.atWar(mine.id, other.id)) {
             say(context, "Ви не у війні з цією нацією");
             return 0;
@@ -1559,7 +1587,7 @@ public final class TownCommands {
             say(context, "Запрошує лідер союзу");
             return 0;
         }
-        TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
+        TownStore.Nation other = store.realm(StringArgumentType.getString(context, "nation"));
         if (other == null || other.id.equals(mine.id)) {
             say(context, "Такої нації немає");
             return 0;

@@ -152,6 +152,7 @@ public final class Bridge {
             this.snapshot = var7;
             this.ready = true;
             if (this.indexOk) {
+               this.moveToCountries(var7);
                RegimentExchange.sync(this);
                this.military.reconcile(var7);
                ExchangeProjection.repair(this.data, this.military.data, var7);
@@ -177,6 +178,30 @@ public final class Bridge {
             }
          } catch (Exception var6) {
             this.unavailable(var6);
+         }
+      }
+   }
+
+   /**
+    * Worlds from before every country had its own faction kept recruits and regiments under a nation id: move a
+    * recruit to its owner's country and a regiment to the nation's capital, instead of disbanding them.
+    */
+   void moveToCountries(Policy.Snapshot var1) {
+      for (var var3 : this.data.units.entrySet()) {
+         ArmyData.Unit var4 = var3.getValue();
+         if (var4.retired() || var4.nation() == null || var1.nations().containsKey(var4.nation())) continue;
+         UUID var5 = var4.owner() == null ? null : var1.residents().get(var4.owner());
+         if (var5 != null && this.towny.capitalOf(var4.nation()) != null) {
+            var3.setValue(new ArmyData.Unit(var4.owner(), var5, false));
+            this.data.setDirty();
+         }
+      }
+
+      for (var var7 : List.copyOf(this.military.data.regiments.values())) {
+         UUID var8 = var1.nations().containsKey(var7.nation()) ? null : this.towny.capitalOf(var7.nation());
+         if (var8 != null) {
+            this.military.data.regiments.put(var7.id(), new MilitaryData.Regiment(var7.id(), var8, var7.name(), var7.leader()));
+            this.military.data.setDirty();
          }
       }
    }
@@ -215,7 +240,7 @@ public final class Bridge {
          + this.ready
          + ", census="
          + this.indexOk
-         + ", nations="
+         + ", countries="
          + this.snapshot.nations().size()
          + ", tracked="
          + this.data.units.size()
@@ -361,7 +386,7 @@ public final class Bridge {
             case NOT_READY -> "Towny ще не готовий. Адміністратор: /townyrecruits status";
             case CENSUS_FAILED -> "Облік армії не завершено (census=false). Адміністратор: /townyrecruits status та /townyrecruits census";
             case ALREADY_OWNED -> "Цей рекрут уже найнятий.";
-            case NO_NATION -> "Ваше місто має входити до нації Towny.";
+            case NO_NATION -> "Спершу заснуйте місто (/t new) або вступіть до нього.";
             case LIMIT_REACHED -> "Ліміт армії вичерпано: " + this.count(var4) + "/" + this.limit(var4);
             default -> "";
          };

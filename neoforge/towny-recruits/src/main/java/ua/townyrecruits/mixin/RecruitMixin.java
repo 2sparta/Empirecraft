@@ -48,6 +48,11 @@ public abstract class RecruitMixin {
       at = {@At("RETURN")}
    )
    private void hired(Player var1, RecruitsGroup var2, boolean var3, CallbackInfoReturnable<Boolean> var4) {
+      if (var4.getReturnValueZ() && var2 == null && var1 instanceof net.minecraft.server.level.ServerPlayer var5
+         && ua.townyrecruits.DefaultGroup.assign(var5, (AbstractRecruitEntity)(Object)this)) {
+         com.talhanation.recruits.RecruitEvents.recruitsGroupsManager.broadCastGroupsToPlayer(var5);
+      }
+
       if (var4.getReturnValueZ() && Bridge.INSTANCE != null) {
          Bridge.INSTANCE.hired(var1, (AbstractRecruitEntity)(Object)this);
       }

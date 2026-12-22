@@ -51,7 +51,7 @@ public final class DiploRules {
             c.getSource().sendFailure(Component.literal("Формат: /emc diplo " + (war ? "war" : "peace") + " <нація> <нація>"));
             return 0;
         }
-        TownStore.Nation a = store.nationByName(names[0]), b = store.nationByName(names[1]);
+        TownStore.Nation a = store.realm(names[0]), b = store.realm(names[1]);
         if (a == null || b == null || a.id.equals(b.id)) {
             c.getSource().sendFailure(Component.literal("Потрібні дві різні нації: " + names[0] + ", " + names[1]));
             return 0;

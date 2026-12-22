@@ -34,6 +34,12 @@ final class TfcSupport {
                 }
             }
         }
+        // Anything TFC treats as food (it has food data, or is tagged tfc:foods) is worth a plain meal even when
+        // no number could be read: a player never sees a fresh meal refused.
+        if (hunger <= 0 && fallback <= 0 && (food != null || stack.is(TFC_FOODS))) hunger = Provisions.DEFAULT_NUTRITION;
         return hunger > 0 ? hunger : fallback;
     }
+
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> TFC_FOODS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "foods"));
 }

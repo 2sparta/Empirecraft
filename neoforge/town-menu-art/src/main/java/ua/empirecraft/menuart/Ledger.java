@@ -340,7 +340,7 @@ final class Ledger {
     }
 
     private static void pressed(ScreenEvent.MouseButtonPressed.Pre event) {
-        if (MenuParchment.broken || !ours(event.getScreen())) return;
+        if (!ours(event.getScreen()) || MenuParchment.plain(event.getScreen())) return;
         AbstractContainerScreen<?> gui = (AbstractContainerScreen<?>) event.getScreen();
         event.setCanceled(true);
         if (event.getButton() != 0) return;
@@ -356,6 +356,6 @@ final class Ledger {
 
     /** Releases and drags never reach the hidden slots: nothing on this page can be dragged. */
     private static void swallow(ScreenEvent event) {
-        if (!MenuParchment.broken && ours(event.getScreen()) && event instanceof net.neoforged.bus.api.ICancellableEvent c) c.setCanceled(true);
+        if (ours(event.getScreen()) && !MenuParchment.plain(event.getScreen()) && event instanceof net.neoforged.bus.api.ICancellableEvent c) c.setCanceled(true);
     }
 }
