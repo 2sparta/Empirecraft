@@ -21,13 +21,23 @@ public final class AppearanceEvents {
     private static final Appearance LOOKS = new Appearance();
     private static final ResourceLocation HEIGHT_ID = ResourceLocation.fromNamespaceAndPath("townyrecruits", "height");
 
+    /** Hired: the recruit takes the look of the country's culture, unless it already has one of that culture's skins. */
+    static void hired(AbstractRecruitEntity recruit, java.util.UUID country) {
+        String culture = ua.empirecraft.townyforge.api.States.of(country).culture();
+        int skin = ((Appearance.SyncedSkin) recruit).townyrecruits$getSkin();
+        if (culture.isEmpty() || culture.equals(Appearance.culture(skin))) return;
+        skin = LOOKS.skin(culture, TONE.get());
+        recruit.getPersistentData().putInt("TRSkin", skin);
+        ((Appearance.SyncedSkin) recruit).townyrecruits$setSkin(skin);
+    }
+
     @SubscribeEvent
     public static void joined(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof AbstractRecruitEntity recruit)) return;
         var data = recruit.getPersistentData();
         int skin = data.getInt("TRSkin");
         if (!data.contains("TRSkin") || skin < 0 || skin >= Appearance.SKIN_COUNT) {
-            skin = LOOKS.skin(TONE.get());
+            skin = LOOKS.skin("", TONE.get());
             data.putInt("TRSkin", skin);
         }
         ((Appearance.SyncedSkin) recruit).townyrecruits$setSkin(skin);

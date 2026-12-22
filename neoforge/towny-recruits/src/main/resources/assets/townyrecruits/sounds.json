@@ -2,39 +2,59 @@
   "voice.hurt": {
     "subtitle": "subtitles.townyrecruits.voice.hurt",
     "sounds": [
-      {
-        "name": "minecraft:entity.player.hurt",
-        "type": "event"
-      }
+      "townyrecruits:voice/hurt_1",
+      "townyrecruits:voice/hurt_2",
+      "townyrecruits:voice/hurt_3",
+      "townyrecruits:voice/hurt_4"
     ]
   },
   "voice.death": {
     "subtitle": "subtitles.townyrecruits.voice.death",
     "sounds": [
-      {
-        "name": "minecraft:entity.player.death",
-        "type": "event"
-      }
+      "townyrecruits:voice/death_1",
+      "townyrecruits:voice/death_2",
+      "townyrecruits:voice/death_3"
     ]
   },
   "voice.hire": {
     "subtitle": "subtitles.townyrecruits.voice.hire",
-    "sounds": []
+    "sounds": [
+      "townyrecruits:voice/hire_1",
+      "townyrecruits:voice/hire_2",
+      "townyrecruits:voice/hire_3"
+    ]
   },
   "voice.order": {
     "subtitle": "subtitles.townyrecruits.voice.order",
-    "sounds": []
+    "sounds": [
+      "townyrecruits:voice/order_1",
+      "townyrecruits:voice/order_2",
+      "townyrecruits:voice/order_3",
+      "townyrecruits:voice/order_4",
+      "townyrecruits:voice/order_5"
+    ]
   },
   "voice.attack": {
     "subtitle": "subtitles.townyrecruits.voice.attack",
-    "sounds": []
+    "sounds": [
+      "townyrecruits:voice/attack_1",
+      "townyrecruits:voice/attack_2",
+      "townyrecruits:voice/attack_3",
+      "townyrecruits:voice/attack_4"
+    ]
   },
   "voice.downed": {
     "subtitle": "subtitles.townyrecruits.voice.downed",
-    "sounds": []
+    "sounds": [
+      "townyrecruits:voice/downed_1",
+      "townyrecruits:voice/downed_2"
+    ]
   },
   "voice.revived": {
     "subtitle": "subtitles.townyrecruits.voice.revived",
-    "sounds": []
+    "sounds": [
+      "townyrecruits:voice/revived_1",
+      "townyrecruits:voice/revived_2"
+    ]
   }
 }

@@ -401,6 +401,7 @@ public final class Bridge {
       if (var3 != null) {
          this.data.put(var2.getUUID(), new ArmyData.Unit(var1.getUUID(), var3, false));
          this.loaded.add(var2);
+         AppearanceEvents.hired(var2, var3);
          var2.getPersistentData().remove("TRRouting");
          var2.setFleeing(false);
          var2.setListen(true);
