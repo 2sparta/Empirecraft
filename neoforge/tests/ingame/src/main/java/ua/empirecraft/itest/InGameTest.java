@@ -1085,8 +1085,8 @@ public final class InGameTest {
 
     /** Countries, residents, wars and alliances of the towns mod show up in Villager Recruits by themselves. */
     private static void mirror(Console console) {
-        Probe[] p = new Probe[2];
-        UUID[] id = new UUID[2];
+        Probe[] p = new Probe[3];
+        UUID[] id = new UUID[3];
         STEPS.add(() -> {
             for (String type : List.of("MessageCreateTeam", "MessageChangeDiplomacyStatus", "MessageSendTreaty", "MessageUpdateClaim")) {
                 try {
@@ -1098,6 +1098,7 @@ public final class InGameTest {
             }
             p[0] = probe(server.overworld(), "itest_mirror", -12000, 70, -12000);
             p[1] = probe(server.overworld(), "itest_friend", -12000, 70, -12400);
+            p[2] = probe(server.overworld(), "itest_third", -12000, 70, -12800);
             // real players are in the server's name cache; fake ones must be put there
             for (Probe one : p) server.getProfileCache().add(one.getGameProfile());
             run(p[0], "town new Дзеркало");
@@ -1125,10 +1126,52 @@ public final class InGameTest {
             runConsole(console, "emc diplo peace Дзеркало Друг_Землі");
             run(p[0], "nation new Союз_Тест");
             run(p[1], "nation join Союз_Тест");
+            check(p[1].heardText("Вступ до альянсу лише за договором") && !Treaties.alliance(Treaties.of(p[1].getUUID()).orElseThrow().id()),
+                    "nobody walks into an alliance: " + p[1].last());
+            run(p[0], "town delete"); // the named alliance of one goes; the alliance below is made by treaty
+            run(p[0], "town new Дзеркало");
+            id[0] = ua.empirecraft.townyforge.TownyForge.store().townOf(p[0].getUUID()).id;
+            for (Probe one : p) Papers.saveSignature(one, scribble());
+            unlockDiplomacy(id[0], id[1]);
+            Papers.giveBlank(p[0]);
+            UUID doc = paperIn(p[0]);
+            Papers.act(p[0], doc, Papers.KIND, "UNION_FOUND", "");
+            Papers.act(p[0], doc, Papers.PARTY, "Друг_Землі", Papers.view(p[0], doc).text());
+            Papers.act(p[0], doc, Papers.SIGN, "A", Papers.view(p[0], doc).text());
+            hand(p[0], p[1], doc);
+            Papers.act(p[1], doc, Papers.SIGN, "B", "");
+            check(p[1].heardText("Договір про альянс") && Treaties.alliance(Treaties.of(p[0].getUUID()).orElseThrow().id())
+                    && Treaties.of(p[1].getUUID()).equals(Treaties.of(p[0].getUUID())), "the alliance treaty founds the alliance: " + p[1].last());
             wait = 90;
         });
         STEPS.add(() -> {
             check("ALLY".equals(relation(id[0], id[1])) && "ALLY".equals(relation(id[1], id[0])), "an alliance (nation) is an alliance in Recruits: " + relation(id[0], id[1]));
+            run(p[2], "town new Третя_Земля");
+            id[2] = ua.empirecraft.townyforge.TownyForge.store().townOf(p[2].getUUID()).id;
+            unlockDiplomacy(id[0], id[1], id[2]);
+            Papers.giveBlank(p[0]);
+            UUID doc = paperIn(p[0]);
+            Papers.act(p[0], doc, Papers.KIND, "UNION_JOIN", "");
+            Papers.act(p[0], doc, Papers.PARTY, "Третя_Земля", Papers.view(p[0], doc).text());
+            Papers.act(p[0], doc, Papers.SIGN, "A", Papers.view(p[0], doc).text());
+            hand(p[0], p[2], doc);
+            check(Papers.view(p[2], doc).canSignB(), "the newcomer may sign the joining paper");
+            Papers.act(p[2], doc, Papers.SIGN, "B", "");
+            check(p[2].heardText("Друг_Землі") && !Treaties.alliance(Treaties.of(p[2].getUUID()).orElseThrow().id()),
+                    "not joined while a country of the alliance has not signed: " + p[2].last());
+            hand(p[2], p[1], doc);
+            DocView view = Papers.view(p[1], doc);
+            check(view.canSignA() && view.status().contains("Друг_Землі"), "the other member may sign for the alliance: " + view.status());
+            Papers.act(p[1], doc, Papers.SIGN, "A", "");
+            check(p[1].heardText("вступ до альянсу") || p[1].heardText("набув чинності"), "the last signature puts it in force: " + p[1].last());
+            check(Treaties.of(p[2].getUUID()).equals(Treaties.of(p[0].getUUID())), "the newcomer is in the alliance");
+            view = Papers.view(p[1], doc);
+            check(view.status().contains("чинний") && "Третя_Земля".equals(view.nationB()), "the paper keeps the newcomer's name: " + view.nationB() + " " + view.status());
+            wait = 90;
+        });
+        STEPS.add(() -> {
+            check("ALLY".equals(relation(id[2], id[0])) && "ALLY".equals(relation(id[2], id[1])), "the newcomer is an ally of every member in Recruits");
+            run(p[2], "nation leave");
             run(p[1], "nation leave");
             wait = 90;
         });
@@ -1136,9 +1179,16 @@ public final class InGameTest {
             check("NEUTRAL".equals(relation(id[0], id[1])), "leaving the alliance ends it in Recruits: " + relation(id[0], id[1]));
             run(p[0], "town delete");
             run(p[1], "town delete");
+            run(p[2], "town delete");
             wait = 90;
         });
-        STEPS.add(() -> check(faction(id[0]) == null && faction(id[1]) == null, "a disbanded country's faction is gone"));
+        STEPS.add(() -> check(faction(id[0]) == null && faction(id[1]) == null && faction(id[2]) == null, "a disbanded country's faction is gone"));
+    }
+
+    /** Both sides of a treaty need the diplomacy table; the test opens it without building one. */
+    private static void unlockDiplomacy(UUID... towns) {
+        for (UUID town : towns)
+            Stats.publish(town, new Stats.Profile(false, false, 0, 0, 0, 0, java.util.Map.of(), java.util.Set.of("diplomacy")));
     }
 
     private static String teamName(UUID town) {
