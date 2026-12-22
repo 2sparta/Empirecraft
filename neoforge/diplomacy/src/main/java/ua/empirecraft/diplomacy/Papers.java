@@ -27,9 +27,9 @@ import ua.empirecraft.townyforge.api.Treaties;
  * <p>A signature is drawn once on the client and checked here ({@link Ink#problem}); a stored signature is only
  * ever replaced by another valid one, so wiping the canvas and leaving never leaves a player without one.
  *
- * <p>A paper starts blank in the hands of a nation's head or adviser (side A). They choose the kind and the
+ * <p>A paper starts blank in the hands of a nation's head or deputy (side A). They choose the kind and the
  * other nation, rewrite the text and sign on the left; from then on the text is frozen. The paper is handed
- * over in person: side B's head or adviser must hold it to sign on the right, and that signature puts the
+ * over in person: side B's head or deputy must hold it to sign on the right, and that signature puts the
  * treaty in force through {@link Treaties#conclude}.
  *
  * <p>Joining an alliance takes more than two signatures: the newcomer and every country of the alliance. After the
@@ -96,69 +96,37 @@ public final class Papers {
         return Treaties.nation(nation).map(n -> player.equals(n.head())).orElse(false);
     }
 
-    public static boolean adviser(UUID nation, UUID player) {
-        DiploData data = data();
-        if (data == null || !data.advisers.getOrDefault(nation, Map.of()).containsKey(player)) return false;
-        // An adviser who left the nation no longer speaks for it.
-        return Treaties.of(player).map(n -> n.id().equals(nation)).orElse(false);
+    /** The deputy of the country that leads the nation: the same right to negotiate as the head (api.Ranks). */
+    public static boolean deputy(UUID nation, UUID player) {
+        return Treaties.nation(nation).map(Treaties.Nation::head).flatMap(ua.empirecraft.townyforge.api.Countries::of)
+                .flatMap(country -> ua.empirecraft.townyforge.api.Ranks.deputy(country.id())).filter(player::equals).isPresent();
     }
 
     public static boolean speaksFor(UUID nation, UUID player) {
-        return nation != null && player != null && (head(nation, player) || adviser(nation, player));
+        return nation != null && player != null && (head(nation, player) || deputy(nation, player));
     }
 
     static String nationName(UUID nation) {
         return nation == null ? "" : Treaties.nation(nation).map(Treaties.Nation::name).orElse("(держави вже немає)");
     }
 
-    // ---- advisers ----
-
-    public static String appoint(ServerPlayer head, ServerPlayer adviser, boolean add) {
-        Optional<Treaties.Nation> nation = Treaties.of(head.getUUID());
-        if (nation.isEmpty() || !head.getUUID().equals(nation.get().head()))
-            return say(head, "§cРадників призначає глава держави: мер її столиці.");
+    /** Until 1.3.0 a nation had advisers; now each country has one deputy. The first adviser living in a country becomes it. */
+    static void adoptAdvisers() {
         DiploData data = data();
-        Map<UUID, String> people = data.advisers.computeIfAbsent(nation.get().id(), k -> new java.util.LinkedHashMap<>());
-        if (!add) {
-            if (people.remove(adviser.getUUID()) == null) return say(head, "§7" + adviser.getGameProfile().getName() + " не був радником.");
-            data.setDirty();
-            say(adviser, "§eВи більше не радник держави " + nation.get().name() + ".");
-            return say(head, "§a" + adviser.getGameProfile().getName() + " більше не радник.");
-        }
-        if (!Treaties.of(adviser.getUUID()).map(n -> n.id().equals(nation.get().id())).orElse(false))
-            return say(head, "§cРадником може бути лише житель вашої держави.");
-        people.put(adviser.getUUID(), adviser.getGameProfile().getName());
+        if (data == null || data.advisers.isEmpty() || !ua.empirecraft.townyforge.api.Countries.ready()) return;
+        data.advisers.forEach((nation, people) -> people.forEach((player, name) ->
+                ua.empirecraft.townyforge.api.Countries.of(player).filter(c -> nation.equals(c.nation()) && !c.isLeader(player)
+                        && ua.empirecraft.townyforge.api.Ranks.deputy(c.id()).isEmpty()).ifPresent(c -> {
+                    ua.empirecraft.townyforge.api.Ranks.appoint(c.id(), player);
+                    Diplomacy.LOG.info("Adviser {} is now the deputy of {}", name, c.name());
+                })));
+        data.advisers.clear();
         data.setDirty();
-        say(adviser, "§aВас призначено радником держави " + nation.get().name() + ": ви можете складати й підписувати договори.");
-        return say(head, "§a" + adviser.getGameProfile().getName() + " тепер радник і може підписувати договори.");
-    }
-
-    public static String unappoint(ServerPlayer head, String name) {
-        Optional<Treaties.Nation> nation = Treaties.of(head.getUUID());
-        if (nation.isEmpty() || !head.getUUID().equals(nation.get().head()))
-            return say(head, "§cРадників призначає глава держави: мер її столиці.");
-        DiploData data = data();
-        Map<UUID, String> people = data.advisers.getOrDefault(nation.get().id(), Map.of());
-        UUID found = null;
-        for (Map.Entry<UUID, String> entry : people.entrySet()) if (entry.getValue().equalsIgnoreCase(name)) found = entry.getKey();
-        if (found == null) return say(head, "§7Радника " + name + " немає.");
-        people.remove(found);
-        data.setDirty();
-        return say(head, "§a" + name + " більше не радник.");
-    }
-
-    public static String listAdvisers(ServerPlayer player) {
-        Optional<Treaties.Nation> nation = Treaties.of(player.getUUID());
-        if (nation.isEmpty()) return say(player, "§7Ваше місто не в державі.");
-        DiploData data = data();
-        List<String> names = new ArrayList<>(data.advisers.getOrDefault(nation.get().id(), Map.of()).values());
-        return say(player, "§6Держава " + nation.get().name() + "§7: глава й радники підписують договори. Радники: "
-                + (names.isEmpty() ? "немає" : String.join(", ", names)) + ".");
     }
 
     // ---- papers ----
 
-    /** Gives a blank treaty paper to a nation's head or adviser. Returns the message the player was told. */
+    /** Gives a blank treaty paper to a nation's head or deputy. Returns the message the player was told. */
     public static String giveBlank(ServerPlayer player) {
         DiploData data = data();
         // A mayor's country gets the nation treaties are kept under on the spot (named after the country).
@@ -166,7 +134,7 @@ public final class Papers {
         if (data == null || nation.isEmpty())
             return say(player, "§cДоговори складає глава держави: заснуйте своє місто (/t new) або зверніться до мера.");
         if (!speaksFor(nation.get().id(), player.getUUID()))
-            return say(player, "§cДоговори складають лише глава держави " + nation.get().name() + " та її радники.");
+            return say(player, "§cДоговори складають лише глава держави " + nation.get().name() + " та довірена особа.");
         if (!hasSignature(player.getUUID())) return say(player, "§cСпершу створіть свій підпис: /t menu → «Підпис».");
         // No diplomacy table, no treaty papers. A country at war still gets one: peace needs no table.
         UUID own = nation.get().id();
@@ -313,7 +281,7 @@ public final class Papers {
             List<String> missing = missing(doc, alliance);
             status = missing.isEmpty() ? "Альянс підписав. Чекає на державу " + nationName(candidate) + "."
                     : "Ще мають підписати за альянс: " + String.join(", ", missing) + ".";
-        } else if (doc.sigA != null) status = "Чекає на підпис держави " + nationName(doc.b) + ". Передайте аркуш її главі чи раднику.";
+        } else if (doc.sigA != null) status = "Чекає на підпис держави " + nationName(doc.b) + ". Передайте аркуш її главі чи довіреній особі.";
         else if (editable) status = "Чернетка: оберіть вид і другу сторону, впишіть умови й підпишіть зліва.";
         else status = "Чернетка держави " + nationName(doc.a) + ".";
         if (holds(player, id) && !holdsOriginal(player, id)) {
@@ -355,11 +323,11 @@ public final class Papers {
                 .map(Countries.Country::name).toList();
     }
 
-    /** The member country this player may still sign for (its mayor, or an adviser living in it), or null. */
+    /** The member country this player may still sign for (its head or deputy), or null. */
     private static Countries.Country memberToSign(DiploData.Doc doc, UUID alliance, UUID player) {
         Countries.Country country = Countries.of(player).orElse(null);
         if (country == null || !alliance.equals(country.nation()) || doc.approvals.containsKey(country.id())) return null;
-        return country.isLeader(player) || adviser(alliance, player) ? country : null;
+        return ua.empirecraft.townyforge.api.Ranks.rules(country.id(), player) ? country : null;
     }
 
     /** A signature on a joining paper after the drafter's. */
@@ -510,7 +478,7 @@ public final class Papers {
         if (!doc.done && doc.sigA != null && joining(doc)) return cosign(player, doc);
         if (doc.done || doc.sigA != null) return say(player, "§7Цей бік договору вже підписано.");
         if (!speaksFor(doc.a, me))
-            return say(player, "§cЛівий підпис ставить глава або радник держави " + nationName(doc.a) + ". Ви не можете підписати за неї.");
+            return say(player, "§cЛівий підпис ставить глава або довірена особа держави " + nationName(doc.a) + ". Ви не можете підписати за неї.");
         edit(player, doc, text);
         if (doc.kind.isEmpty()) return say(player, "§cОберіть вид договору.");
         if (doc.b == null) return say(player, "§cОберіть другу державу.");
@@ -527,7 +495,7 @@ public final class Papers {
             return say(player, "§aВи підписали договір. Текст більше не змінюється. Передайте аркуш решті держав: "
                     + "підписати мають держава, що вступає, і всі держави альянсу.");
         return say(player, "§aВи підписали договір від імені держави " + nationName(doc.a)
-                + ". Текст більше не змінюється. Передайте аркуш главі чи раднику держави " + nationName(doc.b) + ".");
+                + ". Текст більше не змінюється. Передайте аркуш главі чи довіреній особі держави " + nationName(doc.b) + ".");
     }
 
     private static String signB(ServerPlayer player, DiploData.Doc doc) {
@@ -536,7 +504,7 @@ public final class Papers {
         if (doc.sigA == null) return say(player, "§cСпершу договір підписує держава, що його склала: " + nationName(doc.a) + ".");
         if (joining(doc)) return cosign(player, doc);
         if (!speaksFor(doc.b, me))
-            return say(player, "§cПравий підпис ставить глава або радник держави " + nationName(doc.b) + ". Ви не можете підписати за неї.");
+            return say(player, "§cПравий підпис ставить глава або довірена особа держави " + nationName(doc.b) + ". Ви не можете підписати за неї.");
         byte[] ink = signature(me);
         if (ink == null) return say(player, "§cУ вас немає підпису: /t menu → «Підпис».");
         String problem = rules(doc, doc.b);
