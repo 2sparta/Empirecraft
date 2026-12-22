@@ -978,14 +978,47 @@ public final class InGameTest {
         STEPS.add(() -> {
             for (Object unit : r) {
                 var data = ((net.minecraft.world.entity.Entity) unit).getPersistentData();
-                check(data.getDouble("TRHeight") >= 0.88 && data.getDouble("TRHeight") <= 1.12 && data.contains("TRSkin"),
-                        "a recruit has a skin and a height: " + data.getInt("TRSkin") + " " + data.getDouble("TRHeight"));
+                double height = data.getDouble("TRStature");
+                check(data.contains("TRSkin") && (height == 1.0 || height >= 0.6 && height <= 0.7 || height >= 1.25 && height <= 1.35),
+                        "a recruit has a skin and a height: " + data.getInt("TRSkin") + " " + height);
+                float scale = ((net.minecraft.world.entity.LivingEntity) unit).getScale();
+                check(Math.abs(scale - height * 0.9375) < 1e-3, "drawn at the player's scale: " + scale + " for " + height);
             }
+            looks(mayor);
             // the order stays: nothing of ours resets it a few seconds later
             for (Object unit : r) check(!(boolean) invoke(unit, "isAlive") || (int) invoke(unit, "getFollowState") == 1,
                     "the follow order holds: follow=" + invoke(unit, "getFollowState") + " listen=" + invoke(unit, "getListen"));
             for (Object unit : r) ((net.minecraft.world.entity.Entity) unit).discard();
         });
+    }
+
+    /** Many recruits at once: nine in ten as tall as a player, empty hands, human voices; bowmen keep their bows. */
+    private static void looks(Probe near) {
+        int player = 0, dwarfs = 0, giants = 0, armed = 0;
+        for (int i = 0; i < 1000; i++) {
+            var unit = (net.minecraft.world.entity.LivingEntity) spawn(i % 2 == 0 ? "recruits:recruit" : "recruits:recruit_shieldman", near);
+            invoke(unit, "initSpawn"); // what the spawn egg and the villager conversion call
+            double height = unit.getPersistentData().getDouble("TRStature");
+            if (height == 1.0) player++;
+            else if (height < 1) dwarfs++;
+            else giants++;
+            for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) if (!unit.getItemBySlot(slot).isEmpty()) armed++;
+            unit.discard();
+        }
+        check(player > 850 && player < 950 && dwarfs > 20 && giants > 20, "heights: " + player + " / " + dwarfs + " / " + giants);
+        check(armed == 0, "recruits and shieldmen appear unarmed: " + armed);
+        var bowman = (net.minecraft.world.entity.LivingEntity) spawn("recruits:bowman", near);
+        invoke(bowman, "initSpawn");
+        check(!bowman.getMainHandItem().isEmpty(), "a bowman keeps his bow");
+        try {
+            var death = net.minecraft.world.entity.LivingEntity.class.getDeclaredMethod("getDeathSound");
+            death.setAccessible(true);
+            var sound = (net.minecraft.sounds.SoundEvent) death.invoke(bowman);
+            check(sound.getLocation().toString().equals("townyrecruits:voice.death"), "a human voice: " + sound.getLocation());
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+        bowman.discard();
     }
 
     private static void order(Probe player, int state) {
