@@ -106,6 +106,14 @@ public final class TownStore extends SavedData {
 
     public final Map<UUID, Treaty> treaties = new LinkedHashMap<>();
 
+    /** A new draft treaty, already stored; the caller sets its status and terms. */
+    public Treaty newTreaty(UUID a, UUID b, String kind) {
+        Treaty treaty = new Treaty(UUID.randomUUID(), a, b, kind);
+        treaties.put(treaty.id, treaty);
+        setDirty();
+        return treaty;
+    }
+
     /** Last time a player was seen online, for the inactivity succession. */
     public final Map<UUID, Long> lastSeen = new LinkedHashMap<>();
 

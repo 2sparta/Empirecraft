@@ -27,7 +27,7 @@ public final class DiploRules {
     }
 
     /** Null when the capital may sign treaties, otherwise the reason. */
-    static String treatyLocked(TownStore.Town capital) {
+    public static String treatyLocked(TownStore.Town capital) {
         StatsSettings settings = TownStats.settings();
         String key = settings.treatyUnlock == null ? "" : settings.treatyUnlock.trim();
         if (key.isEmpty() || capital == null || Stats.unlocked(capital.id, key)) return null;
