@@ -1135,6 +1135,47 @@ public final class InGameTest {
             for (int i = 0; i < chief.getInventory().getContainerSize(); i++)
                 if (doc[1].equals(Papers.docId(chief.getInventory().getItem(i)))) paper = chief.getInventory().getItem(i);
             check(paper.getHoverName().getString().equals("Мирний договір") && lore(paper).contains("Чинний"), "the paper shows it is in force: " + lore(paper));
+            chief.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            Papers.copyHeld(chief, 2);
+            check(chief.heardText("Візьміть аркуш"), "copying needs a paper in hand: " + chief.last());
+        });
+        STEPS.add(() -> {
+            // Copies: any number, readable, never signable.
+            Papers.giveBlank(mayor);
+            UUID id = null;
+            for (int i = 0; i < mayor.getInventory().getContainerSize(); i++) {
+                UUID found = Papers.docId(mayor.getInventory().getItem(i));
+                if (found != null && !found.equals(doc[0]) && !found.equals(doc[1])) id = found;
+            }
+            Papers.act(mayor, id, Papers.KIND, "TRADE", "");
+            Papers.act(mayor, id, Papers.COPY, "3", "Мито на кордоні немає.");
+            Papers.act(mayor, id, Papers.COPY, "64", Papers.view(mayor, id).text());
+            int copies = 0;
+            ItemStack copy = ItemStack.EMPTY;
+            for (int i = 0; i < mayor.getInventory().getContainerSize(); i++) {
+                ItemStack stack = mayor.getInventory().getItem(i);
+                if (id.equals(Papers.docId(stack)) && Papers.isCopy(stack)) {
+                    copies += stack.getCount();
+                    copy = stack.copyWithCount(1);
+                }
+            }
+            check(copies == 67 && copy.getHoverName().getString().equals("Торгова угода (копія)"),
+                    "any number of copies of a paper: " + copies + " " + copy.getHoverName().getString());
+            check(Papers.view(mayor, id).text().equals("Мито на кордоні немає.") && Papers.view(mayor, id).editable(),
+                    "copying keeps the typed text and the original stays editable");
+            tramp.getInventory().clearContent();
+            tramp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, copy);
+            DocView seen = Papers.view(tramp, id);
+            check(seen.text().equals("Мито на кордоні немає.") && seen.status().startsWith("Копія") && !seen.canSignA(),
+                    "a copy reads the same and cannot be signed: " + seen.status());
+            Papers.copyHeld(tramp, 2);
+            check(tramp.heardText("Зроблено копій: 2"), "a copy can be copied too: " + tramp.last());
+            // even the head of the side cannot sign a copy
+            mayor.getInventory().clearContent();
+            mayor.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, copy.copy());
+            check(!Papers.view(mayor, id).editable() && !Papers.view(mayor, id).canSignA(), "no signing on a copy, even for the head");
+            Papers.act(mayor, id, Papers.SIGN, "A", "Інший текст");
+            check(mayor.heardText("Це копія") && Papers.view(mayor, id).text().equals("Мито на кордоні немає."), "a copy changes nothing: " + mayor.last());
         });
         STEPS.add(() -> {
             // A mayor whose country is in no nation: the paper founds one, named after the country.
