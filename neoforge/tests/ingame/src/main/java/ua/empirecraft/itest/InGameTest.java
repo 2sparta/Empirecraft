@@ -282,6 +282,7 @@ public final class InGameTest {
         captures(mayor, chief, console, ids);
         recruitSpawn(mayor, chief, console, ids);
         weapons(mayor, chief, console);
+        knockout(mayor, chief);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -832,6 +833,91 @@ public final class InGameTest {
             for (int dx = -1; dx <= 1; dx++) mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + dx, mayor.getBlockZ() >> 4, false);
             runConsole(console, "emc diplo peace Русь_Тестова Вовча_Зграя");
         });
+    }
+
+    /** Recruits knocked out instead of dying: downed, finished off, revived by Shift + right click, bled out. */
+    private static void knockout(Probe mayor, Probe chief) {
+        Object[] r = new Object[4];
+        int ground = 250;
+        STEPS.add(() -> {
+            for (int dx = -1; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + dx, (mayor.getBlockZ() >> 4) + dz, true);
+            wait = 40;
+        });
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            for (int dz = 2; dz <= 6; dz++) level.setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX(), ground - 1, mayor.getBlockZ() + dz),
+                    net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            chance(1.0);
+            for (int i = 0; i < 4; i++) {
+                var unit = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+                unit.moveTo(mayor.getBlockX() + 0.5, ground, mayor.getBlockZ() + 2.5 + i, 0, 0);
+                check(hire(unit, mayor), "knockout recruit " + i + " hired: " + mayor.last());
+                r[i] = unit;
+            }
+            var first = (net.minecraft.world.entity.LivingEntity) r[0];
+            mayor.heard.clear();
+            first.hurt(level.damageSources().generic(), 1000F);
+            check(first.isAlive() && first.getPersistentData().contains("TRDowned"), "a lethal hit knocks the recruit out: hp=" + first.getHealth());
+            check(first.getPose() == net.minecraft.world.entity.Pose.SLEEPING && first.getBbWidth() > 0.5F, "the downed recruit lies with a hittable box: " + first.getBbWidth());
+            // (the owner's "fell" message goes to online players only; fake players are not in the level's list)
+            first.invulnerableTime = 0; // the next blow, not the same tick's i-frames
+            first.hurt(level.damageSources().generic(), 1000F);
+            check(!first.isAlive(), "a downed recruit can be finished off");
+            var second = (net.minecraft.world.entity.LivingEntity) r[1];
+            second.hurt(level.damageSources().generic(), 1000F);
+            check(second.getPersistentData().contains("TRDowned"), "the second recruit is down");
+            chief.heard.clear();
+            interact(chief, second);
+            check(chief.heardText("не ваш"), "a stranger cannot revive it: " + chief.last());
+            mayor.setShiftKeyDown(true);
+            var third = (net.minecraft.world.entity.LivingEntity) r[2];
+            third.hurt(level.damageSources().generic(), 1000F);
+            third.getPersistentData().putInt("TRDowned", 3);
+            chance(0.0);
+            var fourth = (net.minecraft.world.entity.LivingEntity) r[3];
+            fourth.hurt(level.damageSources().generic(), 1000F);
+            check(!fourth.isAlive(), "with chance 0 a lethal hit kills");
+            interact(mayor, second);
+            wait = 4;
+        });
+        for (int i = 0; i < 16; i++) STEPS.add(() -> {
+            // keep holding while it is down (a standing recruit's own right click opens its menu)
+            if (((net.minecraft.world.entity.Entity) r[1]).getPersistentData().contains("TRDowned"))
+                interact(mayor, (net.minecraft.world.entity.Entity) r[1]);
+            wait = 4;
+        });
+        STEPS.add(() -> {
+            var second = (net.minecraft.world.entity.LivingEntity) r[1];
+            check(second.isAlive() && !second.getPersistentData().contains("TRDowned"), "holding Shift + right click revives the recruit");
+            check(second.getPose() == net.minecraft.world.entity.Pose.STANDING && second.getHealth() >= second.getMaxHealth() * 0.29F,
+                    "the revived recruit stands with some health: " + second.getHealth());
+            check(mayor.heardText("підняли"), "the rescuer hears it: " + mayor.last());
+            var third = (net.minecraft.world.entity.LivingEntity) r[2];
+            check(!third.isAlive(), "an unrevived recruit bleeds out: hp=" + third.getHealth() + " tag=" + third.getPersistentData().getInt("TRDowned")
+                    + " removed=" + third.getRemovalReason() + " ticks=" + third.tickCount);
+            mayor.setShiftKeyDown(false);
+            chance(0.35);
+            ((net.minecraft.world.entity.Entity) r[1]).discard();
+            for (int dz = 2; dz <= 6; dz++) mayor.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX(), ground - 1, mayor.getBlockZ() + dz),
+                    net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            for (int dx = -1; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + dx, (mayor.getBlockZ() >> 4) + dz, false);
+        });
+    }
+
+    /** Right click on an entity as the network handler does it: the NeoForge event first, then the vanilla interaction. */
+    private static void interact(Probe player, net.minecraft.world.entity.Entity target) {
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        if (net.neoforged.neoforge.common.CommonHooks.onInteractEntity(player, target, hand) == null) player.interactOn(target, hand);
+    }
+
+    private static void chance(double value) {
+        try {
+            Field f = Class.forName("ua.townyrecruits.Knockout").getDeclaredField("CHANCE");
+            f.setAccessible(true);
+            ((net.neoforged.neoforge.common.ModConfigSpec.DoubleValue) f.get(null)).set(value);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     private static net.minecraft.world.item.Item item(String id) {
