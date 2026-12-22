@@ -879,3 +879,5 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
 - Документи: `empirecraft-diplomacy` 2.0.0, `empirecraft-registry` 1.11.0, `empirecraft-towns` 1.7.0, `empirecraft-menu-art` 1.7.0.
   Печатки, чолобитні, жалувані грамоти, паспорти, вільні аркуші, архів, графіка й звуки. Перевірено ігровим тестом. Вигляд
   екранів, портрет у паспорті й звуки в клієнті не перевірялися.
+- Тестові команди опки `/emc test`: `empirecraft-registry` 1.12.0, `empirecraft-diplomacy` 2.1.0, `empirecraft-towns` 1.8.0. Перевірено
+  ігровим тестом.
