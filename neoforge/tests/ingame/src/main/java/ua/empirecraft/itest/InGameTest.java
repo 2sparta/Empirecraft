@@ -309,6 +309,7 @@ public final class InGameTest {
         papers(mayor, chief, tramp, console);
         mirror(console);
         lands(mayor, chief, console, ids);
+        testDesk(tramp);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -1952,6 +1953,120 @@ public final class InGameTest {
     }
 
     /** Second boot: what the first boot accepted is still there. */
+    /** /emc test: one operator tries the whole state alone; nothing of the other countries may change. */
+    private static void testDesk(Probe tramp) {
+        ServerLevel level = server.overworld();
+        Probe op = probe(level, "itest_boss", 20000, 70, 20000);
+        int[] before = new int[2];
+        String[] was = new String[1];
+        UUID[] id = new UUID[2];
+        java.util.function.Supplier<String> others = () -> Countries.all().stream().filter(c -> !c.name().startsWith("Тестова_держава") && !c.name().startsWith("Сусідія"))
+                .map(c -> c.name() + c.leader() + c.residents()).sorted().toList().toString();
+        STEPS.add(() -> {
+            run(tramp, "emc test start");
+            check(Countries.of(tramp.getUUID()).filter(c -> c.name().startsWith("Тестова_держава")).isEmpty(), "test commands are closed to players");
+            server.getPlayerList().op(op.getGameProfile());
+            was[0] = others.get();
+            before[0] = Countries.all().size();
+            run(op, "emc test start");
+            check(op.heardText("готова"), "test start: " + op.last());
+            id[0] = Countries.of(op.getUUID()).orElseThrow().id();
+            id[1] = Countries.byName("Сусідія").orElseThrow().id();
+            check(Seals.seat(id[0]) && Seals.seat(id[1]) && Stats.unlocked(id[0], "building:archive") && Stats.unlocked(id[0], "diplomacy"),
+                    "town hall, archive and treaties work at once in both countries");
+            check(Countries.byId(id[0]).orElseThrow().residents().size() == 2, "a test resident moved in");
+            var kept = ua.empirecraft.registry.core.Ledger.read(((ua.empirecraft.registry.core.Ledger) ledger()).write());
+            check(kept.testPeople.size() == 2 && kept.testCountries.contains(id[1]), "test people and countries are remembered in the save");
+            before[1] = ledgerSize();
+            run(op, "emc test start");
+            check(ledgerSize() == before[1] && Countries.all().size() == before[0] + 2, "a second start adds nothing");
+        });
+        STEPS.add(() -> {
+            check(Papers.saveSignature(op, scribble()).contains("збережено"), "the operator signs: " + op.last());
+            Seals.save(op, sign(2), true);
+            run(op, "emc test treaty nonaggression");
+            UUID paper = paperIn(op);
+            check(paper != null && Papers.view(op, paper).canSignB(), "the neighbour brings a signed treaty: " + op.last());
+            stamp(op, paper);
+            String told = Papers.act(op, paper, Papers.SIGN, "B", "");
+            check(told.contains("набув чинності"), "and it is concluded: " + told);
+            // the other way round: our draft, countersigned by the neighbour
+            op.getInventory().clearContent();
+            Seals.save(op, sign(3), true);
+            Papers.giveBlank(op);
+            paper = paperIn(op);
+            Papers.act(op, paper, Papers.KIND, "TRADE", "");
+            Papers.act(op, paper, Papers.PARTY, "Сусідія", "");
+            take(op, paper);
+            run(op, "emc test sign");
+            check(op.heardText("Сперш") || op.last().contains("самі"), "an unsigned draft is not signed for its author: " + op.last());
+            stamp(op, paper);
+            check(Papers.act(op, paper, Papers.SIGN, "A", "").contains("підписали"), "our side signs: " + op.last());
+            run(op, "emc test sign");
+            check(Treaties.active(Treaties.of(op.getUUID()).orElseThrow().id(), Countries.byId(id[1]).orElseThrow().nation(), "TRADE"),
+                    "the neighbour seals and signs our treaty: " + op.last());
+        });
+        STEPS.add(() -> {
+            op.getInventory().clearContent();
+            run(op, "emc test petition");
+            UUID paper = paperIn(op);
+            check(paper != null && Papers.view(op, paper).canSignB(), "a test resident brings a petition: " + op.last());
+            Papers.act(op, paper, Papers.SIGN, "B", "");
+            UUID bot = Countries.byId(id[0]).orElseThrow().residents().stream().filter(p -> !p.equals(op.getUUID())).findFirst().orElseThrow();
+            check(Ranks.describe(bot).startsWith("Граф"), "the petition makes a count: " + Ranks.describe(bot));
+            op.getInventory().clearContent();
+            Deeds.passport(op, bot);
+            UUID passport = paperIn(op);
+            check(Papers.view(op, passport).lines().contains("Ім'я|Bot_Boyan"), "a passport for a test resident: " + Papers.view(op, passport).lines());
+            take(op, passport);
+            run(op, "emc test sign Bot_Boyan");
+            check(Papers.view(op, passport).sigA().length == Ink.BYTES, "the test resident signs the passport: " + op.last());
+        });
+        STEPS.add(() -> {
+            for (String[] one : new String[][] {{"commoner", "Смерд"}, {"count", "Граф"}, {"prince", "Князь"}, {"deputy", "Довірена особа"}, {"tsar", "Цар"}}) {
+                run(op, "emc test role " + one[0]);
+                check(Ranks.describe(op.getUUID()).startsWith(one[1]), "role " + one[0] + ": " + Ranks.describe(op.getUUID()) + " / " + op.last());
+            }
+            run(op, "emc test role commoner");
+            op.getInventory().clearContent();
+            Deeds.petition(op);
+            UUID paper = paperIn(op);
+            Papers.act(op, paper, Papers.KIND, Papers.view(op, paper).kinds().get(0), "");
+            Papers.act(op, paper, Papers.SIGN, "A", "");
+            take(op, paper);
+            run(op, "emc test sign");
+            check(Ranks.describe(op.getUUID()).startsWith("Князь"), "the test tsar grants the operator's petition: " + Ranks.describe(op.getUUID()) + " / " + op.last());
+            run(op, "emc test build all");
+            check(op.heardText("Будівель додано"), "all buildings at once: " + op.last());
+            run(op, "emc test list");
+            check(op.heardText("Bot_Boyan"), "the list names test people");
+        });
+        STEPS.add(() -> {
+            run(op, "emc test clear");
+            check(op.heardText("Прибрано"), "clear: " + op.last());
+            var mine = Countries.of(op.getUUID()).orElseThrow();
+            check(mine.isLeader(op.getUUID()) && mine.residents().size() == 1, "the operator has the country back, test residents are gone");
+            check(Countries.byId(id[1]).isEmpty() && Countries.all().size() == before[0] + 1, "the neighbour is gone");
+            check(((ua.empirecraft.registry.core.Ledger) ledger()).settlements(id[0]).isEmpty(), "test settlements are gone");
+            check(others.get().equals(was[0]), "other countries are untouched");
+            run(op, "town delete");
+            check(Countries.of(op.getUUID()).isEmpty(), "the test country is disbanded: " + op.last());
+            server.getPlayerList().deop(op.getGameProfile());
+        });
+    }
+
+    /** Moves the original of this paper into the main hand. */
+    private static void take(Probe player, UUID id) {
+        var pocket = player.getInventory();
+        for (int i = 0; i < pocket.getContainerSize(); i++)
+            if (id.equals(Papers.docId(pocket.getItem(i)))) {
+                ItemStack paper = pocket.removeItemNoUpdate(i), held = player.getMainHandItem();
+                pocket.setItem(i, held);
+                pocket.setItem(pocket.selected, paper);
+                return;
+            }
+    }
+
     private static void persistence() {
         STEPS.add(() -> {
             int before;
