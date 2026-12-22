@@ -16,12 +16,13 @@ import ua.townyrecruits.Voices;
 public abstract class RecruitVoiceMixin {
     @Inject(method = "getHurtSound", at = @At("HEAD"), cancellable = true)
     private void townyrecruits$hurt(DamageSource source, CallbackInfoReturnable<SoundEvent> cir) {
-        if (!((AbstractRecruitEntity) (Object) this).isBlocking()) cir.setReturnValue(Voices.HURT.get());
+        AbstractRecruitEntity r = (AbstractRecruitEntity) (Object) this;
+        if (!r.isBlocking()) cir.setReturnValue(Voices.hurt(r));
     }
 
     @Inject(method = "getDeathSound", at = @At("HEAD"), cancellable = true)
     private void townyrecruits$death(CallbackInfoReturnable<SoundEvent> cir) {
-        cir.setReturnValue(Voices.DEATH.get());
+        cir.setReturnValue(Voices.sound((AbstractRecruitEntity) (Object) this, Voices.DEATH));
     }
 
     @Inject(method = "makeHireSound", at = @At("HEAD"), cancellable = true)

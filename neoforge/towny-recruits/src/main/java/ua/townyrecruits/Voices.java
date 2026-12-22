@@ -1,6 +1,7 @@
 package ua.townyrecruits;
 
 import com.talhanation.recruits.entities.AbstractRecruitEntity;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -11,23 +12,65 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Human voices instead of the villager's. Villager Recruits picks the villager sounds by a client option that a
- * dedicated server never has, so recruits kept them there. What each event sounds like is set in sounds.json;
- * the spoken ones stay silent until recordings are added there.
+ * dedicated server never has, so recruits kept them there. What each event sounds like is in sounds.json, which
+ * tools/voices.py writes from the recordings in sounds/voice. A culture may have its own voice for some of the events
+ * (sounds/voice/&lt;culture&gt;); an event without recordings is spoken with the nearest one that has them.
  */
 @EventBusSubscriber(modid = "townyrecruits", bus = EventBusSubscriber.Bus.GAME)
 public final class Voices {
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    private static final ModConfigSpec.DoubleValue HURT_PAUSE = BUILDER
+            .comment("Seconds a wounded recruit stays silent after crying out")
+            .defineInRange("hurtPauseSeconds", 5.0, 0.0, 600.0);
+    private static final ModConfigSpec.BooleanValue CURSES = BUILDER
+            .comment("Wounded recruits swear now and then")
+            .define("curses", true);
+    private static final ModConfigSpec.DoubleValue CULTURE = BUILDER
+            .comment("How often a recruit speaks with the voice and war cries of its culture instead of the common ones (0..1)")
+            .defineInRange("cultureChance", 0.75, 0.0, 1.0);
+    static final ModConfigSpec CONFIG = BUILDER.build();
+
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, "townyrecruits");
-    public static final DeferredHolder<SoundEvent, SoundEvent> HURT = voice("hurt"), DEATH = voice("death"), HIRE = voice("hire"),
-            ORDER = voice("order"), ATTACK = voice("attack"), DOWNED = voice("downed"), REVIVED = voice("revived");
-    private static final int ORDER_PAUSE = 40, ATTACK_PAUSE = 200;
+
+    /** Something said: the common recordings, those of the cultures, and what to say while there are none. */
+    public static final class Line {
+        final String name;
+        final Line instead;
+        final DeferredHolder<SoundEvent, SoundEvent> common;
+        final Map<String, DeferredHolder<SoundEvent, SoundEvent>> byCulture = new HashMap<>();
+
+        Line(String name, Line instead, boolean cultures) {
+            this.name = name;
+            this.instead = instead;
+            common = voice(name);
+            if (cultures) for (String culture : Appearance.BLOCKS.stream().distinct().toList())
+                byCulture.put(culture, voice(culture + "." + name));
+        }
+
+        SoundEvent sound(String culture, boolean own) {
+            var special = byCulture.get(culture);
+            if (own && special != null && recorded(culture + "/" + name)) return special.get();
+            return recorded(name) || instead == null ? common.get() : instead.sound(culture, own);
+        }
+    }
+
+    public static final Line HURT = new Line("hurt", null, true), DEATH = new Line("death", null, false), HIRE = new Line("hire", null, false),
+            ORDER = new Line("order", null, true), ATTACK = new Line("attack", null, true), DOWNED = new Line("downed", null, false),
+            REVIVED = new Line("revived", null, false), KILL = new Line("kill", ATTACK, true), CHARGE = new Line("charge", ATTACK, true),
+            FOLLOW = new Line("follow", ORDER, false), HOLD = new Line("hold", ORDER, false), FIRE = new Line("fire", ORDER, false),
+            CURSE = new Line("curse", HURT, false);
+    private static final int ORDER_PAUSE = 40, ATTACK_PAUSE = 160, KILL_PAUSE = 60, SQUAD_HURT_PAUSE = 25;
     /** Game time of the last spoken line: one voice answers for a squad, not all of it at once. */
-    private static final Map<LivingEntity, Long> LAST = new WeakHashMap<>();
+    private static final Map<LivingEntity, Long> LAST = new WeakHashMap<>(), CRIED = new WeakHashMap<>();
+    private static final Map<String, Boolean> RECORDED = new HashMap<>();
 
     private Voices() {}
 
@@ -36,31 +79,75 @@ public final class Voices {
         return SOUNDS.register("voice." + name, () -> SoundEvent.createVariableRangeEvent(id));
     }
 
-    public static void say(LivingEntity recruit, DeferredHolder<SoundEvent, SoundEvent> line) {
-        recruit.level().playSound(null, recruit.getX(), recruit.getEyeY(), recruit.getZ(), line.get(), recruit.getSoundSource(),
+    private static synchronized boolean recorded(String name) {
+        return RECORDED.computeIfAbsent(name, n -> Voices.class.getResource("/assets/townyrecruits/sounds/voice/" + n + "_1.ogg") != null);
+    }
+
+    /** What this recruit's throat gives for the line: in its culture's voice, if there is one. */
+    public static SoundEvent sound(LivingEntity recruit, Line line) {
+        String culture = recruit instanceof AbstractRecruitEntity r
+                ? Appearance.culture(((Appearance.SyncedSkin) r).townyrecruits$getSkin()) : null;
+        return line.sound(culture, culture != null && recruit.getRandom().nextDouble() < CULTURE.get());
+    }
+
+    public static void say(LivingEntity recruit, Line line) {
+        recruit.level().playSound(null, recruit.getX(), recruit.getEyeY(), recruit.getZ(), sound(recruit, line), recruit.getSoundSource(),
                 1F, 0.92F + recruit.getRandom().nextFloat() * 0.16F);
     }
 
+    /** The cry of a wounded recruit, or null: it does not cry at every scratch, and a squad does not cry in chorus. */
+    public static SoundEvent hurt(AbstractRecruitEntity r) {
+        if (r.level().isClientSide() || Knockout.downed(r)) return null;
+        long now = r.level().getGameTime();
+        LivingEntity squad = r.getOwner();
+        if (squad != null && !quiet(CRIED, squad, now, SQUAD_HURT_PAUSE)) return null;
+        if (!quiet(CRIED, r, now, (int) (HURT_PAUSE.get() * 20))) return null;
+        CRIED.put(r, now);
+        if (squad != null) CRIED.put(squad, now);
+        return sound(r, CURSES.get() && recorded("curse") && r.getRandom().nextInt(4) == 0 ? CURSE : HURT);
+    }
+
+    /** What is answered to a movement order of the command screen. */
+    public static Line movement(int state) {
+        return switch (state) {
+            case 1, 5 -> FOLLOW;
+            case 2, 3, 4 -> HOLD;
+            default -> ORDER;
+        };
+    }
+
     /** The recruit nearest to the commander acknowledges the order. */
-    public static void ordered(ServerPlayer commander, List<AbstractRecruitEntity> recruits) {
+    public static void ordered(ServerPlayer commander, List<AbstractRecruitEntity> recruits, Line line) {
         AbstractRecruitEntity nearest = null;
         for (AbstractRecruitEntity r : recruits)
             if (r.isAlive() && r.level() == commander.level() && !Knockout.downed(r)
                     && (nearest == null || r.distanceToSqr(commander) < nearest.distanceToSqr(commander))) nearest = r;
-        if (nearest != null && due(commander, commander.level().getGameTime(), ORDER_PAUSE)) say(nearest, ORDER);
+        if (nearest != null && due(commander, commander.level().getGameTime(), ORDER_PAUSE)) say(nearest, line);
     }
 
     @SubscribeEvent
     public static void target(LivingChangeTargetEvent event) {
         if (!(event.getEntity() instanceof AbstractRecruitEntity r) || r.level().isClientSide() || Knockout.downed(r)) return;
-        if (event.getNewAboutToBeSetTarget() == null || r.getTarget() != null || r.getRandom().nextInt(4) != 0) return;
+        if (event.getNewAboutToBeSetTarget() == null || r.getTarget() != null || r.getRandom().nextInt(3) != 0) return;
         LivingEntity squad = r.getOwner() == null ? r : r.getOwner();
         if (due(squad, r.level().getGameTime(), ATTACK_PAUSE)) say(r, ATTACK);
     }
 
+    @SubscribeEvent
+    public static void killed(LivingDeathEvent event) {
+        if (!(event.getSource().getEntity() instanceof AbstractRecruitEntity r) || r == event.getEntity() || r.level().isClientSide()
+                || !r.isAlive() || Knockout.downed(r) || r.getRandom().nextInt(2) != 0) return;
+        LivingEntity squad = r.getOwner() == null ? r : r.getOwner();
+        if (due(squad, r.level().getGameTime(), KILL_PAUSE)) say(r, KILL);
+    }
+
+    private static boolean quiet(Map<LivingEntity, Long> since, LivingEntity who, long now, int pause) {
+        Long last = since.get(who);
+        return last == null || now < last || now - last >= pause;
+    }
+
     private static boolean due(LivingEntity who, long now, int pause) {
-        Long last = LAST.get(who);
-        if (last != null && now >= last && now - last < pause) return false;
+        if (!quiet(LAST, who, now, pause)) return false;
         LAST.put(who, now);
         return true;
     }

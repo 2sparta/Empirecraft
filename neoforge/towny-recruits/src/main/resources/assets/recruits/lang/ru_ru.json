@@ -1,0 +1,7 @@
+{
+  "gui.recruits.inv.info.text.wander": "Вольно",
+  "gui.recruits.inv.info.text.follow": "Идёт за вами",
+  "gui.recruits.inv.info.text.hold_pos": "Стоит",
+  "gui.recruits.inv.info.text.listen": "Слушает",
+  "gui.recruits.inv.info.text.ignore": "Не слушает"
+}

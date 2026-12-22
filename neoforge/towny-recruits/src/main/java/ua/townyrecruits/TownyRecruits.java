@@ -38,6 +38,7 @@ import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 import ua.townyrecruits.map.ArmyMapNetwork;
 import ua.townyrecruits.tactics.ArcherGoal;
+import ua.townyrecruits.tactics.Arms;
 import ua.townyrecruits.tactics.RecruitBombs;
 import ua.townyrecruits.tactics.TacticalCombat;
 import ua.townyrecruits.tactics.TacticalFire;
@@ -53,6 +54,7 @@ public final class TownyRecruits {
    public TownyRecruits(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
       container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, AppearanceEvents.CONFIG, "townyrecruits-appearance.toml");
       container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Knockout.CONFIG, "townyrecruits-knockout.toml");
+      container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Voices.CONFIG, "townyrecruits-voices.toml");
       Voices.SOUNDS.register(modBus);
       modBus.addListener(TacticalNetwork::init);
       modBus.addListener(ArmyMapNetwork::init);
@@ -156,8 +158,9 @@ public final class TownyRecruits {
 
    @SubscribeEvent
    public void recruitTick(EntityTickEvent.Post var1) {
-      if (var1.getEntity() instanceof AbstractRecruitEntity var2 && !var2.getCommandSenderWorld().isClientSide() && var2.tickCount % 20 == 0) {
-         RecruitBombs.enforce(var2);
+      if (var1.getEntity() instanceof AbstractRecruitEntity var2 && !var2.getCommandSenderWorld().isClientSide()) {
+         if (var2.tickCount % 20 == 0) RecruitBombs.enforce(var2);
+         if (var2.tickCount % 5 == 0) Arms.tick(var2);
       }
    }
 

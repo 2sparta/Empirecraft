@@ -126,5 +126,11 @@
   "subtitles.townyrecruits.voice.order": "Recruit acknowledges",
   "subtitles.townyrecruits.voice.attack": "Recruit attacks",
   "subtitles.townyrecruits.voice.downed": "Recruit falls",
-  "subtitles.townyrecruits.voice.revived": "Recruit gets up"
+  "subtitles.townyrecruits.voice.revived": "Recruit gets up",
+  "subtitles.townyrecruits.voice.kill": "Recruit triumphs",
+  "subtitles.townyrecruits.voice.charge": "Recruits charge",
+  "subtitles.townyrecruits.voice.follow": "Recruit follows",
+  "subtitles.townyrecruits.voice.hold": "Recruit holds",
+  "subtitles.townyrecruits.voice.fire": "Recruit fires",
+  "subtitles.townyrecruits.voice.curse": "Recruit swears"
 }

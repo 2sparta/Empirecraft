@@ -24,6 +24,14 @@ public final class TacticalOrders {
       TacticalCombat.stopManoeuvre(var0);
    }
 
+   /** Follow, protect: whatever the tactics layer held the recruit to (a front, a distance, a march) ends. */
+   public static void follow(AbstractRecruitEntity r) {
+      replaceMovement(r);
+      FirePoint.clear(r);
+      r.holdFormation = false;
+      r.isInFormation = false;
+   }
+
    public static void nativeMovement(List<AbstractRecruitEntity> var0) {
       var0.forEach(TacticalOrders::replaceMovement);
    }

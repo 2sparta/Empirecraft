@@ -79,7 +79,7 @@ public final class TacticalCombat {
       return guard(var0)
          || var0.getPersistentData().getBoolean("TRKeepDistance")
          || manoeuvring(var0)
-         || TacticalEquipment.ranged(var0) && var0.getShouldRanged() && var0.getTarget() != null
+         || Arms.shooter(var0) && var0.getTarget() != null
          || TacticalActor.mounted(var0) && var0.getShouldHoldPos();
    }
 
@@ -347,7 +347,8 @@ public final class TacticalCombat {
             } else if (TacticalCombat.guard(this.r) && TacticalActor.horizontal(var5, TacticalCombat.anchor(this.r)) > TacticalCombat.leash(this.r) + 0.5) {
                this.move(TacticalCombat.anchor(this.r), TacticalCombat.speed(this.r).multiplier);
             } else {
-               boolean var6 = TacticalEquipment.ranged(this.r) && this.r.getShouldRanged();
+               boolean var6 = Arms.shooter(this.r);
+               if (var6) this.strike(var4, var1);
                if (!var6) {
                   double var9 = TacticalActor.horizontal(var5, var4.position());
                   if (var9 <= TacticalCombat.reach(this.r) && var1 >= this.nextAttack && this.r.getSensing().hasLineOfSight(var4)) {
@@ -364,16 +365,15 @@ public final class TacticalCombat {
                      TacticalActor.stop(this.r);
                   }
                } else if (this.r.getShouldFollow() && this.r.getOwner() != null && TacticalActor.horizontal(var5, this.r.getOwner().position()) > 8.0) {
-                  this.move(this.r.getOwner().position(), TacticalCombat.speed(this.r).multiplier);
+                  if (var1 >= this.nextMove) {
+                     this.nextMove = var1 + 10L;
+                     TacticalActor.navigate(this.r, this.r.getOwner().position(), TacticalCombat.speed(this.r).multiplier);
+                  }
                } else {
                   if (this.r.getPersistentData().getBoolean("TRKeepDistance")) {
                      this.standoff(var4, TacticalCombat.distance(this.r));
                   } else if (!TacticalCombat.guard(this.r) && !this.r.getShouldHoldPos()) {
-                     if (this.r.distanceToSqr(var4) > 1936.0) {
-                        this.move(var4.position(), TacticalCombat.speed(this.r).multiplier);
-                     } else {
-                        TacticalActor.stop(this.r);
-                     }
+                     TacticalActor.stop(this.r); // a shooter stands and shoots; it never runs at the enemy
                   } else {
                      Vec3 var7 = TacticalCombat.guard(this.r) ? TacticalCombat.anchor(this.r) : this.r.getHoldPos();
                      if (var7 != null && TacticalActor.horizontal(var5, var7) > 0.7) {
@@ -385,6 +385,16 @@ public final class TacticalCombat {
                }
             }
          }
+      }
+
+      /** An enemy right in front of a shooter gets the butt of the gun or the sidearm {@link Arms} has drawn. */
+      void strike(LivingEntity target, long now) {
+         if (now < this.nextAttack || TacticalActor.horizontal(TacticalActor.position(this.r), target.position()) > 2.4
+            || Math.abs(target.getY() - this.r.getY()) > 2.0 || !this.r.getSensing().hasLineOfSight(target)) return;
+         this.r.getLookControl().setLookAt(target);
+         this.r.swing(InteractionHand.MAIN_HAND);
+         this.r.doHurtTarget(target);
+         this.nextAttack = now + 25L;
       }
 
       void standoff(LivingEntity var1, double var2) {

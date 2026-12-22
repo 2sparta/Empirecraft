@@ -126,5 +126,11 @@
   "subtitles.townyrecruits.voice.order": "Рекрут прийняв наказ",
   "subtitles.townyrecruits.voice.attack": "Рекрут іде в бій",
   "subtitles.townyrecruits.voice.downed": "Рекрут упав",
-  "subtitles.townyrecruits.voice.revived": "Рекрут піднявся"
+  "subtitles.townyrecruits.voice.revived": "Рекрут піднявся",
+  "subtitles.townyrecruits.voice.kill": "Рекрут тріумфує",
+  "subtitles.townyrecruits.voice.charge": "Рекрути в атаку",
+  "subtitles.townyrecruits.voice.follow": "Рекрут іде за вами",
+  "subtitles.townyrecruits.voice.hold": "Рекрут тримає місце",
+  "subtitles.townyrecruits.voice.fire": "Рекрут стріляє",
+  "subtitles.townyrecruits.voice.curse": "Рекрут лається"
 }

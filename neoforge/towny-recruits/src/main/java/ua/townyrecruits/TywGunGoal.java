@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import ua.townyrecruits.tactics.TacticalAim;
 import ua.townyrecruits.tactics.TacticalCombat;
+import ua.townyrecruits.tactics.FirePoint;
 import ua.townyrecruits.tactics.TacticalFire;
 import ua.townyrecruits.tactics.TacticalMovement;
 
@@ -39,7 +40,7 @@ public final class TywGunGoal extends Goal {
                 && r.getShouldRanged()
                 && TywGuns.gun(r.getMainHandItem())
                 && !TacticalMovement.moving(r)
-                && (r.getTarget() != null || TacticalFire.held(r) || TacticalCombat.manoeuvring(r))
+                && (r.getTarget() != null || TacticalFire.held(r) || TacticalCombat.manoeuvring(r) || FirePoint.of(r) != null)
                 && !r.needsToGetFood();
     }
 
@@ -64,6 +65,7 @@ public final class TywGunGoal extends Goal {
         long now = r.getCommandSenderWorld().getGameTime();
         ItemStack held = r.getMainHandItem();
         if (!TywGuns.gun(held)) return;
+        r.setAggressive(true); // the client raises the gun to the shoulder
         if (loading != held) { // picked up or switched guns: load from scratch
             loading = held;
             due = now + TywGuns.reload(held);
@@ -82,13 +84,16 @@ public final class TywGunGoal extends Goal {
             r.getLookControl().setLookAt(target);
             worth = TacticalAim.clear(r, target, aim, 1.0, false);
         }
+        if (FirePoint.wanted(r)) { // ordered to shoot at a place
+            aim = hasAmmo(r) && TacticalCombat.firingPhase(r) ? FirePoint.gun(r) : null;
+            worth = aim != null;
+        }
         TacticalFire.ready(r, now >= due && hasAmmo(r), worth);
         if (now < due || !worth || !TacticalFire.permit(r)) return;
         if (!takeAmmo(r)) {
             due = now + 40L;
             return;
         }
-        r.setAggressive(true);
         face(r, aim);
         TywGuns.fire(held, r);
         TacticalFire.fired(r);

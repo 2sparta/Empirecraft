@@ -1,13 +1,15 @@
 {
-  "name": "townyrecruits-1.5.2-empirecraft.19.jar",
+  "name": "townyrecruits-1.5.2-empirecraft.20.jar",
   "compile_mods": [
     "siegeworks-neoforge-*.jar",
     "axiomata-neoforge-*.jar",
     "architectury-*.jar",
     "recruits-1.21.1-*.jar",
+    "corpse-neoforge-*.jar",
     "empirecraft-towns-*.jar",
     "epic-knights-thirty-years-war-*.jar"
   ],
+  "client_stubs": "stubs",
   "compile_nested": {
     "journeymap-neoforge-1.21.1-*.jar": "META-INF/jarjar/journeymap-api-"
   },

@@ -85,7 +85,9 @@ public abstract class RecruitMixin {
    private void target(LivingEntity var1, CallbackInfoReturnable<Boolean> var2) {
       if (var1 != null) {
          AbstractRecruitEntity var3 = (AbstractRecruitEntity)(Object)this;
-         if (!TacticalCombat.allowedTarget(var3, var1)) {
+         if (var1 instanceof AbstractRecruitEntity fallen && ua.townyrecruits.Knockout.downed(fallen)) {
+            var2.setReturnValue(false); // recruits do not finish off a knocked out enemy
+         } else if (!TacticalCombat.allowedTarget(var3, var1)) {
             var2.setReturnValue(false);
          } else {
             Boolean var4 = Bridge.combat(var3, var1);
@@ -136,6 +138,16 @@ public abstract class RecruitMixin {
             var3.cancel();
          }
       }
+   }
+
+   /** «Follow me» from the recruit's own screen or by a right click: ends the front, march or distance it was held to. */
+   @Inject(
+      method = {"setFollowState"},
+      at = {@At("HEAD")}
+   )
+   private void followMe(int state, CallbackInfo ci) {
+      AbstractRecruitEntity r = (AbstractRecruitEntity)(Object)this;
+      if ((state == 1 || state == 5) && !r.getCommandSenderWorld().isClientSide()) ua.townyrecruits.tactics.TacticalOrders.follow(r);
    }
 
    @Inject(

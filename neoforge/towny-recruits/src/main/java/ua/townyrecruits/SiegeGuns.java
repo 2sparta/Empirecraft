@@ -26,6 +26,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import ua.townyrecruits.tactics.TacticalAim;
 import ua.townyrecruits.tactics.TacticalCombat;
+import ua.townyrecruits.tactics.FirePoint;
 import ua.townyrecruits.tactics.TacticalFire;
 import ua.townyrecruits.tactics.TacticalMovement;
 
@@ -47,8 +48,8 @@ public final class SiegeGuns extends Goal {
         return id.equals("siegeworks:arquebus") || id.equals("siegeworks:hand_cannon");
     }
 
-    private static ItemStack supply(AbstractRecruitEntity r, Operation op) {
-        int caliber = op == Operation.BALL ? FirearmActions.caliber((FirearmItem) r.getMainHandItem().getItem()) : 0;
+    private static ItemStack supply(AbstractRecruitEntity r, ItemStack weapon, Operation op) {
+        int caliber = op == Operation.BALL ? FirearmActions.caliber((FirearmItem) weapon.getItem()) : 0;
         for (int i = 6; i < r.getInventory().getContainerSize(); i++) {
             ItemStack stack = r.getInventory().getItem(i);
             if (stack.isEmpty()) continue;
@@ -59,18 +60,26 @@ public final class SiegeGuns extends Goal {
         return ItemStack.EMPTY;
     }
 
+    public static int caliber(ItemStack weapon) {
+        return FirearmActions.caliber((FirearmItem) weapon.getItem());
+    }
+
     public static boolean hasAmmo(AbstractRecruitEntity r) {
-        Charge charge = FirearmStack.load(r.getMainHandItem()).charge();
+        return hasAmmo(r, r.getMainHandItem());
+    }
+
+    public static boolean hasAmmo(AbstractRecruitEntity r, ItemStack weapon) {
+        Charge charge = FirearmStack.load(weapon).charge();
         return charge == Charge.READY || charge == Charge.BALL
-                || ((charge == Charge.POWDER || !supply(r, Operation.POWDER).isEmpty())
-                    && !supply(r, Operation.BALL).isEmpty());
+                || ((charge == Charge.POWDER || !supply(r, weapon, Operation.POWDER).isEmpty())
+                    && !supply(r, weapon, Operation.BALL).isEmpty());
     }
 
     @Override
     public boolean canUse() {
         return Bridge.INSTANCE != null && Bridge.INSTANCE.ready && r.getIsOwned() && r.getShouldRanged()
                 && gun(r.getMainHandItem()) && !TacticalMovement.moving(r)
-                && (r.getTarget() != null || TacticalFire.held(r) || TacticalCombat.manoeuvring(r))
+                && (r.getTarget() != null || TacticalFire.held(r) || TacticalCombat.manoeuvring(r) || FirePoint.of(r) != null)
                 && !r.needsToGetFood() && hasAmmo(r);
     }
 
@@ -88,6 +97,7 @@ public final class SiegeGuns extends Goal {
 
     private Vec3 aim() {
         LivingEntity target = r.getTarget();
+        if (FirePoint.wanted(r)) return FirePoint.gun(r);
         if (target == null || !target.isAlive() || r.getState() == 3 || !r.shouldAttack(target)
                 || r.distanceToSqr(target) > TywGunGoal.RANGE * TywGunGoal.RANGE
                 || !TacticalCombat.firingPhase(r)) return null;
@@ -100,6 +110,7 @@ public final class SiegeGuns extends Goal {
     public void tick() {
         ItemStack held = r.getMainHandItem();
         if (!gun(held)) return;
+        r.setAggressive(true); // the client raises the gun to the shoulder
         if (loading != held) {
             loading = held;
             pending = null;
@@ -134,11 +145,10 @@ public final class SiegeGuns extends Goal {
             if (!shoot(gun)) return;
             // Keep the recruit's virtual match off the item.
             FirearmStack.save(held, new FirearmLoad(spent.charge(), load.matchShots(), load.matchLit()));
-            r.setAggressive(true);
             TacticalFire.fired(r);
         } else if (load.accepts(op, matchlock)) {
             if (op == Operation.POWDER || op == Operation.BALL) {
-                ItemStack stack = supply(r, op);
+                ItemStack stack = supply(r, held, op);
                 if (stack.isEmpty()) return;
                 stack.shrink(1);
                 r.getInventory().setChanged();

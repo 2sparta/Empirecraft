@@ -17,7 +17,7 @@ public final class AppearanceEvents {
     private static final ModConfigSpec.DoubleValue TONE = BUILDER.defineInRange("otherToneChance", 0.08, 0.0, 1.0);
     static final ModConfigSpec CONFIG = BUILDER.build();
     /** PlayerRenderer draws players at this scale; the recruit renderer does not, so at 1.0 recruits stand taller. */
-    static final double PLAYER_SCALE = 0.9375;
+    public static final double PLAYER_SCALE = 0.9375;
     private static final Appearance LOOKS = new Appearance();
     private static final ResourceLocation HEIGHT_ID = ResourceLocation.fromNamespaceAndPath("townyrecruits", "height");
 
@@ -25,10 +25,18 @@ public final class AppearanceEvents {
     static void hired(AbstractRecruitEntity recruit, java.util.UUID country) {
         String culture = ua.empirecraft.townyforge.api.States.of(country).culture();
         int skin = ((Appearance.SyncedSkin) recruit).townyrecruits$getSkin();
-        if (culture.isEmpty() || culture.equals(Appearance.culture(skin))) return;
+        if (!Appearance.drawn(culture) || culture.equals(Appearance.culture(skin))) return;
         skin = LOOKS.skin(culture, TONE.get());
         recruit.getPersistentData().putInt("TRSkin", skin);
         ((Appearance.SyncedSkin) recruit).townyrecruits$setSkin(skin);
+    }
+
+    /** The culture of the nearest player's country: a recruit who comes to it already looks the way it will when hired. */
+    private static String nearby(AbstractRecruitEntity recruit) {
+        var player = recruit.level().getNearestPlayer(recruit, 96);
+        if (player == null) return "";
+        return ua.empirecraft.townyforge.api.Countries.of(player.getUUID())
+                .map(c -> ua.empirecraft.townyforge.api.States.of(c.id()).culture()).orElse("");
     }
 
     @SubscribeEvent
@@ -37,7 +45,7 @@ public final class AppearanceEvents {
         var data = recruit.getPersistentData();
         int skin = data.getInt("TRSkin");
         if (!data.contains("TRSkin") || skin < 0 || skin >= Appearance.SKIN_COUNT) {
-            skin = LOOKS.skin("", TONE.get());
+            skin = LOOKS.skin(nearby(recruit), TONE.get());
             data.putInt("TRSkin", skin);
         }
         ((Appearance.SyncedSkin) recruit).townyrecruits$setSkin(skin);

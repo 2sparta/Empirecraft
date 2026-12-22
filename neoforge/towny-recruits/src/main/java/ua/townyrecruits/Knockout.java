@@ -5,6 +5,7 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -37,10 +38,13 @@ public final class Knockout {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
     private static final ModConfigSpec.DoubleValue CHANCE = BUILDER
             .comment("Chance that a lethal hit knocks a recruit out instead of killing it (0..1)")
-            .defineInRange("knockoutChance", 0.35, 0.0, 1.0);
+            .defineInRange("chance", 0.6, 0.0, 1.0); // a new key: servers keep the old 0.35 under the old one
     private static final ModConfigSpec.IntValue BLEEDOUT = BUILDER
             .comment("Seconds a knocked out recruit lives before it bleeds out")
             .defineInRange("bleedoutSeconds", 60, 5, 600);
+    private static final ModConfigSpec.DoubleValue GRACE = BUILDER
+            .comment("Seconds after the fall when nothing hurts the recruit: otherwise the next blow of the same fight finished it at once")
+            .defineInRange("graceSeconds", 4.0, 0.0, 60.0);
     private static final ModConfigSpec.IntValue REVIVE = BUILDER
             .comment("Seconds of holding Shift + right click to revive")
             .defineInRange("reviveSeconds", 3, 1, 30);
@@ -51,6 +55,7 @@ public final class Knockout {
 
     /** Ticks left before bleeding out; present while the recruit is down. */
     public static final String TAG = "TRDowned";
+    private static final String GRACE_TAG = "TRDownedSafe";
     private static final ResourceLocation STILL = ResourceLocation.fromNamespaceAndPath("townyrecruits", "downed");
     /** Clicks repeat every 4 ticks while the button is held; a longer gap means the player let go. */
     private static final int GAP = 10;
@@ -67,8 +72,12 @@ public final class Knockout {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void damage(LivingDamageEvent.Pre event) {
         if (!(event.getEntity() instanceof AbstractRecruitEntity r) || r.level().isClientSide()) return;
-        if (downed(r) || event.getNewDamage() < r.getHealth()) return;
         if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        if (downed(r)) {
+            if (r.level().getGameTime() < r.getPersistentData().getLong(GRACE_TAG)) event.setNewDamage(0F);
+            return;
+        }
+        if (event.getNewDamage() < r.getHealth()) return;
         if (r.getRandom().nextDouble() >= CHANCE.get()) return;
         event.setNewDamage(Math.max(0F, r.getHealth() - 1F));
         down(r);
@@ -76,6 +85,7 @@ public final class Knockout {
 
     static void down(AbstractRecruitEntity r) {
         r.getPersistentData().putInt(TAG, BLEEDOUT.get() * 20);
+        r.getPersistentData().putLong(GRACE_TAG, r.level().getGameTime() + (long) (GRACE.get() * 20));
         hold(r);
         Voices.say(r, Voices.DOWNED);
         Player owner = r.getOwner();
@@ -114,6 +124,9 @@ public final class Knockout {
         int left = data.getInt(TAG) - 1;
         data.putInt(TAG, left);
         if (r.getPose() != Pose.SLEEPING || r.getTarget() != null) hold(r);
+        // Bleeding and moaning: it lies like a dead body, so show that it lives.
+        if (left % 20 == 0) ((ServerLevel) r.level()).sendParticles(ParticleTypes.DAMAGE_INDICATOR, r.getX(), r.getY() + 0.5, r.getZ(), 2, 0.3, 0.1, 0.3, 0.0);
+        if (left % 200 == 100) Voices.say(r, Voices.DOWNED);
         if (left > 0) return;
         Player owner = r.getOwner();
         if (owner != null) tell(owner, Component.literal("§c" + r.getName().getString()

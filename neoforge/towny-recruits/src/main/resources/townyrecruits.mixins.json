@@ -28,7 +28,10 @@
     "RecruitSpawnEggMixin",
     "DownedSizeMixin",
     "RecruitVoiceMixin",
-    "BareRecruitMixin"
+    "BareRecruitMixin",
+    "AnyWeaponMixin",
+    "PromotedLookMixin",
+    "CorpseLookMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -38,6 +41,8 @@
     "HumanAppearanceMixin",
     "TacticalScreenMixin",
     "PikePoseMixin",
-    "SiegeMountMixin"
+    "SiegeMountMixin",
+    "CorpseRenderMixin",
+    "GunPoseMixin"
   ]
 }
