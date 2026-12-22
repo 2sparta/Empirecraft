@@ -1333,6 +1333,10 @@ public final class TownCommands {
 
     private static int offerTreaty(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
+        if (DiploRules.onPaper()) {
+            say(context, DiploRules.PAPER_ONLY);
+            return 0;
+        }
         TownStore store = TownyForge.store();
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
@@ -1431,6 +1435,10 @@ public final class TownCommands {
 
     private static int offerPeace(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
+        if (DiploRules.onPaper()) {
+            say(context, DiploRules.PAPER_ONLY);
+            return 0;
+        }
         TownStore store = TownyForge.store();
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
@@ -1455,6 +1463,10 @@ public final class TownCommands {
 
     private static int signTreaty(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
+        if (DiploRules.onPaper()) {
+            say(context, DiploRules.PAPER_ONLY);
+            return 0;
+        }
         TownStore store = TownyForge.store();
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());

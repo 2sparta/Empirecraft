@@ -20,7 +20,13 @@ import ua.empirecraft.townyforge.stats.TownStats;
 public final class DiploRules {
     public static final String WAR_BY_ADMIN = "Війну оголошує лише адміністрація: відкрийте тікет у каналі «реєстрація конфлікту».";
 
+    public static final String PAPER_ONLY = "Договори укладають на папері з печатками: /t menu → «Дипломатія».";
+
     private DiploRules() {}
+
+    static boolean onPaper() {
+        return TownStats.settings().treatiesOnPaper && net.neoforged.fml.ModList.get().isLoaded("empirecraft_diplomacy");
+    }
 
     static boolean warNeedsAdmin(ServerPlayer player) {
         return TownStats.settings().warNeedsAdmin && !player.hasPermissions(2);

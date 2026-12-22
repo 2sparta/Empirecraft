@@ -37,6 +37,8 @@ public final class StatsSettings {
     public boolean warNeedsAdmin = true;
     /** Treaties (/diplo offer|sign) need this unlock from an accepted building, e.g. the diplomacy table. Empty = no gate. */
     public String treatyUnlock = "diplomacy";
+    /** Treaties are made on sealed papers only (empirecraft_diplomacy): /diplo offer, peace and sign are refused. */
+    public boolean treatiesOnPaper = true;
     /** At most this many residents in a bandit country (a band). 0 = no limit. */
     public int banditMembers = 8;
 
