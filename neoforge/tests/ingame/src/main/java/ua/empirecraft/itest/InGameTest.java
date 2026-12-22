@@ -69,6 +69,9 @@ public final class InGameTest {
             super(level, new GameProfile(UUID.nameUUIDFromBytes(("itest:" + name).getBytes(StandardCharsets.UTF_8)), name));
         }
 
+        /** Title of the last menu opened: the client's ledger layout keys on it. */
+        String menuTitle = "";
+
         @Override
         public void sendSystemMessage(Component message, boolean overlay) {
             heard.add(message.getString());
@@ -80,6 +83,7 @@ public final class InGameTest {
             AbstractContainerMenu menu = provider.createMenu(++counter, getInventory(), this);
             if (menu == null) return OptionalInt.empty();
             containerMenu = menu;
+            menuTitle = provider.getDisplayName().getString();
             return OptionalInt.of(menu.containerId);
         }
 
@@ -670,7 +674,6 @@ public final class InGameTest {
             mayor.getInventory().add(new ItemStack(gold, 7));
             fresh(mayor, "t menu");
             click(mayor, 32);
-            wait = 4; // menu clicks are rate-limited to one per 150 ms
         });
         STEPS.add(() -> {
             var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
@@ -949,6 +952,13 @@ public final class InGameTest {
         mayor.closeContainer();
         call("ua.empirecraft.registry.Menus", "openTown", mayor);
         check(!lore(mayor, 28).contains("Закрито"), "with a signature the menu opens: " + lore(mayor, 28));
+        // the client draws this page as a ledger (menu-art TownLedger): head in slot 4, stats in 10-16, at most 10 buttons
+        java.util.List<Integer> filled = new java.util.ArrayList<>();
+        for (int slot = 0; slot < 54; slot++) if (!mayor.containerMenu.getSlot(slot).getItem().isEmpty()) filled.add(slot);
+        java.util.List<Integer> buttons = new java.util.ArrayList<>(filled);
+        buttons.removeAll(List.of(4, 10, 12, 14, 16));
+        check("EmpireCraft · Держава".equals(mayor.menuTitle) && filled.containsAll(List.of(4, 10, 12, 14, 16, 49))
+                && buttons.size() <= 10, "the town page fits the ledger layout: " + mayor.menuTitle + " " + filled);
         mayor.closeContainer();
     }
 
@@ -1194,8 +1204,26 @@ public final class InGameTest {
         server.getCommands().performPrefixedCommand(source, command);
     }
 
+    private static final java.util.Map<UUID, Long> LAST_CLICK = new java.util.HashMap<>();
+
+    /**
+     * A left click on a menu slot. Menus take one click per 150 ms of wall-clock time, and a server catching up runs
+     * the 5 ticks between steps faster than that, so the click waits out the rest of the 150 ms first.
+     */
     private static void click(Probe player, int slot) {
+        Long last = LAST_CLICK.get(player.getUUID());
+        if (last != null) {
+            long left = last + 170_000_000L - System.nanoTime();
+            if (left > 0) {
+                try {
+                    Thread.sleep(left / 1_000_000L + 1);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
         player.containerMenu.clicked(slot, 0, ClickType.PICKUP, player);
+        LAST_CLICK.put(player.getUUID(), System.nanoTime());
     }
 
     private static String name(Probe player, int slot) {
