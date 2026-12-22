@@ -7,10 +7,11 @@ usage: python3 build.py <mod-dir>
 `build.json` with `{"name": "empirecraft-foo.jar", "jarjars": [...]}`.
 Extra compile-time jars (Sable, Create, …) are read from `libs/`.
 
-Client code: `"client_stubs": "stubs"` compiles `<mod-dir>/stubs/**.java` (signature-only copies of the few
-Minecraft client classes the mod uses) onto the compile classpath, never into the jar. With
-`--client <jar>` (or EMPIRECRAFT_CLIENT_JAR) the real client classes are used instead; CI does that and
-compares the result with the stub build (`tests/check_client_build.py`).
+Client code: the NeoForge server jar already holds the patched client classes (Screen, GuiGraphics, Font,
+Minecraft, ...), but not their unpatched supertypes. `"client_stubs": "stubs"` compiles
+`<mod-dir>/stubs/**.java` (signature-only copies of just those missing supertypes) onto the compile
+classpath, never into the jar. With `--client <jar>` (or EMPIRECRAFT_CLIENT_JAR) a real client jar is put
+on the classpath as well. Check the built jar's client calls with javap.
 """
 import hashlib
 import json
