@@ -670,6 +670,7 @@ public final class InGameTest {
             mayor.getInventory().add(new ItemStack(gold, 7));
             fresh(mayor, "t menu");
             click(mayor, 32);
+            wait = 4; // menu clicks are rate-limited to one per 150 ms
         });
         STEPS.add(() -> {
             var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
