@@ -174,6 +174,7 @@ public final class InGameTest {
         });
         STEPS.add(() -> signatures(mayor, chief, tramp, admin));
         STEPS.add(() -> provisions(mayor));
+        STEPS.add(() -> coins(mayor, console));
         STEPS.add(() -> {
             run(tramp, "emc buildings settlement city here Нікуди");
             check(tramp.heardText("не належите"), "no country, no application");
@@ -359,7 +360,7 @@ public final class InGameTest {
             click(mayor, 32);
         });
         STEPS.add(() -> {
-            check(name(mayor, 20).equals("Рекрут") && lore(mayor, 20).contains("5 золотих злитків"), "recruit price from Villager Recruits: " + lore(mayor, 20));
+            check(name(mayor, 20).equals("Рекрут") && lore(mayor, 20).contains("5 золотих монет"), "recruit price from Villager Recruits: " + lore(mayor, 20));
             check(lore(mayor, 24).contains("Відкрито"), "shieldmen shown as open");
             click(mayor, 45);
         });
@@ -406,7 +407,7 @@ public final class InGameTest {
             before[0] = Stats.view(town[0]).manpower();
             before[1] = Stats.view(town[0]).development();
             mayor.getInventory().add(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
-                    net.minecraft.resources.ResourceLocation.parse("tfc:metal/ingot/gold")), 5));
+                    net.minecraft.resources.ResourceLocation.parse(currency())), 5));
             boolean hired = hire(recruit[0], mayor);
             Stats.View v = Stats.view(town[0]);
             if (hired) check(v.manpower() == before[0] - 1 && v.development() == before[1] - 1, "a hire pays 1 manpower and 1 development: " + v);
@@ -671,7 +672,7 @@ public final class InGameTest {
             runConsole(console, "emc stats add 5 5 Тестова_Русь");
             // the currency in force: townyrecruits sets it at server start, whatever recruits-server.toml says
             var gold = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(currency()));
-            check(currency().equals("tfc:metal/ingot/gold"), "recruits are paid in TFC gold ingots: " + currency());
+            check(currency().equals("empirecraft_coins:gold_coin"), "recruits are paid in gold coins: " + currency());
             mayor.getInventory().clearContent();
             fresh(mayor, "emc recruit hire recruit");
             check(mayor.heardText("Не вистачає"), "no gold, no hire: " + mayor.last());
@@ -1055,6 +1056,51 @@ public final class InGameTest {
                     && "Нова_Земля".equals(nation.get().nationName()) && Papers.head(nation.get().id(), founder.getUUID()),
                     "the paper founds the country's nation, its mayor at the head: " + founder.last());
         });
+    }
+
+    /** Coins: change in the hand, tidy, the admin's give, the wallet. */
+    private static void coins(Probe mayor, Console console) {
+        var gold = ua.empirecraft.coins.Coins.Kind.GOLD;
+        var silver = ua.empirecraft.coins.Coins.Kind.SILVER;
+        var bronze = ua.empirecraft.coins.Coins.Kind.BRONZE;
+        check(gold.count(1).equals("1 золота") && gold.count(3).equals("3 золоті") && gold.count(5).equals("5 золотих")
+                && gold.count(11).equals("11 золотих") && gold.count(21).equals("21 золота") && silver.coins(2).equals("2 срібні монети")
+                && bronze.coins(12).equals("12 бронзових монет"), "Ukrainian plurals of coins");
+        mayor.getInventory().clearContent();
+        mayor.getInventory().selected = 0; // the first free slot is the hand
+        online(mayor, true); // a player selector finds only listed players
+        runConsole(console, "coins give itest_mayor 2 gold");
+        online(mayor, false);
+        check(ua.empirecraft.coins.Wallet.count(mayor, gold) == 2 && mayor.getMainHandItem().is(gold.item())
+                && mayor.heardText("Ви отримали: 2 золоті монети"), "the admin gives coins: " + mayor.last());
+        String told = ua.empirecraft.coins.Wallet.split(mayor, net.minecraft.world.InteractionHand.MAIN_HAND);
+        check(ua.empirecraft.coins.Wallet.count(mayor, gold) == 1 && ua.empirecraft.coins.Wallet.count(mayor, silver) == 10,
+                "right-click changes 1 gold into 10 silver: " + told);
+        var inv = mayor.getInventory();
+        int slot = findSlot(mayor, silver.item());
+        ItemStack held = inv.getItem(0);
+        inv.setItem(0, inv.getItem(slot));
+        inv.setItem(slot, held);
+        ua.empirecraft.coins.Wallet.split(mayor, net.minecraft.world.InteractionHand.MAIN_HAND);
+        check(ua.empirecraft.coins.Wallet.count(mayor, silver) == 9 && ua.empirecraft.coins.Wallet.count(mayor, bronze) == 10
+                && ua.empirecraft.coins.Wallet.value(mayor) == 200, "silver into bronze, the value stays 200");
+        told = ua.empirecraft.coins.Wallet.merge(mayor, net.minecraft.world.InteractionHand.MAIN_HAND);
+        check(told.contains("тримайте в руці 10") && ua.empirecraft.coins.Wallet.count(mayor, silver) == 9, "nine silver cannot be joined: " + told);
+        int made = ua.empirecraft.coins.Wallet.tidy(mayor);
+        // 10 bronze make a silver, and with the 9 silver already there that is 10 silver: one more gold
+        check(made == 2 && ua.empirecraft.coins.Wallet.count(mayor, gold) == 2 && ua.empirecraft.coins.Wallet.count(mayor, silver) == 0
+                && ua.empirecraft.coins.Wallet.count(mayor, bronze) == 0 && ua.empirecraft.coins.Wallet.value(mayor) == 200,
+                "tidy joins small coins all the way up: " + ua.empirecraft.coins.Wallet.describe(mayor));
+        fresh(mayor, "coins");
+        check(mayor.heardText("Гаманець") && mayor.heardText("2 золоті"), "/coins shows the wallet: " + mayor.last());
+        fresh(mayor, "coins give itest_mayor 5 gold");
+        check(ua.empirecraft.coins.Wallet.count(mayor, gold) == 2, "a player cannot give himself coins");
+        mayor.getInventory().clearContent();
+    }
+
+    private static int findSlot(Probe player, net.minecraft.world.item.Item item) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) if (player.getInventory().getItem(i).is(item)) return i;
+        return -1;
     }
 
     /** Provisions: fresh TFC food from the hand, and the larder chest. */
