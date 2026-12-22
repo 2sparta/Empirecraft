@@ -127,7 +127,7 @@ final class TownPages {
         for (Application a : options) {
             if (slot > 35) break;
             boolean picked = !auto && a.id == chosen;
-            menu.put(slot++, Menus.glint(Menus.icon(null, "fortress".equals(a.settlementType) ? Items.STONE_BRICKS : Items.BELL,
+            menu.put(slot++, Menus.glint(Menus.settlementIcon(a.settlementType,
                     Capturing.typeName(a) + " «" + a.name + "»" + (picked ? " (вибрано)" : ""),
                     a.x + " " + a.y + " " + a.z, "Клік - рекрути з'являтимуться тут"), picked),
                     () -> spawnExec(player, session, String.valueOf(a.id)));
@@ -159,7 +159,7 @@ final class TownPages {
         Menus.list(player, session, menu, villages, village -> {
             String next = village.level() - 1 < levels.length
                     ? "До рівня " + (village.level() + 1) + ": розвиток " + num(levels[village.level() - 1]) : "Максимальний рівень";
-            return Menus.glint(Menus.icon(null, Items.HAY_BLOCK, village.name() + " - рівень " + village.level(),
+            return Menus.glint(Menus.settlementIcon("village", village.name() + " - рівень " + village.level(),
                     "Розвиток села: " + num(village.development()), next,
                     "Ополчення: " + num(village.militia()) + (village.level() < EmpireRegistry.settings().militiaMinLevel ? " (з 3-го рівня)" : ""),
                     "Людей за добу: +" + num(village.manpowerDaily()), resourceLine(village.id()), "Клік - ресурси й скрині села"), village.level() >= 5);
@@ -183,7 +183,7 @@ final class TownPages {
         menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
         if (!Villages.isVillage(a)) return;
         List<String> info = Villages.describe(a);
-        menu.put(4, Menus.icon("map", Items.HAY_BLOCK, info.get(0), info.subList(1, info.size()).toArray(String[]::new)), null);
+        menu.put(4, Menus.settlementIcon("village", info.get(0), info.subList(1, info.size()).toArray(String[]::new)), null);
         ua.empirecraft.registry.core.VillageEconomy.State state = EmpireRegistry.ledger().village(a.id);
         int slot = 18;
         for (var entry : Villages.config().resources.entrySet()) {

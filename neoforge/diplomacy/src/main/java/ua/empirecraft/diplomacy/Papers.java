@@ -168,6 +168,10 @@ public final class Papers {
         if (!speaksFor(nation.get().id(), player.getUUID()))
             return say(player, "§cДоговори складають лише глава держави " + nation.get().name() + " та її радники.");
         if (!hasSignature(player.getUUID())) return say(player, "§cСпершу створіть свій підпис: /t menu → «Підпис».");
+        // No diplomacy table, no treaty papers. A country at war still gets one: peace needs no table.
+        UUID own = nation.get().id();
+        String locked = Treaties.locked(own);
+        if (locked != null && Treaties.all().stream().noneMatch(other -> Treaties.atWar(own, other.id()))) return say(player, "§c" + locked);
         long now = System.currentTimeMillis();
         data.docs.values().removeIf(d -> d.sigA == null && now - d.created > DRAFT_LIFE);
         long drafts = data.docs.values().stream().filter(d -> nation.get().id().equals(d.a) && d.sigA == null).count();

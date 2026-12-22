@@ -42,7 +42,7 @@ import ua.empirecraft.registry.core.Rules;
 final class Menus {
     enum Page {
         HOME("Реєстр будівель"), SETTLEMENT("Анкета 1: поселення"), BUILDING("Анкета 2: будівля"),
-        PICK_PARENT("Кому підпорядковане"), PICK_SETTLEMENT("Оберіть поселення"), PICK_BUILDING("Оберіть будівлю"),
+        PICK_TYPE("Тип поселення"), PICK_PARENT("Кому підпорядковане"), PICK_SETTLEMENT("Оберіть поселення"), PICK_BUILDING("Оберіть будівлю"),
         MINE("Мої заявки"), ADMIN("Панель адміністратора"), VIEW("Заявка"),
         TOWN("Держава"), STATE("Налаштування держави"), CULTURE("Культура"), RELIGION("Віра"), GOVERNMENT("Тип правління"),
         RECRUITS("Рекрути"), VILLAGES("Села й рівні"), VILLAGE("Село: ресурси й скрині");
@@ -76,8 +76,12 @@ final class Menus {
         final String token = UUID.randomUUID().toString();
         long expires = System.nanoTime() + TimeUnit.MINUTES.toNanos(10), nextClick;
         Page page = Page.HOME;
+        /** Which form the pick pages belong to: SETTLEMENT or BUILDING. */
+        Page form = Page.SETTLEMENT;
         final Draft settlementDraft = new Draft(), buildingDraft = new Draft();
         int offset, view;
+        /** Buildings of a city are too many for one page: the chosen group, or empty for the list of groups. */
+        String group = "";
         Page back = Page.MINE;
         Application.Status filter = Application.Status.NEW;
         boolean all;
@@ -90,12 +94,12 @@ final class Menus {
         }
 
         Draft draft() {
-            return page == Page.BUILDING || page == Page.PICK_SETTLEMENT || page == Page.PICK_BUILDING ? buildingDraft : settlementDraft;
+            return form == Page.BUILDING ? buildingDraft : settlementDraft;
         }
     }
 
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();
-    private static final int PAGE = 45;
+    private static final int PAGE = 45, ONE_PAGE = 24;
 
     private Menus() {}
 
@@ -227,6 +231,7 @@ final class Menus {
             case HOME -> home(player, session, menu);
             case SETTLEMENT -> settlementForm(player, session, menu);
             case BUILDING -> buildingForm(player, session, menu);
+            case PICK_TYPE -> pickType(player, session, menu);
             case PICK_PARENT -> pickParent(player, session, menu);
             case PICK_SETTLEMENT -> pickSettlement(player, session, menu);
             case PICK_BUILDING -> pickBuilding(player, session, menu);
@@ -270,6 +275,7 @@ final class Menus {
     }
 
     private static void settlementForm(ServerPlayer player, Session session, RegistryMenu menu) {
+        session.form = Page.SETTLEMENT;
         Draft draft = session.settlementDraft;
         Rules.Who who = EmpireRegistry.who(player);
         boolean bandit = EmpireRegistry.rules().bandit(who.countryName());
@@ -301,6 +307,7 @@ final class Menus {
     }
 
     private static void buildingForm(ServerPlayer player, Session session, RegistryMenu menu) {
+        session.form = Page.BUILDING;
         Draft draft = session.buildingDraft;
         Rules.Who who = EmpireRegistry.who(player);
         boolean bandit = EmpireRegistry.rules().bandit(who.countryName());
@@ -328,9 +335,10 @@ final class Menus {
         List<String> lore = new ArrayList<>();
         if (building == null) lore.add("Натисніть, щоб обрати зі списку.");
         else lore.addAll(buildingLore(building, settlement));
-        menu.put(25, icon(building == null ? "help" : null, building == null ? Items.OAK_SIGN : item(building.icon()),
-                "Будівля: " + (building == null ? "не вибрано" : building.name()), lore.toArray(String[]::new)), () -> {
+        menu.put(25, icon(building == null ? "help" : "building/" + building.id(), building == null ? Items.OAK_SIGN : item(building.icon()),
+                building == null ? "Будівля: не вибрано" : building.name(), lore.toArray(String[]::new)), () -> {
             session.offset = 0;
+            session.group = "";
             show(player, session, Page.PICK_BUILDING);
         });
         positionButtons(player, session, menu, draft, Page.BUILDING);
@@ -338,19 +346,32 @@ final class Menus {
         menu.put(45, icon("back", Items.ARROW, "Назад", "До попереднього меню"), () -> show(player, session, Page.HOME));
     }
 
+    /** One «Тип» button: it opens the list of types. */
     private static void typeButtons(ServerPlayer player, Session session, RegistryMenu menu, Draft draft, List<Catalog.SettlementType> types) {
-        int slot = 19;
-        for (Catalog.SettlementType type : types) {
-            if (slot > 22) break;
+        Catalog.SettlementType type = EmpireRegistry.catalog().settlements.get(draft.settlementType);
+        List<String> lore = new ArrayList<>(type == null ? List.of() : wrap("Вимоги: " + type.requirements()));
+        if (type != null && !type.once().empty()) lore.add("Дає: " + type.once().describe(""));
+        lore.add("Натисніть, щоб обрати інший тип.");
+        menu.put(20, settlementIcon(draft.settlementType, "Тип: " + (type == null ? "не вибрано" : type.name()), lore.toArray(String[]::new)),
+                () -> show(player, session, Page.PICK_TYPE));
+    }
+
+    private static void pickType(ServerPlayer player, Session session, RegistryMenu menu) {
+        Draft draft = session.draft();
+        boolean bandit = EmpireRegistry.rules().bandit(EmpireRegistry.who(player).countryName());
+        int slot = 18;
+        for (Catalog.SettlementType type : EmpireRegistry.catalog().settlementTypes(bandit)) {
+            if (slot > 26) break;
             boolean chosen = type.id().equals(draft.settlementType);
             List<String> lore = new ArrayList<>(wrap("Вимоги: " + type.requirements()));
             if (!type.once().empty()) lore.add("Дає: " + type.once().describe(""));
             lore.add(chosen ? "✔ Обрано" : "Натисніть, щоб обрати");
-            menu.put(slot++, glint(icon(null, item(type.icon()), "Тип: " + type.name(), lore.toArray(String[]::new)), chosen), () -> {
+            menu.put(slot++, glint(settlementIcon(type.id(), type.name(), lore.toArray(String[]::new)), chosen), () -> {
                 draft.settlementType = type.id();
-                show(player, session, session.page);
+                show(player, session, session.form);
             });
         }
+        menu.put(45, icon("back", Items.ARROW, "Назад", "До анкети"), () -> show(player, session, session.form));
     }
 
     private static void positionButtons(ServerPlayer player, Session session, RegistryMenu menu, Draft draft, Page back) {
@@ -418,7 +439,7 @@ final class Menus {
         Rules.Who who = EmpireRegistry.who(player);
         List<Application> options = type == null || who.country() == null ? List.of()
                 : EmpireRegistry.ledger().settlements(who.country()).stream().filter(a -> type.parents().contains(a.settlementType)).toList();
-        list(player, session, menu, options, a -> icon(null, item(typeIcon(a.settlementType)), typeName(a.settlementType) + " «" + a.name + "»",
+        list(player, session, menu, options, a -> settlementIcon(a.settlementType, typeName(a.settlementType) + " «" + a.name + "»",
                 "Координати: " + a.coords(), "Натисніть, щоб обрати"), a -> {
             draft.parent = a.id;
             show(player, session, Page.SETTLEMENT);
@@ -430,7 +451,7 @@ final class Menus {
         Draft draft = session.buildingDraft;
         Rules.Who who = EmpireRegistry.who(player);
         List<Application> options = who.country() == null ? List.of() : EmpireRegistry.ledger().settlements(who.country(), draft.settlementType);
-        list(player, session, menu, options, a -> icon(null, item(typeIcon(a.settlementType)), a.name,
+        list(player, session, menu, options, a -> settlementIcon(a.settlementType, a.name,
                 "Координати: " + a.coords(), "Будівель прийнято: " + EmpireRegistry.ledger().buildings(a.id).size(), "Натисніть, щоб обрати"), a -> {
             draft.settlement = a.id;
             show(player, session, Page.BUILDING);
@@ -441,12 +462,43 @@ final class Menus {
     private static void pickBuilding(ServerPlayer player, Session session, RegistryMenu menu) {
         Draft draft = session.buildingDraft;
         Application settlement = draft.settlement == 0 ? null : EmpireRegistry.ledger().get(draft.settlement);
-        List<Catalog.BuildingType> options = EmpireRegistry.catalog().buildingsFor(draft.settlementType);
-        list(player, session, menu, options, b -> icon(null, item(b.icon()), b.name(), buildingLore(b, settlement).toArray(String[]::new)), b -> {
+        List<Catalog.BuildingType> all = EmpireRegistry.catalog().buildingsFor(draft.settlementType);
+        List<String> groups = all.stream().map(Catalog.BuildingType::group).distinct().toList();
+        if (all.size() > ONE_PAGE && groups.size() > 1 && session.group.isEmpty()) {
+            // A city has thirty buildings: first the group, then its buildings as wide buttons with names.
+            int slot = 18;
+            for (String group : groups) {
+                if (slot > 44) break;
+                List<Catalog.BuildingType> of = all.stream().filter(b -> b.group().equals(group)).toList();
+                List<String> names = wrap(String.join(", ", of.stream().map(Catalog.BuildingType::name).toList()));
+                menu.put(slot++, buildingIcon(of.get(0), groupName(group), names), () -> {
+                    session.group = group;
+                    session.offset = 0;
+                    show(player, session, Page.PICK_BUILDING);
+                });
+            }
+            menu.put(45, icon("back", Items.ARROW, "Назад", "До анкети"), () -> show(player, session, Page.BUILDING));
+            return;
+        }
+        List<Catalog.BuildingType> options = session.group.isEmpty() ? all : all.stream().filter(b -> b.group().equals(session.group)).toList();
+        list(player, session, menu, options, b -> buildingIcon(b, b.name(), buildingLore(b, settlement)), b -> {
             draft.buildingType = b.id();
+            session.group = "";
             show(player, session, Page.BUILDING);
         }, "Перелік будівель для цього типу поселення ще не затверджено (config/empirecraft-registry-catalog.json).");
-        menu.put(45, icon("back", Items.ARROW, "Назад", "До анкети"), () -> show(player, session, Page.BUILDING));
+        boolean grouped = !session.group.isEmpty();
+        menu.put(45, icon("back", Items.ARROW, "Назад", grouped ? "До груп будівель" : "До анкети"), () -> {
+            session.group = "";
+            session.offset = 0;
+            show(player, session, grouped ? Page.PICK_BUILDING : Page.BUILDING);
+        });
+    }
+
+    /** "Управління (один раз)" → "Управління"; the button shows a short name. */
+    private static String groupName(String group) {
+        if (group.startsWith("Можна будувати")) return "Житло й майстерні";
+        int bracket = group.indexOf(" (");
+        return bracket > 0 ? group.substring(0, bracket) : group;
     }
 
     private static void mine(ServerPlayer player, Session session, RegistryMenu menu) {
@@ -622,7 +674,8 @@ final class Menus {
         for (String w : a.warnings) lore.addAll(wrap("⚠ " + w));
         lore.add("Історія:");
         for (Application.Event e : a.history) lore.addAll(wrap(" " + EmpireRegistry.time(e.at) + " " + e.who + ": " + e.what));
-        return icon("treaty", Items.WRITABLE_BOOK, "Заявка #" + a.id + " · " + EmpireRegistry.title(a), lore.toArray(String[]::new));
+        String art = a.kind == Application.Kind.BUILDING ? "building/" + a.buildingType : "settlement/" + a.settlementType;
+        return icon(art, Items.WRITABLE_BOOK, "Заявка #" + a.id + " · " + EmpireRegistry.title(a), lore.toArray(String[]::new));
     }
 
     static List<String> buildingLore(Catalog.BuildingType b, Application settlement) {
@@ -681,7 +734,8 @@ final class Menus {
     static ItemStack icon(String art, Item fallback, String name, String... lore) {
         Item item = fallback;
         if (art != null) {
-            Item drawn = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("empirecraft_menu_art", art));
+            ResourceLocation key = ResourceLocation.tryBuild("empirecraft_menu_art", art); // null for an odd id from the owner's catalog
+            Item drawn = key == null ? Items.AIR : BuiltInRegistries.ITEM.get(key);
             if (drawn != Items.AIR) item = drawn;
         }
         ItemStack stack = new ItemStack(item);
@@ -693,6 +747,15 @@ final class Menus {
         }
         stack.set(DataComponents.HIDE_ADDITIONAL_TOOLTIP, net.minecraft.util.Unit.INSTANCE);
         return stack;
+    }
+
+    /** A building's emblem, or its catalog item without the art mod (or for the owner's own buildings). */
+    static ItemStack buildingIcon(Catalog.BuildingType b, String name, List<String> lore) {
+        return icon("building/" + b.id(), item(b.icon()), name, lore.toArray(String[]::new));
+    }
+
+    static ItemStack settlementIcon(String type, String name, String... lore) {
+        return icon("settlement/" + type, item(typeIcon(type)), name, lore);
     }
 
     static ItemStack glint(ItemStack stack, boolean on) {

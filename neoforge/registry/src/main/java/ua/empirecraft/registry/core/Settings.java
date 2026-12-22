@@ -47,6 +47,9 @@ public final class Settings {
     /** Settlement type → building that must be accepted there before any other building (city: town hall). */
     public java.util.Map<String, String> firstBuilding = new java.util.LinkedHashMap<>(java.util.Map.of("city", "town_hall"));
 
+    /** Buildings of villages and fortresses need a town hall in the city they belong to (Settings.firstBuilding has the same for the city itself). */
+    public boolean countrysideNeedsTownHall = true;
+
     // ---- Growth of countries (stage 3): what accepted buildings give to the town stats ----
     /** Village development needed for levels 2, 3, 4, 5. */
     public double[] villageLevels = {3, 6, 9, 12};

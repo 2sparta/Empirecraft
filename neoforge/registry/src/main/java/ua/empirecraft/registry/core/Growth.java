@@ -70,6 +70,7 @@ public final class Growth {
                 manpowerDaily += b.daily().manpower();
                 developmentDaily += b.daily().development();
                 if (!b.unlocks().isBlank()) unlocks.add(b.unlocks());
+                unlocks.add("building:" + b.id()); // other mods ask what a country has built: Stats.unlocked(id, "building:town_hall")
                 grant(grants, building, b.once(), b.name() + " у «" + settlement.name + "»");
             }
             if ("village".equals(settlement.settlementType)) {

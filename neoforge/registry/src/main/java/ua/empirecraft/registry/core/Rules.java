@@ -184,6 +184,15 @@ public final class Rules {
                 && ledger.find(a -> a.kind == Application.Kind.BUILDING && a.settlement == settlement.id
                 && first.equals(a.buildingType) && a.status == Application.Status.ACCEPTED).isEmpty())
             errors.add("Спершу має бути прийнята «" + catalogName(first) + "» у «" + settlement.name + "»: вона відкриває інші будівлі.");
+        if (settings.countrysideNeedsTownHall && (settlement.settlementType.equals("village") || settlement.settlementType.equals("fortress"))) {
+            Application city = cityOf(ledger, settlement);
+            // A captured or cut-off place hangs on no city of this country: any town hall of the country will do.
+            boolean open = city != null ? hasTownHall(ledger, city)
+                    : ledger.settlements(settlement.holder(), "city").stream().anyMatch(c -> hasTownHall(ledger, c));
+            if (!open) errors.add(city != null
+                    ? "Спершу має бути прийнята «" + catalogName(TOWN_HALL) + "» у місті «" + city.name + "», якому підпорядковане «" + settlement.name + "»."
+                    : "Спершу має бути прийнята «" + catalogName(TOWN_HALL) + "» в одному з міст вашої країни.");
+        }
         long built = ledger.find(a -> a.id != self && a.kind == Application.Kind.BUILDING && a.settlement == settlement.id
                 && a.buildingType.equals(building.id()) && counts(a, accepting)).size();
         if (building.limit() > 0 && built >= building.limit())
@@ -203,6 +212,23 @@ public final class Rules {
         double fromCentre = settlement.distanceTo(at(form));
         if (fromCentre > 400)
             warnings.add("Будівля за " + (int) fromCentre + " блоків від центру «" + settlement.name + "».");
+    }
+
+    public static final String TOWN_HALL = "town_hall";
+
+    public static boolean hasTownHall(Ledger ledger, Application city) {
+        return ledger.buildings(city.id).stream().anyMatch(b -> TOWN_HALL.equals(b.buildingType));
+    }
+
+    /** The city above this settlement in the same country (a village → its fortress → the city), or null. A city is its own. */
+    public static Application cityOf(Ledger ledger, Application settlement) {
+        Application at = settlement;
+        for (int i = 0; at != null && i < 4; i++) {
+            if (at.status != Application.Status.ACCEPTED || !Objects.equals(at.holder(), settlement.holder())) return null;
+            if ("city".equals(at.settlementType)) return at;
+            at = at.parent == 0 ? null : ledger.get(at.parent);
+        }
+        return null;
     }
 
     /** At submission waiting applications count against limits too; at acceptance only accepted ones. */

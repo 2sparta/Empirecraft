@@ -330,14 +330,17 @@ public final class InGameTest {
             runConsole(console, "emc buildings admin accept " + ids[5]);
             clearCooldown();
             run(mayor, "emc buildings building " + ids[5] + " hut at 1210 70 1060");
-            ids[6] = idFrom(mayor.last());
-            clearCooldown();
+            check(idFrom(mayor.last()) == 0 && mayor.heardText("у місті «Київ»"), "a village building waits for the city's town hall: " + mayor.last());
             run(mayor, "emc buildings building " + ids[0] + " shieldmen_school at 1000 70 1060");
             check(idFrom(mayor.last()) == 0 && mayor.heardText("Спершу має бути прийнята «Ратуша»"), "a city building needs the town hall first: " + mayor.last());
             clearCooldown();
             run(mayor, "emc buildings building " + ids[0] + " town_hall at 1000 70 1030");
             ids[8] = idFrom(mayor.last());
             runConsole(console, "emc buildings admin accept " + ids[8]);
+            pickers(mayor);
+            clearCooldown();
+            run(mayor, "emc buildings building " + ids[5] + " hut at 1210 70 1060");
+            ids[6] = idFrom(mayor.last());
             clearCooldown();
             run(mayor, "emc buildings building " + ids[0] + " shieldmen_school at 1000 70 1060");
             ids[7] = idFrom(mayor.last());
@@ -1095,6 +1098,28 @@ public final class InGameTest {
         mayor.closeContainer();
     }
 
+    /** The «Тип» button opens a list, a city's buildings come in groups, and emblems replace the vanilla items. */
+    private static void pickers(Probe mayor) {
+        call("ua.empirecraft.registry.Menus", "openHome", mayor);
+        press(mayor, "Анкета 2");
+        press(mayor, "Тип: ");
+        check("EmpireCraft · Тип поселення".equals(mayor.menuTitle) && buttons(mayor).stream().filter(s -> s < 45).count() == 3, "three types to choose: " + buttons(mayor));
+        press(mayor, "Місто");
+        check("EmpireCraft · Анкета 2: будівля".equals(mayor.menuTitle) && name(mayor, 20).equals("Тип: Місто"), "back on the form: " + name(mayor, 20));
+        check(art(mayor, 20).equals("empirecraft_menu_art:settlement/city"), "the city's emblem: " + art(mayor, 20));
+        press(mayor, "Будівля");
+        check(buttons(mayor).stream().filter(s -> s < 45).count() == 5, "thirty city buildings in five groups: " + buttons(mayor));
+        press(mayor, "Управління");
+        check(art(mayor, 0).equals("empirecraft_menu_art:building/town_hall"), "the town hall's emblem: " + art(mayor, 0));
+        press(mayor, "Архів");
+        check("EmpireCraft · Анкета 2: будівля".equals(mayor.menuTitle) && name(mayor, 25).equals("Архів"), "picked from the group: " + name(mayor, 25));
+        mayor.closeContainer();
+    }
+
+    private static String art(Probe player, int slot) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(player.containerMenu.getSlot(slot).getItem().getItem()).toString();
+    }
+
     private static List<Integer> buttons(Probe player) {
         List<Integer> out = new ArrayList<>();
         for (int slot = 0; slot < 54; slot++) if (!player.containerMenu.getSlot(slot).getItem().isEmpty()) out.add(slot);
@@ -1279,6 +1304,9 @@ public final class InGameTest {
             check(founder.heardText("засновано") && store.alliance(store.townOf(founder.getUUID())) == null,
                     "a fresh country is in no alliance: " + founder.last());
             Papers.saveSignature(founder, scribble());
+            Papers.giveBlank(founder);
+            check(founder.heardText("Стіл дипломатії") && paperIn(founder) == null, "no diplomacy table, no treaty paper: " + founder.last());
+            unlockDiplomacy(store.townOf(founder.getUUID()).id);
             Papers.giveBlank(founder);
             var nation = Treaties.of(founder.getUUID());
             check(paperIn(founder) != null && nation.isPresent() && "Нова_Земля".equals(nation.get().name())
