@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Draws the recruit skins of each culture: 40 per culture from number 256 (see Appearance.CULTURES).
+"""Draws recruit skins 456..815: 40 per culture (see Appearance.CULTURES).
 
 Run from anywhere: python3 neoforge/towny-recruits/tools/culture_skins.py [preview.png].
 The same numbers give the same pictures. In every set the last four are of another skin tone (drawn rarely).
 Earthy dyes only: these are people of the 9th-15th centuries.
 """
-import sys
-from skins import OUT, Skin, shade
-from PIL import Image
+import argparse
+from pathlib import Path
 
-FIRST, PER = 256, 40
-CULTURES = ["rus", "western", "northern", "steppe", "eastern"]
+from PIL import Image, ImageDraw, ImageFont
+from skins import OUT, Skin, faces, shade
+
+FIRST, PER = 456, 40
+EXTENSION = ("african", "chinese", "japanese", "byzantine", "rus", "western", "northern", "steppe", "eastern")
 
 FAIR, PALE, WARM, TAN, OLIVE, BROWN, DARK = ((232, 190, 154), (241, 206, 174), (216, 168, 130), (196, 146, 106),
                                              (180, 132, 92), (146, 98, 66), (104, 70, 50))
@@ -547,15 +549,319 @@ def eastern(s, r, c):
 DRAW = {"rus": rus, "western": western, "northern": northern, "steppe": steppe, "eastern": eastern}
 
 
-def draw(culture, index):
+# Clothes are drawn over the same wide-arm UV mesh as the first five cultures.
+SAVANNA_TONES = [(91, 55, 40), (107, 66, 47), (123, 77, 55), (139, 90, 62), (150, 100, 70)]
+EAST_ASIA_HAIR = [(25, 23, 25), (38, 29, 27), (51, 38, 30), (75, 66, 61), (124, 112, 103)]
+STYLE.update({
+    "african": dict(tones=SAVANNA_TONES, other=[(162, 112, 80), (79, 47, 36)],
+                    hair=[(28, 23, 22), (39, 28, 23), (54, 39, 31), (91, 83, 73)],
+                    cloth=[(139, 72, 44), (60, 78, 103), (117, 71, 48), (158, 119, 62), (83, 92, 67), (177, 153, 112)]),
+    "chinese": dict(tones=[FAIR, WARM, TAN, (207, 157, 117)], other=[PALE, BROWN], hair=EAST_ASIA_HAIR,
+                    cloth=[(110, 48, 40), (68, 85, 71), (58, 72, 91), (155, 126, 79), (123, 87, 57), (94, 63, 71)]),
+    "japanese": dict(tones=[PALE, FAIR, WARM, (203, 154, 119)], other=[OLIVE, (249, 218, 191)], hair=EAST_ASIA_HAIR,
+                    cloth=[(65, 76, 100), (118, 58, 47), (115, 88, 59), (77, 91, 71), (144, 122, 76), (87, 64, 73)]),
+    "byzantine": dict(tones=[FAIR, WARM, TAN, OLIVE], other=[PALE, BROWN],
+                      hair=[(34, 27, 28), (75, 48, 31), (101, 66, 43), (129, 85, 50), (145, 133, 117)],
+                      cloth=[(107, 52, 69), (70, 86, 117), (133, 57, 45), (67, 91, 76), (159, 128, 72), (154, 134, 99)]),
+})
+EYES.update({culture: [(44, 32, 25), (65, 45, 32), (82, 60, 43)] for culture in EXTENSION[:4]})
+
+
+def trim_rows(s, part, row, color, contrast):
+    for face in ("front", "right", "back", "left"):
+        cross_stitch(s, face, row, contrast, color, part)
+
+
+def wrap_front(s, cloth, trim, low, to_right):
+    """Overlapping lapels, a diagonal join and the shadow underneath it."""
+    for y in range(low):
+        seam = min(6, 2 + y // 2) if to_right else max(1, 5 - y // 2)
+        s.pixel("body", "front", seam, y, trim)
+        s.pixel("body", "front", seam + (1 if to_right else -1), y, shade(cloth, .73))
+    for x, dx in ((5, 1), (2, -1)):
+        s.pixel("body", "front", x, 1, trim)
+        s.pixel("body", "front", x + dx, 0, trim)
+
+
+def quilt(s, part, top, bottom, cotton, stitches):
+    for face in ("front", "right", "back", "left"):
+        width = faces(part)[face][2]
+        for y in range(top, bottom):
+            for x in range(width):
+                color = stitches if (x + (y // 4) % 2) % 3 == 0 or y % 4 == 3 else cotton
+                s.pixel(part, face, x, y, color)
+
+
+def lames(s, part, start, end, metal, lace, scales=False):
+    for face in ("front", "right", "back", "left"):
+        width = faces(part)[face][2]
+        for y in range(start, end):
+            for x in range(width):
+                offset = (y // 2) % 2 if scales else 0
+                color = shade(metal, .70 if (x + offset) % 3 == 0 else 1.12)
+                if y % 2 == 0:
+                    color = lace if (x + offset) % 2 else shade(metal, .64)
+                s.pixel(part, face, x, y, color)
+
+
+def cape(s, cloth, thread, clasp):
+    for y in range(12):
+        for x in range(8):
+            color = thread if y == 11 or x in (0, 7) else shade(cloth, .77 if x in (2, 5) else 1)
+            jacket(s, "back", x, y, color)
+    for face in ("left", "right"):
+        for y in range(3):
+            for x in range(4):
+                jacket(s, face, x, y, cloth)
+    for x in (0, 1, 6, 7):
+        for y in (0, 1):
+            jacket(s, "front", x, y, cloth)
+    jacket(s, "front", 6, 1, clasp)
+
+
+def wrapped_hat(s, fabric, shade_color, loose):
+    hatcap(s, fabric, 3)
+    for face in ("front", "right", "back", "left"):
+        for x in range(8):
+            y = (x + (1 if face in ("front", "right") else 3)) // 3
+            s.pixel("hat", face, x, y, shade_color)
+    s.rows("hat", 1, 2, shade(fabric, 1.12), ("back",))
+    if loose:
+        for y in range(3, 8):
+            for x in (2, 3):
+                s.pixel("hat", "back", x, y, fabric)
+
+
+def hair_knot(s, hair, tie, tails=0):
+    for face in ("top", "back"):
+        for y in range(0, 3 + (tails if face == "back" else 0)):
+            for x in (3, 4):
+                s.pixel("hat", face, x, y, tie if y == 2 else hair)
+
+
+def african(s, r, c):
+    kind = s.variant % 8
+    cloth, trim = r.sample(c["cloth"], 2)
+    cotton = r.choice([LINEN, (200, 177, 133), (167, 143, 104), (143, 105, 71)])
+    leather = r.choice(LEATHER)
+    body = cotton if kind in (0, 3, 5) else cloth
+    base(s, body, body, shade(trim, .85), s.tone, r.choice([LINEN, leather, WOOL]), leather, 2 + kind % 3)
+    skirt(s, body, 3 + kind % 4, trim)
+    s.rows("body", 0, 1, trim)
+    for y in range(1, 6):
+        s.pixel("body", "front", 3, y, shade(body, .72))
+        s.pixel("body", "front", 4, y, trim)
+    trim_rows(s, "body", 10, trim, shade(cotton, .83))
+    if kind in (1, 4):
+        quilt(s, "body", 0, 9, body, shade(body, .68))
+        for arm in ("larm", "rarm"):
+            quilt(s, arm, 0, 7, body, shade(body, .72))
+            outer_arm(s, arm, 6, leather)
+    if kind == 6:
+        mail_shirt(s, r.choice([IRON, DARKIRON]), 7, 4)
+        cape(s, cloth, trim, BRASS)
+    if kind in (2, 5, 7):
+        # Modest leather amulet bag on a cord above the sash.
+        for x, y in ((2, 1), (5, 1), (2, 2), (5, 2), (3, 3), (4, 3)):
+            jacket(s, "front", x, y, shade(leather, .77))
+        for x in (3, 4):
+            for y in (4, 5):
+                jacket(s, "front", x, y, shade(leather, 1.2))
+        jacket(s, "front", 4, 4, BRASS)
+    belt(s, leather if kind % 2 else trim, BRASS, 8)
+    hairdo(s, r, s.hair, r.choice(["shaved", "short", "bald", "braid"]))
+    beard(s, r, s.tone, s.hair, r.choice(["none", "stubble", "trim", "full", "goatee"]))
+    if kind in (1, 5, 6):
+        turban = r.choice([cotton, LINEN, cloth, (79, 89, 113)])
+        wrapped_hat(s, turban, shade(turban, .70), kind != 1)
+    elif kind in (0, 3, 7):
+        hatcap(s, cloth, 2)
+        trim_rows(s, "hat", 1, trim, cotton)
+        s.rows("hat", 2, 3, shade(cloth, .75))
+    else:
+        for x in range(1, 7):
+            for y in range(1, 7):
+                if (x + y) % 3:
+                    s.pixel("head", "top", x, y, shade(s.hair, .82 if x % 2 else 1.16))
+        hair_knot(s, s.hair, trim)
+
+
+def chinese(s, r, c):
+    kind = s.variant % 8
+    cloth, trim = r.sample(c["cloth"], 2)
+    silk = r.choice([LINEN, WOOL, trim, (171, 144, 96)])
+    leather = r.choice(LEATHER)
+    base(s, cloth, cloth, silk, s.tone, r.choice([WOOL, trim, (49, 50, 52)]), leather, 3 + kind % 3)
+    skirt(s, cloth, 7 + kind % 2, silk)
+    wrap_front(s, cloth, silk, 9, to_right=True)
+    belt(s, shade(leather, .76), BRASS, 8)
+    if kind in (2, 4, 7):
+        plate = r.choice([DARKIRON, (95, 52, 40), (107, 99, 77)])
+        lames(s, "body", 2, 8, plate, shade(trim, 1.05))
+        for arm in ("rarm", "larm"):
+            for y in range(4):
+                outer_arm(s, arm, y + 1, shade(plate, 1.12 if y % 2 else .78))
+        for leg in ("rleg", "lleg"):
+            lames(s, leg, 0, 4, plate, trim)
+    elif kind in (0, 5):
+        trim_rows(s, "body", 10, silk, trim)
+        for arm in ("rarm", "larm"):
+            outer_arm(s, arm, 8, silk)
+    hairdo(s, r, s.hair, r.choice(["short", "braid", "bowl"]))
+    beard(s, r, s.tone, s.hair, r.choice(["none", "trim", "goatee", "moustache", "droop"]))
+    if kind in (0, 3, 5):
+        futou = r.choice([(34, 31, 34), (46, 40, 43), (53, 45, 41)])
+        hatcap(s, futou, 2)
+        s.rows("hat", 2, 3, shade(futou, 1.38), ("left", "back", "right"))
+        for x in (0, 1, 6, 7):
+            s.pixel("hat", "front", x, 2, futou)
+            s.pixel("hat", "back", x, 3, shade(futou, 1.15))
+    elif kind in (2, 4, 7):
+        helmet(s, DARKIRON, BRASS, False)
+        for y in range(5):
+            s.pixel("hat", "top", 3, y, trim)
+            s.pixel("hat", "top", 4, y, shade(trim, 1.22))
+        s.rows("hat", 3, 6, shade(DARKIRON, .75), ("back", "left", "right"))
+        s.pixel("hat", "front", 4, 0, shade(trim, 1.25))
+    else:
+        hair_knot(s, s.hair, silk, kind % 3)
+        if kind == 1:
+            s.rows("hat", 2, 3, trim)
+
+
+def japanese(s, r, c):
+    kind = s.variant % 8
+    cloth, trim = r.sample(c["cloth"], 2)
+    hakama = shade(r.choice(c["cloth"] + [WOOL]), .77)
+    leather = r.choice(LEATHER)
+    base(s, cloth, cloth, LINEN, s.tone, hakama, leather, 3)
+    wrap_front(s, cloth, r.choice([LINEN, trim, CREAM]), 7, to_right=True)
+    for leg in ("rleg", "lleg"):
+        for y in range(9):
+            s.pixel(leg, "front", 1, y, shade(hakama, 1.20))
+            s.pixel(leg, "front", 2, y, shade(hakama, .73))
+        s.rows(leg, 9, 10, LINEN)
+    s.rows("body", 8, 10, trim)
+    s.pixel("body", "front", 5, 9, shade(trim, 1.3))
+    armored = kind in (1, 3, 6)
+    if armored:
+        plate = r.choice([(84, 58, 49), (77, 68, 65), DARKIRON, (122, 65, 48)])
+        lames(s, "body", 1, 9, plate, shade(trim, 1.22), scales=kind == 3)
+        for leg in ("rleg", "lleg"):
+            lames(s, leg, 0, 5, plate, trim)
+        for arm in ("rarm", "larm"):
+            width = 5 if kind == 3 else 3
+            for y in range(width):
+                outer_arm(s, arm, y, shade(plate, .8) if y % 2 == 0 else trim)
+            outer_arm(s, arm, 8, shade(plate, .92))
+    hairdo(s, r, s.hair, r.choice(["braid", "short", "shaved", "long"]))
+    beard(s, r, s.tone, s.hair, r.choice(["none", "none", "goatee", "moustache", "stubble"]))
+    if armored:
+        helmet(s, shade(DARKIRON, .77), BRASS, False)
+        for y in range(3, 7):
+            s.rows("hat", y, y + 1, trim if y % 2 else DARKIRON, ("left", "back", "right"))
+        for x, y in ((1, 1), (2, 2), (3, 2), (4, 2), (5, 2), (6, 1)):
+            s.pixel("hat", "front", x, y, BRASS)
+    elif kind in (0, 5):
+        straw = r.choice([(164, 129, 78), (181, 152, 97), (200, 168, 106)])
+        hatcap(s, straw, 2)
+        s.rows("hat", 2, 3, shade(straw, 1.13))
+        for y in range(8):
+            for x in range(8):
+                s.pixel("hat", "top", x, y, shade(straw, .85 if (x + y) % 3 == 0 else 1.08))
+    else:
+        hair_knot(s, s.hair, trim, 3)
+        if kind in (2, 7):
+            s.rows("hat", 2, 3, r.choice([LINEN, trim]))
+            for y in range(3, 7):
+                s.pixel("hat", "back", 6, y, trim)
+
+
+def byzantine(s, r, c):
+    kind = s.variant % 8
+    cloth, cloak = r.sample(c["cloth"], 2)
+    trim = r.choice([BRASS, (187, 150, 88), (201, 182, 125), (158, 113, 72)])
+    leather = r.choice(LEATHER)
+    base(s, cloth, cloth, trim, s.tone, r.choice([WOOL, LEATHER[0], cloak]), leather, 4 + kind % 2)
+    skirt(s, cloth, 5 + kind % 3, trim)
+    trim_rows(s, "body", 10, trim, shade(cloth, .82))
+    for y in range(6):
+        s.pixel("body", "front", 3, y, trim if y % 2 else shade(cloth, .71))
+        s.pixel("body", "front", 4, y, trim if y % 2 == 0 else shade(cloth, .71))
+    if kind in (2, 4, 6, 7):
+        metal = r.choice([IRON, DARKIRON, (135, 106, 67)])
+        lames(s, "body", 1, 8, metal, shade(cloak, .75), scales=kind in (2, 7))
+        for leg in ("rleg", "lleg"):
+            lames(s, leg, 0, 3, metal, trim, scales=kind == 2)
+        for arm in ("rarm", "larm"):
+            for y in range(3):
+                outer_arm(s, arm, y, shade(metal, .84 if y % 2 else 1.05))
+    if kind in (1, 3, 6, 7):
+        cape(s, cloak, trim, GOLDEN_CLASP)
+    belt(s, r.choice([cloak, leather]), trim)
+    hairdo(s, r, s.hair, r.choice(["bowl", "short", "shaved", "long"]))
+    beard(s, r, s.tone, s.hair, r.choice(["trim", "trim", "full", "goatee", "stubble"]))
+    if kind in (2, 4, 6, 7):
+        coif(s, shade(DARKIRON, .85))
+        helmet(s, DARKIRON, trim, nasal=kind % 2 == 0)
+    elif kind in (1, 5):
+        hatcap(s, cloak, 2)
+        trim_rows(s, "hat", 2, trim, shade(cloak, .78))
+    else:
+        s.rows("hat", 1, 2, shade(cloth, .68))
+
+
+def cossack(s, r, c):
+    robe, sash = r.sample(c["cloth"], 2)
+    trousers = r.choice([(105, 56, 43), (67, 74, 100), (119, 88, 53)])
+    base(s, robe, robe, LINEN, s.tone, trousers, r.choice(LEATHER), 5)
+    s.rows("body", 0, 1, shade(robe, .67))
+    for y in (2, 4, 6):
+        for x in (2, 3, 4, 5):
+            s.pixel("body", "front", x, y, BRASS if x in (2, 5) else shade(robe, 1.28))
+    skirt(s, robe, 2)
+    s.rows("body", 8, 10, sash)
+    jacket(s, "front", 5, 9, shade(sash, 1.2))
+    jacket(s, "front", 5, 10, shade(sash, .78))
+    hairdo(s, r, s.hair, "lock")
+    for x, y in ((3, 0), (4, 0), (4, 1), (5, 1), (5, 2), (6, 3)):
+        s.pixel("head", "front", x, y, s.hair)
+    beard(s, r, s.tone, s.hair, "droop")
+
+
+def extension_outer_layer(s, r, c):
+    """A small stitched cuff and garment overlap on the second UV layer."""
+    cloth = r.choice(c["cloth"])
+    trim = shade(cloth, 1.22)
+    for arm in ("rarm", "larm"):
+        outer_arm(s, arm, 8, cloth)
+    for x in (0, 1, 6, 7):
+        jacket(s, "back", x, 10, trim)
+    # Bare-headed figures get a small raised lock over the crown.
+    if not s.image.crop((32, 0, 64, 16)).getbbox():
+        for x in (2, 3, 4):
+            s.pixel("hat", "top", x, 3, shade(s.hair, 1.12))
+
+
+GOLDEN_CLASP = (184, 145, 81)
+DRAW.update(african=african, chinese=chinese, japanese=japanese, byzantine=byzantine)
+
+
+def draw(culture, index, *, number=None):
     style = STYLE[culture]
-    s = Skin(f"{culture}:{index}")
+    s = Skin(f"{culture}:{index}" if number is None else f"culture-extension:{number}")
+    s.variant = index
     r = s.rng
     s.tone = r.choice(style["other"] if index >= PER - 4 else style["tones"])
     s.hair = r.choice(style["hair"])
     s.eye = r.choice(EYES[culture])
     head(s, r, s.tone, s.hair, s.eye)
-    DRAW[culture](s, r, style)
+    if number is not None and culture == "rus" and index % 8 in (2, 7):
+        cossack(s, r, style)
+    else:
+        DRAW[culture](s, r, style)
+    if number is not None:
+        extension_outer_layer(s, r, style)
     return s.image
 
 
@@ -568,15 +874,33 @@ def front(image):
     return out
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("preview", type=Path, nargs="?")
+    parser.add_argument("--output", type=Path, default=OUT)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    names = ("Малі й савана", "Китай", "Японія", "Ромеї", "Русь", "Захід", "Північ", "Степ", "Схід")
+    preview = Image.new("RGB", (1096, 230 * len(EXTENSION) + 14), "#daceb7")
+    label = ImageDraw.Draw(preview)
+    root = Path(__file__).resolve().parents[3]
+    title_font = ImageFont.truetype(str(root / "chat-channels/font/DejaVuSans-Bold.ttf"), 16)
+    for block, culture in enumerate(EXTENSION):
+        first = FIRST + block * PER
+        top = block * 230 + 12
+        label.text((12, top), f"{names[block]}  {first}–{first + PER - 1}", font=title_font, fill="#413228")
+        label.line((12, top + 21, 1082, top + 21), fill="#a38b65")
+        for index in range(PER):
+            number = first + index
+            image = draw(culture, index, number=number)
+            image.save(args.output / f"skin_{number}.png", optimize=True)
+            if args.preview:
+                figure = front(image).resize((48, 96), Image.Resampling.NEAREST)
+                preview.paste(figure, (8 + index % 20 * 54, top + 25 + index // 20 * 101), figure)
+    if args.preview:
+        preview.save(args.preview, optimize=True)
+    print(f"wrote {PER * len(EXTENSION)} skins: {FIRST}..{FIRST + PER * len(EXTENSION) - 1}")
+
+
 if __name__ == "__main__":
-    OUT.mkdir(parents=True, exist_ok=True)
-    preview = Image.new("RGB", (20 * 54 + 8, len(CULTURES) * 2 * 104 + 8), (198, 186, 162))
-    for c, culture in enumerate(CULTURES):
-        for i in range(PER):
-            image = draw(culture, i)
-            image.save(OUT / f"skin_{FIRST + c * PER + i}.png", optimize=True)
-            f = front(image).resize((48, 96), 0)
-            preview.paste(f, (8 + (i % 20) * 54, 8 + (c * 2 + i // 20) * 104), f)
-    if len(sys.argv) > 1:
-        preview.save(sys.argv[1])
-    print(f"wrote skin_{FIRST}..skin_{FIRST + PER * len(CULTURES) - 1} to {OUT}")
+    main()
