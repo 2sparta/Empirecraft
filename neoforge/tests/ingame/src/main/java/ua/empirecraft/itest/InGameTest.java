@@ -306,6 +306,7 @@ public final class InGameTest {
         weapons(mayor, chief, console);
         knockout(mayor, chief);
         orders(mayor);
+        shooters(mayor, chief, console);
         papers(mayor, chief, tramp, console);
         mirror(console);
         lands(mayor, chief, console, ids);
@@ -904,6 +905,10 @@ public final class InGameTest {
             // (the owner's "fell" message goes to online players only; fake players are not in the level's list)
             first.invulnerableTime = 0; // the next blow, not the same tick's i-frames
             first.hurt(level.damageSources().generic(), 1000F);
+            check(first.isAlive(), "the next blow of the same fight does not finish it");
+            first.getPersistentData().remove("TRDownedSafe"); // the seconds of grace are over
+            first.invulnerableTime = 0;
+            first.hurt(level.damageSources().generic(), 1000F);
             check(!first.isAlive(), "a downed recruit can be finished off");
             var second = (net.minecraft.world.entity.LivingEntity) r[1];
             second.hurt(level.damageSources().generic(), 1000F);
@@ -938,7 +943,7 @@ public final class InGameTest {
             check(!third.isAlive(), "an unrevived recruit bleeds out: hp=" + third.getHealth() + " tag=" + third.getPersistentData().getInt("TRDowned")
                     + " removed=" + third.getRemovalReason() + " ticks=" + third.tickCount);
             mayor.setShiftKeyDown(false);
-            chance(0.35);
+            chance(0.6);
             ((net.minecraft.world.entity.Entity) r[1]).discard();
             for (int dz = 2; dz <= 6; dz++) mayor.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX(), ground - 1, mayor.getBlockZ() + dz),
                     net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
@@ -1008,6 +1013,128 @@ public final class InGameTest {
             for (Object unit : r) check(!(boolean) invoke(unit, "isAlive") || (int) invoke(unit, "getFollowState") == 1,
                     "the follow order holds: follow=" + invoke(unit, "getFollowState") + " listen=" + invoke(unit, "getListen"));
             for (Object unit : r) ((net.minecraft.world.entity.Entity) unit).discard();
+        });
+    }
+
+    private static net.minecraft.world.SimpleContainer pack(Object recruit) {
+        return (net.minecraft.world.SimpleContainer) invoke(recruit, "getInventory");
+    }
+
+    private static void loaded(ItemStack gun) {
+        try {
+            Class<?> load = Class.forName("me.mss1r.siegeworks.gameplay.firearm.FirearmLoad"), charge = Class.forName(load.getName() + "$Charge");
+            Object ready = java.util.Arrays.stream(charge.getEnumConstants()).filter(c -> c.toString().equals("READY")).findFirst().orElseThrow();
+            call("me.mss1r.siegeworks.gameplay.firearm.FirearmStack", "save", gun, load.getConstructor(charge, int.class, boolean.class).newInstance(ready, 0, false));
+        } catch (ReflectiveOperationException ex) {
+            throw new AssertionError("the gun's load: " + ex);
+        }
+    }
+
+    /** Any recruit with any ranged weapon: shoots at a place, stands its ground, follows, keeps its look when dead or promoted. */
+    private static void shooters(Probe mayor, Probe chief, Console console) {
+        Object[] r = new Object[5]; // archer, gunner without powder, foe, follower, hand cannon at a place
+        double[] from = new double[2];
+        net.minecraft.world.phys.Vec3[] home = new net.minecraft.world.phys.Vec3[1];
+        int ground = 250;
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            home[0] = mayor.position();
+            for (int dx = -6; dx <= 8; dx++) for (int dz = 3; dz <= 30; dz++)
+                level.setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX() + dx, ground - 1, mayor.getBlockZ() + dz),
+                        net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            runConsole(console, "emc stats add 9 9 Тестова_Русь");
+            runConsole(console, "emc stats add 9 9 Розбійники_Вовки");
+            runConsole(console, "emc diplo war Русь_Тестова Вовча_Зграя");
+            for (int i = 0; i < r.length; i++) {
+                var unit = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+                unit.moveTo(mayor.getBlockX() + 0.5 + (i == 2 ? 1 : i), ground, mayor.getBlockZ() + (i == 2 ? 24.5 : 8.5), 0, 0);
+                check(hire(unit, i == 2 ? chief : mayor), "shooters: recruit " + i + " hired: " + mayor.last() + " " + chief.last());
+                r[i] = unit;
+            }
+            for (String id : new String[] {"minecraft:bow", "minecraft:crossbow", "thirtyyearswar:baroque_wheellock_pistol", "siegeworks:hand_cannon"})
+                check((boolean) invoke(r[0], "canHoldItem", new ItemStack(item(id))), "an ordinary recruit takes " + id);
+            var main = net.minecraft.world.entity.EquipmentSlot.MAINHAND;
+            var archer = (net.minecraft.world.entity.Mob) r[0];
+            archer.setItemSlot(main, new ItemStack(net.minecraft.world.item.Items.BOW));
+            pack(archer).setItem(10, new ItemStack(net.minecraft.world.item.Items.ARROW, 16));
+            ((net.minecraft.world.entity.Mob) r[1]).setItemSlot(main, new ItemStack(item("siegeworks:hand_cannon")));
+            var gunner = (net.minecraft.world.entity.Mob) r[4];
+            ItemStack gun = new ItemStack(item("siegeworks:hand_cannon"));
+            loaded(gun); // the first shot at once, then a whole reload within the test's time
+            gunner.setItemSlot(main, gun);
+            int caliber = (int) call("me.mss1r.siegeworks.gameplay.firearm.FirearmActions", "caliber", gun.getItem());
+            pack(gunner).setItem(10, new ItemStack(item("siegeworks:black_powder"), 3));
+            pack(gunner).setItem(11, (ItemStack) call("me.mss1r.siegeworks.item.RoundShotItem", "withCaliber", new ItemStack(item("siegeworks:cannon_ball"), 3), caliber));
+            ((net.minecraft.world.entity.Mob) r[2]).setNoAi(true);
+            // held to a front, then told to follow from its own screen
+            ((net.minecraft.world.entity.Entity) r[3]).getPersistentData().putBoolean("TRGuard", true);
+            mayor.moveTo(home[0].x, ground, home[0].z + 26, 0, 0);
+            mayor.serverLevel().players().add(mayor); // fake players are in no list; the recruit looks its owner up there
+            invoke(r[3], "setHoldPos", ((net.minecraft.world.entity.Entity) r[3]).position());
+            call("com.talhanation.recruits.CommandEvents", "onMovementCommandGUI", r[3], 1);
+            check(!((net.minecraft.world.entity.Entity) r[3]).getPersistentData().getBoolean("TRGuard"), "«follow me» ends the front it held");
+            from[0] = ((net.minecraft.world.entity.Entity) r[3]).distanceTo(mayor);
+            var place = new net.minecraft.world.phys.Vec3(home[0].x + 5, ground, home[0].z + 28);
+            for (int i : new int[] {0, 4}) call("ua.townyrecruits.tactics.FirePoint", "set", r[i], place);
+            check((int) invoke(r[0], "getFollowState") == 2, "ordered to shoot at a place, it stands");
+            wait = 60;
+        });
+        STEPS.add(() -> {
+            var gunner = (net.minecraft.world.entity.Mob) r[1];
+            from[1] = gunner.getZ();
+            gunner.setTarget((net.minecraft.world.entity.LivingEntity) r[2]);
+            check(gunner.getTarget() == r[2], "the gunner sees the foe 16 blocks away");
+            wait = 200;
+        });
+        STEPS.add(() -> {
+            mayor.serverLevel().players().remove(mayor);
+            var follower = (net.minecraft.world.entity.LivingEntity) r[3];
+            check(follower.distanceTo(mayor) < from[0] - 6, "it follows: " + from[0] + " -> " + follower.distanceTo(mayor));
+            mayor.moveTo(home[0].x, home[0].y, home[0].z, 0, 0);
+            check(pack(r[0]).getItem(10).getCount() < 16, "the archer shoots at the place: " + pack(r[0]).getItem(10));
+            var shot = ((net.minecraft.world.entity.LivingEntity) r[4]).getMainHandItem().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+            check(shot != null && shot.copyTag().contains("FirearmShotAt"), "the hand cannon shoots at the place: " + shot);
+            check(pack(r[4]).getItem(11).getCount() < 3, "and loads the next ball: " + pack(r[4]).getItem(11));
+            var gunner = (net.minecraft.world.entity.LivingEntity) r[1];
+            check(Math.abs(gunner.getZ() - from[1]) < 1.0, "a gunner without powder stands, it does not run in with fists: " + from[1] + " -> " + gunner.getZ());
+            // an enemy right in front: the sword from the backpack, then the gun again
+            pack(gunner).setItem(12, new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+            pack(gunner).setItem(10, new ItemStack(item("siegeworks:black_powder"), 1));
+            pack(gunner).setItem(11, pack(r[4]).getItem(11).copyWithCount(1));
+            var foe = (net.minecraft.world.entity.Mob) r[2];
+            foe.moveTo(gunner.getX(), ground, gunner.getZ() + 1.5, 0, 0);
+            ((net.minecraft.world.entity.Mob) gunner).setTarget(foe);
+            for (int i = 0; i < 1; i++) call("ua.townyrecruits.tactics.Arms", "tick", gunner);
+            check(gunner.getMainHandItem().is(net.minecraft.world.item.Items.IRON_SWORD), "an enemy up close: the sword is drawn, hand " + gunner.getMainHandItem());
+            ((net.minecraft.world.entity.Mob) gunner).setTarget(null);
+            call("ua.townyrecruits.tactics.Arms", "tick", gunner);
+            check(gunner.getMainHandItem().is(item("siegeworks:hand_cannon")), "nobody near: the gun is back in the hand, " + gunner.getMainHandItem());
+            for (int i : new int[] {0, 4}) call("ua.townyrecruits.tactics.FirePoint", "clear", r[i]);
+            // looks
+            var archer = (net.minecraft.world.entity.Entity) r[0];
+            archer.getPersistentData().putDouble("TRStature", 1.29);
+            UUID body = (UUID) call("com.talhanation.recruits.compat.corpse.RecruitCorpseAppearance", "encode", archer, (byte) 1);
+            check((int) call("ua.townyrecruits.Appearance", "packedSkin", body.getLeastSignificantBits()) == archer.getPersistentData().getInt("TRSkin"),
+                    "the dead body keeps the skin");
+            check((double) call("ua.townyrecruits.Appearance", "packedHeight", body.getLeastSignificantBits()) == 1.29, "the dead body keeps the height");
+            Object look = call("com.talhanation.recruits.compat.corpse.RecruitCorpseAppearance", "decode", body);
+            check(look != null && invoke(look, "poseType").equals((byte) 1) && invoke(look, "entityTypeHash").equals(
+                    call("com.talhanation.recruits.compat.corpse.RecruitCorpseEntityTypeResolver", "getEntityTypeHash", archer)), "Villager Recruits still reads the rest: " + look);
+            int skin = archer.getPersistentData().getInt("TRSkin");
+            invoke(archer, "setXpLevel", 10);
+            call("com.talhanation.recruits.RecruitEvents", "promoteRecruit", archer, 3, "Воєвода", mayor);
+            var promoted = mayor.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, archer.getBoundingBox().inflate(3),
+                    one -> one != archer && one.getName().getString().equals("Воєвода")).stream().findFirst().orElse(null);
+            check(promoted != null && promoted.getPersistentData().getInt("TRSkin") == skin && promoted.getPersistentData().getDouble("TRStature") == 1.29,
+                    "a promoted recruit keeps the face: " + promoted);
+            if (promoted != null) promoted.discard();
+            // voices
+            check(call("ua.townyrecruits.Voices", "hurt", r[4]) != null && call("ua.townyrecruits.Voices", "hurt", r[4]) == null, "it does not cry out at every scratch");
+            for (Object unit : r) ((net.minecraft.world.entity.Entity) unit).discard();
+            for (int dx = -6; dx <= 8; dx++) for (int dz = 3; dz <= 30; dz++)
+                mayor.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX() + dx, ground - 1, mayor.getBlockZ() + dz),
+                        net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            runConsole(console, "emc diplo peace Русь_Тестова Вовча_Зграя");
         });
     }
 
@@ -1158,13 +1285,23 @@ public final class InGameTest {
         press(mayor, "Налаштування держави");
         check("EmpireCraft · Налаштування держави".equals(mayor.menuTitle), "settings page: " + mayor.menuTitle);
         press(mayor, "Культура");
-        check(name(mayor, 18).equals("Руська") && name(mayor, 22).equals("Східна"), "five cultures: " + name(mayor, 18) + ".." + name(mayor, 22));
+        check(name(mayor, 18).equals("Руська") && name(mayor, 22).equals("Східна"), "the cultures: " + name(mayor, 18) + ".." + name(mayor, 22));
+        check(name(mayor, 23).equals("Африканська") && name(mayor, 24).equals("Китайська") && States.Field.RELIGION.options.size() == 8
+                && States.Field.GOVERNMENT.options.size() == 10, "the new cultures, religions and governments");
         press(mayor, "Північна");
         press(mayor, "Віра");
         press(mayor, "Православ'я");
         press(mayor, "Тип правління");
         press(mayor, "Монархія");
-        check("EmpireCraft · Держава".equals(mayor.menuTitle) && name(mayor, 28).contains("Будівлі"), "the last choice opens the country menu: " + mayor.menuTitle);
+        check("EmpireCraft · Налаштування держави".equals(mayor.menuTitle) && name(mayor, 26).contains("намалюйте"),
+                "with everything chosen the seal is still to be drawn: " + mayor.menuTitle + " " + name(mayor, 26));
+        call("ua.empirecraft.registry.Menus", "openHome", mayor);
+        check("EmpireCraft · Держава".equals(mayor.menuTitle) && mayor.heardText("намалювати печатку"), "and the menu waits for it: " + mayor.last());
+        for (Probe leader : List.of(mayor, chief)) Seals.save(leader, sign(leader == mayor ? 1 : 6), true);
+        check(mayor.heardText("Державну печатку вирізано"), "no town hall is needed for the seal: " + mayor.last());
+        mayor.getInventory().clearContent();
+        call("ua.empirecraft.registry.Menus", "openTown", mayor);
+        check("EmpireCraft · Держава".equals(mayor.menuTitle) && name(mayor, 28).contains("Будівлі"), "the seal opens the country menu: " + mayor.menuTitle);
         States.State state = States.of(country);
         check(state.complete() && state.culture().equals("northern") && state.religion().equals("orthodox") && state.government().equals("monarchy"), "choices stored: " + state);
         // changing: the culture costs coins and asks twice, the government is free
@@ -1236,9 +1373,9 @@ public final class InGameTest {
             check(mayor.heardText("Спершу договір підписує"), "side B cannot sign before side A: " + mayor.last());
             // no seal, no treaty
             Papers.act(mayor, doc[0], Papers.SIGN, "A", "Русь і Вовки не воюють.\nКордон по річці.");
-            check(mayor.heardText("немає печатки") && Papers.view(mayor, doc[0]).editable(), "no seal of the country, no treaty: " + mayor.last());
+            check(mayor.heardText("Спершу поставте на аркуш") && Papers.view(mayor, doc[0]).editable(), "no mark of the country's seal, no treaty: " + mayor.last());
             Seals.save(tramp, sign(1), true);
-            check(tramp.heardText("ріже глава держави"), "only a leader cuts a country's seal: " + tramp.last());
+            check(tramp.heardText("ріже лише глава держави"), "only a leader cuts a country's seal: " + tramp.last());
             Seals.save(mayor, Seal.blank(), true);
             check(mayor.heardText("Замало ліній"), "an empty seal is refused: " + mayor.last());
             Seals.save(mayor, sign(1), false);
@@ -1247,7 +1384,7 @@ public final class InGameTest {
             check(Papers.view(mayor, doc[0]).stamps().size() == 1 && Papers.view(mayor, doc[0]).editable(), "a handmade seal binds nothing: " + mayor.last());
             mayor.getInventory().clearOrCountMatchingItems(Seals::is, -1, mayor.inventoryMenu.getCraftSlots());
             Seals.save(mayor, sign(2), true);
-            check(mayor.heardText("Державну печатку вирізано"), "the town hall gives the leader a seal: " + mayor.last());
+            check(mayor.heardText("Державну печатку вирізано"), "the leader cuts the seal anew: " + mayor.last());
             Papers.act(mayor, doc[0], Papers.SIGN, "A", Papers.view(mayor, doc[0]).text());
             check(mayor.heardText("Спершу поставте на аркуш"), "the seal has to be pressed first: " + mayor.last());
             stamp(mayor, doc[0]);
@@ -1287,7 +1424,7 @@ public final class InGameTest {
             Papers.act(mayor, doc[1], Papers.SIGN, "A", Papers.view(mayor, doc[1]).text());
             hand(mayor, chief, doc[1]);
             Papers.act(chief, doc[1], Papers.SIGN, "B", "");
-            check(chief.heardText("немає ратуші") && Treaties.atWar(a, b), "no seat, no seal, no peace: " + chief.last());
+            check(chief.heardText("Спершу поставте на аркуш") && Treaties.atWar(a, b), "no mark of the seal, no peace: " + chief.last());
             seal(chief, "building:pot_bellied_hut");
             stamp(chief, doc[1]);
             Papers.act(chief, doc[1], Papers.SIGN, "B", "");
@@ -1972,7 +2109,7 @@ public final class InGameTest {
             check(op.heardText("готова"), "test start: " + op.last());
             id[0] = Countries.of(op.getUUID()).orElseThrow().id();
             id[1] = Countries.byName("Сусідія").orElseThrow().id();
-            check(Seals.seat(id[0]) && Seals.seat(id[1]) && Stats.unlocked(id[0], "building:archive") && Stats.unlocked(id[0], "diplomacy"),
+            check(Stats.unlocked(id[0], "building:town_hall") && Stats.unlocked(id[1], "building:town_hall") && Stats.unlocked(id[0], "building:archive") && Stats.unlocked(id[0], "diplomacy"),
                     "town hall, archive and treaties work at once in both countries");
             check(Countries.byId(id[0]).orElseThrow().residents().size() == 2, "a test resident moved in");
             var kept = ua.empirecraft.registry.core.Ledger.read(((ua.empirecraft.registry.core.Ledger) ledger()).write());
