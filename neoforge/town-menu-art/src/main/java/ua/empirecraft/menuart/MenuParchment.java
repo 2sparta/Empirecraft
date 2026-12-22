@@ -83,7 +83,7 @@ final class MenuParchment {
             NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, (Class<Event>) foreground, (Consumer<Event>) e -> safe(e, false));
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, (Class<Event>) tooltip, (Consumer<Event>) MenuParchment::tooltip);
             registerZoom(events, stack);
-            TownLedger.register();
+            Ledger.register();
         } catch (ReflectiveOperationException | RuntimeException ex) {
             off(ex);
         }
@@ -232,11 +232,11 @@ final class MenuParchment {
             float z = zoomNow, baseX = zoomCx * (1 - z), baseY = zoomCy * (1 - z);
             push.invoke(stack);
             translate.invoke(stack, x - (m.m30() - baseX) / z, y - (m.m31() - baseY) / z, 400F);
-            if (TownLedger.ours((net.minecraft.client.gui.screens.Screen) gui)) {
-                // The country page: the whole sheet again, laid out as a ledger over the slots.
+            if (Ledger.ours((net.minecraft.client.gui.screens.Screen) gui)) {
+                // Every EmpireCraft page: the whole sheet again, laid out as a ledger over the slots.
                 var render = (net.neoforged.neoforge.client.event.ContainerScreenEvent.Render) event;
                 try {
-                    TownLedger.draw((net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) gui,
+                    Ledger.draw((net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) gui,
                             (net.minecraft.client.gui.GuiGraphics) g, render.getMouseX() - x, render.getMouseY() - y);
                 } finally {
                     pop.invoke(stack);
@@ -256,9 +256,9 @@ final class MenuParchment {
         try {
             Object gui = current.get(instance.invoke(null));
             if (!ours(gui)) return;
-            if (TownLedger.ours((net.minecraft.client.gui.screens.Screen) gui)) {
+            if (Ledger.ours((net.minecraft.client.gui.screens.Screen) gui)) {
                 // the ledger draws its own tooltips at its own buttons
-                if (!TownLedger.drawingTooltip) ((ICancellableEvent) event).setCanceled(true);
+                if (!Ledger.drawingTooltip) ((ICancellableEvent) event).setCanceled(true);
                 return;
             }
             if (hovered.invoke(gui) instanceof Slot slot && slot.container instanceof Inventory)

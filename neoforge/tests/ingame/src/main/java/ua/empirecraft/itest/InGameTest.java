@@ -957,13 +957,28 @@ public final class InGameTest {
         mayor.closeContainer();
         call("ua.empirecraft.registry.Menus", "openTown", mayor);
         check(!lore(mayor, 28).contains("Закрито"), "with a signature the menu opens: " + lore(mayor, 28));
-        // the client draws this page as a ledger (menu-art TownLedger): head in slot 4, stats in 10-16, at most 10 buttons
+        // the client draws this page as a ledger (menu-art Ledger, its country layout): head in slot 4, stats in 10-16, at most 10 buttons
         java.util.List<Integer> filled = new java.util.ArrayList<>();
         for (int slot = 0; slot < 54; slot++) if (!mayor.containerMenu.getSlot(slot).getItem().isEmpty()) filled.add(slot);
         java.util.List<Integer> buttons = new java.util.ArrayList<>(filled);
         buttons.removeAll(List.of(4, 10, 12, 14, 16));
         check("EmpireCraft · Держава".equals(mayor.menuTitle) && filled.containsAll(List.of(4, 10, 12, 14, 16, 49))
                 && buttons.size() <= 10, "the town page fits the ledger layout: " + mayor.menuTitle + " " + filled);
+        // every other page is drawn by menu-art Ledger too: heading from the title, body from slots 0-44, navigation 45-53
+        for (String page : List.of("Рекрути", "Села")) {
+            int at = -1;
+            for (int slot = 0; slot < 54; slot++) if (name(mayor, slot).startsWith(page)) at = slot;
+            if (at < 0) continue;
+            click(mayor, at);
+            int body = 0, nav = 0;
+            for (int slot = 0; slot < 54; slot++) {
+                if (slot == 4 || mayor.containerMenu.getSlot(slot).getItem().isEmpty()) continue;
+                if (slot >= 45) nav++; else body++;
+            }
+            check(mayor.menuTitle != null && mayor.menuTitle.startsWith("EmpireCraft · ") && nav >= 1 && nav <= 9 && body >= 1,
+                    "the " + page + " page fits the ledger: " + mayor.menuTitle + " body=" + body + " nav=" + nav);
+            call("ua.empirecraft.registry.Menus", "openTown", mayor);
+        }
         mayor.closeContainer();
     }
 
