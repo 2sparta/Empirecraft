@@ -38,7 +38,7 @@ final class MenuParchment {
     private static Method screen, graphics, left, top, menu, title, hovered, blit, pose, push, pop, translate, last, matrix;
     private static Field current;
     private static Method instance;
-    private static boolean broken;
+    static boolean broken;
     // Zoom: the parchment menu is drawn larger than vanilla's 176×222, as large as the screen allows.
     private static Method renderScreen, preScreen, preGraphics, preMouseX, preMouseY, prePartial, mouseScreen, mouseX, mouseY;
     private static Method click, release, drag, scroll, clickButton, releaseButton, dragButton, dragDX, dragDY, scrollDX, scrollDY;
@@ -83,6 +83,7 @@ final class MenuParchment {
             NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, (Class<Event>) foreground, (Consumer<Event>) e -> safe(e, false));
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, (Class<Event>) tooltip, (Consumer<Event>) MenuParchment::tooltip);
             registerZoom(events, stack);
+            TownLedger.register();
         } catch (ReflectiveOperationException | RuntimeException ex) {
             off(ex);
         }
@@ -231,6 +232,17 @@ final class MenuParchment {
             float z = zoomNow, baseX = zoomCx * (1 - z), baseY = zoomCy * (1 - z);
             push.invoke(stack);
             translate.invoke(stack, x - (m.m30() - baseX) / z, y - (m.m31() - baseY) / z, 400F);
+            if (TownLedger.ours((net.minecraft.client.gui.screens.Screen) gui)) {
+                // The country page: the whole sheet again, laid out as a ledger over the slots.
+                var render = (net.neoforged.neoforge.client.event.ContainerScreenEvent.Render) event;
+                try {
+                    TownLedger.draw((net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) gui,
+                            (net.minecraft.client.gui.GuiGraphics) g, render.getMouseX() - x, render.getMouseY() - y);
+                } finally {
+                    pop.invoke(stack);
+                }
+                return;
+            }
             int from = MARGIN + INVENTORY_TOP;
             blit.invoke(g, TEXTURE, -MARGIN, INVENTORY_TOP, 0F, (float) from, SHEET_W, SHEET_H - from, 256, 256);
             pop.invoke(stack);
@@ -244,6 +256,11 @@ final class MenuParchment {
         try {
             Object gui = current.get(instance.invoke(null));
             if (!ours(gui)) return;
+            if (TownLedger.ours((net.minecraft.client.gui.screens.Screen) gui)) {
+                // the ledger draws its own tooltips at its own buttons
+                if (!TownLedger.drawingTooltip) ((ICancellableEvent) event).setCanceled(true);
+                return;
+            }
             if (hovered.invoke(gui) instanceof Slot slot && slot.container instanceof Inventory)
                 ((ICancellableEvent) event).setCanceled(true);
         } catch (ReflectiveOperationException | RuntimeException ex) {

@@ -37,12 +37,13 @@ ink=(92,62,34,255); ink2=(120,86,50,255)
 # double ink frame inside the GUI
 d.rectangle([M+3,M+3,M+W-4,M+H-4],outline=ink)
 d.rectangle([M+5,M+5,M+W-6,M+H-6],outline=ink2)
-# divider between the menu and the player's inventory
-# an ink flourish where the player's inventory used to be
+# an ink flourish where the player's inventory used to be (not on the plain ledger sheet: --plain)
+plain='--plain' in sys.argv
 cx,cy=M+W//2,M+176
-d.line([cx-46,cy,cx-8,cy],fill=ink2); d.line([cx+8,cy,cx+46,cy],fill=ink2)
-d.polygon([(cx,cy-5),(cx+5,cy),(cx,cy+5),(cx-5,cy)],outline=ink,fill=ink2)
-d.ellipse([cx-50,cy-2,cx-46,cy+2],fill=ink); d.ellipse([cx+46,cy-2,cx+50,cy+2],fill=ink)
+if not plain:
+    d.line([cx-46,cy,cx-8,cy],fill=ink2); d.line([cx+8,cy,cx+46,cy],fill=ink2)
+    d.polygon([(cx,cy-5),(cx+5,cy),(cx,cy+5),(cx-5,cy)],outline=ink,fill=ink2)
+    d.ellipse([cx-50,cy-2,cx-46,cy+2],fill=ink); d.ellipse([cx+46,cy-2,cx+50,cy+2],fill=ink)
 def slot(x,y):
     x+=M; y+=M
     for yy in range(y+1,y+17):
