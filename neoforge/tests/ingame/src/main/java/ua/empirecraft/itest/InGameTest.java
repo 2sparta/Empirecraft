@@ -1,8 +1,12 @@
 package ua.empirecraft.itest;
 
+import ua.empirecraft.diplomacy.Deeds;
+import ua.empirecraft.diplomacy.Diplomacy;
 import ua.empirecraft.diplomacy.DocView;
 import ua.empirecraft.diplomacy.Ink;
 import ua.empirecraft.diplomacy.Papers;
+import ua.empirecraft.diplomacy.Seal;
+import ua.empirecraft.diplomacy.Seals;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Treaties;
 import ua.empirecraft.townyforge.api.Ranks;
@@ -139,6 +143,8 @@ public final class InGameTest {
         else scenario(marker);
     }
 
+    private static final List<String> FAILURES = new ArrayList<>();
+
     private static void tick(ServerTickEvent.Post event) {
         if (done || STEPS.isEmpty()) return;
         if (wait-- > 0) return;
@@ -146,11 +152,14 @@ public final class InGameTest {
         try {
             STEPS.get(step++).run();
         } catch (Throwable failure) {
-            fail("step " + step + ": " + failure);
-            LOG.error("itest failure", failure);
-            return;
+            // the other steps still run, so one boot shows everything that is wrong; the run fails at the end
+            FAILURES.add("step " + step + ": " + failure);
+            LOG.error("ITEST_MISS step {}", step, failure);
+            for (net.minecraft.server.level.ServerPlayer left : List.copyOf(server.getPlayerList().getPlayers())) if (left instanceof Probe probe) online(probe, false);
         }
-        if (step >= STEPS.size()) {
+        if (step >= STEPS.size() && !FAILURES.isEmpty()) {
+            fail(FAILURES.size() + " failed: " + String.join(" | ", FAILURES));
+        } else if (step >= STEPS.size()) {
             done = true;
             LOG.info("ITEST_PASS checks={}", checks);
             server.halt(false);
@@ -395,7 +404,7 @@ public final class InGameTest {
             run(mayor, "diplo war \"Вовча_Зграя\"");
             check(mayor.heardText("Війну оголошує лише адміністрація"), "players cannot declare war: " + mayor.last());
             run(mayor, "diplo offer \"Вовча_Зграя\" alliance 7");
-            check(mayor.heardText("Стіл дипломатії"), "no diplomacy table, no treaties: " + mayor.last());
+            check(mayor.heardText("Договори укладають на папері"), "treaties are made on paper only: " + mayor.last());
             runConsole(console, "emc diplo war Русь_Тестова Вовча_Зграя");
             check(console.heardText("Війна: Русь_Тестова — Вовча_Зграя"), "admin declares war");
             runConsole(console, "emc diplo peace Русь_Тестова Вовча_Зграя");
@@ -446,7 +455,7 @@ public final class InGameTest {
             call("ua.empirecraft.registry.StatsSync", "syncAll");
             check(Stats.unlocked(town[0], "diplomacy"), "the diplomacy table unlocks treaties");
             run(mayor, "diplo offer \"Вовча_Зграя\" alliance 7");
-            check(mayor.heardText("Договір ALLIANCE з Вовча_Зграя створено"), "with the table the alliance is offered: " + mayor.last());
+            check(mayor.heardText("Договори укладають на папері"), "also with the table: " + mayor.last());
         });
     }
 
@@ -1214,8 +1223,8 @@ public final class InGameTest {
             check(chief.heardText("тримайте аркуш"), "signing needs the paper in hand: " + chief.last());
             Papers.act(mayor, doc[0], Papers.KIND, "NONAGGRESSION", "");
             DocView view = Papers.view(mayor, doc[0]);
-            check("NONAGGRESSION".equals(view.kind()) && view.text().contains("не нападати"), "choosing the kind fills in its text: " + view.text());
-            check("Тестова_Русь".equals(view.nationA()), "a side is shown by its country's name, not the /nation name: " + view.nationA());
+            check("Пакт про ненапад".equals(view.kind()) && view.kinds().contains("Вільний договір") && !view.kinds().contains("Союзний договір") && view.text().contains("не нападати"), "choosing the kind fills in its text: " + view.text());
+            check("Тестова_Русь".equals(view.sideA()), "a side is shown by its country's name, not the /nation name: " + view.sideA());
             check(view.nations().contains("Розбійники_Вовки") && !view.nations().contains("Вовча_Зграя"), "other countries are listed by name: " + view.nations());
             Papers.act(mayor, doc[0], Papers.PARTY, "Розбійники_Вовки", view.text());
             view = Papers.view(mayor, doc[0]);
@@ -1224,7 +1233,31 @@ public final class InGameTest {
             check(Papers.view(mayor, doc[0]).text().equals("Русь і Вовки не воюють.\nКордон по річці."), "the drafter rewrites the text");
             Papers.act(mayor, doc[0], Papers.SIGN, "B", "");
             check(mayor.heardText("Спершу договір підписує"), "side B cannot sign before side A: " + mayor.last());
+            // no seal, no treaty
             Papers.act(mayor, doc[0], Papers.SIGN, "A", "Русь і Вовки не воюють.\nКордон по річці.");
+            check(mayor.heardText("немає печатки") && Papers.view(mayor, doc[0]).editable(), "no seal of the country, no treaty: " + mayor.last());
+            Seals.save(tramp, sign(1), true);
+            check(tramp.heardText("ріже глава держави"), "only a leader cuts a country's seal: " + tramp.last());
+            Seals.save(mayor, Seal.blank(), true);
+            check(mayor.heardText("Замало ліній"), "an empty seal is refused: " + mayor.last());
+            Seals.save(mayor, sign(1), false);
+            stamp(mayor, doc[0]);
+            Papers.act(mayor, doc[0], Papers.SIGN, "A", Papers.view(mayor, doc[0]).text());
+            check(Papers.view(mayor, doc[0]).stamps().size() == 1 && Papers.view(mayor, doc[0]).editable(), "a handmade seal binds nothing: " + mayor.last());
+            mayor.getInventory().clearOrCountMatchingItems(Seals::is, -1, mayor.inventoryMenu.getCraftSlots());
+            Seals.save(mayor, sign(2), true);
+            check(mayor.heardText("Державну печатку вирізано"), "the town hall gives the leader a seal: " + mayor.last());
+            Papers.act(mayor, doc[0], Papers.SIGN, "A", Papers.view(mayor, doc[0]).text());
+            check(mayor.heardText("Спершу поставте на аркуш"), "the seal has to be pressed first: " + mayor.last());
+            stamp(mayor, doc[0]);
+            check(Papers.view(mayor, doc[0]).stamps().size() == 2 && Papers.view(mayor, doc[0]).stamps().get(1).x() == 60, "the seal stands where it was pressed");
+            Papers.act(mayor, doc[0], Papers.SIGN, "A", "Русь і Вовки не воюють.\nКордон по річці.", Ink.blank());
+            check(mayor.heardText("Замало чорнила") && Papers.view(mayor, doc[0]).editable(), "a signature drawn on the spot is checked too: " + mayor.last());
+            byte[] drawn = scribble();
+            Ink.line(drawn, 20, 30, 120, 34);
+            Papers.act(mayor, doc[0], Papers.SIGN, "A", "Русь і Вовки не воюють.\nКордон по річці.", drawn);
+            check(java.util.Arrays.equals(Papers.view(mayor, doc[0]).sigA(), drawn) && !java.util.Arrays.equals(Papers.signature(mayor.getUUID()), drawn),
+                    "a signature drawn anew stays on this paper only");
             check(mayor.heardText("Ви підписали") && !Papers.view(mayor, doc[0]).editable(), "side A signs and the text freezes: " + mayor.last());
             Papers.act(mayor, doc[0], Papers.SAVE, "", "Інший текст");
             check(Papers.view(mayor, doc[0]).text().startsWith("Русь і Вовки"), "a signed text cannot be changed");
@@ -1249,8 +1282,13 @@ public final class InGameTest {
             }
             Papers.act(mayor, doc[1], Papers.KIND, "PEACE", "");
             Papers.act(mayor, doc[1], Papers.PARTY, "Вовча_Зграя", Papers.view(mayor, doc[1]).text());
+            stamp(mayor, doc[1]);
             Papers.act(mayor, doc[1], Papers.SIGN, "A", Papers.view(mayor, doc[1]).text());
             hand(mayor, chief, doc[1]);
+            Papers.act(chief, doc[1], Papers.SIGN, "B", "");
+            check(chief.heardText("немає ратуші") && Treaties.atWar(a, b), "no seat, no seal, no peace: " + chief.last());
+            seal(chief, "building:pot_bellied_hut");
+            stamp(chief, doc[1]);
             Papers.act(chief, doc[1], Papers.SIGN, "B", "");
             check(chief.heardText("набув чинності") && !Treaties.atWar(a, b) && Papers.view(chief, doc[1]).status().contains("чинний"),
                     "both signatures make peace: " + chief.last());
@@ -1260,7 +1298,7 @@ public final class InGameTest {
             check(paper.getHoverName().getString().equals("Мирний договір") && lore(paper).contains("Чинний"), "the paper shows it is in force: " + lore(paper));
             chief.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             Papers.copyHeld(chief, 2);
-            check(chief.heardText("Візьміть аркуш"), "copying needs a paper in hand: " + chief.last());
+            check(chief.heardText("Візьміть документ"), "copying needs a paper in hand: " + chief.last());
         });
         STEPS.add(() -> {
             // Copies: any number, readable, never signable.
@@ -1270,7 +1308,7 @@ public final class InGameTest {
                 UUID found = Papers.docId(mayor.getInventory().getItem(i));
                 if (found != null && !found.equals(doc[0]) && !found.equals(doc[1])) id = found;
             }
-            Papers.act(mayor, id, Papers.KIND, "TRADE", "");
+            Papers.act(mayor, id, Papers.KIND, "Торгова угода", "");
             Papers.act(mayor, id, Papers.COPY, "3", "Мито на кордоні немає.");
             Papers.act(mayor, id, Papers.COPY, "64", Papers.view(mayor, id).text());
             int copies = 0;
@@ -1333,7 +1371,7 @@ public final class InGameTest {
             run(mayor, "town add itest_lord");
             Papers.saveSignature(lord, scribble());
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 34, 38, 49)), "a commoner has provisions and the signature only: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 34, 36, 38, 49)), "a commoner has provisions, the passport and papers: " + buttons(lord));
             check(lore(lord, 4).contains("Смерд Тестова_Русь") && lore(lord, 4).contains("Київ"), "the commoner's title and the main city: " + lore(lord, 4));
             clearCooldown();
             run(lord, "emc buildings building " + at[1] + " well at 1760 70 1010");
@@ -1341,7 +1379,7 @@ public final class InGameTest {
             run(lord, "emc land grant " + at[0] + " itest_lord");
             check(lord.heardText("Володіння роздає"), "nobody gives land to himself: " + lord.last());
             openTown(mayor);
-            check(buttons(mayor).equals(List.of(4, 10, 12, 14, 16, 28, 30, 32, 34, 36, 38, 40, 42, 49)), "the tsar's menu: " + buttons(mayor));
+            check(buttons(mayor).equals(List.of(4, 10, 12, 14, 16, 28, 30, 32, 34, 36, 38, 40, 42, 44, 49)), "the tsar's menu: " + buttons(mayor));
             press(mayor, "Володіння");
             check(name(mayor, 0).equals("Київ") && buttons(mayor).size() >= 5, "the whole country as a tree: " + buttons(mayor));
             openTown(mayor);
@@ -1350,9 +1388,17 @@ public final class InGameTest {
             press(mayor, "itest_lord");
             press(mayor, "Надати володіння");
             press(mayor, "Острог");
+            check(Ranks.describe(lord.getUUID()).startsWith("Смерд"), "an unsigned charter gives nothing: " + Ranks.describe(lord.getUUID()));
+            UUID charter = sheet(mayor, Diplomacy.CHARTER.get());
+            check(Papers.view(mayor, charter).text().contains("itest_lord") && Papers.view(mayor, charter).canSignA(), "the charter names the count: " + Papers.view(mayor, charter).text());
+            hand(mayor, lord, charter);
+            Papers.act(lord, charter, Papers.SIGN, "A", "");
+            check(lord.heardText("Грамоту підписує глава"), "nobody signs his own charter: " + lord.last());
+            hand(lord, mayor, charter);
+            Papers.act(mayor, charter, Papers.SIGN, "A", Papers.view(mayor, charter).text());
             check(Ranks.describe(lord.getUUID()).equals("Граф Острог") && lord.heardText("Ви тепер володієте «Острог»"), "a fortress makes a count: " + Ranks.describe(lord.getUUID()));
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 10, 12, 14, 16, 28, 30, 34, 38, 49)), "the count's menu: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 10, 12, 14, 16, 28, 30, 34, 36, 38, 49)), "the count's menu: " + buttons(lord));
             press(lord, "Володіння");
             check(name(lord, 0).equals("Острог") && name(lord, 1).equals("Слобода") && lore(lord, 1).contains("через «Острог»"),
                     "the fortress with its village: " + lore(lord, 1));
@@ -1367,10 +1413,23 @@ public final class InGameTest {
             clearCooldown();
             run(lord, "emc buildings building " + ids[0] + " court at 1000 70 1120");
             check(idFrom(lord.last()) == 0 && lord.heardText("Будівлі в «Київ» реєструє"), "but not in the city above him: " + lord.last());
+            online(lord, false);
         });
         STEPS.add(() -> {
             Probe lord = p[0];
+            online(lord, true);
             run(mayor, "emc land grant " + ids[0] + " itest_lord");
+            UUID charter = sheet(mayor, Diplomacy.CHARTER.get());
+            Papers.act(mayor, charter, Papers.SIGN, "A", Papers.view(mayor, charter).text());
+            check(Papers.view(mayor, charter).status().startsWith("Грамота чинна"), "the signed charter: " + Papers.view(mayor, charter).status());
+            // the prince asks for a count: only the ruler's signature makes him one
+            Deeds.petition(lord);
+            UUID plea = sheet(lord, Diplomacy.PETITION.get());
+            String village = Papers.view(lord, plea).kinds().stream().filter(k -> k.contains("Слобода")).findFirst().orElseThrow();
+            Papers.act(lord, plea, Papers.KIND, village, "");
+            check(Papers.view(lord, plea).nations().isEmpty() && Papers.view(lord, plea).nationB().isEmpty(), "nobody else lives here to be a count: " + Papers.view(lord, plea).nations());
+            Papers.act(lord, plea, Papers.SIGN, "A", "");
+            check(lord.heardText("Оберіть, якої землі"), "a petition for nobody is not signed: " + lord.last());
             check(Ranks.describe(lord.getUUID()).equals("Князь Київ"), "a city makes a prince: " + Ranks.describe(lord.getUUID()));
             run(lord, "emc land title prince Самозванець");
             check(lord.heardText("лише глава держави"), "only the tsar renames titles: " + lord.last());
@@ -1393,8 +1452,56 @@ public final class InGameTest {
             check(!buttons(lord).contains(24), "the deputy appoints no deputy: " + buttons(lord));
             run(lord, "emc land deputy clear");
             check(lord.heardText("призначає лише глава"), "nor by command: " + lord.last());
+            lord.getInventory().clearContent();
             Papers.giveBlank(lord);
             check(paperIn(lord) != null, "the deputy writes treaties: " + lord.last());
+            // the deputy issues a passport for himself; he may show it, sign it, and it goes stale with a new one
+            lord.getInventory().clearContent();
+            check(!Deeds.hasPassport(lord.getUUID()), "no passport yet");
+            Deeds.passport(lord, lord.getUUID());
+            UUID passport = sheet(lord, Diplomacy.PASSPORT.get());
+            DocView seen = Papers.view(lord, passport);
+            check(seen.lines().contains("Ім'я|itest_lord") && seen.lines().contains("Держава|Тестова_Русь") && seen.canSignA() && seen.stamps().isEmpty(), "the passport: " + seen.lines());
+            Papers.act(lord, passport, Papers.SIGN, "A", "");
+            check(Papers.view(lord, passport).sigA().length == Ink.BYTES && Deeds.hasPassport(lord.getUUID()), "its bearer signs it: " + lord.last());
+            Seals.save(mayor, sign(2), true); // the earlier one went with the inventory a step ago
+            Deeds.passport(mayor, lord.getUUID());
+            UUID fresh = sheet(mayor, Diplomacy.PASSPORT.get());
+            check(Papers.view(mayor, fresh).stamps().size() == 1 && Papers.view(lord, passport).status().contains("недійсний"), "a new passport has the seal and ends the old one: "
+                    + Papers.view(lord, passport).status());
+            Papers.act(mayor, fresh, Papers.SIGN, "A", "");
+            check(mayor.heardText("Паспорт підписує лише його власник"), "nobody else signs it: " + mayor.last());
+            // the archive keeps every paper in force
+            openTown(mayor);
+            press(mayor, "Папери");
+            press(mayor, "Архів");
+            check(name(mayor, 22).equals("Архіву ще немає"), "no archive building, no archive: " + name(mayor, 22));
+            country(mayor, "building:town_hall", "building:archive", "diplomacy");
+            openTown(mayor);
+            press(mayor, "Папери");
+            press(mayor, "Архів");
+            var kept = Deeds.archive(Countries.of(mayor.getUUID()).orElseThrow().id()).stream().map(Deeds.Entry::title).toList();
+            check(kept.contains("Мирний договір") && kept.contains("Жалувана грамота") && kept.contains("Паспорт") && name(mayor, 0).equals(kept.get(0)), "the archive: " + kept);
+            mayor.closeContainer();
+            mayor.getInventory().clearContent();
+            Papers.act(mayor, charter, Papers.COPY, "1", "");
+            check(Papers.isCopy(mayor.getInventory().getItem(0)) || paperIn(mayor) != null, "a copy straight from the archive: " + mayor.last());
+            check(!Papers.view(mayor, charter).canSignA() && !Papers.view(chief, charter).canCopy(), "strangers get none");
+            // a free sheet: any seal, any signature, any heading, and nobody is told
+            Deeds.letter(chief);
+            UUID letter = null;
+            for (int i = 0; i < chief.getInventory().getContainerSize(); i++) {
+                UUID found = Papers.docId(chief.getInventory().getItem(i));
+                if (found != null && chief.getInventory().getItem(i).getHoverName().getString().equals("Грамота")) letter = found;
+            }
+            Papers.act(chief, letter, Papers.KIND, "Договір", "Русь платить Вовкам данину.");
+            stamp(chief, letter);
+            stamp(chief, letter);
+            Papers.act(chief, letter, Papers.SIGN, "A", "Русь платить Вовкам данину.");
+            Papers.act(chief, letter, Papers.SIGN, "B", "", scribble());
+            seen = Papers.view(chief, letter);
+            check(seen.heading().equals("ДОГОВІР") && seen.stamps().size() == 2 && seen.sigB().length == Ink.BYTES && seen.signerA().isEmpty() && seen.status().isEmpty(),
+                    "a forged treaty says nothing about itself: " + seen.status());
             // an adviser from before 1.3.0 becomes the deputy
             run(mayor, "emc land deputy clear");
             check(Ranks.deputy(country).isEmpty(), "dismissed");
@@ -1404,11 +1511,30 @@ public final class InGameTest {
             call("ua.empirecraft.diplomacy.Papers", "adoptAdvisers");
             check(Ranks.deputy(country).isPresent() && data.advisers.isEmpty(), "an old adviser is the deputy now");
             run(mayor, "emc land deputy clear");
+            online(lord, false);
         });
         STEPS.add(() -> {
             Probe lord = p[0];
+            online(lord, true);
             run(mayor, "emc land revoke " + ids[0]);
             run(mayor, "emc land revoke " + at[0]);
+            // a commoner's petition: written, carried to the tsar, signed by him
+            lord.getInventory().clearContent();
+            mayor.getInventory().clearContent();
+            check(Ranks.describe(lord.getUUID()).equals("Смерд Тестова_Русь"), "revoked: " + Ranks.describe(lord.getUUID()));
+            openTown(lord);
+            press(lord, "Папери");
+            press(lord, "Чолобитна");
+            UUID plea = sheet(lord, Diplomacy.PETITION.get());
+            Papers.act(lord, plea, Papers.KIND, Papers.view(lord, plea).kinds().stream().filter(k -> k.contains("Слобода")).findFirst().orElseThrow(), "");
+            check(Papers.view(lord, plea).text().contains("Граф Слобода") && Papers.view(lord, plea).nationB().equals("itest_lord"), "the plea writes itself: " + Papers.view(lord, plea).text());
+            Papers.act(lord, plea, Papers.SIGN, "A", Papers.view(lord, plea).text());
+            Papers.act(lord, plea, Papers.SIGN, "B", "");
+            check(lord.heardText("Справа підписує глава") && Ranks.describe(lord.getUUID()).startsWith("Смерд"), "no granting to oneself: " + lord.last());
+            hand(lord, mayor, plea);
+            Papers.act(mayor, plea, Papers.SIGN, "B", "");
+            check(mayor.heardText("Прохання вволено") && Ranks.describe(lord.getUUID()).equals("Граф Слобода"), "the tsar's signature grants it: " + mayor.last());
+            run(mayor, "emc land revoke " + at[1]);
             check(Ranks.describe(lord.getUUID()).equals("Смерд Тестова_Русь"), "without land a commoner again: " + Ranks.describe(lord.getUUID()));
             // a permit: may register a village under the fortress, owns nothing
             openTown(mayor);
@@ -1418,7 +1544,7 @@ public final class InGameTest {
             press(mayor, "itest_lord");
             check(lord.heardText("Вам дозволено реєструвати села під «Острог»"), "the permit is announced: " + lord.last());
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 28, 34, 38, 49)), "a permit opens the registry: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 28, 34, 36, 38, 49)), "a permit opens the registry: " + buttons(lord));
             clearCooldown();
             run(lord, "emc buildings settlement village under " + at[0] + " at 1600 70 1250 Дозволене");
             int id = idFrom(lord.last());
@@ -1429,6 +1555,9 @@ public final class InGameTest {
             check(idFrom(lord.last()) == 0 && lord.heardText("не ваше володіння"), "no permit for the city: " + lord.last());
             // who leaves the country loses land and permits
             run(mayor, "emc land grant " + at[0] + " itest_lord");
+            UUID charter = sheet(mayor, Diplomacy.CHARTER.get());
+            Papers.act(mayor, charter, Papers.SIGN, "A", "");
+            check(Ranks.describe(lord.getUUID()).equals("Граф Острог"), "granted once more: " + mayor.last());
             run(lord, "town leave");
             call("ua.empirecraft.registry.StatsSync", "syncAll");
             var fort = ((ua.empirecraft.registry.core.Ledger) ledger()).get(at[0]);
@@ -1436,6 +1565,22 @@ public final class InGameTest {
             run(mayor, "emc land title prince звичайний князь");
             online(lord, false);
         });
+    }
+
+    /** The original paper of this sort in the inventory. */
+    private static UUID sheet(Probe player, net.minecraft.world.item.Item item) {
+        UUID last = null;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (stack.is(item) && !Papers.isCopy(stack) && Papers.view(player, Papers.docId(stack)).sigB().length == 0) last = Papers.docId(stack);
+        }
+        if (last == null) throw new AssertionError("no " + item + " on " + player.getGameProfile().getName() + ": " + player.last());
+        return last;
+    }
+
+    /** Publishes these buildings for the leader's country until the registry's next sync. */
+    private static void country(Probe leader, String... unlocks) {
+        Stats.publish(Countries.of(leader.getUUID()).orElseThrow().id(), new Stats.Profile(false, false, 0, 0, 0, 0, java.util.Map.of(), java.util.Set.of(unlocks)));
     }
 
     private static void openTown(Probe player) {
@@ -1497,12 +1642,15 @@ public final class InGameTest {
             id[0] = ua.empirecraft.townyforge.TownyForge.store().townOf(p[0].getUUID()).id;
             for (Probe one : p) Papers.saveSignature(one, scribble());
             unlockDiplomacy(id[0], id[1]);
+            for (int i = 0; i < 2; i++) Seals.save(p[i], sign(3 + i), true);
             Papers.giveBlank(p[0]);
             UUID doc = paperIn(p[0]);
             Papers.act(p[0], doc, Papers.KIND, "UNION_FOUND", "");
             Papers.act(p[0], doc, Papers.PARTY, "Друг_Землі", Papers.view(p[0], doc).text());
+            stamp(p[0], doc);
             Papers.act(p[0], doc, Papers.SIGN, "A", Papers.view(p[0], doc).text());
             hand(p[0], p[1], doc);
+            stamp(p[1], doc);
             Papers.act(p[1], doc, Papers.SIGN, "B", "");
             check(p[1].heardText("Договір про альянс") && Treaties.alliance(Treaties.of(p[0].getUUID()).orElseThrow().id())
                     && Treaties.of(p[1].getUUID()).equals(Treaties.of(p[0].getUUID())), "the alliance treaty founds the alliance: " + p[1].last());
@@ -1513,24 +1661,28 @@ public final class InGameTest {
             run(p[2], "town new Третя_Земля");
             id[2] = ua.empirecraft.townyforge.TownyForge.store().townOf(p[2].getUUID()).id;
             unlockDiplomacy(id[0], id[1], id[2]);
+            Seals.save(p[2], sign(5), true);
             Papers.giveBlank(p[0]);
             UUID doc = paperIn(p[0]);
             Papers.act(p[0], doc, Papers.KIND, "UNION_JOIN", "");
             Papers.act(p[0], doc, Papers.PARTY, "Третя_Земля", Papers.view(p[0], doc).text());
+            stamp(p[0], doc);
             Papers.act(p[0], doc, Papers.SIGN, "A", Papers.view(p[0], doc).text());
             hand(p[0], p[2], doc);
             check(Papers.view(p[2], doc).canSignB(), "the newcomer may sign the joining paper");
+            stamp(p[2], doc);
             Papers.act(p[2], doc, Papers.SIGN, "B", "");
             check(p[2].heardText("Друг_Землі") && !Treaties.alliance(Treaties.of(p[2].getUUID()).orElseThrow().id()),
                     "not joined while a country of the alliance has not signed: " + p[2].last());
             hand(p[2], p[1], doc);
             DocView view = Papers.view(p[1], doc);
             check(view.canSignA() && view.status().contains("Друг_Землі"), "the other member may sign for the alliance: " + view.status());
+            stamp(p[1], doc);
             Papers.act(p[1], doc, Papers.SIGN, "A", "");
             check(p[1].heardText("вступ до альянсу") || p[1].heardText("набув чинності"), "the last signature puts it in force: " + p[1].last());
             check(Treaties.of(p[2].getUUID()).equals(Treaties.of(p[0].getUUID())), "the newcomer is in the alliance");
             view = Papers.view(p[1], doc);
-            check(view.status().contains("чинний") && "Третя_Земля".equals(view.nationB()), "the paper keeps the newcomer's name: " + view.nationB() + " " + view.status());
+            check(view.status().contains("чинний") && "Третя_Земля".equals(view.nationB()) && view.stamps().size() == 3, "the paper keeps the newcomer's name: " + view.nationB() + " " + view.status());
             wait = 90;
         });
         STEPS.add(() -> {
@@ -1552,7 +1704,28 @@ public final class InGameTest {
     /** Both sides of a treaty need the diplomacy table; the test opens it without building one. */
     private static void unlockDiplomacy(UUID... towns) {
         for (UUID town : towns)
-            Stats.publish(town, new Stats.Profile(false, false, 0, 0, 0, 0, java.util.Map.of(), java.util.Set.of("diplomacy")));
+            Stats.publish(town, new Stats.Profile(false, false, 0, 0, 0, 0, java.util.Map.of(), java.util.Set.of("diplomacy", "building:town_hall")));
+    }
+
+    /** A proper sign for a seal; each number gives another one. */
+    private static byte[] sign(int number) {
+        byte[] seal = Seal.blank();
+        seal[0] = (byte) (number % 5);
+        Seal.line(seal, 6, 6, 40, 40, true);
+        Seal.line(seal, 40, 6, 6, 40, true);
+        Seal.line(seal, 6, 10 + number * 3, 40, 10 + number * 3, true);
+        return seal;
+    }
+
+    /** Gives the leader's country this building and cuts its seal. */
+    private static void seal(Probe leader, String seat) {
+        UUID country = Countries.of(leader.getUUID()).orElseThrow().id();
+        Stats.publish(country, new Stats.Profile(Stats.view(country).bandit(), false, 0, 0, 0, 0, java.util.Map.of(), java.util.Set.of(seat)));
+        Seals.save(leader, sign(6), true);
+    }
+
+    private static void stamp(Probe player, UUID doc) {
+        Papers.act(player, doc, Papers.STAMP, "60,250", Papers.view(player, doc).text());
     }
 
     private static String teamName(UUID town) {
