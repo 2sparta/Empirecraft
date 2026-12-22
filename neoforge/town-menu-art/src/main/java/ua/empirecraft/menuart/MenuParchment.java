@@ -218,7 +218,9 @@ final class MenuParchment {
     }
 
     private static boolean ours(Object gui) throws ReflectiveOperationException {
-        if (gui == null || !(menu.invoke(gui) instanceof ChestMenu chest)) return false;
+        // Tooltips are drawn over any screen (maps, chat, Recruits windows); only container screens have a menu.
+        // Asking another screen for one throws, which used to turn every parchment menu back into a chest.
+        if (!container(gui) || !(menu.invoke(gui) instanceof ChestMenu chest)) return false;
         return ours(((Component) title.invoke(gui)).getString(), chest.getRowCount());
     }
 
