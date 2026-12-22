@@ -34,6 +34,7 @@ final class StatsSync {
 
     static void syncAll() {
         if (RegistryData.get(EmpireRegistry.server()).frozen != null) return;
+        LandPages.sweep();
         for (Countries.Country country : Countries.all()) {
             Growth.Result growth = Growth.of(EmpireRegistry.ledger(), EmpireRegistry.catalog(), EmpireRegistry.settings(), country.id());
             Map<String, Stats.Grant> grants = new LinkedHashMap<>();

@@ -324,13 +324,14 @@ final class Villages {
         return a;
     }
 
-    /** Mayor of the holder country (or of the applicant country while the application is open), or an admin. */
+    /** Head or deputy of the holder country, the lord of the village (or of the applicant country while the application is open), or an admin. */
     static boolean mayor(CommandSourceStack source, Application a) {
         if (EmpireRegistry.admin(source)) return true;
         ServerPlayer player = source.getPlayer();
         if (player == null) return false;
         UUID country = a.status == Application.Status.ACCEPTED ? a.holder() : a.country;
-        return country != null && Countries.byId(country).map(k -> k.isLeader(player.getUUID())).orElse(false);
+        return country != null && Countries.byId(country).map(k -> ua.empirecraft.townyforge.api.Ranks.rules(k.id(), player.getUUID())).orElse(false)
+                || a.status == Application.Status.ACCEPTED && ua.empirecraft.registry.core.Lands.holds(EmpireRegistry.ledger(), a, player.getUUID());
     }
 
     private static boolean editable(CommandContext<CommandSourceStack> c, Application a) {

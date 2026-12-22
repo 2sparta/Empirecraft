@@ -93,6 +93,9 @@ final class StatePages {
                     () -> Menus.open(player, session, page));
             slot += 2;
         }
+        if (state.complete())
+            menu.put(31, Menus.icon("name", Items.NAME_TAG, "Титули", "Як у вашій державі звуть царя, князів,", "графів, довірену особу й простих людей."),
+                    () -> Menus.open(player, session, Page.TITLES));
     }
 
     private static String name(States.Field field, States.Option option) {

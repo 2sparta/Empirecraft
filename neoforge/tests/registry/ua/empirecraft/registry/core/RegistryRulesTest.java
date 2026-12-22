@@ -22,6 +22,7 @@ public final class RegistryRulesTest {
         spam(catalog);
         acceptanceRechecksLimits(catalog);
         ledgerStorage();
+        lands(catalog);
         catalogUpgrade();
         growth(catalog);
         villageEconomy(catalog);
@@ -238,6 +239,51 @@ public final class RegistryRulesTest {
         }
         check(refused, "a save from a newer version is refused, not silently damaged");
         check(Ledger.read("").applications.isEmpty(), "empty save is an empty ledger");
+    }
+
+    static void lands(Catalog c) {
+        Rules rules = new Rules(c, new Settings());
+        Ledger ledger = new Ledger();
+        UUID country = UUID.randomUUID();
+        Rules.Who tsar = new Rules.Who(UUID.randomUUID(), "Цар", country, "Русь", true);
+        Rules.Who man = new Rules.Who(UUID.randomUUID(), "Смерд", country, "Русь", false);
+        Application kyiv = accept(add(ledger, tsar, city("Київ", 0, 0)));
+        Application fort = accept(add(ledger, tsar, form(Application.Kind.SETTLEMENT, "fortress", "Застава", kyiv.id, 0, "", 400, 0)));
+        Application village = accept(add(ledger, tsar, form(Application.Kind.SETTLEMENT, "village", "Вишгород", fort.id, 0, "", 600, 0)));
+        accept(add(ledger, tsar, form(Application.Kind.BUILDING, "city", "", 0, kyiv.id, "town_hall", 0, 90)));
+        Rules.Form hut = form(Application.Kind.BUILDING, "village", "", 0, village.id, "hut", 600, 20);
+        Rules.Form newVillage = form(Application.Kind.SETTLEMENT, "village", "Нове", fort.id, 0, "", 400, 250);
+        Rules.Form newFort = form(Application.Kind.SETTLEMENT, "fortress", "Друга", kyiv.id, 0, "", -400, 0);
+        check(has(rules.check(ledger, man, city("Львів", 3000, 0), 0, 0), "лише глава держави"), "only the head registers a city");
+        check(has(rules.check(ledger, man, hut, 0, 0), "реєструє його власник") && has(rules.check(ledger, man, newVillage, 0, 0), "не ваше володіння"), "a commoner registers nothing");
+        check(rules.check(ledger, tsar, hut, 0, 0).ok() && rules.check(ledger, tsar, newVillage, 0, 0).ok(), "the head registers anything");
+        village.lord = man.player();
+        check(rules.check(ledger, man, hut, 0, 0).ok() && !rules.check(ledger, man, newVillage, 0, 0).ok(), "a village's count builds in it only");
+        village.lord = null;
+        fort.lord = man.player();
+        check(rules.check(ledger, man, hut, 0, 0).ok() && rules.check(ledger, man, newVillage, 0, 0).ok() && !rules.check(ledger, man, newFort, 0, 0).ok(),
+                "a fortress's count: its villages, no fortresses");
+        fort.lord = null;
+        kyiv.lord = man.player();
+        check(rules.check(ledger, man, hut, 0, 0).ok() && rules.check(ledger, man, newVillage, 0, 0).ok() && rules.check(ledger, man, newFort, 0, 0).ok(),
+                "a prince: fortresses and villages of his city");
+        check(Lands.holdings(ledger, country, man.player()).size() == 3 && Lands.title(ledger, country, man.player()) == kyiv, "the prince holds the city with all under it");
+        check(Lands.ordered(ledger, country).equals(List.of(kyiv, fort, village)), "the tree: city, fortress, village");
+        fort.owner = UUID.randomUUID();
+        check(!Lands.holds(ledger, fort, man.player()), "a captured fortress is out of the prince's hands");
+        fort.owner = country;
+        kyiv.lord = null;
+        fort.permits.put(man.player().toString(), "Смерд");
+        check(rules.check(ledger, man, newVillage, 0, 0).ok() && !rules.check(ledger, man, hut, 0, 0).ok() && !rules.check(ledger, man, newFort, 0, 0).ok(),
+                "a permit on the fortress lets register its villages and nothing else");
+        Ledger back = Ledger.read(ledger.write());
+        check(back.get(fort.id).permits.containsKey(man.player().toString()), "permits are saved");
+        Settings open = new Settings();
+        open.landRights = false;
+        fort.permits.clear();
+        check(new Rules(c, open).check(ledger, man, newVillage, 0, 0).ok(), "land rights can be switched off");
+        village.lord = man.player();
+        check(Lands.sweep(ledger, (k, who) -> true).isEmpty() && Lands.sweep(ledger, (k, who) -> false).equals(List.of(village)), "who left the country is found");
     }
 
     static void catalogUpgrade() {

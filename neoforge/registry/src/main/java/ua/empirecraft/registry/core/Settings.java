@@ -30,6 +30,9 @@ public final class Settings {
     /** Поселення може реєструвати лише голова країни (мер). false — будь-який житель. */
     public boolean onlyLeaderRegistersSettlements = false;
 
+    /** Реєструвати можуть глава, його довірена особа, власник землі або той, кому дали дозвіл. false: будь-який житель. */
+    public boolean landRights = true;
+
     /** Країна розбійницька, якщо назва має вигляд «<слово>_Назва» або «Назва_<слово>». */
     public List<String> banditWords = List.of("Розбійники", "Rozbiynyky", "Разбойники");
 

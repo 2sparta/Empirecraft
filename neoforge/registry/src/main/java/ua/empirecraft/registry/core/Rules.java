@@ -84,6 +84,13 @@ public final class Rules {
         boolean accepting = self != 0;
         if (settings.onlyLeaderRegistersSettlements && !who.leader() && !accepting)
             errors.add("Поселення реєструє лише голова країни.");
+        else if (settings.landRights && !who.leader() && !accepting) {
+            Application above = form.parent() == 0 ? null : ledger.get(form.parent());
+            if (type.parents().isEmpty())
+                errors.add("«" + type.name() + "» реєструє лише глава держави або довірена особа.");
+            else if (above != null && !Lands.holds(ledger, above, who.player()) && !Lands.permitted(above, who.player(), type.id()))
+                errors.add("«" + above.name + "» не ваше володіння. Реєструвати під ним може його власник або той, кому він дав дозвіл.");
+        }
         String name = form.name() == null ? "" : form.name().trim();
         if (name.length() < settings.nameMin || name.length() > settings.nameMax)
             errors.add("Назва — від " + settings.nameMin + " до " + settings.nameMax + " символів.");
@@ -168,6 +175,8 @@ public final class Rules {
         }
         if (!Objects.equals(settlement.holder(), who.country()))
             errors.add("«" + settlement.name + "» належить іншій країні.");
+        else if (settings.landRights && !who.leader() && !accepting && !type.bandit() && !Lands.holds(ledger, settlement, who.player()))
+            errors.add("Будівлі в «" + settlement.name + "» реєструє його власник, глава держави або довірена особа.");
         if (!settlement.settlementType.equals(type.id()))
             errors.add("«" + settlement.name + "» — не " + type.name().toLowerCase(Locale.ROOT) + ".");
         Catalog.BuildingType building = catalog.buildings.get(form.buildingType());

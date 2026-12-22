@@ -72,6 +72,11 @@ public final class Application {
     public String reason = "";
     /** SETTLEMENT: the country that holds it now (changes on capture). Starts as {@link #country}. */
     public UUID owner;
+    /** SETTLEMENT: the prince or count who holds it; null = whoever holds the place above it, in the end the tsar. */
+    public UUID lord;
+    public String lordName = "";
+    /** SETTLEMENT: people allowed to register what stands under it without owning it: player id to name. */
+    public final Map<String, String> permits = new LinkedHashMap<>();
     /** Notes for the administrator found at submission (distances and the like); never block on their own. */
     public final List<String> warnings = new ArrayList<>();
     /** Free fields for later stages (village resource, chests...). */

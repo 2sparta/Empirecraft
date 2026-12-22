@@ -5,6 +5,7 @@ import ua.empirecraft.diplomacy.Ink;
 import ua.empirecraft.diplomacy.Papers;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Treaties;
+import ua.empirecraft.townyforge.api.Ranks;
 import ua.empirecraft.townyforge.api.States;
 import ua.empirecraft.townyforge.api.Stats;
 
@@ -298,6 +299,7 @@ public final class InGameTest {
         orders(mayor);
         papers(mayor, chief, tramp, console);
         mirror(console);
+        lands(mayor, chief, console, ids);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -374,7 +376,9 @@ public final class InGameTest {
             click(mayor, 30);
         });
         STEPS.add(() -> {
-            check(name(mayor, 0).contains("Вишгород - рівень 1") && lore(mayor, 0).contains("До рівня 2: розвиток 3"), "village page shows level: " + name(mayor, 0));
+            int village = buttons(mayor).stream().filter(slot -> name(mayor, slot).equals("Вишгород")).findFirst().orElse(-1);
+            check(village >= 0 && lore(mayor, village).contains("Рівень 1") && lore(mayor, village).contains("до наступного 3"),
+                    "the holdings show the village's level: " + (village < 0 ? buttons(mayor) : lore(mayor, village)));
             mayor.closeContainer();
             runConsole(console, "emc stats show Тестова_Русь");
             check(console.heardText("Розвиток: 3,5"), "admin sees the stats");
@@ -1081,7 +1085,7 @@ public final class InGameTest {
         check("EmpireCraft · Держава".equals(mayor.menuTitle) && filled.containsAll(List.of(4, 10, 12, 14, 16, 49))
                 && buttons.size() <= 10, "the town page fits the ledger layout: " + mayor.menuTitle + " " + filled);
         // every other page is drawn by menu-art Ledger too: heading from the title, body from slots 0-44, navigation 45-53
-        for (String page : List.of("Рекрути", "Села")) {
+        for (String page : List.of("Рекрути", "Володіння")) {
             int at = -1;
             for (int slot = 0; slot < 54; slot++) if (name(mayor, slot).startsWith(page)) at = slot;
             if (at < 0) continue;
@@ -1232,8 +1236,8 @@ public final class InGameTest {
             Papers.act(chief, doc[0], Papers.SIGN, "B", "");
             check(chief.heardText("Стіл дипломатії") && !Treaties.active(a, b, "NONAGGRESSION"),
                     "no diplomacy table on side B, no treaty: " + chief.last());
-            Papers.appoint(mayor, tramp, true);
-            check(mayor.heardText("лише житель"), "only a resident can be an adviser: " + mayor.last());
+            run(mayor, "emc land deputy set " + tramp.getGameProfile().getName());
+            check(mayor.heardText("Такого жителя у вашій країні немає"), "only a resident can be the deputy: " + mayor.last());
             // Peace needs no table: a war, a paper, two signatures.
             runConsole(console, "emc diplo war Русь_Тестова Вовча_Зграя");
             check(Treaties.atWar(a, b), "admin declares war for the peace paper");
@@ -1313,6 +1317,134 @@ public final class InGameTest {
                     && "Нова_Земля".equals(nation.get().nationName()) && Papers.head(nation.get().id(), founder.getUUID()),
                     "the paper speaks for the country itself, its mayor at the head: " + founder.last());
         });
+    }
+
+    /** Titles, land, permits and the deputy: every role sees its own menu and may do only its own things. */
+    private static void lands(Probe mayor, Probe chief, Console console, int[] ids) {
+        Probe[] p = new Probe[1];
+        int[] at = new int[3];
+        STEPS.add(() -> {
+            var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
+            at[0] = ledger.settlementByName("Острог").id;
+            at[1] = ledger.settlementByName("Слобода").id;
+            Probe lord = p[0] = probe(server.overworld(), "itest_lord", 1000, 70, 1000);
+            server.getProfileCache().add(lord.getGameProfile());
+            online(lord, true);
+            run(mayor, "town add itest_lord");
+            Papers.saveSignature(lord, scribble());
+            openTown(lord);
+            check(buttons(lord).equals(List.of(4, 34, 38, 49)), "a commoner has provisions and the signature only: " + buttons(lord));
+            check(lore(lord, 4).contains("Смерд Тестова_Русь") && lore(lord, 4).contains("Київ"), "the commoner's title and the main city: " + lore(lord, 4));
+            clearCooldown();
+            run(lord, "emc buildings building " + at[1] + " well at 1760 70 1010");
+            check(idFrom(lord.last()) == 0 && lord.heardText("реєструє його власник"), "a commoner registers nothing: " + lord.last());
+            run(lord, "emc land grant " + at[0] + " itest_lord");
+            check(lord.heardText("Володіння роздає"), "nobody gives land to himself: " + lord.last());
+            openTown(mayor);
+            check(buttons(mayor).equals(List.of(4, 10, 12, 14, 16, 28, 30, 32, 34, 36, 38, 40, 42, 49)), "the tsar's menu: " + buttons(mayor));
+            press(mayor, "Володіння");
+            check(name(mayor, 0).equals("Київ") && buttons(mayor).size() >= 5, "the whole country as a tree: " + buttons(mayor));
+            openTown(mayor);
+            press(mayor, "Жителі");
+            check(lore(mayor, 0).contains("Цар Тестова_Русь"), "the tsar comes first: " + lore(mayor, 0));
+            press(mayor, "itest_lord");
+            press(mayor, "Надати володіння");
+            press(mayor, "Острог");
+            check(Ranks.describe(lord.getUUID()).equals("Граф Острог") && lord.heardText("Ви тепер володієте «Острог»"), "a fortress makes a count: " + Ranks.describe(lord.getUUID()));
+            openTown(lord);
+            check(buttons(lord).equals(List.of(4, 10, 12, 14, 16, 28, 30, 34, 38, 49)), "the count's menu: " + buttons(lord));
+            press(lord, "Володіння");
+            check(name(lord, 0).equals("Острог") && name(lord, 1).equals("Слобода") && lore(lord, 1).contains("через «Острог»"),
+                    "the fortress with its village: " + lore(lord, 1));
+            press(lord, "Слобода");
+            press(lord, "Ресурси й скрині");
+            check("EmpireCraft · Село: ресурси й скрині".equals(lord.menuTitle), "the count runs his village: " + lord.menuTitle);
+            clearCooldown();
+            run(lord, "emc buildings building " + at[1] + " well at 1760 70 1010");
+            at[2] = idFrom(lord.last());
+            check(at[2] > 0, "the count registers buildings in his village: " + lord.last());
+            run(lord, "emc buildings withdraw " + at[2]);
+            clearCooldown();
+            run(lord, "emc buildings building " + ids[0] + " court at 1000 70 1120");
+            check(idFrom(lord.last()) == 0 && lord.heardText("Будівлі в «Київ» реєструє"), "but not in the city above him: " + lord.last());
+        });
+        STEPS.add(() -> {
+            Probe lord = p[0];
+            run(mayor, "emc land grant " + ids[0] + " itest_lord");
+            check(Ranks.describe(lord.getUUID()).equals("Князь Київ"), "a city makes a prince: " + Ranks.describe(lord.getUUID()));
+            run(lord, "emc land title prince Самозванець");
+            check(lord.heardText("лише глава держави"), "only the tsar renames titles: " + lord.last());
+            run(mayor, "emc land title prince великий князь");
+            run(lord, "town title");
+            check(Ranks.describe(lord.getUUID()).equals("Великий князь Київ") && lord.heardText("Великий князь Київ"), "the country's own title: " + lord.last());
+            run(mayor, "emc land title prince 1234");
+            check(mayor.heardText("Титул це 2-20 літер"), "a title is made of letters: " + mayor.last());
+            // the deputy: the tsar's menu, treaty papers, but no settings
+            openTown(mayor);
+            press(mayor, "Жителі");
+            press(mayor, "itest_lord");
+            press(mayor, "Призначити");
+            UUID country = Countries.of(mayor.getUUID()).orElseThrow().id();
+            check(Ranks.deputy(country).filter(lord.getUUID()::equals).isPresent() && lord.heardText("довірена особа"), "the deputy is appointed: " + lord.last());
+            openTown(lord);
+            check(buttons(lord).equals(buttons(mayor(mayor))), "the deputy has the tsar's menu: " + buttons(lord));
+            press(lord, "Жителі");
+            press(lord, "itest_lord");
+            check(!buttons(lord).contains(24), "the deputy appoints no deputy: " + buttons(lord));
+            run(lord, "emc land deputy clear");
+            check(lord.heardText("призначає лише глава"), "nor by command: " + lord.last());
+            Papers.giveBlank(lord);
+            check(paperIn(lord) != null, "the deputy writes treaties: " + lord.last());
+            // an adviser from before 1.3.0 becomes the deputy
+            run(mayor, "emc land deputy clear");
+            check(Ranks.deputy(country).isEmpty(), "dismissed");
+            var data = (ua.empirecraft.diplomacy.DiploData) call("ua.empirecraft.diplomacy.Papers", "data");
+            UUID nation = Countries.of(mayor.getUUID()).orElseThrow().nation();
+            data.advisers.put(nation, new java.util.LinkedHashMap<>(java.util.Map.of(lord.getUUID(), "itest_lord")));
+            call("ua.empirecraft.diplomacy.Papers", "adoptAdvisers");
+            check(Ranks.deputy(country).isPresent() && data.advisers.isEmpty(), "an old adviser is the deputy now");
+            run(mayor, "emc land deputy clear");
+        });
+        STEPS.add(() -> {
+            Probe lord = p[0];
+            run(mayor, "emc land revoke " + ids[0]);
+            run(mayor, "emc land revoke " + at[0]);
+            check(Ranks.describe(lord.getUUID()).equals("Смерд Тестова_Русь"), "without land a commoner again: " + Ranks.describe(lord.getUUID()));
+            // a permit: may register a village under the fortress, owns nothing
+            openTown(mayor);
+            press(mayor, "Володіння");
+            press(mayor, "Острог");
+            press(mayor, "Дозволи");
+            press(mayor, "itest_lord");
+            check(lord.heardText("Вам дозволено реєструвати села під «Острог»"), "the permit is announced: " + lord.last());
+            openTown(lord);
+            check(buttons(lord).equals(List.of(4, 28, 34, 38, 49)), "a permit opens the registry: " + buttons(lord));
+            clearCooldown();
+            run(lord, "emc buildings settlement village under " + at[0] + " at 1600 70 1250 Дозволене");
+            int id = idFrom(lord.last());
+            check(id > 0, "a village under the permitted fortress: " + lord.last());
+            run(lord, "emc buildings withdraw " + id);
+            clearCooldown();
+            run(lord, "emc buildings settlement fortress under " + ids[0] + " at 1000 70 1400 Самовільна");
+            check(idFrom(lord.last()) == 0 && lord.heardText("не ваше володіння"), "no permit for the city: " + lord.last());
+            // who leaves the country loses land and permits
+            run(mayor, "emc land grant " + at[0] + " itest_lord");
+            run(lord, "town leave");
+            call("ua.empirecraft.registry.StatsSync", "syncAll");
+            var fort = ((ua.empirecraft.registry.core.Ledger) ledger()).get(at[0]);
+            check(fort.lord == null && fort.permits.isEmpty(), "the land went back to the tsar");
+            run(mayor, "emc land title prince звичайний князь");
+            online(lord, false);
+        });
+    }
+
+    private static void openTown(Probe player) {
+        call("ua.empirecraft.registry.Menus", "openTown", player);
+    }
+
+    private static Probe mayor(Probe mayor) {
+        openTown(mayor);
+        return mayor;
     }
 
     /** Countries, residents, wars and alliances of the towns mod show up in Villager Recruits by themselves. */

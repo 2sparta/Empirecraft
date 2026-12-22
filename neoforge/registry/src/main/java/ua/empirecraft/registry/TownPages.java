@@ -3,6 +3,7 @@ package ua.empirecraft.registry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 import ua.empirecraft.diplomacy.Papers;
@@ -10,8 +11,9 @@ import ua.empirecraft.registry.Menus.Page;
 import ua.empirecraft.registry.Menus.RegistryMenu;
 import ua.empirecraft.registry.Menus.Session;
 import ua.empirecraft.registry.core.Application;
-import ua.empirecraft.registry.core.Growth;
+import ua.empirecraft.registry.core.Lands;
 import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Ranks;
 import ua.empirecraft.townyforge.api.Stats;
 
 /**
@@ -34,12 +36,21 @@ final class TownPages {
         Stats.View v = Stats.view(country.id());
         List<String> lines = Stats.lines(country.id());
         boolean bandit = v.bandit();
-        StatePages.button(player, session, menu, country);
+        UUID me = player.getUUID();
+        boolean rules = Ranks.rules(country.id(), me), lord = !rules && !LandPages.visible(player).isEmpty();
+        if (rules) StatePages.button(player, session, menu, country);
+        Application main = ua.empirecraft.registry.core.RecruitPoints.main(RecruitHire.options(country));
         menu.put(4, Menus.icon(bandit ? "red_flag" : "crown", Items.WHITE_BANNER, country.name() + (bandit ? " (розбійники)" : ""),
-                "Жителів: " + country.residents().size(),
-                "Альянс: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName())), null);
+                "Ваш титул: " + Ranks.describe(me), "Жителів: " + country.residents().size(),
+                "Альянс: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName()),
+                "Головне поселення: " + (main == null ? "немає" : main.name)), null);
         // A new country starts with two buttons, the signature and the settings; the rest comes when both are done.
         if (StatePages.missing(player) != null) return;
+        menu.put(34, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
+        if (rules || lord || Lands.mayRegister(EmpireRegistry.ledger(), country.id(), me))
+            menu.put(28, Menus.icon("castle", Items.STONE_BRICKS, "Будівлі й заявки", "Реєстр поселень і будівель: /emc buildings"),
+                    () -> Menus.openHome(player));
+        if (!rules && !lord) return;
         menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
                 "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша, бібліотека, будівлі лігва.",
                 "Витрачається на найм рекрутів."), null);
@@ -52,23 +63,26 @@ final class TownPages {
         menu.put(16, Menus.icon("wheat", Items.WOODEN_SWORD, lines.get(3),
                 "Скликане ополчення / скільки можна скликати.", "Лише села 3-го рівня й вище:", "база 2 + корчма, кузня, вежа, майданчик.",
                 "Максимум 100."), null);
-        menu.put(28, Menus.icon("castle", Items.STONE_BRICKS, "Будівлі й заявки", "Реєстр поселень і будівель: /emc buildings"),
-                () -> Menus.openHome(player));
-        menu.put(30, Menus.icon("map", Items.HAY_BLOCK, "Села й рівні", "Рівень кожного села, ополчення й люди."), () -> {
+        menu.put(30, Menus.icon("map", Items.MAP, "Володіння",
+                rules ? "Усі міста, фортеці й села держави:" : "Ваші міста, фортеці й села:", "координати, рівень, власник, дозволи."), () -> {
             session.offset = 0;
-            Menus.open(player, session, Page.VILLAGES);
+            Menus.open(player, session, Page.HOLDINGS);
         });
+        if (!rules) return;
         menu.put(32, Menus.icon("recruitment", Items.IRON_HELMET, "Рекрути", "Ціни найму й доступні загони."),
                 () -> Menus.open(player, session, Page.RECRUITS));
-        menu.put(34, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
-        if (net.neoforged.fml.ModList.get().isLoaded("empirecraft_feudal"))
-            menu.put(40, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
+        menu.put(40, Menus.icon("people", Items.PLAYER_HEAD, "Жителі", "Титули й володіння жителів,", "призначення довіреної особи."), () -> {
+            session.offset = 0;
+            Menus.open(player, session, Page.RESIDENTS);
+        });
         menu.put(42, Menus.icon("union", Items.PAPER, "Дипломатія: аркуш договору",
                 "Чистий пергамент для договору з іншою державою:", "союз, ненапад, торгівля, прохід або мир.",
-                "Складають і підписують глава держави та її радники.", "Радник: /diplo adviser add <гравець>"), () -> {
+                "Складають і підписують глава держави", "та довірена особа. Потрібен «Стіл дипломатії»."), () -> {
             Papers.giveBlank(player);
             player.closeContainer();
         });
+        if (net.neoforged.fml.ModList.get().isLoaded("empirecraft_feudal"))
+            menu.put(44, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
     }
 
     /** The player's hand-drawn signature; until there is one, the rest of the menu is locked. */
@@ -150,36 +164,10 @@ final class TownPages {
         Menus.open(player, session, Page.RECRUITS);
     }
 
-    static void villages(ServerPlayer player, Session session, RegistryMenu menu) {
-        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", "До меню держави"), () -> Menus.open(player, session, Page.TOWN));
-        Optional<Countries.Country> found = Countries.of(player.getUUID());
-        List<Growth.Village> villages = found.isEmpty() ? List.of()
-                : Growth.of(EmpireRegistry.ledger(), EmpireRegistry.catalog(), EmpireRegistry.settings(), found.get().id()).villages();
-        double[] levels = EmpireRegistry.settings().villageLevels;
-        Menus.list(player, session, menu, villages, village -> {
-            String next = village.level() - 1 < levels.length
-                    ? "До рівня " + (village.level() + 1) + ": розвиток " + num(levels[village.level() - 1]) : "Максимальний рівень";
-            return Menus.glint(Menus.settlementIcon("village", village.name() + " - рівень " + village.level(),
-                    "Розвиток села: " + num(village.development()), next,
-                    "Ополчення: " + num(village.militia()) + (village.level() < EmpireRegistry.settings().militiaMinLevel ? " (з 3-го рівня)" : ""),
-                    "Людей за добу: +" + num(village.manpowerDaily()), resourceLine(village.id()), "Клік - ресурси й скрині села"), village.level() >= 5);
-        }, village -> {
-            session.view = village.id();
-            Menus.open(player, session, Page.VILLAGE);
-        }, "Прийнятих сіл ще немає. Подайте анкету на село: /emc buildings");
-    }
-
-    private static String resourceLine(int id) {
-        ua.empirecraft.registry.core.VillageEconomy.State state = EmpireRegistry.ledger().villages.get(id);
-        if (state == null || state.resource.isBlank()) return "Ресурс: не вибрано";
-        var r = Villages.config().resources.get(state.resource);
-        return "Ресурс: " + (r == null ? state.resource : r.name) + ", скринь " + state.chests.size();
-    }
-
     /** One village: resource type, chests, what waits in the village store. */
     static void village(ServerPlayer player, Session session, RegistryMenu menu) {
         Application a = EmpireRegistry.ledger().get(session.view);
-        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", "До списку сіл"), () -> Menus.open(player, session, Page.VILLAGES));
+        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", "До володіння"), () -> Menus.open(player, session, Page.HOLDING));
         menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
         if (!Villages.isVillage(a)) return;
         List<String> info = Villages.describe(a);

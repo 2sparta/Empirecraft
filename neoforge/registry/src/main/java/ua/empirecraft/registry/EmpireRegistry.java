@@ -44,6 +44,7 @@ import ua.empirecraft.registry.core.Ledger;
 import ua.empirecraft.registry.core.Rules;
 import ua.empirecraft.registry.core.Settings;
 import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Ranks;
 
 /**
  * Building and settlement registry: {@code /emc buildings}. Players file forms, administrators accept or reject them
@@ -89,6 +90,7 @@ public final class EmpireRegistry {
 
     private static void onStarting(ServerStartingEvent event) {
         server = event.getServer();
+        Ranks.lords(LandPages::title);
         reload();
         List<String> unknown = new java.util.ArrayList<>();
         for (Catalog.SettlementType s : catalog().settlements.values()) if (Menus.item(s.icon()) == net.minecraft.world.item.Items.PAPER) unknown.add(s.icon());
@@ -234,7 +236,7 @@ public final class EmpireRegistry {
         Optional<Countries.Country> country = Countries.of(player.getUUID());
         return new Rules.Who(player.getUUID(), player.getGameProfile().getName(),
                 country.map(Countries.Country::id).orElse(null), country.map(Countries.Country::name).orElse(""),
-                country.map(c -> c.isLeader(player.getUUID())).orElse(false));
+                country.map(c -> Ranks.rules(c.id(), player.getUUID())).orElse(false));
     }
 
     // ---- actions ----

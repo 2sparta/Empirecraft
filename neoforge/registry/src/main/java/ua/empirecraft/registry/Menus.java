@@ -45,7 +45,9 @@ final class Menus {
         PICK_TYPE("Тип поселення"), PICK_PARENT("Кому підпорядковане"), PICK_SETTLEMENT("Оберіть поселення"), PICK_BUILDING("Оберіть будівлю"),
         MINE("Мої заявки"), ADMIN("Панель адміністратора"), VIEW("Заявка"),
         TOWN("Держава"), STATE("Налаштування держави"), CULTURE("Культура"), RELIGION("Віра"), GOVERNMENT("Тип правління"),
-        RECRUITS("Рекрути"), VILLAGES("Села й рівні"), VILLAGE("Село: ресурси й скрині");
+        RECRUITS("Рекрути"), VILLAGE("Село: ресурси й скрині"),
+        HOLDINGS("Володіння"), HOLDING("Володіння: поселення"), LORD("Кому передати"), PERMITS("Дозволи на реєстрацію"),
+        RESIDENTS("Жителі"), RESIDENT("Житель"), GRANT("Надати володіння"), TITLES("Титули");
 
         final String title;
 
@@ -83,6 +85,8 @@ final class Menus {
         /** Buildings of a city are too many for one page: the chosen group, or empty for the list of groups. */
         String group = "";
         Page back = Page.MINE;
+        /** The resident whose page is open. */
+        UUID person;
         Application.Status filter = Application.Status.NEW;
         boolean all;
         String search = "";
@@ -164,6 +168,7 @@ final class Menus {
             player.sendSystemMessage(EmpireRegistry.header(missing));
             page = Page.TOWN;
         }
+        if (!LandPages.open(player, page)) page = Page.TOWN;
         if (page != session.page) session.pending = "";
         session.page = page;
         session.expires = System.nanoTime() + TimeUnit.MINUTES.toNanos(10);
@@ -242,8 +247,15 @@ final class Menus {
             case STATE -> StatePages.state(player, session, menu);
             case CULTURE, RELIGION, GOVERNMENT -> StatePages.choose(player, session, menu);
             case RECRUITS -> TownPages.recruits(player, session, menu);
-            case VILLAGES -> TownPages.villages(player, session, menu);
             case VILLAGE -> TownPages.village(player, session, menu);
+            case HOLDINGS -> LandPages.holdings(player, session, menu);
+            case HOLDING -> LandPages.holding(player, session, menu);
+            case LORD -> LandPages.lord(player, session, menu);
+            case PERMITS -> LandPages.permits(player, session, menu);
+            case RESIDENTS -> LandPages.residents(player, session, menu);
+            case RESIDENT -> LandPages.resident(player, session, menu);
+            case GRANT -> LandPages.grantPage(player, session, menu);
+            case TITLES -> LandPages.titles(player, session, menu);
         }
     }
 
@@ -438,7 +450,9 @@ final class Menus {
         Catalog.SettlementType type = EmpireRegistry.catalog().settlements.get(draft.settlementType);
         Rules.Who who = EmpireRegistry.who(player);
         List<Application> options = type == null || who.country() == null ? List.of()
-                : EmpireRegistry.ledger().settlements(who.country()).stream().filter(a -> type.parents().contains(a.settlementType)).toList();
+                : EmpireRegistry.ledger().settlements(who.country()).stream().filter(a -> type.parents().contains(a.settlementType))
+                .filter(a -> !EmpireRegistry.settings().landRights || who.leader() || ua.empirecraft.registry.core.Lands.holds(EmpireRegistry.ledger(), a, who.player())
+                        || ua.empirecraft.registry.core.Lands.permitted(a, who.player(), type.id())).toList();
         list(player, session, menu, options, a -> settlementIcon(a.settlementType, typeName(a.settlementType) + " «" + a.name + "»",
                 "Координати: " + a.coords(), "Натисніть, щоб обрати"), a -> {
             draft.parent = a.id;
@@ -450,7 +464,9 @@ final class Menus {
     private static void pickSettlement(ServerPlayer player, Session session, RegistryMenu menu) {
         Draft draft = session.buildingDraft;
         Rules.Who who = EmpireRegistry.who(player);
-        List<Application> options = who.country() == null ? List.of() : EmpireRegistry.ledger().settlements(who.country(), draft.settlementType);
+        List<Application> options = who.country() == null ? List.of() : EmpireRegistry.ledger().settlements(who.country(), draft.settlementType).stream()
+                .filter(a -> !EmpireRegistry.settings().landRights || who.leader() || a.bandit
+                        || ua.empirecraft.registry.core.Lands.holds(EmpireRegistry.ledger(), a, who.player())).toList();
         list(player, session, menu, options, a -> settlementIcon(a.settlementType, a.name,
                 "Координати: " + a.coords(), "Будівель прийнято: " + EmpireRegistry.ledger().buildings(a.id).size(), "Натисніть, щоб обрати"), a -> {
             draft.settlement = a.id;
@@ -701,7 +717,7 @@ final class Menus {
             return icon("help", Items.OAK_SIGN, "Країна: немає", "Створіть країну (/town new <назва>)", "або вступіть до наявної.");
         return icon(bandit ? "red_flag" : "crown", bandit ? Items.RED_BANNER : Items.GOLDEN_HELMET, "Країна: " + who.countryName(),
                 bandit ? "Розбійницька країна: лігво й будівлі лігва." : "Звичайна країна: села, міста, фортеці.",
-                who.leader() ? "Ви - голова країни." : "Ви - житель країни.", "Підставляється автоматично.");
+                "Ваш титул: " + ua.empirecraft.townyforge.api.Ranks.describe(who.player()), "Підставляється автоматично.");
     }
 
     private static String parentNames(Catalog.SettlementType type) {
