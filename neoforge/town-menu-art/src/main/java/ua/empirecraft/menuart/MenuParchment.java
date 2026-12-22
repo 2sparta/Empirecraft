@@ -39,6 +39,10 @@ final class MenuParchment {
     private static Field current;
     private static Method instance;
     static boolean broken;
+    /** A screen whose drawing failed stays a plain chest; the next one is tried again. */
+    private static Object failed;
+    private static int failures;
+    private static final int GIVE_UP = 10;
     // Zoom: the parchment menu is drawn larger than vanilla's 176×222, as large as the screen allows.
     private static Method renderScreen, preScreen, preGraphics, preMouseX, preMouseY, prePartial, mouseScreen, mouseX, mouseY;
     private static Method click, release, drag, scroll, clickButton, releaseButton, dragButton, dragDX, dragDY, scrollDX, scrollDY;
@@ -85,7 +89,7 @@ final class MenuParchment {
             registerZoom(events, stack);
             Ledger.register();
         } catch (ReflectiveOperationException | RuntimeException ex) {
-            off(ex);
+            fail(null, ex);
         }
     }
 
@@ -146,9 +150,10 @@ final class MenuParchment {
 
     private static void zoomRender(Event event) {
         if (broken || inside || renderScreen == null) return;
+        Object gui = null;
         try {
-            Object gui = preScreen.invoke(event);
-            if (!container(gui) || !ours(gui)) return;
+            gui = preScreen.invoke(event);
+            if (!container(gui) || !ours(gui) || plain(gui)) return;
             int w = width.getInt(gui), h = height.getInt(gui);
             float z = zoom(w, h);
             if (z <= 1F) return;
@@ -172,15 +177,16 @@ final class MenuParchment {
                 pop.invoke(stack);
             }
         } catch (ReflectiveOperationException | RuntimeException ex) {
-            off(ex);
+            fail(gui, ex);
         }
     }
 
     private static void zoomMouse(Event event) {
         if (broken || inside || renderScreen == null) return;
+        Object gui = null;
         try {
-            Object gui = mouseScreen.invoke(event);
-            if (!container(gui) || !ours(gui)) return;
+            gui = mouseScreen.invoke(event);
+            if (!container(gui) || !ours(gui) || plain(gui)) return;
             int w = width.getInt(gui), h = height.getInt(gui);
             float z = zoom(w, h);
             if (z <= 1F) return;
@@ -199,7 +205,7 @@ final class MenuParchment {
                 inside = false;
             }
         } catch (ReflectiveOperationException | RuntimeException ex) {
-            off(ex);
+            fail(gui, ex);
         }
     }
 
@@ -218,9 +224,10 @@ final class MenuParchment {
 
     private static void safe(Event event, boolean background) {
         if (broken) return;
+        Object gui = null;
         try {
-            Object gui = screen.invoke(event);
-            if (!ours(gui)) return;
+            gui = screen.invoke(event);
+            if (!ours(gui) || plain(gui)) return;
             Object g = graphics.invoke(event), stack = pose.invoke(g);
             int x = (int) left.invoke(gui), y = (int) top.invoke(gui);
             if (background) {
@@ -247,15 +254,16 @@ final class MenuParchment {
             blit.invoke(g, TEXTURE, -MARGIN, INVENTORY_TOP, 0F, (float) from, SHEET_W, SHEET_H - from, 256, 256);
             pop.invoke(stack);
         } catch (ReflectiveOperationException | RuntimeException ex) {
-            off(ex);
+            fail(gui, ex);
         }
     }
 
     private static void tooltip(Event event) {
         if (broken) return;
+        Object gui = null;
         try {
-            Object gui = current.get(instance.invoke(null));
-            if (!ours(gui)) return;
+            gui = current.get(instance.invoke(null));
+            if (!ours(gui) || plain(gui)) return;
             if (Ledger.ours((net.minecraft.client.gui.screens.Screen) gui)) {
                 // the ledger draws its own tooltips at its own buttons
                 if (!Ledger.drawingTooltip) ((ICancellableEvent) event).setCanceled(true);
@@ -264,12 +272,34 @@ final class MenuParchment {
             if (hovered.invoke(gui) instanceof Slot slot && slot.container instanceof Inventory)
                 ((ICancellableEvent) event).setCanceled(true);
         } catch (ReflectiveOperationException | RuntimeException ex) {
-            off(ex);
+            fail(gui, ex);
         }
     }
 
-    private static void off(Exception ex) {
-        broken = true;
-        org.slf4j.LoggerFactory.getLogger(MenuArt.ID).warn("Parchment menus are off: {}", ex.toString());
+    static boolean plain(Object gui) {
+        return broken || gui != null && gui == failed;
+    }
+
+    /**
+     * One failed frame must not turn every menu back into a chest until the game restarts: only this screen goes
+     * plain, and the player is told why, so the reason can be reported. Missing client classes (no screen) or too many
+     * failures switch the sheet off for good.
+     */
+    private static void fail(Object gui, Exception ex) {
+        Throwable cause = ex instanceof java.lang.reflect.InvocationTargetException wrapped && wrapped.getCause() != null
+                ? wrapped.getCause() : ex;
+        failed = gui;
+        if (gui == null || ++failures >= GIVE_UP) broken = true;
+        org.slf4j.LoggerFactory.getLogger(MenuArt.ID).warn(broken ? "Parchment menus are off until restart"
+                : "Parchment menu failed, this screen stays a chest", cause);
+        try {
+            if (instance == null) return;
+            Object mc = instance.invoke(null);
+            if (mc.getClass().getField("player").get(mc) instanceof net.minecraft.world.entity.player.Player player)
+                player.displayClientMessage(Component.literal(
+                        "§e[EmpireCraft] Меню не намалювалось, тому це звичайна скриня. Пришліть latest.log. Помилка: " + cause), false);
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            // the log has the reason
+        }
     }
 }
