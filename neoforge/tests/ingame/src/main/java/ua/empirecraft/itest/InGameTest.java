@@ -1341,7 +1341,7 @@ public final class InGameTest {
             run(lord, "emc land grant " + at[0] + " itest_lord");
             check(lord.heardText("Володіння роздає"), "nobody gives land to himself: " + lord.last());
             openTown(mayor);
-            check(buttons(mayor).equals(List.of(4, 10, 12, 14, 16, 28, 30, 32, 34, 36, 38, 40, 42, 49)), "the tsar's menu: " + buttons(mayor));
+            check(buttons(mayor).equals(List.of(4, 10, 12, 14, 16, 28, 30, 32, 34, 36, 38, 40, 42, 44, 49)), "the tsar's menu: " + buttons(mayor));
             press(mayor, "Володіння");
             check(name(mayor, 0).equals("Київ") && buttons(mayor).size() >= 5, "the whole country as a tree: " + buttons(mayor));
             openTown(mayor);
@@ -1367,9 +1367,11 @@ public final class InGameTest {
             clearCooldown();
             run(lord, "emc buildings building " + ids[0] + " court at 1000 70 1120");
             check(idFrom(lord.last()) == 0 && lord.heardText("Будівлі в «Київ» реєструє"), "but not in the city above him: " + lord.last());
+            online(lord, false);
         });
         STEPS.add(() -> {
             Probe lord = p[0];
+            online(lord, true);
             run(mayor, "emc land grant " + ids[0] + " itest_lord");
             check(Ranks.describe(lord.getUUID()).equals("Князь Київ"), "a city makes a prince: " + Ranks.describe(lord.getUUID()));
             run(lord, "emc land title prince Самозванець");
@@ -1404,9 +1406,11 @@ public final class InGameTest {
             call("ua.empirecraft.diplomacy.Papers", "adoptAdvisers");
             check(Ranks.deputy(country).isPresent() && data.advisers.isEmpty(), "an old adviser is the deputy now");
             run(mayor, "emc land deputy clear");
+            online(lord, false);
         });
         STEPS.add(() -> {
             Probe lord = p[0];
+            online(lord, true);
             run(mayor, "emc land revoke " + ids[0]);
             run(mayor, "emc land revoke " + at[0]);
             check(Ranks.describe(lord.getUUID()).equals("Смерд Тестова_Русь"), "without land a commoner again: " + Ranks.describe(lord.getUUID()));
