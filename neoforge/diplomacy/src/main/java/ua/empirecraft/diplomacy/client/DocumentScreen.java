@@ -14,8 +14,9 @@ import ua.empirecraft.diplomacy.Net;
 import ua.empirecraft.diplomacy.Papers;
 
 /**
- * One treaty paper. While it is a draft in the hands of side A, the kind, the other nation and the text can
- * be changed; the two signature boxes at the bottom are pressed to sign. Everything is decided by the server,
+ * One paper: a treaty, a petition, a charter or a free sheet. While it is a draft in its author's hands, the choices
+ * between the arrows and the text can be changed; the two boxes at the bottom are pressed to sign with the saved
+ * signature or one drawn on the spot, and «Печатка» presses the seal at the next click. Everything is decided by the server,
  * which answers each press with a fresh view.
  */
 final class DocumentScreen extends Screen {
@@ -24,18 +25,26 @@ final class DocumentScreen extends Screen {
     private static final int[] BOX_A = {17, 230, 104, 40}, BOX_B = {129, 230, 104, 40};
     private static final int[] KIND_PREV = {16, 31, 14, 13}, KIND_NEXT = {220, 31, 14, 13};
     private static final int[] PARTY_PREV = {16, 59, 14, 13}, PARTY_NEXT = {220, 59, 14, 13};
-    private static final int[] CLOSE = {W - 32, 8, 13, 13}, COPY = {17, 8, 46, 13};
+    private static final int[] CLOSE = {W - 32, 8, 13, 13}, COPY = {17, 8, 40, 13}, STAMP = {W - 86, 8, 50, 13};
+    /** The question «which signature» over the sheet. */
+    private static final int[] ASK = {30, 168, 190, 52}, SAVED = {38, 190, 84, 16}, ANEW = {128, 190, 84, 16};
+    private static final float WAX = 0.6f;
     private static final int MAX_LINES = 14;
-    private final Sheet sheet = new Sheet("document", W, H);
+    private final Sheet sheet;
     private DocView view;
-    private int[] runsA, runsB;
+    private int[] runsA, runsB, runsSeal;
+    private List<int[]> runsStamps;
+    private boolean stamping;
+    /** The box waiting for the choice of a signature, "A" or "B", or null. */
+    private String asking;
     private StringBuilder text;
     private String sent;
     private int cursor;
     private long blink;
 
     DocumentScreen(DocView view) {
-        super(Component.literal("Договір"));
+        super(Component.literal(view.heading()));
+        sheet = new Sheet(view.sheet(), W, H);
         update(view);
     }
 
@@ -48,6 +57,10 @@ final class DocumentScreen extends Screen {
         view = fresh;
         runsA = Ink.runs(fresh.sigA().length == Ink.BYTES ? fresh.sigA() : null);
         runsB = Ink.runs(fresh.sigB().length == Ink.BYTES ? fresh.sigB() : null);
+        runsSeal = ua.empirecraft.diplomacy.Seal.runs(fresh.seal());
+        runsStamps = fresh.stamps().stream().map(mark -> ua.empirecraft.diplomacy.Seal.runs(mark.seal())).toList();
+        if (!fresh.canStamp() || fresh.seal().length == 0) stamping = false;
+        asking = null;
         if (!sameText || !fresh.editable()) {
             text = new StringBuilder(fresh.text());
             cursor = text.length();
@@ -69,40 +82,53 @@ final class DocumentScreen extends Screen {
         double mx = sheet.x(mouseX), my = sheet.y(mouseY);
         sheet.begin(g);
         Sheet.button(g, font, CLOSE[0], CLOSE[1], CLOSE[2], CLOSE[3], "×", on(CLOSE, mx, my), true);
-        Sheet.button(g, font, COPY[0], COPY[1], COPY[2], COPY[3], "Копія", on(COPY, mx, my), true);
-        g.pose().pushPose();
-        g.pose().translate(W / 2f, 11, 0);
-        g.pose().scale(1.6f, 1.6f, 1);
-        Sheet.centered(g, font, "ДОГОВІР", 0, 0, Sheet.INK);
-        g.pose().popPose();
-        boolean edit = view.editable();
-        Sheet.centered(g, font, view.kind().isEmpty() ? "оберіть вид договору" : Kinds.title(view.kind()), W / 2, 34,
-                view.kind().isEmpty() ? Sheet.FADED : Sheet.INK);
-        Sheet.centered(g, font, "між державою " + Sheet.fit(font, view.nationA(), 120), W / 2, 50, Sheet.INK);
-        if (view.nationB().isEmpty() && edit && view.nations().isEmpty())
-            // nobody to choose: say so instead of a blank the arrows cannot fill
-            Sheet.centered(g, font, "інших держав на сервері поки немає", W / 2, 62, Sheet.FADED);
-        else
-            Sheet.centered(g, font, "та державою " + (view.nationB().isEmpty() ? Kinds.BLANK : Sheet.fit(font, view.nationB(), 120)), W / 2, 62,
-                    view.nationB().isEmpty() ? Sheet.FADED : Sheet.INK);
-        if (edit) {
+        if (view.canCopy()) Sheet.button(g, font, COPY[0], COPY[1], COPY[2], COPY[3], "Копія", on(COPY, mx, my), true);
+        if (view.canStamp()) Sheet.button(g, font, STAMP[0], STAMP[1], STAMP[2], STAMP[3], "Печатка", on(STAMP, mx, my) || stamping, view.seal().length > 0);
+        Sheet.heading(g, font, view.heading(), 111, 11, 1.6f, 100);
+        boolean edit = view.editable(), kinds = edit && !view.kinds().isEmpty(), parties = edit && !view.nations().isEmpty();
+        String kind = view.kind().equalsIgnoreCase(view.heading()) && !edit ? "" : view.kind();
+        Sheet.centered(g, font, kind.isEmpty() && kinds ? "оберіть стрілками" : Sheet.fit(font, kind, 186), W / 2, 34, kind.isEmpty() ? Sheet.FADED : Sheet.INK);
+        Sheet.centered(g, font, Sheet.fit(font, view.above(), 210), W / 2, 50, Sheet.INK);
+        if (!view.before().isEmpty())
+            if (view.nationB().isEmpty() && edit && !parties && view.sheet().equals("document"))
+                // nobody to choose: say so instead of a blank the arrows cannot fill
+                Sheet.centered(g, font, "інших держав на сервері поки немає", W / 2, 62, Sheet.FADED);
+            else
+                Sheet.centered(g, font, Sheet.fit(font, view.before() + " " + (view.nationB().isEmpty() ? Kinds.BLANK : view.nationB()), 186), W / 2, 62,
+                        view.nationB().isEmpty() ? Sheet.FADED : Sheet.INK);
+        if (kinds) {
             arrow(g, KIND_PREV, "‹", mx, my);
             arrow(g, KIND_NEXT, "›", mx, my);
-            if (!view.nations().isEmpty()) {
-                arrow(g, PARTY_PREV, "‹", mx, my);
-                arrow(g, PARTY_NEXT, "›", mx, my);
-            }
+        }
+        if (parties) {
+            arrow(g, PARTY_PREV, "‹", mx, my);
+            arrow(g, PARTY_NEXT, "›", mx, my);
         }
         Sheet.rule(g, W / 2, 77, 80);
         body(g, edit);
         Sheet.rule(g, W / 2, 215, 80);
-        side(g, BOX_A, view.nationA(), runsA, view.signerA(), view.canSignA(), mx, my);
-        side(g, BOX_B, view.nationB().isEmpty() ? Kinds.BLANK : view.nationB(), runsB, view.signerB(), view.canSignB(), mx, my);
+        side(g, BOX_A, view.sideA(), runsA, view.signerA(), view.canSignA(), mx, my);
+        side(g, BOX_B, view.sideB().isEmpty() && view.sheet().equals("document") && !view.before().isEmpty() ? Kinds.BLANK : view.sideB(), runsB, view.signerB(), view.canSignB(), mx, my);
         int y = 285;
         for (String line : Sheet.wrap(font, view.status(), W - 28)) {
             if (y > 295) break;
             Sheet.centered(g, font, line, W / 2, y, Sheet.FADED);
             y += 10;
+        }
+        for (int i = 0; i < view.stamps().size(); i++) {
+            DocView.Mark mark = view.stamps().get(i);
+            Sheet.wax(g, mark.seal(), runsStamps.get(i), mark.x(), mark.y(), WAX, 1);
+        }
+        if (stamping) Sheet.wax(g, view.seal(), runsSeal, (float) mx, (float) my, WAX, 0.65f);
+        if (asking != null) {
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 10);
+            g.fill(ASK[0], ASK[1], ASK[0] + ASK[2], ASK[1] + ASK[3], 0xFFE6D3A6);
+            Sheet.frame(g, ASK[0], ASK[1], ASK[2], ASK[3], Sheet.INK);
+            Sheet.centered(g, font, "Яким підписом?", W / 2, ASK[1] + 7, Sheet.INK);
+            Sheet.button(g, font, SAVED[0], SAVED[1], SAVED[2], SAVED[3], "Збереженим", on(SAVED, mx, my), view.hasSignature());
+            Sheet.button(g, font, ANEW[0], ANEW[1], ANEW[2], ANEW[3], "Намалювати", on(ANEW, mx, my), true);
+            g.pose().popPose();
         }
         sheet.end(g);
     }
@@ -133,11 +159,7 @@ final class DocumentScreen extends Screen {
         if (canSign) g.fill(box[0], box[1], box[0] + box[2], box[1] + box[3], hover ? 0x38603818 : 0x18603818);
         g.fill(box[0] + 4, box[1] + 33, box[0] + box[2] - 4, box[1] + 34, Sheet.FADED);
         if (runs.length > 0) {
-            g.pose().pushPose();
-            g.pose().translate(box[0] + 2, box[1] + 3, 0);
-            g.pose().scale(0.625f, 0.625f, 1);
-            Sheet.ink(g, runs, 0, 0, Sheet.INK);
-            g.pose().popPose();
+            Sheet.signature(g, runs, box[0] + 2, box[1] + 3, 0.625f);
         } else if (canSign) {
             Sheet.centered(g, font, "Натисніть,", cx, box[1] + 8, hover ? Sheet.INK : Sheet.FADED);
             Sheet.centered(g, font, "щоб підписати", cx, box[1] + 19, hover ? Sheet.INK : Sheet.FADED);
@@ -201,22 +223,39 @@ final class DocumentScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button != 0) return false;
         double x = sheet.x(mouseX), y = sheet.y(mouseY);
+        if (asking != null) {
+            String side = asking;
+            asking = null;
+            if (on(SAVED, x, y) && view.hasSignature()) send(Papers.SIGN, side);
+            else if (on(ANEW, x, y)) {
+                keep();
+                minecraft.setScreen(new SignatureScreen(null, this, drawn -> send(Papers.SIGN, side, drawn)));
+            }
+            return true;
+        }
+        if (stamping && !on(STAMP, x, y) && !on(CLOSE, x, y)) {
+            stamping = false;
+            if (Sheet.inside(x, y, 0, 0, W, H)) send(Papers.STAMP, (int) x + "," + (int) y);
+            return true;
+        }
         if (on(CLOSE, x, y)) {
             onClose();
-        } else if (on(COPY, x, y)) {
+        } else if (view.canStamp() && on(STAMP, x, y)) {
+            stamping = !stamping && view.seal().length > 0;
+        } else if (view.canCopy() && on(COPY, x, y)) {
             send(Papers.COPY, "1");
-        } else if (view.editable() && on(KIND_PREV, x, y)) {
+        } else if (view.editable() && !view.kinds().isEmpty() && on(KIND_PREV, x, y)) {
             cycleKind(-1);
-        } else if (view.editable() && on(KIND_NEXT, x, y)) {
+        } else if (view.editable() && !view.kinds().isEmpty() && on(KIND_NEXT, x, y)) {
             cycleKind(1);
         } else if (view.editable() && !view.nations().isEmpty() && on(PARTY_PREV, x, y)) {
             cycleParty(-1);
         } else if (view.editable() && !view.nations().isEmpty() && on(PARTY_NEXT, x, y)) {
             cycleParty(1);
         } else if (view.canSignA() && on(BOX_A, x, y)) {
-            send(Papers.SIGN, "A");
+            asking = "A";
         } else if (view.canSignB() && on(BOX_B, x, y)) {
-            send(Papers.SIGN, "B");
+            asking = "B";
         } else if (view.editable() && Sheet.inside(x, y, TX - 3, TY - 3, TW + 6, LINES * LH + 4)) {
             List<int[]> lines = lines(text);
             cursor = indexAt(lines, (int) ((y - TY) / LH), x - TX);
@@ -226,7 +265,7 @@ final class DocumentScreen extends Screen {
     }
 
     private void cycleKind(int step) {
-        List<String> kinds = Kinds.ALL;
+        List<String> kinds = view.kinds();
         int at = kinds.indexOf(view.kind());
         int next = at < 0 ? (step > 0 ? 0 : kinds.size() - 1) : Math.floorMod(at + step, kinds.size());
         send(Papers.KIND, kinds.get(next));
@@ -240,9 +279,18 @@ final class DocumentScreen extends Screen {
     }
 
     private void send(int action, String arg) {
+        send(action, arg, new byte[0]);
+    }
+
+    private void send(int action, String arg, byte[] ink) {
         String body = text.toString();
         sent = body;
-        PacketDistributor.sendToServer(new Net.DocAction(view.id(), action, arg, body));
+        PacketDistributor.sendToServer(new Net.DocAction(view.id(), action, arg, body, ink));
+    }
+
+    /** What was typed goes to the server before the paper leaves the screen. */
+    private void keep() {
+        if (view.editable() && !text.toString().equals(sent)) send(Papers.SAVE, "");
     }
 
     @Override
@@ -269,6 +317,11 @@ final class DocumentScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
+        if (key == 256 && (asking != null || stamping)) {
+            asking = null;
+            stamping = false;
+            return true;
+        }
         if (key == 256) return super.keyPressed(key, scan, modifiers);
         if (!view.editable()) return super.keyPressed(key, scan, modifiers);
         blink = System.currentTimeMillis();
@@ -307,7 +360,7 @@ final class DocumentScreen extends Screen {
     @Override
     public void removed() {
         // A draft keeps what was typed: the server stores it when the paper is closed.
-        if (view.editable() && !text.toString().equals(sent)) send(Papers.SAVE, "");
+        keep();
         super.removed();
     }
 

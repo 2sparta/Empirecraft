@@ -4,7 +4,7 @@ license="All rights reserved"
 
 [[mods]]
 modId="empirecraft_diplomacy"
-version="1.3.0"
+version="2.0.0"
 displayName="Дипломатія EmpireCraft"
 description='''Власний підпис гравця, намальований мишкою, і договори між державами на пергаменті: союз, пакт про ненапад, торгівля, право проходу, мир, заснування альянсу й вступ до нього. Договір набирає чинності, коли його підписали глави або радники обох держав.'''
 
@@ -26,6 +26,6 @@ side="BOTH"
 [[dependencies.empirecraft_diplomacy]]
 modId="townyforge"
 type="required"
-versionRange="[1.6.0,)"
+versionRange="[1.7.0,)"
 ordering="AFTER"
 side="SERVER"

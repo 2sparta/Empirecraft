@@ -1,0 +1,35 @@
+{
+  "seal_stamp": {
+    "subtitle": "subtitles.empirecraft_diplomacy.seal_stamp",
+    "sounds": [
+      "empirecraft_diplomacy:seal_stamp_1",
+      "empirecraft_diplomacy:seal_stamp_2"
+    ]
+  },
+  "quill": {
+    "subtitle": "subtitles.empirecraft_diplomacy.quill",
+    "sounds": [
+      "empirecraft_diplomacy:quill_1",
+      "empirecraft_diplomacy:quill_2",
+      "empirecraft_diplomacy:quill_3"
+    ]
+  },
+  "paper_open": {
+    "subtitle": "subtitles.empirecraft_diplomacy.paper_open",
+    "sounds": [
+      "empirecraft_diplomacy:paper_open"
+    ]
+  },
+  "paper_fold": {
+    "subtitle": "subtitles.empirecraft_diplomacy.paper_fold",
+    "sounds": [
+      "empirecraft_diplomacy:paper_fold"
+    ]
+  },
+  "chest_archive": {
+    "subtitle": "subtitles.empirecraft_diplomacy.chest_archive",
+    "sounds": [
+      "empirecraft_diplomacy:chest_archive"
+    ]
+  }
+}

@@ -21,8 +21,19 @@ final class SignatureScreen extends Screen {
     private int lastX, lastY;
     private String notice = "";
 
+    private final Screen back;
+    private final java.util.function.Consumer<byte[]> done;
+
+    /** The player's own signature, saved for later papers. */
     SignatureScreen(byte[] current) {
+        this(current, null, drawn -> PacketDistributor.sendToServer(new Net.SaveSignature(drawn)));
+    }
+
+    /** {@code back}: the paper to return to when the signature is drawn for it alone; it is not saved then. */
+    SignatureScreen(byte[] current, Screen back, java.util.function.Consumer<byte[]> done) {
         super(Component.literal("Підпис"));
+        this.back = back;
+        this.done = done;
         ink = current != null && current.length == Ink.BYTES ? current.clone() : Ink.blank();
         runs = Ink.runs(ink);
     }
@@ -41,7 +52,7 @@ final class SignatureScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(W / 2f, 9, 0);
         g.pose().scale(1.5f, 1.5f, 1);
-        Sheet.centered(g, font, "Ваш підпис", 0, 0, Sheet.INK);
+        Sheet.centered(g, font, back == null ? "Ваш підпис" : "Підпис на цьому аркуші", 0, 0, Sheet.INK);
         g.pose().popPose();
         // The canvas: a faint wash and a dotted line to sign on.
         g.fill(CX - 4, CY - 3, CX + Ink.W + 4, CY + Ink.H + 3, 0x14603818);
@@ -55,7 +66,7 @@ final class SignatureScreen extends Screen {
         g.drawString(font, meter + "%", barX + barW + 4, 84, meter >= 100 ? Sheet.GREEN : Sheet.FADED, false);
         String problem = Ink.problem(ink);
         button(g, CLEAR, "Очистити", mx, my, true);
-        button(g, SAVE, "Зберегти", mx, my, problem == null);
+        button(g, SAVE, back == null ? "Зберегти" : "Підписати", mx, my, problem == null);
         button(g, CANCEL, "Скасувати", mx, my, true);
         if (!notice.isEmpty()) {
             int y = 122;
@@ -65,7 +76,7 @@ final class SignatureScreen extends Screen {
             }
         } else {
             Sheet.centered(g, font, "Малюйте лівою кнопкою миші.", W / 2, 122, Sheet.FADED);
-            Sheet.centered(g, font, "Старий підпис не зникне без нового.", W / 2, 133, Sheet.FADED);
+            Sheet.centered(g, font, back == null ? "Старий підпис не зникне без нового." : "Збережений підпис не зміниться.", W / 2, 133, Sheet.FADED);
         }
         sheet.end(g);
     }
@@ -99,11 +110,11 @@ final class SignatureScreen extends Screen {
             if (problem != null) {
                 notice = problem;
             } else {
-                PacketDistributor.sendToServer(new Net.SaveSignature(ink.clone()));
-                minecraft.setScreen(null);
+                minecraft.setScreen(back);
+                done.accept(ink.clone());
             }
         } else if (on(CANCEL, x, y)) {
-            minecraft.setScreen(null);
+            minecraft.setScreen(back);
         }
         return true;
     }

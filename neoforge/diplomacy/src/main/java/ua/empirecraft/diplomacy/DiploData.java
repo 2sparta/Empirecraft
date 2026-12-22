@@ -9,7 +9,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/** Signatures, advisers and treaty papers, saved with the overworld as {@code data/empirecraft_diplomacy.dat}. */
+/** Signatures, seals and papers, saved with the overworld as {@code data/empirecraft_diplomacy.dat}. */
 public final class DiploData extends SavedData {
     public static final String KEY = "empirecraft_diplomacy";
 
@@ -27,12 +27,35 @@ public final class DiploData extends SavedData {
         public final Map<UUID, String> approvals = new LinkedHashMap<>();
         /** The sides' names kept once in force: joining dissolves the newcomer's own nation. */
         public String titleA = "", titleB = "";
+        /** Seals pressed on the paper. */
+        public final java.util.List<Stamp> stamps = new java.util.ArrayList<>();
+        /** Personal papers ({@link Deeds}): whom the paper is about and the land it asks for or gives. */
+        public UUID who;
+        public String whoName = "", landName = "";
+        public int land;
+        /** A passport's lines as last seen while it was valid, and the bearer's looks. */
+        public String snapshot = "", skin = "", skinSignature = "";
+        /** Countries whose archive keeps a copy. */
+        public final java.util.Set<UUID> archives = new java.util.LinkedHashSet<>();
 
         Doc(UUID id) {
             this.id = id;
         }
     }
 
+    /** {@code country}: whose true seal it was when pressed; null for any other seal. The paper never says which. */
+    public record Stamp(byte[] seal, int x, int y, UUID country) {}
+
+    /** A country's seal: the sign and how many times it was cut. Only the seal cut last is true. */
+    public record Cut(byte[] seal, int serial) {}
+
+    public final Map<UUID, Cut> seals = new LinkedHashMap<>();
+    /** Leaders already told that their town hall gives them a seal. */
+    public final java.util.Set<UUID> told = new java.util.LinkedHashSet<>();
+    /** Player → their valid passport. */
+    public final Map<UUID, UUID> passports = new LinkedHashMap<>();
+    /** Country → the chest its archive opens from, {@code BlockPos.asLong} and the dimension. */
+    public final Map<UUID, String> chests = new LinkedHashMap<>();
     public final Map<UUID, byte[]> signatures = new LinkedHashMap<>();
     /** Nation → adviser → their name when appointed. */
     public final Map<UUID, Map<UUID, String>> advisers = new LinkedHashMap<>();
@@ -81,10 +104,51 @@ public final class DiploData extends SavedData {
             entry.put("Approvals", approvals);
             entry.putString("TitleA", doc.titleA);
             entry.putString("TitleB", doc.titleB);
+            ListTag stamps = new ListTag();
+            for (Stamp stamp : doc.stamps) {
+                CompoundTag mark = new CompoundTag();
+                mark.putByteArray("Seal", stamp.seal);
+                mark.putInt("X", stamp.x);
+                mark.putInt("Y", stamp.y);
+                if (stamp.country != null) mark.putUUID("Country", stamp.country);
+                stamps.add(mark);
+            }
+            entry.put("Stamps", stamps);
+            if (doc.who != null) entry.putUUID("Who", doc.who);
+            entry.putString("WhoName", doc.whoName);
+            entry.putInt("Land", doc.land);
+            entry.putString("LandName", doc.landName);
+            entry.putString("Snapshot", doc.snapshot);
+            entry.putString("Skin", doc.skin);
+            entry.putString("SkinSignature", doc.skinSignature);
+            entry.putString("Archives", join(doc.archives));
             papers.add(entry);
         }
         tag.put("Docs", papers);
+        CompoundTag cuts = new CompoundTag();
+        seals.forEach((country, cut) -> {
+            CompoundTag one = new CompoundTag();
+            one.putByteArray("Seal", cut.seal);
+            one.putInt("Serial", cut.serial);
+            cuts.put(country.toString(), one);
+        });
+        tag.put("Seals", cuts);
+        tag.putString("SealsTold", join(told));
+        CompoundTag passes = new CompoundTag();
+        passports.forEach((player, doc) -> passes.putString(player.toString(), doc.toString()));
+        tag.put("Passports", passes);
+        CompoundTag boxes = new CompoundTag();
+        chests.forEach((country, at) -> boxes.putString(country.toString(), at));
+        tag.put("ArchiveChests", boxes);
         return tag;
+    }
+
+    private static String join(java.util.Collection<UUID> ids) {
+        return ids.stream().map(UUID::toString).collect(java.util.stream.Collectors.joining(" "));
+    }
+
+    private static void split(String ids, java.util.Collection<UUID> out) {
+        for (String id : ids.split(" ")) if (!id.isEmpty()) out.add(UUID.fromString(id));
     }
 
     static DiploData load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -122,8 +186,33 @@ public final class DiploData extends SavedData {
             for (String country : approvals.getAllKeys()) doc.approvals.put(UUID.fromString(country), approvals.getString(country));
             doc.titleA = entry.getString("TitleA");
             doc.titleB = entry.getString("TitleB");
+            ListTag stamps = entry.getList("Stamps", Tag.TAG_COMPOUND);
+            for (int k = 0; k < stamps.size(); k++) {
+                CompoundTag mark = stamps.getCompound(k);
+                byte[] seal = mark.getByteArray("Seal");
+                if (seal.length == Seal.BYTES)
+                    doc.stamps.add(new Stamp(seal, mark.getInt("X"), mark.getInt("Y"), mark.hasUUID("Country") ? mark.getUUID("Country") : null));
+            }
+            doc.who = entry.hasUUID("Who") ? entry.getUUID("Who") : null;
+            doc.whoName = entry.getString("WhoName");
+            doc.land = entry.getInt("Land");
+            doc.landName = entry.getString("LandName");
+            doc.snapshot = entry.getString("Snapshot");
+            doc.skin = entry.getString("Skin");
+            doc.skinSignature = entry.getString("SkinSignature");
+            split(entry.getString("Archives"), doc.archives);
             data.docs.put(doc.id, doc);
         }
+        CompoundTag cuts = tag.getCompound("Seals");
+        for (String country : cuts.getAllKeys()) {
+            byte[] seal = cuts.getCompound(country).getByteArray("Seal");
+            if (seal.length == Seal.BYTES) data.seals.put(UUID.fromString(country), new Cut(seal, cuts.getCompound(country).getInt("Serial")));
+        }
+        split(tag.getString("SealsTold"), data.told);
+        CompoundTag passes = tag.getCompound("Passports");
+        for (String player : passes.getAllKeys()) data.passports.put(UUID.fromString(player), UUID.fromString(passes.getString(player)));
+        CompoundTag boxes = tag.getCompound("ArchiveChests");
+        for (String country : boxes.getAllKeys()) data.chests.put(UUID.fromString(country), boxes.getString(country));
         return data;
     }
 }

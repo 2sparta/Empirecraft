@@ -2,10 +2,10 @@ package ua.empirecraft.diplomacy;
 
 import java.util.List;
 
-/** Treaty kinds a paper can carry, with their titles and the starting text the drafter may rewrite. */
+/** Treaty kinds a paper can carry («Вільний договір» binds only by word), with their titles and the starting text the drafter may rewrite. */
 public final class Kinds {
-    public static final List<String> ALL = List.of("ALLIANCE", "NONAGGRESSION", "TRADE", "PASSAGE", "PEACE",
-            "UNION_FOUND", "UNION_JOIN");
+    public static final List<String> ALL = List.of("NONAGGRESSION", "TRADE", "PASSAGE", "PEACE",
+            "UNION_FOUND", "UNION_JOIN", "FREE");
     public static final String BLANK = "______";
 
     private Kinds() {}
@@ -19,8 +19,20 @@ public final class Kinds {
             case "PEACE" -> "Мирний договір";
             case "UNION_FOUND" -> "Договір про альянс";
             case "UNION_JOIN" -> "Договір про вступ до альянсу";
+            case "FREE" -> "Вільний договір";
+            case "PETITION" -> "Чолобитна";
+            case "CHARTER" -> "Жалувана грамота";
+            case "PASSPORT" -> "Паспорт";
+            case "LETTER" -> "Грамота";
             default -> "Договір";
         };
+    }
+
+    /** The treaty kind a paper button names: its id or its title. */
+    public static String byTitle(String text) {
+        if (ALL.contains(text)) return text;
+        for (String kind : ALL) if (title(kind).equals(text)) return kind;
+        return "";
     }
 
     public static String template(String kind, String a, String b) {
@@ -44,6 +56,7 @@ public final class Kinds {
             case "UNION_JOIN" -> "Договір про вступ до альянсу між " + x + " та " + y + ".\n"
                     + "Держава, що вступає, приймає війни й обов'язки альянсу. Договір набирає чинності, "
                     + "коли його підпишуть вона та всі держави альянсу.";
+            case "FREE" -> "";
             default -> "Оберіть вид договору й другу сторону, а тоді впишіть умови.";
         };
     }

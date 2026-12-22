@@ -1,0 +1,136 @@
+package ua.empirecraft.diplomacy.client;
+
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.properties.Property;
+import java.util.UUID;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.network.PacketDistributor;
+import ua.empirecraft.diplomacy.DocView;
+import ua.empirecraft.diplomacy.Ink;
+import ua.empirecraft.diplomacy.Net;
+import ua.empirecraft.diplomacy.Papers;
+import ua.empirecraft.diplomacy.Seal;
+
+/** A passport: portrait, who and what the bearer is, their signature and the country's seal. */
+final class PassportScreen extends Screen {
+    private static final int W = 250, H = 316;
+    private static final int[] FACE = {16, 52, 64, 64}, SIGN = {16, 228, 110, 72};
+    private static final int[] CLOSE = {W - 32, 8, 13, 13}, COPY = {17, 8, 40, 13}, STAMP = {W - 86, 8, 50, 13};
+    private static final int[] SAVED = {20, 246, 102, 16}, ANEW = {20, 268, 102, 16};
+    private static final int TX = 92, TY = 52, TW = 142, SEAL_X = 196, SEAL_Y = 266;
+    private final Sheet sheet = new Sheet("passport", W, H);
+    private DocView view;
+    private int[] runs;
+    private boolean asking;
+
+    PassportScreen(DocView view) {
+        super(Component.literal("Паспорт"));
+        update(view);
+    }
+
+    UUID id() {
+        return view.id();
+    }
+
+    void update(DocView fresh) {
+        view = fresh;
+        runs = Ink.runs(fresh.sigA().length == Ink.BYTES ? fresh.sigA() : null);
+        asking = false;
+    }
+
+    @Override
+    protected void init() {
+        sheet.fit(width, height);
+    }
+
+    private PlayerSkin skin() {
+        GameProfile profile = new GameProfile(view.person(), view.personName().isEmpty() ? "?" : view.personName());
+        if (!view.skin().isEmpty())
+            profile.getProperties().put("textures", new Property("textures", view.skin(), view.skinSignature().isEmpty() ? null : view.skinSignature()));
+        else if (minecraft.getConnection() != null && minecraft.getConnection().getPlayerInfo(view.person()) != null)
+            return minecraft.getConnection().getPlayerInfo(view.person()).getSkin();
+        return minecraft.getSkinManager().getInsecureSkin(profile);
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.render(g, mouseX, mouseY, partialTick);
+        sheet.fit(width, height);
+        double mx = sheet.x(mouseX), my = sheet.y(mouseY);
+        sheet.begin(g);
+        button(g, CLOSE, "×", mx, my);
+        if (view.canCopy()) button(g, COPY, "Копія", mx, my);
+        if (view.canStamp() && view.seal().length == Seal.BYTES) button(g, STAMP, "Печатка", mx, my);
+        Sheet.heading(g, font, "ПАСПОРТ", 111, 11, 1.6f, 100);
+        Sheet.rule(g, W / 2, 34, 80);
+        // the face from the skin picture, then its hat layer
+        net.minecraft.resources.ResourceLocation skin = skin().texture();
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        for (float u : new float[] {8, 40}) g.blit(skin, FACE[0], FACE[1], FACE[2], FACE[3], u, 8f, 8, 8, 64, 64);
+        Sheet.frame(g, FACE[0] - 1, FACE[1] - 1, FACE[2] + 2, FACE[3] + 2, Sheet.INK);
+        int y = TY;
+        for (String line : view.lines()) {
+            int bar = line.indexOf('|');
+            if (bar < 0) continue;
+            g.drawString(font, line.substring(0, bar), TX, y, Sheet.FADED, false);
+            y += 10;
+            for (String part : Sheet.wrap(font, line.substring(bar + 1), TW)) {
+                g.drawString(font, Sheet.fit(font, part, TW), TX, y, Sheet.INK, false);
+                y += 10;
+            }
+            y += 4;
+        }
+        Sheet.centered(g, font, "Підпис власника", SIGN[0] + SIGN[2] / 2, SIGN[1] - 12, Sheet.FADED);
+        if (runs.length > 0) Sheet.signature(g, runs, SIGN[0] + 3, SIGN[1] + 20, 0.65f);
+        else if (view.canSignA() && asking) {
+            button(g, ANEW, "Намалювати", mx, my);
+            Sheet.button(g, font, SAVED[0], SAVED[1], SAVED[2], SAVED[3], "Збереженим", on(SAVED, mx, my), view.hasSignature());
+        } else if (view.canSignA()) {
+            boolean hover = on(SIGN, mx, my);
+            Sheet.centered(g, font, "Натисніть,", SIGN[0] + SIGN[2] / 2, SIGN[1] + 26, hover ? Sheet.INK : Sheet.FADED);
+            Sheet.centered(g, font, "щоб підписати", SIGN[0] + SIGN[2] / 2, SIGN[1] + 38, hover ? Sheet.INK : Sheet.FADED);
+        }
+        Sheet.centered(g, font, "Печатка держави", SEAL_X, SIGN[1] - 12, Sheet.FADED);
+        for (DocView.Mark mark : view.stamps()) Sheet.wax(g, mark.seal(), Seal.runs(mark.seal()), mark.x(), mark.y(), 0.95f, 1);
+        int at = 302;
+        for (String line : Sheet.wrap(font, view.status(), W - 28)) {
+            Sheet.centered(g, font, line, W / 2, at, Sheet.RED);
+            at += 10;
+        }
+        sheet.end(g);
+    }
+
+    private void button(GuiGraphics g, int[] b, String label, double mx, double my) {
+        Sheet.button(g, font, b[0], b[1], b[2], b[3], label, on(b, mx, my), true);
+    }
+
+    private static boolean on(int[] b, double x, double y) {
+        return Sheet.inside(x, y, b[0], b[1], b[2], b[3]);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button != 0) return false;
+        double x = sheet.x(mouseX), y = sheet.y(mouseY);
+        if (on(CLOSE, x, y)) onClose();
+        else if (view.canCopy() && on(COPY, x, y)) send(Papers.COPY, "1", new byte[0]);
+        else if (view.canStamp() && view.seal().length == Seal.BYTES && on(STAMP, x, y)) send(Papers.STAMP, SEAL_X + "," + SEAL_Y, new byte[0]);
+        else if (view.canSignA() && asking && on(SAVED, x, y) && view.hasSignature()) send(Papers.SIGN, "A", new byte[0]);
+        else if (view.canSignA() && asking && on(ANEW, x, y))
+            minecraft.setScreen(new SignatureScreen(null, this, drawn -> send(Papers.SIGN, "A", drawn)));
+        else asking = view.canSignA() && on(SIGN, x, y);
+        return true;
+    }
+
+    private void send(int action, String arg, byte[] ink) {
+        PacketDistributor.sendToServer(new Net.DocAction(view.id(), action, arg, "", ink));
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+}

@@ -13,12 +13,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Ranks;
 import ua.empirecraft.townyforge.api.Treaties;
 
 /**
@@ -35,14 +35,18 @@ import ua.empirecraft.townyforge.api.Treaties;
  * <p>Joining an alliance takes more than two signatures: the newcomer and every country of the alliance. After the
  * drafter the others sign in any order, each holding the paper; the last missing signature puts it in force.
  *
+ * <p>Every side presses its country's seal ({@link Seals}) anywhere on the paper before it signs. «Вільний договір»
+ * is the exception: it binds by word only, so it needs no seal. Petitions, charters, passports and free sheets live
+ * in {@link Deeds}.
+ *
  * <p>Whoever carries a paper can make any number of copies. A copy shows the same treaty as it stands now, but
  * only the original can be changed or signed.
  */
 public final class Papers {
-    public static final int SAVE = 0, KIND = 1, PARTY = 2, SIGN = 3, COPY = 4;
+    public static final int SAVE = 0, KIND = 1, PARTY = 2, SIGN = 3, COPY = 4, STAMP = 5;
     public static final String TAG = "EmpireDoc", COPY_TAG = "EmpireDocCopy";
     static final int MAX_COPIES_AT_ONCE = 64;
-    static final int MAX_DRAFTS = 10, MAX_LINES = 14;
+    static final int MAX_DRAFTS = 10, MAX_LINES = 14, MAX_STAMPS = 16;
     static final long DRAFT_LIFE = TimeUnit.DAYS.toMillis(7);
 
     private Papers() {}
@@ -98,8 +102,8 @@ public final class Papers {
 
     /** The deputy of the country that leads the nation: the same right to negotiate as the head (api.Ranks). */
     public static boolean deputy(UUID nation, UUID player) {
-        return Treaties.nation(nation).map(Treaties.Nation::head).flatMap(ua.empirecraft.townyforge.api.Countries::of)
-                .flatMap(country -> ua.empirecraft.townyforge.api.Ranks.deputy(country.id())).filter(player::equals).isPresent();
+        return Treaties.nation(nation).map(Treaties.Nation::head).flatMap(Countries::of)
+                .flatMap(country -> Ranks.deputy(country.id())).filter(player::equals).isPresent();
     }
 
     public static boolean speaksFor(UUID nation, UUID player) {
@@ -113,15 +117,27 @@ public final class Papers {
     /** Until 1.3.0 a nation had advisers; now each country has one deputy. The first adviser living in a country becomes it. */
     static void adoptAdvisers() {
         DiploData data = data();
-        if (data == null || data.advisers.isEmpty() || !ua.empirecraft.townyforge.api.Countries.ready()) return;
+        if (data == null || data.advisers.isEmpty() || !Countries.ready()) return;
         data.advisers.forEach((nation, people) -> people.forEach((player, name) ->
-                ua.empirecraft.townyforge.api.Countries.of(player).filter(c -> nation.equals(c.nation()) && !c.isLeader(player)
-                        && ua.empirecraft.townyforge.api.Ranks.deputy(c.id()).isEmpty()).ifPresent(c -> {
-                    ua.empirecraft.townyforge.api.Ranks.appoint(c.id(), player);
+                Countries.of(player).filter(c -> nation.equals(c.nation()) && !c.isLeader(player)
+                        && Ranks.deputy(c.id()).isEmpty()).ifPresent(c -> {
+                    Ranks.appoint(c.id(), player);
                     Diplomacy.LOG.info("Adviser {} is now the deputy of {}", name, c.name());
                 })));
         data.advisers.clear();
         data.setDirty();
+    }
+
+    /** Treaties signed before there was an archive get into it too. Run once the countries are known. */
+    static void fillArchives() {
+        DiploData data = data();
+        if (data == null || !Countries.ready()) return;
+        for (DiploData.Doc doc : data.docs.values()) {
+            if (!doc.done || !doc.archives.isEmpty() || Deeds.is(doc)) continue;
+            for (Countries.Country country : Countries.all())
+                if (country.nation() != null && (country.nation().equals(doc.a) || country.nation().equals(doc.b))) doc.archives.add(country.id());
+            data.setDirty();
+        }
     }
 
     // ---- papers ----
@@ -141,8 +157,8 @@ public final class Papers {
         String locked = Treaties.locked(own);
         if (locked != null && Treaties.all().stream().noneMatch(other -> Treaties.atWar(own, other.id()))) return say(player, "§c" + locked);
         long now = System.currentTimeMillis();
-        data.docs.values().removeIf(d -> d.sigA == null && now - d.created > DRAFT_LIFE);
-        long drafts = data.docs.values().stream().filter(d -> nation.get().id().equals(d.a) && d.sigA == null).count();
+        Deeds.forgetDrafts(data);
+        long drafts = data.docs.values().stream().filter(d -> nation.get().id().equals(d.a) && d.sigA == null && !Deeds.is(d)).count();
         if (drafts >= MAX_DRAFTS)
             return say(player, "§cУ держави вже " + drafts + " непідписаних чернеток. Підпишіть їх або зачекайте: чернетки зникають за 7 днів.");
         DiploData.Doc doc = data.newDoc();
@@ -150,9 +166,14 @@ public final class Papers {
         doc.author = player.getUUID();
         doc.created = now;
         doc.text = Kinds.template("", nation.get().name(), "");
+        give(player, doc);
+        return say(player, "§aВи отримали чистий аркуш договору. Візьміть його в руку й натисніть ПКМ.");
+    }
+
+    static void give(ServerPlayer player, DiploData.Doc doc) {
         ItemStack paper = paper(doc);
         if (!player.getInventory().add(paper)) player.drop(paper, false);
-        return say(player, "§aВи отримали чистий аркуш договору. Візьміть його в руку й натисніть ПКМ.");
+        Sounds.fold(player);
     }
 
     public static UUID docId(ItemStack stack) {
@@ -179,7 +200,7 @@ public final class Papers {
 
     /** {@code count} copies of a paper: ordinary stacks of them, unlike the original. */
     private static ItemStack copies(DiploData.Doc doc, int count) {
-        ItemStack stack = new ItemStack(Items.PAPER, count);
+        ItemStack stack = new ItemStack(Deeds.item(doc.kind), count);
         CompoundTag tag = new CompoundTag();
         tag.putString(TAG, doc.id.toString());
         tag.putBoolean(COPY_TAG, true);
@@ -202,12 +223,12 @@ public final class Papers {
         if (id == null) id = docId(player.getOffhandItem());
         DiploData data = data();
         DiploData.Doc doc = data == null || id == null ? null : data.docs.get(id);
-        if (doc == null) return say(player, "§cВізьміть аркуш договору в руку.");
+        if (doc == null) return say(player, "§cВізьміть документ у руку.");
         return copy(player, doc, count);
     }
 
     static ItemStack paper(DiploData.Doc doc) {
-        ItemStack stack = new ItemStack(Items.PAPER);
+        ItemStack stack = new ItemStack(Deeds.item(doc.kind));
         CompoundTag tag = new CompoundTag();
         tag.putString(TAG, doc.id.toString());
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
@@ -218,6 +239,10 @@ public final class Papers {
 
     private static void label(ItemStack stack, DiploData.Doc doc) {
         boolean copy = isCopy(stack);
+        if (Deeds.is(doc)) {
+            Deeds.label(stack, doc, copy);
+            return;
+        }
         String title = (doc.kind.isEmpty() ? "Аркуш договору" : Kinds.title(doc.kind)) + (copy ? " (копія)" : "");
         stack.set(DataComponents.CUSTOM_NAME, Component.literal(title).withStyle(s -> s.withItalic(false).withColor(ChatFormatting.GOLD)));
         List<Component> lines = new ArrayList<>();
@@ -234,7 +259,7 @@ public final class Papers {
         if (doc.done && !copy) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
-    private static Component line(String text, ChatFormatting color) {
+    static Component line(String text, ChatFormatting color) {
         return Component.literal(text).withStyle(s -> s.withItalic(false).withColor(color));
     }
 
@@ -245,7 +270,7 @@ public final class Papers {
         return false;
     }
 
-    private static boolean holdsOriginal(ServerPlayer player, UUID id) {
+    static boolean holdsOriginal(ServerPlayer player, UUID id) {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (id.equals(docId(stack)) && !isCopy(stack)) return true;
@@ -254,7 +279,7 @@ public final class Papers {
     }
 
     /** Refreshes the name and lore of every copy of this paper the player carries. */
-    private static void relabel(ServerPlayer player, DiploData.Doc doc) {
+    static void relabel(ServerPlayer player, DiploData.Doc doc) {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (doc.id.equals(docId(stack))) label(stack, doc);
@@ -265,13 +290,14 @@ public final class Papers {
         DiploData data = data();
         DiploData.Doc doc = data == null ? null : data.docs.get(id);
         if (doc == null) return null;
+        if (Deeds.is(doc)) return Deeds.view(player, doc);
         UUID me = player.getUUID();
+        boolean free = "FREE".equals(doc.kind), original = holdsOriginal(player, id);
         boolean editable = !doc.done && doc.sigA == null && speaksFor(doc.a, me);
-        List<String> nations = new ArrayList<>();
-        if (editable) for (Treaties.Nation n : Treaties.all()) if (!n.id().equals(doc.a)) nations.add(n.name());
+        List<String> nations = new ArrayList<>(), kinds = new ArrayList<>();
         boolean signA = editable, signB = !doc.done && doc.sigA != null && doc.sigB == null && speaksFor(doc.b, me);
         String status;
-        if (doc.done) status = "Договір чинний: його підписали всі сторони.";
+        if (doc.done) status = free ? "Підписано обома сторонами. Умови тримаються на слові." : "Договір чинний: його підписали всі сторони.";
         else if (doc.sigA != null && joining(doc)) {
             UUID alliance = allianceSide(doc), candidate = alliance.equals(doc.a) ? doc.b : doc.a;
             boolean candidateSigns = candidate.equals(doc.b) && doc.sigB == null && speaksFor(candidate, me);
@@ -281,18 +307,58 @@ public final class Papers {
             List<String> missing = missing(doc, alliance);
             status = missing.isEmpty() ? "Альянс підписав. Чекає на державу " + nationName(candidate) + "."
                     : "Ще мають підписати за альянс: " + String.join(", ", missing) + ".";
-        } else if (doc.sigA != null) status = "Чекає на підпис держави " + nationName(doc.b) + ". Передайте аркуш її главі чи довіреній особі.";
-        else if (editable) status = "Чернетка: оберіть вид і другу сторону, впишіть умови й підпишіть зліва.";
+        } else if (doc.sigA != null) status = "Чекає на " + (free ? "" : "печатку й ") + "підпис держави " + nationName(doc.b) + ". Передайте аркуш її главі чи довіреній особі.";
+        else if (editable) status = free ? "Впишіть що завгодно й підпишіть зліва: гра умов не перевіряє."
+                : "Чернетка: оберіть вид і другу сторону, впишіть умови, поставте печатку й підпишіть зліва.";
         else status = "Чернетка держави " + nationName(doc.a) + ".";
-        if (holds(player, id) && !holdsOriginal(player, id)) {
+        boolean stamp = original && mayStamp(player, doc);
+        if (!original) {
             editable = signA = signB = false;
-            nations.clear();
             status = doc.done ? "Копія чинного договору." : "Копія: підписати й змінити можна лише оригінал.";
         }
-        if (status.length() > 250) status = status.substring(0, 249) + "…";
-        return new DocView(doc.id, doc.kind, nameA(doc), nameB(doc), nations, doc.text,
-                doc.sigA == null ? new byte[0] : doc.sigA, doc.sigB == null ? new byte[0] : doc.sigB,
-                doc.nameA, doc.nameB, editable, signA, signB, status);
+        if (editable) {
+            for (Treaties.Nation n : Treaties.all()) if (!n.id().equals(doc.a)) nations.add(n.name());
+            for (String kind : Kinds.ALL) kinds.add(Kinds.title(kind));
+        }
+        String b = nameB(doc);
+        return new DocView(doc.id, "document", "ДОГОВІР", doc.kind.isEmpty() ? "" : Kinds.title(doc.kind), kinds,
+                "між державою " + nameA(doc), "та державою", b, nations, doc.text, ink(doc.sigA), ink(doc.sigB), nameA(doc), b,
+                doc.nameA, doc.nameB, editable, signA, signB, stamp, holds(player, id) || Deeds.mayRead(player, doc),
+                hasSignature(me), shorten(status), marks(doc), stamp ? Seals.sign(player) : new byte[0],
+                List.of(), Deeds.NOBODY, "", "", "");
+    }
+
+    static byte[] ink(byte[] ink) {
+        return ink == null ? new byte[0] : ink;
+    }
+
+    static List<DocView.Mark> marks(DiploData.Doc doc) {
+        return doc.stamps.stream().map(stamp -> new DocView.Mark(stamp.seal(), stamp.x(), stamp.y())).toList();
+    }
+
+    static String shorten(String status) {
+        return status.length() > 250 ? status.substring(0, 249) + "…" : status;
+    }
+
+    /** Whether this player's seal belongs on the paper now: for a treaty only the people who sign it press seals. */
+    private static boolean mayStamp(ServerPlayer player, DiploData.Doc doc) {
+        if (Deeds.is(doc)) return Deeds.mayStamp(player, doc);
+        UUID me = player.getUUID();
+        return !doc.done && (speaksFor(doc.a, me) || speaksFor(doc.b, me)
+                || joining(doc) && Countries.of(me).filter(c -> allianceSide(doc).equals(c.nation()) && Ranks.rules(c.id(), me)).isPresent());
+    }
+
+    private static String stamp(ServerPlayer player, DiploData.Doc doc, String at) {
+        if (!mayStamp(player, doc)) return say(player, "§cВаша печатка цьому паперу не потрібна.");
+        String[] xy = at.split(",");
+        DiploData.Stamp mark = xy.length == 2 ? Seals.mark(player, number(xy[0]), number(xy[1])) : null;
+        if (mark == null) return say(player, "§cУ вас немає печатки при собі.");
+        // pressing the same seal again moves it, unless this is somebody's free sheet: there it may stand many times
+        if (!"LETTER".equals(doc.kind)) doc.stamps.removeIf(old -> java.util.Arrays.equals(old.seal(), mark.seal()));
+        if (doc.stamps.size() >= MAX_STAMPS) return say(player, "§cНа аркуші більше немає місця для печаток.");
+        doc.stamps.add(mark);
+        Sounds.stamp(player);
+        return say(player, "§aПечатку поставлено.");
     }
 
     private static String nameA(DiploData.Doc doc) {
@@ -327,19 +393,17 @@ public final class Papers {
     private static Countries.Country memberToSign(DiploData.Doc doc, UUID alliance, UUID player) {
         Countries.Country country = Countries.of(player).orElse(null);
         if (country == null || !alliance.equals(country.nation()) || doc.approvals.containsKey(country.id())) return null;
-        return ua.empirecraft.townyforge.api.Ranks.rules(country.id(), player) ? country : null;
+        return Ranks.rules(country.id(), player) ? country : null;
     }
 
     /** A signature on a joining paper after the drafter's. */
-    private static String cosign(ServerPlayer player, DiploData.Doc doc) {
+    private static String cosign(ServerPlayer player, DiploData.Doc doc, byte[] ink) {
         UUID me = player.getUUID(), alliance = allianceSide(doc), candidate = alliance.equals(doc.a) ? doc.b : doc.a;
         boolean asCandidate = candidate.equals(doc.b) && doc.sigB == null && speaksFor(candidate, me);
         Countries.Country member = memberToSign(doc, alliance, me);
         if (!asCandidate && member == null)
             return say(player, "§cЦей договір підписують держава, що вступає, і правителі держав альянсу, які ще не підписали.");
-        byte[] ink = signature(me);
-        if (ink == null) return say(player, "§cУ вас немає підпису: /t menu → «Підпис».");
-        String problem = rules(doc, asCandidate ? candidate : alliance);
+        String problem = rules(player, doc, asCandidate ? candidate : alliance);
         if (problem != null) return say(player, "§c" + problem);
         String name = player.getGameProfile().getName();
         if (!asCandidate) doc.approvals.put(member.id(), member.name() + " (" + name + ")");
@@ -366,13 +430,18 @@ public final class Papers {
         if (server != null)
             for (ServerPlayer other : server.getPlayerList().getPlayers())
                 if (other != player && (speaksFor(doc.a, other.getUUID()) || speaksFor(doc.b, other.getUUID()))) told.add(other.getUUID());
-        String problem = Treaties.check(doc.a, doc.b, doc.kind);
-        if (problem == null) problem = Treaties.conclude(doc.a, doc.b, doc.kind, Kinds.title(doc.kind) + ": " + doc.text);
+        java.util.Set<UUID> archives = new java.util.LinkedHashSet<>();
+        for (Countries.Country country : Countries.all())
+            if (doc.a.equals(country.nation()) || doc.b.equals(country.nation())) archives.add(country.id());
+        boolean free = "FREE".equals(doc.kind);
+        String problem = free ? null : Treaties.check(doc.a, doc.b, doc.kind);
+        if (problem == null && !free) problem = Treaties.conclude(doc.a, doc.b, doc.kind, Kinds.title(doc.kind) + ": " + doc.text);
         if (problem != null) return say(player, "§c" + problem);
         doc.titleA = titleA;
         doc.titleB = titleB;
         doc.done = true;
-        String news = "§a" + Kinds.title(doc.kind) + " (" + titleA + " і " + titleB + ") набув чинності.";
+        doc.archives.addAll(archives);
+        String news = "§a" + Kinds.title(doc.kind) + " (" + titleA + " і " + titleB + ")" + (free ? " підписано." : " набув чинності.");
         for (UUID id : told) say(server.getPlayerList().getPlayer(id), news);
         return say(player, news);
     }
@@ -382,41 +451,67 @@ public final class Papers {
         DiploData data = data();
         DiploData.Doc doc = data == null ? null : data.docs.get(id);
         if (doc == null) {
-            say(player, "§7Цей аркуш порожній: договору з таким номером немає.");
+            say(player, "§7Цей аркуш порожній: документа з таким номером немає.");
             return;
         }
         relabel(player, doc);
         if (!Net.reachable(player, Net.OpenDocument.TYPE)) {
-            say(player, "§cЩоб читати договори, у грі потрібен мод «Дипломатія EmpireCraft» (empirecraft-diplomacy).");
+            say(player, "§cЩоб читати документи, у грі потрібен мод «Дипломатія EmpireCraft» (empirecraft-diplomacy).");
             return;
         }
+        Sounds.paper(player);
         PacketDistributor.sendToPlayer(player, new Net.OpenDocument(view(player, id)));
     }
 
-    /** A change from the paper screen. Returns what the player was told ("" for a quiet save). */
+    /** The same with the saved signature. */
     public static String act(ServerPlayer player, UUID id, int action, String arg, String text) {
+        return act(player, id, action, arg, text, new byte[0]);
+    }
+
+    /** A change from the paper screen. Returns what the player was told ("" for a quiet save). */
+    public static String act(ServerPlayer player, UUID id, int action, String arg, String text, byte[] drawn) {
         DiploData data = data();
         DiploData.Doc doc = data == null ? null : data.docs.get(id);
-        if (doc == null) return say(player, "§cДоговору з таким номером немає.");
-        if (!holds(player, id)) return say(player, "§cЩоб змінити чи підписати договір, тримайте аркуш при собі.");
+        if (doc == null) return say(player, "§cДокумента з таким номером немає.");
+        if (action == COPY && !holds(player, id) && Deeds.mayRead(player, doc)) return copy(player, doc, number(arg)); // from the archive
+        if (!holds(player, id)) return say(player, "§cЩоб змінити чи підписати документ, тримайте аркуш при собі.");
         if (action != COPY && !holdsOriginal(player, id))
             return say(player, "§cЦе копія: змінити чи підписати можна лише оригінал.");
-        String told = switch (action) {
+        byte[] ink = null;
+        if (action == SIGN) {
+            boolean anew = drawn != null && drawn.length > 0;
+            ink = anew ? drawn.clone() : signature(player.getUUID());
+            if (ink == null) return say(player, "§cУ вас немає підпису: /t menu → «Підпис».");
+            String problem = anew ? Ink.problem(ink) : null;
+            if (problem != null) return say(player, "§c" + problem);
+        }
+        int signed = signatures(doc);
+        String told = Deeds.is(doc) && action != COPY && action != STAMP ? Deeds.act(player, doc, action, arg, text, ink) : switch (action) {
             case SAVE -> edit(player, doc, text) ? "" : say(player, "§7Цей договір уже не можна змінити.");
             case KIND -> kind(player, doc, arg, text);
             case PARTY -> party(player, doc, arg, text);
-            case SIGN -> "B".equals(arg) ? signB(player, doc) : signA(player, doc, text);
+            case SIGN -> "B".equals(arg) ? signB(player, doc, ink) : signA(player, doc, text, ink);
+            case STAMP -> {
+                if (!Deeds.is(doc)) edit(player, doc, text);
+                else Deeds.edit(player, doc, text);
+                yield stamp(player, doc, arg);
+            }
             case COPY -> {
-                if (holdsOriginal(player, id)) edit(player, doc, text); // keep what was just typed
+                if (holdsOriginal(player, id) && (Deeds.is(doc) ? Deeds.edit(player, doc, text) : edit(player, doc, text))) data.setDirty(); // keep what was just typed
                 yield copy(player, doc, number(arg));
             }
             default -> "";
         };
+        if (signatures(doc) > signed) Sounds.quill(player);
         data.setDirty();
         relabel(player, doc);
         if (action != SAVE && Net.reachable(player, Net.OpenDocument.TYPE))
             PacketDistributor.sendToPlayer(player, new Net.OpenDocument(view(player, id)));
         return told;
+    }
+
+    private static int signatures(DiploData.Doc doc) {
+        return (doc.sigA == null ? 0 : 1) + (doc.sigB == null ? 0 : 1) + doc.approvals.size();
     }
 
     private static int number(String text) {
@@ -454,8 +549,9 @@ public final class Papers {
         return current.isBlank() || current.equals(Kinds.template(doc.kind, nationName(doc.a), nationName(doc.b)));
     }
 
-    private static String kind(ServerPlayer player, DiploData.Doc doc, String kind, String text) {
-        if (!Kinds.ALL.contains(kind)) return "";
+    private static String kind(ServerPlayer player, DiploData.Doc doc, String name, String text) {
+        String kind = Kinds.byTitle(name);
+        if (kind.isEmpty()) return "";
         boolean fresh = untouched(doc, text);
         if (!edit(player, doc, text)) return say(player, "§7Цей договір уже не можна змінити.");
         doc.kind = kind;
@@ -473,18 +569,16 @@ public final class Papers {
         return "";
     }
 
-    private static String signA(ServerPlayer player, DiploData.Doc doc, String text) {
+    private static String signA(ServerPlayer player, DiploData.Doc doc, String text, byte[] ink) {
         UUID me = player.getUUID();
-        if (!doc.done && doc.sigA != null && joining(doc)) return cosign(player, doc);
+        if (!doc.done && doc.sigA != null && joining(doc)) return cosign(player, doc, ink);
         if (doc.done || doc.sigA != null) return say(player, "§7Цей бік договору вже підписано.");
         if (!speaksFor(doc.a, me))
             return say(player, "§cЛівий підпис ставить глава або довірена особа держави " + nationName(doc.a) + ". Ви не можете підписати за неї.");
         edit(player, doc, text);
         if (doc.kind.isEmpty()) return say(player, "§cОберіть вид договору.");
         if (doc.b == null) return say(player, "§cОберіть другу державу.");
-        byte[] ink = signature(me);
-        if (ink == null) return say(player, "§cУ вас немає підпису: /t menu → «Підпис».");
-        String problem = rules(doc, doc.a);
+        String problem = rules(player, doc, doc.a);
         if (problem != null) return say(player, "§c" + problem);
         doc.sigA = ink;
         doc.signerA = me;
@@ -498,16 +592,14 @@ public final class Papers {
                 + ". Текст більше не змінюється. Передайте аркуш главі чи довіреній особі держави " + nationName(doc.b) + ".");
     }
 
-    private static String signB(ServerPlayer player, DiploData.Doc doc) {
+    private static String signB(ServerPlayer player, DiploData.Doc doc, byte[] ink) {
         UUID me = player.getUUID();
         if (doc.done) return say(player, "§7Договір уже підписано обома сторонами.");
         if (doc.sigA == null) return say(player, "§cСпершу договір підписує держава, що його склала: " + nationName(doc.a) + ".");
-        if (joining(doc)) return cosign(player, doc);
+        if (joining(doc)) return cosign(player, doc, ink);
         if (!speaksFor(doc.b, me))
             return say(player, "§cПравий підпис ставить глава або довірена особа держави " + nationName(doc.b) + ". Ви не можете підписати за неї.");
-        byte[] ink = signature(me);
-        if (ink == null) return say(player, "§cУ вас немає підпису: /t menu → «Підпис».");
-        String problem = rules(doc, doc.b);
+        String problem = rules(player, doc, doc.b);
         if (problem != null) return say(player, "§c" + problem);
         doc.sigB = ink;
         doc.signerB = me;
@@ -522,12 +614,18 @@ public final class Papers {
     }
 
     /** The treaty rules for one side at the moment it signs. */
-    private static String rules(DiploData.Doc doc, UUID side) {
+    private static String rules(ServerPlayer player, DiploData.Doc doc, UUID side) {
+        if ("FREE".equals(doc.kind)) return null;
         String problem = Treaties.check(doc.a, doc.b, doc.kind);
         if (problem == null && !"PEACE".equals(doc.kind)) {
             String locked = Treaties.locked(side);
             if (locked != null) problem = "Держава " + nationName(side) + ": " + locked;
         }
+        Countries.Country country = Countries.of(player.getUUID()).orElse(null);
+        if (problem == null && country != null && !Seals.stamped(doc, country.id()))
+            problem = !Seals.seat(country.id()) ? "У державі немає ратуші, а отже й печатки: такий договір не має сили."
+                    : !Seals.has(country.id()) ? "У державі немає печатки. Глава вирізає її: /t menu → «Налаштування держави» → «Печатка держави»."
+                    : "Спершу поставте на аркуш чинну печатку держави " + country.name() + ": кнопка «Печатка».";
         return problem;
     }
 

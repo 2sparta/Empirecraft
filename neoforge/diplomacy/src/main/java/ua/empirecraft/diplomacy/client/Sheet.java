@@ -62,6 +62,7 @@ final class Sheet {
 
     /** An ink-framed button; a darker wash when hovered, faded when it cannot be pressed. */
     static void button(GuiGraphics g, Font font, int x, int y, int w, int h, String label, boolean hover, boolean enabled) {
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xA0F0DDAE); // the ornament of the sheet must not cross the label
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, enabled && hover ? 0x40603818 : 0x1E603818);
         frame(g, x, y, w, h, enabled ? INK : FADED);
         g.fill(x + 2, y + h, x + w, y + h + 1, 0x30402010);
@@ -100,6 +101,44 @@ final class Sheet {
     /** A signature from its runs ({@link ua.empirecraft.diplomacy.Ink#runs}), one pixel per unit. */
     static void ink(GuiGraphics g, int[] runs, int x, int y, int color) {
         for (int i = 0; i + 2 < runs.length; i += 3) g.fill(x + runs[i + 1], y + runs[i], x + runs[i + 2], y + runs[i] + 1, color);
+    }
+
+    private static final ResourceLocation WAX = ResourceLocation.fromNamespaceAndPath("empirecraft_diplomacy", "textures/gui/wax.png");
+    /** The wax picture is {@code WAX_SIZE} wide, the sign starts at {@code WAX_FIELD}. */
+    static final int WAX_SIZE = 72, WAX_FIELD = 12;
+
+    /** Red wax with a sign on it, centred at a point. */
+    static void wax(GuiGraphics g, byte[] seal, int[] runs, float cx, float cy, float scale, float alpha) {
+        if (seal.length != ua.empirecraft.diplomacy.Seal.BYTES) return;
+        g.pose().pushPose();
+        g.pose().translate(cx - WAX_SIZE * scale / 2, cy - WAX_SIZE * scale / 2, 0);
+        g.pose().scale(scale, scale, 1);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.setColor(1, 1, 1, alpha);
+        g.blit(WAX, 0, 0, 0, 0, WAX_SIZE, WAX_SIZE, WAX_SIZE, WAX_SIZE);
+        g.setColor(1, 1, 1, 1);
+        int rgb = ua.empirecraft.diplomacy.Seal.color(seal) & 0xFFFFFF;
+        ink(g, runs, WAX_FIELD, WAX_FIELD, ((int) (alpha * 255) << 24) | rgb);
+        g.pose().popPose();
+    }
+
+    /** A signature squeezed into a box. */
+    static void signature(GuiGraphics g, int[] runs, float x, float y, float scale) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(scale, scale, 1);
+        ink(g, runs, 0, 0, INK);
+        g.pose().popPose();
+    }
+
+    /** A heading as large as {@code max}, smaller when it would be wider than {@code width}. */
+    static void heading(GuiGraphics g, Font font, String text, int cx, int y, float max, int width) {
+        float s = Math.min(max, width / (float) Math.max(1, font.width(text)));
+        g.pose().pushPose();
+        g.pose().translate(cx, y + (max - s) * 4, 0);
+        g.pose().scale(s, s, 1);
+        centered(g, font, text, 0, 0, INK);
+        g.pose().popPose();
     }
 
     /** A small ink flourish across the sheet. */
