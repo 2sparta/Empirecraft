@@ -26,7 +26,8 @@ final class TownPages {
     static void town(ServerPlayer player, Session session, RegistryMenu menu) {
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
-        signatureButton(player, menu);
+        if (StatePages.missing(player) != null) signatureButton(player, menu, 38);
+        else PaperPages.button(player, session, menu);
         if (found.isEmpty()) {
             menu.put(22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі",
                     "Заснуйте свою: /town new <назва>", "або попросіть мера прийняти вас."), null);
@@ -39,6 +40,7 @@ final class TownPages {
         UUID me = player.getUUID();
         boolean rules = Ranks.rules(country.id(), me), lord = !rules && !LandPages.visible(player).isEmpty();
         if (rules) StatePages.button(player, session, menu, country);
+        else if (StatePages.missing(player) == null) PaperPages.passportButton(player, menu, 36);
         Application main = ua.empirecraft.registry.core.RecruitPoints.main(RecruitHire.options(country));
         menu.put(4, Menus.icon(bandit ? "red_flag" : "crown", Items.WHITE_BANNER, country.name() + (bandit ? " (розбійники)" : ""),
                 "Ваш титул: " + Ranks.describe(me), "Жителів: " + country.residents().size(),
@@ -63,7 +65,7 @@ final class TownPages {
         menu.put(16, Menus.icon("wheat", Items.WOODEN_SWORD, lines.get(3),
                 "Скликане ополчення / скільки можна скликати.", "Лише села 3-го рівня й вище:", "база 2 + корчма, кузня, вежа, майданчик.",
                 "Максимум 100."), null);
-        menu.put(30, Menus.icon("map", Items.MAP, "Володіння",
+        menu.put(30, PaperPages.icon("document/holdings", "map", Items.MAP, "Володіння",
                 rules ? "Усі міста, фортеці й села держави:" : "Ваші міста, фортеці й села:", "координати, рівень, власник, дозволи."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.HOLDINGS);
@@ -71,13 +73,13 @@ final class TownPages {
         if (!rules) return;
         menu.put(32, Menus.icon("recruitment", Items.IRON_HELMET, "Рекрути", "Ціни найму й доступні загони."),
                 () -> Menus.open(player, session, Page.RECRUITS));
-        menu.put(40, Menus.icon("people", Items.PLAYER_HEAD, "Жителі", "Титули й володіння жителів,", "призначення довіреної особи."), () -> {
+        menu.put(40, PaperPages.icon("document/residents", "people", Items.PLAYER_HEAD, "Жителі", "Титули й володіння жителів,", "призначення довіреної особи."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.RESIDENTS);
         });
-        menu.put(42, Menus.icon("union", Items.PAPER, "Дипломатія: аркуш договору",
-                "Чистий пергамент для договору з іншою державою:", "союз, ненапад, торгівля, прохід або мир.",
-                "Складають і підписують глава держави", "та довірена особа. Потрібен «Стіл дипломатії»."), () -> {
+        menu.put(42, PaperPages.icon("document/treaty", "union", Items.PAPER, "Дипломатія: аркуш договору",
+                "Чистий пергамент для договору з іншою державою:", "ненапад, торгівля, прохід, мир, альянс чи вільний.",
+                "Складають і підписують глава держави", "та довірена особа. Потрібні «Стіл дипломатії»", "й державна печатка (її дає ратуша)."), () -> {
             Papers.giveBlank(player);
             player.closeContainer();
         });
@@ -86,9 +88,9 @@ final class TownPages {
     }
 
     /** The player's hand-drawn signature; until there is one, the rest of the menu is locked. */
-    static void signatureButton(ServerPlayer player, RegistryMenu menu) {
+    static void signatureButton(ServerPlayer player, RegistryMenu menu, int slot) {
         boolean signed = Papers.hasSignature(player.getUUID());
-        menu.put(38, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Підпис" : "Підпис: створіть його",
+        menu.put(slot, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Підпис" : "Підпис: створіть його",
                 signed ? new String[] {"Ваш намальований підпис для договорів.", "Натисніть, щоб змінити його."}
                         : new String[] {"Меню держави відкриється після цього.", "Намалюйте підпис мишкою на пергаменті."}), !signed),
                 () -> Papers.openSignature(player));

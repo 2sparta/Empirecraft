@@ -47,7 +47,8 @@ final class Menus {
         TOWN("Держава"), STATE("Налаштування держави"), CULTURE("Культура"), RELIGION("Віра"), GOVERNMENT("Тип правління"),
         RECRUITS("Рекрути"), VILLAGE("Село: ресурси й скрині"),
         HOLDINGS("Володіння"), HOLDING("Володіння: поселення"), LORD("Кому передати"), PERMITS("Дозволи на реєстрацію"),
-        RESIDENTS("Жителі"), RESIDENT("Житель"), GRANT("Надати володіння"), TITLES("Титули");
+        RESIDENTS("Жителі"), RESIDENT("Житель"), GRANT("Надати володіння"), TITLES("Титули"),
+        PAPERS("Папери"), ARCHIVE("Архів");
 
         final String title;
 
@@ -124,6 +125,12 @@ final class Menus {
 
     static void open(ServerPlayer player, Session session, Page page) {
         show(player, session, page);
+    }
+
+    static void openArchive(ServerPlayer player) {
+        Session session = SESSIONS.computeIfAbsent(player.getUUID(), k -> new Session());
+        session.offset = 0;
+        show(player, session, Page.ARCHIVE);
     }
 
     static void openAdmin(ServerPlayer player) {
@@ -256,6 +263,8 @@ final class Menus {
             case RESIDENT -> LandPages.resident(player, session, menu);
             case GRANT -> LandPages.grantPage(player, session, menu);
             case TITLES -> LandPages.titles(player, session, menu);
+            case PAPERS -> PaperPages.papers(player, session, menu);
+            case ARCHIVE -> PaperPages.archive(player, session, menu);
         }
     }
 

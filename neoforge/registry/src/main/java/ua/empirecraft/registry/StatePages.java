@@ -96,6 +96,11 @@ final class StatePages {
         if (state.complete())
             menu.put(31, Menus.icon("name", Items.NAME_TAG, "Титули", "Як у вашій державі звуть царя, князів,", "графів, довірену особу й простих людей."),
                     () -> Menus.open(player, session, Page.TITLES));
+        if (head && ua.empirecraft.diplomacy.Seals.seat(country.id())) {
+            boolean has = ua.empirecraft.diplomacy.Seals.has(country.id());
+            menu.put(33, Menus.glint(PaperPages.icon("document/seal", "confirm", Items.RED_DYE, "Печатка держави", has ? "Вирізати нову: стара втратить силу." : "Намалюйте знак своєї держави на воску.",
+                    "Ви отримаєте печатку в руки.", "Без її відбитка договори не діють."), !has), () -> ua.empirecraft.diplomacy.Seals.open(player, true));
+        }
     }
 
     private static String name(States.Field field, States.Option option) {

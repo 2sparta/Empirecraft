@@ -28,6 +28,7 @@ import ua.empirecraft.registry.core.Lands;
 import ua.empirecraft.registry.core.Ledger;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Ranks;
+import ua.empirecraft.townyforge.api.Stats;
 
 /**
  * Titles, land and residents: who holds which city, fortress and village, who may register under it, and the
@@ -52,7 +53,7 @@ final class LandPages {
     /** Pages of the country menu that are not for everybody; the buttons are hidden too, this closes the way around. */
     static boolean open(ServerPlayer player, Page page) {
         return switch (page) {
-            case RECRUITS, RESIDENTS, RESIDENT, GRANT, LORD, TITLES -> rules(player);
+            case RECRUITS, RESIDENTS, RESIDENT, GRANT, LORD, TITLES, ARCHIVE -> rules(player);
             case HOLDINGS, HOLDING, PERMITS, VILLAGE -> !visible(player).isEmpty() || rules(player);
             default -> true;
         };
@@ -82,8 +83,8 @@ final class LandPages {
 
     // ---- actions; null on success, otherwise why not ----
 
-    /** {@code actor} null: the administration. {@code target} null: the land goes back to whoever is above. */
-    static String grant(ServerPlayer actor, int id, UUID target) {
+    /** Whether {@code actor} may give this land to {@code target} now. Null when he may, otherwise why not. */
+    static String check(ServerPlayer actor, int id, UUID target) {
         String frozen = EmpireRegistry.frozen();
         if (frozen != null) return frozen;
         Application a = EmpireRegistry.ledger().get(id);
@@ -92,8 +93,19 @@ final class LandPages {
         Countries.Country country = Countries.byId(a.holder()).orElse(null);
         if (country == null) return "Країни, що тримає «" + a.name + "», вже немає.";
         if (target != null && !country.residents().contains(target)) return "Володіння отримує лише житель країни " + country.name() + ".";
-        if (target != null && country.isLeader(target)) target = null; // the tsar holds everything that has no lord
+        if (target != null && country.isLeader(target)) return "Глава держави й так володіє всім, що нікому не віддане.";
         if (java.util.Objects.equals(a.lord, target)) return target == null ? "«" + a.name + "» і так нікому не віддане." : name(target) + " уже володіє «" + a.name + "».";
+        return null;
+    }
+
+    /**
+     * {@code actor} null: the administration. {@code target} null: the land goes back to whoever is above. The ruler
+     * gives land with a signed charter or petition (empirecraft_diplomacy), which calls this.
+     */
+    static String grant(ServerPlayer actor, int id, UUID target) {
+        String problem = check(actor, id, target);
+        if (problem != null) return problem;
+        Application a = EmpireRegistry.ledger().get(id);
         String who = actor == null ? "адміністрація" : actor.getGameProfile().getName();
         UUID before = a.lord;
         a.lord = target;
@@ -160,7 +172,7 @@ final class LandPages {
         if (!lost.isEmpty()) EmpireRegistry.dirty();
     }
 
-    private static void tell(UUID player, String text) {
+    static void tell(UUID player, String text) {
         ServerPlayer online = EmpireRegistry.server().getPlayerList().getPlayer(player);
         if (online != null) online.sendSystemMessage(EmpireRegistry.header(text));
         else {
@@ -235,7 +247,7 @@ final class LandPages {
                 Menus.open(player, session, Page.LORD);
             });
         if (Lands.grantable(a) && !Lands.permitType(a).isEmpty())
-            menu.put(24, Menus.icon("quill", Items.FEATHER, "Дозволи: " + a.permits.size(),
+            menu.put(24, PaperPages.icon("document/permit", "quill", Items.FEATHER, "Дозволи: " + a.permits.size(),
                     "Хто може реєструвати " + what(a) + " під «" + a.name + "»,", "не володіючи цією землею."), () -> {
                 session.offset = 0;
                 Menus.open(player, session, Page.PERMITS);
@@ -269,7 +281,7 @@ final class LandPages {
             case COUNT -> "settlement/fortress";
             case COMMONER -> "people";
         };
-        return Menus.icon(art, Items.PLAYER_HEAD, name(who), lore.toArray(String[]::new));
+        return PaperPages.icon("title/" + (title == Ranks.Title.TSAR && Stats.view(country.id()).bandit() ? "ataman" : title.name().toLowerCase(Locale.ROOT)), art, Items.PLAYER_HEAD, name(who), lore.toArray(String[]::new));
     }
 
     static void residents(ServerPlayer player, Session session, RegistryMenu menu) {
@@ -290,6 +302,11 @@ final class LandPages {
             return;
         }
         menu.put(4, person(country, who, ""), null);
+        menu.put(22, PaperPages.icon("document/passport", "name", Items.BOOK, ua.empirecraft.diplomacy.Deeds.hasPassport(who) ? "Виписати новий паспорт" : "Виписати паспорт",
+                "Ви отримаєте паспорт у руки й передасте його.", "Попередній паспорт стане недійсним.", "Печатка ставиться сама, якщо вона при вас."), () -> {
+            ua.empirecraft.diplomacy.Deeds.passport(player, who);
+            Menus.open(player, session, Page.RESIDENT);
+        });
         if (country.isLeader(who)) return;
         menu.put(20, Menus.icon("castle", Items.STONE_BRICKS, "Надати володіння", "Місто, фортеця або село.", "Титул залежить від найбільшого володіння."), () -> {
             session.offset = 0;
@@ -305,13 +322,23 @@ final class LandPages {
         }
     }
 
-    /** Lands to give to the chosen resident; a click gives, a click on his own takes back. */
+    /** Takes the land back from its lord at once, or writes a charter that gives it when signed. */
+    private static void give(ServerPlayer player, Session session, Application a, UUID who, Page page) {
+        if (who.equals(a.lord)) {
+            done(player, session, grant(player, a.id, null), page);
+            return;
+        }
+        String error = ua.empirecraft.diplomacy.Deeds.charter(player, a.id, who); // opens the charter over the menu
+        if (error != null) done(player, session, error, page);
+    }
+
+    /** Lands to give to the chosen resident; a click writes the charter, a click on his own takes back. */
     static void grantPage(ServerPlayer player, Session session, RegistryMenu menu) {
         back(player, session, menu, Page.RESIDENT, "До жителя");
         UUID who = session.person;
         Menus.list(player, session, menu, visible(player).stream().filter(Lands::grantable).toList(),
-                a -> Menus.glint(land(a, a.lord != null && a.lord.equals(who) ? "✔ Натисніть, щоб забрати" : "Натисніть, щоб надати"), a.lord != null && a.lord.equals(who)),
-                a -> done(player, session, grant(player, a.id, a.lord != null && a.lord.equals(who) ? null : who), Page.GRANT),
+                a -> Menus.glint(land(a, a.lord != null && a.lord.equals(who) ? "✔ Натисніть, щоб забрати" : "Натисніть, щоб скласти жалувану грамоту"), a.lord != null && a.lord.equals(who)),
+                a -> give(player, session, a, who, Page.GRANT),
                 "Прийнятих міст, фортець і сіл ще немає.");
     }
 
@@ -321,8 +348,8 @@ final class LandPages {
         Countries.Country country = Countries.of(player.getUUID()).orElseThrow();
         Application a = EmpireRegistry.ledger().get(session.view);
         List<UUID> people = people(country).stream().filter(p -> !country.isLeader(p)).toList();
-        Menus.list(player, session, menu, people, who -> Menus.glint(person(country, who, who.equals(a.lord) ? "✔ Натисніть, щоб забрати" : "Натисніть, щоб передати"), who.equals(a.lord)),
-                who -> done(player, session, grant(player, a.id, who.equals(a.lord) ? null : who), Page.HOLDING),
+        Menus.list(player, session, menu, people, who -> Menus.glint(person(country, who, who.equals(a.lord) ? "✔ Натисніть, щоб забрати" : "Натисніть, щоб скласти жалувану грамоту"), who.equals(a.lord)),
+                who -> give(player, session, a, who, Page.HOLDING),
                 "У державі немає інших жителів. Прийняти: /t add <гравець>");
     }
 
@@ -348,7 +375,7 @@ final class LandPages {
         int slot = 18;
         for (Ranks.Title title : Ranks.all()) {
             int i = title.ordinal();
-            menu.put(slot++, Menus.icon(art[i], Items.NAME_TAG, Ranks.name(country.id(), title), about[i],
+            menu.put(slot++, PaperPages.icon("title/" + title.name().toLowerCase(Locale.ROOT), art[i], Items.NAME_TAG, Ranks.name(country.id(), title), about[i],
                     head ? "Натисніть і напишіть нову назву в чат." : "Перейменовує лише глава держави."), !head ? null
                     : () -> Prompts.ask(player, "Нова назва титулу «" + Ranks.name(country.id(), title) + "» (або «звичайна»):", (p, text) ->
                     done(p, session, rename(p, title, text.equalsIgnoreCase("звичайна") ? "" : text), Page.TITLES)));
@@ -400,7 +427,7 @@ final class LandPages {
         return Commands.literal("land").executes(LandPages::show)
                 .then(Commands.literal("grant").then(Commands.argument("id", IntegerArgumentType.integer(1)).then(resident().executes(c -> {
                     ServerPlayer player = c.getSource().getPlayerOrException();
-                    return run(c, "Володіння передано.", x -> withResident(x, who -> grant(player, id(x), who)));
+                    return run(c, "Жалувану грамоту складено: підпишіть її.", x -> withResident(x, who -> ua.empirecraft.diplomacy.Deeds.charter(player, id(x), who)));
                 }))))
                 .then(Commands.literal("revoke").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(c ->
                         run(c, "Володіння забрано.", x -> grant(x.getSource().getPlayerOrException(), id(x), null)))))

@@ -73,6 +73,8 @@ public final class EmpireRegistry {
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onPermissions);
         NeoForge.EVENT_BUS.addListener(StatsSync::onTick);
         NeoForge.EVENT_BUS.addListener(Villages::onTick);
+        NeoForge.EVENT_BUS.addListener(PaperPages::onUse);
+        ua.empirecraft.diplomacy.Deeds.lands(PaperPages.LANDS);
         NeoForge.EVENT_BUS.addListener(Raiding::onTick);
         NeoForge.EVENT_BUS.addListener(Capturing::onTick);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> Menus.forget(e.getEntity().getUUID()));
