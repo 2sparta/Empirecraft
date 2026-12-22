@@ -78,8 +78,12 @@ final class DocumentScreen extends Screen {
         Sheet.centered(g, font, view.kind().isEmpty() ? "оберіть вид договору" : Kinds.title(view.kind()), W / 2, 34,
                 view.kind().isEmpty() ? Sheet.FADED : Sheet.INK);
         Sheet.centered(g, font, "між державою " + Sheet.fit(font, view.nationA(), 120), W / 2, 50, Sheet.INK);
-        Sheet.centered(g, font, "та державою " + (view.nationB().isEmpty() ? Kinds.BLANK : Sheet.fit(font, view.nationB(), 120)), W / 2, 62,
-                view.nationB().isEmpty() ? Sheet.FADED : Sheet.INK);
+        if (view.nationB().isEmpty() && edit && view.nations().isEmpty())
+            // nobody to choose: say so instead of a blank the arrows cannot fill
+            Sheet.centered(g, font, "інших держав на сервері поки немає", W / 2, 62, Sheet.FADED);
+        else
+            Sheet.centered(g, font, "та державою " + (view.nationB().isEmpty() ? Kinds.BLANK : Sheet.fit(font, view.nationB(), 120)), W / 2, 62,
+                    view.nationB().isEmpty() ? Sheet.FADED : Sheet.INK);
         if (edit) {
             arrow(g, KIND_PREV, "‹", mx, my);
             arrow(g, KIND_NEXT, "›", mx, my);

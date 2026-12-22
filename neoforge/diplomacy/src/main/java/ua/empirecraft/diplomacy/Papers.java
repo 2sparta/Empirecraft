@@ -153,8 +153,10 @@ public final class Papers {
     /** Gives a blank treaty paper to a nation's head or adviser. Returns the message the player was told. */
     public static String giveBlank(ServerPlayer player) {
         DiploData data = data();
-        Optional<Treaties.Nation> nation = Treaties.of(player.getUUID());
-        if (data == null || nation.isEmpty()) return say(player, "§cДоговори укладають держави: ваше місто не в державі.");
+        // A mayor's country gets the nation treaties are kept under on the spot (named after the country).
+        Optional<Treaties.Nation> nation = Treaties.ensure(player.getUUID());
+        if (data == null || nation.isEmpty())
+            return say(player, "§cДоговори складає глава держави: заснуйте своє місто (/t new) або зверніться до мера.");
         if (!speaksFor(nation.get().id(), player.getUUID()))
             return say(player, "§cДоговори складають лише глава держави " + nation.get().name() + " та її радники.");
         if (!hasSignature(player.getUUID())) return say(player, "§cСпершу створіть свій підпис: /t menu → «Підпис».");
