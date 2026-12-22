@@ -4,7 +4,8 @@ import java.util.List;
 
 /** Treaty kinds a paper can carry, with their titles and the starting text the drafter may rewrite. */
 public final class Kinds {
-    public static final List<String> ALL = List.of("ALLIANCE", "NONAGGRESSION", "TRADE", "PASSAGE", "PEACE");
+    public static final List<String> ALL = List.of("ALLIANCE", "NONAGGRESSION", "TRADE", "PASSAGE", "PEACE",
+            "UNION_FOUND", "UNION_JOIN");
     public static final String BLANK = "______";
 
     private Kinds() {}
@@ -16,6 +17,8 @@ public final class Kinds {
             case "TRADE" -> "Торгова угода";
             case "PASSAGE" -> "Договір про право проходу";
             case "PEACE" -> "Мирний договір";
+            case "UNION_FOUND" -> "Договір про альянс";
+            case "UNION_JOIN" -> "Договір про вступ до альянсу";
             default -> "Договір";
         };
     }
@@ -35,6 +38,12 @@ public final class Kinds {
                     + "мирно проходити своїми землями.\nПрохід не дає права грабувати, будувати чи займати землю.";
             case "PEACE" -> "Держава " + x + " та держава " + y + " припиняють війну.\n"
                     + "Сторони відводять війська, звільняють полонених і не відновлюють бойових дій.";
+            case "UNION_FOUND" -> "Держава " + x + " та держава " + y + " засновують альянс.\n"
+                    + "Держави альянсу не воюють між собою й разом стають до війни. "
+                    + "Нова держава вступає лише договором, який підписують усі держави альянсу.";
+            case "UNION_JOIN" -> "Договір про вступ до альянсу між " + x + " та " + y + ".\n"
+                    + "Держава, що вступає, приймає війни й обов'язки альянсу. Договір набирає чинності, "
+                    + "коли його підпишуть вона та всі держави альянсу.";
             default -> "Оберіть вид договору й другу сторону, а тоді впишіть умови.";
         };
     }

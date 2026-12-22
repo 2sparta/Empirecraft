@@ -23,6 +23,10 @@ public final class DiploData extends SavedData {
         public String nameA = "", nameB = "";
         public long created;
         public boolean done;
+        /** Joining an alliance: each member country that signed, with the signer's name. */
+        public final Map<UUID, String> approvals = new LinkedHashMap<>();
+        /** The sides' names kept once in force: joining dissolves the newcomer's own nation. */
+        public String titleA = "", titleB = "";
 
         Doc(UUID id) {
             this.id = id;
@@ -72,6 +76,11 @@ public final class DiploData extends SavedData {
             entry.putString("NameB", doc.nameB);
             entry.putLong("Created", doc.created);
             entry.putBoolean("Done", doc.done);
+            CompoundTag approvals = new CompoundTag();
+            doc.approvals.forEach((country, name) -> approvals.putString(country.toString(), name));
+            entry.put("Approvals", approvals);
+            entry.putString("TitleA", doc.titleA);
+            entry.putString("TitleB", doc.titleB);
             papers.add(entry);
         }
         tag.put("Docs", papers);
@@ -109,6 +118,10 @@ public final class DiploData extends SavedData {
             doc.nameB = entry.getString("NameB");
             doc.created = entry.getLong("Created");
             doc.done = entry.getBoolean("Done");
+            CompoundTag approvals = entry.getCompound("Approvals");
+            for (String country : approvals.getAllKeys()) doc.approvals.put(UUID.fromString(country), approvals.getString(country));
+            doc.titleA = entry.getString("TitleA");
+            doc.titleB = entry.getString("TitleB");
             data.docs.put(doc.id, doc);
         }
         return data;
