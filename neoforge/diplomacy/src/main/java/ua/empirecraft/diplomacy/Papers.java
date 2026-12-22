@@ -18,6 +18,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Treaties;
 
 /**
@@ -30,6 +31,9 @@ import ua.empirecraft.townyforge.api.Treaties;
  * other nation, rewrite the text and sign on the left; from then on the text is frozen. The paper is handed
  * over in person: side B's head or adviser must hold it to sign on the right, and that signature puts the
  * treaty in force through {@link Treaties#conclude}.
+ *
+ * <p>Joining an alliance takes more than two signatures: the newcomer and every country of the alliance. After the
+ * drafter the others sign in any order, each holding the paper; the last missing signature puts it in force.
  */
 public final class Papers {
     public static final int SAVE = 0, KIND = 1, PARTY = 2, SIGN = 3;
@@ -206,10 +210,13 @@ public final class Papers {
         String title = doc.kind.isEmpty() ? "Аркуш договору" : Kinds.title(doc.kind);
         stack.set(DataComponents.CUSTOM_NAME, Component.literal(title).withStyle(s -> s.withItalic(false).withColor(ChatFormatting.GOLD)));
         List<Component> lines = new ArrayList<>();
-        String parties = nationName(doc.a) + (doc.b == null ? "" : " і " + nationName(doc.b));
+        String parties = nameA(doc) + (doc.b == null ? "" : " і " + nameB(doc));
         lines.add(line("Сторони: " + parties, ChatFormatting.GRAY));
-        lines.add(line(doc.done ? "Чинний: підписано обома сторонами" : doc.sigA != null ? "Чекає на другий підпис" : "Чернетка",
+        lines.add(line(doc.done ? "Чинний: підписано всіма сторонами" : doc.sigA != null
+                        ? joining(doc) ? "Чекає на підписи" : "Чекає на другий підпис" : "Чернетка",
                 doc.done ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
+        if (joining(doc) && !doc.approvals.isEmpty())
+            lines.add(line("За альянс підписали: " + String.join(", ", doc.approvals.values()), ChatFormatting.GRAY));
         lines.add(line("ПКМ з аркушем у руці: відкрити", ChatFormatting.DARK_GRAY));
         stack.set(DataComponents.LORE, new ItemLore(lines));
         if (doc.done) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -242,15 +249,107 @@ public final class Papers {
         boolean editable = !doc.done && doc.sigA == null && speaksFor(doc.a, me);
         List<String> nations = new ArrayList<>();
         if (editable) for (Treaties.Nation n : Treaties.all()) if (!n.id().equals(doc.a)) nations.add(n.name());
+        boolean signA = editable, signB = !doc.done && doc.sigA != null && doc.sigB == null && speaksFor(doc.b, me);
         String status;
-        if (doc.done) status = "Договір чинний: його підписали обидві держави.";
-        else if (doc.sigA != null) status = "Чекає на підпис держави " + nationName(doc.b) + ". Передайте аркуш її главі чи раднику.";
+        if (doc.done) status = "Договір чинний: його підписали всі сторони.";
+        else if (doc.sigA != null && joining(doc)) {
+            UUID alliance = allianceSide(doc), candidate = alliance.equals(doc.a) ? doc.b : doc.a;
+            boolean candidateSigns = candidate.equals(doc.b) && doc.sigB == null && speaksFor(candidate, me);
+            boolean memberSigns = memberToSign(doc, alliance, me) != null;
+            signA = memberSigns && alliance.equals(doc.a);
+            signB = candidateSigns || memberSigns && alliance.equals(doc.b);
+            List<String> missing = missing(doc, alliance);
+            status = missing.isEmpty() ? "Альянс підписав. Чекає на державу " + nationName(candidate) + "."
+                    : "Ще мають підписати за альянс: " + String.join(", ", missing) + ".";
+        } else if (doc.sigA != null) status = "Чекає на підпис держави " + nationName(doc.b) + ". Передайте аркуш її главі чи раднику.";
         else if (editable) status = "Чернетка: оберіть вид і другу сторону, впишіть умови й підпишіть зліва.";
         else status = "Чернетка держави " + nationName(doc.a) + ".";
-        return new DocView(doc.id, doc.kind, nationName(doc.a), nationName(doc.b), nations, doc.text,
+        if (status.length() > 250) status = status.substring(0, 249) + "…";
+        return new DocView(doc.id, doc.kind, nameA(doc), nameB(doc), nations, doc.text,
                 doc.sigA == null ? new byte[0] : doc.sigA, doc.sigB == null ? new byte[0] : doc.sigB,
-                doc.nameA, doc.nameB, editable, editable,
-                !doc.done && doc.sigA != null && doc.sigB == null && speaksFor(doc.b, me), status);
+                doc.nameA, doc.nameB, editable, signA, signB, status);
+    }
+
+    private static String nameA(DiploData.Doc doc) {
+        return doc.done && !doc.titleA.isEmpty() ? doc.titleA : nationName(doc.a);
+    }
+
+    private static String nameB(DiploData.Doc doc) {
+        return doc.done && !doc.titleB.isEmpty() ? doc.titleB : nationName(doc.b);
+    }
+
+    // ---- joining an alliance ----
+
+    private static boolean joining(DiploData.Doc doc) {
+        return "UNION_JOIN".equals(doc.kind) && doc.b != null;
+    }
+
+    private static UUID allianceSide(DiploData.Doc doc) {
+        return Treaties.alliance(doc.a) ? doc.a : doc.b;
+    }
+
+    private static List<Countries.Country> members(UUID alliance) {
+        return Countries.all().stream().filter(country -> alliance.equals(country.nation())).toList();
+    }
+
+    /** Names of the alliance's countries that have not signed yet. */
+    private static List<String> missing(DiploData.Doc doc, UUID alliance) {
+        return members(alliance).stream().filter(country -> !doc.approvals.containsKey(country.id()))
+                .map(Countries.Country::name).toList();
+    }
+
+    /** The member country this player may still sign for (its mayor, or an adviser living in it), or null. */
+    private static Countries.Country memberToSign(DiploData.Doc doc, UUID alliance, UUID player) {
+        Countries.Country country = Countries.of(player).orElse(null);
+        if (country == null || !alliance.equals(country.nation()) || doc.approvals.containsKey(country.id())) return null;
+        return country.isLeader(player) || adviser(alliance, player) ? country : null;
+    }
+
+    /** A signature on a joining paper after the drafter's. */
+    private static String cosign(ServerPlayer player, DiploData.Doc doc) {
+        UUID me = player.getUUID(), alliance = allianceSide(doc), candidate = alliance.equals(doc.a) ? doc.b : doc.a;
+        boolean asCandidate = candidate.equals(doc.b) && doc.sigB == null && speaksFor(candidate, me);
+        Countries.Country member = memberToSign(doc, alliance, me);
+        if (!asCandidate && member == null)
+            return say(player, "§cЦей договір підписують держава, що вступає, і правителі держав альянсу, які ще не підписали.");
+        byte[] ink = signature(me);
+        if (ink == null) return say(player, "§cУ вас немає підпису: /t menu → «Підпис».");
+        String problem = rules(doc, asCandidate ? candidate : alliance);
+        if (problem != null) return say(player, "§c" + problem);
+        String name = player.getGameProfile().getName();
+        if (!asCandidate) doc.approvals.put(member.id(), member.name() + " (" + name + ")");
+        if (alliance.equals(doc.a) ? asCandidate : doc.sigB == null) {
+            // the right box holds the newcomer's signature, or the first one for the alliance
+            doc.sigB = ink;
+            doc.signerB = me;
+            doc.nameB = name;
+        }
+        boolean candidateSigned = candidate.equals(doc.a) || doc.sigB != null;
+        List<String> missing = missing(doc, alliance);
+        if (!candidateSigned || !missing.isEmpty()) {
+            String waiting = missing.isEmpty() ? "держави " + nationName(candidate) : "держав альянсу: " + String.join(", ", missing);
+            return say(player, "§aВаш підпис поставлено. Ще чекаємо на підписи " + waiting + ".");
+        }
+        return conclude(player, doc);
+    }
+
+    /** Puts a fully signed paper in force and tells both sides. */
+    private static String conclude(ServerPlayer player, DiploData.Doc doc) {
+        String titleA = nationName(doc.a), titleB = nationName(doc.b);
+        List<UUID> told = new ArrayList<>();
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server != null)
+            for (ServerPlayer other : server.getPlayerList().getPlayers())
+                if (other != player && (speaksFor(doc.a, other.getUUID()) || speaksFor(doc.b, other.getUUID()))) told.add(other.getUUID());
+        String problem = Treaties.check(doc.a, doc.b, doc.kind);
+        if (problem == null) problem = Treaties.conclude(doc.a, doc.b, doc.kind, Kinds.title(doc.kind) + ": " + doc.text);
+        if (problem != null) return say(player, "§c" + problem);
+        doc.titleA = titleA;
+        doc.titleB = titleB;
+        doc.done = true;
+        String news = "§a" + Kinds.title(doc.kind) + " (" + titleA + " і " + titleB + ") набув чинності.";
+        for (UUID id : told) say(server.getPlayerList().getPlayer(id), news);
+        return say(player, news);
     }
 
     /** Opens the paper on the player's screen (right click with it in hand). */
@@ -337,6 +436,7 @@ public final class Papers {
 
     private static String signA(ServerPlayer player, DiploData.Doc doc, String text) {
         UUID me = player.getUUID();
+        if (!doc.done && doc.sigA != null && joining(doc)) return cosign(player, doc);
         if (doc.done || doc.sigA != null) return say(player, "§7Цей бік договору вже підписано.");
         if (!speaksFor(doc.a, me))
             return say(player, "§cЛівий підпис ставить глава або радник держави " + nationName(doc.a) + ". Ви не можете підписати за неї.");
@@ -350,6 +450,11 @@ public final class Papers {
         doc.sigA = ink;
         doc.signerA = me;
         doc.nameA = player.getGameProfile().getName();
+        if (joining(doc) && allianceSide(doc).equals(doc.a))
+            Countries.of(me).ifPresent(country -> doc.approvals.put(country.id(), country.name() + " (" + doc.nameA + ")"));
+        if (joining(doc))
+            return say(player, "§aВи підписали договір. Текст більше не змінюється. Передайте аркуш решті держав: "
+                    + "підписати мають держава, що вступає, і всі держави альянсу.");
         return say(player, "§aВи підписали договір від імені держави " + nationName(doc.a)
                 + ". Текст більше не змінюється. Передайте аркуш главі чи раднику держави " + nationName(doc.b) + ".");
     }
@@ -358,23 +463,23 @@ public final class Papers {
         UUID me = player.getUUID();
         if (doc.done) return say(player, "§7Договір уже підписано обома сторонами.");
         if (doc.sigA == null) return say(player, "§cСпершу договір підписує держава, що його склала: " + nationName(doc.a) + ".");
+        if (joining(doc)) return cosign(player, doc);
         if (!speaksFor(doc.b, me))
             return say(player, "§cПравий підпис ставить глава або радник держави " + nationName(doc.b) + ". Ви не можете підписати за неї.");
         byte[] ink = signature(me);
         if (ink == null) return say(player, "§cУ вас немає підпису: /t menu → «Підпис».");
         String problem = rules(doc, doc.b);
-        if (problem == null) problem = Treaties.conclude(doc.a, doc.b, doc.kind, Kinds.title(doc.kind) + ": " + doc.text);
         if (problem != null) return say(player, "§c" + problem);
         doc.sigB = ink;
         doc.signerB = me;
         doc.nameB = player.getGameProfile().getName();
-        doc.done = true;
-        String news = "§a" + Kinds.title(doc.kind) + " між державами " + nationName(doc.a) + " і " + nationName(doc.b) + " набув чинності.";
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server != null)
-            for (ServerPlayer other : server.getPlayerList().getPlayers())
-                if (other != player && speaksFor(doc.a, other.getUUID())) say(other, news);
-        return say(player, news);
+        String told = conclude(player, doc);
+        if (!doc.done) {
+            doc.sigB = null;
+            doc.signerB = null;
+            doc.nameB = "";
+        }
+        return told;
     }
 
     /** The treaty rules for one side at the moment it signs. */
