@@ -5,6 +5,7 @@ import ua.empirecraft.diplomacy.Ink;
 import ua.empirecraft.diplomacy.Papers;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Treaties;
+import ua.empirecraft.townyforge.api.States;
 import ua.empirecraft.townyforge.api.Stats;
 
 import com.mojang.authlib.GameProfile;
@@ -981,6 +982,7 @@ public final class InGameTest {
                 double height = data.getDouble("TRStature");
                 check(data.contains("TRSkin") && (height == 1.0 || height >= 0.6 && height <= 0.7 || height >= 1.25 && height <= 1.35),
                         "a recruit has a skin and a height: " + data.getInt("TRSkin") + " " + height);
+                check(data.getInt("TRSkin") >= 256 && data.getInt("TRSkin") < 296, "a recruit of a Rus country looks like one: skin " + data.getInt("TRSkin"));
                 float scale = ((net.minecraft.world.entity.LivingEntity) unit).getScale();
                 check(Math.abs(scale - height * 0.9375) < 1e-3, "drawn at the player's scale: " + scale + " for " + height);
             }
@@ -1047,11 +1049,11 @@ public final class InGameTest {
 
     private static void signatures(Probe mayor, Probe chief, Probe tramp, Probe admin) {
         call("ua.empirecraft.registry.Menus", "openTown", mayor);
-        check(lore(mayor, 28).contains("Закрито") && name(mayor, 38).contains("Підпис"), "without a signature the town menu is locked: " + lore(mayor, 28));
-        click(mayor, 28);
-        check(mayor.heardText("спершу створіть свій підпис"), "a locked button says why: " + mayor.last());
+        check(buttons(mayor).equals(List.of(4, 36, 38, 49)) && name(mayor, 38).contains("Підпис") && name(mayor, 36).contains("Налаштування держави"),
+                "a new country's menu has only the signature and the settings: " + buttons(mayor));
         call("ua.empirecraft.registry.Menus", "openHome", mayor);
         check(mayor.containerMenu.getSlot(38).getItem().getHoverName().getString().contains("Підпис"), "other menus fall back to the town page until signed");
+        check(mayor.heardText("Спершу створіть свій підпис"), "and say why: " + mayor.last());
         byte[] dot = Ink.blank();
         Ink.line(dot, 50, 20, 53, 21);
         Papers.saveSignature(mayor, dot);
@@ -1064,9 +1066,10 @@ public final class InGameTest {
         Papers.saveSignature(mayor, blank);
         check(Papers.hasSignature(mayor.getUUID()) && java.util.Arrays.equals(Papers.signature(mayor.getUUID()), good),
                 "wiping the canvas never removes the stored signature");
+        states(mayor, chief);
         mayor.closeContainer();
         call("ua.empirecraft.registry.Menus", "openTown", mayor);
-        check(!lore(mayor, 28).contains("Закрито"), "with a signature the menu opens: " + lore(mayor, 28));
+        check(name(mayor, 28).contains("Будівлі"), "with a signature and the settings the menu opens: " + buttons(mayor));
         // the client draws this page as a ledger (menu-art Ledger, its country layout): head in slot 4, stats in 10-16, at most 10 buttons
         java.util.List<Integer> filled = new java.util.ArrayList<>();
         for (int slot = 0; slot < 54; slot++) if (!mayor.containerMenu.getSlot(slot).getItem().isEmpty()) filled.add(slot);
@@ -1090,6 +1093,64 @@ public final class InGameTest {
             call("ua.empirecraft.registry.Menus", "openTown", mayor);
         }
         mayor.closeContainer();
+    }
+
+    private static List<Integer> buttons(Probe player) {
+        List<Integer> out = new ArrayList<>();
+        for (int slot = 0; slot < 54; slot++) if (!player.containerMenu.getSlot(slot).getItem().isEmpty()) out.add(slot);
+        return out;
+    }
+
+    private static void press(Probe player, String label) {
+        for (int slot = 0; slot < 54; slot++) if (name(player, slot).startsWith(label)) {
+            click(player, slot);
+            return;
+        }
+        throw new AssertionError("no button «" + label + "» on " + player.menuTitle + ": " + buttons(player));
+    }
+
+    /** «Налаштування держави»: three free choices open the menu; changing culture costs coins, the government is free. */
+    private static void states(Probe mayor, Probe chief) {
+        UUID country = Countries.of(mayor.getUUID()).orElseThrow().id();
+        call("ua.empirecraft.registry.Menus", "openTown", mayor);
+        check(buttons(mayor).equals(List.of(4, 36, 38, 49)), "signed, but the settings still close the menu: " + buttons(mayor));
+        call("ua.empirecraft.registry.Menus", "openHome", mayor);
+        check("EmpireCraft · Держава".equals(mayor.menuTitle) && mayor.heardText("завершіть «Налаштування держави»"), "the registry waits for the settings too");
+        press(mayor, "Налаштування держави");
+        check("EmpireCraft · Налаштування держави".equals(mayor.menuTitle), "settings page: " + mayor.menuTitle);
+        press(mayor, "Культура");
+        check(name(mayor, 18).equals("Руська") && name(mayor, 22).equals("Східна"), "five cultures: " + name(mayor, 18) + ".." + name(mayor, 22));
+        press(mayor, "Північна");
+        press(mayor, "Віра");
+        press(mayor, "Православ'я");
+        press(mayor, "Тип правління");
+        press(mayor, "Монархія");
+        check("EmpireCraft · Держава".equals(mayor.menuTitle) && name(mayor, 28).contains("Будівлі"), "the last choice opens the country menu: " + mayor.menuTitle);
+        States.State state = States.of(country);
+        check(state.complete() && state.culture().equals("northern") && state.religion().equals("orthodox") && state.government().equals("monarchy"), "choices stored: " + state);
+        // changing: the culture costs coins and asks twice, the government is free
+        press(mayor, "Налаштування держави");
+        press(mayor, "Північна культура");
+        press(mayor, "Руська");
+        check(States.of(country).culture().equals("northern") && mayor.heardText("Натисніть ще раз"), "a paid change asks first: " + mayor.last());
+        press(mayor, "Руська");
+        check(States.of(country).culture().equals("northern") && mayor.heardText("Не вистачає: потрібно 10"), "no coins, no change: " + mayor.last());
+        var gold = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("empirecraft_coins:gold_coin"));
+        mayor.getInventory().add(new ItemStack(gold, 12));
+        press(mayor, "Руська");
+        press(mayor, "Руська");
+        check(States.of(country).culture().equals("rus") && mayor.getInventory().countItem(gold) == 2, "ten coins change the culture: "
+                + States.of(country) + ", left " + mayor.getInventory().countItem(gold));
+        mayor.getInventory().clearContent();
+        press(mayor, "Монархія");
+        press(mayor, "Республіка");
+        check(States.of(country).government().equals("republic"), "the form of government changes for free: " + mayor.last());
+        // the band's chief through administrator commands
+        Console console = new Console();
+        for (String choice : List.of("culture steppe", "religion pagan", "government military")) runConsole(console, "emc state set " + choice + " Розбійники_Вовки");
+        check(States.of(Countries.of(chief.getUUID()).orElseThrow().id()).complete() && console.heardText("Культура: Степова"), "/emc state set works from the console");
+        run(chief, "emc state set culture rus Розбійники_Вовки");
+        check(States.of(Countries.of(chief.getUUID()).orElseThrow().id()).culture().equals("steppe"), "players cannot use /emc state set");
     }
 
     private static UUID paperIn(Probe player) {
@@ -1582,6 +1643,7 @@ public final class InGameTest {
             check(((ua.empirecraft.registry.core.Ledger) ledger()).captures.size() == 4, "capture history survives a restart");
             UUID mayorId = UUID.nameUUIDFromBytes("itest:itest_mayor".getBytes(StandardCharsets.UTF_8));
             check(Papers.hasSignature(mayorId), "signatures survive a restart");
+            check(States.of(kyiv).culture().equals("rus") && States.of(kyiv).complete(), "culture, religion and government survive a restart: " + States.of(kyiv));
         });
     }
 
