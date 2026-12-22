@@ -56,10 +56,10 @@ public final class Puppets {
         }
     }
 
-    /** The true seal of the puppet's country in its pocket; the country gets one if it may have it and has none. */
+    /** The true seal of the puppet's country in its pocket; the country gets one if it has none. */
     private static void seal(ServerPlayer puppet) {
         Countries.Country country = Countries.of(puppet.getUUID()).orElse(null);
-        if (country == null || !Seals.seat(country.id())) return;
+        if (country == null) return;
         DiploData data = Papers.data();
         DiploData.Cut cut = data.seals.computeIfAbsent(country.id(), id -> new DiploData.Cut(sign(id), 1));
         data.setDirty();
@@ -175,7 +175,6 @@ public final class Puppets {
         DiploData data = Papers.data();
         if (data == null) return;
         data.seals.remove(country);
-        data.told.remove(country);
         data.chests.remove(country);
         data.setDirty();
     }

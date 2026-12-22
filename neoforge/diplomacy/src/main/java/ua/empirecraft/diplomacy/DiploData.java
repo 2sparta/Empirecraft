@@ -50,8 +50,6 @@ public final class DiploData extends SavedData {
     public record Cut(byte[] seal, int serial) {}
 
     public final Map<UUID, Cut> seals = new LinkedHashMap<>();
-    /** Leaders already told that their town hall gives them a seal. */
-    public final java.util.Set<UUID> told = new java.util.LinkedHashSet<>();
     /** Player → their valid passport. */
     public final Map<UUID, UUID> passports = new LinkedHashMap<>();
     /** Country → the chest its archive opens from, {@code BlockPos.asLong} and the dimension. */
@@ -133,7 +131,6 @@ public final class DiploData extends SavedData {
             cuts.put(country.toString(), one);
         });
         tag.put("Seals", cuts);
-        tag.putString("SealsTold", join(told));
         CompoundTag passes = new CompoundTag();
         passports.forEach((player, doc) -> passes.putString(player.toString(), doc.toString()));
         tag.put("Passports", passes);
@@ -208,7 +205,6 @@ public final class DiploData extends SavedData {
             byte[] seal = cuts.getCompound(country).getByteArray("Seal");
             if (seal.length == Seal.BYTES) data.seals.put(UUID.fromString(country), new Cut(seal, cuts.getCompound(country).getInt("Serial")));
         }
-        split(tag.getString("SealsTold"), data.told);
         CompoundTag passes = tag.getCompound("Passports");
         for (String player : passes.getAllKeys()) data.passports.put(UUID.fromString(player), UUID.fromString(passes.getString(player)));
         CompoundTag boxes = tag.getCompound("ArchiveChests");

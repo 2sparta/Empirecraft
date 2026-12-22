@@ -17,11 +17,12 @@ import ua.empirecraft.diplomacy.Papers;
  * One paper: a treaty, a petition, a charter or a free sheet. While it is a draft in its author's hands, the choices
  * between the arrows and the text can be changed; the two boxes at the bottom are pressed to sign with the saved
  * signature or one drawn on the spot, and «Печатка» presses the seal at the next click. Everything is decided by the server,
- * which answers each press with a fresh view.
+ * which answers each press with a fresh view. A long text is turned with the mouse wheel or the bar beside it; a paper
+ * without the lines about kind and parties gives their place to the text.
  */
 final class DocumentScreen extends Screen {
     private static final int W = 250, H = 316;
-    private static final int TX = 18, TY = 84, TW = 214, LINES = 12, LH = 10;
+    private static final int TX = 16, TW = 212, BOTTOM = 206, LH = 10, BAR = 233, STATUS_Y = 285;
     private static final int[] BOX_A = {17, 230, 104, 40}, BOX_B = {129, 230, 104, 40};
     private static final int[] KIND_PREV = {16, 31, 14, 13}, KIND_NEXT = {220, 31, 14, 13};
     private static final int[] PARTY_PREV = {16, 59, 14, 13}, PARTY_NEXT = {220, 59, 14, 13};
@@ -29,7 +30,7 @@ final class DocumentScreen extends Screen {
     /** The question «which signature» over the sheet. */
     private static final int[] ASK = {30, 168, 190, 52}, SAVED = {38, 190, 84, 16}, ANEW = {128, 190, 84, 16};
     private static final float WAX = 0.6f;
-    private static final int MAX_LINES = 14;
+    private static final int MAX_LINES = 80;
     private final Sheet sheet;
     private DocView view;
     private int[] runsA, runsB, runsSeal;
@@ -40,6 +41,9 @@ final class DocumentScreen extends Screen {
     private StringBuilder text;
     private String sent;
     private int cursor;
+    /** The first line of the text that shows, and whether the bar is being dragged. */
+    private int scroll;
+    private boolean grabbed;
     private long blink;
 
     DocumentScreen(DocView view) {
@@ -63,7 +67,8 @@ final class DocumentScreen extends Screen {
         asking = null;
         if (!sameText || !fresh.editable()) {
             text = new StringBuilder(fresh.text());
-            cursor = text.length();
+            cursor = view.editable() ? text.length() : 0;
+            scroll = 0;
         }
         sent = fresh.text();
     }
@@ -71,6 +76,52 @@ final class DocumentScreen extends Screen {
     @Override
     protected void init() {
         sheet.fit(width, height);
+    }
+
+    // ---- the text's place ----
+
+    private boolean kinds() {
+        return view.editable() && !view.kinds().isEmpty();
+    }
+
+    private boolean parties() {
+        return view.editable() && !view.nations().isEmpty();
+    }
+
+    /** The first line of the text: higher on papers with nothing written above it. */
+    private int top() {
+        if (!view.before().isEmpty() || parties()) return 84;
+        if (!view.above().isEmpty()) return 72;
+        return kinds() || !view.kind().isEmpty() && !view.kind().equalsIgnoreCase(view.heading()) ? 56 : 44;
+    }
+
+    private int shown() {
+        return (BOTTOM - top()) / LH;
+    }
+
+    /** Lines that do not fit: how far the text can be turned. */
+    private int hidden() {
+        return Math.max(0, lines(text).size() - shown());
+    }
+
+    private void turn(int to) {
+        scroll = Math.max(0, Math.min(hidden(), to));
+    }
+
+    /** After typing or moving with the arrows the caret has to be in sight. */
+    private void follow() {
+        int line = lineOf(lines(text), cursor);
+        turn(line < scroll ? line : line >= scroll + shown() ? line - shown() + 1 : scroll);
+    }
+
+    private int thumb() {
+        int h = shown() * LH;
+        return Math.max(14, h * shown() / (shown() + hidden()));
+    }
+
+    private void drag(double y) {
+        int h = shown() * LH, thumb = thumb();
+        turn((int) Math.round((y - top() - thumb / 2.0) * hidden() / Math.max(1, h - thumb)));
     }
 
     // ---- drawing ----
@@ -85,7 +136,7 @@ final class DocumentScreen extends Screen {
         if (view.canCopy()) Sheet.button(g, font, COPY[0], COPY[1], COPY[2], COPY[3], "Копія", on(COPY, mx, my), true);
         if (view.canStamp()) Sheet.button(g, font, STAMP[0], STAMP[1], STAMP[2], STAMP[3], "Печатка", on(STAMP, mx, my) || stamping, view.seal().length > 0);
         Sheet.heading(g, font, view.heading(), 111, 11, 1.6f, 100);
-        boolean edit = view.editable(), kinds = edit && !view.kinds().isEmpty(), parties = edit && !view.nations().isEmpty();
+        boolean edit = view.editable(), kinds = kinds(), parties = parties();
         String kind = view.kind().equalsIgnoreCase(view.heading()) && !edit ? "" : view.kind();
         Sheet.centered(g, font, kind.isEmpty() && kinds ? "оберіть стрілками" : Sheet.fit(font, kind, 186), W / 2, 34, kind.isEmpty() ? Sheet.FADED : Sheet.INK);
         Sheet.centered(g, font, Sheet.fit(font, view.above(), 210), W / 2, 50, Sheet.INK);
@@ -104,22 +155,30 @@ final class DocumentScreen extends Screen {
             arrow(g, PARTY_PREV, "‹", mx, my);
             arrow(g, PARTY_NEXT, "›", mx, my);
         }
-        Sheet.rule(g, W / 2, 77, 80);
+        Sheet.rule(g, W / 2, top() - 7, 80);
         body(g, edit);
         Sheet.rule(g, W / 2, 215, 80);
         side(g, BOX_A, view.sideA(), runsA, view.signerA(), view.canSignA(), mx, my);
         side(g, BOX_B, view.sideB().isEmpty() && view.sheet().equals("document") && !view.before().isEmpty() ? Kinds.BLANK : view.sideB(), runsB, view.signerB(), view.canSignB(), mx, my);
-        int y = 285;
-        for (String line : Sheet.wrap(font, view.status(), W - 28)) {
-            if (y > 295) break;
-            Sheet.centered(g, font, line, W / 2, y, Sheet.FADED);
-            y += 10;
-        }
+        List<String> status = Sheet.wrap(font, view.status(), W - 28);
+        boolean cut = status.size() > 2;
+        for (int i = 0; i < status.size() && i < 2; i++)
+            Sheet.centered(g, font, cut && i == 1 ? Sheet.fit(font, status.get(1) + " …", W - 28) : status.get(i), W / 2, STATUS_Y + i * 10, Sheet.FADED);
         for (int i = 0; i < view.stamps().size(); i++) {
             DocView.Mark mark = view.stamps().get(i);
             Sheet.wax(g, mark.seal(), runsStamps.get(i), mark.x(), mark.y(), WAX, 1);
         }
         if (stamping) Sheet.wax(g, view.seal(), runsSeal, (float) mx, (float) my, WAX, 0.65f);
+        if (cut && asking == null && Sheet.inside(mx, my, 10, STATUS_Y - 2, W - 20, 24)) {
+            // the whole of a long note, over the signatures
+            int h = status.size() * 10 + 8, from = STATUS_Y + 20 - h;
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 10);
+            g.fill(10, from, W - 10, from + h, 0xFFE6D3A6);
+            Sheet.frame(g, 10, from, W - 20, h, Sheet.INK);
+            for (int i = 0; i < status.size(); i++) Sheet.centered(g, font, status.get(i), W / 2, from + 5 + i * 10, Sheet.INK);
+            g.pose().popPose();
+        }
         if (asking != null) {
             g.pose().pushPose();
             g.pose().translate(0, 0, 10);
@@ -138,16 +197,20 @@ final class DocumentScreen extends Screen {
     }
 
     private void body(GuiGraphics g, boolean edit) {
-        if (edit) g.fill(TX - 3, TY - 3, TX + TW + 3, TY + LINES * LH + 1, 0x12603818);
+        int top = top(), shown = shown();
+        if (edit) g.fill(TX - 3, top - 3, TX + TW + 1, top + shown * LH + 1, 0x12603818);
         List<int[]> lines = lines(text);
+        turn(scroll);
         String all = text.toString();
-        for (int i = 0; i < lines.size() && i < LINES; i++)
-            g.drawString(font, all.substring(lines.get(i)[0], lines.get(i)[1]), TX, TY + i * LH, Sheet.INK, false);
+        for (int i = scroll; i < lines.size() && i < scroll + shown; i++)
+            g.drawString(font, all.substring(lines.get(i)[0], lines.get(i)[1]), TX, top + (i - scroll) * LH, Sheet.INK, false);
+        if (hidden() > 0) Sheet.bar(g, BAR, top - 2, shown * LH, thumb(), scroll / (float) hidden(), grabbed);
         if (edit && (System.currentTimeMillis() - blink) / 500 % 2 == 0) {
             int line = lineOf(lines, cursor);
-            if (line < LINES) {
+            if (line >= scroll && line < scroll + shown) {
                 int x = TX + font.width(all.substring(lines.get(line)[0], Math.min(cursor, lines.get(line)[1])));
-                g.fill(x, TY + line * LH - 1, x + 1, TY + line * LH + 9, Sheet.INK);
+                int y = top + (line - scroll) * LH;
+                g.fill(x, y - 1, x + 1, y + 9, Sheet.INK);
             }
         }
     }
@@ -171,6 +234,19 @@ final class DocumentScreen extends Screen {
 
     /** Wrapped lines as {start, end} indices into the text; a line break or a wrapping space is between lines. */
     private List<int[]> lines(CharSequence s) {
+        String now = s.toString();
+        if (!now.equals(wrappedText)) {
+            wrapped = wrap(now);
+            wrappedText = now;
+        }
+        return wrapped;
+    }
+
+    /** The last wrapping: every frame asks for it several times. */
+    private String wrappedText;
+    private List<int[]> wrapped = List.of();
+
+    private List<int[]> wrap(String s) {
         List<int[]> out = new ArrayList<>();
         int n = s.length(), i = 0;
         while (true) {
@@ -240,6 +316,9 @@ final class DocumentScreen extends Screen {
         }
         if (on(CLOSE, x, y)) {
             onClose();
+        } else if (hidden() > 0 && Sheet.inside(x, y, BAR - 3, top() - 2, 9, shown() * LH)) {
+            grabbed = true;
+            drag(y);
         } else if (view.canStamp() && on(STAMP, x, y)) {
             stamping = !stamping && view.seal().length > 0;
         } else if (view.canCopy() && on(COPY, x, y)) {
@@ -256,11 +335,30 @@ final class DocumentScreen extends Screen {
             asking = "A";
         } else if (view.canSignB() && on(BOX_B, x, y)) {
             asking = "B";
-        } else if (view.editable() && Sheet.inside(x, y, TX - 3, TY - 3, TW + 6, LINES * LH + 4)) {
+        } else if (view.editable() && Sheet.inside(x, y, TX - 3, top() - 3, TW + 4, shown() * LH + 4)) {
             List<int[]> lines = lines(text);
-            cursor = indexAt(lines, (int) ((y - TY) / LH), x - TX);
+            cursor = indexAt(lines, scroll + (int) ((y - top()) / LH), x - TX);
             blink = System.currentTimeMillis();
         }
+        return true;
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (grabbed) drag(sheet.y(mouseY));
+        return grabbed;
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        grabbed = false;
+        return true;
+    }
+
+    /** The wheel turns the text. */
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
+        if (deltaY != 0 && asking == null) turn(scroll + (deltaY < 0 ? 2 : -2));
         return true;
     }
 
@@ -307,12 +405,13 @@ final class DocumentScreen extends Screen {
         for (char c : s.toCharArray()) if (c == '\n' || (c >= ' ' && c != 127 && c != '§')) clean.append(c);
         if (before.length() + clean.length() > DocView.MAX_TEXT) return;
         text.insert(at, clean);
-        if (lines(text).size() > LINES || text.chars().filter(c -> c == '\n').count() >= MAX_LINES) {
+        if (lines(text).size() > MAX_LINES || text.chars().filter(c -> c == '\n').count() >= MAX_LINES) {
             text = new StringBuilder(before);
             return;
         }
         cursor = at + clean.length();
         blink = System.currentTimeMillis();
+        follow();
     }
 
     @Override
@@ -323,7 +422,15 @@ final class DocumentScreen extends Screen {
             return true;
         }
         if (key == 256) return super.keyPressed(key, scan, modifiers);
-        if (!view.editable()) return super.keyPressed(key, scan, modifiers);
+        if (key == 266 || key == 267) { // page up, page down
+            turn(scroll + (key == 266 ? -shown() : shown()));
+            return true;
+        }
+        if (!view.editable()) {
+            if (key != 264 && key != 265) return super.keyPressed(key, scan, modifiers);
+            turn(scroll + (key == 264 ? 1 : -1));
+            return true;
+        }
         blink = System.currentTimeMillis();
         List<int[]> lines = lines(text);
         switch (key) {
@@ -354,6 +461,7 @@ final class DocumentScreen extends Screen {
                 return super.keyPressed(key, scan, modifiers);
             }
         }
+        follow();
         return true;
     }
 

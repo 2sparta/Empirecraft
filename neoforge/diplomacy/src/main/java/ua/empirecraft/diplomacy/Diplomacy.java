@@ -96,7 +96,7 @@ public final class Diplomacy {
                 .then(Commands.literal("seal").executes(c -> {
                     ServerPlayer player = c.getSource().getPlayerOrException();
                     Seals.open(player, ua.empirecraft.townyforge.api.Countries.of(player.getUUID())
-                            .filter(k -> k.isLeader(player.getUUID()) && Seals.seat(k.id())).isPresent());
+                            .filter(k -> k.isLeader(player.getUUID())).isPresent());
                     return 1;
                 }))
                 .then(Commands.literal("letter").executes(c -> {

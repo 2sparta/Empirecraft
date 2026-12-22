@@ -23,7 +23,7 @@ public record DocView(UUID id, String sheet, String heading, String kind, List<S
                       String signerA, String signerB, boolean editable, boolean canSignA, boolean canSignB, boolean canStamp,
                       boolean canCopy, boolean hasSignature, String status, List<Mark> stamps, byte[] seal,
                       List<String> lines, UUID person, String personName, String skin, String skinSignature) {
-    public static final int MAX_TEXT = 1200;
+    public static final int MAX_TEXT = 4000;
 
     /** A seal on the paper; {@code x}, {@code y} is its centre in sheet units. */
     public record Mark(byte[] seal, int x, int y) {}

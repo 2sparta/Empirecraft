@@ -46,7 +46,7 @@ public final class Papers {
     public static final int SAVE = 0, KIND = 1, PARTY = 2, SIGN = 3, COPY = 4, STAMP = 5;
     public static final String TAG = "EmpireDoc", COPY_TAG = "EmpireDocCopy";
     static final int MAX_COPIES_AT_ONCE = 64;
-    static final int MAX_DRAFTS = 10, MAX_LINES = 14, MAX_STAMPS = 16;
+    static final int MAX_DRAFTS = 10, MAX_LINES = 80, MAX_STAMPS = 16;
     static final long DRAFT_LIFE = TimeUnit.DAYS.toMillis(7);
 
     private Papers() {}
@@ -623,8 +623,7 @@ public final class Papers {
         }
         Countries.Country country = Countries.of(player.getUUID()).orElse(null);
         if (problem == null && country != null && !Seals.stamped(doc, country.id()))
-            problem = !Seals.seat(country.id()) ? "У державі немає ратуші, а отже й печатки: такий договір не має сили."
-                    : !Seals.has(country.id()) ? "У державі немає печатки. Глава вирізає її: /t menu → «Налаштування держави» → «Печатка держави»."
+            problem = !Seals.has(country.id()) ? "У державі немає печатки. Глава вирізає її: /t menu → «Налаштування держави» → «Печатка держави»."
                     : "Спершу поставте на аркуш чинну печатку держави " + country.name() + ": кнопка «Печатка».";
         return problem;
     }

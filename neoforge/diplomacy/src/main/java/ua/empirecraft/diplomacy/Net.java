@@ -107,10 +107,16 @@ public final class Net {
         registrar.playToClient(OpenSeal.TYPE, OpenSeal.CODEC,
                 (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.seal(msg.seal(), msg.state())));
         registrar.playToServer(SaveSeal.TYPE, SaveSeal.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-            if (ctx.player() instanceof ServerPlayer player) Seals.save(player, msg.seal(), msg.state());
+            if (!(ctx.player() instanceof ServerPlayer player)) return;
+            boolean first = msg.state() && !Seals.mine(player);
+            Seals.save(player, msg.seal(), msg.state());
+            if (first && Seals.mine(player)) menu(player);
         }));
         registrar.playToServer(SaveSignature.TYPE, SaveSignature.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-            if (ctx.player() instanceof ServerPlayer player) Papers.saveSignature(player, msg.ink());
+            if (!(ctx.player() instanceof ServerPlayer player)) return;
+            boolean first = !Papers.hasSignature(player.getUUID());
+            Papers.saveSignature(player, msg.ink());
+            if (first && Papers.hasSignature(player.getUUID())) menu(player);
         }));
         registrar.playToServer(DocAction.TYPE, DocAction.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer player) Papers.act(player, msg.id(), msg.action(), msg.arg(), msg.text(), msg.ink());
@@ -124,5 +130,10 @@ public final class Net {
         } catch (RuntimeException noChannel) {
             return false;
         }
+    }
+
+    /** The first signature and the first seal are steps of the set-up: the country menu comes back with the next one. */
+    private static void menu(ServerPlayer player) {
+        player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "t menu");
     }
 }

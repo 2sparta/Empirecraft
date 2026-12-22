@@ -20,11 +20,12 @@ final class PassportScreen extends Screen {
     private static final int[] FACE = {16, 52, 64, 64}, SIGN = {16, 228, 110, 72};
     private static final int[] CLOSE = {W - 32, 8, 13, 13}, COPY = {17, 8, 40, 13}, STAMP = {W - 86, 8, 50, 13};
     private static final int[] SAVED = {20, 246, 102, 16}, ANEW = {20, 268, 102, 16};
-    private static final int TX = 92, TY = 52, TW = 142, SEAL_X = 196, SEAL_Y = 266;
+    private static final int TX = 92, TY = 48, TW = 136, SHOWN = 16, SEAL_X = 196, SEAL_Y = 266;
     private final Sheet sheet = new Sheet("passport", W, H);
     private DocView view;
     private int[] runs;
     private boolean asking;
+    private int scroll, hidden;
 
     PassportScreen(DocView view) {
         super(Component.literal("Паспорт"));
@@ -71,18 +72,22 @@ final class PassportScreen extends Screen {
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         for (float u : new float[] {8, 40}) g.blit(skin, FACE[0], FACE[1], FACE[2], FACE[3], u, 8f, 8, 8, 64, 64);
         Sheet.frame(g, FACE[0] - 1, FACE[1] - 1, FACE[2] + 2, FACE[3] + 2, Sheet.INK);
-        int y = TY;
+        // sixteen lines fit; a longer description is turned with the wheel
+        java.util.List<String> rows = new java.util.ArrayList<>();
         for (String line : view.lines()) {
             int bar = line.indexOf('|');
             if (bar < 0) continue;
-            g.drawString(font, line.substring(0, bar), TX, y, Sheet.FADED, false);
-            y += 10;
-            for (String part : Sheet.wrap(font, line.substring(bar + 1), TW)) {
-                g.drawString(font, Sheet.fit(font, part, TW), TX, y, Sheet.INK, false);
-                y += 10;
-            }
-            y += 4;
+            rows.add("|" + line.substring(0, bar));
+            rows.addAll(Sheet.wrap(font, line.substring(bar + 1), TW));
         }
+        hidden = Math.max(0, rows.size() - SHOWN);
+        scroll = Math.max(0, Math.min(hidden, scroll));
+        for (int i = scroll, y = TY; i < rows.size() && i < scroll + SHOWN; i++, y += 10) {
+            boolean title = rows.get(i).startsWith("|");
+            if (title && i > scroll && hidden == 0) y += 2;
+            g.drawString(font, Sheet.fit(font, title ? rows.get(i).substring(1) : rows.get(i), TW), TX, y, title ? Sheet.FADED : Sheet.INK, false);
+        }
+        if (hidden > 0) Sheet.bar(g, 232, TY - 2, SHOWN * 10, Math.max(14, SHOWN * 10 * SHOWN / rows.size()), scroll / (float) hidden, false);
         Sheet.centered(g, font, "Підпис власника", SIGN[0] + SIGN[2] / 2, SIGN[1] - 12, Sheet.FADED);
         if (runs.length > 0) Sheet.signature(g, runs, SIGN[0] + 3, SIGN[1] + 20, 0.65f);
         else if (view.canSignA() && asking) {
@@ -122,6 +127,12 @@ final class PassportScreen extends Screen {
         else if (view.canSignA() && asking && on(ANEW, x, y))
             minecraft.setScreen(new SignatureScreen(null, this, drawn -> send(Papers.SIGN, "A", drawn)));
         else asking = view.canSignA() && on(SIGN, x, y);
+        return true;
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
+        if (deltaY != 0) scroll = Math.max(0, Math.min(hidden, scroll + (deltaY < 0 ? 1 : -1)));
         return true;
     }
 

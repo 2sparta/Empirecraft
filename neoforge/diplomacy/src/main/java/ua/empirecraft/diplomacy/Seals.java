@@ -12,11 +12,10 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.neoforge.network.PacketDistributor;
 import ua.empirecraft.townyforge.api.Countries;
-import ua.empirecraft.townyforge.api.Stats;
 
 /**
- * Seals: things in the pocket with a hand-drawn sign. The leader of a country with a town hall cuts the country's
- * seal; cutting it anew takes the force from every earlier one. Anybody may cut a seal of their own, also one that
+ * Seals: things in the pocket with a hand-drawn sign. The leader of a country cuts the country's
+ * seal, first of all in its set-up; cutting it anew takes the force from every earlier one. Anybody may cut a seal of their own, also one that
  * looks like somebody else's: nothing on the seal or on the paper tells them apart, but only a country's true seal
  * makes a treaty binding.
  */
@@ -25,14 +24,15 @@ public final class Seals {
 
     private Seals() {}
 
-    /** A town hall, or for a band the middle of its lair. */
-    public static boolean seat(UUID country) {
-        return Stats.unlocked(country, "building:town_hall") || Stats.unlocked(country, "building:pot_bellied_hut");
-    }
-
     public static boolean has(UUID country) {
         DiploData data = Papers.data();
         return data != null && data.seals.containsKey(country);
+    }
+
+    /** Whether the country this player leads has its seal. */
+    static boolean mine(ServerPlayer player) {
+        Countries.Country country = led(player);
+        return country != null && has(country.id());
     }
 
     private static Countries.Country led(ServerPlayer player) {
@@ -44,10 +44,6 @@ public final class Seals {
         Countries.Country country = led(player);
         if (state && country == null) {
             Papers.say(player, "§cДержавну печатку ріже лише глава держави.");
-            return;
-        }
-        if (state && !seat(country.id())) {
-            Papers.say(player, "§cПечатка з'являється разом із ратушею: збудуйте її в місті й подайте анкету.");
             return;
         }
         if (!Net.reachable(player, Net.OpenSeal.TYPE)) {
@@ -65,8 +61,7 @@ public final class Seals {
         String problem = data == null ? "Світ ще не готовий." : Seal.problem(seal);
         if (problem != null) return Papers.say(player, "§c" + problem);
         Countries.Country country = led(player);
-        if (state && (country == null || !seat(country.id())))
-            return Papers.say(player, "§cДержавну печатку ріже глава держави, у якій є ратуша.");
+        if (state && country == null) return Papers.say(player, "§cДержавну печатку ріже лише глава держави.");
         int serial = 0;
         if (state) {
             DiploData.Cut old = data.seals.get(country.id());
@@ -152,14 +147,5 @@ public final class Seals {
 
     static boolean stamped(DiploData.Doc doc, UUID country) {
         return country != null && doc.stamps.stream().anyMatch(stamp -> country.equals(stamp.country()));
-    }
-
-    /** Told once per country, when its town hall stands and it has no seal yet; null otherwise. */
-    public static String news(UUID country) {
-        DiploData data = Papers.data();
-        if (data == null || data.seals.containsKey(country) || !seat(country) || !data.told.add(country)) return null;
-        data.setDirty();
-        return "У державі є ратуша, тож тепер ви можете вирізати державну печатку: /t menu → «Налаштування держави» → «Печатка держави». "
-                + "Без неї договори не мають сили.";
     }
 }

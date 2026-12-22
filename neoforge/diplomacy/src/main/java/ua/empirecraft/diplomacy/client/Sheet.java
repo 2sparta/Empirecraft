@@ -69,6 +69,13 @@ final class Sheet {
         centered(g, font, label, x + w / 2, y + (h - 8) / 2, enabled ? INK : FADED);
     }
 
+    /** A scroll bar: a thin line and a darker piece as long as the part that shows; {@code at} is 0 at the top, 1 at the end. */
+    static void bar(GuiGraphics g, int x, int y, int h, int thumb, float at, boolean grabbed) {
+        g.fill(x + 1, y, x + 2, y + h, FADED);
+        int from = y + Math.round((h - thumb) * at);
+        g.fill(x, from, x + 3, from + thumb, grabbed ? RED : INK);
+    }
+
     static void centered(GuiGraphics g, Font font, String text, int cx, int y, int color) {
         g.drawString(font, text, cx - font.width(text) / 2, y, color, false);
     }
