@@ -52,7 +52,7 @@ python3 build.py provenance
 | `content-trim` | 55 | **собран**: `dist/empirecraft-content-trim-1.1.0.jar`; осталась блокировка мобов, ремап через `MissingMappingsEvent` выброшен, `recipes` → `recipe` |
 | `overgeared-trim` | 82 | **собран**: `dist/empirecraft-overgeared-trim-1.1.0.jar`; миксин на `RecipeManager.apply` (mojmap-имя вместо `m_5787_`) |
 | `civic-events` | 66 | **собран**: `dist/empirecraft-civic-1.1.0.jar`; написан прямо против API Starcatcher 4.4 (`FishApi.getKey(Level, FishProperties)`, `SCDataAttachments.FISHING_BOB`), рефлексия осталась только на Bukkit-плагин |
-| `town-menu-art` | 102 | **собран**: `dist/empirecraft-menu-art-1.2.0.jar`; `DeferredRegister.Items`, JEI 19 |
+| `town-menu-art` | 102 | **собран**: `dist/empirecraft-menu-art-1.3.0.jar`; `DeferredRegister.Items`, JEI 19 |
 | `content-policy` | 239 | **собран**: `dist/empirecraft-content-policy-1.2.0.jar`; замены предметов выброшены (мир пересоздаётся), остались запрет блоков и мобов |
 | `locks` (новый, один мод вместо двух) | ~330 | **собран**: `dist/empirecraft-locks-1.0.0.jar`; поверх `locks_reforged` 1.21.1 — только стальная линия и ключи, прочие замки/отмычки не попадают в креатив и не крафтятся, заблокированный сундук не отдаёт предметы воронкам, включая сундук TFC |
 | `survival-overhaul` | 217 | **собран**: `dist/empirecraft-survival-1.3.0.jar`; работает поверх LSO 2.4.7.2 (1.21.1). Миксин на `Config.Baked.bakeCommon` жёстко выключает health overhaul, body damage и кастомную регенерацию, поэтому конфиг их не включит |
@@ -822,3 +822,9 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
   `verify_neoforge_pack.py` стежить за формою методу Siegeworks і наявністю міксина. Живим клієнтом не перевірялось.
 
 - `empirecraft-towns` 1.4.2 (7.4): прибрано ліміт чанків за кількістю жителів. Сусідство з містом обов’язкове, витрата провізії за чанк зберігається.
+
+- `townyrecruits` 1.5.2.14: нокаут рекрутів (`Knockout`, `DownedSizeMixin`), шанс 35 %, підняти Shift + ПКМ, добити можна,
+  стікає кров'ю за 60 с. Ігровий тест: нокаут, добивання, чужий не піднімає, підйом затисканням, стікання кров'ю, шанс 0.
+- `empirecraft-menu-art` 1.3.0: пергаментний фон меню EmpireCraft на клієнті, інвентар гравця під меню прихований.
+  Меню збільшується під екран (до 1,75×). `empirecraft-registry` 1.6.1: порожні клітинки без сірого скла.
+  Ігровий тест 173 + 7 PASS. Живим клієнтом не перевірялось (у середовищі немає клієнта Minecraft).
