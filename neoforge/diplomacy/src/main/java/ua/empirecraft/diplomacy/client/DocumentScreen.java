@@ -24,7 +24,7 @@ final class DocumentScreen extends Screen {
     private static final int[] BOX_A = {17, 230, 104, 40}, BOX_B = {129, 230, 104, 40};
     private static final int[] KIND_PREV = {16, 31, 14, 13}, KIND_NEXT = {220, 31, 14, 13};
     private static final int[] PARTY_PREV = {16, 59, 14, 13}, PARTY_NEXT = {220, 59, 14, 13};
-    private static final int[] CLOSE = {W - 32, 8, 13, 13};
+    private static final int[] CLOSE = {W - 32, 8, 13, 13}, COPY = {17, 8, 46, 13};
     private static final int MAX_LINES = 14;
     private final Sheet sheet = new Sheet("document", W, H);
     private DocView view;
@@ -69,6 +69,7 @@ final class DocumentScreen extends Screen {
         double mx = sheet.x(mouseX), my = sheet.y(mouseY);
         sheet.begin(g);
         Sheet.button(g, font, CLOSE[0], CLOSE[1], CLOSE[2], CLOSE[3], "×", on(CLOSE, mx, my), true);
+        Sheet.button(g, font, COPY[0], COPY[1], COPY[2], COPY[3], "Копія", on(COPY, mx, my), true);
         g.pose().pushPose();
         g.pose().translate(W / 2f, 11, 0);
         g.pose().scale(1.6f, 1.6f, 1);
@@ -202,6 +203,8 @@ final class DocumentScreen extends Screen {
         double x = sheet.x(mouseX), y = sheet.y(mouseY);
         if (on(CLOSE, x, y)) {
             onClose();
+        } else if (on(COPY, x, y)) {
+            send(Papers.COPY, "1");
         } else if (view.editable() && on(KIND_PREV, x, y)) {
             cycleKind(-1);
         } else if (view.editable() && on(KIND_NEXT, x, y)) {

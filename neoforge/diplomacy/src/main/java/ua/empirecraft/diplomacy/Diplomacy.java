@@ -1,6 +1,7 @@
 package ua.empirecraft.diplomacy;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
@@ -19,7 +20,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Signatures drawn by hand and treaty papers between nations.
  *
  * <p>Players: {@code /t menu} → «Підпис» (or {@code /diplo signature}) draws the signature; «Дипломатія» (or
- * {@code /diplo paper}) gives a blank treaty paper; right click with the paper opens it. Heads of nations:
+ * {@code /diplo paper}) gives a blank treaty paper; right click with the paper opens it; its «Копія» button or
+ * {@code /diplo copy <count>} makes copies. Heads of nations:
  * {@code /diplo adviser add|remove <гравець>}, {@code /diplo advisers}.
  */
 @Mod(Diplomacy.MODID)
@@ -62,6 +64,14 @@ public final class Diplomacy {
                     Papers.giveBlank(c.getSource().getPlayerOrException());
                     return 1;
                 }))
+                .then(Commands.literal("copy").executes(c -> {
+                            Papers.copyHeld(c.getSource().getPlayerOrException(), 1);
+                            return 1;
+                        })
+                        .then(Commands.argument("count", IntegerArgumentType.integer(1, 64)).executes(c -> {
+                            Papers.copyHeld(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "count"));
+                            return 1;
+                        })))
                 .then(Commands.literal("advisers").executes(c -> {
                     Papers.listAdvisers(c.getSource().getPlayerOrException());
                     return 1;

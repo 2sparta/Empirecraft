@@ -34,10 +34,14 @@ import ua.empirecraft.townyforge.api.Treaties;
  *
  * <p>Joining an alliance takes more than two signatures: the newcomer and every country of the alliance. After the
  * drafter the others sign in any order, each holding the paper; the last missing signature puts it in force.
+ *
+ * <p>Whoever carries a paper can make any number of copies. A copy shows the same treaty as it stands now, but
+ * only the original can be changed or signed.
  */
 public final class Papers {
-    public static final int SAVE = 0, KIND = 1, PARTY = 2, SIGN = 3;
-    public static final String TAG = "EmpireDoc";
+    public static final int SAVE = 0, KIND = 1, PARTY = 2, SIGN = 3, COPY = 4;
+    public static final String TAG = "EmpireDoc", COPY_TAG = "EmpireDocCopy";
+    static final int MAX_COPIES_AT_ONCE = 64;
     static final int MAX_DRAFTS = 10, MAX_LINES = 14;
     static final long DRAFT_LIFE = TimeUnit.DAYS.toMillis(7);
 
@@ -196,6 +200,40 @@ public final class Papers {
         return docId(stack) != null;
     }
 
+    public static boolean isCopy(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return docId(stack) != null && data.copyTag().getBoolean(COPY_TAG);
+    }
+
+    /** {@code count} copies of a paper: ordinary stacks of them, unlike the original. */
+    private static ItemStack copies(DiploData.Doc doc, int count) {
+        ItemStack stack = new ItemStack(Items.PAPER, count);
+        CompoundTag tag = new CompoundTag();
+        tag.putString(TAG, doc.id.toString());
+        tag.putBoolean(COPY_TAG, true);
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        label(stack, doc);
+        return stack;
+    }
+
+    private static String copy(ServerPlayer player, DiploData.Doc doc, int count) {
+        int n = Math.max(1, Math.min(MAX_COPIES_AT_ONCE, count));
+        ItemStack stack = copies(doc, n);
+        player.getInventory().add(stack);
+        if (!stack.isEmpty()) player.drop(stack, false); // no room: the rest lands at the feet
+        return say(player, "§aЗроблено копій: " + n + ". Копію можна читати, а підписують і змінюють лише оригінал.");
+    }
+
+    /** {@code /diplo copy}: copies of the paper in the player's hand. */
+    public static String copyHeld(ServerPlayer player, int count) {
+        UUID id = docId(player.getMainHandItem());
+        if (id == null) id = docId(player.getOffhandItem());
+        DiploData data = data();
+        DiploData.Doc doc = data == null || id == null ? null : data.docs.get(id);
+        if (doc == null) return say(player, "§cВізьміть аркуш договору в руку.");
+        return copy(player, doc, count);
+    }
+
     static ItemStack paper(DiploData.Doc doc) {
         ItemStack stack = new ItemStack(Items.PAPER);
         CompoundTag tag = new CompoundTag();
@@ -207,7 +245,8 @@ public final class Papers {
     }
 
     private static void label(ItemStack stack, DiploData.Doc doc) {
-        String title = doc.kind.isEmpty() ? "Аркуш договору" : Kinds.title(doc.kind);
+        boolean copy = isCopy(stack);
+        String title = (doc.kind.isEmpty() ? "Аркуш договору" : Kinds.title(doc.kind)) + (copy ? " (копія)" : "");
         stack.set(DataComponents.CUSTOM_NAME, Component.literal(title).withStyle(s -> s.withItalic(false).withColor(ChatFormatting.GOLD)));
         List<Component> lines = new ArrayList<>();
         String parties = nameA(doc) + (doc.b == null ? "" : " і " + nameB(doc));
@@ -217,9 +256,10 @@ public final class Papers {
                 doc.done ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
         if (joining(doc) && !doc.approvals.isEmpty())
             lines.add(line("За альянс підписали: " + String.join(", ", doc.approvals.values()), ChatFormatting.GRAY));
+        if (copy) lines.add(line("Копія: підписує й змінює лише оригінал", ChatFormatting.GRAY));
         lines.add(line("ПКМ з аркушем у руці: відкрити", ChatFormatting.DARK_GRAY));
         stack.set(DataComponents.LORE, new ItemLore(lines));
-        if (doc.done) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        if (doc.done && !copy) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
     private static Component line(String text, ChatFormatting color) {
@@ -230,6 +270,14 @@ public final class Papers {
     static boolean holds(ServerPlayer player, UUID id) {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++)
             if (id.equals(docId(player.getInventory().getItem(i)))) return true;
+        return false;
+    }
+
+    private static boolean holdsOriginal(ServerPlayer player, UUID id) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (id.equals(docId(stack)) && !isCopy(stack)) return true;
+        }
         return false;
     }
 
@@ -264,6 +312,11 @@ public final class Papers {
         } else if (doc.sigA != null) status = "Чекає на підпис держави " + nationName(doc.b) + ". Передайте аркуш її главі чи раднику.";
         else if (editable) status = "Чернетка: оберіть вид і другу сторону, впишіть умови й підпишіть зліва.";
         else status = "Чернетка держави " + nationName(doc.a) + ".";
+        if (holds(player, id) && !holdsOriginal(player, id)) {
+            editable = signA = signB = false;
+            nations.clear();
+            status = doc.done ? "Копія чинного договору." : "Копія: підписати й змінити можна лише оригінал.";
+        }
         if (status.length() > 250) status = status.substring(0, 249) + "…";
         return new DocView(doc.id, doc.kind, nameA(doc), nameB(doc), nations, doc.text,
                 doc.sigA == null ? new byte[0] : doc.sigA, doc.sigB == null ? new byte[0] : doc.sigB,
@@ -374,11 +427,17 @@ public final class Papers {
         DiploData.Doc doc = data == null ? null : data.docs.get(id);
         if (doc == null) return say(player, "§cДоговору з таким номером немає.");
         if (!holds(player, id)) return say(player, "§cЩоб змінити чи підписати договір, тримайте аркуш при собі.");
+        if (action != COPY && !holdsOriginal(player, id))
+            return say(player, "§cЦе копія: змінити чи підписати можна лише оригінал.");
         String told = switch (action) {
             case SAVE -> edit(player, doc, text) ? "" : say(player, "§7Цей договір уже не можна змінити.");
             case KIND -> kind(player, doc, arg, text);
             case PARTY -> party(player, doc, arg, text);
             case SIGN -> "B".equals(arg) ? signB(player, doc) : signA(player, doc, text);
+            case COPY -> {
+                if (holdsOriginal(player, id)) edit(player, doc, text); // keep what was just typed
+                yield copy(player, doc, number(arg));
+            }
             default -> "";
         };
         data.setDirty();
@@ -386,6 +445,14 @@ public final class Papers {
         if (action != SAVE && Net.reachable(player, Net.OpenDocument.TYPE))
             PacketDistributor.sendToPlayer(player, new Net.OpenDocument(view(player, id)));
         return told;
+    }
+
+    private static int number(String text) {
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException bad) {
+            return 1;
+        }
     }
 
     private static boolean edit(ServerPlayer player, DiploData.Doc doc, String text) {
