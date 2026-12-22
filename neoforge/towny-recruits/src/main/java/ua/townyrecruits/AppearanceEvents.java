@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 @EventBusSubscriber(modid = "townyrecruits", bus = EventBusSubscriber.Bus.GAME)
 public final class AppearanceEvents {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
-    private static final ModConfigSpec.DoubleValue HEIGHT = BUILDER.defineInRange("heightChance", 0.08, 0.0, 1.0);
+    private static final ModConfigSpec.DoubleValue HEIGHT = BUILDER.defineInRange("differentHeightChance", 0.3, 0.0, 1.0);
     private static final ModConfigSpec.DoubleValue TONE = BUILDER.defineInRange("otherToneChance", 0.08, 0.0, 1.0);
     static final ModConfigSpec CONFIG = BUILDER.build();
     private static final Appearance LOOKS = new Appearance();
@@ -29,10 +29,10 @@ public final class AppearanceEvents {
         }
         ((Appearance.SyncedSkin) recruit).townyrecruits$setSkin(skin);
 
-        double scale = data.getDouble("TRScale");
-        if (!(scale >= 0.92 && scale <= 1.08)) {
+        double scale = data.getDouble("TRHeight"); // a new key: recruits from before roll their height once
+        if (!(scale >= 0.88 && scale <= 1.12)) {
             scale = LOOKS.scale(HEIGHT.get());
-            data.putDouble("TRScale", scale);
+            data.putDouble("TRHeight", scale);
         }
         // Vanilla synchronizes SCALE and applies it to both the model and the hitbox.
         var attribute = recruit.getAttribute(Attributes.SCALE);

@@ -5,9 +5,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/** The generator cycles eight palettes for each set of eight skins. */
+/** Skin tone is number % 8 (tones 2..6 are drawn rarely). Skins 128 and up come from tools/skins.py. */
 public final class Appearance {
-    public static final int SKIN_COUNT = 128;
+    public static final int SKIN_COUNT = 256;
 
     public interface SyncedSkin {
         int townyrecruits$getSkin();
@@ -32,8 +32,10 @@ public final class Appearance {
         return pool.removeLast();
     }
 
+    /** Usually the player's height; of the others, two in three differ a little (3-5%), one in three clearly (8-12%). */
     double scale(double chance) {
         if (random.nextDouble() >= chance) return 1.0;
-        return 1.0 + (random.nextBoolean() ? 1 : -1) * (2 + random.nextInt(7)) / 100.0;
+        int percent = random.nextInt(3) < 2 ? 3 + random.nextInt(3) : 8 + random.nextInt(5);
+        return 1.0 + (random.nextBoolean() ? percent : -percent) / 100.0;
     }
 }
