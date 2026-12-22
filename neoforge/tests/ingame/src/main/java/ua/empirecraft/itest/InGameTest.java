@@ -1004,7 +1004,7 @@ public final class InGameTest {
                 double height = data.getDouble("TRStature");
                 check(data.contains("TRSkin") && (height == 1.0 || height >= 0.6 && height <= 0.7 || height >= 1.25 && height <= 1.35),
                         "a recruit has a skin and a height: " + data.getInt("TRSkin") + " " + height);
-                check(data.getInt("TRSkin") >= 256 && data.getInt("TRSkin") < 296, "a recruit of a Rus country looks like one: skin " + data.getInt("TRSkin"));
+                check(data.getInt("TRSkin") >= 256 && data.getInt("TRSkin") < 296 || data.getInt("TRSkin") >= 616 && data.getInt("TRSkin") < 656, "a recruit of a Rus country looks like one: skin " + data.getInt("TRSkin"));
                 float scale = ((net.minecraft.world.entity.LivingEntity) unit).getScale();
                 check(Math.abs(scale - height * 0.9375) < 1e-3, "drawn at the player's scale: " + scale + " for " + height);
             }
@@ -1130,11 +1130,21 @@ public final class InGameTest {
             if (promoted != null) promoted.discard();
             // voices
             check(call("ua.townyrecruits.Voices", "hurt", r[4]) != null && call("ua.townyrecruits.Voices", "hurt", r[4]) == null, "it does not cry out at every scratch");
+            for (States.Option culture : States.Field.CULTURE.options)
+                check((boolean) call("ua.townyrecruits.Appearance", "drawn", culture.id()), "there are recruits to look like for " + culture.id());
+            invoke(r[4], "townyrecruits$setSkin", 500);
+            java.util.Set<String> cries = new java.util.TreeSet<>();
+            try {
+                Object charge = Class.forName("ua.townyrecruits.Voices").getField("CHARGE").get(null);
+                for (int i = 0; i < 60; i++) cries.add(((net.minecraft.sounds.SoundEvent) call("ua.townyrecruits.Voices", "sound", r[4], charge)).getLocation().getPath());
+            } catch (ReflectiveOperationException ex) {
+                throw new AssertionError("voices: " + ex);
+            }
+            check(cries.equals(java.util.Set.of("voice.charge", "voice.chinese.charge")), "a recruit cries out like its culture: " + cries);
             for (Object unit : r) ((net.minecraft.world.entity.Entity) unit).discard();
             for (int dx = -6; dx <= 8; dx++) for (int dz = 3; dz <= 30; dz++)
                 mayor.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX() + dx, ground - 1, mayor.getBlockZ() + dz),
                         net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-            runConsole(console, "emc diplo peace Русь_Тестова Вовча_Зграя");
         });
     }
 
@@ -1351,6 +1361,7 @@ public final class InGameTest {
     private static void papers(Probe mayor, Probe chief, Probe tramp, Console console) {
         UUID[] doc = new UUID[2];
         STEPS.add(() -> {
+            runConsole(console, "emc diplo peace Русь_Тестова Вовча_Зграя"); // the shooters' war is over
             Papers.giveBlank(tramp);
             check(tramp.heardText("глава держави") && paperIn(tramp) == null, "no country, no treaty paper: " + tramp.last());
             Papers.giveBlank(mayor);
@@ -1425,6 +1436,7 @@ public final class InGameTest {
             hand(mayor, chief, doc[1]);
             Papers.act(chief, doc[1], Papers.SIGN, "B", "");
             check(chief.heardText("Спершу поставте на аркуш") && Treaties.atWar(a, b), "no mark of the seal, no peace: " + chief.last());
+            chief.getInventory().clearOrCountMatchingItems(Seals::is, -1, chief.inventoryMenu.getCraftSlots()); // the old one, void from now on
             seal(chief, "building:pot_bellied_hut");
             stamp(chief, doc[1]);
             Papers.act(chief, doc[1], Papers.SIGN, "B", "");
@@ -1626,6 +1638,7 @@ public final class InGameTest {
             check(Papers.isCopy(mayor.getInventory().getItem(0)) || paperIn(mayor) != null, "a copy straight from the archive: " + mayor.last());
             check(!Papers.view(mayor, charter).canSignA() && !Papers.view(chief, charter).canCopy(), "strangers get none");
             // a free sheet: any seal, any signature, any heading, and nobody is told
+            Seals.save(chief, sign(6), false);
             Deeds.letter(chief);
             UUID letter = null;
             for (int i = 0; i < chief.getInventory().getContainerSize(); i++) {
