@@ -1,0 +1,41 @@
+package ua.empirecraft.diplomacy;
+
+import java.util.List;
+
+/** Treaty kinds a paper can carry, with their titles and the starting text the drafter may rewrite. */
+public final class Kinds {
+    public static final List<String> ALL = List.of("ALLIANCE", "NONAGGRESSION", "TRADE", "PASSAGE", "PEACE");
+    public static final String BLANK = "______";
+
+    private Kinds() {}
+
+    public static String title(String kind) {
+        return switch (kind == null ? "" : kind) {
+            case "ALLIANCE" -> "Союзний договір";
+            case "NONAGGRESSION" -> "Пакт про ненапад";
+            case "TRADE" -> "Торгова угода";
+            case "PASSAGE" -> "Договір про право проходу";
+            case "PEACE" -> "Мирний договір";
+            default -> "Договір";
+        };
+    }
+
+    public static String template(String kind, String a, String b) {
+        String x = a == null || a.isBlank() ? BLANK : a, y = b == null || b.isBlank() ? BLANK : b;
+        return switch (kind == null ? "" : kind) {
+            case "ALLIANCE" -> "Держава " + x + " та держава " + y + " укладають союз.\n"
+                    + "Сторони захищають одна одну від ворогів, не воюють між собою і разом стають до війни, "
+                    + "коли на одну з них нападуть.\nДоговір діє, доки одна зі сторін не розірве його.";
+            case "NONAGGRESSION" -> "Держава " + x + " та держава " + y + " зобов'язуються не нападати одна на одну.\n"
+                    + "Сторони не облягають міст, не грабують сіл і не займають земель другої сторони. "
+                    + "Суперечки вирішують переговорами.";
+            case "TRADE" -> "Держава " + x + " та держава " + y + " відкривають свої ринки одна для одної.\n"
+                    + "Купці обох сторін торгують вільно й безпечно, а сторони не чинять перешкод торгівлі.";
+            case "PASSAGE" -> "Держава " + x + " та держава " + y + " дозволяють загонам і купцям другої сторони "
+                    + "мирно проходити своїми землями.\nПрохід не дає права грабувати, будувати чи займати землю.";
+            case "PEACE" -> "Держава " + x + " та держава " + y + " припиняють війну.\n"
+                    + "Сторони відводять війська, звільняють полонених і не відновлюють бойових дій.";
+            default -> "Оберіть вид договору й другу сторону, а тоді впишіть умови.";
+        };
+    }
+}
