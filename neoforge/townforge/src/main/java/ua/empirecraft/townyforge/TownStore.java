@@ -48,6 +48,8 @@ public final class TownStore extends SavedData {
         public double spawnX, spawnZ;
         /** Height of the town spawn; worlds saved before 1.2.0 have none and read as 64. */
         public double spawnY = 64;
+        /** Chosen by the head in «Налаштування держави» (ids from api.States); empty until chosen. */
+        public String culture = "", religion = "", government = "";
         public final Set<UUID> residents = new LinkedHashSet<>();
         public final Set<String> claims = new LinkedHashSet<>();
 
@@ -446,6 +448,9 @@ public final class TownStore extends SavedData {
             entry.putDouble("SpawnX", town.spawnX);
             entry.putDouble("SpawnZ", town.spawnZ);
             entry.putDouble("SpawnY", town.spawnY);
+            entry.putString("Culture", town.culture);
+            entry.putString("Religion", town.religion);
+            entry.putString("Government", town.government);
             ListTag residents = new ListTag();
             for (UUID resident : town.residents) residents.add(StringTag.valueOf(resident.toString()));
             entry.put("Residents", residents);
@@ -637,6 +642,9 @@ public final class TownStore extends SavedData {
             town.spawnX = entry.getDouble("SpawnX");
             town.spawnZ = entry.getDouble("SpawnZ");
             if (entry.contains("SpawnY")) town.spawnY = entry.getDouble("SpawnY");
+            town.culture = entry.getString("Culture");
+            town.religion = entry.getString("Religion");
+            town.government = entry.getString("Government");
             store.towns.put(town.id, town);
         }
         ListTag nations = tag.getList("Nations", CompoundTag.TAG_COMPOUND);

@@ -33,6 +33,9 @@ public final class Settings {
     /** Країна розбійницька, якщо назва має вигляд «<слово>_Назва» або «Назва_<слово>». */
     public List<String> banditWords = List.of("Розбійники", "Rozbiynyky", "Разбойники");
 
+    /** Changing the country's culture or religion after the first (free) choice, in the recruits' currency (gold coins). The form of government is always free. */
+    public int stateChangeCost = 10;
+
     public int citiesPerCountry = 3;
     public int fortressesPerCity = 3;
     public int villagesPerFortress = 3;

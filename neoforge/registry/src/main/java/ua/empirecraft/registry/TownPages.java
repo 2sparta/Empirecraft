@@ -34,9 +34,12 @@ final class TownPages {
         Stats.View v = Stats.view(country.id());
         List<String> lines = Stats.lines(country.id());
         boolean bandit = v.bandit();
+        StatePages.button(player, session, menu, country);
         menu.put(4, Menus.icon(bandit ? "red_flag" : "crown", Items.WHITE_BANNER, country.name() + (bandit ? " (розбійники)" : ""),
                 "Жителів: " + country.residents().size(),
                 "Альянс: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName())), null);
+        // A new country starts with two buttons, the signature and the settings; the rest comes when both are done.
+        if (StatePages.missing(player) != null) return;
         menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
                 "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша, бібліотека, будівлі лігва.",
                 "Витрачається на найм рекрутів."), null);
@@ -73,7 +76,7 @@ final class TownPages {
         boolean signed = Papers.hasSignature(player.getUUID());
         menu.put(38, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Підпис" : "Підпис: створіть його",
                 signed ? new String[] {"Ваш намальований підпис для договорів.", "Натисніть, щоб змінити його."}
-                        : new String[] {"Без підпису решта меню закрита.", "Намалюйте підпис мишкою на пергаменті."}), !signed),
+                        : new String[] {"Меню держави відкриється після цього.", "Намалюйте підпис мишкою на пергаменті."}), !signed),
                 () -> Papers.openSignature(player));
     }
 
@@ -90,7 +93,7 @@ final class TownPages {
         menu.put(4, Menus.icon("garrison", Items.IRON_SWORD, "Армія: " + v.armyUsed() + " / " + v.armyLimit(),
                 "Розвиток: " + Stats.lines(found.get().id()).get(0).substring("Розвиток: ".length()),
                 "Людський ресурс: " + Stats.lines(found.get().id()).get(1).substring("Людський ресурс: ".length())), null);
-        menu.put(20, Menus.icon(null, Items.IRON_SWORD, "Рекрут",
+        menu.put(20, Menus.icon("recruit/recruit", Items.IRON_SWORD, "Рекрут",
                 "Ціна: " + gold("RecruitCost") + ", людський ресурс " + num(recruit.manpower()) + ", розвиток " + num(recruit.development()),
                 "Звичайний військовий, основа армії.",
                 afford(v, recruit) ? "Вистачає на найм." : "Зараз не вистачає людей або розвитку.",
@@ -101,7 +104,7 @@ final class TownPages {
         shield.add(v.bandit() ? "У розбійників щитоносців немає." : v.shieldmen() ? "Відкрито для вашої держави."
                 : "Закрито: збудуйте «Школу щитоносців» у місті.");
         if (v.shieldmen()) shield.add("Клік - найняти: з'явиться в місці появи");
-        menu.put(24, Menus.glint(Menus.icon(null, v.shieldmen() ? Items.SHIELD : Items.BARRIER, "Щитоносець", shield.toArray(String[]::new)),
+        menu.put(24, Menus.glint(Menus.icon("recruit/recruit_shieldman", v.shieldmen() ? Items.SHIELD : Items.BARRIER, "Щитоносець", shield.toArray(String[]::new)),
                 v.shieldmen()), v.shieldmen() ? () -> hire(player, session, "recruit_shieldman") : null);
         spawnPoints(player, session, menu, found.get());
         menu.put(40, Menus.icon("help", Items.OAK_SIGN, "Як найняти",

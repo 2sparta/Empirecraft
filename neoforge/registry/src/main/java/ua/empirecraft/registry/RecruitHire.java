@@ -88,10 +88,7 @@ final class RecruitHire {
         if (type.isEmpty()) return "Немає такого рекрута: " + unit;
         Price price = price(unit);
         if (price.item == null || price.amount < 0) return "Не вдалося визначити валюту або ціну найму.";
-        var inventory = player.getInventory();
-        var slots = new java.util.ArrayList<>(inventory.items);
-        slots.addAll(inventory.offhand);
-        var payment = new HirePayment<>(slots, stack -> stack.is(price.item) ? stack.getCount() : 0);
+        var payment = purse(player, price.item);
         int have = payment.count();
         if (have < price.amount) {
             EmpireRegistry.LOG.debug("Hire UUID={} currency={} held={} count={}", player.getUUID(),
@@ -123,9 +120,27 @@ final class RecruitHire {
             return "Найм не відбувся (причину написано вище).";
         }
         payment.take(price.amount, ItemStack::shrink);
-        inventory.setChanged();
+        player.getInventory().setChanged();
         lastHired = entity;
         player.sendSystemMessage(EmpireRegistry.header("Найнято! Рекрут чекає: " + p.name() + " (" + ground.getX() + " " + ground.getY() + " " + ground.getZ() + ")."));
+        return null;
+    }
+
+    private static HirePayment<ItemStack> purse(ServerPlayer player, Item currency) {
+        var slots = new java.util.ArrayList<>(player.getInventory().items);
+        slots.addAll(player.getInventory().offhand);
+        return new HirePayment<>(slots, stack -> stack.is(currency) ? stack.getCount() : 0);
+    }
+
+    /** Takes this many coins (the recruits' currency) from the inventory. Returns null on success, or why not. */
+    static String pay(ServerPlayer player, int amount) {
+        Price price = price("recruit");
+        if (price.item == null) return "Не вдалося визначити валюту.";
+        var payment = purse(player, price.item);
+        if (payment.count() < amount)
+            return "Не вистачає: потрібно " + amount + " " + price.name + " в інвентарі, у вас " + payment.count() + ".";
+        payment.take(amount, ItemStack::shrink);
+        player.getInventory().setChanged();
         return null;
     }
 
@@ -136,7 +151,7 @@ final class RecruitHire {
         throw new NoSuchMethodException("hire");
     }
 
-    record Price(Item item, int amount, String label) {}
+    record Price(Item item, int amount, String label, String name) {}
 
     /** How the hire currency is named to players: coins, ingots, or the item id. */
     static String currencyName(String currency) {
@@ -155,9 +170,9 @@ final class RecruitHire {
             int amount = ((Number) ((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField(key).get(null)).get()).intValue();
             String currency = String.valueOf(((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField("RecruitCurrency").get(null)).get());
             Optional<Item> item = Villages.item(currency);
-            return new Price(item.orElse(null), amount, currencyName(currency) + " (" + currency + ")");
+            return new Price(item.orElse(null), amount, currencyName(currency) + " (" + currency + ")", currencyName(currency));
         } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) {
-            return new Price(null, 0, "");
+            return new Price(null, 0, "", "монет");
         }
     }
 

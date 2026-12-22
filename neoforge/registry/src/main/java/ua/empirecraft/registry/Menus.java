@@ -44,7 +44,8 @@ final class Menus {
         HOME("Реєстр будівель"), SETTLEMENT("Анкета 1: поселення"), BUILDING("Анкета 2: будівля"),
         PICK_PARENT("Кому підпорядковане"), PICK_SETTLEMENT("Оберіть поселення"), PICK_BUILDING("Оберіть будівлю"),
         MINE("Мої заявки"), ADMIN("Панель адміністратора"), VIEW("Заявка"),
-        TOWN("Держава"), RECRUITS("Рекрути"), VILLAGES("Села й рівні"), VILLAGE("Село: ресурси й скрині");
+        TOWN("Держава"), STATE("Налаштування держави"), CULTURE("Культура"), RELIGION("Віра"), GOVERNMENT("Тип правління"),
+        RECRUITS("Рекрути"), VILLAGES("Села й рівні"), VILLAGE("Село: ресурси й скрині");
 
         final String title;
 
@@ -81,6 +82,8 @@ final class Menus {
         Application.Status filter = Application.Status.NEW;
         boolean all;
         String search = "";
+        /** A paid change of culture or religion clicked once: the second click pays. */
+        String pending = "";
 
         Session() {
             buildingDraft.kind = Application.Kind.BUILDING;
@@ -151,18 +154,18 @@ final class Menus {
     }
 
     private static void show(ServerPlayer player, Session session, Page page) {
-        boolean locked = !ua.empirecraft.diplomacy.Papers.hasSignature(player.getUUID());
-        if (locked && page != Page.TOWN) {
-            // Every menu waits for the player's signature; the country page is where it is drawn.
-            player.sendSystemMessage(EmpireRegistry.header("Спершу створіть свій підпис: «Підпис» у меню держави."));
+        String missing = StatePages.missing(player);
+        if (missing != null && page != Page.TOWN && !StatePages.isSetup(page)) {
+            // Every menu waits for the player's signature and the head's choices; the country page is where both start.
+            player.sendSystemMessage(EmpireRegistry.header(missing));
             page = Page.TOWN;
         }
+        if (page != session.page) session.pending = "";
         session.page = page;
         session.expires = System.nanoTime() + TimeUnit.MINUTES.toNanos(10);
         RegistryMenu[] holder = new RegistryMenu[1];
         player.openMenu(new SimpleMenuProvider((id, inventory, who) -> {
             holder[0] = new RegistryMenu(id, inventory, session.token);
-            holder[0].locked = locked;
             return holder[0];
         }, Component.literal("EmpireCraft · " + page.title)));
         if (holder[0] != null) {
@@ -176,30 +179,14 @@ final class Menus {
     static final class RegistryMenu extends ChestMenu {
         final String token;
         final Runnable[] actions = new Runnable[54];
-        /** No signature yet: every button but the signature (38) and close (49) only says so. */
-        boolean locked;
-
-        final Player owner;
-
         RegistryMenu(int id, Inventory inventory, String token) {
             super(MenuType.GENERIC_9x6, id, inventory, new SimpleContainer(54), 6);
             this.token = token;
-            this.owner = inventory.player;
             // Empty cells stay empty: on the client the menu is a parchment sheet (empirecraft_menu_art), and grey glass
             // panes would sit on the paper like stains.
         }
 
         void put(int slot, ItemStack icon, Runnable action) {
-            if (locked && action != null && slot != 38 && slot != 49) {
-                List<Component> lore = new ArrayList<>();
-                ItemLore old = icon.get(DataComponents.LORE);
-                if (old != null) lore.addAll(old.lines());
-                lore.add(Component.literal("Закрито: спершу створіть підпис").withStyle(s -> s.withItalic(false).withColor(ChatFormatting.RED)));
-                icon.set(DataComponents.LORE, new ItemLore(lore));
-                icon.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
-                Player who = owner;
-                action = () -> who.sendSystemMessage(EmpireRegistry.header("Закрито: спершу створіть свій підпис кнопкою «Підпис» (перо)."));
-            }
             getContainer().setItem(slot, icon);
             actions[slot] = action;
         }
@@ -247,6 +234,8 @@ final class Menus {
             case ADMIN -> admin(player, session, menu);
             case VIEW -> view(player, session, menu);
             case TOWN -> TownPages.town(player, session, menu);
+            case STATE -> StatePages.state(player, session, menu);
+            case CULTURE, RELIGION, GOVERNMENT -> StatePages.choose(player, session, menu);
             case RECRUITS -> TownPages.recruits(player, session, menu);
             case VILLAGES -> TownPages.villages(player, session, menu);
             case VILLAGE -> TownPages.village(player, session, menu);
