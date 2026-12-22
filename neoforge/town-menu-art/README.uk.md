@@ -66,3 +66,5 @@
 `state/culture_…`, `state/religion_…`, `state/government_…` (15). Будівлі й рекрутів намалював Codex
 (`docs/design/emblems.py`), решту домальовує `docs/design/menu_emblems.py` у тому ж стилі. Він же створює моделі, назви й
 `EmblemCatalog.java`. У JEI іконки приховано. Мод потрібен однаковий на сервері й у клієнтах.
+
+1.7.0: емблеми титулів і документів (малюнки: `docs/design/titles_documents.py`, предмети: `docs/design/menu_emblems.py`).

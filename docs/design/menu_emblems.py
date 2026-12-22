@@ -140,6 +140,15 @@ SETTLEMENT = {
     "lair": ("Лігво", "hideout", (("tent", 0, 0, 1),)),
 }
 
+# Pictures by titles_documents.py; here they only become items.
+READY = {
+    "title/tsar": "Цар", "title/deputy": "Довірена особа", "title/prince": "Князь", "title/count": "Граф",
+    "title/commoner": "Смерд", "title/ataman": "Отаман",
+    "document/passport": "Паспорт", "document/seal": "Печатка", "document/petition": "Чолобитна", "document/charter": "Грамота",
+    "document/treaty": "Договір", "document/free_paper": "Вільний аркуш", "document/archive_chest": "Архів",
+    "document/holdings": "Володіння", "document/residents": "Жителі", "document/permit": "Дозвіл",
+}
+
 
 def main():
     catalog = json.loads((e.ROOT / e.CATALOG).read_text(encoding="utf-8"))["buildings"]
@@ -148,6 +157,7 @@ def main():
         names.setdefault(identifier, name)
     items = {f"building/{i}": n for i, n in names.items()}
     items.update({f"recruit/{i}": n for i, n in e.RECRUITS.items()})
+    items.update(READY)
     groups = []
     for folder, title, entries in (("state", "Держава", STATE), ("settlement", "Поселення", SETTLEMENT)):
         shown = []
@@ -176,7 +186,7 @@ def main():
 
 import java.util.List;
 
-/** Emblem items: buildings, recruits, settlements and the state's choices. Written by docs/design/menu_emblems.py. */
+/** Emblem items: buildings, recruits, settlements, the state's choices, titles and papers. Written by docs/design/menu_emblems.py. */
 public final class EmblemCatalog {{
     private EmblemCatalog() {{}}
     public static final List<String> NAMES = List.of(

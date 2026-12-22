@@ -2,7 +2,7 @@ package ua.empirecraft.menuart;
 
 import java.util.List;
 
-/** Emblem items: buildings, recruits, settlements and the state's choices. Written by docs/design/menu_emblems.py. */
+/** Emblem items: buildings, recruits, settlements, the state's choices, titles and papers. Written by docs/design/menu_emblems.py. */
 public final class EmblemCatalog {
     private EmblemCatalog() {}
     public static final List<String> NAMES = List.of(
@@ -44,14 +44,18 @@ public final class EmblemCatalog {
         "building/treasury",
         "building/mint",
         "building/prison",
+        "building/court",
+        "building/archive",
         "building/church",
         "building/cathedral",
         "building/monastery",
         "building/library",
         "building/school",
+        "building/university",
         "building/market_square",
         "building/guild_hall",
         "building/harbor",
+        "building/lighthouse",
         "building/granary",
         "building/inn",
         "building/bathhouse",
@@ -80,10 +84,6 @@ public final class EmblemCatalog {
         "building/weaver",
         "building/smokehouse",
         "building/pasture",
-        "building/university",
-        "building/court",
-        "building/lighthouse",
-        "building/archive",
         "recruit/recruit",
         "recruit/recruit_shieldman",
         "recruit/bowman",
@@ -91,6 +91,22 @@ public final class EmblemCatalog {
         "recruit/nomad",
         "recruit/horseman",
         "recruit/siege_engineer",
+        "title/tsar",
+        "title/deputy",
+        "title/prince",
+        "title/count",
+        "title/commoner",
+        "title/ataman",
+        "document/passport",
+        "document/seal",
+        "document/petition",
+        "document/charter",
+        "document/treaty",
+        "document/free_paper",
+        "document/archive_chest",
+        "document/holdings",
+        "document/residents",
+        "document/permit",
         "state/culture_rus",
         "state/culture_western",
         "state/culture_northern",
