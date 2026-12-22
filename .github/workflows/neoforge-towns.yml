@@ -1,4 +1,4 @@
-name: NeoForge towns stack (townyforge + townyrecruits + diplomacy + registry)
+name: NeoForge towns stack (townyforge + townyrecruits + diplomacy + coins + registry)
 on:
   pull_request:
     paths:
@@ -6,6 +6,7 @@ on:
       - 'neoforge/towny-recruits/**'
       - 'neoforge/registry/**'
       - 'neoforge/diplomacy/**'
+      - 'neoforge/coins/**'
       - 'server/config/empirecraft-feudal-discord.json'
       - 'neoforge/build.py'
       - 'neoforge/sdk.py'
@@ -21,6 +22,7 @@ on:
       - 'neoforge/towny-recruits/**'
       - 'neoforge/registry/**'
       - 'neoforge/diplomacy/**'
+      - 'neoforge/coins/**'
       - 'neoforge/tests/**'
       - 'server/mods/**'
   workflow_dispatch:
@@ -55,6 +57,8 @@ jobs:
         run: python3 neoforge/build.py neoforge/towny-recruits
       - name: Build empirecraft-diplomacy (client screens against NeoForge's patched client classes)
         run: python3 neoforge/build.py neoforge/diplomacy
+      - name: Build empirecraft-coins
+        run: python3 neoforge/build.py neoforge/coins
       - name: Build empirecraft-registry against the towns jar just built
         run: python3 neoforge/build.py neoforge/registry
       - name: Registry rules tests (limits, bandits, anti-spam, migration)
@@ -86,10 +90,12 @@ jobs:
             neoforge/dist/empirecraft-registry-*.jar.sha256
             neoforge/dist/empirecraft-diplomacy-*.jar
             neoforge/dist/empirecraft-diplomacy-*.jar.sha256
+            neoforge/dist/empirecraft-coins-*.jar
+            neoforge/dist/empirecraft-coins-*.jar.sha256
           if-no-files-found: error
       - name: Built jars match the ones committed in server/mods
         run: |
-          for jar in neoforge/dist/empirecraft-towns-*.jar neoforge/dist/townyrecruits-*.jar neoforge/dist/empirecraft-registry-*.jar neoforge/dist/empirecraft-diplomacy-*.jar; do
+          for jar in neoforge/dist/empirecraft-towns-*.jar neoforge/dist/townyrecruits-*.jar neoforge/dist/empirecraft-registry-*.jar neoforge/dist/empirecraft-diplomacy-*.jar neoforge/dist/empirecraft-coins-*.jar; do
             installed="server/mods/$(basename "$jar")"
             if [ ! -f "$installed" ]; then echo "::error::$installed is missing: copy the built jar into server/mods"; exit 1; fi
             if ! cmp -s "$jar" "$installed"; then

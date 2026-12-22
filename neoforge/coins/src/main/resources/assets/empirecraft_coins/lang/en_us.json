@@ -1,0 +1,10 @@
+{
+  "item.empirecraft_coins.gold_coin": "Gold Coin",
+  "item.empirecraft_coins.silver_coin": "Silver Coin",
+  "item.empirecraft_coins.bronze_coin": "Bronze Coin",
+  "empirecraft_coins.tooltip.gold": "1 gold = 10 silver = 100 bronze",
+  "empirecraft_coins.tooltip.silver": "10 silver = 1 gold; 1 silver = 10 bronze",
+  "empirecraft_coins.tooltip.bronze": "10 bronze = 1 silver",
+  "empirecraft_coins.tooltip.split": "Right-click: change one into 10 smaller",
+  "empirecraft_coins.tooltip.merge": "Shift + right-click: join 10 into one larger"
+}

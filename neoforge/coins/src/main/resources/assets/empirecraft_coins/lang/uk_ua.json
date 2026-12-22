@@ -1,0 +1,10 @@
+{
+  "item.empirecraft_coins.gold_coin": "Золота монета",
+  "item.empirecraft_coins.silver_coin": "Срібна монета",
+  "item.empirecraft_coins.bronze_coin": "Бронзова монета",
+  "empirecraft_coins.tooltip.gold": "1 золота = 10 срібних = 100 бронзових",
+  "empirecraft_coins.tooltip.silver": "10 срібних = 1 золота; 1 срібна = 10 бронзових",
+  "empirecraft_coins.tooltip.bronze": "10 бронзових = 1 срібна",
+  "empirecraft_coins.tooltip.split": "ПКМ: розміняти одну на 10 дрібніших",
+  "empirecraft_coins.tooltip.merge": "Shift + ПКМ: зібрати 10 в одну більшу"
+}

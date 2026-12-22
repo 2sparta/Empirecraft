@@ -12,7 +12,7 @@
 	#Currency
 	#	(takes effect after restart)
 	#	The Item defined here, will be used to hire recruits. For example: ["minecraft:diamond"]	default: ["minecraft:emerald"]
-	RecruitCurrency = "tfc:metal/ingot/gold"
+	RecruitCurrency = "empirecraft_coins:gold_coin"
 	#
 	#Max XP a Recruit needs to Level Up.
 	#	(takes effect after restart)

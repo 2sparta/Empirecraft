@@ -145,6 +145,15 @@ final class RecruitHire {
 
     record Price(Item item, int amount, String label) {}
 
+    /** How the hire currency is named to players: coins, ingots, or the item id. */
+    static String currencyName(String currency) {
+        if (currency.endsWith("gold_coin")) return "золотих монет";
+        if (currency.endsWith("silver_coin")) return "срібних монет";
+        if (currency.endsWith("bronze_coin")) return "бронзових монет";
+        if (currency.contains("gold")) return "золотих злитків";
+        return "шт. " + currency;
+    }
+
     /** Gold price from Villager Recruits' own config, so the menu and a click cost the same. */
     static Price price(String unit) {
         try {
@@ -153,7 +162,7 @@ final class RecruitHire {
             int amount = ((Number) ((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField(key).get(null)).get()).intValue();
             String currency = String.valueOf(((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField("RecruitCurrency").get(null)).get());
             Optional<Item> item = Villages.item(currency);
-            return new Price(item.orElse(null), amount, (currency.contains("gold") ? "золотих злитків " : "шт. ") + "(" + currency + ")");
+            return new Price(item.orElse(null), amount, currencyName(currency) + " (" + currency + ")");
         } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) {
             return new Price(null, 0, "");
         }

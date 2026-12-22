@@ -65,10 +65,19 @@ public final class TownyRecruits {
       LOG.info("TownyRecruits loaded. Waiting for Towny; /townyrecruits status");
    }
 
+   /**
+    * What hires are paid in: EmpireCraft's gold coins when empirecraft_coins is loaded, otherwise TFC gold ingots
+    * (vanilla gold is not obtainable on TerraFirmaCraft), otherwise vanilla gold ingots.
+    */
+   static String currency() {
+      var mods = net.neoforged.fml.ModList.get();
+      if (mods.isLoaded("empirecraft_coins")) return "empirecraft_coins:gold_coin";
+      return mods.isLoaded("tfc") ? "tfc:metal/ingot/gold" : "minecraft:gold_ingot";
+   }
+
    static void forceSettings() {
       RecruitsServerConfig.RecruitsPayment.set(false);
-      // EmpireCraft runs on TerraFirmaCraft: hires are paid in TFC gold ingots (vanilla gold is not obtainable there)
-      RecruitsServerConfig.RecruitCurrency.set(net.neoforged.fml.ModList.get().isLoaded("tfc") ? "tfc:metal/ingot/gold" : "minecraft:gold_ingot");
+      RecruitsServerConfig.RecruitCurrency.set(currency());
       RecruitsServerConfig.MaxPlayersInFaction.set(0);
       RecruitsServerConfig.ShouldFactionEditingBeAllowed.set(false);
       RecruitsServerConfig.ShouldFactionManagingBeAllowed.set(false);
