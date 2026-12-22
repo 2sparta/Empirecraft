@@ -16,7 +16,8 @@ public final class Titles {
         if (town == null) return "";
         boolean lord = town.mayor.equals(player);
         TownStore.Nation nation = town.nation == null ? null : store.nations.get(town.nation);
-        if (lord && nation != null && town.id.equals(nation.capital))
+        if (lord && nation != null && town.id.equals(nation.capital)
+                && (store.isAlliance(nation) || !"KINGDOM".equals(nation.stage)))
             return Politics.Stage.of(nation.stage).title + " " + nation.name;
         TownStore.Province province = store.provinceOf(town.id);
         if (lord && province != null && town.id.equals(province.center)) {

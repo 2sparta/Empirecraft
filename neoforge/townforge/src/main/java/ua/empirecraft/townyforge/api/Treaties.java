@@ -55,19 +55,9 @@ public final class Treaties {
         if (town == null) return Optional.empty();
         if (town.nation == null) {
             if (!player.equals(town.mayor)) return Optional.empty();
-            store.newNation(freeName(store, town.name), town);
+            store.wrap(town);
         }
         return Optional.ofNullable(view(store, store.nations.get(town.nation)));
-    }
-
-    /** A free {@code /nation} name made from the country's name (letters, digits, _ and -, 3 to 24 characters). */
-    static String freeName(TownStore store, String country) {
-        String base = country == null ? "" : country.replaceAll("[^\\p{L}\\p{N}_\\-]+", "_").replaceAll("^_+|_+$", "");
-        if (base.length() > 20) base = base.substring(0, 20);
-        while (base.length() < 3) base = base + "_";
-        String name = base;
-        for (int i = 2; store.nationByName(name) != null; i++) name = base + "_" + i;
-        return name;
     }
 
     /** The nation of the player's town, if the town is in one. */
