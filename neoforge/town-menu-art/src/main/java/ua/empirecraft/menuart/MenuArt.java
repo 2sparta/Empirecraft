@@ -19,6 +19,10 @@ public final class MenuArt {
         for (String name : IconCatalog.NAMES) {
             ICONS.put(name, ITEMS.registerSimpleItem(name, new Item.Properties().stacksTo(1)));
         }
+        // "building/town_hall", "recruit/bowman", "settlement/city", "state/culture_rus"
+        for (String name : EmblemCatalog.NAMES) {
+            ICONS.put(name, ITEMS.registerSimpleItem(name, new Item.Properties().stacksTo(1)));
+        }
     }
 
     public MenuArt(IEventBus modBus) {
