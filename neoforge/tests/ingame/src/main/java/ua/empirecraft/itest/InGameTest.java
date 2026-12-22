@@ -295,6 +295,7 @@ public final class InGameTest {
         weapons(mayor, chief, console);
         knockout(mayor, chief);
         papers(mayor, chief, tramp, console);
+        mirror(console);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -867,6 +868,13 @@ public final class InGameTest {
                 var unit = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
                 unit.moveTo(mayor.getBlockX() + 0.5, ground, mayor.getBlockZ() + 2.5 + i, 0, 0);
                 check(hire(unit, mayor), "knockout recruit " + i + " hired: " + mayor.last());
+                if (i == 0) {
+                    check(invoke(unit, "getGroup") != null, "a hired recruit joins a group, so the command screen reaches it");
+                    // a recruit from before this fix has no group: opening the command screen moves it in, not crashes
+                    invoke(unit, "setGroupUUID", (Object) null);
+                    var picked = (List<?>) call("ua.townyrecruits.tactics.TacticalPlanner", "select", mayor, List.of(UUID.randomUUID()));
+                    check(picked != null && invoke(unit, "getGroup") != null, "the command screen adopts a groupless recruit without an error");
+                }
                 r[i] = unit;
             }
             var first = (net.minecraft.world.entity.LivingEntity) r[0];
@@ -1063,14 +1071,106 @@ public final class InGameTest {
             // A mayor whose country is in no nation: the paper founds one, named after the country.
             Probe founder = probe(server.overworld(), "itest_founder", -9000, 70, -9000);
             run(founder, "town new Нова_Земля");
-            check(founder.heardText("засновано") && Treaties.of(founder.getUUID()).isEmpty(), "a fresh country is in no nation: " + founder.last());
+            var store = ua.empirecraft.townyforge.TownyForge.store();
+            check(founder.heardText("засновано") && store.alliance(store.townOf(founder.getUUID())) == null,
+                    "a fresh country is in no alliance: " + founder.last());
             Papers.saveSignature(founder, scribble());
             Papers.giveBlank(founder);
             var nation = Treaties.of(founder.getUUID());
             check(paperIn(founder) != null && nation.isPresent() && "Нова_Земля".equals(nation.get().name())
                     && "Нова_Земля".equals(nation.get().nationName()) && Papers.head(nation.get().id(), founder.getUUID()),
-                    "the paper founds the country's nation, its mayor at the head: " + founder.last());
+                    "the paper speaks for the country itself, its mayor at the head: " + founder.last());
         });
+    }
+
+    /** Countries, residents, wars and alliances of the towns mod show up in Villager Recruits by themselves. */
+    private static void mirror(Console console) {
+        Probe[] p = new Probe[2];
+        UUID[] id = new UUID[2];
+        STEPS.add(() -> {
+            for (String type : List.of("MessageCreateTeam", "MessageChangeDiplomacyStatus", "MessageSendTreaty", "MessageUpdateClaim")) {
+                try {
+                    check(java.util.Arrays.stream(Class.forName("com.talhanation.recruits.network." + type).getDeclaredMethods())
+                            .anyMatch(m -> m.getName().contains("townyOnly")), "the Recruits screens cannot use " + type);
+                } catch (ClassNotFoundException ex) {
+                    throw new IllegalStateException(ex);
+                }
+            }
+            p[0] = probe(server.overworld(), "itest_mirror", -12000, 70, -12000);
+            p[1] = probe(server.overworld(), "itest_friend", -12000, 70, -12400);
+            // real players are in the server's name cache; fake ones must be put there
+            for (Probe one : p) server.getProfileCache().add(one.getGameProfile());
+            run(p[0], "town new Дзеркало");
+            online(p[1], true);
+            run(p[0], "town add itest_friend");
+            online(p[1], false);
+            id[0] = ua.empirecraft.townyforge.TownyForge.store().townOf(p[0].getUUID()).id;
+            wait = 90;
+        });
+        STEPS.add(() -> {
+            check(faction(id[0]) != null, "a new country is a Recruits faction by itself");
+            check(team(id[0]).contains("itest_mirror") && team(id[0]).contains("itest_friend"), "its residents are members: " + team(id[0]));
+            run(p[1], "town leave");
+            wait = 90;
+        });
+        STEPS.add(() -> {
+            check(!team(id[0]).contains("itest_friend"), "who leaves the country leaves the faction: " + team(id[0]));
+            run(p[1], "town new Друг_Землі");
+            id[1] = ua.empirecraft.townyforge.TownyForge.store().townOf(p[1].getUUID()).id;
+            runConsole(console, "emc diplo war Дзеркало Друг_Землі");
+            wait = 90;
+        });
+        STEPS.add(() -> {
+            check("ENEMY".equals(relation(id[0], id[1])) && "ENEMY".equals(relation(id[1], id[0])), "war in the towns mod is war in Recruits: " + relation(id[0], id[1]));
+            runConsole(console, "emc diplo peace Дзеркало Друг_Землі");
+            run(p[0], "nation new Союз_Тест");
+            run(p[1], "nation join Союз_Тест");
+            wait = 90;
+        });
+        STEPS.add(() -> {
+            check("ALLY".equals(relation(id[0], id[1])) && "ALLY".equals(relation(id[1], id[0])), "an alliance (nation) is an alliance in Recruits: " + relation(id[0], id[1]));
+            run(p[1], "nation leave");
+            wait = 90;
+        });
+        STEPS.add(() -> {
+            check("NEUTRAL".equals(relation(id[0], id[1])), "leaving the alliance ends it in Recruits: " + relation(id[0], id[1]));
+            run(p[0], "town delete");
+            run(p[1], "town delete");
+            wait = 90;
+        });
+        STEPS.add(() -> check(faction(id[0]) == null && faction(id[1]) == null, "a disbanded country's faction is gone"));
+    }
+
+    private static String teamName(UUID town) {
+        return "tr_" + town.toString().replace("-", "");
+    }
+
+    private static Object recruitsManager(String field) {
+        try {
+            return Class.forName("com.talhanation.recruits.FactionEvents").getField(field).get(null);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    private static Object faction(UUID town) {
+        return invoke(recruitsManager("recruitsFactionManager"), "getFactionByStringID", teamName(town));
+    }
+
+    private static java.util.Collection<String> team(UUID town) {
+        var team = server.getScoreboard().getPlayerTeam(teamName(town));
+        return team == null ? List.of() : team.getPlayers();
+    }
+
+    private static String relation(UUID a, UUID b) {
+        try {
+            Object diplomacy = recruitsManager("recruitsDiplomacyManager");
+            var map = (java.util.Map<?, ?>) diplomacy.getClass().getField("diplomacyMap").get(diplomacy);
+            var row = (java.util.Map<?, ?>) map.get(teamName(a));
+            return row == null ? "" : String.valueOf(row.get(teamName(b)));
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     /** Coins: change in the hand, tidy, the admin's give, the wallet. */
@@ -1140,6 +1240,8 @@ public final class InGameTest {
         check(town.foodReserve > before && mayor.heardText("До комори"), "food put in the chest goes to the reserve: " + mayor.last());
         check(mayor.getInventory().countItem(net.minecraft.world.item.Items.COBBLESTONE) == 5 && mayor.getInventory().countItem(apple) == 0,
                 "what is not food comes back, food does not");
+        check(mayor.heardText("Не їжу повернено (5 шт.)"), "the chest names what it did not take: " + mayor.last());
+        check(ua.empirecraft.townyforge.Provisions.value(new ItemStack(net.minecraft.world.item.Items.BREAD)) > 0, "ordinary bread is food too");
         mayor.getInventory().clearContent();
     }
 
