@@ -232,10 +232,10 @@ final class TownPages {
             Class<?> config = Class.forName("com.talhanation.recruits.config.RecruitsServerConfig");
             Object amount = ((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField(key).get(null)).get();
             Object currency = ((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField("RecruitCurrency").get(null)).get();
-            String name = "tfc:metal/ingot/gold".equals(currency) || "minecraft:gold_ingot".equals(currency) ? "золотих злитків" : String.valueOf(currency);
+            String name = RecruitHire.currencyName(String.valueOf(currency));
             return amount + " " + name;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) {
-            return "злитки за цінами Villager Recruits";
+            return "за цінами Villager Recruits";
         }
     }
 
