@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.townyrecruits.client.ClientTactics;
-import ua.townyrecruits.tactics.TacticalOrder;
 
 @Mixin(
    value = {CommandScreen.class},
@@ -57,37 +56,9 @@ public abstract class TacticalScreenMixin {
             || !townyrecruits$selected.equals(townyrecruits$active(groups))) setButtons();
    }
 
-   @Inject(
-      method = {"sendMovementCommandToServer"},
-      at = {@At("HEAD")},
-      cancellable = true
-   )
-   private void previewMovement(int var1, CallbackInfo var2) {
-      TacticalOrder.Mode var3 = switch (var1) {
-         case 2 -> TacticalOrder.Mode.HOLD;
-         case 3 -> TacticalOrder.Mode.RETURN;
-         case 4, 6 -> TacticalOrder.Mode.MOVE;
-         default -> null;
-         case 7 -> TacticalOrder.Mode.ADVANCE;
-         case 8 -> TacticalOrder.Mode.RETREAT;
-      };
-      if (var3 != null) {
-         ClientTactics.begin((CommandScreen)(Object)this, var3, TacticalOrder.nativeFormation(CommandScreen.formation.getIndex()), CommandScreen.tightFormation);
-         var2.cancel();
-      }
-   }
-
-   @Inject(
-      method = {"sendFaceCommandToServer"},
-      at = {@At("HEAD")},
-      cancellable = true
-   )
-   private void previewFace(CallbackInfo var1) {
-      ClientTactics.begin(
-         (CommandScreen)(Object)this, TacticalOrder.Mode.FACE, TacticalOrder.nativeFormation(CommandScreen.formation.getIndex()), CommandScreen.tightFormation
-      );
-      var1.cancel();
-   }
+   // The movement tab (the boots) gives Villager Recruits' own orders at once. It used to open the tactical
+   // placement preview for «hold», «return», «move», «forward», «back» and «face», so nothing happened without a second
+   // click; the preview lives in the «Тактика» tab only.
 
    @Inject(
       method = {"sendCommandInChat"},
