@@ -35,11 +35,15 @@ final class PaperPages {
 
     // ---- land for petitions and charters ----
 
+    /** What papers call this land: "місто «Київ»". */
+    static String label(Application a) {
+        return Capturing.typeName(a).toLowerCase(java.util.Locale.ROOT) + " «" + a.name + "»";
+    }
+
     static final LandBook LANDS = new LandBook() {
         @Override
         public List<Land> all(UUID country) {
-            return Lands.ordered(EmpireRegistry.ledger(), country).stream().filter(Lands::grantable).map(a -> new Land(a.id,
-                    Capturing.typeName(a).toLowerCase(java.util.Locale.ROOT) + " «" + a.name + "»",
+            return Lands.ordered(EmpireRegistry.ledger(), country).stream().filter(Lands::grantable).map(a -> new Land(a.id, label(a),
                     Ranks.name(country, "city".equals(a.settlementType) ? Ranks.Title.PRINCE : Ranks.Title.COUNT) + " " + a.name, a.lord)).toList();
         }
 

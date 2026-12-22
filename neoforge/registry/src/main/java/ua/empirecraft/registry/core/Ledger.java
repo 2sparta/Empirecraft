@@ -37,6 +37,10 @@ public final class Ledger {
     /** Stage 6: where each player's hired recruits appear (settlement id). Optional field: no schema change. */
     public final Map<UUID, Integer> recruitSpawn = new LinkedHashMap<>();
 
+    /** Residents made by /emc test (player id to name) and countries made by it. Optional fields: no schema change. */
+    public final Map<UUID, String> testPeople = new LinkedHashMap<>();
+    public final java.util.Set<UUID> testCountries = new java.util.LinkedHashSet<>();
+
     public Captures.Capture liveCapture(int target) {
         for (Captures.Capture c : captures) if (c.target == target && c.phase.live()) return c;
         return null;

@@ -103,6 +103,7 @@ public final class EmpireRegistry {
                 ledger.applications.size(), ledger.find(a -> a.status.open()).size(),
                 catalog.settlements.size(), catalog.buildings.size(), loadError.isEmpty() ? "" : "; " + loadError);
         if (RegistryData.get(server).frozen != null) LOG.error("{}", frozen());
+        else TestDesk.names();
     }
 
     private static void onStopped(ServerStoppedEvent event) {
@@ -300,6 +301,15 @@ public final class EmpireRegistry {
         tell(a, "Заявку #" + a.id + " (" + title(a) + ") прийнято.");
         discord("Заявку #" + a.id + " прийнято", title(a), a, Map.of("Рішення", actor));
         return "Заявку #" + id + " прийнято.";
+    }
+
+    /** A settlement or a building of /emc test: accepted at once, without a word to Discord. */
+    static void acceptTest(Application a, String actor) {
+        decide(a, Application.Status.ACCEPTED, actor, "для перевірки, без будівництва");
+    }
+
+    static void withdrawTest(Application a, String actor) {
+        decide(a, Application.Status.WITHDRAWN, actor, "перевірку закінчено");
     }
 
     static String reject(String actor, int id, String reason) {
