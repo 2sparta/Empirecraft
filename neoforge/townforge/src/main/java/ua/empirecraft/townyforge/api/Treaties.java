@@ -19,16 +19,55 @@ public final class Treaties {
 
     private Treaties() {}
 
-    public record Nation(UUID id, String name, UUID capital, UUID head) {}
+    /**
+     * A nation as players know it: {@code name} is its capital's name (the country of {@code /t menu}), so a
+     * player never has to know the nation's own {@code /nation} name, kept in {@code nationName}.
+     */
+    public record Nation(UUID id, String name, UUID capital, UUID head, String nationName) {}
 
     public static Optional<Nation> nation(UUID id) {
         TownStore store = TownyForge.store();
         return store == null || id == null ? Optional.empty() : Optional.ofNullable(view(store, store.nations.get(id)));
     }
 
+    /** By the capital's (country's) name, or else by the nation's own name. */
     public static Optional<Nation> byName(String name) {
         TownStore store = TownyForge.store();
-        return store == null || name == null ? Optional.empty() : Optional.ofNullable(view(store, store.nationByName(name)));
+        if (store == null || name == null) return Optional.empty();
+        TownStore.Town town = store.townByName(name);
+        if (town != null && town.nation != null) {
+            TownStore.Nation nation = store.nations.get(town.nation);
+            if (nation != null && town.id.equals(nation.capital)) return Optional.of(view(store, nation));
+        }
+        return Optional.ofNullable(view(store, store.nationByName(name)));
+    }
+
+    /**
+     * The nation the player speaks for in treaties. A mayor whose country is in no nation gets one founded on the
+     * spot, named after the country, with the country as capital: treaties are made by countries, and the nation
+     * underneath is bookkeeping for {@code /diplo}. Empty if the player is in no country, or is not its mayor and
+     * the country is in no nation.
+     */
+    public static Optional<Nation> ensure(UUID player) {
+        TownStore store = TownyForge.store();
+        if (store == null || player == null) return Optional.empty();
+        TownStore.Town town = store.townOf(player);
+        if (town == null) return Optional.empty();
+        if (town.nation == null) {
+            if (!player.equals(town.mayor)) return Optional.empty();
+            store.newNation(freeName(store, town.name), town);
+        }
+        return Optional.ofNullable(view(store, store.nations.get(town.nation)));
+    }
+
+    /** A free {@code /nation} name made from the country's name (letters, digits, _ and -, 3 to 24 characters). */
+    static String freeName(TownStore store, String country) {
+        String base = country == null ? "" : country.replaceAll("[^\\p{L}\\p{N}_\\-]+", "_").replaceAll("^_+|_+$", "");
+        if (base.length() > 20) base = base.substring(0, 20);
+        while (base.length() < 3) base = base + "_";
+        String name = base;
+        for (int i = 2; store.nationByName(name) != null; i++) name = base + "_" + i;
+        return name;
     }
 
     /** The nation of the player's town, if the town is in one. */
@@ -98,6 +137,7 @@ public final class Treaties {
     private static Nation view(TownStore store, TownStore.Nation nation) {
         if (nation == null) return null;
         TownStore.Town capital = store.towns.get(nation.capital);
-        return new Nation(nation.id, nation.name, nation.capital, capital == null ? null : capital.mayor);
+        String name = capital == null || capital.name == null || capital.name.isBlank() ? nation.name : capital.name;
+        return new Nation(nation.id, name, nation.capital, capital == null ? null : capital.mayor, nation.name);
     }
 }

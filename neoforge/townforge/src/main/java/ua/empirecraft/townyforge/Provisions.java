@@ -46,17 +46,22 @@ public final class Provisions {
     /** Feeds the town from the held stack; returns hunger units added (0 if not food, -1 if rotten). */
     public static long deposit(TownStore.Town town, ServerPlayer player) {
         ItemStack stack = player.getMainHandItem();
+        long units = value(stack);
+        if (units <= 0) return units;
+        town.foodReserve += units;
+        stack.shrink(stack.getCount());
+        return units;
+    }
+
+    /** Hunger units the whole stack is worth: 0 if it is not food, -1 if it is rotten. */
+    public static long value(ItemStack stack) {
         if (stack.isEmpty()) return 0;
         FoodProperties food = stack.get(DataComponents.FOOD);
         int nutrition = food == null ? 0 : food.nutrition();
         if (net.neoforged.fml.ModList.get().isLoaded("tfc"))
             nutrition = TfcSupport.nutrition(stack, nutrition);
         if (nutrition < 0) return -1;
-        long units = (long) nutrition * stack.getCount() * UNIT_PER_NUTRITION;
-        if (units <= 0) return 0;
-        town.foodReserve += units;
-        stack.shrink(stack.getCount());
-        return units;
+        return (long) nutrition * stack.getCount() * UNIT_PER_NUTRITION;
     }
 
     /** Charges every town for one day and applies the consequences of an empty reserve. */

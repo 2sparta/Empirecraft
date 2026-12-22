@@ -173,6 +173,7 @@ public final class InGameTest {
             check(chief.heardText("засновано"), "bandit country created");
         });
         STEPS.add(() -> signatures(mayor, chief, tramp, admin));
+        STEPS.add(() -> provisions(mayor));
         STEPS.add(() -> {
             run(tramp, "emc buildings settlement city here Нікуди");
             check(tramp.heardText("не належите"), "no country, no application");
@@ -513,7 +514,9 @@ public final class InGameTest {
         Probe[] band = new Probe[8];
         STEPS.add(() -> {
             ua.empirecraft.registry.core.Raids.Config c = (ua.empirecraft.registry.core.Raids.Config) call("ua.empirecraft.registry.Raiding", "config");
-            c.warnMinutes = 0;
+            // A one-minute warning: Raiding also steps itself every 20 ticks, and with no warning it could start the
+            // raid between two steps while nobody is online to hear it. The next step moves the clock past it.
+            c.warnMinutes = 1;
             c.holdMinutes = 1;
             runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
             check(console.heardText("ніхто не онлайн"), "no resident of the village country online: no raid");
@@ -534,7 +537,7 @@ public final class InGameTest {
             online(mayor, true);
             online(chief, true);
             chief.setPos(1203, 200, 1052);
-            t[0] = System.currentTimeMillis();
+            t[0] = System.currentTimeMillis() + 60_000;
             call("ua.empirecraft.registry.Raiding", "stepAll", server, t[0] + 1000);
             check(mayor.heardText("Рейд на село «Вишгород» почався"), "after the warning the raid starts");
             int before = logs(chief);
@@ -549,6 +552,7 @@ public final class InGameTest {
         STEPS.add(() -> {
             online(mayor, true);
             online(chief, true);
+            ((ua.empirecraft.registry.core.Raids.Config) call("ua.empirecraft.registry.Raiding", "config")).warnMinutes = 0;
             runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
             chief.setPos(5000, 200, 5000);
             long t1 = System.currentTimeMillis();
@@ -985,7 +989,7 @@ public final class InGameTest {
         UUID[] doc = new UUID[2];
         STEPS.add(() -> {
             Papers.giveBlank(tramp);
-            check(tramp.heardText("не в державі") && paperIn(tramp) == null, "no nation, no treaty paper: " + tramp.last());
+            check(tramp.heardText("глава держави") && paperIn(tramp) == null, "no country, no treaty paper: " + tramp.last());
             Papers.giveBlank(mayor);
             doc[0] = paperIn(mayor);
             check(doc[0] != null && mayor.heardText("чистий аркуш"), "the head of a nation gets a blank paper: " + mayor.last());
@@ -995,9 +999,11 @@ public final class InGameTest {
             Papers.act(mayor, doc[0], Papers.KIND, "NONAGGRESSION", "");
             DocView view = Papers.view(mayor, doc[0]);
             check("NONAGGRESSION".equals(view.kind()) && view.text().contains("не нападати"), "choosing the kind fills in its text: " + view.text());
-            Papers.act(mayor, doc[0], Papers.PARTY, "Вовча_Зграя", view.text());
+            check("Тестова_Русь".equals(view.nationA()), "a side is shown by its country's name, not the /nation name: " + view.nationA());
+            check(view.nations().contains("Розбійники_Вовки") && !view.nations().contains("Вовча_Зграя"), "other countries are listed by name: " + view.nations());
+            Papers.act(mayor, doc[0], Papers.PARTY, "Розбійники_Вовки", view.text());
             view = Papers.view(mayor, doc[0]);
-            check("Вовча_Зграя".equals(view.nationB()) && view.text().contains("Вовча_Зграя"), "the other nation goes into the text: " + view.text());
+            check("Розбійники_Вовки".equals(view.nationB()) && view.text().contains("Розбійники_Вовки"), "the other country goes into the text: " + view.text());
             Papers.act(mayor, doc[0], Papers.SAVE, "", "Русь і Вовки не воюють.\nКордон по річці.");
             check(Papers.view(mayor, doc[0]).text().equals("Русь і Вовки не воюють.\nКордон по річці."), "the drafter rewrites the text");
             Papers.act(mayor, doc[0], Papers.SIGN, "B", "");
@@ -1037,6 +1043,43 @@ public final class InGameTest {
                 if (doc[1].equals(Papers.docId(chief.getInventory().getItem(i)))) paper = chief.getInventory().getItem(i);
             check(paper.getHoverName().getString().equals("Мирний договір") && lore(paper).contains("Чинний"), "the paper shows it is in force: " + lore(paper));
         });
+        STEPS.add(() -> {
+            // A mayor whose country is in no nation: the paper founds one, named after the country.
+            Probe founder = probe(server.overworld(), "itest_founder", -9000, 70, -9000);
+            run(founder, "town new Нова_Земля");
+            check(founder.heardText("засновано") && Treaties.of(founder.getUUID()).isEmpty(), "a fresh country is in no nation: " + founder.last());
+            Papers.saveSignature(founder, scribble());
+            Papers.giveBlank(founder);
+            var nation = Treaties.of(founder.getUUID());
+            check(paperIn(founder) != null && nation.isPresent() && "Нова_Земля".equals(nation.get().name())
+                    && "Нова_Земля".equals(nation.get().nationName()) && Papers.head(nation.get().id(), founder.getUUID()),
+                    "the paper founds the country's nation, its mayor at the head: " + founder.last());
+        });
+    }
+
+    /** Provisions: fresh TFC food from the hand, and the larder chest. */
+    private static void provisions(Probe mayor) {
+        var store = ua.empirecraft.townyforge.TownyForge.store();
+        var town = store.townOf(mayor.getUUID());
+        var apple = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:food/red_apple"));
+        check(apple != net.minecraft.world.item.Items.AIR, "TFC red apple exists");
+        mayor.getInventory().clearContent();
+        mayor.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(apple, 3));
+        check(ua.empirecraft.townyforge.Provisions.value(new ItemStack(apple, 1)) > 0, "a fresh TFC apple is worth something");
+        long before = town.foodReserve;
+        run(mayor, "town provision deposit");
+        check(town.foodReserve > before && mayor.getMainHandItem().isEmpty(), "a fresh TFC apple from the hand feeds the town: " + mayor.last());
+        before = town.foodReserve;
+        run(mayor, "town provision");
+        check(mayor.containerMenu instanceof ua.empirecraft.townyforge.ProvisionChest
+                && !mayor.menuTitle.startsWith("EmpireCraft"), "/t provision opens the larder chest: " + mayor.menuTitle);
+        mayor.containerMenu.getSlot(0).set(new ItemStack(apple, 2));
+        mayor.containerMenu.getSlot(5).set(new ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 5));
+        mayor.closeContainer();
+        check(town.foodReserve > before && mayor.heardText("До комори"), "food put in the chest goes to the reserve: " + mayor.last());
+        check(mayor.getInventory().countItem(net.minecraft.world.item.Items.COBBLESTONE) == 5 && mayor.getInventory().countItem(apple) == 0,
+                "what is not food comes back, food does not");
+        mayor.getInventory().clearContent();
     }
 
     private static String lore(ItemStack stack) {
