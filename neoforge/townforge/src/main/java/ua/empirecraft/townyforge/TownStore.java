@@ -107,6 +107,15 @@ public final class TownStore extends SavedData {
     public final Map<UUID, Treaty> treaties = new LinkedHashMap<>();
 
     /** A new draft treaty, already stored; the caller sets its status and terms. */
+    /** A new nation with this capital; the capital town joins it. */
+    public Nation newNation(String name, Town capital) {
+        Nation nation = new Nation(UUID.randomUUID(), name, capital.id);
+        nations.put(nation.id, nation);
+        capital.nation = nation.id;
+        setDirty();
+        return nation;
+    }
+
     public Treaty newTreaty(UUID a, UUID b, String kind) {
         Treaty treaty = new Treaty(UUID.randomUUID(), a, b, kind);
         treaties.put(treaty.id, treaty);

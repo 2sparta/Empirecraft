@@ -23,7 +23,7 @@ public final class TownCommands {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         var town = dispatcher.register(Commands.literal("town")
                 .then(Commands.literal("provision")
-                        .executes(TownCommands::provisionStatus)
+                        .executes(TownCommands::provisionChest)
                         .then(Commands.literal("status").executes(TownCommands::provisionStatus))
                         .then(Commands.literal("deposit").executes(TownCommands::provisionDeposit)))
                 .then(Commands.literal("new")
@@ -1081,6 +1081,14 @@ public final class TownCommands {
         return 1;
     }
 
+    /** Status, then the larder chest to put food in. */
+    private static int provisionChest(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        if (provisionStatus(context) == 0) return 0;
+        ServerPlayer player = player(context);
+        ProvisionChest.open(player, TownyForge.store().townOf(player.getUUID()));
+        return 1;
+    }
+
     private static int provisionDeposit(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
         TownStore store = TownyForge.store();
@@ -1091,8 +1099,13 @@ public final class TownCommands {
             return 0;
         }
         long added = Provisions.deposit(town, player);
-        if (added <= 0) {
-            say(context, added < 0 ? "Зіпсовану їжу не можна здати в комору" : "У руці немає їжі");
+        if (added == 0) {
+            // nothing edible in hand: the larder chest takes food from anywhere in the inventory
+            ProvisionChest.open(player, town);
+            return 1;
+        }
+        if (added < 0) {
+            say(context, "Зіпсовану їжу не можна здати в комору");
             return 0;
         }
         store.setDirty();
