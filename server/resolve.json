@@ -2558,5 +2558,15 @@
     "resolution": "ADDED",
     "note": "аддон Epic Knights (ARR, jar не змінено): Antique Legacy 1.14 (modId antiquelegacy); рецепти переведено на метали TFC модулем empirecraft_forging",
     "sha256": "60d6ae3d6ac1b191799aa8a09b6c9cc85d3259b6ff6ee20e35cc6b927b859a8a"
+  },
+  {
+    "jar": "modlog-0.11.0.jar",
+    "key": "modlog",
+    "kind": "third",
+    "resolution": "ADDED",
+    "version": "0.11.0",
+    "source": "https://github.com/nopoxxx/modlog/releases/download/v0.11.0/modlog-0.11.0.jar",
+    "sha256": "6269b51449bd2fbb042d178c00d2b9eb44a30ddaeec586597954519bd4e04d1b",
+    "note": "Серверний журнал блоків і контейнерів із відкатом. SQLite входить до офіційного JAR."
   }
 ]
