@@ -889,5 +889,10 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
 - `empirecraft-siegeworks` beta.11.2: облогові машини ламають блоки на чужій землі лише тоді, коли держави воюють. До цього порт не
   підключав своїх міксинів (не було `[[mixins]]`), тож захисту не було зовсім, навіть у мирі. Стрільця дає сам Siegeworks
   (`SiegeBlockBreaker`: гравець, власник інженера, власник машини). Сорці для NeoForge тепер у `neoforge/siegeworks`.
-- `verify_neoforge_pack.py` шукає наші jar з непідключеними міксинами. Відомі (WARN): `empirecraft-corpse-armor`, `empirecraft-home`,
-  `empirecraft-interactions`; в останнього міксини ще з SRG-назвами, просто підключити їх не можна.
+- `verify_neoforge_pack.py` шукає наші jar з непідключеними міксинами.
+- Міксини трьох модів: `empirecraft-corpse-armor` 1.1.0, `empirecraft-home` 1.0.3, `empirecraft-interactions` 1.3.0. До цього вони
+  на NeoForge не працювали. `corpse-armor` 1.0.1 ще й стирав речі гравця після смерті: труп був порожній. Виправлено.
+  В `interactions` імена з SRG переведено на Mojang, правила під поточні TFC, Farmer's Respite, Epic Knights і Axiomata.
+  `ConnectionGuard` з `home` не підключено: він пускає лише на `localhost`. Деталі в `README.uk.md` кожного мода.
+  Перевірено ігровим тестом і `run_mixin_tests.py`. Вигляд у клієнті не перевірявся.
+- `neoforge/tests/run_mixin_tests.py` накладає міксини всіх наших jar на справжні класи збірки, клієнтські теж, без запуску гри.
