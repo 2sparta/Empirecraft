@@ -23,7 +23,7 @@ public final class AppearanceEvents {
 
     /** Hired: the recruit takes the look of the country's culture, unless it already has one of that culture's skins. */
     static void hired(AbstractRecruitEntity recruit, java.util.UUID country) {
-        String culture = ua.empirecraft.townyforge.api.States.of(country).culture();
+        String culture = people(country);
         int skin = ((Appearance.SyncedSkin) recruit).townyrecruits$getSkin();
         if (!Appearance.drawn(culture) || culture.equals(Appearance.culture(skin))) return;
         skin = LOOKS.skin(culture, TONE.get());
@@ -36,7 +36,12 @@ public final class AppearanceEvents {
         var player = recruit.level().getNearestPlayer(recruit, 96);
         if (player == null) return "";
         return ua.empirecraft.townyforge.api.Countries.of(player.getUUID())
-                .map(c -> ua.empirecraft.townyforge.api.States.of(c.id()).culture()).orElse("");
+                .map(c -> people(c.id())).orElse("");
+    }
+
+    /** What the country's recruits look and sound like: its culture, and for a band simply bandits. */
+    private static String people(java.util.UUID country) {
+        return ua.empirecraft.townyforge.api.Stats.view(country).bandit() ? Appearance.BANDIT : ua.empirecraft.townyforge.api.States.of(country).culture();
     }
 
     @SubscribeEvent
@@ -49,6 +54,9 @@ public final class AppearanceEvents {
             data.putInt("TRSkin", skin);
         }
         ((Appearance.SyncedSkin) recruit).townyrecruits$setSkin(skin);
+        if (recruit.getOwnerUUID() != null) // cutthroats hired before bands had skins of their own
+            ua.empirecraft.townyforge.api.Countries.of(recruit.getOwnerUUID()).map(ua.empirecraft.townyforge.api.Countries.Country::id)
+                    .filter(c -> Appearance.BANDIT.equals(people(c))).ifPresent(c -> hired(recruit, c));
 
         double height = data.getDouble("TRStature"); // a new key: recruits from before roll their height once
         if (!(height >= 0.5 && height <= 1.5)) {

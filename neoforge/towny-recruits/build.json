@@ -1,5 +1,5 @@
 {
-  "name": "townyrecruits-1.5.2-empirecraft.21.jar",
+  "name": "townyrecruits-1.5.2-empirecraft.22.jar",
   "compile_mods": [
     "siegeworks-neoforge-*.jar",
     "axiomata-neoforge-*.jar",
@@ -7,7 +7,8 @@
     "recruits-1.21.1-*.jar",
     "corpse-neoforge-*.jar",
     "empirecraft-towns-*.jar",
-    "epic-knights-thirty-years-war-*.jar"
+    "epic-knights-thirty-years-war-*.jar",
+    "epic-knights-1.21.1-neoforge-*.jar"
   ],
   "client_stubs": "stubs",
   "compile_nested": {
