@@ -1,9 +1,12 @@
 {
   "required": true,
-  "minVersion": "0.8.7",
+  "minVersion": "0.8.5",
   "package": "ua.empirecraft.corpsearmor.mixin",
   "compatibilityLevel": "JAVA_21",
-  "refmap": "empirecraft-corpse-armor.refmap.json",
-  "injectors": {"defaultRequire": 1},
-  "mixins": ["PlayerDeathMixin", "RecruitCorpseMixin"]
+  "mixins": [
+    "RecruitCorpseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }
