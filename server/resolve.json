@@ -2558,5 +2558,17 @@
     "resolution": "ADDED",
     "note": "аддон Epic Knights (ARR, jar не змінено): Antique Legacy 1.14 (modId antiquelegacy); рецепти переведено на метали TFC модулем empirecraft_forging",
     "sha256": "60d6ae3d6ac1b191799aa8a09b6c9cc85d3259b6ff6ee20e35cc6b927b859a8a"
+  },
+  {
+    "jar": "AdvancedBackups-neoforge-1.21-3.7.1.jar",
+    "key": "advancedbackups",
+    "modrinth": "advanced-backups",
+    "kind": "third",
+    "resolution": "ADDED",
+    "mr_version": "3.7.1",
+    "mr_url": "https://cdn.modrinth.com/data/Jrmoreqs/versions/ufIaRDFo/AdvancedBackups-neoforge-1.21-3.7.1.jar",
+    "mr_deps": [],
+    "sha256": "50a3699f05952035bbbd2b5f3e9e11fcc43bfc9d5fee8c104b4ed7b32ef496be",
+    "note": "Повні серверні ZIP світу за активності гравців. Ротація за кількістю та розміром."
   }
 ]
