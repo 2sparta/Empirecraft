@@ -178,6 +178,11 @@ public final class InGameTest {
         Console console = new Console();
         int[] ids = new int[10];
 
+        if ("protection".equals(System.getenv("ITEST_ONLY"))) { // the third-party mods alone, a minute instead of five
+            blockLog(tramp, mayor);
+            backup(console);
+            return;
+        }
         STEPS.add(() -> {
             run(mayor, "town new Тестова_Русь");
             check(mayor.heardText("засновано"), "Cyrillic country name accepted by /town new");
@@ -2227,8 +2232,7 @@ public final class InGameTest {
         int[] left = new int[1];
         STEPS.add(() -> {
             ServerLevel level = server.overworld();
-            server.getPlayerList().op(op.getGameProfile());
-            online(op, true);
+            server.getPlayerList().op(op.getGameProfile()); // never in the player list between steps: a fake player has no connection for the server to write to
             op.setPos(at.getX() + 0.5, at.getY() + 3, at.getZ() + 6.5);
             op.getInventory().clearContent();
             plain.heard.clear();
@@ -2236,7 +2240,9 @@ public final class InGameTest {
             check(!plain.heardText("ModLog:"), "players have no access to the log: " + plain.last());
             run(op, "ml status");
             check(op.heardText("database OK"), "the log is on: " + op.last());
+            keep(at, true);
             BlockPos.betweenClosedStream(at.offset(-2, -2, 0), at.offset(2, 2, 0)).forEach(p -> level.setBlockAndUpdate(p.immutable(), brick.defaultBlockState()));
+            check(wall.getAsInt() == 25, "a wall of 25 bricks: " + wall.getAsInt());
             level.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 2.0, 4F, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
             left[0] = wall.getAsInt();
             check(left[0] < 20, "the wall is blown up, bricks left: " + left[0]);
@@ -2253,12 +2259,15 @@ public final class InGameTest {
             wait = 60;
         });
         STEPS.add(() -> {
-            check(wall.getAsInt() == 25, "the rollback puts the wall back: " + wall.getAsInt() + " " + op.last());
+            int back = wall.getAsInt();
+            String told = String.join(" / ", op.heard), gaps = BlockPos.betweenClosedStream(at.offset(-2, -2, 0), at.offset(2, 2, 0))
+                    .filter(p -> !server.overworld().getBlockState(p).is(brick)).map(p -> p.toShortString() + "=" + server.overworld().getBlockState(p)).toList().toString();
             run(op, "ml undo");
             wait = 60;
+            check(back == 25, "the rollback puts the wall back: " + back + ", gaps " + gaps + ", " + told);
         });
         STEPS.add(() -> {
-            check(wall.getAsInt() == left[0], "and undo takes it away again: " + wall.getAsInt() + " " + op.last());
+            check(wall.getAsInt() == left[0], "and it can be undone: " + wall.getAsInt() + " bricks, " + left[0] + " after the blast: " + op.last());
             // a chest is robbed: the same two packets a client sends
             ServerLevel level = server.overworld();
             level.setBlockAndUpdate(chest.below(), brick.defaultBlockState());
@@ -2271,9 +2280,9 @@ public final class InGameTest {
             });
             packet(op, new net.minecraft.network.protocol.game.ServerboundContainerClickPacket(op.containerMenu.containerId, 0, 0, 0, ClickType.QUICK_MOVE, ItemStack.EMPTY,
                     new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>()), () -> op.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, op));
-            check(inside.getAsInt() == 0 && op.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND) == 8, "eight diamonds are taken: " + inside.getAsInt());
             op.closeContainer();
             wait = 40;
+            check(inside.getAsInt() == 0 && op.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND) == 8, "eight diamonds are taken: " + inside.getAsInt());
         });
         STEPS.add(() -> {
             op.heard.clear();
@@ -2289,9 +2298,62 @@ public final class InGameTest {
             check(inside.getAsInt() == 8, "the diamonds are back in the chest: " + inside.getAsInt() + " " + op.heard);
             LOG.info("modlog: diamonds left with the thief: {}", op.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND));
             op.getInventory().clearContent();
-            online(op, false);
+        });
+        siegeLog(op, plain, "culverin", at.offset(80, 0, 0), foot -> cannonade(server.overworld(), foot, plain.getUUID(), null));
+        siegeLog(op, plain, "ram", at.offset(120, 0, 0), foot -> ramming(server.overworld(), foot, plain.getUUID()));
+        siegeLog(op, plain, "cannon", at.offset(160, 0, 0), foot -> shoot(server.overworld(), foot, "shot", plain.getUUID()));
+        siegeLog(op, plain, "shell", at.offset(200, 0, 0), foot -> shoot(server.overworld(), foot, "he_shell", plain.getUUID()));
+        BlockPos rubble = at.offset(100, 5, 0);
+        STEPS.add(() -> {
+            op.setPos(rubble.getX() + 0.5, rubble.getY(), rubble.getZ() + 3.5);
+            check(me.mss1r.siegeworks.gameplay.ballistics.SiegeBlockBreaker.placeBlock(server.overworld(), rubble, brick.defaultBlockState(), plain)
+                    && server.overworld().getBlockState(rubble).is(brick), "debris comes to rest as a block");
+            wait = 30;
+        });
+        STEPS.add(() -> {
+            run(op, "ml rb t:5m r:5 a:block");
+            wait = 60;
+        });
+        STEPS.add(() -> {
+            check(server.overworld().getBlockState(rubble).isAir(), "the rollback clears debris: " + server.overworld().getBlockState(rubble) + " " + op.last());
+            keep(at, false);
             server.getPlayerList().deop(op.getGameProfile());
         });
+    }
+
+    /** Walls of a siege come back too, and the log names the one who shot. */
+    private static void siegeLog(Probe op, Probe gunner, String gun, BlockPos foot, java.util.function.ToIntFunction<BlockPos> attack) {
+        int[] whole = new int[1], gone = new int[1];
+        STEPS.add(() -> {
+            server.getProfileCache().add(gunner.getGameProfile());
+            op.setPos(foot.getX() + 0.5, foot.getY() + 2, foot.getZ() + 8.5);
+            wall(server.overworld(), foot, brick);
+            whole[0] = wall(server.overworld(), foot, null);
+            gone[0] = attack.applyAsInt(foot);
+            check(gone[0] > 0, "the " + gun + " breaks the wall: " + gone[0]);
+            wait = 40;
+        });
+        STEPS.add(() -> {
+            op.heard.clear();
+            run(op, "ml l t:5m r:20 a:block");
+            wait = 30;
+        });
+        STEPS.add(() -> {
+            check(op.heardText("itest_mayor"), "the log knows who fired the " + gun + ": " + op.heard);
+            run(op, "ml rb t:5m r:20 a:block");
+            wait = 60;
+        });
+        STEPS.add(() -> {
+            int back = wall(server.overworld(), foot, null);
+            LOG.info("modlog {}: {} of {} gone, {} stand after the rollback", gun, gone[0], whole[0], back);
+            check(back == whole[0], "the wall broken by the " + gun + " is whole again: " + back + " of " + whole[0] + ", " + op.last());
+        });
+    }
+
+    /** A real player keeps the land around him loaded, a fake one does not. */
+    private static void keep(BlockPos from, boolean loaded) {
+        for (int x = (from.getX() >> 4) - 1; x <= (from.getX() + 210 >> 4) + 1; x++)
+            for (int z = (from.getZ() >> 4) - 1; z <= (from.getZ() >> 4) + 1; z++) server.overworld().setChunkForced(x, z, loaded);
     }
 
     /** Runs what a packet does with ModLog's wrapper around it: fake players have no network. */
@@ -2325,8 +2387,8 @@ public final class InGameTest {
             check(zip[0] != null, "the backup is made");
             try (var archive = new java.util.zip.ZipFile(zip[0].toFile())) {
                 List<String> names = archive.stream().map(e -> e.getName().replace('\\', '/')).toList();
-                check(names.contains("level.dat") && names.stream().anyMatch(n -> n.contains("region/r.")) && names.stream().anyMatch(n -> n.endsWith("data/empirecraft_diplomacy.dat")),
-                        "the world, its land and our papers are in it: " + names.size() + " files, " + Files.size(zip[0]) + " bytes");
+                check(names.contains("level.dat") && names.stream().anyMatch(n -> n.contains("region/r.")) && names.stream().anyMatch(n -> n.endsWith("data/empirecraft_towns.dat")),
+                        "the world, its land and our towns are in it: " + names.size() + " files, " + Files.size(zip[0]) + " bytes");
             } catch (java.io.IOException ex) {
                 throw new IllegalStateException(ex);
             }
