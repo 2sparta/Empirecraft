@@ -176,5 +176,18 @@
   "item.empirecraft_menu_art.settlement.village": "Село",
   "item.empirecraft_menu_art.settlement.city": "Місто",
   "item.empirecraft_menu_art.settlement.fortress": "Фортеця",
-  "item.empirecraft_menu_art.settlement.lair": "Лігво"
+  "item.empirecraft_menu_art.settlement.lair": "Лігво",
+  "item.empirecraft_menu_art.resident.name": "Ім'я",
+  "item.empirecraft_menu_art.resident.signature": "Підпис",
+  "item.empirecraft_menu_art.resident.seal_stamp": "Печатка",
+  "item.empirecraft_menu_art.resident.kick": "Вигнати",
+  "item.empirecraft_menu_art.resident.add": "Запросити",
+  "item.empirecraft_menu_art.resident.trusted": "Довірена особа",
+  "item.empirecraft_menu_art.resident.rights": "Права",
+  "item.empirecraft_menu_art.resident.build": "Будувати й ламати",
+  "item.empirecraft_menu_art.resident.doors": "Двері й механізми",
+  "item.empirecraft_menu_art.resident.chests": "Скрині",
+  "item.empirecraft_menu_art.resident.animals": "Худоба",
+  "item.empirecraft_menu_art.resident.estate": "Володіння",
+  "item.empirecraft_menu_art.resident.command": "Команди"
 }

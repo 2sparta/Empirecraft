@@ -137,6 +137,19 @@ public final class EmblemCatalog {
         "settlement/village",
         "settlement/city",
         "settlement/fortress",
-        "settlement/lair"
+        "settlement/lair",
+        "resident/name",
+        "resident/signature",
+        "resident/seal_stamp",
+        "resident/kick",
+        "resident/add",
+        "resident/trusted",
+        "resident/rights",
+        "resident/build",
+        "resident/doors",
+        "resident/chests",
+        "resident/animals",
+        "resident/estate",
+        "resident/command"
     );
 }
