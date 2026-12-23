@@ -53,8 +53,9 @@ final class LandPages {
     /** Pages of the country menu that are not for everybody; the buttons are hidden too, this closes the way around. */
     static boolean open(ServerPlayer player, Page page) {
         return switch (page) {
-            case RECRUITS, RESIDENTS, RESIDENT, GRANT, LORD, TITLES, ARCHIVE,
-                    DIPLOMACY, RAID_COUNTRY, RAID_VILLAGE, RAID_PLAN, LAIRS -> rules(player);
+            case RESIDENTS, RESIDENT -> rules(player) || BandPages.member(player); // everybody knows everybody in a band
+            case RECRUITS, GRANT, LORD, TITLES, ARCHIVE,
+                    DIPLOMACY, RAID_COUNTRY, RAID_VILLAGE, RAID_PLAN, LAIRS, CLAN -> rules(player);
             case HOLDINGS, HOLDING, PERMITS, VILLAGE -> !visible(player).isEmpty() || rules(player);
             default -> true;
         };
@@ -144,13 +145,15 @@ final class LandPages {
 
     static String deputy(ServerPlayer tsar, UUID target) {
         Countries.Country country = Countries.of(tsar.getUUID()).orElse(null);
-        if (country == null || !country.isLeader(tsar.getUUID())) return "Довірену особу призначає лише глава держави.";
+        boolean band = country != null && Raiding.bandit(country);
+        if (country == null || !country.isLeader(tsar.getUUID())) return band ? "Осавула призначає лише отаман." : "Довірену особу призначає лише глава держави.";
         UUID before = Ranks.deputy(country.id()).orElse(null);
         String error = Ranks.appoint(country.id(), target);
         if (error != null) return error;
         String title = Ranks.name(country.id(), Ranks.Title.DEPUTY);
-        if (before != null && !before.equals(target)) tell(before, "Ви більше не " + title.toLowerCase(Locale.ROOT) + " держави " + country.name() + ".");
-        if (target != null) tell(target, "Глава держави призначив вас: " + title.toLowerCase(Locale.ROOT) + ". Вам відкрите меню держави й договори: /t menu");
+        if (before != null && !before.equals(target)) tell(before, "Ви більше не " + title.toLowerCase(Locale.ROOT) + (band ? " банди " : " держави ") + country.name() + ".");
+        if (target != null && band) tell(target, "Отаман зробив вас своєю правою рукою: " + title.toLowerCase(Locale.ROOT) + ". Набіги, найм і клан: /t menu");
+        else if (target != null) tell(target, "Глава держави призначив вас: " + title.toLowerCase(Locale.ROOT) + ". Вам відкрите меню держави й договори: /t menu");
         return null;
     }
 
@@ -223,7 +226,7 @@ final class LandPages {
     }
 
     static void holdings(ServerPlayer player, Session session, RegistryMenu menu) {
-        back(player, session, menu, Page.TOWN, "До меню держави");
+        back(player, session, menu, Page.TOWN, BandPages.home(player));
         Menus.list(player, session, menu, visible(player), a -> land(a, "Натисніть, щоб відкрити"), a -> {
             session.view = a.id;
             Menus.open(player, session, Page.HOLDING);
@@ -241,6 +244,7 @@ final class LandPages {
         if (a.settlementType.equals("village"))
             menu.put(20, Menus.icon("storage", Items.CHEST, "Ресурси й скрині", "Що видобуває село й куди складає."),
                     () -> Menus.open(player, session, Page.VILLAGE));
+        if (BandPages.member(player)) return; // nobody is a lord in a band
         if (rules(player) && Lands.grantable(a))
             menu.put(22, Menus.icon("crown", Items.GOLDEN_HELMET, "Власник: " + (a.lord == null ? "немає" : name(a.lord)),
                     "Передати «" + a.name + "» жителю або забрати.", "Місто робить князем, фортеця й село графом."), () -> {
@@ -269,10 +273,11 @@ final class LandPages {
         Ranks.Held held = Ranks.of(who);
         Ranks.Title title = held == null ? Ranks.Title.COMMONER : held.title();
         List<String> lore = new ArrayList<>();
-        lore.add("Титул: " + Ranks.describe(who));
+        boolean band = Raiding.bandit(country);
+        lore.add(band ? Ranks.name(country.id(), title) + "." : "Титул: " + Ranks.describe(who));
         List<String> land = Lands.holdings(EmpireRegistry.ledger(), country.id(), who).stream().map(a -> a.name).toList();
-        if (title == Ranks.Title.TSAR) lore.add("Володіння: уся держава");
-        else lore.addAll(Menus.wrap("Володіння: " + (land.isEmpty() ? "немає" : String.join(", ", land))));
+        if (title == Ranks.Title.TSAR && !band) lore.add("Володіння: уся держава");
+        else if (!band) lore.addAll(Menus.wrap("Володіння: " + (land.isEmpty() ? "немає" : String.join(", ", land))));
         lore.add(EmpireRegistry.server().getPlayerList().getPlayer(who) != null ? "Зараз у грі" : "Не в грі");
         if (!hint.isEmpty()) lore.add(hint);
         String art = switch (title) {
@@ -282,11 +287,11 @@ final class LandPages {
             case COUNT -> "settlement/fortress";
             case COMMONER -> "people";
         };
-        return PaperPages.icon("title/" + (title == Ranks.Title.TSAR && Stats.view(country.id()).bandit() ? "ataman" : title.name().toLowerCase(Locale.ROOT)), art, Items.PLAYER_HEAD, name(who), lore.toArray(String[]::new));
+        return PaperPages.icon("title/" + (title == Ranks.Title.TSAR && band ? "ataman" : title.name().toLowerCase(Locale.ROOT)), art, Items.PLAYER_HEAD, name(who), lore.toArray(String[]::new));
     }
 
     static void residents(ServerPlayer player, Session session, RegistryMenu menu) {
-        back(player, session, menu, Page.TOWN, "До меню держави");
+        back(player, session, menu, Page.TOWN, BandPages.home(player));
         Countries.Country country = Countries.of(player.getUUID()).orElseThrow();
         Menus.list(player, session, menu, people(country), who -> person(country, who, "Натисніть, щоб відкрити"), who -> {
             session.person = who;
@@ -295,14 +300,24 @@ final class LandPages {
     }
 
     static void resident(ServerPlayer player, Session session, RegistryMenu menu) {
-        back(player, session, menu, Page.RESIDENTS, "До жителів");
         Countries.Country country = Countries.of(player.getUUID()).orElseThrow();
+        boolean band = Raiding.bandit(country);
+        back(player, session, menu, Page.RESIDENTS, band ? "До ватаги" : "До жителів");
         UUID who = session.person;
         if (who == null || !country.residents().contains(who)) {
-            menu.put(22, Menus.icon("help", Items.OAK_SIGN, "Цей гравець уже не житель держави"), null);
+            menu.put(22, Menus.icon("help", Items.OAK_SIGN, band ? "Цього розбійника вже немає в банді" : "Цей гравець уже не житель держави"), null);
             return;
         }
         menu.put(4, person(country, who, ""), null);
+        if (band) {
+            if (country.isLeader(who) || !country.isLeader(player.getUUID())) return;
+            boolean is = Ranks.deputy(country.id()).filter(who::equals).isPresent();
+            String title = Ranks.name(country.id(), Ranks.Title.DEPUTY);
+            menu.put(22, Menus.glint(PaperPages.icon("title/deputy", "council", Items.LECTERN, is ? "Усунути: " + title : "Призначити: " + title,
+                    "Права рука отамана: набіги, найм, клан.", "Він один: новий замінює попереднього."), is),
+                    () -> done(player, session, deputy(player, is ? null : who), Page.RESIDENT));
+            return;
+        }
         menu.put(22, PaperPages.icon("document/passport", "name", Items.BOOK, ua.empirecraft.diplomacy.Deeds.hasPassport(who) ? "Виписати новий паспорт" : "Виписати паспорт",
                 "Ви отримаєте паспорт у руки й передасте його.", "Попередній паспорт стане недійсним.", "Печатка ставиться сама, якщо вона при вас."), () -> {
             ua.empirecraft.diplomacy.Deeds.passport(player, who);

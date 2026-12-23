@@ -49,7 +49,8 @@ final class Menus {
         HOLDINGS("Володіння"), HOLDING("Володіння: поселення"), LORD("Кому передати"), PERMITS("Дозволи на реєстрацію"),
         RESIDENTS("Жителі"), RESIDENT("Житель"), GRANT("Надати володіння"), TITLES("Титули"),
         PAPERS("Папери"), ARCHIVE("Архів"),
-        DIPLOMACY("Дипломатія"), RAID_COUNTRY("Рейд: чиє село"), RAID_VILLAGE("Рейд: яке село"), RAID_PLAN("Рейд"), LAIRS("Лігва банд");
+        DIPLOMACY("Дипломатія"), RAID_COUNTRY("Рейд: чиє село"), RAID_VILLAGE("Рейд: яке село"), RAID_PLAN("Рейд"), LAIRS("Лігва банд"),
+        BAND("Банда"), LOOT("Награбоване"), CLAN("Клан");
 
         final String title;
 
@@ -173,12 +174,14 @@ final class Menus {
 
     private static void show(ServerPlayer player, Session session, Page page) {
         String missing = StatePages.missing(player);
-        if (missing != null && page != Page.TOWN && !StatePages.isSetup(page)) {
+        boolean band = BandPages.member(player);
+        if (missing != null && page != Page.TOWN && page != Page.BAND && (band || !StatePages.isSetup(page))) {
             // Every menu waits for the player's signature and the head's choices; the country page is where both start.
             player.sendSystemMessage(EmpireRegistry.header(missing));
             page = Page.TOWN;
         }
-        if (!LandPages.open(player, page)) page = Page.TOWN;
+        if (!LandPages.open(player, page) || !band && BandPages.own(page)) page = Page.TOWN;
+        if (band && !BandPages.open(page)) page = Page.BAND;
         if (page != session.page) session.pending = "";
         session.page = page;
         session.expires = System.nanoTime() + TimeUnit.MINUTES.toNanos(10);
@@ -186,7 +189,7 @@ final class Menus {
         player.openMenu(new SimpleMenuProvider((id, inventory, who) -> {
             holder[0] = new RegistryMenu(id, inventory, session.token);
             return holder[0];
-        }, Component.literal("EmpireCraft · " + page.title)));
+        }, Component.literal("EmpireCraft · " + (band ? BandPages.title(page) : page.title))));
         if (holder[0] != null) {
             render(player, session, holder[0]);
             holder[0].broadcastFullState();
@@ -256,7 +259,10 @@ final class Menus {
             case TOWN -> TownPages.town(player, session, menu);
             case STATE -> StatePages.state(player, session, menu);
             case CULTURE, RELIGION, GOVERNMENT -> StatePages.choose(player, session, menu);
-            case RECRUITS -> TownPages.recruits(player, session, menu);
+            case RECRUITS -> {
+                if (BandPages.member(player)) BandPages.cutthroats(player, session, menu);
+                else TownPages.recruits(player, session, menu);
+            }
             case VILLAGE -> TownPages.village(player, session, menu);
             case HOLDINGS -> LandPages.holdings(player, session, menu);
             case HOLDING -> LandPages.holding(player, session, menu);
@@ -273,16 +279,22 @@ final class Menus {
             case RAID_VILLAGE -> RaidPages.pickVillage(player, session, menu);
             case RAID_PLAN -> RaidPages.plan(player, session, menu);
             case LAIRS -> RaidPages.lairs(player, session, menu);
+            case BAND -> BandPages.band(player, session, menu);
+            case LOOT -> BandPages.loot(player, session, menu);
+            case CLAN -> BandPages.clan(player, session, menu);
         }
     }
 
     private static void home(ServerPlayer player, Session session, RegistryMenu menu) {
+        if (BandPages.member(player)) {
+            BandPages.lair(player, session, menu);
+            return;
+        }
         Rules.Who who = EmpireRegistry.who(player);
-        boolean bandit = EmpireRegistry.rules().bandit(who.countryName());
         Ledger ledger = EmpireRegistry.ledger();
-        menu.put(4, countryIcon(who, bandit), null);
+        menu.put(4, countryIcon(who, false), null);
         menu.put(20, icon("castle", Items.STONE_BRICKS, "Анкета 1: реєстрація поселення",
-                bandit ? "Лігво банди." : "Село, місто або фортеця.", "Назва, тип і координати."), () -> show(player, session, Page.SETTLEMENT));
+                "Село, місто або фортеця.", "Назва, тип і координати."), () -> show(player, session, Page.SETTLEMENT));
         menu.put(22, icon("quill", Items.FEATHER, "Анкета 2: реєстрація будівлі",
                 "Будівля у вашому прийнятому поселенні.", "Вимоги показано біля кожного типу."), () -> show(player, session, Page.BUILDING));
         long open = ledger.find(a -> player.getUUID().equals(a.player) && a.status.open()).size();

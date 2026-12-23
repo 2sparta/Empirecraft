@@ -36,13 +36,12 @@ final class TownPages {
         Countries.Country country = found.get();
         Stats.View v = Stats.view(country.id());
         List<String> lines = Stats.lines(country.id());
-        boolean bandit = v.bandit();
         UUID me = player.getUUID();
         boolean rules = Ranks.rules(country.id(), me), lord = !rules && !LandPages.visible(player).isEmpty();
         if (rules) StatePages.button(player, session, menu, country);
         else if (StatePages.missing(player) == null) PaperPages.passportButton(player, menu, 36);
         Application main = ua.empirecraft.registry.core.RecruitPoints.main(RecruitHire.options(country));
-        menu.put(4, Menus.icon(bandit ? "red_flag" : "crown", Items.WHITE_BANNER, country.name() + (bandit ? " (розбійники)" : ""),
+        menu.put(4, Menus.icon("crown", Items.WHITE_BANNER, country.name(),
                 "Ваш титул: " + Ranks.describe(me), "Жителів: " + country.residents().size(),
                 "Альянс: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName()),
                 "Головне поселення: " + (main == null ? "немає" : main.name)), null);
@@ -54,13 +53,13 @@ final class TownPages {
                     () -> Menus.openHome(player));
         if (!rules && !lord) return;
         menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
-                "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша, бібліотека, будівлі лігва.",
+                "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша й бібліотека.",
                 "Витрачається на найм рекрутів."), null);
         menu.put(12, Menus.icon("people", Items.PLAYER_HEAD, lines.get(1),
                 "Поточний запас / приріст за добу.", "Села дають людей щодоби (більше з рівнем),", "хати й казарми - разово.",
                 "Витрачається на найм рекрутів."), null);
         menu.put(14, Menus.icon("garrison", Items.IRON_SWORD, lines.get(2),
-                "Рекрутів у держави / ліміт.", "Старт " + (bandit ? 6 : 15) + ", максимум " + (bandit ? 120 : 240) + ".",
+                "Рекрутів у держави / ліміт.", "Старт 15, максимум 240.",
                 "Фортеця +5, село +3, військові будівлі."), null);
         menu.put(16, Menus.icon("wheat", Items.WOODEN_SWORD, lines.get(3),
                 "Скликане ополчення / скільки можна скликати.", "Лише села 3-го рівня й вище:", "база 2 + корчма, кузня, вежа, майданчик.",
@@ -79,7 +78,7 @@ final class TownPages {
         });
         boolean raided = EmpireRegistry.ledger().raids.stream().anyMatch(r -> r.phase.live() && (country.id().equals(r.defender) || country.id().equals(r.attacker)));
         menu.put(42, Menus.glint(PaperPages.icon("document/treaty", "union", Items.PAPER, "Дипломатія", "Аркуш договору з іншою державою,",
-                bandit ? "набіг на село." : "рейд на село, лігва банд.", raided ? "⚠ Іде рейд!" : "Для глави держави й довіреної особи."), raided),
+                "рейд на село, лігва банд.", raided ? "⚠ Іде рейд!" : "Для глави держави й довіреної особи."), raided),
                 () -> Menus.open(player, session, Page.DIPLOMACY));
         if (net.neoforged.fml.ModList.get().isLoaded("empirecraft_feudal"))
             menu.put(44, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
@@ -115,7 +114,7 @@ final class TownPages {
         List<String> shield = new ArrayList<>(List.of(
                 "Ціна: " + gold("ShieldmanCost") + ", людський ресурс " + num(shieldman.manpower()) + ", розвиток " + num(shieldman.development()),
                 "Більше здоров'я й шкоди, але повільніший."));
-        shield.add(v.bandit() ? "У розбійників щитоносців немає." : v.shieldmen() ? "Відкрито для вашої держави."
+        shield.add(v.shieldmen() ? "Відкрито для вашої держави."
                 : "Закрито: збудуйте «Школу щитоносців» у місті.");
         if (v.shieldmen()) shield.add("Клік - найняти: з'явиться в місці появи");
         menu.put(24, Menus.glint(Menus.icon("recruit/recruit_shieldman", v.shieldmen() ? Items.SHIELD : Items.BARRIER, "Щитоносець", shield.toArray(String[]::new)),
@@ -127,7 +126,7 @@ final class TownPages {
                 "і розвиток - з запасу держави.", "Можна й по-старому: клік по рекруту в місті."), null);
     }
 
-    /** Stage 6: where hired recruits appear. Only cities and fortresses (a band: its lair); none picked → the main one. */
+    /** Stage 6: where hired recruits appear. Only cities and fortresses; none picked → the main one. */
     private static void spawnPoints(ServerPlayer player, Session session, RegistryMenu menu, Countries.Country country) {
         List<Application> options = RecruitHire.options(country);
         Integer chosen = RecruitHire.chosen(player);
@@ -151,14 +150,14 @@ final class TownPages {
                     "і фортецях. Зареєструйте поселення: /emc buildings"), null);
     }
 
-    private static void spawnExec(ServerPlayer player, Session session, String settlement) {
+    static void spawnExec(ServerPlayer player, Session session, String settlement) {
         String error = RecruitHire.choose(player, settlement);
         player.sendSystemMessage(error == null ? EmpireRegistry.header(RecruitHire.where(player, Countries.of(player.getUUID()).orElseThrow()))
                 : net.minecraft.network.chat.Component.literal(error).withStyle(net.minecraft.ChatFormatting.RED));
         Menus.open(player, session, Page.RECRUITS);
     }
 
-    private static void hire(ServerPlayer player, Session session, String unit) {
+    static void hire(ServerPlayer player, Session session, String unit) {
         String error = RecruitHire.hire(player, unit);
         if (error != null) player.sendSystemMessage(net.minecraft.network.chat.Component.literal(error).withStyle(net.minecraft.ChatFormatting.RED));
         Menus.open(player, session, Page.RECRUITS);
@@ -205,17 +204,17 @@ final class TownPages {
         Menus.open(player, session, Page.VILLAGE);
     }
 
-    private static boolean afford(Stats.View v, Stats.Cost cost) {
+    static boolean afford(Stats.View v, Stats.Cost cost) {
         return v.manpower() + 1e-9 >= cost.manpower() && v.development() + 1e-9 >= cost.development();
     }
 
-    private static void run(ServerPlayer player, String command) {
+    static void run(ServerPlayer player, String command) {
         player.closeContainer();
         player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), command);
     }
 
     /** The gold price lives in Villager Recruits' own config; read it so the menu never disagrees with the hire. */
-    private static String gold(String key) {
+    static String gold(String key) {
         try {
             Class<?> config = Class.forName("com.talhanation.recruits.config.RecruitsServerConfig");
             Object amount = ((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField(key).get(null)).get();

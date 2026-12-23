@@ -62,6 +62,7 @@ final class TestDesk {
         var role = Commands.literal("role");
         for (String one : ROLES) role.then(Commands.literal(one).executes(c -> run(c, p -> role(p, one))));
         var treaty = Commands.literal("treaty");
+        treaty.then(Commands.literal("clan").executes(c -> run(c, p -> treaty(p, Kinds.CLAN))));
         for (String kind : Kinds.ALL) treaty.then(Commands.literal(kind.toLowerCase(Locale.ROOT)).executes(c -> run(c, p -> treaty(p, kind))));
         return Commands.literal("test").requires(s -> s.hasPermission(2) && EmpireRegistry.admin(s))
                 .executes(TestDesk::help)
@@ -92,6 +93,8 @@ final class TestDesk {
                         .then(Commands.literal("defend").executes(c -> run(c, TestDesk::raidDefend)))
                         .then(Commands.literal("lair").executes(c -> run(c, TestDesk::raidLair)))
                         .then(Commands.literal("skip").executes(c -> run(c, TestDesk::raidSkip))))
+                .then(Commands.literal("band").executes(c -> run(c, TestDesk::band))
+                        .then(Commands.literal("back").executes(c -> run(c, TestDesk::home))))
                 .then(Commands.literal("list").executes(c -> run(c, p -> list())))
                 .then(Commands.literal("clear").executes(c -> run(c, TestDesk::clear)));
     }
@@ -125,6 +128,9 @@ final class TestDesk {
                 {"/emc test raid defend", "сусід нападає на ваше село просто тут"},
                 {"/emc test raid lair", "лігво банди неподалік: знайти, тоді ще раз цю команду для рейду"},
                 {"/emc test raid skip", "не чекати: бій починається одразу"},
+                {"/emc test band", "стати отаманом тестової банди: її /t menu зовсім інше"},
+                {"/emc test band back", "повернутися у свою державу"},
+                {"/emc test treaty clan", "тестова банда приносить вам союз (коли ви отаман)"},
                 {"/emc test list", "що створено"},
                 {"/emc test clear", "прибрати все тестове"}};
         for (String[] line : lines)
@@ -262,7 +268,7 @@ final class TestDesk {
         Countries.Country country = mine(player);
         if (country == null) return NO_COUNTRY;
         if (EmpireRegistry.rules().bandit(country.name()))
-            return "§cВи отаман банди: у неї немає міст. Лігво й Пузату хату дає /emc test build pot_bellied_hut";
+            return "§cВи отаман банди: у неї немає міст. Лігво з усіма будівлями: /emc test build all";
         place(player, country, "city", "Тестград", player.blockPosition());
         place(player, country, "fortress", "Тестфорт", player.blockPosition().offset(300, 0, 0));
         place(player, country, "village", "Тестове_село", player.blockPosition().offset(600, 0, 0));
@@ -395,11 +401,15 @@ final class TestDesk {
 
     private static String treaty(ServerPlayer player, String kind) {
         Ledger ledger = EmpireRegistry.ledger();
-        UUID mine = Countries.of(player.getUUID()).map(Countries.Country::id).orElse(null);
+        Countries.Country own = Countries.of(player.getUUID()).orElse(null);
+        UUID mine = own == null ? null : own.id();
+        boolean clan = Kinds.CLAN.equals(kind);
+        if (clan != (own != null && Raiding.bandit(own))) return clan ? "§cСоюз банд укладають лише банди: /emc test band" : "§cУ банди один документ: /emc test treaty clan";
+        if (clan) neighbour(player, true);
         String told = "§cНемає сусідньої держави: /emc test neighbor <назва>";
         // some kinds suit only some neighbours (joining an alliance), so each is asked in turn
         for (Countries.Country country : Countries.all()) {
-            if (!ledger.testCountries.contains(country.id()) || country.id().equals(mine) || !test(country.leader())) continue;
+            if (!ledger.testCountries.contains(country.id()) || country.id().equals(mine) || !test(country.leader()) || Raiding.bandit(country) != clan) continue;
             told = Puppets.treaty(player, puppets(player, country.leader()).get(0), kind);
             if (told.startsWith("§a")) return told;
         }
@@ -497,6 +507,65 @@ final class TestDesk {
         return "§cТестового рейду, який ще готується, немає.";
     }
 
+    // ---- the other side of the law ----
+
+    private static final String GANG = "Розбійники_Ватага";
+
+    /** The operator leaves the throne to a test resident and leads a band; {@link #home} takes everything back. */
+    private static String band(ServerPlayer player) throws CommandSyntaxException {
+        Ledger ledger = EmpireRegistry.ledger();
+        UUID me = player.getUUID();
+        Countries.Country before = Countries.of(me).orElse(null);
+        if (before != null && Raiding.bandit(before)) return "§cВи вже в банді «" + before.name() + "»: /t menu";
+        if (before != null) {
+            if (mine(player) == null) return NO_COUNTRY;
+            String told = role(player, "commoner"); // land and the throne wait with test residents
+            if (told.startsWith("§c")) return told;
+            String error = Testing.leave(before.id(), me);
+            if (error != null) return "§c" + error;
+            ledger.testHomes.put(me, before.id());
+            EmpireRegistry.dirty();
+        }
+        Countries.Country gang = Countries.all().stream().filter(c -> ledger.testCountries.contains(c.id()) && c.name().startsWith(GANG) && test(c.leader())).findFirst().orElse(null);
+        String error = gang != null ? Testing.join(gang.id(), me)
+                : Testing.found(free(GANG, n -> Countries.byName(n).isPresent()), me, player.serverLevel().dimension().location().toString(), player.blockPosition(), false);
+        if (error == null && gang != null) error = Testing.crown(gang.id(), me);
+        if (error != null) {
+            home(player);
+            return "§c" + error;
+        }
+        Countries.Country band = Countries.of(me).orElseThrow();
+        ledger.testCountries.add(band.id());
+        EmpireRegistry.dirty();
+        build(player, "all");
+        if (band.residents().stream().noneMatch(TestDesk::test)) bot(player, free("Yurko", n -> find(n) != null));
+        neighbour(player, true); // another band for the clan
+        return "Ви отаман банди «" + band.name() + "»: лігво з усіма будівлями, один розбійник і сусідня банда для клану. Відкрийте /t menu. "
+                + "Назад у свою державу: /emc test band back";
+    }
+
+    private static String home(ServerPlayer player) {
+        Ledger ledger = EmpireRegistry.ledger();
+        UUID me = player.getUUID();
+        Countries.Country band = Countries.of(me).orElse(null);
+        if (band != null) {
+            if (!Raiding.bandit(band) || !ledger.testCountries.contains(band.id())) return "§cВи не в тестовій банді.";
+            if (band.isLeader(me)) {
+                if (band.residents().stream().noneMatch(TestDesk::test)) bot(player, free("Yurko", n -> find(n) != null));
+                Countries.byId(band.id()).orElseThrow().residents().stream().filter(TestDesk::test).findFirst().ifPresent(heir -> Testing.crown(band.id(), heir));
+            }
+            String error = Testing.leave(band.id(), me);
+            if (error != null) return "§c" + error;
+        }
+        UUID id = ledger.testHomes.remove(me);
+        EmpireRegistry.dirty();
+        Countries.Country home = id == null ? null : Countries.byId(id).orElse(null);
+        if (home == null) return band == null ? "§cВи не в тестовій банді." : "Ви вийшли з банди. Своєї держави у вас немає: /emc test start";
+        String error = Testing.join(home.id(), me);
+        if (error == null && test(home.leader())) error = Testing.crown(home.id(), me);
+        return error != null ? "§c" + error : "Ви знову в державі «" + home.name() + "». Ваш титул: " + Ranks.describe(me) + ".";
+    }
+
     private static String list() {
         Ledger ledger = EmpireRegistry.ledger();
         List<String> people = new ArrayList<>();
@@ -512,6 +581,7 @@ final class TestDesk {
 
     private static String clear(ServerPlayer player) {
         Ledger ledger = EmpireRegistry.ledger();
+        if (Countries.of(player.getUUID()).filter(c -> Raiding.bandit(c) && ledger.testCountries.contains(c.id())).isPresent()) home(player);
         // a country left to a test leader goes back to the operator; anybody else's stays with that leader until theirs asks
         List<UUID> kept = new ArrayList<>();
         for (Countries.Country country : Countries.all()) {

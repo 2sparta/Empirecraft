@@ -37,7 +37,10 @@ final class StatePages {
 
     /** What still closes the menu for this player, or null when it is open. Only the head answers for the choices. */
     static String missing(ServerPlayer player) {
-        if (!Papers.hasSignature(player.getUUID())) return "Спершу створіть свій підпис: «Підпис» у меню держави.";
+        boolean band = BandPages.member(player);
+        if (!Papers.hasSignature(player.getUUID()))
+            return band ? "Спершу намалюйте свою мітку: «Мітка» у меню банди." : "Спершу створіть свій підпис: «Підпис» у меню держави.";
+        if (band) return null; // no culture, faith, government or seal
         Optional<Countries.Country> country = Countries.of(player.getUUID());
         if (country.isEmpty() || !country.get().isLeader(player.getUUID())) return null;
         if (!States.of(country.get().id()).complete()) return "Спершу завершіть «Налаштування держави»: культура, віра й тип правління.";

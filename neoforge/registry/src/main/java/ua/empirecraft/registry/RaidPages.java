@@ -33,7 +33,6 @@ final class RaidPages {
     static void diplomacy(ServerPlayer player, Session session, RegistryMenu menu) {
         Countries.Country country = frame(player, session, menu, Page.TOWN, "До меню держави");
         if (country == null) return;
-        boolean band = Raiding.bandit(country);
         Raid mine = EmpireRegistry.ledger().liveRaidBy(country.id());
         List<String> live = new ArrayList<>();
         for (Raid r : EmpireRegistry.ledger().raids)
@@ -46,13 +45,13 @@ final class RaidPages {
             Papers.giveBlank(player);
             player.closeContainer();
         });
-        menu.put(22, Menus.icon("garrison", Items.IRON_SWORD, band ? "Набіг на село" : "Рейд на село", "Оберіть державу й село.",
+        menu.put(22, Menus.icon("garrison", Items.IRON_SWORD, "Рейд на село", "Оберіть державу й село.",
                 "Захисники дізнаються відразу й матимуть", Raiding.config().prepareMinutes + " хв, щоб зібратися.",
-                "Потрібна будівля «" + EmpireRegistry.catalog().buildings.get(band ? Raiding.LOOKOUT : Raiding.TABLE).name() + "»."), () -> {
+                "Потрібна будівля «" + EmpireRegistry.catalog().buildings.get(Raiding.TABLE).name() + "»."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.RAID_COUNTRY);
         });
-        if (!band) menu.put(24, Menus.icon("settlement/lair", Items.CAMPFIRE, "Лігва банд", "Знайдені лігва й чутки від селян.",
+        menu.put(24, Menus.icon("settlement/lair", Items.CAMPFIRE, "Лігва банд", "Знайдені лігва й чутки від селян.",
                 "Лігва немає на мапі: його шукають пішки."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.LAIRS);
@@ -65,7 +64,7 @@ final class RaidPages {
             });
     }
 
-    private static String state(Raid r) {
+    static String state(Raid r) {
         return r.phase == Raids.Phase.WARNING ? "бій через " + Raids.clock(r.leftMs()) : "бій, " + r.attackPoints() + " : " + r.defendPoints() + " з " + r.goal;
     }
 
@@ -75,7 +74,8 @@ final class RaidPages {
     }
 
     static void countries(ServerPlayer player, Session session, RegistryMenu menu) {
-        Countries.Country mine = frame(player, session, menu, Page.DIPLOMACY, "До дипломатії");
+        Countries.Country mine = BandPages.member(player) ? frame(player, session, menu, Page.BAND, "До меню банди")
+                : frame(player, session, menu, Page.DIPLOMACY, "До дипломатії");
         if (mine == null) return;
         List<Countries.Country> options = Countries.all().stream()
                 .filter(c -> !c.id().equals(mine.id()) && !Raiding.bandit(c) && !villages(c.id()).isEmpty()).toList();
@@ -94,7 +94,7 @@ final class RaidPages {
         Menus.list(player, session, menu, session.country == null ? List.<Application>of() : villages(session.country), a -> {
             List<String> why = Raiding.check(player.server, mine, a, false, now), lore = new ArrayList<>();
             for (String w : why) lore.addAll(Menus.wrap("✖ " + w));
-            lore.add(why.isEmpty() ? "Можна оголосити рейд." : "Натисніть, щоб побачити подробиці.");
+            lore.add(why.isEmpty() ? Raiding.bandit(mine) ? "Можна йти в набіг." : "Можна оголосити рейд." : "Натисніть, щоб побачити подробиці.");
             return Menus.settlementIcon("village", "Село «" + a.name + "»", lore.toArray(String[]::new));
         }, a -> plan(player, session, a, Page.RAID_VILLAGE), "У цієї держави більше немає сіл.");
     }
@@ -122,11 +122,12 @@ final class RaidPages {
                 "Після останньої лігво зникне назавжди.") : Menus.settlementIcon("village", "Село «" + place.name + "»", "Держава: " + owner), null);
         List<String> why = Raiding.check(player.server, mine, place, false, System.currentTimeMillis());
         if (why.isEmpty()) {
-            menu.put(lair ? 22 : 20, Menus.glint(Menus.icon("garrison", Items.IRON_SWORD, "Рейд (" + config.prepareMinutes + " хв)", "Бій почнеться через " + config.prepareMinutes + " хв.",
+            String raid = Raiding.bandit(mine) ? "Набіг" : "Рейд";
+            menu.put(lair ? 22 : 20, Menus.glint(Menus.icon("garrison", Items.IRON_SWORD, raid + " (" + config.prepareMinutes + " хв)", "Бій почнеться через " + config.prepareMinutes + " хв.",
                     lair ? "Банда дізнається про напад відразу." : "Село з «Вартовою вежею» виграє ще " + config.watchtowerMinutes + " хв."), true), () -> declare(player, session, mine, place, false));
-            if (!lair) menu.put(24, Menus.icon("map", Items.SPYGLASS, "Розвідка й рейд (" + (config.prepareMinutes + config.scoutMinutes) + " хв)",
+            if (!lair) menu.put(24, Menus.icon("map", Items.SPYGLASS, "Розвідка й " + raid.toLowerCase(java.util.Locale.ROOT) + " (" + (config.prepareMinutes + config.scoutMinutes) + " хв)",
                     "Через " + config.scoutMinutes + " хв розвідка скаже рівень села,", "видобуток і скільки там рекрутів.",
-                    "Захисники матимуть більше часу.", "Скасуєте рейд: спробу буде втрачено."), () -> declare(player, session, mine, place, true));
+                    "Захисники матимуть більше часу.", "Якщо скасуєте, спробу буде втрачено."), () -> declare(player, session, mine, place, true));
         } else {
             List<String> lore = new ArrayList<>();
             for (String w : why) lore.addAll(Menus.wrap("✖ " + w));

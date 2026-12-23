@@ -318,6 +318,28 @@ final class Raiding {
         return until > now ? "мирний договір забороняє рейди ще " + Raids.span(until - now) : null;
     }
 
+    /** What keeps this country from raiding anybody at all right now; empty when it may choose a village. */
+    static List<String> unready(Countries.Country attacker, long now) {
+        Raids.Ask ask = new Raids.Ask();
+        ask.now = now;
+        ask.accepted = true;
+        ask.defendersOnline = 1;
+        attacker(ask, attacker, now);
+        return Raids.refuse(config, ask);
+    }
+
+    private static void attacker(Raids.Ask ask, Countries.Country attacker, long now) {
+        Ledger ledger = EmpireRegistry.ledger();
+        ask.attackerBand = bandit(attacker);
+        ask.season = Raids.afterWipe(config, LocalDate.now());
+        String building = ask.attackerBand ? LOOKOUT : TABLE;
+        if (!has(attacker.id(), building)) ask.missingBuilding = EmpireRegistry.catalog().buildings.get(building).name();
+        ask.attackerBusy = ledger.liveRaidBy(attacker.id()) != null;
+        ask.attackerReadyAt = Raids.attackerReadyAt(config, ledger.raids, attacker.id());
+        Raids.Band band = ledger.bands.get(attacker.id());
+        if (band != null) ask.bandRestUntil = band.restUntil;
+    }
+
     /** Why {@code attacker} cannot raid the place now; empty when it can. */
     static List<String> check(MinecraftServer server, Countries.Country attacker, Application place, boolean admin, long now) {
         Ledger ledger = EmpireRegistry.ledger();
@@ -338,13 +360,9 @@ final class Raiding {
             ask.placeBusy = ledger.liveRaid(place.id) != null;
             ask.attackerBusy = ledger.liveRaidBy(attacker.id()) != null;
             if (!admin) {
-                String building = ask.attackerBand ? LOOKOUT : TABLE;
-                if (!has(attacker.id(), building)) ask.missingBuilding = EmpireRegistry.catalog().buildings.get(building).name();
+                attacker(ask, attacker, now);
                 ask.pact = pact(attacker, defender, now);
                 ask.placeReadyAt = Raids.placeReadyAt(config, ledger.raids, place.id);
-                ask.attackerReadyAt = Raids.attackerReadyAt(config, ledger.raids, attacker.id());
-                Raids.Band band = ledger.bands.get(attacker.id());
-                if (band != null) ask.bandRestUntil = band.restUntil;
             }
         }
         return Raids.refuse(config, ask);

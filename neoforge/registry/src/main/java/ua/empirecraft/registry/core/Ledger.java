@@ -42,6 +42,8 @@ public final class Ledger {
     /** Residents made by /emc test (player id to name) and countries made by it. Optional fields: no schema change. */
     public final Map<UUID, String> testPeople = new LinkedHashMap<>();
     public final java.util.Set<UUID> testCountries = new java.util.LinkedHashSet<>();
+    /** Operators who play a bandit for a while (/emc test band): the country each of them comes back to. */
+    public final Map<UUID, UUID> testHomes = new LinkedHashMap<>();
 
     public Captures.Capture liveCapture(int target) {
         for (Captures.Capture c : captures) if (c.target == target && c.phase.live()) return c;
