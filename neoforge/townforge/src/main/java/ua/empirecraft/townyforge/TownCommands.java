@@ -294,9 +294,14 @@ public final class TownCommands {
             say(context, "Міст ще немає");
             return 1;
         }
+        // Bands are secret: only their own people and the operators see them in the list.
+        ServerPlayer reader = context.getSource().getPlayer();
+        boolean all = reader == null || reader.hasPermissions(2);
         StringBuilder text = new StringBuilder("Міста: ");
-        for (TownStore.Town town : store.towns.values())
+        for (TownStore.Town town : store.towns.values()) {
+            if (!all && !town.residents.contains(reader.getUUID()) && ua.empirecraft.townyforge.api.Stats.view(town.id).bandit()) continue;
             text.append(town.name).append(" (").append(town.claims.size()).append(") ");
+        }
         say(context, text.toString().trim());
         return 1;
     }
