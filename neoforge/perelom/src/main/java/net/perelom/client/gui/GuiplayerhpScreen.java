@@ -56,7 +56,9 @@ public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> 
       var1.blit(texture, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
       var1.blit(ResourceLocation.parse("perelom:textures/screens/player_fuuuuull.png"), this.leftPos + 3, this.topPos + 4, 0.0F, 0.0F, 85, 157, 85, 157);
       ArmorProtection.renderOverlays(var1, this.entity, this.leftPos, this.topPos, this.font);
-      GuiplayerhpOverlayRenderer.drawGroupOverlays(var1, this.entity, this.leftPos, this.topPos);
+      if (!ArmorProtection.enabled) {
+         GuiplayerhpOverlayRenderer.drawGroupOverlays(var1, this.entity, this.leftPos, this.topPos);
+      }
       RenderSystem.disableBlend();
    }
 

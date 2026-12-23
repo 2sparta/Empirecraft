@@ -16,16 +16,16 @@ public enum BodyPart {
    BODY_6(9, BodyPart.BodyGroup.BODY, "BODY_6"),
    LEFT_ARM_1(10, BodyPart.BodyGroup.LEFT_ARM, "LEFT_ARM_1"),
    LEFT_ARM_2(11, BodyPart.BodyGroup.LEFT_ARM, "LEFT_ARM_2"),
-   LEFT_ARM_3(12, BodyPart.BodyGroup.LEFT_ARM, "LEFT_ARM_3"),
+   LEFT_ARM_3(12, BodyPart.BodyGroup.LEFT_HAND, "LEFT_ARM_3"),
    RIGHT_ARM_1(13, BodyPart.BodyGroup.RIGHT_ARM, "RIGHT_ARM_1"),
    RIGHT_ARM_2(14, BodyPart.BodyGroup.RIGHT_ARM, "RIGHT_ARM_2"),
-   RIGHT_ARM_3(15, BodyPart.BodyGroup.RIGHT_ARM, "RIGHT_ARM_3"),
+   RIGHT_ARM_3(15, BodyPart.BodyGroup.RIGHT_HAND, "RIGHT_ARM_3"),
    LEFT_LEG_1(16, BodyPart.BodyGroup.LEFT_LEG, "LEFT_LEG_1"),
    LEFT_LEG_2(17, BodyPart.BodyGroup.LEFT_LEG, "LEFT_LEG_2"),
-   LEFT_LEG_3(18, BodyPart.BodyGroup.LEFT_LEG, "LEFT_LEG_3"),
+   LEFT_LEG_3(18, BodyPart.BodyGroup.LEFT_FOOT, "LEFT_LEG_3"),
    RIGHT_LEG_1(19, BodyPart.BodyGroup.RIGHT_LEG, "RIGHT_LEG_1"),
    RIGHT_LEG_2(20, BodyPart.BodyGroup.RIGHT_LEG, "RIGHT_LEG_2"),
-   RIGHT_LEG_3(21, BodyPart.BodyGroup.RIGHT_LEG, "RIGHT_LEG_3");
+   RIGHT_LEG_3(21, BodyPart.BodyGroup.RIGHT_FOOT, "RIGHT_LEG_3");
 
    private final int slotIndex;
    private final BodyPart.BodyGroup group;
@@ -72,6 +72,10 @@ public enum BodyPart {
       LEFT_ARM,
       RIGHT_ARM,
       LEFT_LEG,
-      RIGHT_LEG;
+      RIGHT_LEG,
+      LEFT_HAND,
+      RIGHT_HAND,
+      LEFT_FOOT,
+      RIGHT_FOOT;
    }
 }

@@ -1156,14 +1156,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.19.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.20.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "9d5cc12a71757ac502baa154f62bb73c7d60f13f41da650fe019cd0335d8c55a",
+    "sha256": "654d49907f12131fe8ecb1c75db9b6e2455777d806820fa5811ce0ab591c526b",
     "resolution": "OWN_PORT",
-    "note": "1.4.18: защита от рекурсии в WaterFluids.sourceState (зависание сервера); 1.4.17: хук рендера воды перенесён с SectionCompiler.compile на BlockRenderDispatcher.renderLiquid; 1.4.19: защита по частям — шкала защиты ×2 ( шлем-комплект = 70%), бонус ботинок, скрыто падение, −30% голове без латного шлема/с поднятым забралом"
+    "note": "1.4.18: защита от рекурсии в WaterFluids.sourceState (зависание сервера); 1.4.17: хук рендера воды перенесён с SectionCompiler.compile на BlockRenderDispatcher.renderLiquid; 1.4.19: защита по частям — шкала защиты ×2 ( шлем-комплект = 70%), бонус ботинок, скрыто падение, −30% голове без латного шлема/с поднятым забралом; 1.4.20: кисті рук і ступні окремі частини тіла (захист від рукавиць/наручів на кистях, від чобіт лише на ступнях), режим показу броні ховає пошкодження"
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",
@@ -1647,14 +1647,17 @@
     "sha256": "b935bf4a3cbb5742fa6652b3caff058468cdd4dd060cdf2ed5bd46d3362a6c4c"
   },
   {
-    "jar": "immersive-jewelry-1.2.1-empirecraft.2.jar",
+    "jar": "immersive-jewelry-neoforge-1.21.1-1.4.0.jar",
     "key": "immersive_jewelry",
-    "kind": "own",
-    "resolution": "OWN_FORK",
+    "kind": "third",
+    "resolution": "UPSTREAM_RELEASE",
     "modrinth": null,
     "curseforge": "immersive-jewelry",
-    "note": "перенос 1.20.1 Forge → 1.21.1 NeoForge: neoforge.mods.toml, pack_format 34, data/<ns>/recipe и advancement, теги c:, neoforge:conditions, компоненты вместо nbt, loot_modifiers в data/neoforge",
-    "sha256": "bac63ece90f1d3a667645d84950c3b194410fca0bfcae9b025e354270ed3c798"
+    "note": "наш порт 1.2.1-empirecraft.3 замінено офіційним 1.4.0 від автора (Otectus): потрібні patchouli, geckolib у паку вже є",
+    "sha256": "e55341b5ce9168ce61a7fd4109e0d21482dcd7e660e2f574e65b4561dabccfcf",
+    "cf_status": "OK",
+    "cf_file": "immersive-jewelry-neoforge-1.21.1-1.4.0.jar",
+    "cf_count": 1
   },
   {
     "jar": "immersive-smithing-neoforge-1.21.1-1.3.4.jar",
@@ -1670,7 +1673,7 @@
     "sha256": "fcaab7e64e460c1e3999ea048f1b514523305d2e5b433431c22d08e1100387df"
   },
   {
-    "jar": "immersive-tanning-1.4.1-empirecraft.3.jar",
+    "jar": "immersive-tanning-neoforge-1.21.1-1.4.1.jar",
     "key": "immersive_tanning",
     "modrinth": null,
     "curseforge": "immersive-tanning",
@@ -1678,16 +1681,16 @@
     "cf_status": "NONE",
     "cf_file": null,
     "cf_count": 0,
-    "cf_latest": "immersive-tanning-1.4.0.jar",
+    "cf_latest": "immersive-tanning-neoforge-1.21.1-1.4.1.jar",
     "cf_latest_versions": [
       "Client",
       "1.20.1",
       "Forge",
       "Server"
     ],
-    "resolution": "OWN_PORT",
-    "note": "1.21.1 port; data pack repacked to the 1.21 layout: recipes->recipe, tags/items->tags/item, advancements->advancement, result.item->result.id, conditions->neoforge:conditions, forge: tags->c:, global loot list moved to data/neoforge",
-    "sha256": "391ff72c8fa3448df84d4329de08b7a98a724953455e2d74ff7e341bd80be2d5"
+    "resolution": "UPSTREAM_RELEASE",
+    "note": "наш порт 1.4.1-empirecraft.3 замінено офіційним 1.4.1 від автора (Otectus)",
+    "sha256": "8f28c7c4976e27511f64131b62e07f39b49685ad25292f7e4109701355ef16dd"
   },
   {
     "jar": "immersive_melodies-0.8.0+1.20.1-forge.jar",

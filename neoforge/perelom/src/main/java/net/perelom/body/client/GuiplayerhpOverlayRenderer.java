@@ -134,15 +134,17 @@ public class GuiplayerhpOverlayRenderer {
             BodyPart var7 = null;
             BodyPartData var8 = null;
 
-            for (int var9 = 0; var9 < 22 && var9 < ((GuiplayerhpMenu)var1.getMenu()).slots.size(); var9++) {
-               BodyPart var10 = BodyPart.fromSlotIndex(var9);
-               if (var10 != null) {
-                  BodyPartData var11 = BodyDamageAPI.getPartData(var2, var10);
-                  if (var11 != null && var11.hasInjury() && var11.getInjuryType().getTextureLocation() != null) {
-                     Slot var12 = (Slot)((GuiplayerhpMenu)var1.getMenu()).slots.get(var9);
-                     if (var5 >= var12.x && var5 < var12.x + 16 && var6 >= var12.y && var6 < var12.y + 16) {
-                        var7 = var10;
-                        var8 = var11;
+            if (!ArmorProtection.enabled) {
+               for (int var9 = 0; var9 < 22 && var9 < ((GuiplayerhpMenu)var1.getMenu()).slots.size(); var9++) {
+                  BodyPart var10 = BodyPart.fromSlotIndex(var9);
+                  if (var10 != null) {
+                     BodyPartData var11 = BodyDamageAPI.getPartData(var2, var10);
+                     if (var11 != null && var11.hasInjury() && var11.getInjuryType().getTextureLocation() != null) {
+                        Slot var12 = (Slot)((GuiplayerhpMenu)var1.getMenu()).slots.get(var9);
+                        if (var5 >= var12.x && var5 < var12.x + 16 && var6 >= var12.y && var6 < var12.y + 16) {
+                           var7 = var10;
+                           var8 = var11;
+                        }
                      }
                   }
                }
@@ -224,6 +226,12 @@ public class GuiplayerhpOverlayRenderer {
    }
 
    private static BodyPart.BodyGroup hoveredGroup(int var0, int var1, int var2, int var3) {
+      for (BodyPart.BodyGroup sub : new BodyPart.BodyGroup[]{BodyPart.BodyGroup.LEFT_HAND, BodyPart.BodyGroup.RIGHT_HAND, BodyPart.BodyGroup.LEFT_FOOT, BodyPart.BodyGroup.RIGHT_FOOT}) {
+         int[] sr = ArmorProtection.RECTS.get(sub);
+         if (sr != null && inside(var0, var1, var2, var3, sr[0], sr[1], sr[2], sr[3])) {
+            return sub;
+         }
+      }
       if (inside(var0, var1, var2, var3, 25, 4, 39, 39)) {
          return BodyPart.BodyGroup.HEAD;
       } else if (inside(var0, var1, var2, var3, 24, 44, 41, 58)) {

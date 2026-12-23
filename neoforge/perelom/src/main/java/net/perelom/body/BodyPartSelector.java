@@ -107,6 +107,67 @@ public class BodyPartSelector {
       return ARM_PARTS[var0.nextInt(6)];
    }
 
+   /** Defence of gloves, gauntlets and mittens worn in the Curios "hands"/"gloves" slots. */
+   public static float curioHandArmor(Player player) {
+      float def = 0.0F;
+      for (ItemStack stack : curioHands(player)) {
+         for (ItemStack piece : pieces(stack)) {
+            if (piece.getItem() instanceof ArmorItem armor) {
+               def += armor.getDefense();
+            }
+         }
+      }
+      return def;
+   }
+
+   private static java.lang.reflect.Method curiosInventoryMethod, curiosGetMethod, curioStacksMethod, curioSlotsMethod, curioStackMethod;
+   private static boolean curiosLookedUp;
+
+   public static java.util.List<ItemStack> curioHands(Player player) {
+      java.util.List<ItemStack> out = new java.util.ArrayList<>();
+      if (player == null) {
+         return out;
+      }
+      try {
+         if (!curiosLookedUp) {
+            curiosLookedUp = true;
+            Class<?> api = Class.forName("top.theillusivec4.curios.api.CuriosApi");
+            curiosInventoryMethod = api.getMethod("getCuriosInventory", net.minecraft.world.entity.LivingEntity.class);
+            Class<?> inv = Class.forName("top.theillusivec4.curios.api.type.capability.ICuriosItemHandler");
+            curiosGetMethod = inv.getMethod("getCurios");
+            Class<?> handler = Class.forName("top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler");
+            curioStacksMethod = handler.getMethod("getStacks");
+            Class<?> stacks = Class.forName("top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler");
+            curioSlotsMethod = stacks.getMethod("getSlots");
+            curioStackMethod = stacks.getMethod("getStackInSlot", int.class);
+         }
+         if (curiosInventoryMethod == null) {
+            return out;
+         }
+         Object optional = curiosInventoryMethod.invoke(null, player);
+         if (!(optional instanceof java.util.Optional<?> opt) || opt.isEmpty()) {
+            return out;
+         }
+         java.util.Map<?, ?> map = (java.util.Map<?, ?>) curiosGetMethod.invoke(opt.get());
+         for (var entry : map.entrySet()) {
+            String id = String.valueOf(entry.getKey());
+            if (!id.equals("hands") && !id.equals("gloves")) {
+               continue;
+            }
+            Object dynamic = curioStacksMethod.invoke(entry.getValue());
+            int slots = (Integer) curioSlotsMethod.invoke(dynamic);
+            for (int i = 0; i < slots; i++) {
+               ItemStack stack = (ItemStack) curioStackMethod.invoke(dynamic, i);
+               if (!stack.isEmpty()) {
+                  out.add(stack);
+               }
+            }
+         }
+      } catch (Throwable ignored) {
+      }
+      return out;
+   }
+
    public static float getArmorValue(Player var0, BodyPart.BodyGroup var1) {
       if (var0 != null && var1 != null) {
          switch (var1) {
@@ -117,9 +178,15 @@ public class BodyPartSelector {
             case LEFT_ARM:
             case RIGHT_ARM:
                return armorValue(var0, EquipmentSlot.CHEST) * 0.5F;
+            case LEFT_HAND:
+            case RIGHT_HAND:
+               return armorValue(var0, EquipmentSlot.CHEST) * 0.15F + curioHandArmor(var0);
             case LEFT_LEG:
             case RIGHT_LEG:
-               return armorValue(var0, EquipmentSlot.LEGS) * 0.7F + armorValue(var0, EquipmentSlot.FEET) * 0.3F;
+               return armorValue(var0, EquipmentSlot.LEGS) * 0.8F;
+            case LEFT_FOOT:
+            case RIGHT_FOOT:
+               return armorValue(var0, EquipmentSlot.FEET);
             default:
                return 0.0F;
          }
@@ -250,10 +317,14 @@ public class BodyPartSelector {
          + (
             var4 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_ARM, BodyDamageConfig.WEIGHT_LEFT_ARM)
                + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_ARM, BodyDamageConfig.WEIGHT_RIGHT_ARM)
+               + applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_HAND, BodyDamageConfig.WEIGHT_LEFT_HAND)
+               + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_HAND, BodyDamageConfig.WEIGHT_RIGHT_HAND)
          )
          + (
             var3 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_LEG, BodyDamageConfig.WEIGHT_LEFT_LEG)
                + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_LEG, BodyDamageConfig.WEIGHT_RIGHT_LEG)
+               + applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_FOOT, BodyDamageConfig.WEIGHT_LEFT_FOOT)
+               + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_FOOT, BodyDamageConfig.WEIGHT_RIGHT_FOOT)
          )
          + applyArmorWeight(var0, BodyPart.BodyGroup.HEAD, BodyDamageConfig.WEIGHT_HEAD);
       int var7 = var1.nextInt(var6 > 0 ? var6 : 100);
@@ -277,10 +348,14 @@ public class BodyPartSelector {
       int var6;
       int var8 = var7
          + (var6 = applyArmorWeight(var0, BodyPart.BodyGroup.HEAD, BodyDamageConfig.CRAWL_WEIGHT_HEAD))
-         + (var5 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_ARM, BodyDamageConfig.CRAWL_WEIGHT_LEFT_ARM))
-         + (var4 = applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_ARM, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_ARM))
-         + (var3 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_LEG, BodyDamageConfig.CRAWL_WEIGHT_LEFT_LEG))
-         + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_LEG, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_LEG);
+         + (var5 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_ARM, BodyDamageConfig.CRAWL_WEIGHT_LEFT_ARM)
+            + applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_HAND, BodyDamageConfig.CRAWL_WEIGHT_LEFT_HAND))
+         + (var4 = applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_ARM, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_ARM)
+            + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_HAND, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_HAND))
+         + (var3 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_LEG, BodyDamageConfig.CRAWL_WEIGHT_LEFT_LEG)
+            + applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_FOOT, BodyDamageConfig.CRAWL_WEIGHT_LEFT_FOOT))
+         + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_LEG, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_LEG)
+         + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_FOOT, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_FOOT);
       int var9 = var1.nextInt(var8 > 0 ? var8 : 100);
       if (var9 < var7) {
          return randomBody(var1);

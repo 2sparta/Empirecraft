@@ -10,6 +10,10 @@ public class BodyDamageConfig {
    public static int WEIGHT_RIGHT_ARM = 13;
    public static int WEIGHT_LEFT_LEG = 10;
    public static int WEIGHT_RIGHT_LEG = 10;
+   public static int WEIGHT_LEFT_HAND = 3;
+   public static int WEIGHT_RIGHT_HAND = 3;
+   public static int WEIGHT_LEFT_FOOT = 4;
+   public static int WEIGHT_RIGHT_FOOT = 4;
    public static int WEIGHT_HEAD = 10;
    public static int CRAWL_WEIGHT_BODY = 40;
    public static int CRAWL_WEIGHT_HEAD = 25;
@@ -17,6 +21,10 @@ public class BodyDamageConfig {
    public static int CRAWL_WEIGHT_RIGHT_ARM = 15;
    public static int CRAWL_WEIGHT_LEFT_LEG = 2;
    public static int CRAWL_WEIGHT_RIGHT_LEG = 3;
+   public static int CRAWL_WEIGHT_LEFT_HAND = 5;
+   public static int CRAWL_WEIGHT_RIGHT_HAND = 5;
+   public static int CRAWL_WEIGHT_LEFT_FOOT = 1;
+   public static int CRAWL_WEIGHT_RIGHT_FOOT = 1;
    public static float CHANCE_SCRATCH_LIGHT = 0.65F;
    public static float CHANCE_BITE_BEAST = 0.55F;
    public static float CHANCE_FRACTURE_HEAVY = 0.5F;
@@ -112,6 +120,8 @@ public class BodyDamageConfig {
    public static float LIMB_HEALTH_BODY = 50.0F;
    public static float LIMB_HEALTH_ARM = 15.0F;
    public static float LIMB_HEALTH_LEG = 20.0F;
+   public static float LIMB_HEALTH_HAND = 10.0F;
+   public static float LIMB_HEALTH_FOOT = 12.0F;
    public static float LIMB_DAMAGE_FACTOR = 1.0F;
    public static float LIMB_REGEN_PER_SECOND = 0.05F;
    public static float LIMB_REGEN_DELAY_SECONDS = 20.0F;

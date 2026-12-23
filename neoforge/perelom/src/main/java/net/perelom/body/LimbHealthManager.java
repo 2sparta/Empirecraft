@@ -140,9 +140,11 @@ public class LimbHealthManager {
    private static void applyCrippledEffects(ServerPlayer var0, BodyDamageCapability var1) {
       int var2 = var1.isLimbCrippled(BodyPart.BodyGroup.LEFT_LEG) ? 1 : 0;
       var2 += var1.isLimbCrippled(BodyPart.BodyGroup.RIGHT_LEG) ? 1 : 0;
+      var2 += var1.isLimbCrippled(BodyPart.BodyGroup.LEFT_FOOT) ? 1 : 0;
+      var2 += var1.isLimbCrippled(BodyPart.BodyGroup.RIGHT_FOOT) ? 1 : 0;
       updateSpeedModifier(var0, var2);
       updateStrengthModifier(var0, var1);
-      boolean var3 = var1.isLimbCrippled(BodyPart.BodyGroup.LEFT_ARM) || var1.isLimbCrippled(BodyPart.BodyGroup.RIGHT_ARM);
+      boolean var3 = var1.isLimbCrippled(BodyPart.BodyGroup.LEFT_ARM) || var1.isLimbCrippled(BodyPart.BodyGroup.RIGHT_ARM) || var1.isLimbCrippled(BodyPart.BodyGroup.LEFT_HAND) || var1.isLimbCrippled(BodyPart.BodyGroup.RIGHT_HAND);
       if (var3) {
          MobEffectInstance var4 = var0.getEffect(MobEffects.DIG_SLOWDOWN);
          if (var4 == null || var4.getDuration() < 40) {
@@ -162,7 +164,7 @@ public class LimbHealthManager {
          return;
       }
 
-      float var3 = Math.min(var1.getLimbMuscle(BodyPart.BodyGroup.LEFT_ARM), var1.getLimbMuscle(BodyPart.BodyGroup.RIGHT_ARM));
+      float var3 = Math.min(Math.min(var1.getLimbMuscle(BodyPart.BodyGroup.LEFT_ARM), var1.getLimbMuscle(BodyPart.BodyGroup.RIGHT_ARM)), Math.min(var1.getLimbMuscle(BodyPart.BodyGroup.LEFT_HAND), var1.getLimbMuscle(BodyPart.BodyGroup.RIGHT_HAND)));
       var2.removeModifier(STRENGTH_MODIFIER_ID);
       if (var3 < BodyDamageConfig.LIMB_MUSCLE_STRENGTH_THRESHOLD) {
          double var4 = -0.5 * (1.0 - var3 / BodyDamageConfig.LIMB_MUSCLE_STRENGTH_THRESHOLD);

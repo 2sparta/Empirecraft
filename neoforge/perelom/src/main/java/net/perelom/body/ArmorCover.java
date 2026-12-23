@@ -40,6 +40,9 @@ public final class ArmorCover {
          case LEFT_LEG:
          case RIGHT_LEG:
             return EquipmentSlot.LEGS;
+         case LEFT_FOOT:
+         case RIGHT_FOOT:
+            return EquipmentSlot.FEET;
          default:
             return null;
       }

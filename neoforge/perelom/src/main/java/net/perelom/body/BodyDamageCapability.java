@@ -200,6 +200,8 @@ public class BodyDamageCapability implements INBTSerializable<CompoundTag> {
          case BODY -> BodyDamageConfig.LIMB_HEALTH_BODY;
          case LEFT_ARM, RIGHT_ARM -> BodyDamageConfig.LIMB_HEALTH_ARM;
          case LEFT_LEG, RIGHT_LEG -> BodyDamageConfig.LIMB_HEALTH_LEG;
+         case LEFT_HAND, RIGHT_HAND -> BodyDamageConfig.LIMB_HEALTH_HAND;
+         case LEFT_FOOT, RIGHT_FOOT -> BodyDamageConfig.LIMB_HEALTH_FOOT;
       };
    }
 
