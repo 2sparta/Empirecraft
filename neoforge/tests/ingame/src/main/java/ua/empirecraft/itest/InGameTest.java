@@ -307,6 +307,7 @@ public final class InGameTest {
         knockout(mayor, chief);
         orders(mayor);
         shooters(mayor, chief, console);
+        siege(mayor, chief, tramp, console);
         papers(mayor, chief, tramp, console);
         mirror(console);
         lands(mayor, chief, console, ids);
@@ -1146,6 +1147,101 @@ public final class InGameTest {
                 mayor.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX() + dx, ground - 1, mayor.getBlockZ() + dz),
                         net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         });
+    }
+
+    /** Engines against a wall on the mayor's claimed land: only a side at war with him may break it. */
+    private static void siege(Probe mayor, Probe chief, Probe tramp, Console console) {
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            var foot = new net.minecraft.core.BlockPos(mayor.getBlockX(), 230, mayor.getBlockZ() + 4);
+            var claims = ua.empirecraft.townyforge.TownyForge.store().townOf(mayor.getUUID()).claims;
+            List<String> lent = new ArrayList<>(); // the wall's own chunks, given back at the end
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+                String key = ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", (foot.getX() >> 4) + dx, (foot.getZ() >> 4) + dz);
+                if (claims.add(key)) lent.add(key);
+            }
+            check(ua.empirecraft.townyforge.TownyForge.isClaimed(level, foot), "the wall stands on claimed land");
+            check(ua.empirecraft.townyforge.TownyForge.atWarWith(chief, level, foot), "the shooters' war is still on");
+            check(cannonade(level, foot, null, null) == 0, "nobody's gun leaves the wall whole");
+            check(cannonade(level, foot, tramp.getUUID(), null) == 0, "a stateless gunner leaves it whole");
+            check(cannonade(level, foot, mayor.getUUID(), null) == 0, "the town's own gun leaves it whole");
+            check(server.getPlayerList().getPlayer(chief.getUUID()) == null, "the enemy is offline");
+            int holes = cannonade(level, foot, chief.getUUID(), null);
+            check(holes > 0, "the enemy's gun breaks the wall, his owner offline: " + holes);
+            online(chief, true);
+            holes = cannonade(level, foot, chief.getUUID(), null);
+            check(holes > 0, "and online: " + holes);
+            online(chief, false);
+            var engineer = (net.minecraft.world.entity.Mob) spawn("recruits:siege_engineer", chief);
+            check(hire(engineer, chief), "an engineer is hired: " + chief.last());
+            holes = cannonade(level, foot, null, engineer);
+            check(holes > 0, "the enemy's engineer at a gun of nobody breaks it too: " + holes);
+            holes = ramming(level, foot, chief.getUUID());
+            check(holes > 0, "the enemy's ram breaks it: " + holes);
+            check(ramming(level, foot, tramp.getUUID()) == 0, "a stranger's ram does not");
+            runConsole(console, "emc diplo peace Русь_Тестова Вовча_Зграя");
+            check(cannonade(level, foot, chief.getUUID(), null) == 0 && ramming(level, foot, chief.getUUID()) == 0, "after the peace the wall holds");
+            check(cannonade(level, foot, null, engineer) == 0, "against the engineer as well");
+            engineer.discard();
+            lent.forEach(claims::remove);
+            check(cannonade(level, foot, tramp.getUUID(), null) > 0, "in the wilderness anybody breaks it");
+            wall(level, foot, net.minecraft.world.level.block.Blocks.AIR);
+        });
+    }
+
+    private static final int WALL = 5;
+
+    private static int wall(ServerLevel level, net.minecraft.core.BlockPos foot, net.minecraft.world.level.block.Block block) {
+        int left = 0;
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(foot.offset(-WALL, -1, 0), foot.offset(WALL, WALL, 3))) {
+            if (block == null) left += level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.OAK_PLANKS) ? 1 : 0;
+            else level.setBlock(pos, block.defaultBlockState(), 2);
+        }
+        return left;
+    }
+
+    /** Fires a real ball from a real culverin; returns how many blocks of a fresh wall are gone. */
+    private static int cannonade(ServerLevel level, net.minecraft.core.BlockPos foot, UUID owner, net.minecraft.world.entity.Entity operator) {
+        return assault(level, foot, engine(level, "siegeworks:culverin", foot, owner, operator), gun -> {
+            var ball = (net.minecraft.world.entity.projectile.Projectile) net.minecraft.world.entity.EntityType.byString("siegeworks:cannon_ball").orElseThrow().create(level);
+            ball.setPos(foot.getX() + 0.5, foot.getY() + 2.5, foot.getZ() - 4);
+            ball.setOwner(gun);
+            ball.setDeltaMovement(0, 0, 8);
+            for (int i = 0; i < 40 && !ball.isRemoved(); i++) ball.tick();
+            ball.discard();
+        });
+    }
+
+    private static int ramming(ServerLevel level, net.minecraft.core.BlockPos foot, UUID owner) {
+        return assault(level, foot, engine(level, "siegeworks:battering_ram", foot, owner, null), ram -> {
+            try {
+                Method blow = ram.getClass().getDeclaredMethod("performAttack", ServerLevel.class);
+                blow.setAccessible(true);
+                for (int i = 0; i < 20; i++) blow.invoke(ram, level);
+            } catch (ReflectiveOperationException ex) {
+                throw new IllegalStateException(ex);
+            }
+        });
+    }
+
+    private static net.minecraft.world.entity.Entity engine(ServerLevel level, String id, net.minecraft.core.BlockPos foot, UUID owner, net.minecraft.world.entity.Entity operator) {
+        var engine = net.minecraft.world.entity.EntityType.byString(id).orElseThrow().create(level);
+        engine.moveTo(foot.getX() + 0.5, foot.getY(), foot.getZ() - 5, 0, 0); // the ram's head strikes 5.25 blocks ahead
+        invoke(engine, "setOwnerUuid", owner);
+        invoke(engine, "setOperator", operator);
+        return engine;
+    }
+
+    private static int assault(ServerLevel level, net.minecraft.core.BlockPos foot, net.minecraft.world.entity.Entity engine, Consumer<net.minecraft.world.entity.Entity> attack) {
+        wall(level, foot, net.minecraft.world.level.block.Blocks.OAK_PLANKS);
+        int before = wall(level, foot, null);
+        attack.accept(engine);
+        int gone = before - wall(level, foot, null);
+        var debris = level.getEntitiesOfClass(net.minecraft.world.entity.item.FallingBlockEntity.class, new net.minecraft.world.phys.AABB(foot).inflate(24));
+        LOG.info("siege {}: {} blocks gone, {} fly", engine.getType(), gone, debris.size());
+        debris.forEach(net.minecraft.world.entity.Entity::discard);
+        engine.discard();
+        return gone;
     }
 
     /** Many recruits at once: nine in ten as tall as a player, empty hands, human voices; bowmen keep their bows. */
