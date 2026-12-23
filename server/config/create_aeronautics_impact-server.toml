@@ -22,7 +22,7 @@ performancePreset = "BALANCED"
 #It stacks with performancePreset: the performance preset picks the budgets, this one
 #scales them. Like it, it only touches settings still at their default.
 #Allowed Values: GENTLE, LIGHT, NORMAL, HEAVY, DEVASTATING
-destructionPreset = "NORMAL"
+destructionPreset = "LIGHT"
 #Master dial on how hard everything in this mod hits. 1.0 is the tuning every other value
 #here was chosen against; 2 makes the whole system twice as destructive, 0.5 half.
 #It divides the thresholds rather than multiplying the forces - hardnessScale, crushSpeed,
@@ -46,7 +46,7 @@ impactStrength = 1.0
 #digs its own grave the moment it is assembled, one block of settling at a time.
 # Default: 6.0
 # Range: 0.0 ~ 100.0
-minImpactSpeed = 6.0
+minImpactSpeed = 10.0
 #Speed (m/s) above which a fragile block - leaves, ice, glass, anything Sable tags as
 #fragile, and anything given fragile=true in materialOverrides - is handed back to Sable to
 #be shattered on its own terms rather than weighed against the hull.
@@ -116,7 +116,7 @@ massFactorMin = 0.5
 #contact area - the crater it makes is what it takes to hold it up. Lower means deeper.
 # Default: 3.8
 # Range: 0.0 ~ 100.0
-crushSpeed = 3.8
+crushSpeed = 10.0
 #Upper clamp on the mass factor. Above 1 a heavy, compact contraption punches through denser terrain.
 # Default: 6.0
 # Range: 1.0 ~ 100.0
@@ -126,7 +126,7 @@ massFactorMax = 6.0
 #stationary build weightless: a solid obsidian sphere thirty blocks across can sit on a forest
 #or roll over it without marking it, because a resting contact carries no speed. This is the
 #other half - load per block of contact, against how much load the block can take.
-crushBlocks = true
+crushBlocks = false
 #How much load a block bears per point of its resistance before it is crushed. Higher means
 #sturdier ground. Sable weighs a plain block at 1 and stone or obsidian at 2, so the load is
 #roughly the block count of the contraption divided by how many blocks it is resting on.
@@ -529,7 +529,7 @@ contactDetail = "FULL"
 #contact for every block on the way through, so a fast hull passes into terrain that was never
 #reported and therefore never broken - and ends up buried in solid ground it cannot push out of.
 #Carving applies the same break rules and the same drag the contact path would have.
-carveThroughTerrain = true
+carveThroughTerrain = false
 #Speed (m/s) above which a contraption carves its own path. Above it the solver stops
 #reporting every block on the way, so without carving a hull comes to rest inside the ground.
 #It matters well below that too, though, and for a different reason: a contact is reported at
@@ -562,7 +562,7 @@ softSweepInterval = 2
 #Contraptions slower than this (m/s) are not swept, so parked builds cost nothing.
 # Default: 0.5
 # Range: 0.0 ~ 100.0
-softSweepMinSpeed = 0.5
+softSweepMinSpeed = 4.0
 #Cap on soft blocks cleared per contraption per sweep.
 # Default: 256
 # Range: 1 ~ 8192
@@ -571,7 +571,7 @@ softSweepMaxBlocks = 256
 #something the solver can push apart, so a hull thrown or dragged into a wall hard enough
 #wedges itself there, raising no contacts at all and therefore breaking nothing. This clears
 #the terrain a hull block is genuinely overlapping, which is the only way back out.
-clearOverlaps = true
+clearOverlaps = false
 #Ticks between overlap sweeps. Only contraptions that were moving in the last two seconds
 #and have since stopped dead are checked, which is what being wedged looks like.
 # Default: 10
@@ -581,7 +581,7 @@ overlapSweepInterval = 10
 #wedged in a hillside pushes the dirt out of its way and piles it up around itself, which is
 #both what a solid object does and cheaper than breaking - nothing shatters, nothing drops
 #and no debris is spawned. Blocks with nowhere to go are broken as before.
-displaceOverlaps = true
+displaceOverlaps = false
 #Cap on overlapping blocks cleared per contraption per sweep.
 # Default: 512
 # Range: 1 ~ 8192
@@ -604,7 +604,7 @@ stuckGraceTicks = 60
 #against a wall. Set it very high to turn grinding off and let buried hulls stay buried.
 # Default: 400
 # Range: 1 ~ 1728000
-grindStuckTicks = 400
+grindStuckTicks = 1728000
 #Ceiling on the work all sweeps together may do in one tick, counted in block reads
 #rather than in blocks: walking a block of the swept region costs one, and each step of the
 #rewind that decides whether the hull passes through it costs one more. Counting blocks
@@ -884,7 +884,7 @@ logPerformance = false
 	#Whether an impact is felt past the block it broke at all. Off, only blocks actually in
 	#contact ever break, which is cheap, entirely predictable, and leaves a hull that hits the
 	#ground at terminal velocity looking like it was set down on it.
-	shockBlocks = true
+	shockBlocks = false
 	#How far past a block's break speed an impact has to be before it sends a shock at all,
 	#as a ratio. Below this a break stays where it happened. This is the setting that keeps
 	#ordinary scraping, ploughing and landing from shaking builds apart: raise it and only
@@ -965,7 +965,7 @@ logPerformance = false
 	#Whether a crash also splits a build along cracks, rather than only eating it outwards from
 	#the impact. Off is the pre-1.4 behaviour, waves only, and the energy cracking would have
 	#taken goes back to them.
-	fracture = true
+	fracture = false
 	#The share of a crash's energy that goes into splitting a build rather than pulverising it.
 	#A shock spent on its own spreads out of the impact in every direction, so what it leaves
 	#is a build with a bite taken out of it - which is what a crash does to the part that hit
@@ -1201,7 +1201,7 @@ logPerformance = false
 	#Whether a landed build folds under its own weight at all. Off is the pre-1.5 behaviour,
 	#where the only thing that ever destroys a build is the energy of the crash and a wreck
 	#comes apart in rings from the point of impact.
-	collapse = true
+	collapse = false
 	#How far the failure front travels through the build per tick, in blocks.
 	#This is the pace of the whole thing and it is a speed rather than a budget on purpose:
 	#what a collapse costs has nothing to do with how fast the front is moving, so this can be
@@ -1424,7 +1424,7 @@ logPerformance = false
 [bearing]
 	#Whether the world carries weight at all. Off is the pre-1.9 behaviour: terrain breaks
 	#only where something touched it, and whatever is left over hangs where it was.
-	bearing = true
+	bearing = false
 	#What one block weighs, in the same units as the load a build presses with.
 	#Sable weighs a plain block at 1 kg, so 1.0 is the honest reading and a structure's own
 	#mass is comparable with the mass of whatever lands on it. Lower it to have the world
@@ -1576,7 +1576,7 @@ logPerformance = false
 	#Whether shocks are resolved by strength rather than by budget. Off is the pre-1.7
 	#behaviour exactly: waves priced per block out of an energy purse, no failure modes, and
 	#no fragile pass. Everything else in this section does nothing while it is off.
-	stress = true
+	stress = false
 	#Intensity per kilojoule the crash is carrying, which is the one number that decides how
 	#hard a given crash is under stress. Everything else here is a ratio against it.
 	#It is worth knowing the sizes involved. A four-thousand-block stone ship is about eight
