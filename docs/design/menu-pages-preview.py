@@ -82,3 +82,30 @@ head('Володіння', '', None)
 for i in range(12):
     x, y = 10 + i % 2 * 76, BODY + i // 2 * PITCH; box(x, y, 74, 20, False); icon(['castle', 'town', 'wheat'][i % 3], x + 3, y + 2); fitted(['Київ', 'Вишгород', 'Село Липове'][i % 3], x + 21, y + 6, 51, 1, INK)
 bar(30, 2); nav([('back', 'Назад'), ('next', 'Наступна')]); hint('Крутіть коліщатко: записів 30.'); img.save(out + '/list.png')
+
+# ---- the bandits' pages: Ledger.bandLayout, the charred sheet and its palette ----
+INK, FADED, GREEN, RED = (232, 213, 176), (164, 141, 108), (169, 191, 116), (240, 112, 60)
+FILL = (255, 217, 160, 0x24)
+base = Image.new('RGBA', img.size, (36, 40, 44, 255))
+base.alpha_composite(Image.open(R + 'gui/ledger_dark.png').crop((0, 0, W + 2 * M, H + 2 * M)).resize(((W + 2 * M) * S, (H + 2 * M) * S), Image.NEAREST), (15 * S, 15 * S))
+def box(x, y, w, h, urgent):
+    col = RED if urgent else INK
+    fill(x + 1, y + 1, x + w - 1, y + h - 1, FILL); frame(x, y, w, h, col); return col
+
+head('Розбійники_Ватага', '', 'red_flag')
+fitted('Отаман: Modzhakhed  ·  Осавул: Bot_Yurko', 10, 26, 156, 1, FADED)
+for i, (ic, t, v) in enumerate([('people', 'Ватага', '5 / 8'), ('garrison', 'Головорізи', '7 / 42'), ('wheat', 'Люди', '19 / +2,7'), ('settlement/lair', 'Поразки', '0 / 2')]):
+    x, y = 10 + i % 2 * 82, 44 + i // 2 * 28
+    fill(x + 1, y + 1, x + 73, y + 23, FILL); frame(x, y, 74, 24, FADED); icon(ic, x + 3, y + 4); fitted(t, x + 21, y + 3, 51, 1, INK); text(v, x + 21, y + 14, GREEN, .75)
+rule(103)
+fill(11, 109, 165, 131, (128, 28, 8, 0x68)); frame(10, 108, 156, 24, RED); icon('garrison', 15, 112); text('Набіг', 37, 111, INK, 1.25)
+fitted('Банда готова: оберіть державу й село.', 37, 123, 125, .7, FADED, .55)
+for i, (ic, t) in enumerate([('building/loot_cache', 'Награбоване'), ('recruit/recruit', 'Головорізи'), ('title/ataman', 'Ватага'), ('settlement/lair', 'Лігво'), ('union', 'Клан'), ('provisions', 'Припаси'), ('quill', 'Мітка')]):
+    x, y, w = 10 + i % 2 * 82, 135 + i // 2 * 18, 156 if i == 6 else 74
+    col = box(x, y, w, 16, False); icon(ic, x + 3, y); fitted(t, x + 21, y + 4, w - 23, 1, col)
+hint('Підказка: наведіть на кнопку.'); img.save(out + '/band.png')
+
+head('Награбоване', 'Набігів: 4, вдалих: 3', 'building/loot_cache')
+for i, r in enumerate([('settlement/village', 'Село «Вишгород»', 'Колода дуба ×36, Ячмінний хліб ×4, Бронзова монета ×12'), ('settlement/village', 'Село «Липове»', 'Шкіра ×5, Мотузка ×6, Срібна монета ×2'),
+        ('reject', 'Село «Острів»: відбито', 'Захисники набрали 300 очок. · Держава: Київська Русь'), ('settlement/village', 'Село «Калинове»', 'Ячмінний хліб ×3, Смарагд ×1')]): row(i, *r)
+nav([('back', 'Назад')]); hint('Підказка: наведіть на кнопку.'); img.save(out + '/band-loot.png')

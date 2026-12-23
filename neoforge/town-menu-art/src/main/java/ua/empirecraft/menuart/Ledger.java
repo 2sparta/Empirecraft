@@ -25,6 +25,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * name as a heading, then its buttons as wide rows with their explanation (two columns for long lists), six at a time,
  * turned with the mouse wheel; the navigation (back, pages: slots 45–53) as a row at the bottom, and a cross in the corner.
  * The country page keeps its own layout: the country's name, four stat cards, buttons in pairs that belong together.
+ * A bandit country has pages of its own ("EmpireCraft · Банда…"): a charred sheet, pale ink, and one big button for the raid.
  *
  * <p>The menu itself stays the server's chest menu: a press on a button is a click on its slot, so the server
  * decides everything and every page works the same without this mod (as a plain chest).
@@ -33,7 +34,17 @@ import net.neoforged.neoforge.common.NeoForge;
 final class Ledger {
     static final String TOWN = MenuParchment.MARKER + "Держава";
     static final ResourceLocation SHEET = ResourceLocation.fromNamespaceAndPath(MenuArt.ID, "textures/gui/ledger.png");
-    static final int INK = 0xFF3A2614, FADED = 0xFF7D6347, GREEN = 0xFF3E5E22, RED = 0xFF8E2B1C;
+    /** The bandits' main page; their other pages are "Банда: …". */
+    static final String BAND = MenuParchment.MARKER + "Банда";
+    static final ResourceLocation CHARRED = ResourceLocation.fromNamespaceAndPath(MenuArt.ID, "textures/gui/ledger_dark.png");
+
+    /** The colours of a sheet: ink on parchment, or bone and embers on burnt paper. */
+    private record Palette(int ink, int faded, int green, int red, int fill, int hover, int locked, int shade) {}
+
+    private static final Palette LIGHT = new Palette(0xFF3A2614, 0xFF7D6347, 0xFF3E5E22, 0xFF8E2B1C, 0x1E603818, 0x40603818, 0x30302010, 0x30402010);
+    private static final Palette DARK = new Palette(0xFFE8D5B0, 0xFFA48D6C, 0xFFA9BF74, 0xFFF0703C, 0x24FFD9A0, 0x46FFC070, 0x50000000, 0x60000000);
+    /** The palette of the page being drawn. */
+    private static Palette paint = LIGHT;
     static final int HEAD = 4;
     static final int[] STATS = {10, 12, 14, 16};
     static final int CLOSE = 49;
@@ -44,8 +55,10 @@ final class Ledger {
 
     /** The country page's buttons in pairs that belong together: land, army, people, abroad, the state itself. */
     private static final int[] TOWN_ORDER = {28, 30, 32, 34, 40, 38, 42, 44, 36};
+    /** The raid: the bandits' one big button. */
+    static final int RAID = 22;
 
-    enum Style { CARD, ROW, WIDE, COMPACT, CLOSE }
+    enum Style { CARD, ROW, WIDE, COMPACT, CLOSE, BIG }
 
     /** The body of a page: first line, height of six rows, and the scroll bar beside it. */
     static final int BODY = 44, PITCH = 22, SHOWN = 6, BAR_X = 163, BAR_H = SHOWN * PITCH - 3;
@@ -101,6 +114,36 @@ final class Ledger {
             } else if (i < 10) {
                 boolean alone = i == n - 1 && i % 2 == 0;
                 spots.add(new Spot(buttons.get(i), 10 + (i % 2) * 82, 109 + (i / 2) * 19, alone ? 156 : 74, 17, Style.WIDE));
+            }
+        }
+        close(menu, spots);
+        return spots;
+    }
+
+    /** The bandits' page: their four cards, the raid across the whole sheet, the rest in pairs; before the first signature wide rows. */
+    static List<Spot> bandLayout(AbstractContainerMenu menu) {
+        List<Spot> spots = new ArrayList<>();
+        int card = 0;
+        for (int slot : STATS) {
+            if (item(menu, slot).isEmpty()) continue;
+            spots.add(new Spot(slot, 10 + (card % 2) * 82, 44 + (card / 2) * 28, 74, 24, Style.CARD));
+            card++;
+        }
+        List<Integer> rest = new ArrayList<>();
+        for (int slot = 0; slot < 54; slot++)
+            if (slot != HEAD && slot != CLOSE && !isStat(slot) && !item(menu, slot).isEmpty()) rest.add(slot);
+        int y = 108;
+        if (card > 0 && rest.remove((Integer) RAID)) {
+            spots.add(new Spot(RAID, 10, y, 156, 24, Style.BIG));
+            y += 27;
+        }
+        int n = rest.size();
+        for (int i = 0; i < n; i++) {
+            if (card == 0) {
+                if (i < SHOWN) spots.add(new Spot(rest.get(i), 10, BODY + i * PITCH, 156, 20, Style.ROW));
+            } else if (i < 8) {
+                boolean alone = i == n - 1 && i % 2 == 0;
+                spots.add(new Spot(rest.get(i), 10 + (i % 2) * 82, y + (i / 2) * 18, alone ? 156 : 74, 16, Style.WIDE));
             }
         }
         close(menu, spots);
@@ -167,7 +210,13 @@ final class Ledger {
     }
 
     private static List<Spot> layout(AbstractContainerScreen<?> gui) {
-        return TOWN.equals(gui.getTitle().getString()) ? townLayout(gui.getMenu()) : pageLayout(gui.getMenu(), scroll(gui));
+        String title = gui.getTitle().getString();
+        return TOWN.equals(title) ? townLayout(gui.getMenu()) : BAND.equals(title) ? bandLayout(gui.getMenu()) : pageLayout(gui.getMenu(), scroll(gui));
+    }
+
+    /** Pages with a layout of their own: nothing on them is turned with the wheel. */
+    private static boolean main(String title) {
+        return TOWN.equals(title) || BAND.equals(title);
     }
 
     private static boolean isStat(int slot) {
@@ -185,23 +234,26 @@ final class Ledger {
         Font font = Minecraft.getInstance().font;
         AbstractContainerMenu menu = gui.getMenu();
         String title = gui.getTitle().getString();
-        boolean town = TOWN.equals(title);
+        boolean town = main(title), dark = title.startsWith(BAND);
+        paint = dark ? DARK : LIGHT;
         int m = MenuParchment.MARGIN;
-        g.blit(SHEET, -m, -m, 0F, 0F, 176 + 2 * m, 222 + 2 * m, 256, 256);
+        g.blit(dark ? CHARRED : SHEET, -m, -m, 0F, 0F, 176 + 2 * m, 222 + 2 * m, 256, 256);
         ItemStack head = item(menu, HEAD);
         if (town) {
             if (!head.isEmpty()) {
                 g.renderItem(head, 12, 9);
                 heading(g, font, head.getHoverName().getString());
-                centered(g, font, fit(font, String.join("  ·  ", lore(head)), 156), 88, 26, FADED);
+                String about = String.join("  ·  ", lore(head));
+                if (dark) fitted(g, font, about, 88 - Math.min(156, font.width(about)) / 2, 26, 156, 1F, MIN_SCALE, paint.faded);
+                else centered(g, font, fit(font, about, 156), 88, 26, paint.faded);
             } else {
-                heading(g, font, "Держава");
+                heading(g, font, title.substring(MenuParchment.MARKER.length()));
             }
         } else {
-            heading(g, font, title.substring(MenuParchment.MARKER.length()));
+            heading(g, font, title.substring(dark && title.startsWith(BAND + ": ") ? BAND.length() + 2 : MenuParchment.MARKER.length()));
             if (!head.isEmpty()) {
                 g.renderItem(head, 12, 9);
-                centered(g, font, fit(font, head.getHoverName().getString(), 150), 88, 26, FADED);
+                centered(g, font, fit(font, head.getHoverName().getString(), 150), 88, 26, paint.faded);
             }
         }
         rule(g, 88, 38);
@@ -221,6 +273,7 @@ final class Ledger {
                 case WIDE -> button(g, font, spot, stack, hover);
                 case COMPACT -> compact(g, font, spot, stack, hover);
                 case ROW -> row(g, font, spot, stack, hover);
+                case BIG -> big(g, font, spot, stack, hover);
                 case CLOSE -> cross(g, spot, hover);
             }
         }
@@ -230,7 +283,7 @@ final class Ledger {
         if (!head.isEmpty() && hovered == null && mouseY >= 6 && mouseY < 36) hovered = new Spot(HEAD, 0, 0, 176, 36, Style.CARD);
         int n = town ? 0 : body(menu).size(), more = hidden(n);
         if (more > 0) bar(g, more);
-        small(g, font, more > 0 ? "Крутіть коліщатко: записів " + n + "." : "Підказка: наведіть на кнопку.", 88, 206, FADED);
+        small(g, font, more > 0 ? "Крутіть коліщатко: записів " + n + "." : "Підказка: наведіть на кнопку.", 88, 206, paint.faded);
         if (hovered != null) {
             drawingTooltip = true;
             try {
@@ -242,16 +295,16 @@ final class Ledger {
     }
 
     private static void card(GuiGraphics g, Font font, Spot s, ItemStack stack) {
-        g.fill(s.x + 1, s.y + 1, s.x + s.w - 1, s.y + s.h - 1, 0x16603818);
-        frame(g, s.x, s.y, s.w, s.h, FADED);
+        g.fill(s.x + 1, s.y + 1, s.x + s.w - 1, s.y + s.h - 1, paint.fill);
+        frame(g, s.x, s.y, s.w, s.h, paint.faded);
         g.renderItem(stack, s.x + 3, s.y + 4);
         String name = stack.getHoverName().getString();
         int colon = name.indexOf(':');
         String title = colon < 0 ? name : name.substring(0, colon).trim();
         String value = colon < 0 ? "" : name.substring(colon + 1).trim();
         title = SHORT.getOrDefault(title, title);
-        fitted(g, font, title, s.x + 21, s.y + 3, s.w - 23, 1F, MIN_SCALE, INK);
-        fitted(g, font, value, s.x + 21, s.y + 14, s.w - 23, 0.75F, 0.55F, GREEN);
+        fitted(g, font, title, s.x + 21, s.y + 3, s.w - 23, 1F, MIN_SCALE, paint.ink);
+        fitted(g, font, value, s.x + 21, s.y + 14, s.w - 23, 0.75F, 0.55F, paint.green);
     }
 
     /** Background, frame and ink colour of a button: locked buttons are faded, urgent ones (glinting) red. */
@@ -259,18 +312,18 @@ final class Ledger {
         boolean locked = String.join(" ", lore(stack)).contains("Закрито");
         Boolean glint = stack.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
         boolean urgent = glint != null && glint && !locked;
-        g.fill(s.x + 1, s.y + 1, s.x + s.w - 1, s.y + s.h - 1, locked ? 0x30302010 : hover ? 0x40603818 : 0x1E603818);
-        int color = urgent ? RED : locked ? FADED : INK;
+        g.fill(s.x + 1, s.y + 1, s.x + s.w - 1, s.y + s.h - 1, locked ? paint.locked : hover ? paint.hover : paint.fill);
+        int color = urgent ? paint.red : locked ? paint.faded : paint.ink;
         frame(g, s.x, s.y, s.w, s.h, color);
-        g.fill(s.x + 2, s.y + s.h, s.x + s.w, s.y + s.h + 1, 0x30402010);
+        g.fill(s.x + 2, s.y + s.h, s.x + s.w, s.y + s.h + 1, paint.shade);
         return color;
     }
 
     private static void button(GuiGraphics g, Font font, Spot s, ItemStack stack, boolean hover) {
-        int color = ink(g, s, stack, hover);
-        g.renderItem(stack, s.x + 3, s.y + 2);
-        g.renderItemDecorations(font, stack, s.x + 3, s.y + 2);
-        fitted(g, font, label(font, stack.getHoverName().getString(), s.w - 23), s.x + 21, s.y + 6, s.w - 23, 1F, MIN_SCALE, color);
+        int color = ink(g, s, stack, hover), y = s.y + (s.h - 16) / 2;
+        g.renderItem(stack, s.x + 3, y);
+        g.renderItemDecorations(font, stack, s.x + 3, y);
+        fitted(g, font, label(font, stack.getHoverName().getString(), s.w - 23), s.x + 21, y + 4, s.w - 23, 1F, MIN_SCALE, color);
     }
 
     private static void compact(GuiGraphics g, Font font, Spot s, ItemStack stack, boolean hover) {
@@ -303,12 +356,23 @@ final class Ledger {
         if (about.size() > 1 && line.length() < 40) line += (line.matches(".*[.,:;!?]") ? " " : " · ") + about.get(1);
         int width = s.w - 25;
         fitted(g, font, stack.getHoverName().getString(), s.x + 22, line.isEmpty() ? s.y + 6 : s.y + 3, width, 1F, MIN_SCALE, color);
-        if (!line.isEmpty()) fitted(g, font, line, s.x + 22, s.y + 12, width, 0.65F, 0.6F, FADED);
+        if (!line.isEmpty()) fitted(g, font, line, s.x + 22, s.y + 12, width, 0.65F, 0.6F, paint.faded);
+    }
+
+    /** The raid: a row of blood and fire, the name larger than on any other button. */
+    private static void big(GuiGraphics g, Font font, Spot s, ItemStack stack, boolean hover) {
+        g.fill(s.x + 1, s.y + 1, s.x + s.w - 1, s.y + s.h - 1, hover ? 0x90A03010 : 0x68801C08);
+        frame(g, s.x, s.y, s.w, s.h, paint.red);
+        g.fill(s.x + 2, s.y + s.h, s.x + s.w, s.y + s.h + 1, paint.shade);
+        g.renderItem(stack, s.x + 5, s.y + 4);
+        List<String> about = lore(stack);
+        fitted(g, font, stack.getHoverName().getString(), s.x + 27, s.y + 3, s.w - 31, 1.25F, MIN_SCALE, paint.ink);
+        if (!about.isEmpty()) fitted(g, font, about.get(0), s.x + 27, s.y + 15, s.w - 31, 0.7F, 0.55F, paint.faded);
     }
 
     private static void cross(GuiGraphics g, Spot s, boolean hover) {
-        g.fill(s.x + 1, s.y + 1, s.x + s.w - 1, s.y + s.h - 1, hover ? 0x40803018 : 0x1E603818);
-        int color = hover ? RED : INK;
+        g.fill(s.x + 1, s.y + 1, s.x + s.w - 1, s.y + s.h - 1, hover ? 0x40803018 : paint.fill);
+        int color = hover ? paint.red : paint.ink;
         frame(g, s.x, s.y, s.w, s.h, color);
         for (int i = 0; i < 6; i++) {
             g.fill(s.x + 4 + i, s.y + 4 + i, s.x + 5 + i, s.y + 5 + i, color);
@@ -319,8 +383,8 @@ final class Ledger {
     /** The scroll bar: a thin ink line and a darker piece as long as the part that shows. */
     private static void bar(GuiGraphics g, int more) {
         int thumb = thumb(more), y = BODY + Math.round((BAR_H - thumb) * (float) scroll / more);
-        g.fill(BAR_X + 1, BODY, BAR_X + 2, BODY + BAR_H, FADED);
-        g.fill(BAR_X, y, BAR_X + 3, y + thumb, grabbed ? RED : INK);
+        g.fill(BAR_X + 1, BODY, BAR_X + 2, BODY + BAR_H, paint.faded);
+        g.fill(BAR_X, y, BAR_X + 3, y + thumb, grabbed ? paint.red : paint.ink);
     }
 
     private static int thumb(int more) {
@@ -340,7 +404,7 @@ final class Ledger {
         g.pose().translate(88, 9 + (1.5F - scale) * 4, 0);
         g.pose().scale(scale, scale, 1);
         String text = fit(font, name, (int) (118 / scale));
-        g.drawString(font, text, -font.width(text) / 2, 0, INK, false);
+        g.drawString(font, text, -font.width(text) / 2, 0, paint.ink, false);
         g.pose().popPose();
     }
 
@@ -407,10 +471,10 @@ final class Ledger {
     }
 
     private static void rule(GuiGraphics g, int cx, int y) {
-        g.fill(cx - 70, y, cx - 5, y + 1, FADED);
-        g.fill(cx + 5, y, cx + 70, y + 1, FADED);
-        g.fill(cx - 1, y - 2, cx + 2, y + 3, INK);
-        g.fill(cx - 2, y - 1, cx + 3, y + 2, INK);
+        g.fill(cx - 70, y, cx - 5, y + 1, paint.faded);
+        g.fill(cx + 5, y, cx + 70, y + 1, paint.faded);
+        g.fill(cx - 1, y - 2, cx + 2, y + 3, paint.ink);
+        g.fill(cx - 2, y - 1, cx + 3, y + 2, paint.ink);
     }
 
     // ---- input ----
@@ -428,7 +492,7 @@ final class Ledger {
         event.setCanceled(true);
         if (event.getButton() != 0) return;
         double[] at = local(gui, event.getMouseX(), event.getMouseY());
-        if (!TOWN.equals(gui.getTitle().getString()) && hidden(body(gui.getMenu()).size()) > 0
+        if (!main(gui.getTitle().getString()) && hidden(body(gui.getMenu()).size()) > 0
                 && at[0] >= BAR_X - 2 && at[0] < BAR_X + 6 && at[1] >= BODY && at[1] < BODY + BAR_H) {
             grabbed = true;
             drag(gui, at[1]);
@@ -452,7 +516,7 @@ final class Ledger {
         if (!ours(event.getScreen()) || MenuParchment.plain(event.getScreen())) return;
         event.setCanceled(true);
         AbstractContainerScreen<?> gui = (AbstractContainerScreen<?>) event.getScreen();
-        if (TOWN.equals(gui.getTitle().getString()) || event.getScrollDeltaY() == 0) return;
+        if (main(gui.getTitle().getString()) || event.getScrollDeltaY() == 0) return;
         long now = System.nanoTime();
         if (now - turned < 15_000_000L) return; // a touchpad sends dozens of tiny turns at once
         turned = now;

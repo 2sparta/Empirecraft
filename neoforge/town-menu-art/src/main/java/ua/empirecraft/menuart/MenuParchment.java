@@ -232,6 +232,10 @@ final class MenuParchment {
             if (!ours(gui) || plain(gui)) return;
             Object g = graphics.invoke(event), stack = pose.invoke(g);
             int x = (int) left.invoke(gui), y = (int) top.invoke(gui);
+            if (background && title.invoke(gui) instanceof net.minecraft.network.chat.Component name && name.getString().startsWith(Ledger.BAND)) {
+                blit.invoke(g, Ledger.CHARRED, x - MARGIN, y - MARGIN, 0F, 0F, SHEET_W, SHEET_H, 256, 256); // it has holes: no parchment behind
+                return;
+            }
             if (background) {
                 blit.invoke(g, TEXTURE, x - MARGIN, y - MARGIN, 0F, 0F, SHEET_W, SHEET_H, 256, 256);
                 return;
