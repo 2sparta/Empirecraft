@@ -25,9 +25,6 @@ SKIP = {"world", "logs", "crash-reports", "debug", "itest-phase1.done"}
 
 def prepare(target, jars):
     shutil.copytree(SERVER, target, ignore=lambda d, names: [n for n in names if Path(d) == SERVER and n in SKIP])
-    # unix_args.txt in the repository is written with Windows separators; the copy is for Linux.
-    args = target / "unix_args.txt"
-    args.write_text(args.read_text().replace(";", ":"))
     mods = target / "mods"
     for jar in jars:
         prefix = re.match(r"(.+?)-\d", jar.name).group(1)
