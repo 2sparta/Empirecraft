@@ -2636,5 +2636,15 @@
   "resolution": "OWN_PORT",
   "sha256": "02e4417684c6a8fe9455173fa9ad4a53a1e530facf51551eb6f2826fbf6cc7d6",
   "note": "власна клієнтська мапа замість JourneyMap (ARM): мінімапа, повноекранна мапа з перетягуванням/зумом, мітки вимірів (M — мапа, N — мітка, K — мінімапа, I на мапі — відомості про ділянку)"
+ },
+ {
+  "jar": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+  "key": "tacz",
+  "kind": "third",
+  "modrinth": null,
+  "curseforge": null,
+  "resolution": "ADDED",
+  "note": "Timeless & Classics Guns: Zero 1.2.0-hotfix2 (NeoForge 1.21.1, ліцензія GPL3 / CC BY-NC-ND 4.0), jar не змінено; паки зброї лежать у теці tacz/ (KhanPowder v0.9.23)",
+  "sha256": "b7e1ce718ae38d62fa20d50708038265128350c1f9b363c21ca084613c8d6ce1"
  }
 ]
