@@ -101,7 +101,7 @@ public final class Puppets {
                 continue;
             }
             int before = signatures(doc);
-            if (!Deeds.is(doc) && !"FREE".equals(doc.kind)) press(puppet, doc, right);
+            if (!Deeds.is(doc) && !"FREE".equals(doc.kind) && !Papers.clan(doc)) press(puppet, doc, right);
             String told = Papers.act(puppet, id, Papers.SIGN, right ? "B" : "A", doc.text);
             puppet.getInventory().clearContent();
             if (signatures(doc) > before) signed.add(puppet.getGameProfile().getName());
@@ -135,7 +135,7 @@ public final class Puppets {
         if (id == null) return told;
         Papers.act(puppet, id, Papers.KIND, kind, "");
         Papers.act(puppet, id, Papers.PARTY, mine.name(), Papers.data().docs.get(id).text);
-        if (!"FREE".equals(kind)) press(puppet, Papers.data().docs.get(id), false);
+        if (!"FREE".equals(kind) && !Kinds.CLAN.equals(kind)) press(puppet, Papers.data().docs.get(id), false);
         return finish(player, puppet, id, Kinds.title(kind), d -> kind.equals(d.kind) && mine.id().equals(d.b));
     }
 

@@ -6,6 +6,8 @@ import java.util.List;
 public final class Kinds {
     public static final List<String> ALL = List.of("NONAGGRESSION", "TRADE", "PASSAGE", "PEACE",
             "UNION_FOUND", "UNION_JOIN", "FREE");
+    /** The only treaty of a bandit country: two bands become one clan. Ordinary countries never see it. */
+    public static final String CLAN = "CLAN";
     public static final String BLANK = "______";
 
     private Kinds() {}
@@ -19,6 +21,7 @@ public final class Kinds {
             case "PEACE" -> "Мирний договір";
             case "UNION_FOUND" -> "Договір про альянс";
             case "UNION_JOIN" -> "Договір про вступ до альянсу";
+            case CLAN -> "Союз банд";
             case "FREE" -> "Вільний договір";
             case "PETITION" -> "Чолобитна";
             case "CHARTER" -> "Жалувана грамота";
@@ -30,7 +33,8 @@ public final class Kinds {
 
     /** The treaty kind a paper button names: its id or its title. */
     public static String byTitle(String text) {
-        if (ALL.contains(text)) return text;
+        if (ALL.contains(text) || CLAN.equals(text)) return text;
+        if (title(CLAN).equals(text)) return CLAN;
         for (String kind : ALL) if (title(kind).equals(text)) return kind;
         return "";
     }
@@ -56,6 +60,9 @@ public final class Kinds {
             case "UNION_JOIN" -> "Договір про вступ до альянсу між " + x + " та " + y + ".\n"
                     + "Держава, що вступає, приймає війни й обов'язки альянсу. Договір набирає чинності, "
                     + "коли його підпишуть вона та всі держави альянсу.";
+            case CLAN -> "Банда " + x + " та банда " + y + " стають одним кланом.\n"
+                    + "Банди клану не воюють між собою, стоять одна за одну й не видають чужих лігв.\n"
+                    + "Нову банду беруть лише тоді, коли згодні всі отамани.";
             case "FREE" -> "";
             default -> "Оберіть вид договору й другу сторону, а тоді впишіть умови.";
         };
