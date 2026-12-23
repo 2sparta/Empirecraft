@@ -309,7 +309,9 @@ public final class InGameTest {
         knockout(mayor, chief);
         orders(mayor);
         shooters(mayor, chief, console);
+        blasts(mayor, chief, tramp, true);
         siege(mayor, chief, tramp, console);
+        blasts(mayor, chief, tramp, false);
         papers(mayor, chief, tramp, console);
         mirror(console);
         lands(mayor, chief, console, ids);
@@ -1069,6 +1071,8 @@ public final class InGameTest {
             pack(gunner).setItem(10, new ItemStack(item("siegeworks:black_powder"), 3));
             pack(gunner).setItem(11, (ItemStack) call("me.mss1r.siegeworks.item.RoundShotItem", "withCaliber", new ItemStack(item("siegeworks:cannon_ball"), 3), caliber));
             ((net.minecraft.world.entity.Mob) r[2]).setNoAi(true);
+            ((net.minecraft.world.entity.Mob) r[2]).getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+            ((net.minecraft.world.entity.Mob) r[2]).setHealth(1000); // it stands beside the place the others shoot at
             // held to a front, then told to follow from its own screen
             ((net.minecraft.world.entity.Entity) r[3]).getPersistentData().putBoolean("TRGuard", true);
             mayor.moveTo(home[0].x, ground, home[0].z + 26, 0, 0);
@@ -1191,12 +1195,223 @@ public final class InGameTest {
         });
     }
 
+    // ---- cannons of Create Big Cannons, dynamite, powder: claimed land breaks only in war ----
+
+    /** The wall stands on the town's land at a chunk border; everything is shot, thrown and lit from the wilderness before it. */
+    private static void blasts(Probe mayor, Probe chief, Probe tramp, boolean war) {
+        STEPS.add(() -> {
+            around(mayor, true);
+            wait = 20;
+        });
+        for (int i = 0; i < 20; i++) STEPS.add(() -> wait = entitiesLoaded(mayor) ? 0 : 20);
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            var foot = new net.minecraft.core.BlockPos(mayor.getBlockX(), 230, ((mayor.getBlockZ() >> 4) + 1) << 4);
+            var claims = ua.empirecraft.townyforge.TownyForge.store().townOf(mayor.getUUID()).claims;
+            List<String> own = List.copyOf(claims);
+            claims.clear();
+            for (int dx = -1; dx <= 1; dx++) claims.add(ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", (foot.getX() >> 4) + dx, foot.getZ() >> 4));
+            check(ua.empirecraft.townyforge.TownyForge.isClaimed(level, foot) && !ua.empirecraft.townyforge.TownyForge.isClaimed(level, foot.north()), "the wall is claimed, the ground before it is not");
+            check(server.getPlayerList().getPlayer(chief.getUUID()) == null, "the enemy is offline");
+            check(ua.empirecraft.townyforge.TownyForge.atWarWith(chief, level, foot) == war, "war: " + war);
+            String when = war ? " in war" : " in peace";
+            List<String> wrong = new ArrayList<>();
+            try {
+                for (String shell : List.of("shot", "ap_shot", "he_shell", "ap_shell", "mortar_stone", "ap_autocannon", "shrapnel_shell", "bag_of_grapeshot", "fluid_shell")) {
+                    for (UUID stranger : java.util.Arrays.asList(null, tramp.getUUID(), mayor.getUUID()))
+                        check(shoot(level, foot, shell, stranger) == 0, shell + " of " + (stranger == null ? "nobody" : stranger.equals(mayor.getUUID()) ? "the town itself" : "a stateless") + " harms nothing" + when);
+                    int holes = shoot(level, foot, shell, chief.getUUID());
+                    LOG.info("{} of the enemy: {}{}", shell, holes, when);
+                    if (war != holes > 0) wrong.add(shell + " " + holes);
+                }
+                check(wrong.isEmpty(), "every shell of the enemy breaks the wall only in war, wrong" + when + ": " + wrong);
+
+                check(gun(level, foot, tramp, null) == 0, "a gun placed by a stateless one harms nothing" + when);
+                int holes = gun(level, foot, chief, null);
+                check(war == holes > 0, "a gun placed by the enemy: " + holes + when);
+                holes = gun(level, foot, tramp, chief);
+                check(war == holes > 0, "a gun of a stateless one, laid by the enemy: " + holes + when);
+                check(gun(level, foot, chief, mayor) == 0, "the enemy's gun turned by the town itself harms nothing" + when);
+
+                var before = foot.offset(0, 2, -1);
+                var behind = foot.offset(0, 2, 5);
+                for (String charge : List.of("tnt", "tnt_minecart", "powder_charge", "powder_keg")) {
+                    check(charge(level, foot, charge, before, null) == 0, charge + " set off from the wilderness harms nothing" + when);
+                    holes = charge(level, foot, charge, behind, null);
+                    check(holes > 0, charge + " set off on the town's own land works: " + holes + when);
+                }
+                for (String charge : List.of("tnt", "powder_keg")) {
+                    check(charge(level, foot, charge, before, tramp) == 0 && charge(level, foot, charge, behind, tramp) == 0, charge + " of a stateless one harms nothing" + when);
+                    holes = charge(level, foot, charge, before, chief);
+                    check(war == holes > 0, charge + " of the enemy: " + holes + when);
+                    holes = charge(level, foot, charge, before, mayor);
+                    check(holes > 0, charge + " of a resident on his own land: " + holes + when);
+                }
+                claims.clear();
+                check(shoot(level, foot, "shot", null) > 0 && gun(level, foot, tramp, null) > 0 && charge(level, foot, "tnt", before, tramp) > 0, "in the wilderness everything breaks" + when);
+            } finally {
+                claims.clear();
+                claims.addAll(own);
+                wall(level, foot, net.minecraft.world.level.block.Blocks.AIR);
+                around(mayor, false);
+            }
+        });
+    }
+
+    private static int gone(ServerLevel level, net.minecraft.core.BlockPos foot, String what, Runnable blast) {
+        wall(level, foot, brick);
+        int before = wall(level, foot, null);
+        blast.run();
+        int gone = before - wall(level, foot, null);
+        int fires = 0;
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(foot.offset(-12, -8, -12), foot.offset(12, 14, 14)))
+            if (level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.FIRE)) {
+                if (ua.empirecraft.townyforge.TownyForge.isClaimed(level, pos)) fires++;
+                level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            }
+        LOG.info("blast {}: {} blocks gone, {} fires on claimed land", what, gone, fires);
+        level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new net.minecraft.world.phys.AABB(foot).inflate(24),
+                e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(net.minecraft.world.entity.Entity::discard);
+        return gone + fires;
+    }
+
+    /** Lets everything that flies fly to its end within this very tick. */
+    private static void fly(ServerLevel level, net.minecraft.core.BlockPos foot) {
+        for (int i = 0; i < 60; i++) {
+            var flying = level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new net.minecraft.world.phys.AABB(foot).inflate(40),
+                    e -> e instanceof rbasamoyai.createbigcannons.munitions.AbstractCannonProjectile || e instanceof rbasamoyai.createbigcannons.munitions.fragment_burst.CBCProjectileBurst);
+            if (flying.isEmpty()) return;
+            flying.forEach(net.minecraft.world.entity.Entity::tick);
+        }
+    }
+
+    private static int shoot(ServerLevel level, net.minecraft.core.BlockPos foot, String id, UUID shooter) {
+        // splinters and small rounds only scratch planks
+        if (List.of("shrapnel_shell", "bag_of_grapeshot", "ap_autocannon").contains(id)) brick = net.minecraft.world.level.block.Blocks.GLASS;
+        try {
+            return gone(level, foot, id, () -> {
+                var shell = net.minecraft.world.entity.EntityType.byString("createbigcannons:" + id).orElseThrow().create(level);
+                boolean fuzed = shell instanceof rbasamoyai.createbigcannons.munitions.big_cannon.FuzedBigCannonProjectile;
+                shell.setPos(foot.getX() + 0.5, foot.getY() + 2.5, foot.getZ() - (fuzed ? 0.5 : 8));
+                if (shell instanceof rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.FluidShellProjectile fluid)
+                    fluid.setFluidStack(new rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.EndFluidStack(net.minecraft.world.level.material.Fluids.LAVA, 2000,
+                            new net.minecraft.core.component.PatchedDataComponentMap(net.minecraft.core.component.DataComponentMap.EMPTY)));
+                if (shooter != null) ua.empirecraft.siegeworks.Shooter.person(shooter, true).mark(shell);
+                shell.setDeltaMovement(0, 0, 4);
+                if (shell instanceof rbasamoyai.createbigcannons.munitions.autocannon.AbstractAutocannonProjectile round) round.setLifetime(200);
+                level.addFreshEntity(shell);
+                if (fuzed) { // a fuze goes off by chance, so it is helped at the wall
+                    try {
+                        Method detonate = shell.getClass().getDeclaredMethod("detonate", net.minecraft.core.Position.class);
+                        detonate.setAccessible(true);
+                        detonate.invoke(shell, shell.position());
+                    } catch (ReflectiveOperationException ex) {
+                        throw new IllegalStateException(ex);
+                    }
+                    shell.discard();
+                }
+                fly(level, foot);
+            });
+        } finally {
+            brick = net.minecraft.world.level.block.Blocks.OAK_PLANKS;
+        }
+    }
+
+    /** A real gun: the mount is put down by a player's hand, assembled and fired by redstone. */
+    private static int gun(ServerLevel level, net.minecraft.core.BlockPos foot, Probe placer, Probe toucher) {
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        var facing = net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
+        var south = net.minecraft.core.Direction.SOUTH;
+        var at = foot.offset(0, 0, -8);
+        return gone(level, foot, "gun of " + placer.getScoreboardName(), () -> {
+            level.setBlock(at.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+            click(level, placer, at.below(), "createbigcannons:cannon_mount");
+            check(level.getBlockState(at).is(block("createbigcannons:cannon_mount")), "the mount is placed: " + level.getBlockState(at));
+            level.setBlock(at, block("createbigcannons:cannon_mount").defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, south), 2);
+            if (toucher != null) click(level, toucher, at, "minecraft:stick");
+
+            var breech = at.offset(0, 2, -1);
+            String[] parts = {"cannon_end", "cannon_chamber", "cannon_barrel", "cannon_barrel"};
+            for (int i = 0; i < parts.length; i++) {
+                level.setBlock(breech.relative(south, i), block("createbigcannons:cast_iron_" + parts[i]).defaultBlockState().setValue(facing, i == 0 ? south.getOpposite() : south), 2);
+                call("rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock", "onPlace", level, breech.relative(south, i));
+            }
+            load(level, breech.relative(south, 1), block("createbigcannons:powder_charge").defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, net.minecraft.core.Direction.Axis.Z));
+            load(level, breech.relative(south, 2), block("createbigcannons:solid_shot").defaultBlockState().setValue(facing, south));
+            var mount = level.getBlockEntity(at);
+            invoke(mount, "onRedstoneUpdate", true, false, false, false, 0);
+            var barrel = level.getEntitiesOfClass(rbasamoyai.createbigcannons.cannon_control.contraption.PitchOrientedContraptionEntity.class, new net.minecraft.world.phys.AABB(at).inflate(8));
+            check(barrel.size() == 1, "the gun is assembled: " + barrel);
+            invoke(mount, "onRedstoneUpdate", true, true, true, false, 15);
+            var shot = level.getEntitiesOfClass(rbasamoyai.createbigcannons.munitions.AbstractCannonProjectile.class, new net.minecraft.world.phys.AABB(at).inflate(16));
+            check(shot.size() == 1, "the gun has fired: " + shot);
+            LOG.info("shell {} {} by {}", shot.get(0).position(), shot.get(0).getDeltaMovement(), ua.empirecraft.siegeworks.Shooter.on(shot.get(0)));
+            barrel.forEach(net.minecraft.world.entity.Entity::discard);
+            for (var pos : List.of(at.below(), at)) level.setBlock(pos, air, 2);
+            for (int i = 0; i < parts.length; i++) level.setBlock(breech.relative(south, i), air, 2);
+            fly(level, foot);
+        });
+    }
+
+    private static void load(ServerLevel level, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState munition) {
+        ((rbasamoyai.createbigcannons.cannons.big_cannons.IBigCannonBlockEntity) level.getBlockEntity(pos)).cannonBehavior()
+                .loadBlock(new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo(net.minecraft.core.BlockPos.ZERO, munition, null));
+    }
+
+    private static void click(ServerLevel level, Probe hand, net.minecraft.core.BlockPos pos, String with) {
+        var place = hand.position();
+        hand.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() - 1.5);
+        hand.setXRot(80);
+        hand.setItemInHand(HAND, new ItemStack(item(with)));
+        hand.gameMode.useItemOn(hand, level, hand.getItemInHand(HAND), HAND, top(pos));
+        hand.setItemInHand(HAND, ItemStack.EMPTY);
+        hand.setPos(place);
+    }
+
+    private static int charge(ServerLevel level, net.minecraft.core.BlockPos foot, String kind, net.minecraft.core.BlockPos at, Probe igniter) {
+        double x = at.getX() + 0.5, y = at.getY() + 0.5, z = at.getZ() + 0.5;
+        return gone(level, foot, kind + (at.getZ() < foot.getZ() ? " before" : " behind") + " by " + (igniter == null ? "nobody" : igniter.getScoreboardName()), () -> {
+            switch (kind) {
+                case "tnt" -> {
+                    var tnt = new net.minecraft.world.entity.item.PrimedTnt(level, x, y, z, igniter);
+                    tnt.setFuse(1);
+                    level.addFreshEntity(tnt);
+                    tnt.tick();
+                }
+                case "tnt_minecart" -> {
+                    var cart = new net.minecraft.world.entity.vehicle.MinecartTNT(level, x, y, z);
+                    level.addFreshEntity(cart);
+                    try {
+                        Method explode = net.minecraft.world.entity.vehicle.MinecartTNT.class.getDeclaredMethod("explode", double.class);
+                        explode.setAccessible(true);
+                        explode.invoke(cart, 0.0);
+                    } catch (ReflectiveOperationException ex) {
+                        throw new IllegalStateException(ex);
+                    }
+                }
+                case "powder_charge" -> {
+                    var powder = rbasamoyai.createbigcannons.munitions.big_cannon.propellant.PrimedPropellant.create(level, x, y, z, block("createbigcannons:powder_charge").defaultBlockState());
+                    powder.setFuse(1);
+                    level.addFreshEntity(powder);
+                    powder.tick();
+                }
+                default -> {
+                    var keg = new net.dries007.tfc.util.PowderKegExplosion(level, igniter, x, y, z, 6);
+                    keg.explode();
+                    keg.finalizeExplosion(true);
+                }
+            }
+        });
+    }
+
     private static final int WALL = 5;
+    private static net.minecraft.world.level.block.Block brick = net.minecraft.world.level.block.Blocks.OAK_PLANKS;
 
     private static int wall(ServerLevel level, net.minecraft.core.BlockPos foot, net.minecraft.world.level.block.Block block) {
         int left = 0;
         for (var pos : net.minecraft.core.BlockPos.betweenClosed(foot.offset(-WALL, -1, 0), foot.offset(WALL, WALL, 3))) {
-            if (block == null) left += level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.OAK_PLANKS) ? 1 : 0;
+            if (block == null) left += level.getBlockState(pos).is(brick) ? 1 : 0;
             else level.setBlock(pos, block.defaultBlockState(), 2);
         }
         return left;
