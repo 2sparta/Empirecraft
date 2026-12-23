@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Shields for what the state chooses and for settlement types, in the style of emblems.py, and the files that turn
+"""Shields for state choices, settlement types, and resident actions, in the style of emblems.py, and the files that turn
 every emblem (buildings, recruits, these) into an item of empirecraft_menu_art: models, names, EmblemCatalog.java.
 
 From the repository root, after emblems.py: python3 docs/design/menu_emblems.py [preview.png]
+For the resident contact sheet, pass --preview-group resident.
 """
+import argparse
 import json
 import sys
 from pathlib import Path
+
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import emblems as e
@@ -236,10 +240,147 @@ def cossack_mace(p):
     p.line([(10, 25), (14, 21), (18, 17)], 1.3, GLINT)
 
 
+def resident_name(p):
+    p.poly([(5, 14), (27, 14), (30, 18), (27, 25), (5, 25), (2, 21)], GOLD)
+    p.poly([(6, 16), (26, 16), (28, 19), (26, 23), (6, 23), (4, 20)])
+    for x in (6, 25):
+        p.oval(x, 19, x+2, 21, GOLD, None)
+    p.poly([(8, 16), (11, 8), (18, 5), (28, 4), (24, 9), (20, 12), (13, 13)])
+    p.line([(8, 16), (23, 6)], 1.5, GOLD)
+
+
+def resident_signature(p):
+    p.poly([(7, 22), (9, 13), (17, 8), (28, 4), (25, 12), (19, 17), (11, 19)])
+    p.line([(6, 24), (24, 7)], 1.6, GOLD)
+    p.line([(5, 28), (12, 24), (15, 27), (21, 23), (20, 27), (27, 25)], 3.0)
+    p.line([(5, 28), (12, 24), (15, 27), (21, 23), (20, 27), (27, 25)], 1.7, GLINT)
+
+
+def seal_stamp(p):
+    p.oval(4, 23, 28, 29, "#b55e4b")
+    p.poly([(7, 19), (11, 16), (21, 16), (25, 19), (25, 23), (7, 23)], GOLD)
+    p.poly([(11, 7), (13, 4), (19, 4), (21, 7), (20, 10),
+            (18, 12), (18, 17), (14, 17), (14, 12), (12, 10)])
+    p.line([(9, 21), (23, 21)], 1.5, GLINT)
+    p.oval(13, 25, 19, 27, "#df9076", None)
+
+
+def open_gate(p):
+    p.poly([(3, 25), (3, 13), (5, 8), (10, 5), (15, 7), (18, 11),
+            (18, 25), (14, 25), (14, 13), (12, 10), (8, 10),
+            (7, 13), (7, 25)], GOLD)
+    p.poly([(6, 10), (12, 13), (12, 22), (6, 25)])
+    p.line([(9, 14), (9, 21)], 1.3, GOLD)
+    p.line([(3, 25), (17, 25)], 1.2, GLINT)
+
+
+def resident_kick(p):
+    open_gate(p)
+    p.poly([(13, 15), (22, 15), (22, 11), (30, 17.5), (22, 24), (22, 20), (13, 20)], GLINT)
+
+
+def resident_add(p):
+    open_gate(p)
+    p.poly([(29, 15), (21, 15), (21, 11), (13, 17.5), (21, 24), (21, 20), (29, 20)], GLINT)
+
+
+def resident_trusted(p):
+    p.poly([(4, 22), (9, 19), (15, 21), (20, 20), (21, 18), (25, 18),
+            (28, 21), (24, 25), (18, 29), (11, 28), (4, 25)], GOLD)
+    p.line([(10, 22), (15, 24), (21, 22)], 1.4, CREAM)
+    p.oval(7, 7, 17, 16)
+    p.oval(10, 10, 14, 13, INK, None)
+    p.poly([(15, 10), (27, 10), (27, 16), (24, 16),
+            (24, 14), (21, 14), (21, 16), (18, 16), (18, 13), (15, 13)])
+
+
+def resident_rights(p):
+    p.poly([(8, 5), (23, 5), (26, 8), (23, 11), (23, 23), (26, 26),
+            (22, 28), (7, 28), (5, 25), (9, 22)])
+    p.oval(3, 5, 11, 10, GOLD)
+    p.oval(21, 23, 28, 28, GOLD)
+    p.oval(7, 12, 16, 20, GOLD)
+    p.oval(10, 14, 13, 17, INK, None)
+    p.poly([(14, 15), (26, 15), (26, 20), (23, 20), (23, 18),
+            (21, 18), (21, 20), (18, 20), (18, 18), (14, 18)], GOLD)
+
+
+def resident_build(p):
+    p.poly([(13, 21), (19, 17), (29, 17), (30, 22), (28, 26),
+            (16, 28), (12, 26)], GOLD)
+    p.line([(13, 22), (29, 21)], 1.5, INK)
+    p.line([(20, 21), (20, 26)], 1.4, INK)
+    p.poly([(4, 25), (11, 12), (15, 14), (8, 28)], GLINT)
+    p.poly([(4, 8), (8, 4), (22, 11), (19, 16), (5, 11)])
+
+
+def resident_doors(p):
+    p.poly([(7, 28), (7, 13), (9, 8), (16, 4), (23, 8), (25, 13), (25, 28)], GOLD)
+    p.poly([(10, 26), (10, 13), (12, 9), (16, 7), (20, 9), (22, 13), (22, 26)])
+    p.line([(14, 11), (14, 24)], 1.5, GOLD)
+    p.rect(7, 14, 11, 16, INK)
+    p.rect(7, 21, 11, 23, INK)
+    p.oval(16, 15, 23, 22, GOLD)
+    p.oval(18, 17, 21, 20, INK, None)
+
+
+def resident_animals(p):
+    p.poly([(12, 16), (5, 14), (2, 10), (3, 6), (7, 10), (13, 10)])
+    p.poly([(20, 16), (27, 14), (30, 10), (29, 6), (25, 10), (19, 10)])
+    p.poly([(7, 13), (12, 10), (20, 10), (25, 13),
+            (23, 21), (20, 26), (12, 26), (9, 21)], GOLD)
+    p.oval(10, 20, 22, 28)
+    p.line([(12, 15), (13, 17)], 1.8)
+    p.line([(20, 15), (19, 17)], 1.8)
+    p.oval(12.5, 22.5, 15, 25, INK, None)
+    p.oval(17, 22.5, 19.5, 25, INK, None)
+
+
+def resident_estate(p):
+    p.poly([(2, 20), (14, 14), (30, 20), (18, 29)], GOLD)
+    p.line([(7, 22), (21, 17)], 1.4)
+    p.line([(12, 25), (25, 19)], 1.4)
+    p.poly([(12, 19), (12, 9), (16, 5), (20, 8), (21, 19), (16, 22)])
+    p.poly([(16, 10), (20, 8), (21, 19), (16, 22)], GOLD)
+    p.line([(12, 9), (16, 10), (20, 8)], 1.2)
+
+
+def resident_command(p):
+    p.poly([(8, 13), (14, 12), (25, 5), (28, 7), (28, 21), (25, 23),
+            (14, 18), (9, 19), (5, 17), (5, 14)])
+    p.oval(23, 5, 28.5, 23, GOLD)
+    p.oval(25, 8, 27, 20, INK, None)
+    p.poly([(9, 19), (14, 19), (16, 26), (13, 28), (10, 25)], GOLD)
+    p.line([(10, 15), (15, 15), (21, 11)], 1.3, GOLD)
+
+
 e.CHARGES.update(savanna_guard=savanna_guard, city_gate=city_gate, torii=torii, twin_eagle=twin_eagle,
                  menorah=menorah, dharma=dharma, sky_and_steppe=sky_and_steppe, scroll_and_brush=scroll_and_brush,
                  closed_crown=closed_crown, horsetail_standard=horsetail_standard,
                  merchants_scales=merchants_scales, cossack_mace=cossack_mace)
+
+RESIDENT = {
+    "name": ("Ім'я", "learning", (("resident_name", 0, 0, 1),)),
+    "signature": ("Підпис", "learning", (("resident_signature", 0, 0, 1),)),
+    "seal_stamp": ("Печатка", "authority", (("seal_stamp", 0, 0, 1),)),
+    "kick": ("Вигнати", "military", (("resident_kick", 0, 0, 1),)),
+    "add": ("Запросити", "economy", (("resident_add", 0, 0, 1),)),
+    "trusted": ("Довірена особа", "authority", (("resident_trusted", 0, 0, 1),)),
+    "rights": ("Права", "learning", (("resident_rights", 0, 0, 1),)),
+    "build": ("Будувати й ламати", "economy", (("resident_build", 0, 0, 1),)),
+    "doors": ("Двері й механізми", "trade", (("resident_doors", 0, 0, 1),)),
+    "chests": ("Скрині", "trade", (("chest", 0, 0, 1),)),
+    "animals": ("Худоба", "economy", (("resident_animals", 0, 0, 1),)),
+    "estate": ("Володіння", "economy", (("resident_estate", 0, 0, 1),)),
+    "command": ("Команди", "authority", (("resident_command", 0, 0, 1),)),
+}
+e.CHARGES.update(resident_name=resident_name, resident_signature=resident_signature,
+                 seal_stamp=seal_stamp, resident_kick=resident_kick, resident_add=resident_add,
+                 resident_trusted=resident_trusted, resident_rights=resident_rights,
+                 resident_build=resident_build, resident_doors=resident_doors,
+                 resident_animals=resident_animals, resident_estate=resident_estate,
+                 resident_command=resident_command)
+
 
 STATE = {  # id: (name, field, charges)
     "culture_rus": ("Руська культура", "military", (("trident", 0, 0, 1),)),
@@ -288,6 +429,10 @@ READY = {
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("preview", type=Path, nargs="?")
+    parser.add_argument("--preview-group", choices=("state", "settlement", "resident"))
+    args = parser.parse_args()
     catalog = json.loads((e.ROOT / e.CATALOG).read_text(encoding="utf-8"))["buildings"]
     names = {row["id"]: row["name"] for row in catalog}
     for identifier, name in e.EXTRA_BUILDINGS.items():
@@ -296,7 +441,9 @@ def main():
     items.update({f"recruit/{i}": n for i, n in e.RECRUITS.items()})
     items.update(READY)
     groups = []
-    for folder, title, entries in (("state", "Держава", STATE), ("settlement", "Поселення", SETTLEMENT)):
+    for folder, title, entries in (("state", "Держава", STATE),
+                                   ("settlement", "Поселення", SETTLEMENT),
+                                   ("resident", "Права й жителі", RESIDENT)):
         shown = []
         for identifier, (name, field, charges) in entries.items():
             image = e.render(identifier, field, charges)
@@ -305,7 +452,8 @@ def main():
             image.save(target, optimize=True)
             items[f"{folder}/{identifier}"] = name
             shown.append((name, image))
-        groups.append((title, "#752e49", shown))
+        if args.preview_group in (None, folder):
+            groups.append((title, "#752e49", shown))
     for path in items:
         if not (ASSETS / f"textures/item/{path}.png").exists():
             raise SystemExit(f"no picture for {path}")
@@ -331,9 +479,17 @@ public final class EmblemCatalog {{
     );
 }}
 ''', encoding="utf-8")
-    if len(sys.argv) > 1:
-        e.preview_sheet(groups, e.FONT_DIR).save(sys.argv[1], optimize=True)
+    if args.preview:
+        preview = e.preview_sheet(groups, e.FONT_DIR)
+        if args.preview_group == "resident":
+            # Add the actual in-menu size alongside each full-resolution shield.
+            for index, (_, image) in enumerate(groups[0][2]):
+                row, column = divmod(index, 8)
+                icon = image.resize((16, 16), Image.Resampling.LANCZOS)
+                preview.paste(icon, (38 + column * 162 + 124, 176 + row * 112), icon)
+        preview.save(args.preview, optimize=True)
     print(len(items), "emblem items")
 
 
-main()
+if __name__ == "__main__":
+    main()
