@@ -25,6 +25,9 @@
 
 ### Рейд на село
 
+> З registry 1.15.0 рейди інші: їх оголошують самі гравці з `/t menu`, бій іде на очки. Діє `docs/design/raids.md`,
+> нижче опис до версії 1.14.
+
 ```mermaid
 sequenceDiagram
     participant B as Банда
