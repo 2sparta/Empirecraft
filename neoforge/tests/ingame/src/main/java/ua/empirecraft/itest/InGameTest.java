@@ -2180,8 +2180,11 @@ public final class InGameTest {
             check(tank.getFluidAmount() == 1000 && inBottle(guest.getItemInHand(HAND)).isEmpty(), "and back into the kettle: " + tank.getFluidAmount());
 
             var thirst = net.dries007.tfc.common.player.IPlayerInfo.get(guest);
-            thirst.setThirst(20);
-            ItemStack cup = full.copy().finishUsingItem(level, guest);
+            ItemStack cup = ItemStack.EMPTY; // TFC breaks one bottle in two hundred after a drink
+            for (int i = 0; i < 5 && cup.isEmpty(); i++) {
+                thirst.setThirst(20);
+                cup = full.copy().finishUsingItem(level, guest);
+            }
             check(cup.is(glass) && inBottle(cup).isEmpty() && thirst.getThirst() == 70F, "tea quenches thirst and leaves the bottle: " + thirst.getThirst());
             check(!guest.getActiveEffects().isEmpty(), "tea has its effect: " + guest.getActiveEffects());
 
@@ -2190,9 +2193,13 @@ public final class InGameTest {
             check(holder.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 200), now) == 200, "a glass bottle still takes water");
             ItemStack boiled = (ItemStack) call("ua.empirecraft.interactions.Glassware", "boiledWater", water);
             check(boiled.getHoverName().toString().contains("empirecraft.water.boiled") && !water.getHoverName().toString().contains("boiled"), "boiled water is named so: " + boiled.getHoverName());
-            thirst.setThirst(20);
-            boiled.finishUsingItem(level, guest);
-            check(thirst.getThirst() > 20F && inBottle(boiled).getAmount() == 100, "water is drunk as TFC does it: " + thirst.getThirst());
+            ItemStack left = ItemStack.EMPTY;
+            for (int i = 0; i < 5 && left.isEmpty(); i++) {
+                thirst.setThirst(20);
+                left = boiled.copy();
+                left.finishUsingItem(level, guest);
+            }
+            check(thirst.getThirst() > 20F && inBottle(left).getAmount() == 100, "water is drunk as TFC does it: " + thirst.getThirst());
             level.setBlockAndUpdate(at, air);
             level.setBlockAndUpdate(at.below(), air);
             level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
