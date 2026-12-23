@@ -45,6 +45,9 @@ versionRange="[1.5.4,)"
 ordering="AFTER"
 side="BOTH"
 
-[1.21.1-6.0.0,)"
+[[dependencies.townyrecruits]]
+modId="empirecraft_atlas"
+type="optional"
+versionRange="[1.0.0,)"
 ordering="AFTER"
 side="CLIENT"
