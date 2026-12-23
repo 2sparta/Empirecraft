@@ -16,13 +16,14 @@ import net.minecraft.network.FriendlyByteBuf;
  * @param sideA    the caption over the left signature, {@code sideB} over the right one
  * @param seal     the seal the player has at hand, or empty
  * @param lines    a passport's lines, "Назва|значення"
+ * @param paper    the picture of this kind of paper, "nonaggression" or "charter"; {@code sheet} says how the paper behaves
  * @param person   whose passport it is; {@code skin}, {@code skinSignature}: how they looked then
  */
 public record DocView(UUID id, String sheet, String heading, String kind, List<String> kinds, String above, String before,
                       String nationB, List<String> nations, String text, byte[] sigA, byte[] sigB, String sideA, String sideB,
                       String signerA, String signerB, boolean editable, boolean canSignA, boolean canSignB, boolean canStamp,
                       boolean canCopy, boolean hasSignature, String status, List<Mark> stamps, byte[] seal,
-                      List<String> lines, UUID person, String personName, String skin, String skinSignature) {
+                      List<String> lines, UUID person, String personName, String skin, String skinSignature, String paper) {
     public static final int MAX_TEXT = 4000;
 
     /** A seal on the paper; {@code x}, {@code y} is its centre in sheet units. */
@@ -64,6 +65,7 @@ public record DocView(UUID id, String sheet, String heading, String kind, List<S
         buf.writeUtf(personName, 64);
         buf.writeUtf(skin, 32767);
         buf.writeUtf(skinSignature, 4096);
+        buf.writeUtf(paper, 32);
     }
 
     public static DocView read(FriendlyByteBuf buf) {
@@ -72,7 +74,7 @@ public record DocView(UUID id, String sheet, String heading, String kind, List<S
                 buf.readByteArray(Ink.BYTES), buf.readByteArray(Ink.BYTES), buf.readUtf(128), buf.readUtf(128),
                 buf.readUtf(64), buf.readUtf(64), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(),
                 buf.readBoolean(), buf.readBoolean(), buf.readUtf(256), marks(buf), buf.readByteArray(Seal.BYTES),
-                strings(buf), buf.readUUID(), buf.readUtf(64), buf.readUtf(32767), buf.readUtf(4096));
+                strings(buf), buf.readUUID(), buf.readUtf(64), buf.readUtf(32767), buf.readUtf(4096), buf.readUtf(32));
     }
 
     private static void strings(FriendlyByteBuf buf, List<String> list) {

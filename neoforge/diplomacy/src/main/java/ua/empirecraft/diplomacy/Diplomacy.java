@@ -89,6 +89,10 @@ public final class Diplomacy {
                     Papers.openSignature(c.getSource().getPlayerOrException());
                     return 1;
                 }))
+                .then(Commands.literal("name").executes(c -> {
+                    People.open(c.getSource().getPlayerOrException());
+                    return 1;
+                }))
                 .then(Commands.literal("paper").executes(c -> {
                     Papers.giveBlank(c.getSource().getPlayerOrException());
                     return 1;

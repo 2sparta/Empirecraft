@@ -82,11 +82,7 @@ public final class Deeds {
     }
 
     private static String name(UUID player) {
-        var server = ServerLifecycleHooks.getCurrentServer();
-        ServerPlayer online = server.getPlayerList().getPlayer(player);
-        if (online != null) return online.getGameProfile().getName();
-        var cache = server.getProfileCache();
-        return cache == null ? "?" : cache.get(player).map(com.mojang.authlib.GameProfile::getName).orElse("гравець " + player.toString().substring(0, 8));
+        return People.nick(player);
     }
 
     private static Optional<LandBook.Land> land(DiploData.Doc doc) {
@@ -192,9 +188,19 @@ public final class Deeds {
     }
 
     private static List<String> lines(DiploData.Doc doc, Countries.Country country) {
-        String alliance = country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName();
-        return List.of("Ім'я|" + name(doc.who), "Держава|" + country.name(), "Альянс|" + alliance, "Титул|" + Ranks.describe(doc.who),
-                "Видано|" + date(doc.created), "Видав|" + doc.nameB);
+        List<String> out = new ArrayList<>();
+        People.Name name = People.of(doc.who);
+        if (name != null) {
+            out.add("Прізвище|" + name.surname());
+            out.add("Ім'я|" + name.name());
+            if (!name.patronymic().isEmpty()) out.add("По батькові|" + name.patronymic());
+        }
+        out.add("Ігровий нік|" + name(doc.who));
+        out.add("Держава|" + country.name());
+        out.add("Титул|" + Ranks.describe(doc.who));
+        String issuer = People.full(doc.author);
+        out.add("Видано|" + date(doc.created) + ", " + (issuer.isEmpty() ? doc.nameB : issuer));
+        return out;
     }
 
     private static String date(long at) {
@@ -247,7 +253,7 @@ public final class Deeds {
         byte[] sign = seal.get(DataComponents.CUSTOM_DATA).copyTag().getCompound(Seals.TAG).getByteArray("Seal");
         PacketDistributor.sendToPlayer(player, new Net.OpenDocument(new DocView(NOBODY, "seal", "Печатка", "", List.of(), "", "", "", List.of(), "",
                 new byte[0], new byte[0], "", "", "", "", false, false, false, false, false, false, "", List.of(), sign,
-                List.of(), NOBODY, "", "", "")));
+                List.of(), NOBODY, "", "", "", "")));
     }
 
     // ---- what a paper shows ----
@@ -337,7 +343,7 @@ public final class Deeds {
         return new DocView(doc.id, sheet(doc.kind), heading, kind, kinds, above, before, b, people, doc.text, Papers.ink(doc.sigA), Papers.ink(doc.sigB),
                 sideA, sideB, "LETTER".equals(doc.kind) ? "" : doc.nameA, "LETTER".equals(doc.kind) || "PASSPORT".equals(doc.kind) ? "" : doc.nameB,
                 editable, signA, signB, stamp, copy, Papers.hasSignature(me), Papers.shorten(status), Papers.marks(doc),
-                stamp ? Seals.sign(player) : new byte[0], lines, doc.who == null ? NOBODY : doc.who, doc.whoName, doc.skin, doc.skinSignature);
+                stamp ? Seals.sign(player) : new byte[0], lines, doc.who == null ? NOBODY : doc.who, doc.whoName, doc.skin, doc.skinSignature, doc.kind.toLowerCase(java.util.Locale.ROOT));
     }
 
     private static String sheet(String kind) {
@@ -425,7 +431,7 @@ public final class Deeds {
 
     private static String sign(ServerPlayer player, DiploData.Doc doc, boolean right, String text, byte[] ink) {
         UUID me = player.getUUID();
-        String name = player.getGameProfile().getName();
+        String name = People.signs(player);
         boolean rules = doc.a != null && Ranks.rules(doc.a, me);
         if ((right ? doc.sigB : doc.sigA) != null) return Papers.say(player, "§7Тут уже є підпис.");
         switch (doc.kind) {

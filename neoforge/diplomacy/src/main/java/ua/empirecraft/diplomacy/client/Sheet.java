@@ -13,13 +13,27 @@ final class Sheet {
     static final int MARGIN = 8;
     final ResourceLocation texture;
     final int w, h;
+    /** The picture was made for one kind of paper and has its own line above the signatures. */
+    final boolean own;
     float scale = 1;
     float left, top;
 
     Sheet(String texture, int w, int h) {
+        this.own = texture.startsWith("sheet_");
         this.texture = ResourceLocation.fromNamespaceAndPath("empirecraft_diplomacy", "textures/gui/" + texture + ".png");
         this.w = w;
         this.h = h;
+    }
+
+    /**
+     * The sheet of this very kind of paper, or the common one while the pack has no picture for it. Every kind has a
+     * paper of its own: {@code sheet_nonaggression.png}, {@code sheet_charter.png}, {@code sheet_passport.png}.
+     */
+    static Sheet of(String paper, String common, int w, int h) {
+        String own = "sheet_" + paper;
+        boolean drawn = !paper.isEmpty() && net.minecraft.client.Minecraft.getInstance().getResourceManager()
+                .getResource(ResourceLocation.fromNamespaceAndPath("empirecraft_diplomacy", "textures/gui/" + own + ".png")).isPresent();
+        return new Sheet(drawn ? own : common, w, h);
     }
 
     /** As large as the screen allows, in quarter steps so the font stays crisp; never above 2.5×. */
