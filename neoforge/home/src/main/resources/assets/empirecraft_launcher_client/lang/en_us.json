@@ -1,5 +1,7 @@
 {
-  "empirecraft.home.play": "Enter the realm",
+  "empirecraft.home.play": "Play on the server",
+  "empirecraft.home.solo": "Single player",
+  "empirecraft.home.solo_tip": "Your own worlds on this computer, without the server",
   "empirecraft.home.subtitle": "Forge your story",
   "empirecraft.home.welcome": "Empirecraft server",
   "empirecraft.home.skin": "Change skin",
