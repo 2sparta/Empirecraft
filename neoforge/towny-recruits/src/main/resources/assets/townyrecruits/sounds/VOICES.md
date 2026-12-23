@@ -321,7 +321,8 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 
 - `uk_UA-ukrainian_tts-medium`, 292 кліпів. Український корпус Ukrainian TTS, CC0. [Картка моделі](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/uk/uk_UA/ukrainian_tts/medium/MODEL_CARD)
 - `fr_FR-gilles-low`, 4 кліпів. French Single-speaker Speech Dataset від Bryan Park, CC0. [Картка моделі](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/fr/fr_FR/gilles/low/MODEL_CARD)
-- `no_NO-nvcc-medium`, 4 кліпів. Norwegian Voice Corpus, Språkbanken, CC0. [Картка моделі](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/no/no_NO/nvcc/medium/MODEL_CARD)
+- `no_NO-nvcc-medium`, 2 кліпів. Norwegian Voice Corpus, Språkbanken, CC0. [Картка моделі](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/no/no_NO/nvcc/medium/MODEL_CARD)
+- `no_NO-talesyntese-medium`, 2 кліпів. Norwegian Text-to-Speech Database, Språkbanken, CC0. [Картка моделі](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/no/no_NO/talesyntese/medium/MODEL_CARD)
 - `kk_KZ-iseke-x_low`, 4 кліпів. KazakhTTS від ISSAI, Nazarbayev University, CC BY 4.0. [Картка моделі](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/kk/kk_KZ/iseke/x_low/MODEL_CARD) · [KazakhTTS](https://github.com/IS2AI/Kazakh_TTS)
 - `ar_JO-clartts-medium`, 4 кліпів. ClArTTS, корпус класичної арабської, CC BY 4.0. [Картка моделі](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/ar/ar_JO/clartts/medium/MODEL_CARD) · [ClArTTS](https://www.clartts.com/)
 - `zh_CN-chaowen-medium`, 4 кліпів. OHF Voice Datasets, CC0. Базова модель Hi-Fi TTS, голос Cori Samuel, читач 92, CC BY 4.0. [Картка моделі](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/zh/zh_CN/chaowen/medium/MODEL_CARD) · [OHF Voice Datasets](https://github.com/OHF-Voice/voice-datasets) · [Hi-Fi TTS](https://www.openslr.org/109/)
@@ -344,7 +345,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | `rus/hurt_3.ogg` | Під кожухом пече! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `rus/hurt_4.ogg` | Рука заніміла! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `rus/hurt_5.ogg` | Ах, мій наруч! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `rus/kill_3.ogg` | Попід валом упав! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
+| `rus/kill_3.ogg` | Повалив його біля валу! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `rus/kill_4.ogg` | Ще один поліг! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `rus/kill_5.ogg` | Списа вже випустив! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `rus/hire_1.ogg` | Стаю в княжу дружину! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
@@ -403,10 +404,10 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | Файл у `voice/` | Репліка | Мова | Український переклад | Тембр | Модель і ліцензія |
 | --- | --- | --- | --- | --- | --- |
 | `northern/attack_5.ogg` | Ворог коло причалу! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `northern/attack_6.ogg` | Fienden ved brygga! | Норвезька | Ворог на причалі! | Б | `no_NO-nvcc-medium`, CC0 1.0 |
+| `northern/attack_6.ogg` | Se opp, fienden er her! | Норвезька | Стережіться, ворог тут! | Б | `no_NO-talesyntese-medium`, CC0 1.0 |
 | `northern/attack_7.ogg` | Чужі весла в затоці! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/attack_8.ogg` | На камені за щити! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `northern/charge_3.ogg` | Storm fram, menn! | Норвезька | Воїни, ідіть на приступ! | А | `no_NO-nvcc-medium`, CC0 1.0 |
+| `northern/charge_3.ogg` | Storm mot brygga! | Норвезька | На приступ до причалу! | А | `no_NO-talesyntese-medium`, CC0 1.0 |
 | `northern/charge_4.ogg` | Налягайте, берегові! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/order_4.ogg` | Вашу волю почув, ярле! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/order_5.ogg` | Зійдемось біля човнів! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
@@ -415,7 +416,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | `northern/hurt_4.ogg` | Суглоб палає! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/hurt_5.ogg` | Ремінь на шоломі луснув! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/kill_3.ogg` | Упав між веслами! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `northern/kill_4.ogg` | Скеля знову наша! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
+| `northern/kill_4.ogg` | Відбили скелю! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/kill_5.ogg` | Більше не підведеться! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/hire_1.ogg` | Я до твоєї дружини, ярле! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/hire_2.ogg` | Мій щит вашому причалу! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
@@ -430,7 +431,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | `northern/death_1.ogg` | Фіорде, прощай... | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/idle_1.ogg` | На фіорді білий вітер. | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `northern/idle_2.ogg` | Ковток меду зігрів би. | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `northern/idle_3.ogg` | Vinden er kald i kveld. | Норвезька | Цього вечора вітер холодний. | А | `no_NO-nvcc-medium`, CC0 1.0 |
+| `northern/idle_3.ogg` | Fjorden ligger stille. | Норвезька | Фіорд затих. | А | `no_NO-nvcc-medium`, CC0 1.0 |
 | `northern/idle_4.ogg` | Весло легше за цей щит. | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 
 ### Степ (`steppe`)
@@ -438,7 +439,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | Файл у `voice/` | Репліка | Мова | Український переклад | Тембр | Модель і ліцензія |
 | --- | --- | --- | --- | --- | --- |
 | `steppe/attack_5.ogg` | Пил на обрію, ворог! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `steppe/attack_6.ogg` | Жау көрінді! | Казахська | Показався ворог! | Б | `kk_KZ-iseke-x_low`, CC BY 4.0 |
+| `steppe/attack_6.ogg` | Жау келе жатыр! | Казахська | Ворог наближається! | Б | `kk_KZ-iseke-x_low`, CC BY 4.0 |
 | `steppe/attack_7.ogg` | Чужі вершники! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `steppe/attack_8.ogg` | За табун і вільний степ! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `steppe/charge_3.ogg` | Шабуылға шығыңдар! | Казахська | Рушайте в атаку! | А | `kk_KZ-iseke-x_low`, CC BY 4.0 |
@@ -465,7 +466,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | `steppe/death_1.ogg` | Степе, прийми мене... | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `steppe/idle_1.ogg` | Кумис у бурдюку зігрівся. | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `steppe/idle_2.ogg` | Мій кінь чує бурю. | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `steppe/idle_3.ogg` | Қымыз ішсем ғой. | Казахська | От би випити кумису. | А | `kk_KZ-iseke-x_low`, CC BY 4.0 |
+| `steppe/idle_3.ogg` | Қымыз бар ма? | Казахська | Є кумис? | А | `kk_KZ-iseke-x_low`, CC BY 4.0 |
 | `steppe/idle_4.ogg` | Скучив за димом юрти. | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 
 ### Схід (`eastern`)
@@ -543,7 +544,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | Файл у `voice/` | Репліка | Мова | Український переклад | Тембр | Модель і ліцензія |
 | --- | --- | --- | --- | --- | --- |
 | `chinese/attack_5.ogg` | Чужий стяг коло застави! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `chinese/attack_6.ogg` | 敌人来了！ | Мандаринська | Ворог іде! | Б | `zh_CN-chaowen-medium`, CC BY 4.0 |
+| `chinese/attack_6.ogg` | 前面有敌人！ | Мандаринська | Ворог попереду! | Б | `zh_CN-chaowen-medium`, CC BY 4.0 |
 | `chinese/attack_7.ogg` | Над баштою ворожий дим! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `chinese/attack_8.ogg` | До Великої стіни! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `chinese/charge_3.ogg` | 冲上去！ | Мандаринська | Кидайтесь уперед! | А | `zh_CN-chaowen-medium`, CC BY 4.0 |
@@ -584,7 +585,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | `japanese/charge_3.ogg` | 攻めかかれ！ | Японська | Ідіть на приступ! | А | `ja_JP-kokoro-medium`, CC0 1.0 |
 | `japanese/charge_4.ogg` | Щільніше, йдіть за стягом! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `japanese/order_4.ogg` | Даймьо, слово виконаю! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `japanese/order_5.ogg` | Готовий біля бамбуку! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
+| `japanese/order_5.ogg` | Чекаю біля бамбуку! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `japanese/order_6.ogg` | Послужу при перевалі! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `japanese/hurt_3.ogg` | Рана під шнурівкою! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `japanese/hurt_4.ogg` | Ой, моя гомілка! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
@@ -613,7 +614,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | Файл у `voice/` | Репліка | Мова | Український переклад | Тембр | Модель і ліцензія |
 | --- | --- | --- | --- | --- | --- |
 | `byzantine/attack_5.ogg` | Ворог на дорозі до порту! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `byzantine/attack_6.ogg` | Εχθροί στο λιμάνι! | Грецька | Вороги в гавані! | Б | `el_GR-rapunzelina-medium`, CC BY 4.0 |
+| `byzantine/attack_6.ogg` | Ο εχθρός έρχεται! | Грецька | Ворог насувається! | Б | `el_GR-rapunzelina-medium`, CC BY 4.0 |
 | `byzantine/attack_7.ogg` | Ворог під Феодосієвим муром! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `byzantine/attack_8.ogg` | Ромеї, зберіть щити! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `byzantine/charge_3.ogg` | Ορμήστε στα τείχη! | Грецька | Кидайтесь на мури! | А | `el_GR-rapunzelina-medium`, CC BY 4.0 |
@@ -633,7 +634,7 @@ Piper 1.9.2 синтезував репліки локально. FFmpeg зня�
 | `byzantine/follow_2.ogg` | Ідіть за мною до пристані! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `byzantine/hold_1.ogg` | Тримай пост біля палати! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `byzantine/hold_2.ogg` | Стійте біля морської брами! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
-| `byzantine/fire_1.ogg` | Стрілами вздовж гавані! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
+| `byzantine/fire_1.ogg` | Вогонь по гавані! | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `byzantine/fire_2.ogg` | Ціль за підмурком! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `byzantine/downed_1.ogg` | Підведіть мене до муру... | Українська | · | Б | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
 | `byzantine/revived_1.ogg` | Знову чую дзвони! | Українська | · | А | `uk_UA-ukrainian_tts-medium`, CC0 1.0 |
