@@ -1,5 +1,6 @@
 package ua.townyrecruits;
 
+import ua.empirecraft.townyforge.api.Battlefields;
 import com.talhanation.recruits.ClaimEvents;
 import com.talhanation.recruits.FactionEvents;
 import com.talhanation.recruits.entities.AbstractRecruitEntity;
@@ -368,12 +369,21 @@ public final class Bridge {
                   return null;
                }
 
-               return Policy.relation(var2.snapshot, var2.nation(var0), var2.nation(var1)) < 0;
+               UUID one = var2.nation(var0), other = var2.nation(var1);
+               return Policy.relation(var2.snapshot, one, other) < 0 || raid(var0, var1, one, other);
             }
          }
       } else {
          return null;
       }
+   }
+
+   /** The two countries are not at war, but fight in a raid, and both stand inside the raided place. */
+   private static boolean raid(LivingEntity var0, LivingEntity var1, UUID one, UUID other) {
+      if (one == null || other == null || Battlefields.all().isEmpty() || var0.level() != var1.level()) return false;
+      String dimension = var0.level().dimension().location().toString();
+      return Battlefields.fighting(dimension, var0.getX(), var0.getY(), var0.getZ(), one, other)
+         && Battlefields.fighting(dimension, var1.getX(), var1.getY(), var1.getZ(), one, other);
    }
 
    public boolean canHire(Player var1, AbstractRecruitEntity var2, boolean var3) {
