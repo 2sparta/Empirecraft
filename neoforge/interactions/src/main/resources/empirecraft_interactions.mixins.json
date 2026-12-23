@@ -12,7 +12,8 @@
     "PaviseDamageMixin",
     "GlassBottleDrinkMixin",
     "GlasswareNameMixin",
-    "KettleGlasswareMixin"
+    "KettleGlasswareMixin",
+    "IngredientItemsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
