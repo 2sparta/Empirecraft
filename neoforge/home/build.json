@@ -1,1 +1,9 @@
-{"name": "empirecraft-home-1.21.1-1.0.2.jar"}
+{
+  "name": "empirecraft-home-1.21.1-1.0.3.jar",
+  "prebuilt": {
+    "jar": "prebuilt/empirecraft-home-1.0.2-classes.jar",
+    "sources": [
+      "ua/**/*.java"
+    ]
+  }
+}

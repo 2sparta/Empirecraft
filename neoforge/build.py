@@ -157,10 +157,11 @@ def build(mod):
     classes.mkdir(parents=True)
     command = ["javac", "-encoding", "UTF-8", "-nowarn", "-proc:none",
                "--release", "21", "-d", str(classes), "-cp", os.pathsep.join([classpath(config), *extra_cp]), "-sourcepath", "", "-implicit:none", *map(str, sources)]
-    result = subprocess.run(command, text=True, capture_output=True)
-    if result.returncode:
-        print(result.stdout, result.stderr, sep="\n")
-        sys.exit(f"FAIL compile {mod.name}")
+    if sources:  # a module may be all prebuilt
+        result = subprocess.run(command, text=True, capture_output=True)
+        if result.returncode:
+            print(result.stdout, result.stderr, sep="\n")
+            sys.exit(f"FAIL compile {mod.name}")
 
     resources = mod / "src" / "main" / "resources"
     dist = HERE / "dist"

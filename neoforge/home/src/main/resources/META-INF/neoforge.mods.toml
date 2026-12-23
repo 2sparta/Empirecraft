@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/2sparta/EmpireCraftLauncher"
 
 [[mods]]
 modId="empirecraft_launcher_client"
-version="1.0.2"
+version="1.0.3"
 displayName="Empirecraft Home"
 displayTest="IGNORE_ALL_VERSION"
 description="Castle-hall home screen, server-only connect and Quick Skin framing for Empirecraft."
@@ -30,3 +30,6 @@ description="Castle-hall home screen, server-only connect and Quick Skin framing
     versionRange="[5.0.0,)"
     ordering="AFTER"
     side="CLIENT"
+
+[[mixins]]
+config="empirecraft_home.mixins.json"
