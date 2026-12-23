@@ -1274,13 +1274,15 @@ public final class InGameTest {
             }
         });
         double[] pace = new double[herd.length];
+        int[] clock = new int[1];
         STEPS.add(() -> wait = 10);
         STEPS.add(() -> {
             for (int i = 0; i < herd.length; i++) pace[i] = animals[i].getX();
+            clock[0] = server.getTickCount();
             wait = 8;
         });
         STEPS.add(() -> {
-            for (int i = 0; i < herd.length; i++) pace[i] = (animals[i].getX() - pace[i]) / 0.4;
+            for (int i = 0; i < herd.length; i++) pace[i] = (animals[i].getX() - pace[i]) * 20 / (server.getTickCount() - clock[0]);
             wait = 50;
         });
         STEPS.add(() -> {
