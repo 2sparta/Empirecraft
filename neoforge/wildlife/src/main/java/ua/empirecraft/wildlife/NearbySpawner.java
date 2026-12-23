@@ -29,11 +29,13 @@ public final class NearbySpawner {
     public void onServerTick(ServerTickEvent.Post event) {
         ServerLevel level = event.getServer().overworld();
         if (level.getGameTime() % PERIOD != 0) return;
+        if (!level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING)) return;
         List<Rules.Animal> rules = Rules.animals();
         if (rules.isEmpty()) return;
         int season = Climate.season(level);
         if (season < 0) return;
         for (ServerPlayer player : level.players()) {
+            if (player.isSpectator()) continue;
             tryPlayer(level, player, rules, season);
         }
     }
@@ -50,6 +52,8 @@ public final class NearbySpawner {
             BlockPos pos = findSpot(level, player, random, rule.water());
             if (pos == null) continue;
             if (!Rules.allows(rule, Climate.temperature(level, pos), Climate.rainfall(level, pos))) continue;
+            if (Rules.animalFor(rule.id()) == null && !net.minecraft.world.entity.SpawnPlacements.checkSpawnRules(
+                    rule.type(), level, MobSpawnType.NATURAL, pos, random)) continue;
             if (countNearby(level, player, rule.type()) >= NEARBY_CAP) continue;
             int count = rule.min() + random.nextInt(Math.max(1, rule.max() - rule.min() + 1));
             for (int i = 0; i < count; i++) spawnOne(level, pos, rule, random);
@@ -67,6 +71,7 @@ public final class NearbySpawner {
             BlockPos pos = new BlockPos(column.getX(), y, column.getZ());
             if (!level.isLoaded(pos)) continue;
             if (water) {
+                pos = pos.below();
                 if (!level.getFluidState(pos).is(FluidTags.WATER)) continue;
             } else {
                 if (!level.isEmptyBlock(pos) || !level.getBlockState(pos.below())
@@ -81,6 +86,7 @@ public final class NearbySpawner {
         Entity entity = rule.type().create(level);
         if (!(entity instanceof Mob mob)) return;
         mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+        if (!level.noCollision(mob)) return;
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
         level.addFreshEntity(mob);
     }

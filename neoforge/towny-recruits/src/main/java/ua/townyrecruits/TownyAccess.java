@@ -100,6 +100,7 @@ final class TownyAccess {
         ForgeResident person = snapshot.residents().get(player);
         if (person != null && person.town() != null) {
             ForgeTown town = snapshot.towns().get(person.town());
+            if (town != null && player.equals(town.mayor())) return true;
             ForgeNation nation = town == null || town.nation() == null ? null : snapshot.nations().get(town.nation());
             if (nation != null) {
                 ForgeTown capital = nation.capital() == null ? null : snapshot.towns().get(nation.capital());
@@ -162,38 +163,57 @@ final class TownyAccess {
         return new HashSet<>();
     }
 
+    /**
+     * Every town is a country and gets its own recruits faction. Countries of one nation are allies (the nation is
+     * the alliance); alliance treaties and unions make allies too, and a war between nations makes their countries
+     * enemies. Relations are read from the towns mod's store: a country's own nation is not in the JSON view.
+     */
     Policy.Snapshot snapshot() throws ReflectiveOperationException {
         commandAuthority.clear();
         if (!ready()) throw new IllegalStateException("townyforge is not ready");
         ForgeData snapshot = read(true);
-        Map<UUID, Policy.Nation> nations = new HashMap<>();
+        TownStore store = TownyForge.store();
+        Map<UUID, Policy.Nation> countries = new HashMap<>();
         Map<UUID, UUID> residents = new HashMap<>();
-        Map<UUID, Map<UUID, String>> members = new HashMap<>();
-        Map<UUID, Integer> towns = new HashMap<>();
-        for (ForgeTown town : snapshot.towns().values()) if (town.nation() != null) towns.merge(town.nation(), 1, Integer::sum);
-        for (ForgeResident person : snapshot.residents().values()) {
-            ForgeTown town = person.town() == null ? null : snapshot.towns().get(person.town());
-            if (town == null || town.nation() == null) continue;
-            residents.put(person.id(), town.nation());
-            members.computeIfAbsent(town.nation(), ignored -> new HashMap<>()).put(person.id(), person.name());
+        for (ForgeTown town : snapshot.towns().values()) {
+            TownStore.Town mine = store.towns.get(town.id());
+            if (mine == null) continue;
+            Map<UUID, String> members = new HashMap<>();
+            for (ForgeResident person : snapshot.residents().values()) {
+                if (!town.id().equals(person.town())) continue;
+                residents.put(person.id(), town.id());
+                members.put(person.id(), person.name());
+            }
+            Set<UUID> allies = new HashSet<>(), enemies = new HashSet<>();
+            for (TownStore.Town other : store.towns.values()) {
+                if (other.id.equals(town.id()) || mine.nation == null || other.nation == null) continue;
+                if (store.atWar(mine.nation, other.nation)) enemies.add(other.id);
+                else if (mine.nation.equals(other.nation) || store.sameUnion(mine.nation, other.nation)
+                        || store.treatyBetween(mine.nation, other.nation, Set.of("ALLIANCE")) != null) allies.add(other.id);
+            }
+            ForgeResident king = town.mayor() == null ? null : snapshot.residents().get(town.mayor());
+            countries.put(town.id(), new Policy.Nation(town.id(), town.name(), town.mayor() == null ? town.id() : town.mayor(),
+                    king == null ? "Towns" : king.name(), 1, Map.copyOf(members), Set.copyOf(enemies), Set.copyOf(allies)));
         }
-        for (ForgeNation nation : snapshot.nations().values()) {
-            ForgeTown capital = nation.capital() == null ? null : snapshot.towns().get(nation.capital());
-            UUID king = capital == null ? null : capital.mayor();
-            ForgeResident person = king == null ? null : snapshot.residents().get(king);
-            nations.put(nation.id(), new Policy.Nation(nation.id(), nation.name(), king == null ? nation.id() : king,
-                    person == null ? "Towns" : person.name(), towns.getOrDefault(nation.id(), 0),
-                    Map.copyOf(members.getOrDefault(nation.id(), Map.of())), Set.copyOf(nation.enemies()),
-                    Set.copyOf(nation.allies())));
-        }
-        return new Policy.Snapshot(Map.copyOf(nations), Map.copyOf(residents));
+        return new Policy.Snapshot(Map.copyOf(countries), Map.copyOf(residents));
     }
 
-    /** Wilderness is open; a claimed chunk is open only to the nation that holds it. */
-    boolean allowed(ServerLevel level, BlockPos pos, UUID nation) throws ReflectiveOperationException {
+    /** Wilderness is open; a claimed chunk is open to its own country and to countries of the same alliance. */
+    boolean allowed(ServerLevel level, BlockPos pos, UUID country) throws ReflectiveOperationException {
         if (!ready()) return false;
         TownStore.Town owner = TownyForge.townAt(level, pos);
-        return owner == null || nation != null && nation.equals(owner.nation);
+        if (owner == null) return true;
+        if (country == null) return false;
+        if (owner.id.equals(country)) return true;
+        TownStore.Town mine = TownyForge.store().towns.get(country);
+        return mine != null && mine.nation != null && mine.nation.equals(owner.nation);
+    }
+
+    /** The capital of a nation: recruits saved against a nation move to a country when this mod is updated. */
+    UUID capitalOf(UUID nation) {
+        TownStore store = TownyForge.store();
+        TownStore.Nation found = store == null ? null : store.nations.get(nation);
+        return found == null ? null : found.capital;
     }
 
     void close() {

@@ -1,0 +1,22 @@
+{
+  "empirecraft.home.play": "Играть на сервере",
+  "empirecraft.home.solo": "Одиночная игра",
+  "empirecraft.home.solo_tip": "Свои миры на этом компьютере, без сервера",
+  "empirecraft.home.subtitle": "Создай свою историю",
+  "empirecraft.home.welcome": "Сервер Empirecraft",
+  "empirecraft.home.skin": "Сменить скин",
+  "empirecraft.home.cape": "Плащ",
+  "empirecraft.home.skin_tip": "Выбрать скин или загрузить свой PNG",
+  "empirecraft.home.cape_tip": "Выбрать плащ для своего персонажа",
+  "empirecraft.home.rotate_left": "Повернуть влево",
+  "empirecraft.home.rotate_right": "Повернуть вправо",
+  "empirecraft.home.rotate_hint": "Потяни для поворота · R: сбросить",
+  "empirecraft.home.waist": "По пояс",
+  "empirecraft.home.full": "В полный рост",
+  "empirecraft.home.armor": "Броня",
+  "empirecraft.home.skin_only": "Только скин",
+  "empirecraft.home.framing_tip": "Переключить крупный план и полный рост",
+  "empirecraft.home.armor_tip": "Показать или скрыть последний комплект брони с нашего сервера",
+  "empirecraft.home.armor_cached": "Последний комплект с сервера",
+  "empirecraft.home.armor_empty": "Зайди на сервер, чтобы сохранить броню"
+}

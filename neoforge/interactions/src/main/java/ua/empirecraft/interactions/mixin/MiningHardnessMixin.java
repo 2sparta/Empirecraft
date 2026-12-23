@@ -12,7 +12,7 @@ import ua.empirecraft.interactions.MaterialBalance;
 
 @Mixin(value = BlockBehaviour.BlockStateBase.class, remap = false)
 public abstract class MiningHardnessMixin {
-    @Inject(method = "m_60800_", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "getDestroySpeed", at = @At("RETURN"), cancellable = true)
     private void empirecraft$mining(BlockGetter level, BlockPos pos, CallbackInfoReturnable<Float> result) {
         var material = MaterialBalance.of(((BlockState) (Object) this).getBlock());
         if (material != null && result.getReturnValue() >= 0) {

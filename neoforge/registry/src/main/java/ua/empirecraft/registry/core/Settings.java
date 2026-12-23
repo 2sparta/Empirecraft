@@ -30,8 +30,14 @@ public final class Settings {
     /** Поселення може реєструвати лише голова країни (мер). false — будь-який житель. */
     public boolean onlyLeaderRegistersSettlements = false;
 
+    /** Реєструвати можуть глава, його довірена особа, власник землі або той, кому дали дозвіл. false: будь-який житель. */
+    public boolean landRights = true;
+
     /** Країна розбійницька, якщо назва має вигляд «<слово>_Назва» або «Назва_<слово>». */
     public List<String> banditWords = List.of("Розбійники", "Rozbiynyky", "Разбойники");
+
+    /** Changing the country's culture or religion after the first (free) choice, in the recruits' currency (gold coins). The form of government is always free. */
+    public int stateChangeCost = 10;
 
     public int citiesPerCountry = 3;
     public int fortressesPerCity = 3;
@@ -44,6 +50,9 @@ public final class Settings {
     /** Settlement type → building that must be accepted there before any other building (city: town hall). */
     public java.util.Map<String, String> firstBuilding = new java.util.LinkedHashMap<>(java.util.Map.of("city", "town_hall"));
 
+    /** Buildings of villages and fortresses need a town hall in the city they belong to (Settings.firstBuilding has the same for the city itself). */
+    public boolean countrysideNeedsTownHall = true;
+
     // ---- Growth of countries (stage 3): what accepted buildings give to the town stats ----
     /** Village development needed for levels 2, 3, 4, 5. */
     public double[] villageLevels = {3, 6, 9, 12};
@@ -54,6 +63,11 @@ public final class Settings {
     public double villageManpowerPerCycle = 4;
     public double villageManpowerCycleDays = 3;
     public double villageManpowerPerLevel = 0.25;
+
+    /** Шпиталь лікує поранених рекрутів держави й союзників: радіус у блоках (0 = не лікує), скільки здоров'я і раз на скільки секунд. */
+    public int hospitalRadius = 16;
+    public double hospitalHealth = 1;
+    public int hospitalSeconds = 10;
 
     /** Відстані з правил сервера. За замовчуванням лише попередження для адміністратора, не заборона. */
     public boolean enforceDistances = false;

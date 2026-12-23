@@ -36,53 +36,18 @@ class BanditTerritoriesTest {
         assertFalse(BanditNames.matches(null));
     }
 
-    @Test void exactSixteenBlockThresholdAndMovementWithinSameChunk() {
-        var bandits = new BanditTerritories(source(land("a", "Розбійники_Січ", 16, new ClaimGeometry.Cell(2, 0))));
-        assertTrue(bandits.nearby(WORLD, 15.999, 8).isEmpty());
-        assertEquals(Set.of("a"), bandits.nearby(WORLD, 16, 8));
-        assertEquals(Set.of("a"), bandits.nearby(WORLD, 48, 8));
-        assertEquals(Set.of("a"), bandits.nearby(WORLD, 64, 8));
-        assertTrue(bandits.nearby(WORLD, 64.001, 8).isEmpty());
-        assertEquals(ClaimKnowledge.Chunk.at(WORLD, 64, 8), ClaimKnowledge.Chunk.at(WORLD, 65, 8));
-        assertTrue(bandits.nearby(WORLD, 65, 8).isEmpty());
-    }
-
-    @Test void diagonalDistanceIsEuclideanAndHolesRemainWilderness() {
-        var bandits = new BanditTerritories(source(land("a", "Rozbiynyky_A", 16, new ClaimGeometry.Cell(0, 0))));
-        assertEquals(Set.of("a"), bandits.nearby(WORLD, -9, -12));
-        assertTrue(bandits.nearby(WORLD, -12, -12).isEmpty());
-        var ring = new HashSet<ClaimGeometry.Cell>();
-        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++)
-            if (Math.abs(x) == 3 || Math.abs(z) == 3) ring.add(new ClaimGeometry.Cell(x, z));
-        var donut = new BanditTerritories(source(land("a", "Rozbiynyky_A", 16, ring.toArray(ClaimGeometry.Cell[]::new))));
-        assertTrue(donut.nearby(WORLD, 8, 8).isEmpty());
-        assertEquals(Set.of("a"), donut.nearby(WORLD, 40, 8));
-    }
-
-    @Test void insideLargeTerritoryAndNonstandardTownyCells() {
-        for (int size : List.of(1, 3, 16, 17, 32, 1024)) {
-            var bandits = new BanditTerritories(source(land("a", "РозбійникиA", size, new ClaimGeometry.Cell(-1, -1))));
-            assertEquals(Set.of("a"), bandits.nearby(WORLD, -size / 2.0, -size / 2.0));
-            assertEquals(Set.of("a"), bandits.nearby(WORLD, -size - 16, -0.5));
-            assertTrue(bandits.nearby(WORLD, -size - 16.01, -0.5).isEmpty());
-            assertEquals(Set.of("a"), bandits.nearby(WORLD, 16, -0.5));
-            assertTrue(bandits.nearby(WORLD, 16.01, -0.5).isEmpty());
-        }
-    }
-
-    @Test void revealsOnlyNearbyCountryInCurrentDimensionForEachPlayerAndMode() {
+    @Test void onlyTheBandItselfSeesItsLandInItsDimension() {
         var rows = source(land("a", "РозбійникиA", 16, new ClaimGeometry.Cell(0, 0), new ClaimGeometry.Cell(100, 0)),
                 land("b", "BРазбойники", 16, new ClaimGeometry.Cell(200, 0)), marker("a", "★ Столиця: Січ"));
         var bandits = new BanditTerritories(rows);
         for (var mode : MapMode.values()) {
-            var near = bandits.visible(mode, WORLD, bandits.nearby(WORLD, -16, 8));
-            assertEquals(2, near.size());
-            assertTrue(near.stream().allMatch(c -> c.banditNation().equals("a")));
-            assertTrue(near.stream().anyMatch(c -> c.cells().contains(new ClaimGeometry.Cell(100, 0))));
-            assertTrue(bandits.visible(mode, WORLD, bandits.nearby(WORLD, -17, 8)).isEmpty());
-            assertTrue(bandits.visible(mode, "minecraft:the_nether", bandits.nearby("minecraft:the_nether", 0, 0)).isEmpty());
+            var own = bandits.visible(mode, WORLD, Set.of("a"));
+            assertEquals(2, own.size());
+            assertTrue(own.stream().allMatch(c -> c.banditNation().equals("a")));
+            assertTrue(own.stream().anyMatch(c -> c.cells().contains(new ClaimGeometry.Cell(100, 0))));
+            assertTrue(bandits.visible(mode, WORLD, Set.of()).isEmpty(), "a stranger sees nothing, wherever they stand");
+            assertTrue(bandits.visible(mode, "minecraft:the_nether", Set.of("a")).isEmpty());
         }
-        assertTrue(bandits.nearby(WORLD, 100, 100).isEmpty(), "Markers do not extend the detection radius");
     }
 
     @Test void townsAndTradeLayersUseNationIdentityRatherThanTheirOwnNames() {
@@ -92,8 +57,8 @@ class BanditTerritoriesTest {
         rows.put(MapMode.TRADE, Map.of("trade", marker("a", "Торговий центр")));
         var bandits = new BanditTerritories(rows);
         for (var mode : MapMode.values()) {
-            assertEquals(1, bandits.visible(mode, WORLD, bandits.nearby(WORLD, 8, 8)).size());
-            assertTrue(bandits.visible(mode, WORLD, bandits.nearby(WORLD, 1000, 1000)).isEmpty());
+            assertEquals(1, bandits.visible(mode, WORLD, Set.of("a")).size());
+            assertTrue(bandits.visible(mode, WORLD, Set.of()).isEmpty());
         }
     }
 
@@ -129,7 +94,7 @@ class BanditTerritoriesTest {
         var index = new ClaimIndex(source(town)); var memory = new ClaimKnowledge();
         memory.observe(ClaimKnowledgeTest.HOME, index.observe(ClaimKnowledgeTest.HOME), 1);
         assertEquals(1, ClaimKnowledge.claims(ClaimKnowledge.restore(memory.snapshot()).snapshot(), MapMode.KINGDOMS).size());
-        assertTrue(new BanditTerritories(source(town)).nearby(WORLD, 8, 8).isEmpty());
+        assertTrue(new BanditTerritories(source(town)).visible(MapMode.KINGDOMS, WORLD, Set.of("a", "")).isEmpty());
     }
 
     @Test void legacyMigrationPreservesNeighbouringCountryInTheSameMinecraftChunk() {

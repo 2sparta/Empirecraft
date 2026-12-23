@@ -5,5 +5,6 @@
   "empirecraft.table.private": "Приватний стіл. Нові місця доступні власнику.",
   "empirecraft.animal.pen.look": "Наведіть приціл на приручену тварину, яка вам належить.",
   "empirecraft.animal.pen.set": "Позначено місце, куди тварина бігтиме під час тривоги.",
-  "empirecraft.animal.pen.clear": "Місце укриття тварини скинуто."
+  "empirecraft.animal.pen.clear": "Місце укриття тварини скинуто.",
+  "empirecraft.water.boiled": "Кип'ячена вода"
 }

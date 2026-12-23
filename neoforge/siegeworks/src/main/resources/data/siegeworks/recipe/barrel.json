@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "result": {
+    "id": "siegeworks:barrel",
+    "count": 1
+  }
+}

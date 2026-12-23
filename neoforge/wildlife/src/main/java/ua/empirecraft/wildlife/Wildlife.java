@@ -11,11 +11,15 @@ public final class Wildlife {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Wildlife() {
-        Rules.load();
+        NeoForge.EVENT_BUS.addListener(this::serverStarting);
         NeoForge.EVENT_BUS.register(new SpawnGate());
         NeoForge.EVENT_BUS.register(new BeastHealth());
         NeoForge.EVENT_BUS.register(new PredatorAggro());
         NeoForge.EVENT_BUS.register(new NearbySpawner());
         NeoForge.EVENT_BUS.register(new PlantSeeder());
+    }
+
+    private void serverStarting(net.neoforged.neoforge.event.server.ServerStartingEvent event) {
+        Rules.load();
     }
 }

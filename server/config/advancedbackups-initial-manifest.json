@@ -1,0 +1,5 @@
+{
+  "general": { "activity": false },
+  "differential": { "chainLength": 0, "lastBackup": 0, "hashList": { "hashes": {} } },
+  "incremental": { "chainLength": 0, "lastBackup": 0, "hashList": { "hashes": {} } }
+}

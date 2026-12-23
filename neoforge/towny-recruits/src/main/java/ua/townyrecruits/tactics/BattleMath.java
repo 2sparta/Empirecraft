@@ -43,6 +43,13 @@ public final class BattleMath {
       return var6 > var4 && var6 > 0.0 ? new double[]{var0 * var4 / var6, var2 * var4 / var6} : new double[]{var0, var2};
    }
 
+   /** The launch that puts an arrow {@code (x, y, z)} away after exactly {@code ticks} ticks. */
+   public static TacticalMath.Flight arrowIn(double x, double y, double z, int ticks) {
+      double drag = (1.0 - Math.pow(0.99, ticks)) / 0.01;
+      double drop = 0.05 * (ticks - drag) / 0.01;
+      return new TacticalMath.Flight(x / drag, (y + drop) / drag, z / drag, ticks);
+   }
+
    public static TacticalMath.Flight arrow(double var0, double var2, double var4, double var6) {
       for (int var8 = 1; var8 <= 60; var8++) {
          double var9 = (1.0 - Math.pow(0.99, (double)var8)) / 0.01;

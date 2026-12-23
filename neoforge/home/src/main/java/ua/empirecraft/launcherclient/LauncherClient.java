@@ -5,7 +5,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -81,7 +80,7 @@ public final class LauncherClient {
         }
         @SubscribeEvent
         public static void opening(ScreenEvent.Opening event) {
-            if (event.getNewScreen() instanceof TitleScreen || event.getNewScreen() instanceof SelectWorldScreen || event.getNewScreen() instanceof JoinMultiplayerScreen)
+            if (event.getNewScreen() instanceof TitleScreen || event.getNewScreen() instanceof JoinMultiplayerScreen)
                 event.setNewScreen(new EmpireHome());
         }
         @SubscribeEvent

@@ -5,9 +5,9 @@ issueTrackerURL="https://github.com/2sparta/Empirecraft/issues"
 
 [[mods]]
 modId="empirecraft_corpse_armor"
-version="1.0.1"
+version="1.1.0"
 displayName="Empirecraft Corpse Armour"
-description='''Layered armour on recruits and in corpses: extra wardrobe slots everywhere and quick loot.'''
+description='''Every armour layer of a dead recruit is its own entry in the corpse.'''
 
 [[dependencies.empirecraft_corpse_armor]]
 modId="neoforge"
@@ -36,3 +36,13 @@ type="required"
 versionRange="[1.2,)"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.empirecraft_corpse_armor]]
+modId="recruits"
+type="required"
+versionRange="[1.15,2)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="empirecraft-corpse-armor.mixins.json"

@@ -5,6 +5,8 @@ public record HomeLayout(int width, int height, int margin, int panelWidth,
                          int buttonX, int buttonWidth, int firstButtonY, int buttonHeight,
                          int stageLeft, int stageRight, int characterX, int feetY, int scale,
                          int appearanceY, int appearanceWidth, int clipTop, int clipBottom, boolean closeUp) {
+    /** Server, single player, options, quit. */
+    public static final int BUTTONS = 4;
     public static HomeLayout of(int width, int height) { return of(width,height,true); }
     public static HomeLayout of(int width, int height, boolean closeUp) {
         int margin = Math.max(8, Math.min(28, width / 40));
@@ -16,7 +18,7 @@ public record HomeLayout(int width, int height, int margin, int panelWidth,
         int feet = closeUp ? bottom + (int)(scale*.75) : bottom - 4;
         int buttonHeight = height < 300 ? 22 : 27;
         int first = Math.max(87, height * 45 / 100);
-        first = Math.min(first, height - margin - (buttonHeight + 6) * 3 - 14);
+        first = Math.min(first, height - margin - (buttonHeight + 6) * BUTTONS - 8);
         return new HomeLayout(width, height, margin, panel, margin + 14, panel - 28,
             first, buttonHeight, stageLeft, stageRight, (stageLeft + stageRight) / 2,
             feet, scale, height - 35, Math.min(98, (stageWidth - 6) / 2), top, bottom, closeUp);

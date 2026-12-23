@@ -12,7 +12,8 @@ public final class StatsSettings {
     public String _comment = "Показники міст (етап 3). Формат рядків: {current} поточне, {daily} приріст за добу зі знаком, "
             + "{used} використано, {limit} ліміт. Ціни найму: manpower — людський ресурс, development — розвиток (злитки бере сам Villager Recruits за "
             + "config/recruits-server.toml: RecruitCurrency, RecruitCost, ShieldmanCost). Ключ unit — "
-            + "id сутності з recruits (recruit, recruit_shieldman, bowman…), default — для решти.";
+            + "id сутності з recruits (recruit, recruit_shieldman, bowman…), default — для решти. "
+            + "banditMembers — максимум учасників розбійницької країни (банди), 0 — без обмеження.";
 
     public String formatDevelopment = "{current} / {daily}";
     public String formatManpower = "{current} / {daily}";
@@ -36,6 +37,10 @@ public final class StatsSettings {
     public boolean warNeedsAdmin = true;
     /** Treaties (/diplo offer|sign) need this unlock from an accepted building, e.g. the diplomacy table. Empty = no gate. */
     public String treatyUnlock = "diplomacy";
+    /** Treaties are made on sealed papers only (empirecraft_diplomacy): /diplo offer, peace and sign are refused. */
+    public boolean treatiesOnPaper = true;
+    /** At most this many residents in a bandit country (a band). 0 = no limit. */
+    public int banditMembers = 8;
 
     public Map<String, Cost> costs = defaults();
 

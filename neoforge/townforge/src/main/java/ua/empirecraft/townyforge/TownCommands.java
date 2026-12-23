@@ -23,7 +23,7 @@ public final class TownCommands {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         var town = dispatcher.register(Commands.literal("town")
                 .then(Commands.literal("provision")
-                        .executes(TownCommands::provisionStatus)
+                        .executes(TownCommands::provisionChest)
                         .then(Commands.literal("status").executes(TownCommands::provisionStatus))
                         .then(Commands.literal("deposit").executes(TownCommands::provisionDeposit)))
                 .then(Commands.literal("new")
@@ -35,6 +35,15 @@ public final class TownCommands {
                 .then(Commands.literal("list").executes(TownCommands::list))
                 .then(Commands.literal("add")
                         .then(Commands.argument("player", EntityArgument.player()).executes(TownCommands::add)))
+                .then(ResidentCommands.kick())
+                .then(ResidentCommands.residents())
+                .then(ResidentCommands.trust())
+                .then(ResidentCommands.untrust())
+                .then(ResidentCommands.rights())
+                .then(ResidentCommands.guest())
+                .then(ResidentCommands.say())
+                .then(ResidentCommands.here())
+                .then(ResidentCommands.help())
                 .then(Commands.literal("leave").executes(TownCommands::leave))
                 .then(Commands.literal("heir")
                         .then(Commands.literal("accept").executes(TownCommands::acceptHeir))
@@ -207,8 +216,10 @@ public final class TownCommands {
         ChunkPos chunk = player.chunkPosition();
         town.claims.add(TownStore.claimKey(player.level().dimension().location().toString(), chunk.x, chunk.z));
         store.towns.put(town.id, town);
+        store.wrap(town);
         store.setDirty();
-        say(context, "Місто " + name + " засновано, чанк під вами закріплено");
+        say(context, "§6Державу «" + name + "» засновано! §rВи її правитель, а ділянка під вами тепер ваша земля. "
+                + "Далі: §e/t claim§r, щоб розширити землі, і §e/t menu§r, щоб керувати державою.");
         return 1;
     }
 
@@ -221,19 +232,12 @@ public final class TownCommands {
             say(context, "Спершу заснуйте місто: /town new <назва>");
             return 0;
         }
-        if (!town.mayor.equals(player.getUUID())) {
-            say(context, "Закріплювати землю може лише мер");
+        if (!ua.empirecraft.townyforge.api.Rights.may(town, player.getUUID(), ua.empirecraft.townyforge.api.Rights.Right.CLAIM)) {
+            say(context, "Розширювати землі може глава держави, довірена особа або той, кому дано це право");
             return 0;
         }
         String dimension = player.level().dimension().location().toString();
         ChunkPos chunk = player.chunkPosition();
-        // Claims are a cost and a border: one chunk per resident, and every new
-        // chunk has to touch the town or it turns into a scatter of outposts.
-        int limit = Math.max(4, town.residents.size() * 4);
-        if (town.claims.size() >= limit) {
-            say(context, "Ліміт міста — " + limit + " чанків; приймайте жителів, щоб розширити");
-            return 0;
-        }
         if (store.townAt(dimension, chunk.x, chunk.z) != null) {
             say(context, "Цей чанк уже зайнятий");
             return 0;
@@ -286,29 +290,9 @@ public final class TownCommands {
             return 0;
         }
         TownStore.Nation nation = town.nation == null ? null : store.nations.get(town.nation);
-        var server = context.getSource().getServer();
-        java.util.function.Function<UUID, String> nameOf = id -> {
-            var online = server.getPlayerList().getPlayer(id);
-            return online != null ? online.getGameProfile().getName() : id.toString().substring(0, 8);
-        };
-        java.util.List<String> residentNames = new java.util.ArrayList<>();
-        for (UUID id : town.residents) residentNames.add(nameOf.apply(id));
-        String province = "";
-        for (TownStore.Province p : store.provinces.values()) {
-            if (town.id.equals(p.center)) { province = p.name; break; }
-        }
-        say(context, "§6===== [ §e" + town.name + " §6] =====");
-        say(context, "§7Мер: §f" + nameOf.apply(town.mayor));
-        say(context, "§7Жителі §8(§f" + town.residents.size() + "§8): §f" + String.join("§7, §f", residentNames));
-        say(context, "§7Нація: §f" + (nation == null ? "немає" : nation.name)
-                + (province.isEmpty() ? "" : " §7· Провінція: §f" + province));
-        say(context, "§7Чанки: §f" + town.claims.size() + " §7· Скарбниця: §f" + Markets.format(town.treasury) + " ЗО"
-                + " §7· Податок: §f" + Markets.format(town.tax) + " ЗО" + "§7/день");
-        for (String line : ua.empirecraft.townyforge.api.Stats.lines(town.id)) {
-            int colon = line.indexOf(": ");
-            say(context, colon > 0 ? "§7" + line.substring(0, colon + 1) + " §f" + line.substring(colon + 2) : "§7" + line);
-        }
-        say(context, "§8======================");
+        say(context, town.name + " · жителів " + town.residents.size() + " · чанків " + town.claims.size()
+                + " · нація: " + (store.isAlliance(nation) ? nation.name : "немає"));
+        for (String line : ua.empirecraft.townyforge.api.Stats.lines(town.id)) say(context, line);
         return 1;
     }
 
@@ -319,9 +303,14 @@ public final class TownCommands {
             say(context, "Міст ще немає");
             return 1;
         }
+        // Bands are secret: only their own people and the operators see them in the list.
+        ServerPlayer reader = context.getSource().getPlayer();
+        boolean all = reader == null || reader.hasPermissions(2);
         StringBuilder text = new StringBuilder("Міста: ");
-        for (TownStore.Town town : store.towns.values())
+        for (TownStore.Town town : store.towns.values()) {
+            if (!all && !town.residents.contains(reader.getUUID()) && ua.empirecraft.townyforge.api.Stats.view(town.id).bandit()) continue;
             text.append(town.name).append(" (").append(town.claims.size()).append(") ");
+        }
         say(context, text.toString().trim());
         return 1;
     }
@@ -331,23 +320,14 @@ public final class TownCommands {
         TownStore store = TownyForge.store();
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
-        if (town == null || !town.mayor.equals(player.getUUID())) {
-            say(context, "Приймати жителів може лише мер");
-            return 0;
-        }
-        if (town.hungryDays >= Provisions.GROWTH_STOP_DAY) {
-            say(context, "Місто голодує — спершу наповніть комору: /provision deposit");
-            return 0;
-        }
         ServerPlayer guest = EntityArgument.getPlayer(context, "player");
-        if (store.townOf(guest.getUUID()) != null) {
-            say(context, "Гравець уже в місті");
+        String error = town == null ? "Ви не в державі." : ua.empirecraft.townyforge.api.Rights.add(town.id, player.getUUID(), guest.getUUID());
+        if (error != null) {
+            say(context, error);
             return 0;
         }
-        town.residents.add(guest.getUUID());
-        store.setDirty();
         say(context, guest.getGameProfile().getName() + " приєднався до " + town.name);
-        guest.displayClientMessage(Component.literal("Вас прийнято до міста " + town.name), false);
+        guest.displayClientMessage(Component.literal("Вас прийнято до міста " + town.name + ". Меню держави: /t menu"), false);
         return 1;
     }
 
@@ -365,6 +345,7 @@ public final class TownCommands {
             return 0;
         }
         town.residents.remove(player.getUUID());
+        town.personal.remove(player.getUUID());
         store.setDirty();
         say(context, "Ви вийшли з міста " + town.name);
         return 1;
@@ -573,8 +554,9 @@ public final class TownCommands {
             say(context, "Націю засновує мер міста");
             return 0;
         }
-        if (town.nation != null) {
-            say(context, "Місто вже в нації");
+        TownStore.Nation own = town.nation == null ? null : store.nations.get(town.nation);
+        if (store.isAlliance(own)) {
+            say(context, "Місто вже в альянсі");
             return 0;
         }
         String name = StringArgumentType.getString(context, "name");
@@ -582,36 +564,27 @@ public final class TownCommands {
             say(context, "Назва — лише літери (зокрема кирилиця), цифри, «_» і «-», без пробілів");
             return 0;
         }
-        if (name.length() < 3 || name.length() > 24 || store.nationByName(name) != null) {
+        TownStore.Nation taken = store.nationByName(name);
+        if (name.length() < 3 || name.length() > 24 || taken != null && taken != own) {
             say(context, "Назва нації вільна й від 3 до 24 символів");
             return 0;
         }
-        TownStore.Nation nation = new TownStore.Nation(UUID.randomUUID(), name, town.id);
-        store.nations.put(nation.id, nation);
-        town.nation = nation.id;
+        if (own != null) { // the country's own nation becomes the alliance: wars and treaties stay
+            own.name = name;
+            own.own = false;
+        } else {
+            store.newNation(name, town);
+        }
         store.setDirty();
         say(context, "Націю " + name + " засновано, столиця — " + town.name);
         return 1;
     }
 
-    private static int joinNation(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer player = player(context);
-        TownStore store = TownyForge.store();
-        if (store == null) return 0;
-        TownStore.Town town = store.townOf(player.getUUID());
-        if (town == null || !town.mayor.equals(player.getUUID())) {
-            say(context, "До нації місто приводить мер");
-            return 0;
-        }
-        TownStore.Nation nation = store.nationByName(StringArgumentType.getString(context, "name"));
-        if (nation == null) {
-            say(context, "Такої нації немає");
-            return 0;
-        }
-        town.nation = nation.id;
-        store.setDirty();
-        say(context, town.name + " увійшло до " + nation.name);
-        return 1;
+    /** Nobody walks into an alliance: the newcomer and every country already in it sign a treaty paper. */
+    private static int joinNation(CommandContext<CommandSourceStack> context) {
+        say(context, "Вступ до альянсу лише за договором: §e/t menu§r, «Дипломатія: аркуш договору», вид «Договір про вступ "
+                + "до альянсу». Його підписують держава, що вступає, і всі держави альянсу.");
+        return 0;
     }
 
     private static int leaveNation(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -624,12 +597,17 @@ public final class TownCommands {
             return 0;
         }
         TownStore.Nation nation = store.nations.get(town.nation);
-        if (nation != null && town.id.equals(nation.capital)) {
+        if (!store.isAlliance(nation)) {
+            say(context, "Ваша держава не в альянсі");
+            return 0;
+        }
+        if (town.id.equals(nation.capital)) {
             say(context, "Столиця не виходить із власної нації");
             return 0;
         }
-        say(context, town.name + " вийшло з " + (nation == null ? "нації" : nation.name));
+        say(context, town.name + " вийшло з " + nation.name);
         town.nation = null;
+        store.wrap(town);
         store.setDirty();
         return 1;
     }
@@ -640,7 +618,7 @@ public final class TownCommands {
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
         TownStore.Nation nation = town == null || town.nation == null ? null : store.nations.get(town.nation);
-        if (nation == null) {
+        if (!store.isAlliance(nation)) {
             say(context, "Ваше місто не в нації");
             return 0;
         }
@@ -655,12 +633,13 @@ public final class TownCommands {
     private static int nationList(CommandContext<CommandSourceStack> context) {
         TownStore store = TownyForge.store();
         if (store == null) return 0;
-        if (store.nations.isEmpty()) {
+        if (store.nations.values().stream().noneMatch(store::isAlliance)) {
             say(context, "Націй ще немає");
             return 1;
         }
         StringBuilder text = new StringBuilder("Нації: ");
-        for (TownStore.Nation nation : store.nations.values()) text.append(nation.name).append(' ');
+        for (TownStore.Nation nation : store.nations.values())
+            if (store.isAlliance(nation)) text.append(nation.name).append(' ');
         say(context, text.toString().trim());
         return 1;
     }
@@ -1103,6 +1082,14 @@ public final class TownCommands {
         return 1;
     }
 
+    /** Status, then the larder chest to put food in. */
+    private static int provisionChest(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        if (provisionStatus(context) == 0) return 0;
+        ServerPlayer player = player(context);
+        ProvisionChest.open(player, TownyForge.store().townOf(player.getUUID()));
+        return 1;
+    }
+
     private static int provisionDeposit(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
         TownStore store = TownyForge.store();
@@ -1113,8 +1100,13 @@ public final class TownCommands {
             return 0;
         }
         long added = Provisions.deposit(town, player);
-        if (added <= 0) {
-            say(context, "У руці немає їжі");
+        if (added == 0) {
+            // nothing edible in hand: the larder chest takes food from anywhere in the inventory
+            ProvisionChest.open(player, town);
+            return 1;
+        }
+        if (added < 0) {
+            say(context, "Зіпсовану їжу не можна здати в комору");
             return 0;
         }
         store.setDirty();
@@ -1342,6 +1334,10 @@ public final class TownCommands {
 
     private static int offerTreaty(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
+        if (DiploRules.onPaper()) {
+            say(context, DiploRules.PAPER_ONLY);
+            return 0;
+        }
         TownStore store = TownyForge.store();
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
@@ -1356,9 +1352,9 @@ public final class TownCommands {
             say(context, locked);
             return 0;
         }
-        TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
+        TownStore.Nation other = store.realm(StringArgumentType.getString(context, "nation"));
         if (other == null || other.id.equals(mine.id)) {
-            say(context, "Такої нації немає");
+            say(context, "Такої держави немає");
             return 0;
         }
         String kind = switch (StringArgumentType.getString(context, "kind").toLowerCase(java.util.Locale.ROOT)) {
@@ -1408,7 +1404,7 @@ public final class TownCommands {
             say(context, DiploRules.WAR_BY_ADMIN);
             return 0;
         }
-        TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
+        TownStore.Nation other = store.realm(StringArgumentType.getString(context, "nation"));
         if (other == null || other.id.equals(mine.id)) {
             say(context, "Такої нації немає");
             return 0;
@@ -1440,6 +1436,10 @@ public final class TownCommands {
 
     private static int offerPeace(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
+        if (DiploRules.onPaper()) {
+            say(context, DiploRules.PAPER_ONLY);
+            return 0;
+        }
         TownStore store = TownyForge.store();
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
@@ -1449,7 +1449,7 @@ public final class TownCommands {
             say(context, failure);
             return 0;
         }
-        TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
+        TownStore.Nation other = store.realm(StringArgumentType.getString(context, "nation"));
         if (other == null || !store.atWar(mine.id, other.id)) {
             say(context, "Ви не у війні з цією нацією");
             return 0;
@@ -1464,6 +1464,10 @@ public final class TownCommands {
 
     private static int signTreaty(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = player(context);
+        if (DiploRules.onPaper()) {
+            say(context, DiploRules.PAPER_ONLY);
+            return 0;
+        }
         TownStore store = TownyForge.store();
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
@@ -1494,6 +1498,7 @@ public final class TownCommands {
             TownStore.Treaty war = store.treatyBetween(treaty.a, treaty.b, java.util.Set.of("WAR"));
             if (war != null) war.status = "ENDED";
             treaty.status = "ENDED";
+            treaty.ends = System.currentTimeMillis();
             store.setDirty();
             say(context, "Мир укладено, війну завершено");
             return 1;
@@ -1568,7 +1573,7 @@ public final class TownCommands {
             say(context, "Запрошує лідер союзу");
             return 0;
         }
-        TownStore.Nation other = store.nationByName(StringArgumentType.getString(context, "nation"));
+        TownStore.Nation other = store.realm(StringArgumentType.getString(context, "nation"));
         if (other == null || other.id.equals(mine.id)) {
             say(context, "Такої нації немає");
             return 0;

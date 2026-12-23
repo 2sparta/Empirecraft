@@ -1,0 +1,235 @@
+package ua.empirecraft.registry;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import ua.empirecraft.diplomacy.People;
+import ua.empirecraft.registry.Menus.Page;
+import ua.empirecraft.registry.Menus.RegistryMenu;
+import ua.empirecraft.registry.Menus.Session;
+import ua.empirecraft.registry.core.Application;
+import ua.empirecraft.registry.core.Lands;
+import ua.empirecraft.townyforge.TownyForge;
+import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Ranks;
+import ua.empirecraft.townyforge.api.Rights;
+import ua.empirecraft.townyforge.api.Rights.Right;
+
+/**
+ * «Жителі»: who lives in the country, what land each of them holds and what they may do. Everybody of the country may
+ * look; the leader and the deputy take people in, turn them out and set their rights. The rules are in {@link Rights},
+ * the same for {@code /t kick}, {@code /t rights} and these buttons.
+ */
+final class ResidentPages {
+    private static final Map<Right, Item> ITEMS = Map.of(Right.BUILD, Items.BRICKS, Right.DOORS, Items.OAK_DOOR, Right.CHESTS, Items.CHEST,
+            Right.ANIMALS, Items.LEAD, Right.INVITE, Items.PLAYER_HEAD, Right.CLAIM, Items.MAP);
+    private static final Map<Right, String> OLDER = Map.of(Right.BUILD, "castle", Right.DOORS, "open", Right.CHESTS, "storage",
+            Right.ANIMALS, "wheat", Right.INVITE, "people", Right.CLAIM, "map");
+    private static final int[] SLOTS = {19, 20, 21, 23, 24, 25};
+
+    private ResidentPages() {}
+
+    private static void back(ServerPlayer player, Session session, RegistryMenu menu, Page page, String where) {
+        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", where), () -> Menus.open(player, session, page));
+        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
+    }
+
+    private static Countries.Country country(ServerPlayer player) {
+        return Countries.of(player.getUUID()).orElseThrow();
+    }
+
+    /** May take new people in. */
+    static boolean welcomes(ServerPlayer player) {
+        return Countries.of(player.getUUID()).filter(c -> Rights.may(c.id(), player.getUUID(), Right.INVITE)).isPresent();
+    }
+
+    // ---- the list ----
+
+    static void residents(ServerPlayer player, Session session, RegistryMenu menu) {
+        back(player, session, menu, Page.TOWN, BandPages.home(player));
+        Countries.Country country = country(player);
+        Menus.list(player, session, menu, LandPages.people(country), who -> LandPages.person(country, who, "Натисніть, щоб відкрити"), who -> {
+            session.person = who;
+            Menus.open(player, session, Page.RESIDENT);
+        }, "Жителів немає.");
+        if (welcomes(player))
+            menu.put(47, PaperPages.icon("resident/add", "people", Items.PLAYER_HEAD, "Прийняти", "Гравці в грі, які ще не мають держави.", "Або: /t add <гравець>"), () -> {
+                session.offset = 0;
+                Menus.open(player, session, Page.WELCOME);
+            });
+        if (LandPages.rules(player))
+            menu.put(51, PaperPages.icon("resident/rights", "authority", Items.COMPARATOR, "Права всіх жителів", "Що можна кожному на землі держави.",
+                    "Права однієї людини: відкрийте її сторінку."), () -> Menus.open(player, session, Page.RIGHTS));
+    }
+
+    static void welcome(ServerPlayer player, Session session, RegistryMenu menu) {
+        back(player, session, menu, Page.RESIDENTS, "До жителів");
+        Countries.Country country = country(player);
+        List<ServerPlayer> free = player.server.getPlayerList().getPlayers().stream().filter(p -> Countries.of(p.getUUID()).isEmpty()).toList();
+        Menus.list(player, session, menu, free, who -> PaperPages.icon("resident/add", "people", Items.PLAYER_HEAD, who.getGameProfile().getName(),
+                People.named(who.getUUID()) ? People.full(who.getUUID()) : "Без держави", "Натисніть, щоб прийняти"), who -> {
+            String error = Rights.add(country.id(), player.getUUID(), who.getUUID());
+            if (error == null) {
+                LandPages.tell(who.getUUID(), "Вас прийнято до держави " + country.name() + ". Меню держави: /t menu");
+                player.sendSystemMessage(EmpireRegistry.header(who.getGameProfile().getName() + " тепер житель держави " + country.name() + "."));
+            }
+            LandPages.done(player, session, error, Page.RESIDENTS);
+        }, "Усі гравці в грі вже мають державу.");
+    }
+
+    // ---- one person ----
+
+    private static boolean gone(ServerPlayer player, Session session, RegistryMenu menu, Countries.Country country) {
+        if (session.person != null && country.residents().contains(session.person)) return false;
+        menu.put(22, Menus.icon("help", Items.OAK_SIGN, Raiding.bandit(country) ? "Цього розбійника вже немає в банді" : "Цей гравець уже не житель держави"), null);
+        return true;
+    }
+
+    static void resident(ServerPlayer player, Session session, RegistryMenu menu) {
+        Countries.Country country = country(player);
+        boolean band = Raiding.bandit(country), rules = LandPages.rules(player);
+        back(player, session, menu, Page.RESIDENTS, band ? "До ватаги" : "До жителів");
+        if (gone(player, session, menu, country)) return;
+        UUID who = session.person, me = player.getUUID();
+        boolean head = country.isLeader(who), deputy = Ranks.deputy(country.id()).filter(who::equals).isPresent();
+        menu.put(4, LandPages.person(country, who, ""), null);
+        if (!band) {
+            int lands = lands(country, who).size();
+            menu.put(30, PaperPages.icon("resident/estate", "map", Items.MAP, "Володіння: " + lands, "Міста, фортеці й села цієї людини:", "де вони, який рівень, що в них збудовано."), () -> {
+                session.offset = 0;
+                Menus.open(player, session, Page.ESTATE);
+            });
+        }
+        if (rules && !band)
+            menu.put(22, PaperPages.icon("document/passport", "name", Items.BOOK, ua.empirecraft.diplomacy.Deeds.hasPassport(who) ? "Виписати новий паспорт" : "Виписати паспорт",
+                    "Ви отримаєте паспорт у руки й передасте його.", "Попередній паспорт стане недійсним.", "Печатка ставиться сама, якщо вона при вас."), () -> {
+                ua.empirecraft.diplomacy.Deeds.passport(player, who);
+                Menus.open(player, session, Page.RESIDENT);
+            });
+        if (head || !rules) return;
+        if (!band)
+            menu.put(20, Menus.icon("castle", Items.STONE_BRICKS, "Надати володіння", "Місто, фортеця або село.", "Титул залежить від найбільшого володіння."), () -> {
+                session.offset = 0;
+                Menus.open(player, session, Page.GRANT);
+            });
+        if (country.isLeader(me)) {
+            String title = Ranks.name(country.id(), Ranks.Title.DEPUTY);
+            String[] about = band ? new String[] {"Права рука отамана: набіги, найм, клан.", "Він один: новий замінює попереднього."}
+                    : new String[] {"Керує державою разом із вами: дипломатія,", "володіння, жителі, рекрути.", "Не змінює налаштувань держави й титулів.",
+                    "Довірена особа одна: нова замінює попередню."};
+            menu.put(band ? 22 : 24, Menus.glint(PaperPages.icon("resident/trusted", band ? "title/deputy" : "council", Items.LECTERN,
+                    (deputy ? "Усунути: " : "Призначити: ") + title, about), deputy),
+                    () -> LandPages.done(player, session, LandPages.deputy(player, deputy ? null : who), Page.RESIDENT));
+        }
+        if (!deputy)
+            menu.put(32, PaperPages.icon("resident/rights", "authority", Items.COMPARATOR, "Права", summary(country, who)), () -> Menus.open(player, session, Page.PERSON_RIGHTS));
+        if (Rights.cannotKick(country.id(), me, who) != null) return;
+        boolean sure = session.pending.equals("kick:" + who);
+        menu.put(40, Menus.glint(PaperPages.icon("resident/kick", "remove", Items.BARRIER, sure ? "Вигнати: натисніть ще раз" : band ? "Вигнати з банди" : "Вигнати з держави",
+                "Втратить права, титул і володіння.", sure ? "Скасувати не можна." : "Натисніть двічі."), sure), () -> {
+            if (!sure) {
+                session.pending = "kick:" + who;
+                Menus.open(player, session, Page.RESIDENT);
+                return;
+            }
+            session.pending = "";
+            String name = LandPages.name(who), error = Rights.kick(country.id(), me, who);
+            if (error == null) {
+                EmpireRegistry.LOG.info("{} turned {} out of {}", player.getGameProfile().getName(), name, country.name());
+                LandPages.tell(who, "Вас вигнали" + (band ? " з банди " : " з держави ") + country.name() + ".");
+                Countries.byId(country.id()).ifPresent(now -> now.residents().forEach(p -> LandPages.tell(p, name + (band ? " більше не в банді." : " більше не житель держави."))));
+            }
+            LandPages.done(player, session, error, Page.RESIDENTS);
+        });
+    }
+
+    private static String[] summary(Countries.Country country, UUID who) {
+        List<String> lines = new ArrayList<>();
+        for (Right right : Right.values())
+            lines.add((Rights.may(country.id(), who, right) ? "✔ " : "✘ ") + right.title + (Rights.personal(country.id(), who, right) == null ? "" : " (особисто)"));
+        lines.add("Натисніть, щоб змінити");
+        return lines.toArray(String[]::new);
+    }
+
+    // ---- what they hold ----
+
+    /** The land of a person; the head of the country holds everything that has no lord of its own. */
+    private static List<Application> lands(Countries.Country country, UUID who) {
+        if (!country.isLeader(who)) return Lands.holdings(EmpireRegistry.ledger(), country.id(), who);
+        return Lands.ordered(EmpireRegistry.ledger(), country.id()).stream().filter(a -> Lands.seat(EmpireRegistry.ledger(), a) == null).toList();
+    }
+
+    static void estate(ServerPlayer player, Session session, RegistryMenu menu) {
+        Countries.Country country = country(player);
+        back(player, session, menu, Page.RESIDENT, "До жителя");
+        if (gone(player, session, menu, country)) return;
+        List<Application> open = LandPages.visible(player);
+        Menus.list(player, session, menu, lands(country, session.person), a -> LandPages.land(a, open.contains(a) ? "Натисніть, щоб відкрити" : ""), a -> {
+            if (!open.contains(a)) return;
+            session.view = a.id;
+            Menus.open(player, session, Page.HOLDING);
+        }, country.isLeader(session.person) ? "Усе вже роздано або поселень ще немає." : "Володінь немає.");
+    }
+
+    // ---- rights ----
+
+    private static ItemStack icon(Right right, String state, boolean allowed, String... hint) {
+        List<String> lore = new ArrayList<>(Menus.wrap(right.about));
+        lore.add(state);
+        lore.addAll(List.of(hint));
+        String art = switch (right) {
+            case INVITE -> "resident/add";
+            case CLAIM -> "map";
+            default -> "resident/" + right.id();
+        };
+        return Menus.glint(PaperPages.icon(art, OLDER.get(right), ITEMS.get(right), (allowed ? "✔ " : "✘ ") + right.title, lore.toArray(String[]::new)), allowed);
+    }
+
+    static void rights(ServerPlayer player, Session session, RegistryMenu menu) {
+        Countries.Country country = country(player);
+        back(player, session, menu, Page.RESIDENTS, "До жителів");
+        menu.put(4, PaperPages.icon("resident/rights", "authority", Items.COMPARATOR, "Права всіх жителів", "Глава держави й довірена особа мають усі права.",
+                "Особисті права людини сильніші за спільні."), null);
+        for (Right right : Right.values()) {
+            boolean allowed = Rights.common(country.id(), right);
+            menu.put(SLOTS[right.ordinal()], icon(right, allowed ? "Зараз: дозволено всім жителям" : "Зараз: заборонено", allowed, "Натисніть, щоб змінити"), () -> {
+                String error = Rights.setCommon(country.id(), player.getUUID(), right, !allowed);
+                if (error == null) for (UUID resident : country.residents())
+                    LandPages.tell(resident, "Права жителів: " + right.title.toLowerCase(Locale.ROOT) + (allowed ? " заборонено." : " дозволено."));
+                LandPages.done(player, session, error, Page.RIGHTS);
+            });
+        }
+        List<UUID> guests = Rights.guests(country.id());
+        List<String> lore = new ArrayList<>(guests.isEmpty() ? List.of("Гостей немає.") : Menus.wrap(String.join(", ", guests.stream().map(TownyForge::playerName).toList())));
+        lore.addAll(List.of("Гість не житель, але діє на вашій землі.", "Додати: /t guest add <гравець>", "Забрати: /t guest remove <гравець>"));
+        menu.put(40, Menus.icon("people", Items.PLAYER_HEAD, "Гості: " + guests.size(), lore.toArray(String[]::new)), null);
+    }
+
+    /** One person's rights: a click makes them differ from everybody's, the next one brings the common ones back. */
+    static void personal(ServerPlayer player, Session session, RegistryMenu menu) {
+        Countries.Country country = country(player);
+        back(player, session, menu, Page.RESIDENT, "До жителя");
+        if (gone(player, session, menu, country)) return;
+        UUID who = session.person;
+        menu.put(4, LandPages.person(country, who, ""), null);
+        for (Right right : Right.values()) {
+            Boolean own = Rights.personal(country.id(), who, right);
+            boolean allowed = Rights.may(country.id(), who, right);
+            // a click makes the person differ from everybody, or the same again
+            Boolean wanted = own == null ? Boolean.valueOf(!allowed) : null;
+            menu.put(SLOTS[right.ordinal()], icon(right, own == null ? "Зараз: як у всіх жителів" : own ? "Зараз: дозволено особисто" : "Зараз: заборонено особисто", allowed,
+                    wanted == null ? "Натисніть, щоб було як у всіх" : wanted ? "Натисніть, щоб дозволити" : "Натисніть, щоб заборонити"), () -> {
+                String error = Rights.set(country.id(), player.getUUID(), who, right, wanted);
+                if (error == null) LandPages.tell(who, "Ваші права в державі: " + right.title.toLowerCase(Locale.ROOT)
+                        + (wanted == null ? ": як у всіх жителів." : wanted ? ": дозволено." : ": заборонено."));
+                LandPages.done(player, session, error, Page.PERSON_RIGHTS);
+            });
+        }
+    }
+}

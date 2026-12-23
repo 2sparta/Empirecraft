@@ -1,0 +1,18 @@
+{
+  "formatVersion": 3,
+  "result": {
+    "item": "siegeworks:arquebus"
+  },
+  "stages": [
+    {
+      "section": "assembly",
+      "materials": {
+        "siegeworks:barrel": 1,
+        "#minecraft:planks": 2,
+        "tfc:metal/ingot/steel": 1,
+        "minecraft:copper_ingot": 2,
+        "empirecraft_casting:matchlock": 1
+      }
+    }
+  ]
+}

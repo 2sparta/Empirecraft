@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All rights reserved"
+
+[[mods]]
+modId="empirecraft_diplomacy"
+version = "2.4.0"
+displayName="Дипломатія EmpireCraft"
+description='''Власний підпис гравця, намальований мишкою, і договори між державами на пергаменті: союз, пакт про ненапад, торгівля, право проходу, мир, заснування альянсу й вступ до нього. Договір набирає чинності, коли його підписали глави або радники обох держав.'''
+
+[[dependencies.empirecraft_diplomacy]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.empirecraft_diplomacy]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+# Держави, столиці й договори беруться з townyforge (лише на сервері).
+[[dependencies.empirecraft_diplomacy]]
+modId="townyforge"
+type="required"
+versionRange="[1.7.0,)"
+ordering="AFTER"
+side="SERVER"

@@ -38,6 +38,7 @@ import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 import ua.townyrecruits.map.ArmyMapNetwork;
 import ua.townyrecruits.tactics.ArcherGoal;
+import ua.townyrecruits.tactics.Arms;
 import ua.townyrecruits.tactics.RecruitBombs;
 import ua.townyrecruits.tactics.TacticalCombat;
 import ua.townyrecruits.tactics.TacticalFire;
@@ -51,6 +52,10 @@ public final class TownyRecruits {
    public static final Logger LOG = LogUtils.getLogger();
 
    public TownyRecruits(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
+      container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, AppearanceEvents.CONFIG, "townyrecruits-appearance.toml");
+      container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Knockout.CONFIG, "townyrecruits-knockout.toml");
+      container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Voices.CONFIG, "townyrecruits-voices.toml");
+      Voices.SOUNDS.register(modBus);
       modBus.addListener(TacticalNetwork::init);
       modBus.addListener(ArmyMapNetwork::init);
       NeoForge.EVENT_BUS.register(this);
@@ -63,9 +68,19 @@ public final class TownyRecruits {
       LOG.info("TownyRecruits loaded. Waiting for Towny; /townyrecruits status");
    }
 
+   /**
+    * What hires are paid in: EmpireCraft's gold coins when empirecraft_coins is loaded, otherwise TFC gold ingots
+    * (vanilla gold is not obtainable on TerraFirmaCraft), otherwise vanilla gold ingots.
+    */
+   static String currency() {
+      var mods = net.neoforged.fml.ModList.get();
+      if (mods.isLoaded("empirecraft_coins")) return "empirecraft_coins:gold_coin";
+      return mods.isLoaded("tfc") ? "tfc:metal/ingot/gold" : "minecraft:gold_ingot";
+   }
+
    static void forceSettings() {
       RecruitsServerConfig.RecruitsPayment.set(false);
-      RecruitsServerConfig.RecruitCurrency.set("minecraft:gold_ingot");
+      RecruitsServerConfig.RecruitCurrency.set(currency());
       RecruitsServerConfig.MaxPlayersInFaction.set(0);
       RecruitsServerConfig.ShouldFactionEditingBeAllowed.set(false);
       RecruitsServerConfig.ShouldFactionManagingBeAllowed.set(false);
@@ -97,6 +112,7 @@ public final class TownyRecruits {
    public void stop(ServerStoppingEvent var1) {
       TacticalNetwork.clear();
       RegimentExchange.clear();
+      if (Guns.lances()) Lances.clear();
       if (Bridge.INSTANCE != null) {
          Bridge.INSTANCE.close();
          Bridge.INSTANCE = null;
@@ -120,7 +136,10 @@ public final class TownyRecruits {
             }
 
             if (Guns.present()) var2.goalSelector.addGoal(0, new GunGoal(var2));
+            if (Guns.tyw()) var2.goalSelector.addGoal(0, new TywGunGoal(var2));
+            if (Guns.siege()) var2.goalSelector.addGoal(0, new SiegeGuns(var2));
             var2.goalSelector.addGoal(0, new ArcherGoal(var2));
+            if (Guns.lances()) var2.goalSelector.addGoal(0, new LanceGoal(var2));
          }
       }
    }
@@ -141,9 +160,26 @@ public final class TownyRecruits {
 
    @SubscribeEvent
    public void recruitTick(EntityTickEvent.Post var1) {
-      if (var1.getEntity() instanceof AbstractRecruitEntity var2 && !var2.getCommandSenderWorld().isClientSide() && var2.tickCount % 20 == 0) {
-         RecruitBombs.enforce(var2);
+      if (var1.getEntity() instanceof AbstractRecruitEntity var2 && !var2.getCommandSenderWorld().isClientSide()) {
+         if (var2.tickCount % 20 == 0) RecruitBombs.enforce(var2);
+         if (var2.tickCount % 5 == 0) {
+            Arms.tick(var2);
+            Cavalry.tick(var2);
+         }
+         if (Guns.lances()) Lances.tick(var2);
       }
+   }
+
+   @SubscribeEvent
+   public void lancer(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post var1) {
+      if (!var1.getEntity().level().isClientSide() && Guns.lances()) Lances.tick(var1.getEntity());
+   }
+
+   @SubscribeEvent
+   public void dismount(net.neoforged.neoforge.event.entity.EntityMountEvent var1) {
+      if (var1.getLevel().isClientSide() || !(var1.getEntityMounting() instanceof AbstractRecruitEntity var2)) return;
+      if (var1.isDismounting()) Cavalry.dismounted(var1.getEntityBeingMounted());
+      else Cavalry.mounted(var2);
    }
 
    @SubscribeEvent
@@ -219,6 +255,10 @@ public final class TownyRecruits {
       if (Bridge.INSTANCE != null) {
          Bridge.INSTANCE.dirty = true;
       }
+
+      if (var1.getEntity() instanceof net.minecraft.server.level.ServerPlayer var2) {
+         DefaultGroup.adopt(var2);
+      }
    }
 
    @SubscribeEvent(
@@ -236,7 +276,7 @@ public final class TownyRecruits {
             && Set.of("factionManager", "diplomacyManager", "claimManager", "unitsManager").contains(((ParsedCommandNode)var2.get(2)).getNode().getName())) {
             var1.setCanceled(true);
             ((CommandSourceStack)var1.getParseResults().getContext().getSource())
-               .sendFailure(Component.literal("Керуйте націями через Towny, лімітами через /townyrecruits."));
+               .sendFailure(Component.literal("Керуйте державами через /t, лімітами через /townyrecruits."));
          }
       }
    }
@@ -327,7 +367,7 @@ public final class TownyRecruits {
             .findFirst()
             .orElse(null);
          if (var6 == null) {
-            var1.sendFailure(Component.literal("Націю не знайдено: " + var2));
+            var1.sendFailure(Component.literal("Державу не знайдено: " + var2));
             return 0;
          } else {
             if (var4) {

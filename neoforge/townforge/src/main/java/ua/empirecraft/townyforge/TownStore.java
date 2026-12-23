@@ -18,6 +18,8 @@ public final class TownStore extends SavedData {
         public String color = "";
         /** Political rank of the realm, see {@link Politics.Stage}. */
         public String stage = "KINGDOM";
+        /** The nation a country gets by itself: it is an alliance only once another country joins. */
+        public boolean own;
 
         Nation(UUID id, String name, UUID capital) {
             this.id = id;
@@ -46,6 +48,16 @@ public final class TownStore extends SavedData {
         public double spawnX, spawnZ;
         /** Height of the town spawn; worlds saved before 1.2.0 have none and read as 64. */
         public double spawnY = 64;
+        /** Chosen by the head in «Налаштування держави» (ids from api.States); empty until chosen. */
+        public String culture = "", religion = "", government = "";
+        /** The person the head trusts to run the country with them, see api.Ranks. */
+        public UUID deputy;
+        /** The country's own names of titles: api.Ranks.Title id to name; absent = the usual one. */
+        public final Map<String, String> titles = new LinkedHashMap<>();
+        /** Rights of all residents that differ from the usual ones, see api.Rights: right id to allowed. */
+        public final Map<String, Boolean> common = new LinkedHashMap<>();
+        /** Rights of single people, residents and guests, stronger than the common ones. */
+        public final Map<UUID, Map<String, Boolean>> personal = new LinkedHashMap<>();
         public final Set<UUID> residents = new LinkedHashSet<>();
         public final Set<String> claims = new LinkedHashSet<>();
 
@@ -105,6 +117,96 @@ public final class TownStore extends SavedData {
     }
 
     public final Map<UUID, Treaty> treaties = new LinkedHashMap<>();
+
+    /** A new draft treaty, already stored; the caller sets its status and terms. */
+    /** A new town, already stored; the caller sets where it stands. */
+    public Town newTown(String name, UUID mayor) {
+        Town town = new Town(UUID.randomUUID(), name, mayor);
+        towns.put(town.id, town);
+        setDirty();
+        return town;
+    }
+
+    /** A new nation with this capital; the capital town joins it. */
+    public Nation newNation(String name, Town capital) {
+        Nation nation = new Nation(UUID.randomUUID(), name, capital.id);
+        nations.put(nation.id, nation);
+        capital.nation = nation.id;
+        setDirty();
+        return nation;
+    }
+
+    /** A free {@code /nation} name made from a town's name (letters, digits, _ and -, 3 to 24 characters). */
+    public String freeName(String town) {
+        String base = town == null ? "" : town.replaceAll("[^\\p{L}\\p{N}_\\-]+", "_").replaceAll("^_+|_+$", "");
+        if (base.length() > 20) base = base.substring(0, 20);
+        while (base.length() < 3) base = base + "_";
+        String name = base;
+        for (int i = 2; nationByName(name) != null; i++) name = base + "_" + i;
+        return name;
+    }
+
+    /**
+     * A town is a country; a nation is an alliance of countries. A country in no alliance still has a nation of its
+     * own underneath, where {@code /diplo} keeps its wars and treaties. Players see it as "no alliance".
+     */
+    public void wrap(Town town) {
+        if (town.nation == null || !nations.containsKey(town.nation)) newNation(freeName(town.name), town).own = true;
+    }
+
+    /**
+     * True for a nation players founded or joined; a country's own nation alone is not an alliance. One band is never a
+     * clan, however its nation came to be: the last band of a clan is free to unite with somebody else.
+     */
+    public boolean isAlliance(Nation nation) {
+        return nation != null && (!nation.own && !ua.empirecraft.townyforge.api.Stats.view(nation.capital).bandit() || townsIn(nation.id) > 1);
+    }
+
+    public int townsIn(UUID nation) {
+        int n = 0;
+        for (Town town : towns.values()) if (nation != null && nation.equals(town.nation)) n++;
+        return n;
+    }
+
+    /** The alliance the town is in: its nation if other countries are in it too, otherwise null. */
+    public UUID alliance(Town town) {
+        return town != null && isAlliance(nations.get(town.nation)) ? town.nation : null;
+    }
+
+    /** A nation by its own name, or the nation of the country with that name. */
+    public Nation realm(String name) {
+        Nation nation = nationByName(name);
+        if (nation != null) return nation;
+        Town town = townByName(name);
+        return town == null || town.nation == null ? null : nations.get(town.nation);
+    }
+
+    public boolean atWarAny(UUID nation) {
+        for (Treaty t : treaties.values())
+            if ("WAR".equals(t.kind) && "ACTIVE".equals(t.status) && (t.a.equals(nation) || t.b.equals(nation))) return true;
+        return false;
+    }
+
+    /** Removes a nation nobody belongs to any more, with its treaties, union seats and provinces. */
+    public void dissolveNation(UUID id) {
+        nations.remove(id);
+        treaties.values().removeIf(t -> id.equals(t.a) || id.equals(t.b));
+        for (Union union : unions.values()) {
+            union.members.remove(id);
+            union.invited.remove(id);
+        }
+        unions.values().removeIf(union -> union.members.isEmpty());
+        for (Province province : List.copyOf(provinces.values()))
+            if (id.equals(province.nation)) releaseProvince(province.id);
+        setDirty();
+    }
+
+    public Treaty newTreaty(UUID a, UUID b, String kind) {
+        Treaty treaty = new Treaty(UUID.randomUUID(), a, b, kind);
+        treaties.put(treaty.id, treaty);
+        setDirty();
+        return treaty;
+    }
 
     /** Last time a player was seen online, for the inactivity succession. */
     public final Map<UUID, Long> lastSeen = new LinkedHashMap<>();
@@ -340,9 +442,7 @@ public final class TownStore extends SavedData {
                 else nation.capital = heir;
             }
         }
-        for (Town other : towns.values()) {
-            if (other.nation != null && !nations.containsKey(other.nation)) other.nation = null;
-        }
+        for (Town other : towns.values()) wrap(other);
         setDirty();
     }
 
@@ -367,6 +467,17 @@ public final class TownStore extends SavedData {
             entry.putDouble("SpawnX", town.spawnX);
             entry.putDouble("SpawnZ", town.spawnZ);
             entry.putDouble("SpawnY", town.spawnY);
+            entry.putString("Culture", town.culture);
+            entry.putString("Religion", town.religion);
+            entry.putString("Government", town.government);
+            if (town.deputy != null) entry.putUUID("Deputy", town.deputy);
+            CompoundTag titles = new CompoundTag();
+            town.titles.forEach(titles::putString);
+            entry.put("Titles", titles);
+            entry.put("Rights", rights(town.common));
+            CompoundTag personal = new CompoundTag();
+            town.personal.forEach((who, own) -> personal.put(who.toString(), rights(own)));
+            entry.put("PersonalRights", personal);
             ListTag residents = new ListTag();
             for (UUID resident : town.residents) residents.add(StringTag.valueOf(resident.toString()));
             entry.put("Residents", residents);
@@ -384,6 +495,7 @@ public final class TownStore extends SavedData {
             if (nation.capital != null) entry.putUUID("Capital", nation.capital);
             entry.putString("Color", nation.color);
             entry.putString("Stage", nation.stage);
+            entry.putBoolean("Own", nation.own);
             nationList.add(entry);
         }
         tag.put("Nations", nationList);
@@ -528,6 +640,18 @@ public final class TownStore extends SavedData {
         return tag;
     }
 
+    private static CompoundTag rights(Map<String, Boolean> rights) {
+        CompoundTag tag = new CompoundTag();
+        rights.forEach(tag::putBoolean);
+        return tag;
+    }
+
+    private static Map<String, Boolean> rights(CompoundTag tag) {
+        Map<String, Boolean> rights = new LinkedHashMap<>();
+        for (String key : tag.getAllKeys()) rights.put(key, tag.getBoolean(key));
+        return rights;
+    }
+
     public static TownStore load(CompoundTag tag, HolderLookup.Provider registries) {
         TownStore store = new TownStore();
         ListTag towns = tag.getList("Towns", CompoundTag.TAG_COMPOUND);
@@ -557,6 +681,20 @@ public final class TownStore extends SavedData {
             town.spawnX = entry.getDouble("SpawnX");
             town.spawnZ = entry.getDouble("SpawnZ");
             if (entry.contains("SpawnY")) town.spawnY = entry.getDouble("SpawnY");
+            town.culture = entry.getString("Culture");
+            town.religion = entry.getString("Religion");
+            town.government = entry.getString("Government");
+            town.deputy = entry.hasUUID("Deputy") ? entry.getUUID("Deputy") : null;
+            CompoundTag titles = entry.getCompound("Titles");
+            for (String key : titles.getAllKeys()) town.titles.put(key, titles.getString(key));
+            town.common.putAll(rights(entry.getCompound("Rights")));
+            CompoundTag personal = entry.getCompound("PersonalRights");
+            for (String key : personal.getAllKeys()) {
+                try {
+                    town.personal.put(UUID.fromString(key), rights(personal.getCompound(key)));
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
             store.towns.put(town.id, town);
         }
         ListTag nations = tag.getList("Nations", CompoundTag.TAG_COMPOUND);
@@ -567,6 +705,7 @@ public final class TownStore extends SavedData {
                     entry.hasUUID("Capital") ? entry.getUUID("Capital") : null);
             nation.color = entry.getString("Color");
             nation.stage = Politics.Stage.of(entry.getString("Stage")).name();
+            nation.own = entry.getBoolean("Own");
             store.nations.put(nation.id, nation);
         }
         ListTag provinces = tag.getList("Provinces", CompoundTag.TAG_COMPOUND);
@@ -629,6 +768,8 @@ public final class TownStore extends SavedData {
             union.invited.removeIf(nation -> !store.nations.containsKey(nation));
             return union.members.isEmpty();
         });
+        // worlds saved before every country had its own nation
+        for (Town town : List.copyOf(store.towns.values())) store.wrap(town);
         store.treaties.values().removeIf(treaty -> !store.nations.containsKey(treaty.a) || !store.nations.containsKey(treaty.b));
         ListTag fealties = tag.getList("Fealties", CompoundTag.TAG_COMPOUND);
         for (int i = 0; i < fealties.size(); i++) {

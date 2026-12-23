@@ -1,10 +1,9 @@
 {
   "required": true,
-  "minVersion": "0.8.7",
+  "minVersion": "0.8.5",
   "package": "ua.empirecraft.launcherclient.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "ConnectionGuard",
+  "client": [
     "HomeArmorPreview",
     "SkinPreviewFit"
   ],

@@ -8,6 +8,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class PaviseShapes {
     private static final double MODEL_TILT = Math.PI / 8;
+    /** Model pixels in one slice. Finer slices cost seconds at load and hundreds of boxes per shield. */
+    private static final double HEIGHT = 4;
     private static final VoxelShape[] LOWER = new VoxelShape[16];
     private static final VoxelShape[] UPPER = new VoxelShape[16];
 
@@ -23,9 +25,11 @@ public final class PaviseShapes {
                 {-8, -8, 3, -6, 8, 4, MODEL_TILT},
                 {6, -8, 3, 8, 8, 4, MODEL_TILT}
             }) {
-                for (double x = part[0]; x < part[3]; x += 3) {
-                    for (double y = part[1]; y < part[4]; y += 2) {
-                        double[] box = section(x, y, Math.min(x + 3, part[3]), Math.min(y + 2, part[4]), part, yaw);
+                // Facing along an axis the board needs no slices across its width.
+                double width = rotation % 4 == 0 ? part[3] - part[0] : 4;
+                for (double x = part[0]; x < part[3]; x += width) {
+                    for (double y = part[1]; y < part[4]; y += HEIGHT) {
+                        double[] box = section(x, y, Math.min(x + width, part[3]), Math.min(y + HEIGHT, part[4]), part, yaw);
                         lower = include(lower, box, 0);
                         upper = include(upper, box, 1);
                     }
@@ -78,6 +82,6 @@ public final class PaviseShapes {
             roundUp(box[3]), high, roundUp(box[5])), BooleanOp.OR);
     }
 
-    private static double roundDown(double coordinate) { return Math.floor(coordinate * 32) / 32; }
-    private static double roundUp(double coordinate) { return Math.ceil(coordinate * 32) / 32; }
+    private static double roundDown(double coordinate) { return Math.floor(coordinate * 16) / 16; }
+    private static double roundUp(double coordinate) { return Math.ceil(coordinate * 16) / 16; }
 }

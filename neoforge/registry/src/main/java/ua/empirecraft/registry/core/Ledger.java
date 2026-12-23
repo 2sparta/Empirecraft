@@ -19,7 +19,8 @@ import java.util.function.Predicate;
  * saves readable.
  */
 public final class Ledger {
-    public static final int SCHEMA = 1;
+    /** 2: village economy ({@link #villages}). */
+    public static final int SCHEMA = 2;
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
 
     public int schema = SCHEMA;
@@ -27,6 +28,46 @@ public final class Ledger {
     public final List<Application> applications = new ArrayList<>();
     /** Messages for players who were offline when their application was decided; delivered at next login. */
     public final Map<UUID, List<String>> notices = new LinkedHashMap<>();
+    /** Village id → economy state (resource type, chests, buffer, last cycle). Schema 2. */
+    public final Map<Integer, VillageEconomy.State> villages = new LinkedHashMap<>();
+    /** Raids on villages (stage 5): live ones and the finished history. An optional field: no schema change. */
+    public final List<Raids.Raid> raids = new ArrayList<>();
+    /** What countries know about each band and how its lair fares (band's country id). Optional field: no schema change. */
+    public final Map<UUID, Raids.Band> bands = new LinkedHashMap<>();
+    /** Captures and lair attacks (stage 5). Optional field: no schema change. */
+    public final List<Captures.Capture> captures = new ArrayList<>();
+    /** Stage 6: where each player's hired recruits appear (settlement id). Optional field: no schema change. */
+    public final Map<UUID, Integer> recruitSpawn = new LinkedHashMap<>();
+
+    /** Residents made by /emc test (player id to name) and countries made by it. Optional fields: no schema change. */
+    public final Map<UUID, String> testPeople = new LinkedHashMap<>();
+    public final java.util.Set<UUID> testCountries = new java.util.LinkedHashSet<>();
+    /** Operators who play a bandit for a while (/emc test band): the country each of them comes back to. */
+    public final Map<UUID, UUID> testHomes = new LinkedHashMap<>();
+
+    public Captures.Capture liveCapture(int target) {
+        for (Captures.Capture c : captures) if (c.target == target && c.phase.live()) return c;
+        return null;
+    }
+
+    public Raids.Raid liveRaid(int village) {
+        for (Raids.Raid r : raids) if (r.village == village && r.phase.live()) return r;
+        return null;
+    }
+
+    /** The live raid this country leads, or null. */
+    public Raids.Raid liveRaidBy(UUID attacker) {
+        for (Raids.Raid r : raids) if (attacker.equals(r.attacker) && r.phase.live()) return r;
+        return null;
+    }
+
+    public Raids.Band band(UUID country) {
+        return bands.computeIfAbsent(country, k -> new Raids.Band());
+    }
+
+    public VillageEconomy.State village(int id) {
+        return villages.computeIfAbsent(id, k -> new VillageEconomy.State());
+    }
 
     public static Ledger read(String json) {
         if (json == null || json.isBlank()) return new Ledger();
@@ -38,7 +79,7 @@ public final class Ledger {
         return ledger;
     }
 
-    /** Upgrades an older save in place. Schema 0 (no field) is the same layout as 1. */
+    /** Upgrades an older save in place. Schema 0 (no field) is the same layout as 1; 1 → 2 only adds villages. */
     static void migrate(JsonObject root) {
         int from = root.has("schema") ? root.get("schema").getAsInt() : 0;
         if (from > SCHEMA)

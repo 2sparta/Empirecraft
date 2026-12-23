@@ -15,11 +15,13 @@ public final class TacticalPlanner {
    }
 
    public static List<AbstractRecruitEntity> select(ServerPlayer var0, List<UUID> var1) {
+      // a recruit in no group used to crash this filter (List.of().contains(null)); such recruits now join Infantry
+      ua.townyrecruits.DefaultGroup.adopt(var0);
       return var0.getCommandSenderWorld()
          .getEntitiesOfClass(
             AbstractRecruitEntity.class,
             var0.getBoundingBox().inflate(96.0),
-            var2 -> var2.isEffectedByCommand(var0.getUUID()) && var1.contains(var2.getGroup()) && var2.distanceToSqr(var0) <= 9216.0
+            var2 -> var2.isEffectedByCommand(var0.getUUID()) && var2.getGroup() != null && var1.contains(var2.getGroup()) && var2.distanceToSqr(var0) <= 9216.0
          )
          .stream()
          .sorted(Comparator.comparing(Entity::getUUID))

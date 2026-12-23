@@ -4,9 +4,14 @@
 usage: python3 build.py <mod-dir>
 
 `<mod-dir>` holds `src/main/java`, `src/main/resources` and an optional
-`build.json` with `{"name": "empirecraft-foo.jar", "jarjars": [...]}`; `"base"` rebuilds a
-third-party jar in place (see `base_entries`).
+`build.json` with `{"name": "empirecraft-foo.jar", "jarjars": [...]}`.
 Extra compile-time jars (Sable, Create, …) are read from `libs/`.
+
+Client code: the NeoForge server jar already holds the patched client classes (Screen, GuiGraphics, Font,
+Minecraft, ...), but not their unpatched supertypes. `"client_stubs": "stubs"` compiles
+`<mod-dir>/stubs/**.java` (signature-only copies of just those missing supertypes) onto the compile
+classpath, never into the jar. With `--client <jar>` (or EMPIRECRAFT_CLIENT_JAR) a real client jar is put
+on the classpath as well. Check the built jar's client calls with javap.
 """
 import hashlib
 import json
@@ -38,11 +43,12 @@ def pack_jars(config):
         # A jar just built into dist/ wins over the installed one, so a chain of our own mods
         # (towns → recruits) compiles against the new API in one CI run.
         found = sorted((HERE / "dist").glob(pattern)) or sorted(MODS.glob(pattern))
+        found = sorted(found, key=lambda p: p.stat().st_mtime) if found else found
         if not found:
             sys.exit(f"compile_mods: nothing in dist/ or server/mods matches {pattern}")
         entries.append(str(found[-1]))
     for pattern, prefix in config.get("compile_nested", {}).items():
-        found = sorted(MODS.glob(pattern))
+        found = sorted(MODS.glob(pattern), key=lambda p: p.stat().st_mtime)
         if not found:
             sys.exit(f"compile_nested: nothing in server/mods matches {pattern}")
         with zipfile.ZipFile(found[-1]) as outer:
@@ -167,6 +173,31 @@ def base_entries(mod, config, compiled, overridden):
     return kept
 
 
+def client_classpath(mod, config):
+    """Stubs or the real client jar, for mods with client screens."""
+    stubs = config.get("client_stubs")
+    if not stubs:
+        return []
+    real = CLIENT_JAR or os.environ.get("EMPIRECRAFT_CLIENT_JAR")
+    if real:
+        return [real]
+    sources = sorted((mod / stubs).rglob("*.java"))
+    if not sources:
+        sys.exit(f"client_stubs: no sources in {mod / stubs}")
+    out = BUILD / "stubs" / mod.name
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    result = subprocess.run(["javac", "-encoding", "UTF-8", "-nowarn", "-proc:none", "--release", "21", "-d", str(out),
+                             "-cp", classpath(config), *map(str, sources)], text=True, capture_output=True)
+    if result.returncode:
+        print(result.stdout, result.stderr, sep="\n")
+        sys.exit(f"FAIL compile client stubs of {mod.name}")
+    return [str(out)]
+
+
+CLIENT_JAR = None
+
+
 def build(mod):
     mod = mod.resolve()
     sources = sorted((mod / "src" / "main" / "java").rglob("*.java"))
@@ -180,16 +211,18 @@ def build(mod):
     extra_cp = [str(prebuilt)] if prebuilt else []
     if config.get("base"):
         extra_cp.append(str(mod / config["base"]["jar"]))
+    extra_cp += client_classpath(mod, config)
 
     classes = BUILD / "classes" / mod.name
     shutil.rmtree(classes, ignore_errors=True)
     classes.mkdir(parents=True)
     command = ["javac", "-encoding", "UTF-8", "-nowarn", "-proc:none",
                "--release", "21", "-d", str(classes), "-cp", os.pathsep.join([classpath(config), *extra_cp]), "-sourcepath", "", "-implicit:none", *map(str, sources)]
-    result = subprocess.run(command, text=True, capture_output=True)
-    if result.returncode:
-        print(result.stdout, result.stderr, sep="\n")
-        sys.exit(f"FAIL compile {mod.name}")
+    if sources:  # a module may be all prebuilt
+        result = subprocess.run(command, text=True, capture_output=True)
+        if result.returncode:
+            print(result.stdout, result.stderr, sep="\n")
+            sys.exit(f"FAIL compile {mod.name}")
 
     resources = mod / "src" / "main" / "resources"
     dist = HERE / "dist"
@@ -201,8 +234,6 @@ def build(mod):
                   for path in resources.rglob("*") if path.is_file()} if resources.is_dir() else set()
     base_files = base_entries(mod, config, compiled, overridden)
     with Reproducible(target) as jar:
-        # The manifest goes first, as JarInputStream expects; the rest of the base follows the
-        # freshly compiled classes.
         for entry, data in base_files:
             if entry == "META-INF/MANIFEST.MF":
                 jar.writestr(entry, data)
@@ -252,11 +283,14 @@ def build(mod):
 
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
     (dist / (name + ".sha256")).write_text(f"{digest}  {name}\n")
-    print(f"PASS {name}: {len(sources)} sources" + (f" + {len(stems)} prebuilt" if stems else "")
-          + (f" + {len(base_files)} base entries" if base_files else "") + f", {target.stat().st_size} bytes, sha256 {digest[:8]}…")
+    print(f"PASS {name}: {len(sources)} sources" + (f" + {len(stems)} prebuilt" if stems else "") + (f" + {len(base_files)} base entries" if base_files else "") + f", {target.stat().st_size} bytes, sha256 {digest[:8]}…")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    if len(args) == 3 and args[0] == "--client":
+        CLIENT_JAR = str(Path(args[1]).resolve())
+        args = args[2:]
+    if len(args) != 1:
         sys.exit(__doc__)
-    build(Path(sys.argv[1]))
+    build(Path(args[0]))

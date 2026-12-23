@@ -14,6 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import ua.empirecraft.townyforge.api.Rights;
 
 /**
  * The town and nation layer the pack used to take from the Towny plugin:
@@ -37,6 +38,9 @@ public final class TownyForge {
         NeoForge.EVENT_BUS.addListener(ClaimGuard::placeBlock);
         NeoForge.EVENT_BUS.addListener(ClaimGuard::rightClick);
         NeoForge.EVENT_BUS.addListener(ClaimGuard::rightClickItem);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::attack);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::touch);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::touchPart);
     }
 
     public static MinecraftServer server() {
@@ -67,6 +71,7 @@ public final class TownyForge {
 
     private void stopping(ServerStoppingEvent event) {
         server = null;
+        lastTaxDay = Long.MIN_VALUE; // the next world in single player has its own calendar
     }
 
     /** Marks a day in the market journal and collects town taxes once per in-game day. */
@@ -79,7 +84,8 @@ public final class TownyForge {
     public static long calendarDay() {
         MinecraftServer current = server;
         if (current == null) return 0;
-        return net.dries007.tfc.util.calendar.Calendars.get(current.overworld()).getTotalCalendarDays();
+        return net.neoforged.fml.ModList.get().isLoaded("tfc")
+                ? TfcSupport.calendarDay(current) : current.overworld().getDayTime() / 24000L;
     }
 
     private void ticking(ServerTickEvent.Post event) {
@@ -147,7 +153,16 @@ public final class TownyForge {
     /** Same rule for code that only has a player id: PvP, sieges, thrown impacts. */
     public static boolean mayBuild(UUID player, ServerLevel level, BlockPos pos) {
         TownStore.Town owner = townAt(level, pos);
-        return owner == null || owner.residents.contains(player);
+        return owner == null || Rights.may(owner, player, Rights.Right.BUILD);
+    }
+
+    /** Tells everybody of the country who is in the game. */
+    public static void tell(TownStore.Town town, String text) {
+        if (server == null) return;
+        for (UUID resident : town.residents) {
+            ServerPlayer online = server.getPlayerList().getPlayer(resident);
+            if (online != null) online.sendSystemMessage(Component.literal(text));
+        }
     }
 
     /** The town holding this chunk, or null in the wilderness. */
@@ -187,7 +202,7 @@ public final class TownyForge {
     }
 
     /** Name from the server profile cache, or the id when the player was never seen. */
-    static String playerName(UUID id) {
+    public static String playerName(UUID id) {
         MinecraftServer current = server;
         var cache = current == null ? null : current.getProfileCache();
         if (cache == null) return id.toString();
@@ -203,7 +218,8 @@ public final class TownyForge {
             JsonObject entry = new JsonObject();
             entry.addProperty("id", town.id.toString());
             entry.addProperty("name", town.name);
-            entry.addProperty("nation", town.nation == null ? null : town.nation.toString());
+            UUID alliance = store.alliance(town);
+            entry.addProperty("nation", alliance == null ? null : alliance.toString());
             entry.addProperty("mayor", town.mayor.toString());
             entry.addProperty("color", town.color == null ? "" : town.color);
             JsonObject spawn = new JsonObject();
@@ -217,6 +233,7 @@ public final class TownyForge {
         root.add("towns", towns);
         JsonObject nations = new JsonObject();
         for (TownStore.Nation nation : store.nations.values()) {
+            if (!store.isAlliance(nation)) continue;
             JsonObject entry = new JsonObject();
             entry.addProperty("id", nation.id.toString());
             entry.addProperty("name", nation.name);
@@ -231,6 +248,8 @@ public final class TownyForge {
                 if ("ALLIANCE".equals(treaty.kind)) allies.add(other.toString());
                 else if ("WAR".equals(treaty.kind)) enemies.add(other.toString());
             }
+            for (UUID other : store.nations.keySet())
+                if (!other.equals(nation.id) && store.sameUnion(nation.id, other)) allies.add(other.toString());
             entry.add("allies", allies);
             entry.add("enemies", enemies);
             nations.add(nation.id.toString(), entry);
@@ -280,6 +299,7 @@ public final class TownyForge {
         JsonArray points = new JsonArray();
         if (store != null) {
             for (TownStore.Nation nation : store.nations.values()) {
+                if (!store.isAlliance(nation)) continue;
                 JsonObject estate = new JsonObject();
                 estate.addProperty("id", "n:" + nation.id);
                 estate.addProperty("name", nation.name);
@@ -292,13 +312,13 @@ public final class TownyForge {
                 estate.addProperty("id", "p:" + province.id);
                 estate.addProperty("name", province.name);
                 estate.addProperty("kind", province.kind);
-                estate.addProperty("parent", province.nation == null ? "" : "n:" + province.nation);
+                estate.addProperty("parent", store.isAlliance(store.nations.get(province.nation)) ? "n:" + province.nation : "");
                 estates.add(estate);
             }
             for (TownStore.Town town : store.towns.values()) {
                 TownStore.Province province = store.provinceOf(town.id);
                 String parent = province != null ? "p:" + province.id
-                        : town.nation == null ? "" : "n:" + town.nation;
+                        : store.alliance(town) == null ? "" : "n:" + town.nation;
                 JsonObject estate = new JsonObject();
                 estate.addProperty("id", "t:" + town.id);
                 estate.addProperty("name", town.name);

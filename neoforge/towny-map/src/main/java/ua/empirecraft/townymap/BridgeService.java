@@ -22,8 +22,9 @@ public final class BridgeService {
     private final Map<UUID, Session> sessions = new HashMap<>();
     private MinecraftServer server;
     private TownyAccess towny;
+    private ExecutorService worker;
     private KnowledgeStore store;
-    private boolean stopping;
+    private boolean indexing, stopping;
     private long tick, nextRefresh, nextWarning, nextTownyStatus, sourceRevision;
     private String waitingForTowny;
     private Map<MapMode, Map<String, Claims>> source = Map.of();
@@ -31,7 +32,7 @@ public final class BridgeService {
     private BanditTerritories bandits = BanditTerritories.EMPTY;
     private static BridgeService active;
 
-    BridgeService() {}
+    BridgeService() { }
 
     public static void select(UUID player, MapMode mode) {
         if (active != null) active.session(player).mode = mode;
@@ -50,22 +51,20 @@ public final class BridgeService {
         var chunk = location == null ? null : ClaimKnowledge.Chunk.tryAt(location.toString(), x, z);
         if (chunk == null) return null;
         String currentDimension = player.serverLevel().dimension().location().toString();
-        var nearby = active.bandits.nearby(currentDimension, player.getX(), player.getZ());
+        var nearby = active.ownBand(player.getUUID());
         var claims = new ArrayList<>(active.bandits.visible(session.mode, currentDimension, nearby));
         var observation = session.knowledge == null ? null : session.knowledge.at(chunk);
         ClaimKnowledge history = observation == null ? null : ClaimKnowledge.restore(active.bandits.history(
                 new ClaimKnowledge.Snapshot(ClaimKnowledge.FORMAT, List.of(observation))));
         var entries = new ArrayList<MapHistoryNetwork.Entry>();
-        var level=active.server.getLevel(ResourceKey.create(Registries.DIMENSION,location));
+        var level = active.server.getLevel(ResourceKey.create(Registries.DIMENSION, location));
         if (history != null) {
-            var labels=session.mode==MapMode.SEASONS
-                ? SeasonalForecast.at(history,chunk,x,z,SeasonalForecast.month(level))
-                : history.labelsAt(chunk,session.mode,x,z);
-            for (var label:labels) {
-                if (!ClimateObservations.displayable(label,Set.of())) continue;
-                String detail=label.detail();
-                if (session.mode.environmental()&&label.id().startsWith("sea/")) ;
-                entries.add(new MapHistoryNetwork.Entry(label.name(),detail,label.profile()));
+            var labels = session.mode == MapMode.SEASONS
+                ? SeasonalForecast.at(history, chunk, x, z, SeasonalForecast.month(level))
+                : history.labelsAt(chunk, session.mode, x, z);
+            for (var label : labels) {
+                if (!ClimateObservations.displayable(label, Set.of())) continue;
+                entries.add(new MapHistoryNetwork.Entry(label.name(), label.detail(), label.profile()));
             }
         }
         claims.stream().filter(c -> c.dimension().equals(dimension)
@@ -83,12 +82,20 @@ public final class BridgeService {
         server = target; active = this; stopping = false;
         tick = 0; nextRefresh = 0; nextWarning = 0; sourceRevision = 0;
         waitingForTowny = null; nextTownyStatus = 0;
-        sessions.clear(); source = Map.of(); index = null; bandits = BanditTerritories.EMPTY; towny = null;
+        sessions.clear(); source = Map.of(); index = null; bandits = BanditTerritories.EMPTY; towny = null; indexing = false;
         store = new KnowledgeStore(target.getWorldPath(LevelResource.ROOT).resolve("empirecraft/claim-knowledge"),
                 error -> EmpireTownyMap.LOG.error("Could not save personal claim history; retaining pending data for retry", error));
+        worker = Executors.newSingleThreadExecutor(r -> {
+            Thread thread = new Thread(r, "EmpireCraft-towny-index"); thread.setDaemon(true); return thread;
+        });
     }
     private Session session(UUID player) {
         return sessions.computeIfAbsent(player, ignored -> new Session(tick + 100));
+    }
+    /** A band's land is a secret: the map shows it to the band alone, however close a stranger comes. */
+    private Set<String> ownBand(UUID player) {
+        String band = towny == null ? null : towny.band(player);
+        return band == null ? Set.of() : Set.of(band);
     }
     private void save(UUID player, Session session) {
         if (session.knowledge != null && session.knowledge.dirty()) {
@@ -101,7 +108,8 @@ public final class BridgeService {
         sessions.forEach(this::save);
         try { store.close(); } catch (IOException error) { EmpireTownyMap.LOG.error("Personal claim history could not be fully saved", error); }
         server = null; active = null; index = null; bandits = BanditTerritories.EMPTY; source = Map.of(); towny = null; sessions.clear();
-        store = null;
+        if (worker != null) worker.shutdownNow();
+        worker = null; store = null;
     }
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         UUID player = event.getEntity().getUUID(); Session session = sessions.remove(player);
@@ -115,7 +123,7 @@ public final class BridgeService {
             start(current);
         }
         tick++;
-        if (tick >= nextRefresh) { refresh(); return; }
+        if (tick >= nextRefresh && !indexing) refresh();
         for (var player : server.getPlayerList().getPlayers()) {
             Session session = session(player.getUUID());
             String dimension = player.serverLevel().dimension().location().toString();
@@ -153,7 +161,13 @@ public final class BridgeService {
             var snapshot = towny.snapshotAll(EmpireTownyMap.INDEPENDENT_TOWNS.get());
             if (waitingForTowny != null) { EmpireTownyMap.LOG.info("Towny is ready; personal map observations resumed"); waitingForTowny = null; }
             if (index != null && source.equals(snapshot)) return;
-            source = Map.copyOf(snapshot); index = new ClaimIndex(source); bandits = new BanditTerritories(source); sourceRevision++;
+            var immutable = Map.copyOf(snapshot); var target = server; indexing = true;
+            CompletableFuture.supplyAsync(() -> new SourceIndex(new ClaimIndex(immutable), new BanditTerritories(immutable)), worker).whenComplete((built, error) -> target.execute(() -> {
+                if (server != target) return;
+                indexing = false;
+                if (error != null) { index = null; warn("Could not index Towny; personal observations paused", error); return; }
+                source = immutable; index = built.permanent(); bandits = built.bandits(); sourceRevision++;
+            }));
         } catch (TownyAccess.NotReadyException error) {
             towny = null; index = null; nextRefresh = tick + 20;
             String reason = error.getMessage();
@@ -177,14 +191,10 @@ public final class BridgeService {
     private record SourceIndex(ClaimIndex permanent, BanditTerritories bandits) {}
     private static final class Session {
         final long readyAt;
-        long resendAt, loadAt, queryAt = -1;
-        long visibilityRevision;
-        boolean started;
+        long loadAt, queryAt = -1;
         MapMode mode = MapMode.KINGDOMS;
         final LocalSurvey survey = new LocalSurvey();
         ClaimKnowledge knowledge;
-        Set<String> nearby = Set.of();
-        String dimension = "";
-        Session(long readyAt) { this.readyAt = readyAt; this.resendAt = readyAt + 1200; }
+        Session(long readyAt) { this.readyAt = readyAt; }
     }
 }

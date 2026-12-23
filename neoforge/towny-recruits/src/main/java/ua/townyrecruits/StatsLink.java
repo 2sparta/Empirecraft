@@ -33,13 +33,10 @@ public final class StatsLink {
         }
     }
 
-    /** Army limit of a nation: the sum of its towns' limits. Without stats the old formula stays. */
-    public static int limit(UUID nation, int towns) {
+    /** Army limit of a country. Without stats the old formula stays. */
+    public static int limit(UUID country, int towns) {
         if (!active()) return Policy.limit(towns, null);
-        long sum = 0;
-        for (Countries.Country country : Countries.all())
-            if (nation.equals(country.nation())) sum += Stats.view(country.id()).armyLimit();
-        return (int) Math.min(Integer.MAX_VALUE, sum);
+        return (int) Math.min(Integer.MAX_VALUE, Stats.view(country).armyLimit());
     }
 
     public static String unit(Entity entity) {

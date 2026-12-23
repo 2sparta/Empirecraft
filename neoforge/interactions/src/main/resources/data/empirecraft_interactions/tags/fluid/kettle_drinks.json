@@ -1,35 +1,137 @@
 {
   "replace": false,
   "values": [
-    "farmersrespite:apple_cider",
-    "farmersrespite:black_tea",
-    "farmersrespite:coffee",
-    "farmersrespite:dandelion_tea",
-    "farmersrespite:gamblers_tea",
-    "farmersrespite:green_tea",
-    "farmersrespite:hot_cocoa",
-    "farmersrespite:long_apple_cider",
-    "farmersrespite:long_black_tea",
-    "farmersrespite:long_coffee",
-    "farmersrespite:long_dandelion_tea",
-    "farmersrespite:long_gamblers_tea",
-    "farmersrespite:long_green_tea",
-    "farmersrespite:long_purulent_tea",
-    "farmersrespite:long_rose_hip_tea",
-    "farmersrespite:long_yellow_tea",
-    "farmersrespite:melon_juice",
-    "farmersrespite:purulent_tea",
-    "farmersrespite:rose_hip_tea",
-    "farmersrespite:strong_apple_cider",
-    "farmersrespite:strong_black_tea",
-    "farmersrespite:strong_coffee",
-    "farmersrespite:strong_gamblers_tea",
-    "farmersrespite:strong_green_tea",
-    "farmersrespite:strong_hot_cocoa",
-    "farmersrespite:strong_melon_juice",
-    "farmersrespite:strong_purulent_tea",
-    "farmersrespite:strong_rose_hip_tea",
-    "farmersrespite:strong_yellow_tea",
-    "farmersrespite:yellow_tea"
+    {
+      "id": "farmersrespite:apple_cider",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:apple_cider_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:apple_cider_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:black_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:black_tea_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:black_tea_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:coffee",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:coffee_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:coffee_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:dandelion_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:dandelion_tea_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:dandelion_tea_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:gamblers_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:gamblers_tea_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:gamblers_tea_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:green_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:green_tea_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:green_tea_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:hot_cocoa",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:hot_cocoa_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:hot_cocoa_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:melon_juice",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:melon_juice_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:melon_juice_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:purulent_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:purulent_tea_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:purulent_tea_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:rose_hip_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:rose_hip_tea_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:rose_hip_tea_with_sugar",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:yellow_tea",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:yellow_tea_with_milk",
+      "required": false
+    },
+    {
+      "id": "farmersrespite:yellow_tea_with_sugar",
+      "required": false
+    }
   ]
 }

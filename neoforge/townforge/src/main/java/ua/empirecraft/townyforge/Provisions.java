@@ -43,18 +43,38 @@ public final class Provisions {
         return (long) town.claims.size() * rate(day, monthLength);
     }
 
-    /** Feeds the town from the held stack; returns hunger units added (0 if not food). */
+    /** Feeds the town from the held stack; returns hunger units added (0 if not food, -1 if rotten). */
     public static long deposit(TownStore.Town town, ServerPlayer player) {
         ItemStack stack = player.getMainHandItem();
-        if (stack.isEmpty()) return 0;
-        FoodProperties food = stack.get(DataComponents.FOOD);
-        if (food == null) return 0;
-        long units = (long) food.nutrition() * stack.getCount() * UNIT_PER_NUTRITION;
-        if (units <= 0) return 0;
+        long units = value(stack);
+        if (units <= 0) return units;
         town.foodReserve += units;
         stack.shrink(stack.getCount());
         return units;
     }
+
+    /** Hunger units the whole stack is worth: 0 if it is not food, -1 if it is rotten. */
+    public static long value(ItemStack stack) {
+        if (stack.isEmpty()) return 0;
+        FoodProperties food = stack.get(DataComponents.FOOD);
+        int nutrition = food == null ? 0 : food.nutrition();
+        if (net.neoforged.fml.ModList.get().isLoaded("tfc"))
+            nutrition = TfcSupport.nutrition(stack, nutrition);
+        if (nutrition < 0) return -1;
+        // Edible (it has food properties, or a common food tag) but the pack set its nutrition to 0: still a meal.
+        if (nutrition == 0 && (food != null || stack.is(COMMON_FOODS))) nutrition = DEFAULT_NUTRITION;
+        if (nutrition == 0) {
+            org.slf4j.LoggerFactory.getLogger("EmpireCraft/provisions").info("{} is not food (food component: {})",
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()), food);
+            return 0;
+        }
+        return (long) nutrition * stack.getCount() * UNIT_PER_NUTRITION;
+    }
+
+    /** What an edible item counts as when the pack gives it no nutrition number: a plain meal. */
+    static final int DEFAULT_NUTRITION = 4;
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> COMMON_FOODS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "foods"));
 
     /** Charges every town for one day and applies the consequences of an empty reserve. */
     public static void tick(TownStore store, long day, int monthLength, Iterable<ServerPlayer> online) {

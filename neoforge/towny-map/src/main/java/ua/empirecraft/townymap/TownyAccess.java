@@ -177,7 +177,58 @@ final class TownyAccess {
     private record ForgeNation(UUID id, String name, UUID capital, String color) {}
     private record ForgeSpawn(String dimension, double x, double z) {}
     private record ForgeClaim(String dimension, int x, int z, UUID town) {}
-    private record ForgeData(Map<UUID, ForgeTown> towns, Map<UUID, ForgeNation> nations, List<ForgeClaim> claims) {}
+    private record ForgeResident(UUID town) {}
+    private record ForgeData(Map<UUID, ForgeTown> towns, Map<UUID, ForgeNation> nations, List<ForgeClaim> claims,
+                             Map<UUID, ForgeResident> residents) {}
+    private record ForgeVillage(int id, String name, String country, String dimension, int x, int z, int radius) {}
+
+    /** Villages are outlined in blocks of this size: fine enough for a circle, coarse enough to stay small. */
+    private static final int VILLAGE_CELL = 4;
+    private String villagesJson;
+    private List<ForgeVillage> villages = List.of();
+
+    /** The band this player belongs to, or null. A band's land is on the map of its own people only. */
+    String band(UUID player) {
+        if (forgeData == null || forgeData.residents() == null) return null;
+        var person = forgeData.residents().get(player);
+        var town = person == null || person.town() == null ? null : forgeData.towns().get(person.town());
+        return town == null ? null : emptyToNull(bandOf(town));
+    }
+
+    private static String emptyToNull(String text) { return text.isEmpty() ? null : text; }
+
+    /** A band by its own name or by its clan's; the key is the band, so each sees its own land. Empty for an ordinary country. */
+    private String bandOf(ForgeTown town) {
+        var nation = town.nation() == null ? null : forgeData.nations().get(town.nation());
+        return BanditNames.matches(town.name()) || nation != null && BanditNames.matches(nation.name()) ? town.id().toString() : "";
+    }
+
+    /** The registry's villages, published through the towns mod; older versions of it have none. */
+    private List<ForgeVillage> villages() {
+        String fresh;
+        try {
+            fresh = (String) Class.forName("ua.empirecraft.townyforge.api.Places").getMethod("villages").invoke(null);
+        } catch (ReflectiveOperationException | LinkageError absent) {
+            return List.of();
+        }
+        if (fresh != villagesJson) {
+            villages = fresh == null ? List.of() : List.of(JSON.fromJson(fresh, ForgeVillage[].class));
+            villagesJson = fresh;
+        }
+        return villages;
+    }
+
+    private static void addVillage(Map<String, MutableClaims> groups, ForgeVillage village) {
+        String key = "village/" + village.id() + "/" + village.dimension();
+        String title = "Село «" + village.name().replace('_', ' ') + "»";
+        String owner = village.country().isBlank() ? "" : "\nДержава: " + village.country().replace('_', ' ');
+        var group = new MutableClaims(key, title, village.dimension(), 0xd9a441, VILLAGE_CELL, title + owner, 2, "");
+        int reach = village.radius() / VILLAGE_CELL + 1, cx = Math.floorDiv(village.x(), VILLAGE_CELL), cz = Math.floorDiv(village.z(), VILLAGE_CELL);
+        for (int dx = -reach; dx <= reach; dx++) for (int dz = -reach; dz <= reach; dz++)
+            if ((dx * dx + dz * dz) * VILLAGE_CELL * VILLAGE_CELL <= village.radius() * village.radius())
+                group.cells.add(new ClaimGeometry.Cell(cx + dx, cz + dz));
+        groups.put(key, group);
+    }
     private record Estate(String id, String name, String kind, String parent) {}
     private record Point(String estate, String kind, String world, int x, int z, String name) {}
     private record FeudalData(List<Estate> estates, List<Point> points) {}
@@ -209,7 +260,7 @@ final class TownyAccess {
             var town = forgeData.towns().get(claim.town());
             var nation = town.nation() == null ? null : forgeData.nations().get(town.nation());
             if (nation == null && !independentTowns) continue;
-            String bandit = nation != null && BanditNames.matches(nation.name()) ? nation.id().toString() : "";
+            String bandit = bandOf(town);
             boolean byTown = nation == null || mode == MapMode.TOWNS || mode == MapMode.PROVINCES;
             String id = byTown ? "town/" + town.id() : "nation/" + nation.id();
             String title = byTown ? town.name() : nation.name();
@@ -243,9 +294,11 @@ final class TownyAccess {
                 var at = town.spawn();
                 addPoint(groups, "capital/n:" + nation.id(), "★ Столиця: " + nation.name(), at.dimension(),
                         (int)Math.floor(at.x()), (int)Math.floor(at.z()), town.name(), 0xffd700,
-                        BanditNames.matches(nation.name()) ? nation.id().toString() : "");
+                        bandOf(town));
             }
         }
+        if (mode == MapMode.KINGDOMS || mode == MapMode.TOWNS || mode == MapMode.HIERARCHY)
+            for (var village : villages()) addVillage(groups, village);
         for (Point point : feudalData.points()) {
             if (mode == MapMode.TOWNS || mode == MapMode.KINGDOMS || mode == MapMode.TRADE && !"trade".equals(point.kind())) continue;
             String dimension = switch (point.world()) {

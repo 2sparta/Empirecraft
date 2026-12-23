@@ -58,7 +58,7 @@ public final class ArcherGoal extends Goal {
          && weapon(this.r.getMainHandItem())
          && !this.r.needsToGetFood()
          && !TacticalMovement.moving(this.r)
-         && (this.r.getTarget() != null || TacticalFire.held(this.r) || TacticalCombat.manoeuvring(this.r));
+         && (this.r.getTarget() != null || TacticalFire.held(this.r) || TacticalCombat.manoeuvring(this.r) || FirePoint.of(this.r) != null);
    }
 
    public boolean canContinueToUse() {
@@ -109,6 +109,12 @@ public final class ArcherGoal extends Goal {
          var6 = TacticalAim.clear(this.r, var5, var7, var3.getItem() instanceof CrossbowItem ? 2.25 : 2.6, true);
       }
 
+      TacticalMath.Flight var20 = null;
+      if (FirePoint.wanted(this.r)) { // ordered to shoot at a place
+         var20 = var4 && TacticalCombat.firingPhase(this.r) ? FirePoint.arrow(this.r, var3.getItem() instanceof CrossbowItem ? 2.25 : 2.6) : null;
+         var6 = var20 != null;
+      }
+
       TacticalFire.ready(this.r, this.loaded, var6);
       if (this.loaded && var6 && TacticalFire.permit(this.r)) {
          AbstractArrow var14 = ProjectileUtil.getMobArrow(this.r, var8, 1.0F, var3);
@@ -121,7 +127,7 @@ public final class ArcherGoal extends Goal {
             var14.setBaseDamage(var14.getBaseDamage() + var11.arrowDamageModifier());
          }
 
-         TacticalMath.Flight var15 = TacticalAim.arrow(this.r, var7, var10 ? 2.25 : 2.6);
+         TacticalMath.Flight var15 = var20 != null ? var20 : TacticalAim.arrow(this.r, var7, var10 ? 2.25 : 2.6);
          if (var15 != null) {
             double var16 = Math.sqrt(var15.x() * var15.x() + var15.y() * var15.y() + var15.z() * var15.z());
             var14.shoot(var15.x(), var15.y(), var15.z(), (float)var16, TacticalActor.mounted(this.r) ? 2.0F : 1.25F);

@@ -1,5 +1,6 @@
 package ua.townyrecruits;
 
+import ua.empirecraft.townyforge.api.Battlefields;
 import com.talhanation.recruits.ClaimEvents;
 import com.talhanation.recruits.FactionEvents;
 import com.talhanation.recruits.entities.AbstractRecruitEntity;
@@ -152,6 +153,7 @@ public final class Bridge {
             this.snapshot = var7;
             this.ready = true;
             if (this.indexOk) {
+               this.moveToCountries(var7);
                RegimentExchange.sync(this);
                this.military.reconcile(var7);
                ExchangeProjection.repair(this.data, this.military.data, var7);
@@ -177,6 +179,30 @@ public final class Bridge {
             }
          } catch (Exception var6) {
             this.unavailable(var6);
+         }
+      }
+   }
+
+   /**
+    * Worlds from before every country had its own faction kept recruits and regiments under a nation id: move a
+    * recruit to its owner's country and a regiment to the nation's capital, instead of disbanding them.
+    */
+   void moveToCountries(Policy.Snapshot var1) {
+      for (var var3 : this.data.units.entrySet()) {
+         ArmyData.Unit var4 = var3.getValue();
+         if (var4.retired() || var4.nation() == null || var1.nations().containsKey(var4.nation())) continue;
+         UUID var5 = var4.owner() == null ? null : var1.residents().get(var4.owner());
+         if (var5 != null && this.towny.capitalOf(var4.nation()) != null) {
+            var3.setValue(new ArmyData.Unit(var4.owner(), var5, false));
+            this.data.setDirty();
+         }
+      }
+
+      for (var var7 : List.copyOf(this.military.data.regiments.values())) {
+         UUID var8 = var1.nations().containsKey(var7.nation()) ? null : this.towny.capitalOf(var7.nation());
+         if (var8 != null) {
+            this.military.data.regiments.put(var7.id(), new MilitaryData.Regiment(var7.id(), var8, var7.name(), var7.leader()));
+            this.military.data.setDirty();
          }
       }
    }
@@ -215,7 +241,7 @@ public final class Bridge {
          + this.ready
          + ", census="
          + this.indexOk
-         + ", nations="
+         + ", countries="
          + this.snapshot.nations().size()
          + ", tracked="
          + this.data.units.size()
@@ -343,12 +369,21 @@ public final class Bridge {
                   return null;
                }
 
-               return Policy.relation(var2.snapshot, var2.nation(var0), var2.nation(var1)) < 0;
+               UUID one = var2.nation(var0), other = var2.nation(var1);
+               return Policy.relation(var2.snapshot, one, other) < 0 || raid(var0, var1, one, other);
             }
          }
       } else {
          return null;
       }
+   }
+
+   /** The two countries are not at war, but fight in a raid, and both stand inside the raided place. */
+   private static boolean raid(LivingEntity var0, LivingEntity var1, UUID one, UUID other) {
+      if (one == null || other == null || Battlefields.all().isEmpty() || var0.level() != var1.level()) return false;
+      String dimension = var0.level().dimension().location().toString();
+      return Battlefields.fighting(dimension, var0.getX(), var0.getY(), var0.getZ(), one, other)
+         && Battlefields.fighting(dimension, var1.getX(), var1.getY(), var1.getZ(), one, other);
    }
 
    public boolean canHire(Player var1, AbstractRecruitEntity var2, boolean var3) {
@@ -361,7 +396,7 @@ public final class Bridge {
             case NOT_READY -> "Towny ще не готовий. Адміністратор: /townyrecruits status";
             case CENSUS_FAILED -> "Облік армії не завершено (census=false). Адміністратор: /townyrecruits status та /townyrecruits census";
             case ALREADY_OWNED -> "Цей рекрут уже найнятий.";
-            case NO_NATION -> "Ваше місто має входити до нації Towny.";
+            case NO_NATION -> "Спершу заснуйте місто (/t new) або вступіть до нього.";
             case LIMIT_REACHED -> "Ліміт армії вичерпано: " + this.count(var4) + "/" + this.limit(var4);
             default -> "";
          };
@@ -376,6 +411,7 @@ public final class Bridge {
       if (var3 != null) {
          this.data.put(var2.getUUID(), new ArmyData.Unit(var1.getUUID(), var3, false));
          this.loaded.add(var2);
+         AppearanceEvents.hired(var2, var3);
          var2.getPersistentData().remove("TRRouting");
          var2.setFleeing(false);
          var2.setListen(true);

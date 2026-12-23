@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "RecruitMixin",
+    "RecruitSkinMixin",
     "CombatMixin",
     "UpkeepMixin",
     "UnitLimitMixin",
@@ -24,14 +25,28 @@
     "ExchangeRecruitMixin",
     "ExchangeMenuMixin",
     "ExchangePacketMixin",
-    "RecruitSpawnEggMixin"
+    "RecruitSpawnEggMixin",
+    "DownedSizeMixin",
+    "RecruitVoiceMixin",
+    "BareRecruitMixin",
+    "AnyWeaponMixin",
+    "PromotedLookMixin",
+    "CorpseLookMixin",
+    "MountOrderMixin",
+    "BarebackMixin",
+    "LanceMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
+    "MessengerMainScreenMixin",
     "HumanAppearanceMixin",
     "TacticalScreenMixin",
-    "PikePoseMixin"
+    "PikePoseMixin",
+    "SiegeMountMixin",
+    "CorpseRenderMixin",
+    "GunPoseMixin",
+    "VillageClothesMixin"
   ]
 }

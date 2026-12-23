@@ -84,6 +84,13 @@ public final class Rules {
         boolean accepting = self != 0;
         if (settings.onlyLeaderRegistersSettlements && !who.leader() && !accepting)
             errors.add("Поселення реєструє лише голова країни.");
+        else if (settings.landRights && !who.leader() && !accepting) {
+            Application above = form.parent() == 0 ? null : ledger.get(form.parent());
+            if (type.parents().isEmpty())
+                errors.add("«" + type.name() + "» реєструє лише глава держави або довірена особа.");
+            else if (above != null && !Lands.holds(ledger, above, who.player()) && !Lands.permitted(above, who.player(), type.id()))
+                errors.add("«" + above.name + "» не ваше володіння. Реєструвати під ним може його власник або той, кому він дав дозвіл.");
+        }
         String name = form.name() == null ? "" : form.name().trim();
         if (name.length() < settings.nameMin || name.length() > settings.nameMax)
             errors.add("Назва — від " + settings.nameMin + " до " + settings.nameMax + " символів.");
@@ -168,6 +175,8 @@ public final class Rules {
         }
         if (!Objects.equals(settlement.holder(), who.country()))
             errors.add("«" + settlement.name + "» належить іншій країні.");
+        else if (settings.landRights && !who.leader() && !accepting && !type.bandit() && !Lands.holds(ledger, settlement, who.player()))
+            errors.add("Будівлі в «" + settlement.name + "» реєструє його власник, глава держави або довірена особа.");
         if (!settlement.settlementType.equals(type.id()))
             errors.add("«" + settlement.name + "» — не " + type.name().toLowerCase(Locale.ROOT) + ".");
         Catalog.BuildingType building = catalog.buildings.get(form.buildingType());
@@ -184,6 +193,15 @@ public final class Rules {
                 && ledger.find(a -> a.kind == Application.Kind.BUILDING && a.settlement == settlement.id
                 && first.equals(a.buildingType) && a.status == Application.Status.ACCEPTED).isEmpty())
             errors.add("Спершу має бути прийнята «" + catalogName(first) + "» у «" + settlement.name + "»: вона відкриває інші будівлі.");
+        if (settings.countrysideNeedsTownHall && (settlement.settlementType.equals("village") || settlement.settlementType.equals("fortress"))) {
+            Application city = cityOf(ledger, settlement);
+            // A captured or cut-off place hangs on no city of this country: any town hall of the country will do.
+            boolean open = city != null ? hasTownHall(ledger, city)
+                    : ledger.settlements(settlement.holder(), "city").stream().anyMatch(c -> hasTownHall(ledger, c));
+            if (!open) errors.add(city != null
+                    ? "Спершу має бути прийнята «" + catalogName(TOWN_HALL) + "» у місті «" + city.name + "», якому підпорядковане «" + settlement.name + "»."
+                    : "Спершу має бути прийнята «" + catalogName(TOWN_HALL) + "» в одному з міст вашої країни.");
+        }
         long built = ledger.find(a -> a.id != self && a.kind == Application.Kind.BUILDING && a.settlement == settlement.id
                 && a.buildingType.equals(building.id()) && counts(a, accepting)).size();
         if (building.limit() > 0 && built >= building.limit())
@@ -203,6 +221,23 @@ public final class Rules {
         double fromCentre = settlement.distanceTo(at(form));
         if (fromCentre > 400)
             warnings.add("Будівля за " + (int) fromCentre + " блоків від центру «" + settlement.name + "».");
+    }
+
+    public static final String TOWN_HALL = "town_hall";
+
+    public static boolean hasTownHall(Ledger ledger, Application city) {
+        return ledger.buildings(city.id).stream().anyMatch(b -> TOWN_HALL.equals(b.buildingType));
+    }
+
+    /** The city above this settlement in the same country (a village → its fortress → the city), or null. A city is its own. */
+    public static Application cityOf(Ledger ledger, Application settlement) {
+        Application at = settlement;
+        for (int i = 0; at != null && i < 4; i++) {
+            if (at.status != Application.Status.ACCEPTED || !Objects.equals(at.holder(), settlement.holder())) return null;
+            if ("city".equals(at.settlementType)) return at;
+            at = at.parent == 0 ? null : ledger.get(at.parent);
+        }
+        return null;
     }
 
     /** At submission waiting applications count against limits too; at acceptance only accepted ones. */

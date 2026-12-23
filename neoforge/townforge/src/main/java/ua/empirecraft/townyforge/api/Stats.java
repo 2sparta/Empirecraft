@@ -80,6 +80,11 @@ public final class Stats {
         return format.replace("{used}", String.valueOf(used)).replace("{limit}", String.valueOf(limit));
     }
 
+    /** How many people a bandit country may have; 0 = any number. */
+    public static int bandLimit() {
+        return TownStats.settings().banditMembers;
+    }
+
     public static Cost cost(String unit) {
         StatsSettings.Cost c = TownStats.settings().cost(unit);
         return new Cost(c.manpower, c.development);

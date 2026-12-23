@@ -1,0 +1,1269 @@
+{
+  "voice.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/hurt_1",
+      "townyrecruits:voice/hurt_2",
+      "townyrecruits:voice/hurt_3",
+      "townyrecruits:voice/hurt_4",
+      "townyrecruits:voice/hurt_5",
+      "townyrecruits:voice/hurt_6",
+      "townyrecruits:voice/hurt_7",
+      "townyrecruits:voice/hurt_8",
+      "townyrecruits:voice/hurt_9",
+      "townyrecruits:voice/hurt_10",
+      "townyrecruits:voice/hurt_11",
+      "townyrecruits:voice/hurt_12",
+      "townyrecruits:voice/hurt_13",
+      "townyrecruits:voice/hurt_14"
+    ]
+  },
+  "voice.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/death_1",
+      "townyrecruits:voice/death_2",
+      "townyrecruits:voice/death_3",
+      "townyrecruits:voice/death_4",
+      "townyrecruits:voice/death_5",
+      "townyrecruits:voice/death_6",
+      "townyrecruits:voice/death_7",
+      "townyrecruits:voice/death_8"
+    ]
+  },
+  "voice.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/hire_1",
+      "townyrecruits:voice/hire_2",
+      "townyrecruits:voice/hire_3",
+      "townyrecruits:voice/hire_4",
+      "townyrecruits:voice/hire_5",
+      "townyrecruits:voice/hire_6",
+      "townyrecruits:voice/hire_7",
+      "townyrecruits:voice/hire_8"
+    ]
+  },
+  "voice.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/order_1",
+      "townyrecruits:voice/order_2",
+      "townyrecruits:voice/order_3",
+      "townyrecruits:voice/order_4",
+      "townyrecruits:voice/order_5",
+      "townyrecruits:voice/order_6",
+      "townyrecruits:voice/order_7",
+      "townyrecruits:voice/order_8",
+      "townyrecruits:voice/order_9",
+      "townyrecruits:voice/order_10",
+      "townyrecruits:voice/order_11",
+      "townyrecruits:voice/order_12"
+    ]
+  },
+  "voice.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/attack_1",
+      "townyrecruits:voice/attack_2",
+      "townyrecruits:voice/attack_3",
+      "townyrecruits:voice/attack_4",
+      "townyrecruits:voice/attack_5",
+      "townyrecruits:voice/attack_6",
+      "townyrecruits:voice/attack_7",
+      "townyrecruits:voice/attack_8",
+      "townyrecruits:voice/attack_9",
+      "townyrecruits:voice/attack_10",
+      "townyrecruits:voice/attack_11",
+      "townyrecruits:voice/attack_12",
+      "townyrecruits:voice/attack_13",
+      "townyrecruits:voice/attack_14",
+      "townyrecruits:voice/attack_15",
+      "townyrecruits:voice/attack_16"
+    ]
+  },
+  "voice.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/downed_1",
+      "townyrecruits:voice/downed_2",
+      "townyrecruits:voice/downed_3",
+      "townyrecruits:voice/downed_4",
+      "townyrecruits:voice/downed_5",
+      "townyrecruits:voice/downed_6"
+    ]
+  },
+  "voice.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/revived_1",
+      "townyrecruits:voice/revived_2",
+      "townyrecruits:voice/revived_3",
+      "townyrecruits:voice/revived_4",
+      "townyrecruits:voice/revived_5",
+      "townyrecruits:voice/revived_6"
+    ]
+  },
+  "voice.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/charge_1",
+      "townyrecruits:voice/charge_2",
+      "townyrecruits:voice/charge_3",
+      "townyrecruits:voice/charge_4",
+      "townyrecruits:voice/charge_5",
+      "townyrecruits:voice/charge_6"
+    ]
+  },
+  "voice.curse": {
+    "subtitle": "subtitles.townyrecruits.voice.curse",
+    "sounds": [
+      "townyrecruits:voice/curse_1",
+      "townyrecruits:voice/curse_2",
+      "townyrecruits:voice/curse_3",
+      "townyrecruits:voice/curse_4",
+      "townyrecruits:voice/curse_5",
+      "townyrecruits:voice/curse_6",
+      "townyrecruits:voice/curse_7",
+      "townyrecruits:voice/curse_8",
+      "townyrecruits:voice/curse_9",
+      "townyrecruits:voice/curse_10"
+    ]
+  },
+  "voice.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/fire_1",
+      "townyrecruits:voice/fire_2",
+      "townyrecruits:voice/fire_3",
+      "townyrecruits:voice/fire_4",
+      "townyrecruits:voice/fire_5",
+      "townyrecruits:voice/fire_6"
+    ]
+  },
+  "voice.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/follow_1",
+      "townyrecruits:voice/follow_2",
+      "townyrecruits:voice/follow_3",
+      "townyrecruits:voice/follow_4",
+      "townyrecruits:voice/follow_5"
+    ]
+  },
+  "voice.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/hold_1",
+      "townyrecruits:voice/hold_2",
+      "townyrecruits:voice/hold_3",
+      "townyrecruits:voice/hold_4",
+      "townyrecruits:voice/hold_5"
+    ]
+  },
+  "voice.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/kill_1",
+      "townyrecruits:voice/kill_2",
+      "townyrecruits:voice/kill_3",
+      "townyrecruits:voice/kill_4",
+      "townyrecruits:voice/kill_5",
+      "townyrecruits:voice/kill_6",
+      "townyrecruits:voice/kill_7",
+      "townyrecruits:voice/kill_8"
+    ]
+  },
+  "voice.african.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/african/attack_1",
+      "townyrecruits:voice/african/attack_2",
+      "townyrecruits:voice/african/attack_3",
+      "townyrecruits:voice/african/attack_4",
+      "townyrecruits:voice/african/attack_5",
+      "townyrecruits:voice/african/attack_6",
+      "townyrecruits:voice/african/attack_7",
+      "townyrecruits:voice/african/attack_8"
+    ]
+  },
+  "voice.african.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/african/charge_1",
+      "townyrecruits:voice/african/charge_2",
+      "townyrecruits:voice/african/charge_3",
+      "townyrecruits:voice/african/charge_4"
+    ]
+  },
+  "voice.african.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/african/death_1"
+    ]
+  },
+  "voice.african.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/african/downed_1"
+    ]
+  },
+  "voice.african.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/african/fire_1",
+      "townyrecruits:voice/african/fire_2"
+    ]
+  },
+  "voice.african.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/african/follow_1",
+      "townyrecruits:voice/african/follow_2"
+    ]
+  },
+  "voice.african.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/african/hire_1",
+      "townyrecruits:voice/african/hire_2"
+    ]
+  },
+  "voice.african.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/african/hold_1",
+      "townyrecruits:voice/african/hold_2"
+    ]
+  },
+  "voice.african.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/african/hurt_1",
+      "townyrecruits:voice/african/hurt_2",
+      "townyrecruits:voice/african/hurt_3",
+      "townyrecruits:voice/african/hurt_4",
+      "townyrecruits:voice/african/hurt_5"
+    ]
+  },
+  "voice.african.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/african/idle_1",
+      "townyrecruits:voice/african/idle_2",
+      "townyrecruits:voice/african/idle_3",
+      "townyrecruits:voice/african/idle_4"
+    ]
+  },
+  "voice.african.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/african/kill_1",
+      "townyrecruits:voice/african/kill_2",
+      "townyrecruits:voice/african/kill_3",
+      "townyrecruits:voice/african/kill_4",
+      "townyrecruits:voice/african/kill_5"
+    ]
+  },
+  "voice.african.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/african/order_1",
+      "townyrecruits:voice/african/order_2",
+      "townyrecruits:voice/african/order_3",
+      "townyrecruits:voice/african/order_4",
+      "townyrecruits:voice/african/order_5",
+      "townyrecruits:voice/african/order_6"
+    ]
+  },
+  "voice.african.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/african/revived_1"
+    ]
+  },
+  "voice.bandit.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/bandit/attack_1",
+      "townyrecruits:voice/bandit/attack_2",
+      "townyrecruits:voice/bandit/attack_3",
+      "townyrecruits:voice/bandit/attack_4",
+      "townyrecruits:voice/bandit/attack_5",
+      "townyrecruits:voice/bandit/attack_6"
+    ]
+  },
+  "voice.bandit.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/bandit/charge_1",
+      "townyrecruits:voice/bandit/charge_2",
+      "townyrecruits:voice/bandit/charge_3"
+    ]
+  },
+  "voice.bandit.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/bandit/death_1"
+    ]
+  },
+  "voice.bandit.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/bandit/downed_1"
+    ]
+  },
+  "voice.bandit.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/bandit/fire_1",
+      "townyrecruits:voice/bandit/fire_2"
+    ]
+  },
+  "voice.bandit.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/bandit/follow_1",
+      "townyrecruits:voice/bandit/follow_2"
+    ]
+  },
+  "voice.bandit.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/bandit/hire_1",
+      "townyrecruits:voice/bandit/hire_2",
+      "townyrecruits:voice/bandit/hire_3"
+    ]
+  },
+  "voice.bandit.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/bandit/hold_1",
+      "townyrecruits:voice/bandit/hold_2"
+    ]
+  },
+  "voice.bandit.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/bandit/hurt_1",
+      "townyrecruits:voice/bandit/hurt_2",
+      "townyrecruits:voice/bandit/hurt_3",
+      "townyrecruits:voice/bandit/hurt_4"
+    ]
+  },
+  "voice.bandit.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/bandit/idle_1",
+      "townyrecruits:voice/bandit/idle_2",
+      "townyrecruits:voice/bandit/idle_3",
+      "townyrecruits:voice/bandit/idle_4",
+      "townyrecruits:voice/bandit/idle_5"
+    ]
+  },
+  "voice.bandit.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/bandit/kill_1",
+      "townyrecruits:voice/bandit/kill_2",
+      "townyrecruits:voice/bandit/kill_3",
+      "townyrecruits:voice/bandit/kill_4"
+    ]
+  },
+  "voice.bandit.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/bandit/order_1",
+      "townyrecruits:voice/bandit/order_2",
+      "townyrecruits:voice/bandit/order_3",
+      "townyrecruits:voice/bandit/order_4"
+    ]
+  },
+  "voice.bandit.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/bandit/revived_1"
+    ]
+  },
+  "voice.byzantine.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/byzantine/attack_1",
+      "townyrecruits:voice/byzantine/attack_2",
+      "townyrecruits:voice/byzantine/attack_3",
+      "townyrecruits:voice/byzantine/attack_4",
+      "townyrecruits:voice/byzantine/attack_5",
+      "townyrecruits:voice/byzantine/attack_6",
+      "townyrecruits:voice/byzantine/attack_7",
+      "townyrecruits:voice/byzantine/attack_8"
+    ]
+  },
+  "voice.byzantine.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/byzantine/charge_1",
+      "townyrecruits:voice/byzantine/charge_2",
+      "townyrecruits:voice/byzantine/charge_3",
+      "townyrecruits:voice/byzantine/charge_4"
+    ]
+  },
+  "voice.byzantine.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/byzantine/death_1"
+    ]
+  },
+  "voice.byzantine.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/byzantine/downed_1"
+    ]
+  },
+  "voice.byzantine.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/byzantine/fire_1",
+      "townyrecruits:voice/byzantine/fire_2"
+    ]
+  },
+  "voice.byzantine.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/byzantine/follow_1",
+      "townyrecruits:voice/byzantine/follow_2"
+    ]
+  },
+  "voice.byzantine.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/byzantine/hire_1",
+      "townyrecruits:voice/byzantine/hire_2"
+    ]
+  },
+  "voice.byzantine.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/byzantine/hold_1",
+      "townyrecruits:voice/byzantine/hold_2"
+    ]
+  },
+  "voice.byzantine.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/byzantine/hurt_1",
+      "townyrecruits:voice/byzantine/hurt_2",
+      "townyrecruits:voice/byzantine/hurt_3",
+      "townyrecruits:voice/byzantine/hurt_4",
+      "townyrecruits:voice/byzantine/hurt_5"
+    ]
+  },
+  "voice.byzantine.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/byzantine/idle_1",
+      "townyrecruits:voice/byzantine/idle_2",
+      "townyrecruits:voice/byzantine/idle_3",
+      "townyrecruits:voice/byzantine/idle_4"
+    ]
+  },
+  "voice.byzantine.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/byzantine/kill_1",
+      "townyrecruits:voice/byzantine/kill_2",
+      "townyrecruits:voice/byzantine/kill_3",
+      "townyrecruits:voice/byzantine/kill_4",
+      "townyrecruits:voice/byzantine/kill_5"
+    ]
+  },
+  "voice.byzantine.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/byzantine/order_1",
+      "townyrecruits:voice/byzantine/order_2",
+      "townyrecruits:voice/byzantine/order_3",
+      "townyrecruits:voice/byzantine/order_4",
+      "townyrecruits:voice/byzantine/order_5",
+      "townyrecruits:voice/byzantine/order_6"
+    ]
+  },
+  "voice.byzantine.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/byzantine/revived_1"
+    ]
+  },
+  "voice.chinese.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/chinese/attack_1",
+      "townyrecruits:voice/chinese/attack_2",
+      "townyrecruits:voice/chinese/attack_3",
+      "townyrecruits:voice/chinese/attack_4",
+      "townyrecruits:voice/chinese/attack_5",
+      "townyrecruits:voice/chinese/attack_6",
+      "townyrecruits:voice/chinese/attack_7",
+      "townyrecruits:voice/chinese/attack_8"
+    ]
+  },
+  "voice.chinese.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/chinese/charge_1",
+      "townyrecruits:voice/chinese/charge_2",
+      "townyrecruits:voice/chinese/charge_3",
+      "townyrecruits:voice/chinese/charge_4"
+    ]
+  },
+  "voice.chinese.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/chinese/death_1"
+    ]
+  },
+  "voice.chinese.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/chinese/downed_1"
+    ]
+  },
+  "voice.chinese.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/chinese/fire_1",
+      "townyrecruits:voice/chinese/fire_2"
+    ]
+  },
+  "voice.chinese.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/chinese/follow_1",
+      "townyrecruits:voice/chinese/follow_2"
+    ]
+  },
+  "voice.chinese.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/chinese/hire_1",
+      "townyrecruits:voice/chinese/hire_2"
+    ]
+  },
+  "voice.chinese.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/chinese/hold_1",
+      "townyrecruits:voice/chinese/hold_2"
+    ]
+  },
+  "voice.chinese.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/chinese/hurt_1",
+      "townyrecruits:voice/chinese/hurt_2",
+      "townyrecruits:voice/chinese/hurt_3",
+      "townyrecruits:voice/chinese/hurt_4",
+      "townyrecruits:voice/chinese/hurt_5"
+    ]
+  },
+  "voice.chinese.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/chinese/idle_1",
+      "townyrecruits:voice/chinese/idle_2",
+      "townyrecruits:voice/chinese/idle_3",
+      "townyrecruits:voice/chinese/idle_4"
+    ]
+  },
+  "voice.chinese.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/chinese/kill_1",
+      "townyrecruits:voice/chinese/kill_2",
+      "townyrecruits:voice/chinese/kill_3",
+      "townyrecruits:voice/chinese/kill_4",
+      "townyrecruits:voice/chinese/kill_5"
+    ]
+  },
+  "voice.chinese.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/chinese/order_1",
+      "townyrecruits:voice/chinese/order_2",
+      "townyrecruits:voice/chinese/order_3",
+      "townyrecruits:voice/chinese/order_4",
+      "townyrecruits:voice/chinese/order_5",
+      "townyrecruits:voice/chinese/order_6"
+    ]
+  },
+  "voice.chinese.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/chinese/revived_1"
+    ]
+  },
+  "voice.eastern.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/eastern/attack_1",
+      "townyrecruits:voice/eastern/attack_2",
+      "townyrecruits:voice/eastern/attack_3",
+      "townyrecruits:voice/eastern/attack_4",
+      "townyrecruits:voice/eastern/attack_5",
+      "townyrecruits:voice/eastern/attack_6",
+      "townyrecruits:voice/eastern/attack_7",
+      "townyrecruits:voice/eastern/attack_8"
+    ]
+  },
+  "voice.eastern.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/eastern/charge_1",
+      "townyrecruits:voice/eastern/charge_2",
+      "townyrecruits:voice/eastern/charge_3",
+      "townyrecruits:voice/eastern/charge_4"
+    ]
+  },
+  "voice.eastern.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/eastern/death_1"
+    ]
+  },
+  "voice.eastern.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/eastern/downed_1"
+    ]
+  },
+  "voice.eastern.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/eastern/fire_1",
+      "townyrecruits:voice/eastern/fire_2"
+    ]
+  },
+  "voice.eastern.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/eastern/follow_1",
+      "townyrecruits:voice/eastern/follow_2"
+    ]
+  },
+  "voice.eastern.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/eastern/hire_1",
+      "townyrecruits:voice/eastern/hire_2"
+    ]
+  },
+  "voice.eastern.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/eastern/hold_1",
+      "townyrecruits:voice/eastern/hold_2"
+    ]
+  },
+  "voice.eastern.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/eastern/hurt_1",
+      "townyrecruits:voice/eastern/hurt_2",
+      "townyrecruits:voice/eastern/hurt_3",
+      "townyrecruits:voice/eastern/hurt_4",
+      "townyrecruits:voice/eastern/hurt_5"
+    ]
+  },
+  "voice.eastern.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/eastern/idle_1",
+      "townyrecruits:voice/eastern/idle_2",
+      "townyrecruits:voice/eastern/idle_3",
+      "townyrecruits:voice/eastern/idle_4"
+    ]
+  },
+  "voice.eastern.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/eastern/kill_1",
+      "townyrecruits:voice/eastern/kill_2",
+      "townyrecruits:voice/eastern/kill_3",
+      "townyrecruits:voice/eastern/kill_4",
+      "townyrecruits:voice/eastern/kill_5"
+    ]
+  },
+  "voice.eastern.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/eastern/order_1",
+      "townyrecruits:voice/eastern/order_2",
+      "townyrecruits:voice/eastern/order_3",
+      "townyrecruits:voice/eastern/order_4",
+      "townyrecruits:voice/eastern/order_5",
+      "townyrecruits:voice/eastern/order_6"
+    ]
+  },
+  "voice.eastern.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/eastern/revived_1"
+    ]
+  },
+  "voice.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/idle_1",
+      "townyrecruits:voice/idle_2",
+      "townyrecruits:voice/idle_3",
+      "townyrecruits:voice/idle_4",
+      "townyrecruits:voice/idle_5",
+      "townyrecruits:voice/idle_6",
+      "townyrecruits:voice/idle_7",
+      "townyrecruits:voice/idle_8",
+      "townyrecruits:voice/idle_9",
+      "townyrecruits:voice/idle_10",
+      "townyrecruits:voice/idle_11",
+      "townyrecruits:voice/idle_12"
+    ]
+  },
+  "voice.japanese.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/japanese/attack_1",
+      "townyrecruits:voice/japanese/attack_2",
+      "townyrecruits:voice/japanese/attack_3",
+      "townyrecruits:voice/japanese/attack_4",
+      "townyrecruits:voice/japanese/attack_5",
+      "townyrecruits:voice/japanese/attack_6",
+      "townyrecruits:voice/japanese/attack_7",
+      "townyrecruits:voice/japanese/attack_8"
+    ]
+  },
+  "voice.japanese.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/japanese/charge_1",
+      "townyrecruits:voice/japanese/charge_2",
+      "townyrecruits:voice/japanese/charge_3",
+      "townyrecruits:voice/japanese/charge_4"
+    ]
+  },
+  "voice.japanese.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/japanese/death_1"
+    ]
+  },
+  "voice.japanese.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/japanese/downed_1"
+    ]
+  },
+  "voice.japanese.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/japanese/fire_1",
+      "townyrecruits:voice/japanese/fire_2"
+    ]
+  },
+  "voice.japanese.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/japanese/follow_1",
+      "townyrecruits:voice/japanese/follow_2"
+    ]
+  },
+  "voice.japanese.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/japanese/hire_1",
+      "townyrecruits:voice/japanese/hire_2"
+    ]
+  },
+  "voice.japanese.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/japanese/hold_1",
+      "townyrecruits:voice/japanese/hold_2"
+    ]
+  },
+  "voice.japanese.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/japanese/hurt_1",
+      "townyrecruits:voice/japanese/hurt_2",
+      "townyrecruits:voice/japanese/hurt_3",
+      "townyrecruits:voice/japanese/hurt_4",
+      "townyrecruits:voice/japanese/hurt_5"
+    ]
+  },
+  "voice.japanese.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/japanese/idle_1",
+      "townyrecruits:voice/japanese/idle_2",
+      "townyrecruits:voice/japanese/idle_3",
+      "townyrecruits:voice/japanese/idle_4"
+    ]
+  },
+  "voice.japanese.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/japanese/kill_1",
+      "townyrecruits:voice/japanese/kill_2",
+      "townyrecruits:voice/japanese/kill_3",
+      "townyrecruits:voice/japanese/kill_4",
+      "townyrecruits:voice/japanese/kill_5"
+    ]
+  },
+  "voice.japanese.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/japanese/order_1",
+      "townyrecruits:voice/japanese/order_2",
+      "townyrecruits:voice/japanese/order_3",
+      "townyrecruits:voice/japanese/order_4",
+      "townyrecruits:voice/japanese/order_5",
+      "townyrecruits:voice/japanese/order_6"
+    ]
+  },
+  "voice.japanese.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/japanese/revived_1"
+    ]
+  },
+  "voice.northern.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/northern/attack_1",
+      "townyrecruits:voice/northern/attack_2",
+      "townyrecruits:voice/northern/attack_3",
+      "townyrecruits:voice/northern/attack_4",
+      "townyrecruits:voice/northern/attack_5",
+      "townyrecruits:voice/northern/attack_6",
+      "townyrecruits:voice/northern/attack_7",
+      "townyrecruits:voice/northern/attack_8"
+    ]
+  },
+  "voice.northern.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/northern/charge_1",
+      "townyrecruits:voice/northern/charge_2",
+      "townyrecruits:voice/northern/charge_3",
+      "townyrecruits:voice/northern/charge_4"
+    ]
+  },
+  "voice.northern.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/northern/death_1"
+    ]
+  },
+  "voice.northern.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/northern/downed_1"
+    ]
+  },
+  "voice.northern.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/northern/fire_1",
+      "townyrecruits:voice/northern/fire_2"
+    ]
+  },
+  "voice.northern.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/northern/follow_1",
+      "townyrecruits:voice/northern/follow_2"
+    ]
+  },
+  "voice.northern.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/northern/hire_1",
+      "townyrecruits:voice/northern/hire_2"
+    ]
+  },
+  "voice.northern.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/northern/hold_1",
+      "townyrecruits:voice/northern/hold_2"
+    ]
+  },
+  "voice.northern.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/northern/hurt_1",
+      "townyrecruits:voice/northern/hurt_2",
+      "townyrecruits:voice/northern/hurt_3",
+      "townyrecruits:voice/northern/hurt_4",
+      "townyrecruits:voice/northern/hurt_5"
+    ]
+  },
+  "voice.northern.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/northern/idle_1",
+      "townyrecruits:voice/northern/idle_2",
+      "townyrecruits:voice/northern/idle_3",
+      "townyrecruits:voice/northern/idle_4"
+    ]
+  },
+  "voice.northern.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/northern/kill_1",
+      "townyrecruits:voice/northern/kill_2",
+      "townyrecruits:voice/northern/kill_3",
+      "townyrecruits:voice/northern/kill_4",
+      "townyrecruits:voice/northern/kill_5"
+    ]
+  },
+  "voice.northern.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/northern/order_1",
+      "townyrecruits:voice/northern/order_2",
+      "townyrecruits:voice/northern/order_3",
+      "townyrecruits:voice/northern/order_4",
+      "townyrecruits:voice/northern/order_5",
+      "townyrecruits:voice/northern/order_6"
+    ]
+  },
+  "voice.northern.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/northern/revived_1"
+    ]
+  },
+  "voice.rus.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/rus/attack_1",
+      "townyrecruits:voice/rus/attack_2",
+      "townyrecruits:voice/rus/attack_3",
+      "townyrecruits:voice/rus/attack_4",
+      "townyrecruits:voice/rus/attack_5",
+      "townyrecruits:voice/rus/attack_6",
+      "townyrecruits:voice/rus/attack_7",
+      "townyrecruits:voice/rus/attack_8"
+    ]
+  },
+  "voice.rus.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/rus/charge_1",
+      "townyrecruits:voice/rus/charge_2",
+      "townyrecruits:voice/rus/charge_3",
+      "townyrecruits:voice/rus/charge_4"
+    ]
+  },
+  "voice.rus.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/rus/death_1"
+    ]
+  },
+  "voice.rus.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/rus/downed_1"
+    ]
+  },
+  "voice.rus.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/rus/fire_1",
+      "townyrecruits:voice/rus/fire_2"
+    ]
+  },
+  "voice.rus.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/rus/follow_1",
+      "townyrecruits:voice/rus/follow_2"
+    ]
+  },
+  "voice.rus.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/rus/hire_1",
+      "townyrecruits:voice/rus/hire_2"
+    ]
+  },
+  "voice.rus.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/rus/hold_1",
+      "townyrecruits:voice/rus/hold_2"
+    ]
+  },
+  "voice.rus.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/rus/hurt_1",
+      "townyrecruits:voice/rus/hurt_2",
+      "townyrecruits:voice/rus/hurt_3",
+      "townyrecruits:voice/rus/hurt_4",
+      "townyrecruits:voice/rus/hurt_5"
+    ]
+  },
+  "voice.rus.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/rus/idle_1",
+      "townyrecruits:voice/rus/idle_2",
+      "townyrecruits:voice/rus/idle_3",
+      "townyrecruits:voice/rus/idle_4"
+    ]
+  },
+  "voice.rus.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/rus/kill_1",
+      "townyrecruits:voice/rus/kill_2",
+      "townyrecruits:voice/rus/kill_3",
+      "townyrecruits:voice/rus/kill_4",
+      "townyrecruits:voice/rus/kill_5"
+    ]
+  },
+  "voice.rus.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/rus/order_1",
+      "townyrecruits:voice/rus/order_2",
+      "townyrecruits:voice/rus/order_3",
+      "townyrecruits:voice/rus/order_4",
+      "townyrecruits:voice/rus/order_5",
+      "townyrecruits:voice/rus/order_6"
+    ]
+  },
+  "voice.rus.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/rus/revived_1"
+    ]
+  },
+  "voice.steppe.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/steppe/attack_1",
+      "townyrecruits:voice/steppe/attack_2",
+      "townyrecruits:voice/steppe/attack_3",
+      "townyrecruits:voice/steppe/attack_4",
+      "townyrecruits:voice/steppe/attack_5",
+      "townyrecruits:voice/steppe/attack_6",
+      "townyrecruits:voice/steppe/attack_7",
+      "townyrecruits:voice/steppe/attack_8"
+    ]
+  },
+  "voice.steppe.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/steppe/charge_1",
+      "townyrecruits:voice/steppe/charge_2",
+      "townyrecruits:voice/steppe/charge_3",
+      "townyrecruits:voice/steppe/charge_4"
+    ]
+  },
+  "voice.steppe.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/steppe/death_1"
+    ]
+  },
+  "voice.steppe.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/steppe/downed_1"
+    ]
+  },
+  "voice.steppe.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/steppe/fire_1",
+      "townyrecruits:voice/steppe/fire_2"
+    ]
+  },
+  "voice.steppe.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/steppe/follow_1",
+      "townyrecruits:voice/steppe/follow_2"
+    ]
+  },
+  "voice.steppe.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/steppe/hire_1",
+      "townyrecruits:voice/steppe/hire_2"
+    ]
+  },
+  "voice.steppe.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/steppe/hold_1",
+      "townyrecruits:voice/steppe/hold_2"
+    ]
+  },
+  "voice.steppe.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/steppe/hurt_1",
+      "townyrecruits:voice/steppe/hurt_2",
+      "townyrecruits:voice/steppe/hurt_3",
+      "townyrecruits:voice/steppe/hurt_4",
+      "townyrecruits:voice/steppe/hurt_5"
+    ]
+  },
+  "voice.steppe.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/steppe/idle_1",
+      "townyrecruits:voice/steppe/idle_2",
+      "townyrecruits:voice/steppe/idle_3",
+      "townyrecruits:voice/steppe/idle_4"
+    ]
+  },
+  "voice.steppe.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/steppe/kill_1",
+      "townyrecruits:voice/steppe/kill_2",
+      "townyrecruits:voice/steppe/kill_3",
+      "townyrecruits:voice/steppe/kill_4",
+      "townyrecruits:voice/steppe/kill_5"
+    ]
+  },
+  "voice.steppe.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/steppe/order_1",
+      "townyrecruits:voice/steppe/order_2",
+      "townyrecruits:voice/steppe/order_3",
+      "townyrecruits:voice/steppe/order_4",
+      "townyrecruits:voice/steppe/order_5",
+      "townyrecruits:voice/steppe/order_6"
+    ]
+  },
+  "voice.steppe.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/steppe/revived_1"
+    ]
+  },
+  "voice.western.attack": {
+    "subtitle": "subtitles.townyrecruits.voice.attack",
+    "sounds": [
+      "townyrecruits:voice/western/attack_1",
+      "townyrecruits:voice/western/attack_2",
+      "townyrecruits:voice/western/attack_3",
+      "townyrecruits:voice/western/attack_4",
+      "townyrecruits:voice/western/attack_5",
+      "townyrecruits:voice/western/attack_6",
+      "townyrecruits:voice/western/attack_7",
+      "townyrecruits:voice/western/attack_8"
+    ]
+  },
+  "voice.western.charge": {
+    "subtitle": "subtitles.townyrecruits.voice.charge",
+    "sounds": [
+      "townyrecruits:voice/western/charge_1",
+      "townyrecruits:voice/western/charge_2",
+      "townyrecruits:voice/western/charge_3",
+      "townyrecruits:voice/western/charge_4"
+    ]
+  },
+  "voice.western.death": {
+    "subtitle": "subtitles.townyrecruits.voice.death",
+    "sounds": [
+      "townyrecruits:voice/western/death_1"
+    ]
+  },
+  "voice.western.downed": {
+    "subtitle": "subtitles.townyrecruits.voice.downed",
+    "sounds": [
+      "townyrecruits:voice/western/downed_1"
+    ]
+  },
+  "voice.western.fire": {
+    "subtitle": "subtitles.townyrecruits.voice.fire",
+    "sounds": [
+      "townyrecruits:voice/western/fire_1",
+      "townyrecruits:voice/western/fire_2"
+    ]
+  },
+  "voice.western.follow": {
+    "subtitle": "subtitles.townyrecruits.voice.follow",
+    "sounds": [
+      "townyrecruits:voice/western/follow_1",
+      "townyrecruits:voice/western/follow_2"
+    ]
+  },
+  "voice.western.hire": {
+    "subtitle": "subtitles.townyrecruits.voice.hire",
+    "sounds": [
+      "townyrecruits:voice/western/hire_1",
+      "townyrecruits:voice/western/hire_2"
+    ]
+  },
+  "voice.western.hold": {
+    "subtitle": "subtitles.townyrecruits.voice.hold",
+    "sounds": [
+      "townyrecruits:voice/western/hold_1",
+      "townyrecruits:voice/western/hold_2"
+    ]
+  },
+  "voice.western.hurt": {
+    "subtitle": "subtitles.townyrecruits.voice.hurt",
+    "sounds": [
+      "townyrecruits:voice/western/hurt_1",
+      "townyrecruits:voice/western/hurt_2",
+      "townyrecruits:voice/western/hurt_3",
+      "townyrecruits:voice/western/hurt_4",
+      "townyrecruits:voice/western/hurt_5"
+    ]
+  },
+  "voice.western.idle": {
+    "subtitle": "subtitles.townyrecruits.voice.idle",
+    "sounds": [
+      "townyrecruits:voice/western/idle_1",
+      "townyrecruits:voice/western/idle_2",
+      "townyrecruits:voice/western/idle_3",
+      "townyrecruits:voice/western/idle_4"
+    ]
+  },
+  "voice.western.kill": {
+    "subtitle": "subtitles.townyrecruits.voice.kill",
+    "sounds": [
+      "townyrecruits:voice/western/kill_1",
+      "townyrecruits:voice/western/kill_2",
+      "townyrecruits:voice/western/kill_3",
+      "townyrecruits:voice/western/kill_4",
+      "townyrecruits:voice/western/kill_5"
+    ]
+  },
+  "voice.western.order": {
+    "subtitle": "subtitles.townyrecruits.voice.order",
+    "sounds": [
+      "townyrecruits:voice/western/order_1",
+      "townyrecruits:voice/western/order_2",
+      "townyrecruits:voice/western/order_3",
+      "townyrecruits:voice/western/order_4",
+      "townyrecruits:voice/western/order_5",
+      "townyrecruits:voice/western/order_6"
+    ]
+  },
+  "voice.western.revived": {
+    "subtitle": "subtitles.townyrecruits.voice.revived",
+    "sounds": [
+      "townyrecruits:voice/western/revived_1"
+    ]
+  }
+}

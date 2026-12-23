@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="empirecraft_forging"
-version="1.2.3"
+version="1.2.4"
 displayName="Empirecraft Forging"
 description='''Epic Knights plate unification and premium weapon removal, equipment quality stats, Maximilian anvil forging, steel armor and potion-arrow removal, armor blueprints, minigame difficulty, arquebus gunpowder and calendar localization repairs.'''
 [[mixins]]
@@ -35,7 +35,7 @@ side="BOTH"
 [[dependencies.empirecraft_forging]]
 modId="siegeworks"
 type="optional"
-versionRange="[0.1.0-beta.1,)"
+versionRange="[0.1.0-beta.11,0.2)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.empirecraft_forging]]

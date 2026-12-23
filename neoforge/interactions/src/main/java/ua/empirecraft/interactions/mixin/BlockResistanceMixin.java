@@ -9,7 +9,7 @@ import ua.empirecraft.interactions.MaterialBalance;
 
 @Mixin(value = Block.class, remap = false)
 public abstract class BlockResistanceMixin {
-    @Inject(method = "m_7325_()F", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "getExplosionResistance()F", at = @At("RETURN"), cancellable = true)
     private void empirecraft$resistance(CallbackInfoReturnable<Float> result) {
         var material = MaterialBalance.of((Block) (Object) this);
         if (material != null) result.setReturnValue(Math.max(result.getReturnValue(), material.blast()));

@@ -5,23 +5,14 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "WorldPlacementMixin",
-    "DisabledSculkMixin",
     "IgniterMixin",
-    "ThrownArrowMixin",
-    "ServerPlayerImpactMixin",
-    "BoardInsertMixin",
     "BlockResistanceMixin",
     "MiningHardnessMixin",
-    "MobGoalAccess",
     "PaviseShapeMixin",
     "PaviseDamageMixin",
     "GlassBottleDrinkMixin",
     "GlasswareNameMixin",
     "KettleGlasswareMixin"
-  ],
-  "client": [
-    "client.PaviseDamageStages",
-    "client.PaviseCrackRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -44,6 +44,7 @@ import ua.empirecraft.registry.core.Ledger;
 import ua.empirecraft.registry.core.Rules;
 import ua.empirecraft.registry.core.Settings;
 import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Ranks;
 
 /**
  * Building and settlement registry: {@code /emc buildings}. Players file forms, administrators accept or reject them
@@ -71,6 +72,12 @@ public final class EmpireRegistry {
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onChat);
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onPermissions);
         NeoForge.EVENT_BUS.addListener(StatsSync::onTick);
+        NeoForge.EVENT_BUS.addListener(Villages::onTick);
+        NeoForge.EVENT_BUS.addListener(Hospitals::onTick);
+        NeoForge.EVENT_BUS.addListener(PaperPages::onUse);
+        ua.empirecraft.diplomacy.Deeds.lands(PaperPages.LANDS);
+        NeoForge.EVENT_BUS.addListener(Raiding::onTick);
+        NeoForge.EVENT_BUS.addListener(Capturing::onTick);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> Menus.forget(e.getEntity().getUUID()));
     }
 
@@ -86,6 +93,7 @@ public final class EmpireRegistry {
 
     private static void onStarting(ServerStartingEvent event) {
         server = event.getServer();
+        Ranks.lords(LandPages::title);
         reload();
         List<String> unknown = new java.util.ArrayList<>();
         for (Catalog.SettlementType s : catalog().settlements.values()) if (Menus.item(s.icon()) == net.minecraft.world.item.Items.PAPER) unknown.add(s.icon());
@@ -96,11 +104,13 @@ public final class EmpireRegistry {
                 ledger.applications.size(), ledger.find(a -> a.status.open()).size(),
                 catalog.settlements.size(), catalog.buildings.size(), loadError.isEmpty() ? "" : "; " + loadError);
         if (RegistryData.get(server).frozen != null) LOG.error("{}", frozen());
+        else TestDesk.names();
     }
 
     private static void onStopped(ServerStoppedEvent event) {
         server = null;
         StatsSync.reset();
+        Raiding.reset();
         LAST_SUBMIT.clear();
         Menus.clear();
     }
@@ -157,6 +167,8 @@ public final class EmpireRegistry {
             LOG.error("Could not read {}, using the built-in catalog: {}", catalogFile, ex.toString());
             if (catalog == null) catalog = Catalog.parse(defaultCatalog());
         }
+        Villages.reload(dir, problems);
+        Raiding.reload(dir, problems);
         loadError = problems.toString();
         return loadError;
     }
@@ -229,7 +241,7 @@ public final class EmpireRegistry {
         Optional<Countries.Country> country = Countries.of(player.getUUID());
         return new Rules.Who(player.getUUID(), player.getGameProfile().getName(),
                 country.map(Countries.Country::id).orElse(null), country.map(Countries.Country::name).orElse(""),
-                country.map(c -> c.isLeader(player.getUUID())).orElse(false));
+                country.map(c -> Ranks.rules(c.id(), player.getUUID())).orElse(false));
     }
 
     // ---- actions ----
@@ -293,6 +305,21 @@ public final class EmpireRegistry {
         return "Заявку #" + id + " прийнято.";
     }
 
+    /** A settlement or a building of /emc test: accepted at once, without a word to Discord. */
+    static void acceptTest(Application a, String actor) {
+        decide(a, Application.Status.ACCEPTED, actor, "для перевірки, без будівництва");
+    }
+
+    static void withdrawTest(Application a, String actor) {
+        decide(a, Application.Status.WITHDRAWN, actor, "перевірку закінчено");
+    }
+
+    /** Destroyed in a raid: it stays in the history, but counts and gives nothing any more. */
+    static void raze(Application a, String actor, String why) {
+        a.reason = why;
+        decide(a, Application.Status.WITHDRAWN, actor, why);
+    }
+
     static String reject(String actor, int id, String reason) {
         String frozen = frozen();
         if (frozen != null) return frozen;
@@ -327,6 +354,7 @@ public final class EmpireRegistry {
         a.history.add(new Application.Event(now, actor, status.label + (note.isEmpty() ? "" : ": " + note)));
         dirty();
         StatsSync.request();
+        if (status == Application.Status.ACCEPTED) Villages.accepted(a, actor);
         LOG.info("Application #{} {} by {}{}", a.id, status, actor, note.isEmpty() ? "" : " (" + note + ")");
     }
 
@@ -345,7 +373,7 @@ public final class EmpireRegistry {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("Країна", a.countryName + (a.bandit ? " (розбійники)" : ""));
         fields.put("Гравець", a.playerName);
-        fields.put("Координати", a.coords());
+        fields.put("Координати", a.bandit ? "приховано: лігво" : a.coords()); // the channel may be public
         fields.putAll(more);
         Discord.send(server, settings.discordChannel, title, text, fields);
     }

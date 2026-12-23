@@ -1,0 +1,11 @@
+{
+  "item.empirecraft_diplomacy.seal_stamp": "Seal",
+  "item.empirecraft_diplomacy.passport": "Passport",
+  "item.empirecraft_diplomacy.petition": "Petition",
+  "item.empirecraft_diplomacy.charter": "Charter",
+  "subtitles.empirecraft_diplomacy.seal_stamp": "Seal stamps",
+  "subtitles.empirecraft_diplomacy.quill": "Quill scratches",
+  "subtitles.empirecraft_diplomacy.paper_open": "Paper unfolds",
+  "subtitles.empirecraft_diplomacy.paper_fold": "Paper folds",
+  "subtitles.empirecraft_diplomacy.chest_archive": "Archive opens"
+}

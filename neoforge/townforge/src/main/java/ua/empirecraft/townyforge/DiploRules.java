@@ -20,14 +20,20 @@ import ua.empirecraft.townyforge.stats.TownStats;
 public final class DiploRules {
     public static final String WAR_BY_ADMIN = "Війну оголошує лише адміністрація: відкрийте тікет у каналі «реєстрація конфлікту».";
 
+    public static final String PAPER_ONLY = "Договори укладають на папері з печатками: /t menu → «Дипломатія».";
+
     private DiploRules() {}
+
+    static boolean onPaper() {
+        return TownStats.settings().treatiesOnPaper && net.neoforged.fml.ModList.get().isLoaded("empirecraft_diplomacy");
+    }
 
     static boolean warNeedsAdmin(ServerPlayer player) {
         return TownStats.settings().warNeedsAdmin && !player.hasPermissions(2);
     }
 
     /** Null when the capital may sign treaties, otherwise the reason. */
-    static String treatyLocked(TownStore.Town capital) {
+    public static String treatyLocked(TownStore.Town capital) {
         StatsSettings settings = TownStats.settings();
         String key = settings.treatyUnlock == null ? "" : settings.treatyUnlock.trim();
         if (key.isEmpty() || capital == null || Stats.unlocked(capital.id, key)) return null;
@@ -51,7 +57,7 @@ public final class DiploRules {
             c.getSource().sendFailure(Component.literal("Формат: /emc diplo " + (war ? "war" : "peace") + " <нація> <нація>"));
             return 0;
         }
-        TownStore.Nation a = store.nationByName(names[0]), b = store.nationByName(names[1]);
+        TownStore.Nation a = store.realm(names[0]), b = store.realm(names[1]);
         if (a == null || b == null || a.id.equals(b.id)) {
             c.getSource().sendFailure(Component.literal("Потрібні дві різні нації: " + names[0] + ", " + names[1]));
             return 0;

@@ -3,13 +3,18 @@ package ua.empirecraft.registry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
+import ua.empirecraft.diplomacy.Papers;
+import ua.empirecraft.diplomacy.People;
 import ua.empirecraft.registry.Menus.Page;
 import ua.empirecraft.registry.Menus.RegistryMenu;
 import ua.empirecraft.registry.Menus.Session;
-import ua.empirecraft.registry.core.Growth;
+import ua.empirecraft.registry.core.Application;
+import ua.empirecraft.registry.core.Lands;
 import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Ranks;
 import ua.empirecraft.townyforge.api.Stats;
 
 /**
@@ -21,46 +26,100 @@ final class TownPages {
 
     static void town(ServerPlayer player, Session session, RegistryMenu menu) {
         Optional<Countries.Country> found = Countries.of(player.getUUID());
-        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити"), player::closeContainer);
+        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
+        boolean start = StatePages.missing(player) != null;
+        if (start) firstSteps(player, session, menu, found.orElse(null));
+        else PaperPages.button(player, session, menu);
         if (found.isEmpty()) {
-            menu.put(22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі",
+            menu.put(start ? 31 : 22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі",
                     "Заснуйте свою: /town new <назва>", "або попросіть мера прийняти вас."), null);
             return;
         }
         Countries.Country country = found.get();
         Stats.View v = Stats.view(country.id());
         List<String> lines = Stats.lines(country.id());
-        boolean bandit = v.bandit();
-        menu.put(4, Menus.icon(bandit ? "red_flag" : "crown", Items.WHITE_BANNER, country.name() + (bandit ? " (розбійники)" : ""),
-                "Жителів: " + country.residents().size(),
-                "Нація: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName())), null);
-        menu.put(19, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
-                "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби — ратуша, бібліотека, будівлі лігва.",
+        UUID me = player.getUUID();
+        boolean rules = Ranks.rules(country.id(), me), lord = !rules && !LandPages.visible(player).isEmpty();
+        if (rules && !start) StatePages.button(player, session, menu, country, 36);
+        else if (!start) PaperPages.passportButton(player, menu, 36);
+        Application main = ua.empirecraft.registry.core.RecruitPoints.main(RecruitHire.options(country));
+        menu.put(4, Menus.icon("crown", Items.WHITE_BANNER, country.name(),
+                "Ваш титул: " + Ranks.describe(me), "Жителів: " + country.residents().size(),
+                "Альянс: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName()),
+                "Головне поселення: " + (main == null ? "немає" : main.name)), null);
+        if (start) return;
+        menu.put(34, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
+        if (rules || lord || Lands.mayRegister(EmpireRegistry.ledger(), country.id(), me))
+            menu.put(28, Menus.icon("castle", Items.STONE_BRICKS, "Будівлі й заявки", "Реєстр поселень і будівель: /emc buildings"),
+                    () -> Menus.openHome(player));
+        menu.put(40, PaperPages.icon("document/residents", "people", Items.PLAYER_HEAD, "Жителі", rules
+                ? new String[] {"Прийняти, вигнати, права кожного,", "титули, володіння, довірена особа."}
+                : new String[] {"Хто живе в державі, титули й володіння."}), () -> {
+            session.offset = 0;
+            Menus.open(player, session, Page.RESIDENTS);
+        });
+        if (!rules && !lord) return;
+        menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
+                "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша й бібліотека.",
                 "Витрачається на найм рекрутів."), null);
-        menu.put(21, Menus.icon("people", Items.PLAYER_HEAD, lines.get(1),
-                "Поточний запас / приріст за добу.", "Села дають людей щодоби (більше з рівнем),", "хати й казарми — разово.",
+        menu.put(12, Menus.icon("people", Items.PLAYER_HEAD, lines.get(1),
+                "Поточний запас / приріст за добу.", "Села дають людей щодоби (більше з рівнем),", "хати й казарми - разово.",
                 "Витрачається на найм рекрутів."), null);
-        menu.put(23, Menus.icon("garrison", Items.IRON_SWORD, lines.get(2),
-                "Рекрутів у держави / ліміт.", "Старт " + (bandit ? 6 : 15) + ", максимум " + (bandit ? 120 : 240) + ".",
+        menu.put(14, Menus.icon("garrison", Items.IRON_SWORD, lines.get(2),
+                "Рекрутів у держави / ліміт.", "Старт 15, максимум 240.",
                 "Фортеця +5, село +3, військові будівлі."), null);
-        menu.put(25, Menus.icon("wheat", Items.WOODEN_SWORD, lines.get(3),
+        menu.put(16, Menus.icon("wheat", Items.WOODEN_SWORD, lines.get(3),
                 "Скликане ополчення / скільки можна скликати.", "Лише села 3-го рівня й вище:", "база 2 + корчма, кузня, вежа, майданчик.",
                 "Максимум 100."), null);
-        menu.put(37, Menus.icon("castle", Items.STONE_BRICKS, "Будівлі й заявки", "Реєстр поселень і будівель: /emc buildings"),
-                () -> Menus.openHome(player));
-        menu.put(39, Menus.icon("map", Items.HAY_BLOCK, "Села й рівні", "Рівень кожного села, ополчення й люди."), () -> {
+        menu.put(30, PaperPages.icon("document/holdings", "map", Items.MAP, "Володіння",
+                rules ? "Усі міста, фортеці й села держави:" : "Ваші міста, фортеці й села:", "координати, рівень, власник, дозволи."), () -> {
             session.offset = 0;
-            Menus.open(player, session, Page.VILLAGES);
+            Menus.open(player, session, Page.HOLDINGS);
         });
-        menu.put(41, Menus.icon("recruitment", Items.IRON_HELMET, "Рекрути", "Ціни найму й доступні загони."),
+        if (!rules) return;
+        menu.put(32, Menus.icon("recruitment", Items.IRON_HELMET, "Рекрути", "Ціни найму й доступні загони."),
                 () -> Menus.open(player, session, Page.RECRUITS));
-        menu.put(43, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
+        boolean raided = EmpireRegistry.ledger().raids.stream().anyMatch(r -> r.phase.live() && (country.id().equals(r.defender) || country.id().equals(r.attacker)));
+        menu.put(42, Menus.glint(PaperPages.icon("document/treaty", "union", Items.PAPER, "Дипломатія", "Аркуш договору з іншою державою,",
+                "рейд на село, лігва банд.", raided ? "⚠ Іде рейд!" : "Для глави держави й довіреної особи."), raided),
+                () -> Menus.open(player, session, Page.DIPLOMACY));
         if (net.neoforged.fml.ModList.get().isLoaded("empirecraft_feudal"))
-            menu.put(31, Menus.icon("treaty", Items.WRITABLE_BOOK, "Казна, ринок, договори", "Меню Feudal: /feudal menu"), () -> run(player, "feudal menu"));
+            menu.put(44, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
+    }
+
+    /**
+     * What everybody does first, in this order: a name, a signature, and for the head of a country also its settings and
+     * its seal. The rest of the menu comes when all of it is done.
+     */
+    private static void firstSteps(ServerPlayer player, Session session, RegistryMenu menu, Countries.Country country) {
+        boolean head = country != null && country.isLeader(player.getUUID());
+        nameButton(player, menu, head ? 19 : 21);
+        signatureButton(player, menu, head ? 21 : 23);
+        if (!head) return;
+        StatePages.button(player, session, menu, country, 23);
+        StatePages.sealButton(player, menu, country, 25);
+    }
+
+    /** The player's name in the world: surname, name, patronymic. */
+    static void nameButton(ServerPlayer player, RegistryMenu menu, int slot) {
+        String full = People.full(player.getUUID());
+        menu.put(slot, Menus.glint(PaperPages.icon("resident/name", "name", Items.NAME_TAG, full.isEmpty() ? "Ім'я: придумайте його" : full,
+                full.isEmpty() ? new String[] {"Прізвище, ім'я й по батькові вашого героя.", "Стоятимуть у паспорті й під документами."}
+                        : new String[] {"Ваше ім'я у світі: у паспорті й під документами.", "Натисніть, щоб змінити."}), full.isEmpty()),
+                () -> People.open(player));
+    }
+
+    /** The player's hand-drawn signature; until there is one, the rest of the menu is locked. */
+    static void signatureButton(ServerPlayer player, RegistryMenu menu, int slot) {
+        boolean signed = Papers.hasSignature(player.getUUID());
+        menu.put(slot, Menus.glint(PaperPages.icon("resident/signature", "quill", Items.FEATHER, signed ? "Підпис" : "Підпис: створіть його",
+                signed ? new String[] {"Ваш намальований підпис для договорів.", "Натисніть, щоб змінити його."}
+                        : new String[] {"Меню держави відкриється після цього.", "Намалюйте підпис мишкою на пергаменті."}), !signed),
+                () -> Papers.openSignature(player));
     }
 
     static void recruits(ServerPlayer player, Session session, RegistryMenu menu) {
-        menu.put(45, Menus.icon("back", Items.ARROW, "Назад"), () -> Menus.open(player, session, Page.TOWN));
+        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", "До меню держави"), () -> Menus.open(player, session, Page.TOWN));
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         if (found.isEmpty()) {
             menu.put(22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі"), null);
@@ -72,57 +131,123 @@ final class TownPages {
         menu.put(4, Menus.icon("garrison", Items.IRON_SWORD, "Армія: " + v.armyUsed() + " / " + v.armyLimit(),
                 "Розвиток: " + Stats.lines(found.get().id()).get(0).substring("Розвиток: ".length()),
                 "Людський ресурс: " + Stats.lines(found.get().id()).get(1).substring("Людський ресурс: ".length())), null);
-        menu.put(20, Menus.icon(null, Items.IRON_SWORD, "Рекрут",
+        menu.put(20, Menus.icon("recruit/recruit", Items.IRON_SWORD, "Рекрут",
                 "Ціна: " + gold("RecruitCost") + ", людський ресурс " + num(recruit.manpower()) + ", розвиток " + num(recruit.development()),
                 "Звичайний військовий, основа армії.",
-                afford(v, recruit) ? "Вистачає на найм." : "Зараз не вистачає людей або розвитку."), null);
+                afford(v, recruit) ? "Вистачає на найм." : "Зараз не вистачає людей або розвитку.",
+                "Клік - найняти: з'явиться в місці появи"), () -> hire(player, session, "recruit"));
         List<String> shield = new ArrayList<>(List.of(
                 "Ціна: " + gold("ShieldmanCost") + ", людський ресурс " + num(shieldman.manpower()) + ", розвиток " + num(shieldman.development()),
                 "Більше здоров'я й шкоди, але повільніший."));
-        shield.add(v.bandit() ? "У розбійників щитоносців немає." : v.shieldmen() ? "Відкрито для вашої держави."
+        shield.add(v.shieldmen() ? "Відкрито для вашої держави."
                 : "Закрито: збудуйте «Школу щитоносців» у місті.");
-        menu.put(24, Menus.glint(Menus.icon(null, v.shieldmen() ? Items.SHIELD : Items.BARRIER, "Щитоносець", shield.toArray(String[]::new)),
-                v.shieldmen()), null);
+        if (v.shieldmen()) shield.add("Клік - найняти: з'явиться в місці появи");
+        menu.put(24, Menus.glint(Menus.icon("recruit/recruit_shieldman", v.shieldmen() ? Items.SHIELD : Items.BARRIER, "Щитоносець", shield.toArray(String[]::new)),
+                v.shieldmen()), v.shieldmen() ? () -> hire(player, session, "recruit_shieldman") : null);
+        spawnPoints(player, session, menu, found.get());
         menu.put(40, Menus.icon("help", Items.OAK_SIGN, "Як найняти",
-                "Підійдіть до рекрута в місті чи фортеці", "і клацніть по ньому правою кнопкою.",
-                "Злитки бере сам найм, а людський ресурс", "і розвиток — з запасу держави."), null);
+                "Натисніть на рекрута чи щитоносця вище:", "новий найманець з'явиться у вибраному",
+                "місті чи фортеці (або в головному поселенні).", "Злитки беруться з інвентаря, людський ресурс",
+                "і розвиток - з запасу держави.", "Можна й по-старому: клік по рекруту в місті."), null);
     }
 
-    static void villages(ServerPlayer player, Session session, RegistryMenu menu) {
-        menu.put(49, Menus.icon("back", Items.ARROW, "Назад"), () -> Menus.open(player, session, Page.TOWN));
-        Optional<Countries.Country> found = Countries.of(player.getUUID());
-        List<Growth.Village> villages = found.isEmpty() ? List.of()
-                : Growth.of(EmpireRegistry.ledger(), EmpireRegistry.catalog(), EmpireRegistry.settings(), found.get().id()).villages();
-        double[] levels = EmpireRegistry.settings().villageLevels;
-        Menus.list(player, session, menu, villages, village -> {
-            String next = village.level() - 1 < levels.length
-                    ? "До рівня " + (village.level() + 1) + ": розвиток " + num(levels[village.level() - 1]) : "Максимальний рівень";
-            return Menus.glint(Menus.icon(null, Items.HAY_BLOCK, village.name() + " — рівень " + village.level(),
-                    "Розвиток села: " + num(village.development()), next,
-                    "Ополчення: " + num(village.militia()) + (village.level() < EmpireRegistry.settings().militiaMinLevel ? " (з 3-го рівня)" : ""),
-                    "Людей за добу: +" + num(village.manpowerDaily())), village.level() >= 5);
-        }, village -> {}, "Прийнятих сіл ще немає. Подайте анкету на село: /emc buildings");
+    /** Stage 6: where hired recruits appear. Only cities and fortresses; none picked → the main one. */
+    private static void spawnPoints(ServerPlayer player, Session session, RegistryMenu menu, Countries.Country country) {
+        List<Application> options = RecruitHire.options(country);
+        Integer chosen = RecruitHire.chosen(player);
+        Application main = ua.empirecraft.registry.core.RecruitPoints.main(options);
+        boolean auto = chosen == null || options.stream().noneMatch(a -> a.id == chosen);
+        menu.put(28, Menus.glint(Menus.icon(null, Items.COMPASS, "Головне поселення" + (auto ? " (вибрано)" : ""),
+                main == null ? "Міст і фортець немає" : Capturing.typeName(main) + " «" + main.name + "»",
+                "Столиця: найстаріше місто держави.", RecruitHire.where(player, country), "Клік - з'являтися тут"), auto),
+                () -> spawnExec(player, session, null));
+        int slot = 29;
+        for (Application a : options) {
+            if (slot > 35) break;
+            boolean picked = !auto && a.id == chosen;
+            menu.put(slot++, Menus.glint(Menus.settlementIcon(a.settlementType,
+                    Capturing.typeName(a) + " «" + a.name + "»" + (picked ? " (вибрано)" : ""),
+                    a.x + " " + a.y + " " + a.z, "Клік - рекрути з'являтимуться тут"), picked),
+                    () -> spawnExec(player, session, String.valueOf(a.id)));
+        }
+        if (options.isEmpty())
+            menu.put(29, Menus.icon("help", Items.OAK_SIGN, "Немає міст і фортець", "Рекрутів можна викликати лише в містах",
+                    "і фортецях. Зареєструйте поселення: /emc buildings"), null);
     }
 
-    private static boolean afford(Stats.View v, Stats.Cost cost) {
+    static void spawnExec(ServerPlayer player, Session session, String settlement) {
+        String error = RecruitHire.choose(player, settlement);
+        player.sendSystemMessage(error == null ? EmpireRegistry.header(RecruitHire.where(player, Countries.of(player.getUUID()).orElseThrow()))
+                : net.minecraft.network.chat.Component.literal(error).withStyle(net.minecraft.ChatFormatting.RED));
+        Menus.open(player, session, Page.RECRUITS);
+    }
+
+    static void hire(ServerPlayer player, Session session, String unit) {
+        String error = RecruitHire.hire(player, unit);
+        if (error != null) player.sendSystemMessage(net.minecraft.network.chat.Component.literal(error).withStyle(net.minecraft.ChatFormatting.RED));
+        Menus.open(player, session, Page.RECRUITS);
+    }
+
+    /** One village: resource type, chests, what waits in the village store. */
+    static void village(ServerPlayer player, Session session, RegistryMenu menu) {
+        Application a = EmpireRegistry.ledger().get(session.view);
+        menu.put(45, Menus.icon("back", Items.ARROW, "Назад", "До володіння"), () -> Menus.open(player, session, Page.HOLDING));
+        menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
+        if (!Villages.isVillage(a)) return;
+        List<String> info = Villages.describe(a);
+        menu.put(4, Menus.settlementIcon("village", info.get(0), info.subList(1, info.size()).toArray(String[]::new)), null);
+        ua.empirecraft.registry.core.VillageEconomy.State state = EmpireRegistry.ledger().village(a.id);
+        int slot = 18;
+        for (var entry : Villages.config().resources.entrySet()) {
+            if (slot > 26) break;
+            String key = entry.getKey();
+            boolean chosen = key.equals(state.resource) || key.equals(state.resource2);
+            menu.put(slot++, Menus.glint(Menus.icon(null, chosen ? Items.CHEST_MINECART : Items.MINECART,
+                    entry.getValue().name + (chosen ? " (вибрано)" : ""), Villages.itemsText(entry.getValue().items),
+                    "Клік - зробити основним типом", "(потім змінює лише адміністрація)"), chosen),
+                    () -> exec(player, session, "emc village resource " + a.id + " " + key));
+        }
+        for (int i = 0; i < 4; i++) {
+            if (i < state.chests.size()) {
+                var chest = state.chests.get(i);
+                int n = i + 1;
+                menu.put(37 + i, Menus.icon(null, chest.missing ? Items.BARRIER : Items.CHEST, "Скриня №" + n + " " + chest.coords(),
+                        chest.missing ? "Не знайдено: видача на паузі" : chest.confirmed ? "Підтверджено" : "Чекає підтвердження адміністрації",
+                        "Клік - прибрати зі списку села", "(вміст лишається у скрині)"),
+                        () -> exec(player, session, "emc village chest remove " + a.id + " " + n));
+            }
+        }
+        menu.put(43, Menus.icon(null, Items.SPYGLASS, "Додати скриню, на яку дивитесь",
+                "Стоячи біля скрині в клеймі вашої країни", "(до " + Villages.config().chestRadius + " блоків від села) подивіться на неї,",
+                "відкрийте меню й натисніть тут.", "Або: /emc village chest add " + a.id),
+                () -> exec(player, session, "emc village chest add " + a.id));
+    }
+
+    /** Runs a command as the player and shows the village page again with the answer in chat. */
+    private static void exec(ServerPlayer player, Session session, String command) {
+        player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), command);
+        Menus.open(player, session, Page.VILLAGE);
+    }
+
+    static boolean afford(Stats.View v, Stats.Cost cost) {
         return v.manpower() + 1e-9 >= cost.manpower() && v.development() + 1e-9 >= cost.development();
     }
 
-    private static void run(ServerPlayer player, String command) {
+    static void run(ServerPlayer player, String command) {
         player.closeContainer();
         player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), command);
     }
 
     /** The gold price lives in Villager Recruits' own config; read it so the menu never disagrees with the hire. */
-    private static String gold(String key) {
+    static String gold(String key) {
         try {
             Class<?> config = Class.forName("com.talhanation.recruits.config.RecruitsServerConfig");
             Object amount = ((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField(key).get(null)).get();
             Object currency = ((net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<?>) config.getField("RecruitCurrency").get(null)).get();
-            String name = "tfc:metal/ingot/gold".equals(currency) || "minecraft:gold_ingot".equals(currency) ? "золотих злитків" : String.valueOf(currency);
+            String name = RecruitHire.currencyName(String.valueOf(currency));
             return amount + " " + name;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) {
-            return "злитки за цінами Villager Recruits";
+            return "за цінами Villager Recruits";
         }
     }
 

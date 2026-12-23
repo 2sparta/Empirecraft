@@ -1,13 +1,18 @@
 {
-  "name": "townyrecruits-1.5.2-empirecraft.9.jar",
+  "name": "townyrecruits-1.5.2-empirecraft.22.jar",
   "compile_mods": [
+    "siegeworks-neoforge-*.jar",
+    "axiomata-neoforge-*.jar",
+    "architectury-*.jar",
     "recruits-1.21.1-*.jar",
-    "empirecraft-towns-*.jar"
+    "corpse-neoforge-*.jar",
+    "empirecraft-towns-*.jar",
+    "epic-knights-thirty-years-war-*.jar",
+    "epic-knights-1.21.1-neoforge-*.jar"
   ],
   "prebuilt": {
     "jar": "prebuilt/townyrecruits-1.5.1-empirecraft.5.jar",
     "sources": [
-      "ua/townyrecruits/client/*.java",
       "ua/townyrecruits/mixin/PikePoseMixin.java",
       "ua/townyrecruits/mixin/ProjectileMixin.java",
       "ua/townyrecruits/GunGoal.java"

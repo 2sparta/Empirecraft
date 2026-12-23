@@ -5,10 +5,10 @@ issueTrackerURL="https://github.com/2sparta/EmpirecraftPack/issues"
 
 [[mods]]
 modId="townyrecruits"
-version="1.5.2.9"
+version="1.5.2.22"
 displayName="Towny Recruits Bridge"
 displayTest="MATCH_VERSION"
-description='''Factions, formations, terrain previews, routes, cavalry manoeuvres, disciplined volleys, national regiments, morale, desertion, JourneyMap armies and regimental banners on top of the Recruits mod, wired to the Empirecraft towns mod instead of the Towny plugin.'''
+description='''Factions, formations, terrain previews, routes, cavalry manoeuvres, disciplined volleys, national regiments, morale, desertion, regimental banners and our own atlas-powered army map on top of the Recruits mod, wired to the Empirecraft towns mod instead of the Towny plugin.'''
 
 [[dependencies.townyrecruits]]
 modId="neoforge"
@@ -27,7 +27,7 @@ side="BOTH"
 [[dependencies.townyrecruits]]
 modId="townyforge"
 type="required"
-versionRange="[1.4.0,)"
+versionRange="[1.10.0,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -45,3 +45,6 @@ versionRange="[1.5.4,)"
 ordering="AFTER"
 side="BOTH"
 
+[1.21.1-6.0.0,)"
+ordering="AFTER"
+side="CLIENT"

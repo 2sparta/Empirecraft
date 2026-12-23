@@ -1,0 +1,8 @@
+{
+  "entrypoints": [
+    {
+      "modid": "empirecraft_siegeworks",
+      "class": "ua.empirecraft.siegeworks.client.SiegeJei"
+    }
+  ]
+}

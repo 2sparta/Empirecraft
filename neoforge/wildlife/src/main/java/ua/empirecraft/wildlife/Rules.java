@@ -104,7 +104,9 @@ public final class Rules {
                         row.has("water") && row.get("water").getAsBoolean(),
                         row.has("night") && row.get("night").getAsBoolean());
                 ANIMALS.add(rule);
-                BY_ID.put(id, rule);
+                // Supplemental species keep their native natural spawn checks.
+                if (!row.has("supplemental") || !row.get("supplemental").getAsBoolean())
+                    BY_ID.put(id, rule);
             }
         }
     }

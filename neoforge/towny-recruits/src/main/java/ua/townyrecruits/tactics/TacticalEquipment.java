@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.minecraft.core.registries.BuiltInRegistries;
 import ua.townyrecruits.Guns;
+import ua.townyrecruits.SiegeGuns;
 
 public final class TacticalEquipment {
    private static final TagKey<Item> PIKES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("townyrecruits", "pikes"));
@@ -38,13 +39,22 @@ public final class TacticalEquipment {
    }
 
    public static boolean ranged(AbstractRecruitEntity var0) {
-      ItemStack var1 = var0.getMainHandItem();
+      return ranged(var0.getMainHandItem());
+   }
+
+   /** A bow, a crossbow or a firearm recruits can use. */
+   public static boolean ranged(ItemStack var1) {
       return var1.getItem() instanceof BowItem || var1.getItem() instanceof CrossbowItem || Guns.gun(var1);
    }
 
    public static boolean ammunition(AbstractRecruitEntity var0) {
-      boolean var1 = Guns.gun(var0.getMainHandItem());
-      String var2 = var1 ? Guns.ammo(var0.getMainHandItem()) : "";
+      return ammunition(var0, var0.getMainHandItem());
+   }
+
+   public static boolean ammunition(AbstractRecruitEntity var0, ItemStack weapon) {
+      if (Guns.siege() && SiegeGuns.gun(weapon)) return SiegeGuns.hasAmmo(var0, weapon);
+      boolean var1 = Guns.gun(weapon);
+      String var2 = var1 ? Guns.ammo(weapon) : "";
 
       for (int var3 = 6; var3 < var0.getInventory().getContainerSize(); var3++) {
          ItemStack var4 = var0.getInventory().getItem(var3);
