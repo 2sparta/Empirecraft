@@ -12,6 +12,8 @@ Errors (exit 1):
   * our own jars (name contains "empirecraft" or listed in OWN) reference SRG names (m_123_/f_123_)
     or Bukkit classes (org/bukkit/*), or are compiled for a Java newer than 21;
   * two jars declare the same modId;
+  * one of our own jars ships a mixin config that neither neoforge.mods.toml nor the manifest declares: NeoForge ignores
+    it silently, so nothing the mixins do works;
   * a .sha256 file next to a jar does not match it;
   * integration contracts: townyrecruits must read towns through ua/empirecraft/townyforge/TownyForge,
     and every TownyForge method it calls must exist in the installed towns jar.
@@ -41,6 +43,12 @@ FORGE_REF_ALLOW = {
 # Known broken jars that are outside the task at hand. They are reported as WARN instead of FAIL so
 # the check stays useful for everything else; remove the entry once the jar is rebuilt.
 KNOWN_ISSUES = {
+    "empirecraft-corpse-armor-1.0.1.jar":
+        "its mixins are not declared in neoforge.mods.toml, so they have never run on NeoForge; a corpse does not list the armour layers one by one. Needs its own fix and an in-game check.",
+    "empirecraft-home-1.21.1-1.0.2.jar":
+        "its mixins are not declared in neoforge.mods.toml, so they have never run on NeoForge (home screen: server lock, armour and skin preview). Needs its own fix and an in-game check.",
+    "empirecraft-interactions-1.2.3.jar":
+        "its mixins are not declared in neoforge.mods.toml, so they have never run on NeoForge, and most of them still target SRG names, so declaring them as they are would crash. Needs its own fix and an in-game check.",
     "weaversparadise-1.6.4-empirecraft.9.jar":
         "anonymous classes DyemakingMenu$1..$13, ClothcraftingStationBlock$1 and others are stale Forge 1.20 "
         "bytecode (SRG names, Java 17) used by NeoForge outer classes; the dyemaking station is likely to "
@@ -160,6 +168,22 @@ def check_jar(path: Path, problems: list, seen_ids: dict, classes_by_jar: dict):
             problems.append(f"{path.name}: hard references to Bukkit/Towny plugin classes {sorted(bukkit)[:3]}")
         if majors and max(majors) > JAVA_21:
             problems.append(f"{path.name}: class file version {max(majors)} is newer than Java 21")
+
+
+def check_mixin_configs(path: Path, problems: list):
+    if not OWN.search(path.name):
+        return
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        toml = tomllib.loads(archive.read("META-INF/neoforge.mods.toml").decode("utf-8")) if "META-INF/neoforge.mods.toml" in names else {}
+        manifest = archive.read("META-INF/MANIFEST.MF").decode("utf-8", "replace") if "META-INF/MANIFEST.MF" in names else ""
+    declared = {entry.get("config") for entry in toml.get("mixins", [])}
+    for line in re.sub(r"\r?\n ", "", manifest).splitlines():
+        if line.startswith("MixinConfigs:"):
+            declared.update(part.strip() for part in line.split(":", 1)[1].split(","))
+    silent = [name for name in names if "/" not in name and re.search(r"mixins?\.json$", name) and name not in declared]
+    if silent and not declared:
+        problems.append(f"{path.name}: mixin config {silent} is not declared, NeoForge ignores it")
 
 
 def check_contracts(classes_by_jar: dict, problems: list):
@@ -325,6 +349,8 @@ def main():
     problems, seen_ids, classes_by_jar = [], {}, {}
     for jar in jars:
         check_jar(jar, problems, seen_ids, classes_by_jar)
+        if zipfile.is_zipfile(jar):
+            check_mixin_configs(jar, problems)
         if any(name == "ua/empirecraft/townyforge/TownyForge" for name in classes_by_jar.get(jar.name, {})):
             with zipfile.ZipFile(jar) as archive:
                 _DECLARED[jar.name] = {entry[:-6]: method_table(archive.read(entry)) for entry in archive.namelist()
