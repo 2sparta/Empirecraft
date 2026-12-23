@@ -1,1 +1,1 @@
-{"name": "empirecraft-itest.jar", "compile_mods": ["empirecraft-towns-*.jar", "empirecraft-registry-*.jar", "empirecraft-diplomacy-*.jar", "TerraFirmaCraft-NeoForge-*.jar", "empirecraft-coins-*.jar"]}
+{"name": "empirecraft-itest.jar", "compile_mods": ["empirecraft-towns-*.jar", "empirecraft-registry-*.jar", "empirecraft-diplomacy-*.jar", "TerraFirmaCraft-NeoForge-*.jar", "empirecraft-coins-*.jar", "empirecraft-armor-*.jar", "corpse-neoforge-*.jar"]}

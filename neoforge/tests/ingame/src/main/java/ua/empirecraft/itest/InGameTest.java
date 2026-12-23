@@ -298,6 +298,8 @@ public final class InGameTest {
             check(console.heardText("Показники міст: міст із показниками"), "/emc debug reports town stats");
             server.getPlayerList().deop(admin.getGameProfile());
         });
+        corpses(mayor);
+        interactions(mayor);
         stage3(mayor, chief, console, ids);
         stage4(mayor, tramp, console, ids);
         stage5(mayor, chief, console, ids);
@@ -1242,6 +1244,212 @@ public final class InGameTest {
         debris.forEach(net.minecraft.world.entity.Entity::discard);
         engine.discard();
         return gone;
+    }
+
+    // ---- empirecraft_corpse_armor and empirecraft_interactions: their mixins really work ----
+
+    private static net.minecraft.core.BlockPos aloft(Probe near, int dy) {
+        return new net.minecraft.core.BlockPos(near.getBlockX(), 236 + dy, near.getBlockZ());
+    }
+
+    private static void around(Probe near, boolean forced) {
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
+            near.serverLevel().setChunkForced((near.getBlockX() >> 4) + dx, (near.getBlockZ() >> 4) + dz, forced);
+    }
+
+    private static boolean entitiesLoaded(Probe near) {
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
+            if (!near.serverLevel().areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong((near.getBlockX() >> 4) + dx, (near.getBlockZ() >> 4) + dz))) return false;
+        return true;
+    }
+
+    private static List<ItemStack> armourLayers() {
+        return List.of(new ItemStack(item("minecraft:leather_chestplate")), new ItemStack(item("minecraft:chainmail_chestplate")),
+                new ItemStack(item("minecraft:iron_chestplate")));
+    }
+
+    private static ItemStack layered() {
+        ItemStack worn = ua.empirecraft.armor.LayerData.wrap(armourLayers());
+        check(ua.empirecraft.armor.LayerData.pieces(worn).size() == 3, "three armour layers in one stack");
+        return worn;
+    }
+
+    /** Everything lies in the corpse exactly once, every armour layer by itself. */
+    private static void loot(ServerLevel level, net.minecraft.core.BlockPos where, String whose, List<ItemStack> expected) {
+        var bodies = level.getEntitiesOfClass(de.maxhenkel.corpse.entities.CorpseEntity.class, new net.minecraft.world.phys.AABB(where).inflate(6));
+        var lying = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(where).inflate(6));
+        LOG.info("{} corpses {}, on the ground {}", whose, bodies.stream().map(b -> b.getDeath().getAllItems()).toList(), lying);
+        check(bodies.size() == 1, whose + " leaves one corpse: " + bodies.size());
+        var inside = bodies.get(0).getDeath().getAllItems();
+        for (ItemStack want : expected) {
+            int found = inside.stream().filter(s -> s.is(want.getItem())).mapToInt(ItemStack::getCount).sum();
+            check(found == want.getCount(), whose + " corpse holds " + want + ": " + found + " of " + inside);
+        }
+        check(inside.stream().noneMatch(ua.empirecraft.armor.LayerData::layered), whose + " corpse has no hidden layers");
+        check(inside.size() == expected.size(), whose + " corpse has nothing twice: " + inside);
+        check(lying.isEmpty(), whose + " drops nothing beside the corpse: " + lying);
+        bodies.get(0).discard();
+    }
+
+    private static void corpses(Probe mayor) {
+        STEPS.add(() -> {
+            around(mayor, true);
+            wait = 20;
+        });
+        // blocks load at once, entities later: a corpse in a half-loaded chunk cannot be found
+        for (int i = 0; i < 20; i++) STEPS.add(() -> wait = entitiesLoaded(mayor) ? 0 : 20);
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            var where = aloft(mayor, 0);
+            level.setBlockAndUpdate(where.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+
+            Probe dead = probe(level, "Небіжчик", where.getX(), where.getY(), where.getZ());
+            dead.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, layered());
+            dead.getInventory().setItem(3, new ItemStack(item("minecraft:bread"), 5));
+            dead.getInventory().setItem(20, new ItemStack(item("minecraft:gold_ingot"), 7));
+            try {
+                Method drops = net.minecraft.world.entity.LivingEntity.class.getDeclaredMethod("dropAllDeathLoot", ServerLevel.class,
+                        net.minecraft.world.damagesource.DamageSource.class);
+                drops.setAccessible(true);
+                drops.invoke(dead, level, level.damageSources().generic());
+            } catch (ReflectiveOperationException ex) {
+                throw new IllegalStateException(ex);
+            }
+            List<ItemStack> all = new ArrayList<>(armourLayers());
+            all.add(new ItemStack(item("minecraft:bread"), 5));
+            all.add(new ItemStack(item("minecraft:gold_ingot"), 7));
+            loot(level, where, "a player's", all);
+
+            var recruit = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+            recruit.moveTo(where.getX() + 0.5, where.getY(), where.getZ() + 0.5, 0, 0);
+            var pack = pack(recruit);
+            for (int i = 0; i < pack.getContainerSize(); i++) pack.setItem(i, ItemStack.EMPTY);
+            pack.setItem(1, layered());
+            pack.setItem(6, new ItemStack(item("minecraft:bread"), 5));
+            pack.setItem(7, new ItemStack(item("minecraft:gold_ingot"), 7));
+            check((Boolean) call("com.talhanation.recruits.compat.corpse.RecruitCorpseSpawner", "spawnCorpse", recruit), "a recruit gets a corpse");
+            recruit.discard();
+            loot(level, where, "a recruit's", all);
+            level.setBlockAndUpdate(where.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        });
+    }
+
+    private static net.minecraft.world.level.block.Block block(String id) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(net.minecraft.resources.ResourceLocation.parse(id)).orElseThrow(() -> new IllegalStateException("no block " + id));
+    }
+
+    private static net.minecraft.world.phys.BlockHitResult top(net.minecraft.core.BlockPos pos) {
+        return new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 0.5, 0), net.minecraft.core.Direction.UP, pos, false);
+    }
+
+    private static final net.minecraft.world.InteractionHand HAND = net.minecraft.world.InteractionHand.MAIN_HAND;
+
+    private static net.neoforged.neoforge.fluids.FluidStack inBottle(ItemStack bottle) {
+        return bottle.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM).getFluidInTank(0);
+    }
+
+    private static void interactions(Probe mayor) {
+        var fire = net.minecraft.world.level.block.Blocks.FIRE;
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var planks = net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState();
+        var kiln = new net.minecraft.world.level.block.entity.BlockEntity[1];
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            var at = aloft(mayor, 0);
+            Probe hand = probe(level, "Палій", at.getX(), at.getY() + 1, at.getZ());
+            for (boolean fuel : new boolean[]{false, true}) {
+                String on = fuel ? "planks" : "bare stone";
+                level.setBlockAndUpdate(at, fuel ? planks : stone);
+                level.setBlockAndUpdate(at.above(), fire.defaultBlockState());
+                check(level.getBlockState(at.above()).is(fire) == fuel, "fire placed on " + on + " burns: " + fuel);
+                level.setBlockAndUpdate(at.above(), air);
+                hand.setItemInHand(HAND, new ItemStack(item("minecraft:flint_and_steel")));
+                hand.gameMode.useItemOn(hand, level, hand.getItemInHand(HAND), HAND, top(at));
+                check(level.getBlockState(at.above()).is(fire) == fuel, "flint and steel on " + on + " starts a fire: " + fuel);
+                level.setBlockAndUpdate(at.above(), air);
+            }
+
+            // TFC: a lit pit kiln keeps a fire above itself, or it goes out
+            for (var side : net.minecraft.core.Direction.values()) if (side != net.minecraft.core.Direction.UP) level.setBlockAndUpdate(at.relative(side), stone);
+            var pit = net.dries007.tfc.common.blocks.TFCBlocks.PIT_KILN.get();
+            level.setBlockAndUpdate(at, pit.defaultBlockState().setValue(net.dries007.tfc.common.blocks.devices.PitKilnBlock.STAGE, 15));
+            kiln[0] = level.getBlockEntity(at);
+            hand.gameMode.useItemOn(hand, level, hand.getItemInHand(HAND), HAND, top(at));
+            check((Boolean) invoke(kiln[0], "isLit") && level.getBlockState(at.above()).is(fire), "flint and steel lights a pit kiln: " + level.getBlockState(at.above()));
+
+            var steel = block("tfc:metal/block/black_steel");
+            check(steel.defaultBlockState().getDestroySpeed(level, at) >= 8.5F && steel.getExplosionResistance() >= 24F,
+                    "black steel is hard: " + steel.defaultBlockState().getDestroySpeed(level, at) + " / " + steel.getExplosionResistance());
+            wait = 60;
+        });
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            var at = aloft(mayor, 0);
+            check(level.getBlockEntity(at) == kiln[0] && (Boolean) invoke(kiln[0], "isLit") && level.getBlockState(at.above()).is(fire),
+                    "the pit kiln is still burning: " + level.getBlockState(at) + " under " + level.getBlockState(at.above()));
+            level.setBlockAndUpdate(at.above(), air);
+            level.removeBlock(at, false);
+            for (var side : net.minecraft.core.Direction.values()) level.setBlockAndUpdate(at.relative(side), air);
+            level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
+
+            // pavise: the shape follows the board, and both halves crack as one
+            var lower = net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream()
+                    .filter(b -> b.getClass().getSimpleName().equals("PaviseBlock")).findFirst().orElseThrow();
+            var upper = net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream()
+                    .filter(b -> b.getClass().getSimpleName().equals("PaviseUpperCollisionBlock")).findFirst().orElseThrow();
+            level.setBlockAndUpdate(at.below(), stone);
+            var standing = lower.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ROTATION_16, 2);
+            level.setBlockAndUpdate(at, standing);
+            level.setBlockAndUpdate(at.above(), upper.defaultBlockState());
+            check(standing.getShape(level, at).toAabbs().size() > 1 && level.getBlockState(at.above()).getShape(level, at.above()).toAabbs().size() > 1,
+                    "a slanting pavise has a slanting shape: " + standing.getShape(level, at).toAabbs().size());
+            String damage = "me.mss1r.axiomata.ballistics.damage.StructuralDamageSystem";
+            check(call(damage, "applyImpact", level, at.above(), 0.4F, 1F).toString().equals("ACCUMULATED"), "a ball in the upper half cracks it");
+            check((Float) call(damage, "progress", level, at, standing) == 0.4F && (Float) call(damage, "progress", level, at.above(), level.getBlockState(at.above())) == 0.4F,
+                    "both halves show the same crack");
+            call(damage, "applyImpact", level, at, 0.4F, 1F);
+            check(call(damage, "applyImpact", level, at.above(), 0.4F, 1F).toString().equals("BREAK_BLOCK"), "hits in either half add up");
+            level.setBlock(at.above(), air, 2);
+            level.setBlock(at, air, 2);
+
+            // a kettle and TFC glass bottles
+            level.setBlockAndUpdate(at, block("farmersrespite:kettle").defaultBlockState());
+            var tank = (net.neoforged.neoforge.fluids.capability.templates.FluidTank) invoke(level.getBlockEntity(at), "getFluidTank");
+            var tea = net.minecraft.core.registries.BuiltInRegistries.FLUID.get(net.minecraft.resources.ResourceLocation.parse("farmersrespite:black_tea"));
+            var now = net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
+            tank.fill(new net.neoforged.neoforge.fluids.FluidStack(tea, 1000), now);
+            Probe guest = probe(level, "Чайник", at.getX(), at.getY() + 1, at.getZ());
+            var glass = item("tfc:silica_glass_bottle");
+            guest.setItemInHand(HAND, new ItemStack(glass, 3));
+            guest.gameMode.useItemOn(guest, level, guest.getItemInHand(HAND), HAND, top(at));
+            var bottles = guest.getInventory().items.stream().filter(s -> s.is(glass)).toList();
+            check(bottles.stream().mapToInt(ItemStack::getCount).sum() == 3, "no bottle is lost at the kettle: " + bottles);
+            var full = bottles.stream().filter(s -> !inBottle(s.copyWithCount(1)).isEmpty()).findFirst().orElse(ItemStack.EMPTY);
+            check(!full.isEmpty() && full.getCount() == 1 && inBottle(full).getAmount() == 250 && tank.getFluidAmount() == 750, "one serving of tea in one bottle: " + bottles + ", kettle " + tank.getFluidAmount());
+            guest.setItemInHand(HAND, full.copy());
+            guest.gameMode.useItemOn(guest, level, guest.getItemInHand(HAND), HAND, top(at));
+            check(tank.getFluidAmount() == 1000 && inBottle(guest.getItemInHand(HAND)).isEmpty(), "and back into the kettle: " + tank.getFluidAmount());
+
+            var thirst = net.dries007.tfc.common.player.IPlayerInfo.get(guest);
+            thirst.setThirst(20);
+            ItemStack cup = full.copy().finishUsingItem(level, guest);
+            check(cup.is(glass) && inBottle(cup).isEmpty() && thirst.getThirst() == 70F, "tea quenches thirst and leaves the bottle: " + thirst.getThirst());
+            check(!guest.getActiveEffects().isEmpty(), "tea has its effect: " + guest.getActiveEffects());
+
+            ItemStack water = new ItemStack(glass);
+            var holder = water.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM);
+            check(holder.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 200), now) == 200, "a glass bottle still takes water");
+            ItemStack boiled = (ItemStack) call("ua.empirecraft.interactions.Glassware", "boiledWater", water);
+            check(boiled.getHoverName().toString().contains("empirecraft.water.boiled") && !water.getHoverName().toString().contains("boiled"), "boiled water is named so: " + boiled.getHoverName());
+            thirst.setThirst(20);
+            boiled.finishUsingItem(level, guest);
+            check(thirst.getThirst() > 20F && inBottle(boiled).getAmount() == 100, "water is drunk as TFC does it: " + thirst.getThirst());
+            level.setBlockAndUpdate(at, air);
+            level.setBlockAndUpdate(at.below(), air);
+            level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
+            around(mayor, false);
+        });
     }
 
     /** Many recruits at once: nine in ten as tall as a player, empty hands, human voices; bowmen keep their bows. */

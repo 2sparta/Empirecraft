@@ -8,6 +8,9 @@ on:
       - 'neoforge/diplomacy/**'
       - 'neoforge/coins/**'
       - 'neoforge/siegeworks/**'
+      - 'neoforge/interactions/**'
+      - 'neoforge/corpse-armor/**'
+      - 'neoforge/home/**'
       - 'server/config/empirecraft-feudal-discord.json'
       - 'neoforge/build.py'
       - 'neoforge/sdk.py'
@@ -25,6 +28,9 @@ on:
       - 'neoforge/diplomacy/**'
       - 'neoforge/coins/**'
       - 'neoforge/siegeworks/**'
+      - 'neoforge/interactions/**'
+      - 'neoforge/corpse-armor/**'
+      - 'neoforge/home/**'
       - 'neoforge/tests/**'
       - 'server/mods/**'
   workflow_dispatch:
@@ -63,6 +69,11 @@ jobs:
         run: python3 neoforge/build.py neoforge/coins
       - name: Build empirecraft-siegeworks against the towns jar just built
         run: python3 neoforge/build.py neoforge/siegeworks
+      - name: Build empirecraft-interactions, corpse-armor and home
+        run: |
+          python3 neoforge/build.py neoforge/interactions
+          python3 neoforge/build.py neoforge/corpse-armor
+          python3 neoforge/build.py neoforge/home
       - name: Build empirecraft-registry against the towns jar just built
         run: python3 neoforge/build.py neoforge/registry
       - name: Registry rules tests (limits, bandits, anti-spam, migration)
@@ -80,6 +91,8 @@ jobs:
             --recruits neoforge/dist/townyrecruits-*.jar
       - name: Contract test on the jars installed in server/mods
         run: python3 neoforge/tests/run_contract_tests.py
+      - name: Mixins of our installed jars apply to the real classes of the pack
+        run: python3 neoforge/tests/run_mixin_tests.py
       - name: Every jar in server/mods is NeoForge bytecode (no Forge/SRG/Bukkit leftovers)
         run: python3 validation/verify_neoforge_pack.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -43,12 +43,6 @@ FORGE_REF_ALLOW = {
 # Known broken jars that are outside the task at hand. They are reported as WARN instead of FAIL so
 # the check stays useful for everything else; remove the entry once the jar is rebuilt.
 KNOWN_ISSUES = {
-    "empirecraft-corpse-armor-1.0.1.jar":
-        "its mixins are not declared in neoforge.mods.toml, so they have never run on NeoForge; a corpse does not list the armour layers one by one. Needs its own fix and an in-game check.",
-    "empirecraft-home-1.21.1-1.0.2.jar":
-        "its mixins are not declared in neoforge.mods.toml, so they have never run on NeoForge (home screen: server lock, armour and skin preview). Needs its own fix and an in-game check.",
-    "empirecraft-interactions-1.2.3.jar":
-        "its mixins are not declared in neoforge.mods.toml, so they have never run on NeoForge, and most of them still target SRG names, so declaring them as they are would crash. Needs its own fix and an in-game check.",
     "weaversparadise-1.6.4-empirecraft.9.jar":
         "anonymous classes DyemakingMenu$1..$13, ClothcraftingStationBlock$1 and others are stale Forge 1.20 "
         "bytecode (SRG names, Java 17) used by NeoForge outer classes; the dyemaking station is likely to "
