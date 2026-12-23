@@ -30,19 +30,19 @@ import xox.labvorty.weaversparadise.utilities.WeaversUtilities;
 public final class LinenItems {
     private static final String NS = "weaversparadise";
 
-    public static final Item LINEN_THREAD = new Item(new Item.Properties());
-    public static final Item LINEN_SPOOL = new CottonSpoolItem();
-    public static final Item LINEN_CLOTH = new CottonClothItem(0);
-    public static final Item LINEN_UPPERWEAR_BASE = new CottonUpperwearBaseItem();
-    public static final Item LINEN_UPPERWEAR_BASE_BUTTONS = new CottonUpperwearBaseButtonsItem();
-    public static final Item LINEN_SLEEVE_SHORT = new CottonSleeveShortItem();
-    public static final Item LINEN_SLEEVE_LONG = new CottonSleeveLongItem();
-    public static final Item LINEN_PANT_LEG = new CottonPantLegItem();
-    public static final Item SHIRT_LINEN = new ShirtCottonItem();
-    public static final Item LONG_SLEEVE_LINEN = new LongSleeveCottonItem();
-    public static final Item PANTS_LINEN = new PantsCottonItem();
-    public static final Item SKIRT_LINEN = new SkirtCottonItem();
-    public static final Item LINEN_CAPE = new CapeCottonItem();
+    public static Item LINEN_THREAD;
+    public static Item LINEN_SPOOL;
+    public static Item LINEN_CLOTH;
+    public static Item LINEN_UPPERWEAR_BASE;
+    public static Item LINEN_UPPERWEAR_BASE_BUTTONS;
+    public static Item LINEN_SLEEVE_SHORT;
+    public static Item LINEN_SLEEVE_LONG;
+    public static Item LINEN_PANT_LEG;
+    public static Item SHIRT_LINEN;
+    public static Item LONG_SLEEVE_LINEN;
+    public static Item PANTS_LINEN;
+    public static Item SKIRT_LINEN;
+    public static Item LINEN_CAPE;
 
     private LinenItems() {
     }
@@ -57,6 +57,20 @@ public final class LinenItems {
             return;
         }
         event.register(Registries.ITEM, helper -> {
+            LINEN_THREAD = new Item(new Item.Properties());
+            LINEN_SPOOL = new CottonSpoolItem();
+            LINEN_CLOTH = new CottonClothItem(0);
+            LINEN_UPPERWEAR_BASE = new CottonUpperwearBaseItem();
+            LINEN_UPPERWEAR_BASE_BUTTONS = new CottonUpperwearBaseButtonsItem();
+            LINEN_SLEEVE_SHORT = new CottonSleeveShortItem();
+            LINEN_SLEEVE_LONG = new CottonSleeveLongItem();
+            LINEN_PANT_LEG = new CottonPantLegItem();
+            SHIRT_LINEN = new ShirtCottonItem();
+            LONG_SLEEVE_LINEN = new LongSleeveCottonItem();
+            PANTS_LINEN = new PantsCottonItem();
+            SKIRT_LINEN = new SkirtCottonItem();
+            LINEN_CAPE = new CapeCottonItem();
+            helper.register(id("linen_thread"), LINEN_THREAD);
             helper.register(id("linen_thread"), LINEN_THREAD);
             helper.register(id("linen_spool"), LINEN_SPOOL);
             helper.register(id("linen_cloth"), LINEN_CLOTH);
