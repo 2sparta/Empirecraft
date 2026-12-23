@@ -25,7 +25,12 @@ def configs(jar):
         if "META-INF/neoforge.mods.toml" not in z.namelist():
             return []
         toml = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())
-        return [m["config"] for m in toml.get("mixins", [])]
+        found = [m["config"] for m in toml.get("mixins", [])]
+        manifest = z.read("META-INF/MANIFEST.MF").decode() if "META-INF/MANIFEST.MF" in z.namelist() else ""
+        for line in manifest.splitlines():  # townyrecruits names its config here
+            if line.startswith("MixinConfigs:"):
+                found += [c for c in line.split(":", 1)[1].strip().split(",") if c not in found]
+        return found
 
 
 def main():
