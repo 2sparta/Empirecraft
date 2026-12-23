@@ -14,6 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import ua.empirecraft.townyforge.api.Rights;
 
 /**
  * The town and nation layer the pack used to take from the Towny plugin:
@@ -37,6 +38,9 @@ public final class TownyForge {
         NeoForge.EVENT_BUS.addListener(ClaimGuard::placeBlock);
         NeoForge.EVENT_BUS.addListener(ClaimGuard::rightClick);
         NeoForge.EVENT_BUS.addListener(ClaimGuard::rightClickItem);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::attack);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::touch);
+        NeoForge.EVENT_BUS.addListener(ClaimGuard::touchPart);
     }
 
     public static MinecraftServer server() {
@@ -67,6 +71,7 @@ public final class TownyForge {
 
     private void stopping(ServerStoppingEvent event) {
         server = null;
+        lastTaxDay = Long.MIN_VALUE; // the next world in single player has its own calendar
     }
 
     /** Marks a day in the market journal and collects town taxes once per in-game day. */
@@ -148,7 +153,16 @@ public final class TownyForge {
     /** Same rule for code that only has a player id: PvP, sieges, thrown impacts. */
     public static boolean mayBuild(UUID player, ServerLevel level, BlockPos pos) {
         TownStore.Town owner = townAt(level, pos);
-        return owner == null || owner.residents.contains(player);
+        return owner == null || Rights.may(owner, player, Rights.Right.BUILD);
+    }
+
+    /** Tells everybody of the country who is in the game. */
+    public static void tell(TownStore.Town town, String text) {
+        if (server == null) return;
+        for (UUID resident : town.residents) {
+            ServerPlayer online = server.getPlayerList().getPlayer(resident);
+            if (online != null) online.sendSystemMessage(Component.literal(text));
+        }
     }
 
     /** The town holding this chunk, or null in the wilderness. */
@@ -188,7 +202,7 @@ public final class TownyForge {
     }
 
     /** Name from the server profile cache, or the id when the player was never seen. */
-    static String playerName(UUID id) {
+    public static String playerName(UUID id) {
         MinecraftServer current = server;
         var cache = current == null ? null : current.getProfileCache();
         if (cache == null) return id.toString();

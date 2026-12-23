@@ -54,6 +54,10 @@ public final class TownStore extends SavedData {
         public UUID deputy;
         /** The country's own names of titles: api.Ranks.Title id to name; absent = the usual one. */
         public final Map<String, String> titles = new LinkedHashMap<>();
+        /** Rights of all residents that differ from the usual ones, see api.Rights: right id to allowed. */
+        public final Map<String, Boolean> common = new LinkedHashMap<>();
+        /** Rights of single people, residents and guests, stronger than the common ones. */
+        public final Map<UUID, Map<String, Boolean>> personal = new LinkedHashMap<>();
         public final Set<UUID> residents = new LinkedHashSet<>();
         public final Set<String> claims = new LinkedHashSet<>();
 
@@ -470,6 +474,10 @@ public final class TownStore extends SavedData {
             CompoundTag titles = new CompoundTag();
             town.titles.forEach(titles::putString);
             entry.put("Titles", titles);
+            entry.put("Rights", rights(town.common));
+            CompoundTag personal = new CompoundTag();
+            town.personal.forEach((who, own) -> personal.put(who.toString(), rights(own)));
+            entry.put("PersonalRights", personal);
             ListTag residents = new ListTag();
             for (UUID resident : town.residents) residents.add(StringTag.valueOf(resident.toString()));
             entry.put("Residents", residents);
@@ -632,6 +640,18 @@ public final class TownStore extends SavedData {
         return tag;
     }
 
+    private static CompoundTag rights(Map<String, Boolean> rights) {
+        CompoundTag tag = new CompoundTag();
+        rights.forEach(tag::putBoolean);
+        return tag;
+    }
+
+    private static Map<String, Boolean> rights(CompoundTag tag) {
+        Map<String, Boolean> rights = new LinkedHashMap<>();
+        for (String key : tag.getAllKeys()) rights.put(key, tag.getBoolean(key));
+        return rights;
+    }
+
     public static TownStore load(CompoundTag tag, HolderLookup.Provider registries) {
         TownStore store = new TownStore();
         ListTag towns = tag.getList("Towns", CompoundTag.TAG_COMPOUND);
@@ -667,6 +687,14 @@ public final class TownStore extends SavedData {
             town.deputy = entry.hasUUID("Deputy") ? entry.getUUID("Deputy") : null;
             CompoundTag titles = entry.getCompound("Titles");
             for (String key : titles.getAllKeys()) town.titles.put(key, titles.getString(key));
+            town.common.putAll(rights(entry.getCompound("Rights")));
+            CompoundTag personal = entry.getCompound("PersonalRights");
+            for (String key : personal.getAllKeys()) {
+                try {
+                    town.personal.put(UUID.fromString(key), rights(personal.getCompound(key)));
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
             store.towns.put(town.id, town);
         }
         ListTag nations = tag.getList("Nations", CompoundTag.TAG_COMPOUND);
