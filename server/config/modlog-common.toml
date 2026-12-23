@@ -1,0 +1,22 @@
+[database]
+sqliteFile = "modlog/modlog.db"
+flushIntervalMs = 500
+
+[rollback]
+# Дробимо відкат на невеликі порції за один тік.
+actionsPerTick = 100
+maxActions = 50000
+reclaimItems = true
+
+[logging]
+blockBreak = true
+blockPlace = true
+explosions = true
+containers = true
+itemDrops = true
+itemPickups = true
+entityKills = true
+fluids = true
+signs = false
+chat = false
+commands = false

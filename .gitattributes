@@ -1,3 +1,5 @@
 # Preserve the upstream license text verbatim, including its original spacing.
 starcatcher-upgrade/UPSTREAM-LICENSE.txt -whitespace
 death-screen/LICENSE-upstream.txt -text -whitespace
+server/licenses/modlog-0.11.0/COPYING -text -whitespace
+server/licenses/modlog-0.11.0/LICENSE -text -whitespace

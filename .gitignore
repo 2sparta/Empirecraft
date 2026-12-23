@@ -32,3 +32,6 @@ __pycache__/
 
 /immersive-crafts/build/
 /immersive-crafts/__pycache__/
+
+# Локальна база журналу дій і її службові файли.
+/server/modlog/
