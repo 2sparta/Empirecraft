@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="empirecraft_siegeworks"
-version="0.1.0-beta.11.2"
+version="0.1.0-beta.11.3"
 displayName="EmpireCraft Siegeworks"
 displayTest="MATCH_VERSION"
-description='''Siege construction on top of Siegeworks: blast and debris stay out of town claims unless the shooter is at war with them, JEI shows the blueprint plans.'''
+description='''Siege construction on top of Siegeworks: siege engines, Create Big Cannons, dynamite and powder kegs leave town claims alone unless the shooter is at war with them, JEI shows the blueprint plans.'''
 
 # Without this entry NeoForge never reads the file, and nothing of the claim protection works.
 [[mixins]]
@@ -45,6 +45,13 @@ side="BOTH"
 modId="tfc"
 type="required"
 versionRange="[4.2,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.empirecraft_siegeworks]]
+modId="createbigcannons"
+type="required"
+versionRange="[5.11,6)"
 ordering="AFTER"
 side="BOTH"
 

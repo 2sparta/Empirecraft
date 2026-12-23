@@ -6,7 +6,15 @@
   "mixins": [
     "ProtectedBlocks",
     "Debris",
-    "ExplosionFinal"
+    "ExplosionFinal",
+    "CannonShell",
+    "CannonHit",
+    "CannonShrapnel",
+    "CannonScars",
+    "CannonFluid",
+    "CannonBurst",
+    "CannonGrapeshot",
+    "CannonMortarStone"
   ],
   "injectors": {
     "defaultRequire": 1
