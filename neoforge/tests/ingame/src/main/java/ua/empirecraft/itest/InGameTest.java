@@ -1288,7 +1288,8 @@ public final class InGameTest {
         check(inside.stream().noneMatch(ua.empirecraft.armor.LayerData::layered), whose + " corpse has no hidden layers");
         check(inside.size() == expected.size(), whose + " corpse has nothing twice: " + inside);
         check(lying.isEmpty(), whose + " drops nothing beside the corpse: " + lying);
-        bodies.get(0).discard();
+        bodies.get(0).discard(); // it spills what it held
+        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(where).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
     }
 
     private static void corpses(Probe mayor) {
