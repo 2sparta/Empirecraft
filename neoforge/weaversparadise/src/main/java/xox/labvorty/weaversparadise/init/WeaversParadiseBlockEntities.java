@@ -5,10 +5,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityType.BlockEntitySupplier;
 import net.minecraft.world.level.block.entity.BlockEntityType.Builder;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import xox.labvorty.weaversparadise.blocks.entities.BlahajBlockEntity;
@@ -18,7 +14,6 @@ import xox.labvorty.weaversparadise.blocks.entities.DyeingBarrelBlockEntity;
 import xox.labvorty.weaversparadise.blocks.entities.DyemakingBlockEntity;
 import xox.labvorty.weaversparadise.blocks.entities.PlushieBlockEntity;
 
-@EventBusSubscriber
 public class WeaversParadiseBlockEntities {
    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, "weaversparadise");
    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<?>> CLOTHCRAFTING_STATION_BE = register(
