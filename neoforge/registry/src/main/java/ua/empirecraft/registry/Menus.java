@@ -48,7 +48,8 @@ final class Menus {
         RECRUITS("Рекрути"), VILLAGE("Село: ресурси й скрині"),
         HOLDINGS("Володіння"), HOLDING("Володіння: поселення"), LORD("Кому передати"), PERMITS("Дозволи на реєстрацію"),
         RESIDENTS("Жителі"), RESIDENT("Житель"), GRANT("Надати володіння"), TITLES("Титули"),
-        PAPERS("Папери"), ARCHIVE("Архів");
+        PAPERS("Папери"), ARCHIVE("Архів"),
+        DIPLOMACY("Дипломатія"), RAID_COUNTRY("Рейд: чиє село"), RAID_VILLAGE("Рейд: яке село"), RAID_PLAN("Рейд"), LAIRS("Лігва банд");
 
         final String title;
 
@@ -88,6 +89,8 @@ final class Menus {
         Page back = Page.MINE;
         /** The resident whose page is open. */
         UUID person;
+        /** The country whose villages are shown for a raid. */
+        UUID country;
         Application.Status filter = Application.Status.NEW;
         boolean all;
         String search = "";
@@ -265,6 +268,11 @@ final class Menus {
             case TITLES -> LandPages.titles(player, session, menu);
             case PAPERS -> PaperPages.papers(player, session, menu);
             case ARCHIVE -> PaperPages.archive(player, session, menu);
+            case DIPLOMACY -> RaidPages.diplomacy(player, session, menu);
+            case RAID_COUNTRY -> RaidPages.countries(player, session, menu);
+            case RAID_VILLAGE -> RaidPages.pickVillage(player, session, menu);
+            case RAID_PLAN -> RaidPages.plan(player, session, menu);
+            case LAIRS -> RaidPages.lairs(player, session, menu);
         }
     }
 

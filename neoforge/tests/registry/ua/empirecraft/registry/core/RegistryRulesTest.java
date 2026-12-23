@@ -450,48 +450,96 @@ public final class RegistryRulesTest {
         Raids.Config c = new Raids.Config();
         UUID band = UUID.randomUUID(), owner = UUID.randomUUID();
         long t0 = 1_000_000_000L;
-        Raids.Raid r = Raids.start(c, 5, "Вишгород", band, "Розбійники_Вовки", owner, "Русь", "адмін", t0);
-        check(r.phase == Raids.Phase.WARNING && r.activeAt == t0 + 10 * 60_000L, "raid starts with a 10-minute warning");
-        check(Raids.step(c, r, t0 + 5 * 60_000L, 3) == Raids.Event.NONE && r.heldMs == 0, "standing in the village during the warning does not count");
-        check(Raids.step(c, r, t0 + 10 * 60_000L, 0) == Raids.Event.ACTIVE, "after the warning the raid is active");
-        long t = r.activeAt;
-        Raids.Event last = Raids.Event.NONE;
-        int progress = 0;
-        for (int i = 1; i <= 14 * 60; i++) {
-            last = Raids.step(c, r, t + i * 1000L, 1);
-            if (last == Raids.Event.PROGRESS) progress++;
-        }
-        check(last != Raids.Event.WON && r.phase == Raids.Phase.ACTIVE && progress == 14, "14 minutes held: not yet, progress told each minute");
-        t += 14 * 60_000L;
-        check(Raids.step(c, r, t + 30_000L, 0) == Raids.Event.NONE && r.emptyMs == 30_000L, "30 s without raiders is within the grace");
-        check(r.heldMs == 14 * 60_000L, "an empty village does not add to the hold");
-        t += 30_000L;
-        for (int i = 1; i <= 60; i++) last = Raids.step(c, r, t + i * 1000L, 2);
-        check(last == Raids.Event.WON && r.phase == Raids.Phase.WON, "15 minutes held in total: the raid succeeds");
-        check(Raids.step(c, r, t + 120_000L, 1) == Raids.Event.NONE, "a finished raid does not step");
+        Raids.Raid r = raid(c, band, owner, false, false, t0);
+        check(r.phase == Raids.Phase.WARNING && r.prepareMs == 7 * 60_000L && r.goal == 300, "a raid is prepared for 7 minutes and won with 300 points");
+        check(raid(c, band, owner, false, true, t0).prepareMs == 9 * 60_000L, "a watchtower gives the defenders 2 more minutes");
+        check(raid(c, band, owner, true, false, t0).prepareMs == 12 * 60_000L, "with scouts it is 12 minutes");
+        long[] now = {t0};
+        check(run(c, r, now, 6 * 60, 3, 9, 0) == Raids.Event.NONE && r.attackMs == 0, "standing in the village during the preparation does not count");
+        check(run(c, r, now, 60, 0, 0, 0) == Raids.Event.ACTIVE && r.phase == Raids.Phase.ACTIVE, "after 7 minutes the battle starts");
+        check(run(c, r, now, 100, 1, 3, 0) == Raids.Event.NONE && r.attackPoints() == 100 && r.defendPoints() == 0, "a point a second for the only side there");
+        run(c, r, now, 50, 1, 3, 3);
+        check(r.attackPoints() == 100 && r.defendPoints() == 0, "equal strength: nobody scores");
+        run(c, r, now, 50, 1, 3, 4);
+        check(r.attackPoints() == 100 && r.defendPoints() == 50, "a player and a recruit beat a lone raider");
+        run(c, r, now, 30, 0, 5, 0);
+        check(r.attackPoints() == 100, "recruits alone win no points for the attackers");
+        check(run(c, r, now, 200, 1, 3, 0) == Raids.Event.WON && r.phase == Raids.Phase.WON && r.attackPoints() == 300, "300 points: the raid succeeds");
+        check(Raids.step(c, r, now[0] + 5000, 1, 3, 0) == Raids.Event.NONE, "a finished raid does not step");
 
-        Raids.Raid f = Raids.start(c, 5, "Вишгород", band, "Б", owner, "Р", "адмін", t0);
-        Raids.step(c, f, f.activeAt, 0);
-        Raids.step(c, f, f.activeAt + 30_000L, 0);
-        check(Raids.step(c, f, f.activeAt + 61_000L, 0) == Raids.Event.FAILED && f.phase == Raids.Phase.FAILED, "no raider for over 60 s: the raid fails");
-        Raids.Raid lag = Raids.start(c, 5, "В", band, "Б", owner, "Р", "адмін", t0);
-        Raids.step(c, lag, lag.activeAt, 1);
-        Raids.step(c, lag, lag.activeAt + 3_600_000L, 1);
-        check(lag.heldMs == 60_000L && lag.phase == Raids.Phase.ACTIVE, "a restart or lag gap counts at most one minute");
+        Raids.Raid scouted = raid(c, band, owner, true, false, t0);
+        now[0] = t0;
+        check(run(c, scouted, now, 299, 0, 0, 0) == Raids.Event.NONE && run(c, scouted, now, 1, 0, 0, 0) == Raids.Event.SCOUTED, "scouts are back after 5 minutes");
+        check(run(c, scouted, now, 7 * 60, 0, 0, 0) == Raids.Event.ACTIVE, "and the battle starts 7 minutes later");
+        check(run(c, scouted, now, 120, 0, 0, 3) == Raids.Event.FAILED && !scouted.came && scouted.note.contains("не прийшли"), "nobody came: failed after 2 minutes");
+        Raids.Raid held = raid(c, band, owner, false, false, t0);
+        now[0] = t0;
+        run(c, held, now, 7 * 60, 0, 0, 0);
+        check(run(c, held, now, 300, 1, 3, 6) == Raids.Event.FAILED && held.came && held.note.contains("захисники"), "the defenders win with 300 points too");
+        Raids.Raid slow = raid(c, band, owner, false, false, t0);
+        now[0] = t0;
+        run(c, slow, now, 7 * 60, 0, 0, 0);
+        check(run(c, slow, now, 15 * 60, 1, 3, 3) == Raids.Event.FAILED && slow.note.contains("до кінця"), "a draw until the end is the defenders' win");
+        Raids.Raid lag = raid(c, band, owner, false, false, t0);
+        Raids.step(c, lag, t0 + 3_600_000L, 0, 0, 0);
+        check(lag.phase == Raids.Phase.WARNING && lag.spentMs == 10_000L, "a restart does not eat the preparation");
 
-        check(Raids.refuse(c, Raids.Season.OPEN, true, true, 1, false, false) == null, "a band, an accepted village, a defender online: allowed");
-        check(Raids.refuse(c, Raids.Season.OPEN, true, true, 0, false, false).contains("ніхто не онлайн"), "nobody of the village country online: refused");
-        check(Raids.refuse(c, Raids.Season.OPEN, false, true, 1, false, false).contains("лише розбійники"), "only bandits raid");
-        check(Raids.refuse(c, Raids.Season.PEACE, true, true, 1, false, false).contains("мир"), "peace after a wipe");
-        check(Raids.refuse(c, Raids.Season.RAIDS_ONLY, true, true, 1, false, false) == null, "raids are allowed before captures are");
-        check(Raids.refuse(c, Raids.Season.OPEN, true, true, 1, true, false).contains("вже йде"), "one raid per village at a time");
+        // pauses
+        long end = r.endedAt, hour = 3_600_000L;
+        List<Raids.Raid> all = List.of(r);
+        check(Raids.placeReadyAt(c, all, 5) == end + 24 * hour && Raids.placeReadyAt(c, all, 6) == 0, "24 hours of rest for a raided village");
+        check(Raids.attackerReadyAt(c, all, band) == end + 6 * hour && Raids.attackerReadyAt(c, all, owner) == 0, "6 hours for the attackers");
+        check(Raids.placeReadyAt(c, List.of(scouted), 5) == 0 && Raids.attackerReadyAt(c, List.of(scouted), band) > 0, "nobody came: the village has no pause, the attackers do");
+        Raids.Raid off = raid(c, band, owner, false, false, t0), burnt = raid(c, band, owner, true, false, t0);
+        off.finish(Raids.Phase.CANCELLED, t0, "");
+        burnt.finish(Raids.Phase.CANCELLED, t0, "");
+        check(Raids.attackerReadyAt(c, List.of(off), band) == 0 && Raids.attackerReadyAt(c, List.of(burnt), band) > 0, "a cancelled raid costs the pause only with scouts sent");
+
+        // may it start
+        check(why(c, a -> {}).isEmpty(), "a country with the building, a defender online: allowed");
+        check(why(c, a -> a.defendersOnline = 0).contains("ніхто не онлайн"), "nobody of the village country online: refused");
+        check(why(c, a -> a.missingBuilding = "Стіл дипломатії").contains("Стіл дипломатії"), "no building: refused");
+        check(why(c, a -> a.pact = "ви в одному альянсі").contains("альянсі"), "allies do not raid each other");
+        check(why(c, a -> a.season = Raids.Season.PEACE).contains("мир"), "peace after a wipe");
+        check(why(c, a -> a.season = Raids.Season.RAIDS_ONLY).isEmpty(), "raids are allowed before captures are");
+        check(why(c, a -> a.placeBusy = true).contains("вже йде"), "one raid per village at a time");
+        check(why(c, a -> a.placeReadyAt = a.now + 90 * 60_000L).contains("1 год 30 хв"), "the pause of the village is told");
+        check(why(c, a -> a.defenderBand = true).contains("тримають розбійники"), "a village held by bandits is taken back through a capture");
+        check(why(c, a -> { a.lair = true; a.attackerBand = true; }).contains("а не інші банди"), "bands do not raid lairs");
+        check(why(c, a -> { a.lair = true; a.found = false; }).contains("не знайдено"), "a lair has to be found first");
+        check(why(c, a -> a.bandRestUntil = a.now + 1).contains("рани"), "a beaten band rests");
         c.wipeDate = "2026-12-01";
         check(Raids.afterWipe(c, java.time.LocalDate.of(2026, 12, 3)) == Raids.Season.PEACE, "days 0-2 after the wipe: peace");
         check(Raids.afterWipe(c, java.time.LocalDate.of(2026, 12, 4)) == Raids.Season.RAIDS_ONLY, "day 3: raids only");
         check(Raids.afterWipe(c, java.time.LocalDate.of(2026, 12, 8)) == Raids.Season.OPEN, "day 7: captures too");
         c.wipeDate = "не дата";
         check(Raids.afterWipe(c, java.time.LocalDate.of(2026, 12, 3)) == Raids.Season.OPEN, "a broken date does not block anything");
-        check(Raids.Config.parse("{\"holdMinutes\":0,\"radius\":1}").holdMinutes == 1, "bad raid config values are clamped");
+        Raids.Config bad = Raids.Config.parse("{\"battleMinutes\":0,\"villageRadius\":1,\"warnMinutes\":10,\"radius\":48,\"loot\":null}");
+        check(bad.battleMinutes == 1 && bad.villageRadius == 8 && bad.prepareMinutes == 7 && !bad.loot.isEmpty(), "bad raid config values are clamped, old keys ignored");
+        check(Raids.Config.parse(c.write()).loot.size() == c.loot.size(), "the loot table is not doubled when the config is read");
+        check(Raids.span(30_000).equals("менше хвилини") && Raids.span(3_600_000).equals("1 год") && Raids.clock(365_000).equals("6:05"), "times are written for people");
+
+        // random loot
+        check(Raids.roll(c.loot, n -> 0).get("tfc:food/barley_bread") == 2 && Raids.roll(c.loot, n -> n - 1).get("empirecraft_coins:bronze_coin") == 20, "random loot stays within its bounds");
+        check(!Raids.roll(c.loot, n -> n - 1).containsKey("minecraft:leather"), "unlucky dice: only the certain things");
+        check(Raids.rare(c, n -> 0).size() == 1 && Raids.rare(c, n -> 5000).isEmpty(), "a rare thing now and then");
+
+        // bands
+        Raids.Band b = new Raids.Band();
+        check(!Raids.defeat(c, b, t0) && b.restUntil == t0 + 24 * hour, "the first defeat: 24 hours without raids");
+        check(!Raids.heal(c, b, t0 + 71 * hour) && Raids.heal(c, b, t0 + 72 * hour) && b.defeats == 0, "3 quiet days heal a defeat");
+        Raids.defeat(c, b, t0);
+        Raids.repelled(b);
+        check(b.defeats == 0, "a repelled raid takes a defeat back");
+        Raids.defeat(c, b, t0);
+        check(Raids.defeat(c, b, t0), "two victories destroy a band");
+        r.loot.put("tfc:wood/log/oak", 37);
+        r.loot.put("minecraft:saddle", 1);
+        check(Raids.lootBack(c, all, band, end + hour).equals(java.util.Map.of("tfc:wood/log/oak", 18)) && r.lootBack, "half of the fresh loot is won back");
+        check(Raids.lootBack(c, all, band, end + hour).isEmpty(), "only once");
+        check(Raids.wind(0, -5).equals("північ") && Raids.wind(5, 5).equals("південний схід") && Raids.wind(-5, 0.1).equals("захід"), "compass: north is -z");
+        check(Raids.clue(1, 100, 900).equals("банда відійшла на південь") && Raids.clue(2, 100, 900).contains("1500")
+                && Raids.clue(3, 0, 1240).contains("1000 блоків") && Raids.clue(4, 0, 1240).contains("1200 блоків"), "each raid makes the villagers' hint more precise");
 
         // loot and the cycles without production
         VillageEconomy.Config vc = new VillageEconomy.Config();
@@ -508,9 +556,37 @@ public final class RegistryRulesTest {
         check(st.skipCycles == 0 && o.items().get("tfc:wood/log/oak") == 12, "then production comes back");
         Ledger l = new Ledger();
         l.raids.add(r);
-        l.raids.add(Raids.start(c, 9, "X", band, "Б", owner, "Р", "a", t0));
+        l.raids.add(Raids.start(c, 9, "X", false, band, "Б", true, owner, "Р", "a", false, false, t0));
+        l.band(band).foundBy.add(owner);
+        l.band(band).clues.put(owner, 2);
         Ledger back = Ledger.read(l.write());
-        check(back.raids.size() == 2 && back.liveRaid(9) != null && back.liveRaid(5) == null && back.raids.get(0).phase == Raids.Phase.WON, "raids are saved");
+        check(back.raids.size() == 2 && back.liveRaid(9) != null && back.liveRaid(5) == null && back.raids.get(0).phase == Raids.Phase.WON
+                && back.raids.get(0).attacker.equals(band) && back.raids.get(0).loot.get("minecraft:saddle") == 1, "raids are saved");
+        check(back.band(band).foundBy.contains(owner) && back.band(band).clues.get(owner) == 2, "what is known about a band is saved");
+        Ledger old = Ledger.read("{\"schema\":2,\"raids\":[{\"village\":5,\"bandit\":\"" + band + "\",\"banditName\":\"Б\",\"phase\":\"WARNING\"}]}");
+        check(band.equals(old.raids.get(0).attacker) && "Б".equals(old.raids.get(0).attackerName) && old.raids.get(0).loot != null, "raids of older versions are read");
+    }
+
+    private static Raids.Raid raid(Raids.Config c, UUID attacker, UUID defender, boolean scouts, boolean tower, long now) {
+        return Raids.start(c, 5, "Вишгород", false, attacker, "Розбійники_Вовки", true, defender, "Русь", "отаман", scouts, tower, now);
+    }
+
+    /** That many seconds, one step each; stops at the first event. */
+    private static Raids.Event run(Raids.Config c, Raids.Raid r, long[] now, int seconds, int attackers, int attack, int defend) {
+        for (int i = 0; i < seconds; i++) {
+            now[0] += 1000;
+            Raids.Event e = Raids.step(c, r, now[0], attackers, attack, defend);
+            if (e != Raids.Event.NONE) return e;
+        }
+        return Raids.Event.NONE;
+    }
+
+    private static String why(Raids.Config c, java.util.function.Consumer<Raids.Ask> change) {
+        Raids.Ask a = new Raids.Ask();
+        a.now = 1_000_000_000L;
+        a.defendersOnline = 1;
+        change.accept(a);
+        return String.join("; ", Raids.refuse(c, a));
     }
 
     static void captures() {

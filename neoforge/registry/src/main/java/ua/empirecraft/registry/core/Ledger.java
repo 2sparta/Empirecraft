@@ -32,6 +32,8 @@ public final class Ledger {
     public final Map<Integer, VillageEconomy.State> villages = new LinkedHashMap<>();
     /** Raids on villages (stage 5): live ones and the finished history. An optional field: no schema change. */
     public final List<Raids.Raid> raids = new ArrayList<>();
+    /** What countries know about each band and how its lair fares (band's country id). Optional field: no schema change. */
+    public final Map<UUID, Raids.Band> bands = new LinkedHashMap<>();
     /** Captures and lair attacks (stage 5). Optional field: no schema change. */
     public final List<Captures.Capture> captures = new ArrayList<>();
     /** Stage 6: where each player's hired recruits appear (settlement id). Optional field: no schema change. */
@@ -49,6 +51,16 @@ public final class Ledger {
     public Raids.Raid liveRaid(int village) {
         for (Raids.Raid r : raids) if (r.village == village && r.phase.live()) return r;
         return null;
+    }
+
+    /** The live raid this country leads, or null. */
+    public Raids.Raid liveRaidBy(UUID attacker) {
+        for (Raids.Raid r : raids) if (attacker.equals(r.attacker) && r.phase.live()) return r;
+        return null;
+    }
+
+    public Raids.Band band(UUID country) {
+        return bands.computeIfAbsent(country, k -> new Raids.Band());
     }
 
     public VillageEconomy.State village(int id) {

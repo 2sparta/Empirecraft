@@ -77,12 +77,10 @@ final class TownPages {
             session.offset = 0;
             Menus.open(player, session, Page.RESIDENTS);
         });
-        menu.put(42, PaperPages.icon("document/treaty", "union", Items.PAPER, "Дипломатія: аркуш договору",
-                "Чистий пергамент для договору з іншою державою:", "ненапад, торгівля, прохід, мир, альянс чи вільний.",
-                "Складають і підписують глава держави", "та довірена особа. Потрібні «Стіл дипломатії»", "й державна печатка («Налаштування держави»)."), () -> {
-            Papers.giveBlank(player);
-            player.closeContainer();
-        });
+        boolean raided = EmpireRegistry.ledger().raids.stream().anyMatch(r -> r.phase.live() && (country.id().equals(r.defender) || country.id().equals(r.attacker)));
+        menu.put(42, Menus.glint(PaperPages.icon("document/treaty", "union", Items.PAPER, "Дипломатія", "Аркуш договору з іншою державою,",
+                bandit ? "набіг на село." : "рейд на село, лігва банд.", raided ? "⚠ Іде рейд!" : "Для глави держави й довіреної особи."), raided),
+                () -> Menus.open(player, session, Page.DIPLOMACY));
         if (net.neoforged.fml.ModList.get().isLoaded("empirecraft_feudal"))
             menu.put(44, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
     }

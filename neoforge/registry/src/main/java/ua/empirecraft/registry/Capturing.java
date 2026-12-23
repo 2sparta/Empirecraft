@@ -242,9 +242,10 @@ final class Capturing {
 
     private static int status(CommandContext<CommandSourceStack> c) {
         Application a = settlement(StringArgumentType.getString(c, "target"));
-        if (a == null) return fail(c, "Поселення не знайдено.");
+        if (a == null || a.bandit && !EmpireRegistry.admin(c.getSource())) return fail(c, "Поселення не знайдено."); // lairs are secret
         Capture live = EmpireRegistry.ledger().liveCapture(a.id);
-        String holder = Optional.ofNullable(a.holder()).flatMap(Countries::byId).map(Countries.Country::name).orElse("—");
+        String holder = Optional.ofNullable(a.holder()).flatMap(Countries::byId)
+                .map(h -> Raiding.bandit(h) && !EmpireRegistry.admin(c.getSource()) ? "розбійники" : h.name()).orElse("немає");
         say(c, typeName(a) + " «" + a.name + "», власник: " + holder + (Objects.equals(a.holder(), a.country) ? "" : " (захоплено)"));
         return say(c, live == null ? "Штурму зараз немає." : describe(live));
     }
@@ -258,7 +259,7 @@ final class Capturing {
 
     private static void discord(MinecraftServer server, String title, Capture cap, Application a) {
         Map<String, String> fields = new LinkedHashMap<>();
-        fields.put("Поселення", typeName(a) + " «" + a.name + "» (#" + a.id + ", " + a.coords() + ")");
+        fields.put("Поселення", typeName(a) + " «" + a.name + "» (#" + a.id + (a.bandit ? "" : ", " + a.coords()) + ")");
         fields.put("Нападник", cap.attackerName);
         fields.put("Власник", cap.defenderName);
         fields.put("Стан", cap.phase.label);

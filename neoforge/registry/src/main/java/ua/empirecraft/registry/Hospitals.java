@@ -21,7 +21,7 @@ import ua.empirecraft.townyforge.api.Countries;
 final class Hospitals {
     private static final String TYPE = "hospital";
     /** Set by townyrecruits on a knocked out recruit. */
-    private static final String DOWNED = "TRDowned";
+    static final String DOWNED = "TRDowned";
     private static int ticks;
 
     private Hospitals() {}
@@ -73,7 +73,7 @@ final class Hospitals {
                 || c.nation() != null && c.nation().equals(hospital.nation())).isPresent();
     }
 
-    private static UUID owner(Mob recruit) {
+    static UUID owner(Mob recruit) {
         try {
             return (UUID) recruit.getClass().getMethod("getOwnerUUID").invoke(recruit);
         } catch (ReflectiveOperationException | ClassCastException notOwned) {

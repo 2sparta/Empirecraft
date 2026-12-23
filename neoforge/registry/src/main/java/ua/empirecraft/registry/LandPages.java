@@ -53,7 +53,8 @@ final class LandPages {
     /** Pages of the country menu that are not for everybody; the buttons are hidden too, this closes the way around. */
     static boolean open(ServerPlayer player, Page page) {
         return switch (page) {
-            case RECRUITS, RESIDENTS, RESIDENT, GRANT, LORD, TITLES, ARCHIVE -> rules(player);
+            case RECRUITS, RESIDENTS, RESIDENT, GRANT, LORD, TITLES, ARCHIVE,
+                    DIPLOMACY, RAID_COUNTRY, RAID_VILLAGE, RAID_PLAN, LAIRS -> rules(player);
             case HOLDINGS, HOLDING, PERMITS, VILLAGE -> !visible(player).isEmpty() || rules(player);
             default -> true;
         };

@@ -110,6 +110,7 @@ public final class EmpireRegistry {
     private static void onStopped(ServerStoppedEvent event) {
         server = null;
         StatsSync.reset();
+        Raiding.reset();
         LAST_SUBMIT.clear();
         Menus.clear();
     }
@@ -313,6 +314,12 @@ public final class EmpireRegistry {
         decide(a, Application.Status.WITHDRAWN, actor, "перевірку закінчено");
     }
 
+    /** Destroyed in a raid: it stays in the history, but counts and gives nothing any more. */
+    static void raze(Application a, String actor, String why) {
+        a.reason = why;
+        decide(a, Application.Status.WITHDRAWN, actor, why);
+    }
+
     static String reject(String actor, int id, String reason) {
         String frozen = frozen();
         if (frozen != null) return frozen;
@@ -366,7 +373,7 @@ public final class EmpireRegistry {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("Країна", a.countryName + (a.bandit ? " (розбійники)" : ""));
         fields.put("Гравець", a.playerName);
-        fields.put("Координати", a.coords());
+        fields.put("Координати", a.bandit ? "приховано: лігво" : a.coords()); // the channel may be public
         fields.putAll(more);
         Discord.send(server, settings.discordChannel, title, text, fields);
     }

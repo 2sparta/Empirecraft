@@ -26,6 +26,7 @@ import ua.empirecraft.registry.core.Application;
 import ua.empirecraft.registry.core.Catalog;
 import ua.empirecraft.registry.core.Lands;
 import ua.empirecraft.registry.core.Ledger;
+import ua.empirecraft.registry.core.VillageEconomy;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Ranks;
 import ua.empirecraft.townyforge.api.Testing;
@@ -86,6 +87,11 @@ final class TestDesk {
                             UUID who = find(StringArgumentType.getString(c, "bot"));
                             return who == null ? "§cТакого тестового гравця немає: /emc test list" : Puppets.countersign(p, puppets(p, who));
                         }))))
+                .then(Commands.literal("raid").executes(c -> run(c, p -> "§c/emc test raid attack: ваш рейд на село сусіда, defend: сусід нападає на вас, lair: пошук лігва й рейд, skip: бій одразу"))
+                        .then(Commands.literal("attack").executes(c -> run(c, TestDesk::raidAttack)))
+                        .then(Commands.literal("defend").executes(c -> run(c, TestDesk::raidDefend)))
+                        .then(Commands.literal("lair").executes(c -> run(c, TestDesk::raidLair)))
+                        .then(Commands.literal("skip").executes(c -> run(c, TestDesk::raidSkip))))
                 .then(Commands.literal("list").executes(c -> run(c, p -> list())))
                 .then(Commands.literal("clear").executes(c -> run(c, TestDesk::clear)));
     }
@@ -115,6 +121,10 @@ final class TestDesk {
                 {"/emc test petition [бот]", "житель приносить вам чолобитну"},
                 {"/emc test treaty <вид>", "сусід приносить вам підписаний договір"},
                 {"/emc test sign [бот]", "папір у вашій руці підписує той, на кого він чекає"},
+                {"/emc test raid attack", "короткий рейд на село сусіда просто тут"},
+                {"/emc test raid defend", "сусід нападає на ваше село просто тут"},
+                {"/emc test raid lair", "лігво банди неподалік: знайти, тоді ще раз цю команду для рейду"},
+                {"/emc test raid skip", "не чекати: бій починається одразу"},
                 {"/emc test list", "що створено"},
                 {"/emc test clear", "прибрати все тестове"}};
         for (String[] line : lines)
@@ -396,6 +406,97 @@ final class TestDesk {
         return told;
     }
 
+    // ---- raids for one person ----
+
+    private static Countries.Country neighbour(ServerPlayer player, boolean band) {
+        for (int i = 0; i < 2; i++) {
+            for (Countries.Country c : Countries.all())
+                if (EmpireRegistry.ledger().testCountries.contains(c.id()) && test(c.leader()) && Raiding.bandit(c) == band) return c;
+            neighbor(player, free(band ? "Розбійники_Тест" : "Сусідія", n -> Countries.byName(n).isPresent()));
+        }
+        return null;
+    }
+
+    /** A test village of this country around the player, or a new one here. */
+    private static Application villageHere(ServerPlayer player, Countries.Country country, String name) {
+        for (Application a : places(country.id(), "village")) if (live(a) && Raiding.inside(player, a, Raiding.config().villageRadius)) return a;
+        Application village = found(player, country, "village", name, player.blockPosition());
+        VillageEconomy.State state = EmpireRegistry.ledger().village(village.id);
+        if (state.resource == null || state.resource.isEmpty()) state.resource = "wood"; // so that there is something to win
+        return village;
+    }
+
+    private static void quick(ua.empirecraft.registry.core.Raids.Raid r) {
+        r.test = true;
+        r.prepareMs = 30_000;
+        r.battleMs = 180_000;
+        r.goal = 60;
+    }
+
+    private static final String BUSY = "§cТестовий рейд уже йде. Бій одразу: /emc test raid skip";
+
+    private static boolean busy(UUID country) {
+        return EmpireRegistry.ledger().raids.stream().anyMatch(r -> r.phase.live() && (country.equals(r.attacker) || country.equals(r.defender)));
+    }
+
+    private static String raidAttack(ServerPlayer player) {
+        Countries.Country country = mine(player), other = country == null ? null : neighbour(player, false);
+        if (country == null) return NO_COUNTRY;
+        if (other == null) return "§cНе вдалося створити державу-сусіда.";
+        if (busy(country.id()) || busy(other.id())) return BUSY;
+        Raiding.declare(player.server, country, villageHere(player, other, "Сусідське_село"), player.getGameProfile().getName(), false, TestDesk::quick);
+        return "Ваш рейд на село сусіда: бій через 30 секунд. Стійте тут: 60 секунд у селі, і воно ваше.";
+    }
+
+    private static String raidDefend(ServerPlayer player) {
+        Countries.Country country = mine(player), other = country == null ? null : neighbour(player, false);
+        if (country == null) return NO_COUNTRY;
+        if (Raiding.bandit(country)) return "§cУ банди немає сіл.";
+        if (other == null) return "§cНе вдалося створити державу-сусіда.";
+        if (busy(country.id()) || busy(other.id())) return BUSY;
+        Raiding.declare(player.server, other, villageHere(player, country, "Прикордонне"), player.getGameProfile().getName(), false, r -> {
+            quick(r);
+            r.ghosts = 2;
+        });
+        return "Сусід нападає на ваше село: бій через 30 секунд. Поки ви в селі, очки йдуть вам, вийдете за межу (" + Raiding.config().villageRadius + " блоків): нападникам.";
+    }
+
+    private static String raidLair(ServerPlayer player) {
+        Countries.Country country = mine(player);
+        if (country == null) return NO_COUNTRY;
+        if (Raiding.bandit(country)) return "§cЛігва шукають держави, а не банди.";
+        Countries.Country band = neighbour(player, true);
+        if (band == null) return "§cНе вдалося створити банду.";
+        if (busy(country.id()) || busy(band.id())) return BUSY;
+        Application lair = Lairs.of(band.id());
+        if (lair == null) {
+            raise(player, band, EmpireRegistry.catalog().buildings.get("pot_bellied_hut"));
+            lair = Lairs.of(band.id());
+        }
+        if (Lairs.found(band.id(), country.id())) {
+            Raiding.declare(player.server, country, lair, player.getGameProfile().getName(), false, TestDesk::quick);
+            return "Рейд на лігво: бій через 30 секунд, поверніться до нього. Банда зникне після " + Raiding.config().lairDefeats + "-ї перемоги.";
+        }
+        double angle = player.getRandom().nextInt(8) * Math.PI / 4;
+        lair.dimension = player.serverLevel().dimension().location().toString();
+        lair.x = player.getBlockX() + (int) Math.round(Math.cos(angle) * 120);
+        lair.y = player.getBlockY();
+        lair.z = player.getBlockZ() + (int) Math.round(Math.sin(angle) * 120);
+        EmpireRegistry.dirty();
+        return "Лігво тестової банди за 120 блоків " + "від вас, на " + ua.empirecraft.registry.core.Raids.wind(lair.x - player.getX(), lair.z - player.getZ())
+                + ". Ідіть туди пішки (не летіть) і постійте " + Raiding.config().lairFindSeconds + " с. Потім ще раз /emc test raid lair";
+    }
+
+    private static String raidSkip(ServerPlayer player) {
+        UUID mine = Countries.of(player.getUUID()).map(Countries.Country::id).orElse(null);
+        for (var r : EmpireRegistry.ledger().raids)
+            if (r.test && r.phase == ua.empirecraft.registry.core.Raids.Phase.WARNING && mine != null && (mine.equals(r.attacker) || mine.equals(r.defender))) {
+                r.spentMs = r.prepareMs;
+                return "Бій починається.";
+            }
+        return "§cТестового рейду, який ще готується, немає.";
+    }
+
     private static String list() {
         Ledger ledger = EmpireRegistry.ledger();
         List<String> people = new ArrayList<>();
@@ -419,6 +520,8 @@ final class TestDesk {
             else kept.add(country.leader());
         }
         int countries = 0, people = 0, places = 0, busy = 0;
+        for (var r : ledger.raids) if (r.test) RaidShow.end(r);
+        ledger.raids.removeIf(r -> r.test);
         for (UUID id : List.copyOf(ledger.testCountries)) {
             Countries.Country country = Countries.byId(id).orElse(null);
             if (country != null && country.residents().stream().anyMatch(p -> !test(p))) {
@@ -427,6 +530,7 @@ final class TestDesk {
             }
             if (country != null && Testing.remove(id) == null) countries++;
             Puppets.forgetCountry(id);
+            ledger.bands.remove(id);
             ledger.testCountries.remove(id);
         }
         for (UUID id : List.copyOf(ledger.testPeople.keySet())) {
