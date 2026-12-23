@@ -8,7 +8,7 @@ pick_java() {
     local candidate version
     for candidate in "${JAVA21_HOME:+$JAVA21_HOME/bin/java}" "${JAVA_HOME:+$JAVA_HOME/bin/java}" "$(command -v java 2>/dev/null)"; do
         [ -x "$candidate" ] || continue
-        version=$("$candidate" -version 2>&1 | head -n 1)
+        version=$("$candidate" -version 2>&1 | grep -m 1 version)
         case "$version" in
             *'"21.'*) echo "$candidate"; return 0 ;;
         esac
