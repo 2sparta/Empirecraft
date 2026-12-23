@@ -915,3 +915,5 @@ Jar перезібрано з ASM-патчем під NeoForge 21.1, sha256 `e8a
   ігровим тестом разом із ModLog 0.11.0.
 
 - `ModLog` 0.11.0: серверний журнал дій і відкат. Запис чату й команд вимкнено. Інструкція: `docs/design/server-protection.md`.
+
+- `Advanced Backups` 3.7.1: повні ZIP світу кожні 2 години за активності гравців. Інструкція: `docs/design/server-backups.md`.

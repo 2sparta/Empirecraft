@@ -29,4 +29,13 @@ if command -v python3 >/dev/null 2>&1; then
     python3 world-guard.py || true
 fi
 
+# Початковий стан Advanced Backups для level-name=world.
+backup_seed="config/advancedbackups-initial-manifest.json"
+backup_state="world-backups/world/manifest.json"
+if [ -f "$backup_seed" ] && [ ! -e "$backup_state" ]; then
+    if ! mkdir -p "${backup_state%/*}" || ! cp -n -- "$backup_seed" "$backup_state"; then
+        echo "Не вдалося підготувати стан активності Advanced Backups." >&2
+    fi
+fi
+
 exec "$JAVA_BIN" @user_jvm_args.txt @unix_args.txt nogui

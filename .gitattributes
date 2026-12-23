@@ -3,3 +3,4 @@ starcatcher-upgrade/UPSTREAM-LICENSE.txt -whitespace
 death-screen/LICENSE-upstream.txt -text -whitespace
 server/licenses/modlog-0.11.0/COPYING -text -whitespace
 server/licenses/modlog-0.11.0/LICENSE -text -whitespace
+server/start.bat -text whitespace=cr-at-eol

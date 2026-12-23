@@ -2568,5 +2568,17 @@
     "source": "https://github.com/nopoxxx/modlog/releases/download/v0.11.0/modlog-0.11.0.jar",
     "sha256": "6269b51449bd2fbb042d178c00d2b9eb44a30ddaeec586597954519bd4e04d1b",
     "note": "Серверний журнал блоків і контейнерів із відкатом. SQLite входить до офіційного JAR."
+  },
+  {
+    "jar": "AdvancedBackups-neoforge-1.21-3.7.1.jar",
+    "key": "advancedbackups",
+    "modrinth": "advanced-backups",
+    "kind": "third",
+    "resolution": "ADDED",
+    "mr_version": "3.7.1",
+    "mr_url": "https://cdn.modrinth.com/data/Jrmoreqs/versions/ufIaRDFo/AdvancedBackups-neoforge-1.21-3.7.1.jar",
+    "mr_deps": [],
+    "sha256": "50a3699f05952035bbbd2b5f3e9e11fcc43bfc9d5fee8c104b4ed7b32ef496be",
+    "note": "Повні серверні ZIP світу за активності гравців. Ротація за кількістю та розміром."
   }
 ]
