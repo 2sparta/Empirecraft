@@ -114,6 +114,10 @@ public final class Council {
                 store.treaties.values().removeIf(treaty -> "WAR".equals(treaty.kind)
                         && ((treaty.a.equals(nation.id) && treaty.b.equals(other.id))
                         || (treaty.a.equals(other.id) && treaty.b.equals(nation.id))));
+                TownStore.Treaty peace = store.newTreaty(nation.id, other.id, "PEACE");
+                peace.terms = "мир за рішенням ради";
+                peace.status = "ENDED";
+                peace.ends = System.currentTimeMillis();
             }
             default -> {
             }

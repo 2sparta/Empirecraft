@@ -93,6 +93,17 @@ public final class Treaties {
         return store != null && a != null && b != null && store.treatyBetween(a, b, Set.of(kind)) != null;
     }
 
+    /** When the two nations last signed a peace, in milliseconds; 0 when never (or before 1.10.0, which did not write it). */
+    public static long peaceSince(UUID a, UUID b) {
+        TownStore store = TownyForge.store();
+        long since = 0;
+        if (store != null && a != null && b != null)
+            for (TownStore.Treaty t : store.treaties.values())
+                if ("PEACE".equals(t.kind) && "ENDED".equals(t.status) && (a.equals(t.a) && b.equals(t.b) || a.equals(t.b) && b.equals(t.a)))
+                    since = Math.max(since, t.ends);
+        return since;
+    }
+
     /** Null when the two nations could conclude this treaty now, otherwise why not. Changes nothing. */
     public static String check(UUID a, UUID b, String kind) {
         TownStore store = TownyForge.store();
@@ -129,6 +140,7 @@ public final class Treaties {
             TownStore.Treaty war = store.treatyBetween(a, b, Set.of("WAR"));
             if (war != null) war.status = "ENDED";
             treaty.status = "ENDED";
+            treaty.ends = System.currentTimeMillis(); // when it was signed, see peaceSince
         } else {
             treaty.status = "ACTIVE";
         }

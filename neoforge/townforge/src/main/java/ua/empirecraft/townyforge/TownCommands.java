@@ -1502,6 +1502,7 @@ public final class TownCommands {
             TownStore.Treaty war = store.treatyBetween(treaty.a, treaty.b, java.util.Set.of("WAR"));
             if (war != null) war.status = "ENDED";
             treaty.status = "ENDED";
+            treaty.ends = System.currentTimeMillis();
             store.setDirty();
             say(context, "Мир укладено, війну завершено");
             return 1;
