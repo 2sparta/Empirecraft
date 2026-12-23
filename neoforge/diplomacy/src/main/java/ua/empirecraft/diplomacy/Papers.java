@@ -17,6 +17,8 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import ua.empirecraft.townyforge.TownStore;
+import ua.empirecraft.townyforge.TownyForge;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Ranks;
 import ua.empirecraft.townyforge.api.Treaties;
@@ -248,15 +250,34 @@ public final class Papers {
         List<Component> lines = new ArrayList<>();
         String parties = nameA(doc) + (doc.b == null ? "" : " і " + nameB(doc));
         lines.add(line("Сторони: " + parties, ChatFormatting.GRAY));
-        lines.add(line(doc.done ? "Чинний: підписано всіма сторонами" : doc.sigA != null
+        boolean lapsed = lapsed(doc) != null;
+        lines.add(line(lapsed ? "Утратив силу" : doc.done ? "Чинний: підписано всіма сторонами" : doc.sigA != null
                         ? joining(doc) ? "Чекає на підписи" : "Чекає на другий підпис" : "Чернетка",
-                doc.done ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
+                lapsed ? ChatFormatting.GRAY : doc.done ? ChatFormatting.GREEN : ChatFormatting.YELLOW));
         if (joining(doc) && !doc.approvals.isEmpty())
             lines.add(line("За альянс підписали: " + String.join(", ", doc.approvals.values()), ChatFormatting.GRAY));
         if (copy) lines.add(line("Копія: підписує й змінює лише оригінал", ChatFormatting.GRAY));
         lines.add(line("ПКМ з аркушем у руці: відкрити", ChatFormatting.DARK_GRAY));
         stack.set(DataComponents.LORE, new ItemLore(lines));
-        if (doc.done && !copy) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        if (doc.done && !lapsed && !copy) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        else stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+    }
+
+    /**
+     * Null while a signed treaty is in force, otherwise why it no longer is. The paper itself never changes, so this is
+     * asked every time it is read: a side may have been deleted or have entered an alliance, the treaty may be broken.
+     */
+    static String lapsed(DiploData.Doc doc) {
+        TownStore store = TownyForge.store();
+        if (!doc.done || store == null || doc.b == null || "FREE".equals(doc.kind) || Deeds.is(doc)) return null;
+        boolean a = store.nations.containsKey(doc.a), b = store.nations.containsKey(doc.b);
+        if (doc.kind.startsWith("UNION_")) // one of the two nations is always gone: it became part of the other
+            return Treaties.alliance(doc.a) || Treaties.alliance(doc.b) ? null : "Договір утратив силу: альянсу більше немає.";
+        if (!a || !b) {
+            String side = a ? nameB(doc) : nameA(doc);
+            return "Договір утратив силу: " + (store.townByName(side) == null ? "держави " + side + " більше немає." : "держава " + side + " увійшла до альянсу.");
+        }
+        return "PEACE".equals(doc.kind) || store.treatyBetween(doc.a, doc.b, java.util.Set.of(doc.kind)) != null ? null : "Договір більше не діє.";
     }
 
     static Component line(String text, ChatFormatting color) {
@@ -297,7 +318,9 @@ public final class Papers {
         List<String> nations = new ArrayList<>(), kinds = new ArrayList<>();
         boolean signA = editable, signB = !doc.done && doc.sigA != null && doc.sigB == null && speaksFor(doc.b, me);
         String status;
-        if (doc.done) status = free ? "Підписано обома сторонами. Умови тримаються на слові." : "Договір чинний: його підписали всі сторони.";
+        String lapsed = lapsed(doc);
+        if (lapsed != null) status = lapsed;
+        else if (doc.done) status = free ? "Підписано обома сторонами. Умови тримаються на слові." : "Договір чинний: його підписали всі сторони.";
         else if (doc.sigA != null && joining(doc)) {
             UUID alliance = allianceSide(doc), candidate = alliance.equals(doc.a) ? doc.b : doc.a;
             boolean candidateSigns = candidate.equals(doc.b) && doc.sigB == null && speaksFor(candidate, me);
@@ -314,7 +337,7 @@ public final class Papers {
         boolean stamp = original && mayStamp(player, doc);
         if (!original) {
             editable = signA = signB = false;
-            status = doc.done ? "Копія чинного договору." : "Копія: підписати й змінити можна лише оригінал.";
+            status = lapsed != null ? "Копія. " + lapsed : doc.done ? "Копія чинного договору." : "Копія: підписати й змінити можна лише оригінал.";
         }
         if (editable) {
             for (Treaties.Nation n : Treaties.all()) if (!n.id().equals(doc.a)) nations.add(n.name());
