@@ -1206,14 +1206,14 @@
     "note": "наш мод на VS-API; физику отдаём Sable (Create: Aeronautics)"
   },
   {
-    "jar": "empirecraft-siegeworks-0.1.0-beta.11.3-empirecraft.1.jar",
+    "jar": "empirecraft-siegeworks-0.1.0-beta.11.4-empirecraft.1.jar",
     "key": "empirecraft_siegeworks",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "аддон до siegeworks на NeoForge 21.1: TownyGate тепер читає претензії з empirecraft-towns (TownyForge.isClaimed/atWarWith), бомби й уламки не проходять крізь чужі клейми, лагоджений кеш драбин; JEI-плагін і blueprint-дані перенесені, overgeared:* замінено на tfc:metal/ingot|sheet/steel, рецепт бочки переписано на crafting_shaped; beta.11.2: у війні облогові машини ламають блоки ворога (хто стріляв, каже сам Siegeworks), сорці в neoforge/siegeworks, міксини підключено; beta.11.3: гармати Create Big Cannons, динаміт і порохові бочки ламають заявлену землю лише у війні (хто стріляв: хто сидить на гарматі, хто ставив чи крутив станок, інакше місто, на землі якого вона стоїть)",
-    "sha256": "47666213cff771ef162b678baf064319cfc007b70bfa26e0a797b30244548b04"
+    "note": "аддон до siegeworks на NeoForge 21.1: TownyGate тепер читає претензії з empirecraft-towns (TownyForge.isClaimed/atWarWith), бомби й уламки не проходять крізь чужі клейми, лагоджений кеш драбин; JEI-плагін і blueprint-дані перенесені, overgeared:* замінено на tfc:metal/ingot|sheet/steel, рецепт бочки переписано на crafting_shaped; beta.11.2: у війні облогові машини ламають блоки ворога (хто стріляв, каже сам Siegeworks), сорці в neoforge/siegeworks, міксини підключено; beta.11.3: гармати Create Big Cannons, динаміт і порохові бочки ламають заявлену землю лише у війні (хто стріляв: хто сидить на гарматі, хто ставив чи крутив станок, інакше місто, на землі якого вона стоїть); beta.11.4: коли на сервері є ModLog, у його журнал потрапляють блоки, зламані вибухами, ядрами й тараном (з ім’ям стрільця), тож відкат повертає стіну цілою",
+    "sha256": "e20a75c0b3fefa0c01e2c6691194cb9f57a8209af8fd2b43b2797305d5839536"
   },
   {
     "jar": "empirecraft-stamina-1.4.10.jar",
