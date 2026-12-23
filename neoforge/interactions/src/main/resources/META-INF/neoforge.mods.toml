@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="empirecraft_interactions"
-version="1.3.0"
+version="1.3.1"
 displayName="Empirecraft Gameplay Interactions"
 description="Fire on fuel only, block hardness, pavises and TFC glassware."
 

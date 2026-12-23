@@ -1069,13 +1069,13 @@
     "note": "1.21.1 port: hide mounting, silver frames (tfc silver), gem tags on c:, conditions on neoforge:conditions, mixin treats immersive_tanning:finished_leather as harness leather (ModTags, binding leather and scraps excluded)"
   },
   {
-    "jar": "empirecraft-interactions-1.3.0.jar",
+    "jar": "empirecraft-interactions-1.3.1.jar",
     "key": "gameplay-interactions",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "af992547aa9c873fd68deaf7914828dfbe04f86673b86cd0b0b5d701e6fc6e8d"
+    "sha256": "1329966b9621576575880733c31631b352ca77dc2b23369b580c0310fb36ca1d"
   },
   {
     "jar": "empirecraft-kitchen-1.2.0.jar",
