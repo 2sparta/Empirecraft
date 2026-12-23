@@ -1051,14 +1051,14 @@
     "sha256": "12859cb9411f84938e4e3c17440db8a578e9f9376f5687d08a350b8ed88f3583"
   },
   {
-    "jar": "empirecraft-home-1.21.1-1.0.3.jar",
+    "jar": "empirecraft-home-1.21.1-1.1.0.jar",
     "key": "home",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT); 1.0.3: міксини вигляду (обладунок, скін) підключено",
-    "sha256": "b8a00853116188843585bb0da1e6fa0f57f91600446da76d70f8b5a8292af0b6"
+    "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT); 1.0.3: міксини вигляду (обладунок, скін) підключено 1.1.0: кнопка «Одиночна гра».",
+    "sha256": "d2b0d86950e864df5f1b7376024e32e8c007fd618a5e98dcd8df7a5c7127d547"
   },
   {
     "jar": "empirecraft-immersive-crafts-1.1.0.jar",
