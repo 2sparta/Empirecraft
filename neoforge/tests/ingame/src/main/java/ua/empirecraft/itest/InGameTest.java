@@ -317,8 +317,11 @@ public final class InGameTest {
         battlefield(mayor, chief);
         papers(mayor, chief, tramp, console);
         mirror(console);
+        bandMenu(chief);
         lands(mayor, chief, console, ids);
         testDesk(tramp, mayor);
+        if (net.neoforged.fml.ModList.get().isLoaded("modlog")) blockLog(tramp, mayor);
+        if (net.neoforged.fml.ModList.get().isLoaded("advancedbackups")) backup(console);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -2074,10 +2077,17 @@ public final class InGameTest {
             DocView view = Papers.view(mayor, doc[0]);
             check("Пакт про ненапад".equals(view.kind()) && view.kinds().contains("Вільний договір") && !view.kinds().contains("Союзний договір") && view.text().contains("не нападати"), "choosing the kind fills in its text: " + view.text());
             check("Тестова_Русь".equals(view.sideA()), "a side is shown by its country's name, not the /nation name: " + view.sideA());
-            check(view.nations().contains("Розбійники_Вовки") && !view.nations().contains("Вовча_Зграя"), "other countries are listed by name: " + view.nations());
+            check(view.nations().stream().noneMatch(n -> n.contains("Розбійники")), "bands are a secret, no country is offered a treaty with one: " + view.nations());
             Papers.act(mayor, doc[0], Papers.PARTY, "Розбійники_Вовки", view.text());
+            check(mayor.heardText("Такої держави немає") && Papers.view(mayor, doc[0]).nationB().isEmpty(), "nor by its name: " + mayor.last());
+            Papers.act(mayor, doc[0], Papers.KIND, "CLAN", "");
+            check(mayor.heardText("укладають лише банди"), "a country cannot write a clan's paper: " + mayor.last());
+            rename(chief, "Вовче_Поле"); // the wolves settle down for the treaties of ordinary countries
             view = Papers.view(mayor, doc[0]);
-            check("Розбійники_Вовки".equals(view.nationB()) && view.text().contains("Розбійники_Вовки"), "the other country goes into the text: " + view.text());
+            check(view.nations().contains("Вовче_Поле") && !view.nations().contains("Вовча_Зграя"), "other countries are listed by name: " + view.nations());
+            Papers.act(mayor, doc[0], Papers.PARTY, "Вовче_Поле", view.text());
+            view = Papers.view(mayor, doc[0]);
+            check("Вовче_Поле".equals(view.nationB()) && view.text().contains("Вовче_Поле"), "the other country goes into the text: " + view.text());
             Papers.act(mayor, doc[0], Papers.SAVE, "", "Русь і Вовки не воюють.\nКордон по річці.");
             check(Papers.view(mayor, doc[0]).text().equals("Русь і Вовки не воюють.\nКордон по річці."), "the drafter rewrites the text");
             Papers.act(mayor, doc[0], Papers.SIGN, "B", "");
@@ -2149,6 +2159,7 @@ public final class InGameTest {
             chief.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             Papers.copyHeld(chief, 2);
             check(chief.heardText("Візьміть документ"), "copying needs a paper in hand: " + chief.last());
+            rename(chief, "Розбійники_Вовки");
         });
         STEPS.add(() -> {
             // Copies: any number, readable, never signable.
@@ -2204,6 +2215,191 @@ public final class InGameTest {
             check(paperIn(founder) != null && nation.isPresent() && "Нова_Земля".equals(nation.get().name())
                     && "Нова_Земля".equals(nation.get().nationName()) && Papers.head(nation.get().id(), founder.getUUID()),
                     "the paper speaks for the country itself, its mayor at the head: " + founder.last());
+        });
+    }
+
+    /** Third-party ModLog: what an operator needs after a grief. Runs only when the mod is installed. */
+    private static void blockLog(Probe op, Probe plain) {
+        BlockPos at = new BlockPos(30000, 200, 30000), chest = at.offset(40, 0, 0);
+        var brick = net.minecraft.world.level.block.Blocks.STONE_BRICKS;
+        java.util.function.IntSupplier wall = () -> (int) BlockPos.betweenClosedStream(at.offset(-2, -2, 0), at.offset(2, 2, 0)).filter(p -> server.overworld().getBlockState(p).is(brick)).count();
+        java.util.function.IntSupplier inside = () -> server.overworld().getBlockEntity(chest) instanceof net.minecraft.world.Container c ? c.countItem(net.minecraft.world.item.Items.DIAMOND) : -1;
+        int[] left = new int[1];
+        STEPS.add(() -> {
+            ServerLevel level = server.overworld();
+            server.getPlayerList().op(op.getGameProfile());
+            online(op, true);
+            op.setPos(at.getX() + 0.5, at.getY() + 3, at.getZ() + 6.5);
+            op.getInventory().clearContent();
+            plain.heard.clear();
+            run(plain, "ml status");
+            check(!plain.heardText("ModLog:"), "players have no access to the log: " + plain.last());
+            run(op, "ml status");
+            check(op.heardText("database OK"), "the log is on: " + op.last());
+            BlockPos.betweenClosedStream(at.offset(-2, -2, 0), at.offset(2, 2, 0)).forEach(p -> level.setBlockAndUpdate(p.immutable(), brick.defaultBlockState()));
+            level.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 2.0, 4F, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
+            left[0] = wall.getAsInt();
+            check(left[0] < 20, "the wall is blown up, bricks left: " + left[0]);
+            wait = 40;
+        });
+        STEPS.add(() -> {
+            op.heard.clear();
+            run(op, "ml l t:5m r:12 a:block");
+            wait = 30;
+        });
+        STEPS.add(() -> {
+            check(op.heardText("stone_bricks") || op.heardText("Stone Bricks"), "the log knows what was blown up: " + op.heard);
+            run(op, "ml rb t:5m r:12 a:block");
+            wait = 60;
+        });
+        STEPS.add(() -> {
+            check(wall.getAsInt() == 25, "the rollback puts the wall back: " + wall.getAsInt() + " " + op.last());
+            run(op, "ml undo");
+            wait = 60;
+        });
+        STEPS.add(() -> {
+            check(wall.getAsInt() == left[0], "and undo takes it away again: " + wall.getAsInt() + " " + op.last());
+            // a chest is robbed: the same two packets a client sends
+            ServerLevel level = server.overworld();
+            level.setBlockAndUpdate(chest.below(), brick.defaultBlockState());
+            level.setBlockAndUpdate(chest, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            ((net.minecraft.world.Container) level.getBlockEntity(chest)).setItem(0, new ItemStack(net.minecraft.world.item.Items.DIAMOND, 8));
+            op.setPos(chest.getX() + 0.5, chest.getY(), chest.getZ() + 2.5);
+            packet(op, new net.minecraft.network.protocol.game.ServerboundUseItemOnPacket(HAND, top(chest), 0), () -> {
+                op.openMenu((MenuProvider) level.getBlockEntity(chest));
+                NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open(op, op.containerMenu));
+            });
+            packet(op, new net.minecraft.network.protocol.game.ServerboundContainerClickPacket(op.containerMenu.containerId, 0, 0, 0, ClickType.QUICK_MOVE, ItemStack.EMPTY,
+                    new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>()), () -> op.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, op));
+            check(inside.getAsInt() == 0 && op.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND) == 8, "eight diamonds are taken: " + inside.getAsInt());
+            op.closeContainer();
+            wait = 40;
+        });
+        STEPS.add(() -> {
+            op.heard.clear();
+            run(op, "ml l t:5m r:8 a:container");
+            wait = 30;
+        });
+        STEPS.add(() -> {
+            check(op.heardText("itest_") && (op.heardText("diamond") || op.heardText("Diamond")), "the log knows who robbed the chest: " + op.heard);
+            run(op, "ml rb t:5m r:8 a:container");
+            wait = 60;
+        });
+        STEPS.add(() -> {
+            check(inside.getAsInt() == 8, "the diamonds are back in the chest: " + inside.getAsInt() + " " + op.heard);
+            LOG.info("modlog: diamonds left with the thief: {}", op.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND));
+            op.getInventory().clearContent();
+            online(op, false);
+            server.getPlayerList().deop(op.getGameProfile());
+        });
+    }
+
+    /** Runs what a packet does with ModLog's wrapper around it: fake players have no network. */
+    private static void packet(Probe player, net.minecraft.network.protocol.Packet<?> packet, Runnable action) {
+        try {
+            ((Runnable) Class.forName("dev.nopox.modlog.container.ContainerTracker")
+                    .getMethod("wrapPacket", net.minecraft.network.protocol.Packet.class, net.minecraft.network.PacketListener.class, Runnable.class)
+                    .invoke(null, packet, player.connection, action)).run();
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    /** Third-party Advanced Backups: one whole archive of this world, made while the server runs. */
+    private static void backup(Console console) {
+        Path[] zip = new Path[1];
+        STEPS.add(() -> runConsole(console, "backup start"));
+        for (int i = 0; i < 90; i++) STEPS.add(() -> { // at most a minute and a half
+            if (zip[0] != null) {
+                wait = 0;
+                return;
+            }
+            wait = 20;
+            try (var files = Files.walk(server.getServerDirectory().resolve("world-backups"))) {
+                zip[0] = files.filter(f -> f.toString().endsWith(".zip") && !f.getFileName().toString().contains("incomplete")).findFirst().orElse(null);
+            } catch (java.io.IOException ex) {
+                LOG.info("no backups yet: {}", ex.toString());
+            }
+        });
+        STEPS.add(() -> {
+            check(zip[0] != null, "the backup is made");
+            try (var archive = new java.util.zip.ZipFile(zip[0].toFile())) {
+                List<String> names = archive.stream().map(e -> e.getName().replace('\\', '/')).toList();
+                check(names.contains("level.dat") && names.stream().anyMatch(n -> n.contains("region/r.")) && names.stream().anyMatch(n -> n.endsWith("data/empirecraft_diplomacy.dat")),
+                        "the world, its land and our papers are in it: " + names.size() + " files, " + Files.size(zip[0]) + " bytes");
+            } catch (java.io.IOException ex) {
+                throw new IllegalStateException(ex);
+            }
+        });
+    }
+
+    /** Whether a country is a band goes by its name, so a new name makes it an ordinary country and back. */
+    private static void rename(Probe leader, String name) {
+        ua.empirecraft.townyforge.TownyForge.store().townOf(leader.getUUID()).name = name;
+        call("ua.empirecraft.registry.StatsSync", "syncAll");
+        check(Stats.view(Countries.of(leader.getUUID()).orElseThrow().id()).bandit() == name.startsWith("Розбійники"), "now called " + name);
+    }
+
+    /** /t menu of a band: its own pages on its own sheet, and nothing of a state. */
+    private static void bandMenu(Probe chief) {
+        STEPS.add(() -> {
+            online(chief, true);
+            var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
+            UUID wolves = Countries.of(chief.getUUID()).orElseThrow().id();
+            Probe right = probe(server.overworld(), "itest_bandit0", -4000, 70, 4000);
+            for (Probe p : List.of(chief, right)) server.getProfileCache().add(p.getGameProfile());
+            run(chief, "t menu");
+            check("EmpireCraft · Банда".equals(chief.menuTitle) && buttons(chief).equals(List.of(4, 10, 12, 14, 16, 22, 28, 30, 32, 34, 36, 38, 40, 49)),
+                    "the ataman's menu: " + chief.menuTitle + " " + buttons(chief));
+            check(name(chief, 4).equals("Розбійники_Вовки") && lore(chief, 4).contains("Отаман: itest_chief") && lore(chief, 4).contains("Осавул: немає"), "the band's flag: " + lore(chief, 4));
+            check(name(chief, 10).equals("Ватага: 8 / 8") && name(chief, 16).equals("Поразки: 0 / 2") && name(chief, 12).startsWith("Головорізи: "), "people and defeats: " + name(chief, 10) + ", " + name(chief, 16));
+            check(name(chief, 22).equals("Набіг") && lore(chief, 22).contains("Сторожова вежа"), "the raid says what it lacks: " + lore(chief, 22));
+            for (String word : List.of("Паспорт", "Папери", "Дипломатія", "Налаштування", "Титул", "Володіння"))
+                for (int slot : buttons(chief)) check(!name(chief, slot).contains(word) && !lore(chief, slot).contains(word), "no «" + word + "» in a band's menu: " + slot);
+            call("ua.empirecraft.registry.Menus", "openArchive", chief);
+            check("EmpireCraft · Банда".equals(chief.menuTitle), "a state's pages lead back to the flag: " + chief.menuTitle);
+            press(chief, "Набіг");
+            check("EmpireCraft · Банда: Набіг: чиє село".equals(chief.menuTitle) && name(chief, 0).equals("Тестова_Русь"), "whose village: " + chief.menuTitle + " " + name(chief, 0));
+            click(chief, 45);
+            press(chief, "Награбоване");
+            check("EmpireCraft · Банда: Награбоване".equals(chief.menuTitle), "the loot: " + chief.menuTitle);
+            var raids = ledger.raids.stream().filter(r -> wolves.equals(r.attacker) && !r.phase.live() && r.phase != ua.empirecraft.registry.core.Raids.Phase.CANCELLED).toList();
+            check(buttons(chief).size() == raids.size() + 3 && raids.stream().anyMatch(r -> r.phase == ua.empirecraft.registry.core.Raids.Phase.WON), "every raid of the band is there: " + buttons(chief));
+            press(chief, "Село «Вишгород»");
+            check(java.util.stream.IntStream.range(0, 9).anyMatch(i -> name(chief, i).equals("Село «Вишгород»") && lore(chief, i).contains("×") && lore(chief, i).contains("Держава: Тестова_Русь")), "with what was taken: " + lore(chief, 0));
+            click(chief, 45);
+            press(chief, "Лігво");
+            check("EmpireCraft · Банда: Лігво".equals(chief.menuTitle) && name(chief, 4).equals("Лігво «Барліг»") && name(chief, 18).equals("Зареєструвати будівлю"),
+                    "the lair: " + name(chief, 4) + " " + buttons(chief));
+            click(chief, 18);
+            check("EmpireCraft · Банда: Будівля лігва".equals(chief.menuTitle) && name(chief, 24).equals("Поселення: Барліг"), "the form knows the lair: " + chief.menuTitle + " " + name(chief, 24));
+            run(chief, "t menu");
+            click(chief, 30);
+            check("EmpireCraft · Банда: Головорізи".equals(chief.menuTitle) && name(chief, 18).equals("Найняти головоріза") && name(chief, 19).equals("Лігво «Барліг»"), "cutthroats: " + buttons(chief) + " " + name(chief, 19));
+            click(chief, 45);
+            press(chief, "Клан");
+            check("EmpireCraft · Банда: Клан".equals(chief.menuTitle) && name(chief, 18).equals("Союз банд"), "the clan has one paper: " + buttons(chief));
+            // a common bandit sees less, the right hand of the ataman as much as he does
+            online(right, true);
+            run(right, "t menu");
+            check(buttons(right).equals(List.of(4, 40, 49)) && name(right, 40).startsWith("Мітка"), "first the mark: " + buttons(right));
+            Papers.saveSignature(right, scribble());
+            check(right.heardText("Мітку збережено"), "the mark is drawn: " + right.last());
+            run(right, "t menu");
+            check(buttons(right).equals(List.of(4, 10, 12, 14, 16, 28, 32, 34, 38, 40, 49)), "a bandit's menu: " + buttons(right));
+            run(chief, "t menu");
+            click(chief, 32);
+            check("EmpireCraft · Банда: Ватага".equals(chief.menuTitle) && name(chief, 0).equals("itest_chief") && lore(chief, 0).startsWith("Отаман."), "the gang: " + lore(chief, 0));
+            press(chief, "itest_bandit0");
+            check(buttons(chief).equals(List.of(4, 22, 45, 49)) && lore(chief, 4).startsWith("Розбійник."), "one bandit: " + buttons(chief) + " " + lore(chief, 4));
+            click(chief, 22);
+            check(Ranks.deputy(wolves).filter(right.getUUID()::equals).isPresent() && right.heardText("правою рукою: осавул"), "the ataman names his right hand: " + right.last());
+            run(right, "t menu");
+            check(buttons(right).size() == 14 && lore(right, 4).contains("Осавул: itest_bandit0"), "who leads the band with him: " + buttons(right));
+            run(chief, "emc land deputy clear");
+            online(right, false);
+            online(chief, false);
+            chief.closeContainer();
         });
     }
 
@@ -3016,6 +3212,81 @@ public final class InGameTest {
             check(lair.status == ua.empirecraft.registry.core.Application.Status.WITHDRAWN && ledger.buildings(lair.id).isEmpty() && ledger.settlements(band).isEmpty(), "the second one destroys the lair with its buildings");
             check(op.heardText("розгромила банду") || op.heardText("взято"), "everybody hears of it: " + op.last());
             check(!(boolean) call(LAIRS, "found", band, id[0]) && Countries.byId(band).isPresent(), "the band lives on, a new lair would have to be found again");
+            online(op, false);
+        });
+        // the operator turns bandit: a clan of two bands, then of three
+        STEPS.add(() -> {
+            online(op, true);
+            op.getInventory().clearContent();
+            run(op, "emc test treaty clan");
+            check(op.last().contains("лише банди"), "no clan for a country: " + op.last());
+            run(op, "emc test band");
+            var band = Countries.of(op.getUUID()).orElseThrow();
+            check(band.name().startsWith("Розбійники_Ватага") && band.isLeader(op.getUUID()) && Countries.byId(id[0]).isPresent(), "the operator leads a band: " + op.last());
+            run(op, "t menu");
+            check("EmpireCraft · Банда".equals(op.menuTitle) && buttons(op).size() == 14 && lore(op, 22).startsWith("Банда готова"), "ready to raid: " + op.menuTitle + " " + lore(op, 22));
+            press(op, "Лігво");
+            check(buttons(op).stream().filter(s -> s > 21 && s < 45 && lore(op, s).contains("Дає:")).count() == 15 && buttons(op).stream().anyMatch(s -> name(op, s).equals("Сторожова вежа")), "the lair and its 15 buildings: " + buttons(op));
+            run(op, "emc test treaty nonaggression");
+            check(op.last().contains("один документ"), "one paper only: " + op.last());
+            run(op, "emc test treaty clan");
+            UUID paper = paperIn(op);
+            DocView view = Papers.view(op, paper);
+            check(paper != null && view.heading().equals("СОЮЗ БАНД") && view.canSignB() && !view.canStamp(), "another band brings its union, no seal needed: " + op.last());
+            String told = Papers.act(op, paper, Papers.SIGN, "B", "");
+            check(told.contains("набув чинності") && Treaties.alliance(Countries.byId(band.id()).orElseThrow().nation()), "a clan of two: " + told);
+            run(op, "t menu");
+            press(op, "Клан");
+            check(name(op, 4).startsWith("Клан «Розбійники_Тест") && buttons(op).equals(List.of(4, 18, 19, 20, 44, 45, 49)), "the clan's page: " + name(op, 4) + " " + buttons(op));
+            click(op, 44);
+            check(name(op, 44).equals("Точно вийти?") && Treaties.alliance(Countries.byId(band.id()).orElseThrow().nation()), "leaving asks first");
+            click(op, 44);
+            check(!Treaties.alliance(Countries.byId(band.id()).orElseThrow().nation()) && name(op, 4).equals("Клану немає"), "and leaves: " + op.last());
+            // our own draft
+            op.getInventory().clearContent();
+            press(op, "Союз банд");
+            paper = paperIn(op);
+            view = Papers.view(op, paper);
+            check(view.kinds().isEmpty() && "Союз банд".equals(view.kind()) && view.nations().stream().allMatch(n -> n.startsWith("Розбійники")) && view.nations().contains("Розбійники_Вовки"),
+                    "only bands to choose from: " + view.nations());
+            Papers.act(op, paper, Papers.KIND, "TRADE", "");
+            check(op.last().contains("один документ"), "the kind cannot be changed: " + op.last());
+            Papers.act(op, paper, Papers.PARTY, "Тестова_Русь", "");
+            check(op.last().contains("Такої банди немає"), "nor a country chosen: " + op.last());
+            Papers.act(op, paper, Papers.PARTY, "Розбійники_Вовки", view.text());
+            check(Papers.view(op, paper).text().contains("Розбійники_Вовки") && Papers.view(op, paper).above().startsWith("між бандою"), "the text names both bands");
+            check(Papers.act(op, paper, Papers.SIGN, "A", Papers.view(op, paper).text()).contains("від імені банди"), "signed without a seal, one band is no clan yet: " + op.last());
+            Probe wolf = probe(level, "itest_chief", 20000, 70, 20000);
+            online(wolf, true);
+            hand(op, wolf, paper);
+            Papers.act(wolf, paper, Papers.SIGN, "B", "");
+            check(wolf.heardText("Союз банд") && Treaties.alliance(Countries.byId(band.id()).orElseThrow().nation()), "the wolves join: " + wolf.last());
+            // the third band: everybody of the clan has to agree
+            op.getInventory().clearContent();
+            run(op, "emc test treaty clan");
+            paper = paperIn(op);
+            told = Papers.act(op, paper, Papers.SIGN, "B", "");
+            check(told.contains("Ще чекаємо") && told.contains("Розбійники_Вовки"), "one ataman of the clan is not enough: " + told);
+            hand(op, wolf, paper);
+            Papers.act(wolf, paper, Papers.SIGN, "B", "");
+            check((int) call("ua.empirecraft.registry.Capturing", "clanBands", Countries.byId(band.id()).orElseThrow()) == 3, "a clan of three: " + wolf.last());
+            online(wolf, false);
+            run(op, "emc test raid attack");
+            var r = raid();
+            run(op, "t menu");
+            check(name(op, 22).startsWith("Набіг на ") && name(op, 44).equals("Скасувати набіг"), "the raid on the flag: " + name(op, 22) + " " + buttons(op));
+            run(op, "emc test raid skip");
+            battle(r, 70);
+            check(r.phase == ua.empirecraft.registry.core.Raids.Phase.WON, "the band wins: " + r.note);
+            run(op, "t menu");
+            press(op, "Награбоване");
+            check(name(op, 0).equals("Село «" + r.villageName + "»") && lore(op, 0).contains("Ще свіже"), "fresh loot: " + name(op, 0) + " " + lore(op, 0));
+            op.closeContainer();
+            run(op, "emc test band back");
+            check(Countries.of(op.getUUID()).filter(c -> c.id().equals(id[0]) && c.isLeader(op.getUUID())).isPresent(), "home again, on the throne: " + op.last());
+            run(op, "t menu");
+            check("EmpireCraft · Держава".equals(op.menuTitle), "with a state's menu: " + op.menuTitle);
+            op.closeContainer();
             online(op, false);
         });
         STEPS.add(() -> {
