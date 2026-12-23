@@ -46,7 +46,7 @@ final class BandPages {
     /** Pages a band has. The rest belongs to a state. */
     static boolean open(Page page) {
         return switch (page) {
-            case TOWN, STATE, CULTURE, RELIGION, GOVERNMENT, TITLES, LORD, PERMITS, GRANT, PAPERS, ARCHIVE, DIPLOMACY, LAIRS -> false;
+            case TOWN, STATE, CULTURE, RELIGION, GOVERNMENT, TITLES, LORD, PERMITS, GRANT, PAPERS, ARCHIVE, DIPLOMACY, LAIRS, ESTATE -> false;
             default -> true;
         };
     }
@@ -59,6 +59,9 @@ final class BandPages {
             case RECRUITS -> "Головорізи";
             case RESIDENTS -> "Ватага";
             case RESIDENT -> "Розбійник";
+            case RIGHTS -> "Права ватаги";
+            case PERSON_RIGHTS -> "Права розбійника";
+            case WELCOME -> "Прийняти до банди";
             case HOLDINGS -> "Захоплені землі";
             case HOLDING -> "Захоплене";
             case RAID_COUNTRY -> "Набіг: чиє село";
@@ -83,18 +86,19 @@ final class BandPages {
         UUID deputy = Ranks.deputy(band.id()).orElse(null);
         menu.put(4, Menus.icon("red_flag", Items.RED_BANNER, band.name(), Ranks.name(band.id(), Ranks.Title.TSAR) + ": " + LandPages.name(band.leader()),
                 Ranks.name(band.id(), Ranks.Title.DEPUTY) + ": " + (deputy == null ? "немає" : LandPages.name(deputy))), null);
-        boolean signed = Papers.hasSignature(player.getUUID());
-        menu.put(40, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Мітка" : "Мітка: намалюйте її",
+        boolean signed = Papers.hasSignature(player.getUUID()), named = ua.empirecraft.diplomacy.People.named(player.getUUID()), start = !signed || !named;
+        if (start) TownPages.nameButton(player, menu, 21);
+        menu.put(start ? 23 : 40, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Мітка" : "Мітка: намалюйте її",
                 signed ? new String[] {"Ваш підпис для союзу банд.", "Натисніть, щоб змінити."}
                         : new String[] {"Меню банди відкриється після цього.", "Це ваш підпис: намалюйте його мишкою."}), !signed), () -> Papers.openSignature(player));
-        if (!signed) return;
+        if (start) return;
         boolean rules = Ranks.rules(band.id(), player.getUUID());
         Stats.View v = Stats.view(band.id());
         Raids.Config config = Raiding.config();
         Raids.Band fate = ledger.bands.get(band.id());
         int people = Stats.bandLimit();
         menu.put(10, Menus.icon("people", Items.PLAYER_HEAD, "Ватага: " + band.residents().size() + (people > 0 ? " / " + people : ""),
-                "Розбійників у банді / найбільше.", "Приймає отаман: /t add <гравець>"), null);
+                "Розбійників у банді / найбільше.", "Приймає отаман: «Ватага» → «Прийняти»."), null);
         menu.put(12, Menus.icon("garrison", Items.IRON_SWORD, "Головорізи: " + v.armyUsed() + " / " + v.armyLimit(),
                 "Рекрутів у банди / ліміт.", "Ліміт збільшують будівлі лігва."), null);
         menu.put(14, Menus.icon("wheat", Items.BREAD, Stats.lines(band.id()).get(1),
@@ -125,7 +129,9 @@ final class BandPages {
                         : lair == null ? "Лігва ще немає: зареєструйте його." : "«" + lair.name + "», будівель: " + ledger.buildings(lair.id).size() + ".",
                 "Реєстрація лігва і його будівель."), hunt != null || lair == null), () -> Menus.open(player, session, Page.HOME));
         menu.put(38, Menus.icon("provisions", Items.BREAD, "Припаси", "Комора банди: /t provision"), () -> TownPages.run(player, "town provision"));
-        if (rules && mine != null && mine.phase == Raids.Phase.WARNING)
+        boolean warned = rules && mine != null && mine.phase == Raids.Phase.WARNING;
+        if (!warned) TownPages.nameButton(player, menu, 42); // the sheet has room for eight buttons
+        if (warned)
             menu.put(44, Menus.icon("remove", Items.BARRIER, "Скасувати набіг", mine.scouts ? "Розвідку вже вислано: спробу буде втрачено." : "Бій ще не почався."), () -> {
                 String error = Raiding.cancel(player.server, band.id(), player.getGameProfile().getName());
                 if (error != null) player.sendSystemMessage(EmpireRegistry.header(error));

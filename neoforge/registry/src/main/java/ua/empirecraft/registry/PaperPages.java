@@ -97,6 +97,7 @@ final class PaperPages {
         Countries.Country country = Countries.of(player.getUUID()).orElse(null);
         boolean rules = LandPages.rules(player);
         int slot = 18;
+        TownPages.nameButton(player, menu, slot++);
         TownPages.signatureButton(player, menu, slot++);
         if (country != null) passportButton(player, menu, slot++);
         if (country != null && !country.isLeader(player.getUUID()))
