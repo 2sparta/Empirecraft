@@ -1,0 +1,5 @@
+{
+  "name": "empirecraft-siegeworks-0.1.0-beta.11.2-empirecraft.1.jar",
+  "client_stubs": "stubs",
+  "compile_mods": ["siegeworks-neoforge-*.jar", "axiomata-neoforge-*.jar", "architectury-*.jar", "jei-1.21.1-neoforge-*.jar", "empirecraft-towns-*.jar"]
+}

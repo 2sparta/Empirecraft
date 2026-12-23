@@ -1213,14 +1213,14 @@
     "note": "наш мод на VS-API; физику отдаём Sable (Create: Aeronautics)"
   },
   {
-    "jar": "empirecraft-siegeworks-0.1.0-beta.11.1-empirecraft.1.jar",
+    "jar": "empirecraft-siegeworks-0.1.0-beta.11.2-empirecraft.1.jar",
     "key": "empirecraft_siegeworks",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "аддон до siegeworks на NeoForge 21.1: TownyGate тепер читає претензії з empirecraft-towns (TownyForge.isClaimed/atWarWith), бомби й уламки не проходять крізь чужі клейми, лагоджений кеш драбин; JEI-плагін і blueprint-дані перенесені, overgeared:* замінено на tfc:metal/ingot|sheet/steel, рецепт бочки переписано на crafting_shaped",
-    "sha256": "9b4fa2e08b81248060d00fb6fe6358e309d3d64400a14377dc16583105b315f0"
+    "note": "аддон до siegeworks на NeoForge 21.1: TownyGate тепер читає претензії з empirecraft-towns (TownyForge.isClaimed/atWarWith), бомби й уламки не проходять крізь чужі клейми, лагоджений кеш драбин; JEI-плагін і blueprint-дані перенесені, overgeared:* замінено на tfc:metal/ingot|sheet/steel, рецепт бочки переписано на crafting_shaped; beta.11.2: у війні облогові машини ламають блоки ворога (хто стріляв, каже сам Siegeworks), сорці в neoforge/siegeworks, міксини підключено",
+    "sha256": "f039b0f88271976726607d7e7b73ef58669a6ec596fcffa71f6b77c45e39e0ee"
   },
   {
     "jar": "empirecraft-stamina-1.4.10.jar",
