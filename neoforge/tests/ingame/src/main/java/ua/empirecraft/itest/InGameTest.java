@@ -2241,31 +2241,35 @@ public final class InGameTest {
             run(op, "ml status");
             check(op.heardText("database OK"), "the log is on: " + op.last());
             keep(at, true);
+        });
+        written(); // the land there is being made just now
+        STEPS.add(() -> {
+            ServerLevel level = server.overworld();
             BlockPos.betweenClosedStream(at.offset(-2, -2, 0), at.offset(2, 2, 0)).forEach(p -> level.setBlockAndUpdate(p.immutable(), brick.defaultBlockState()));
             check(wall.getAsInt() == 25, "a wall of 25 bricks: " + wall.getAsInt());
             level.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 2.0, 4F, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
             left[0] = wall.getAsInt();
             check(left[0] < 20, "the wall is blown up, bricks left: " + left[0]);
-            wait = 40;
         });
+        written();
         STEPS.add(() -> {
             op.heard.clear();
             run(op, "ml l t:5m r:12 a:block");
-            wait = 30;
         });
+        written();
         STEPS.add(() -> {
             check(op.heardText("stone_bricks") || op.heardText("Stone Bricks"), "the log knows what was blown up: " + op.heard);
             run(op, "ml rb t:5m r:12 a:block");
-            wait = 60;
         });
+        written();
         STEPS.add(() -> {
             int back = wall.getAsInt();
             String told = String.join(" / ", op.heard), gaps = BlockPos.betweenClosedStream(at.offset(-2, -2, 0), at.offset(2, 2, 0))
                     .filter(p -> !server.overworld().getBlockState(p).is(brick)).map(p -> p.toShortString() + "=" + server.overworld().getBlockState(p)).toList().toString();
             run(op, "ml undo");
-            wait = 60;
             check(back == 25, "the rollback puts the wall back: " + back + ", gaps " + gaps + ", " + told);
         });
+        written();
         STEPS.add(() -> {
             check(wall.getAsInt() == left[0], "and it can be undone: " + wall.getAsInt() + " bricks, " + left[0] + " after the blast: " + op.last());
             // a chest is robbed: the same two packets a client sends
@@ -2281,19 +2285,19 @@ public final class InGameTest {
             packet(op, new net.minecraft.network.protocol.game.ServerboundContainerClickPacket(op.containerMenu.containerId, 0, 0, 0, ClickType.QUICK_MOVE, ItemStack.EMPTY,
                     new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>()), () -> op.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, op));
             op.closeContainer();
-            wait = 40;
             check(inside.getAsInt() == 0 && op.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND) == 8, "eight diamonds are taken: " + inside.getAsInt());
         });
+        written();
         STEPS.add(() -> {
             op.heard.clear();
             run(op, "ml l t:5m r:8 a:container");
-            wait = 30;
         });
+        written();
         STEPS.add(() -> {
             check(op.heardText("itest_") && (op.heardText("diamond") || op.heardText("Diamond")), "the log knows who robbed the chest: " + op.heard);
             run(op, "ml rb t:5m r:8 a:container");
-            wait = 60;
         });
+        written();
         STEPS.add(() -> {
             check(inside.getAsInt() == 8, "the diamonds are back in the chest: " + inside.getAsInt() + " " + op.heard);
             LOG.info("modlog: diamonds left with the thief: {}", op.getInventory().countItem(net.minecraft.world.item.Items.DIAMOND));
@@ -2308,12 +2312,12 @@ public final class InGameTest {
             op.setPos(rubble.getX() + 0.5, rubble.getY(), rubble.getZ() + 3.5);
             check(me.mss1r.siegeworks.gameplay.ballistics.SiegeBlockBreaker.placeBlock(server.overworld(), rubble, brick.defaultBlockState(), plain)
                     && server.overworld().getBlockState(rubble).is(brick), "debris comes to rest as a block");
-            wait = 30;
         });
+        written();
         STEPS.add(() -> {
             run(op, "ml rb t:5m r:5 a:block");
-            wait = 60;
         });
+        written();
         STEPS.add(() -> {
             check(server.overworld().getBlockState(rubble).isAir(), "the rollback clears debris: " + server.overworld().getBlockState(rubble) + " " + op.last());
             keep(at, false);
@@ -2331,22 +2335,34 @@ public final class InGameTest {
             whole[0] = wall(server.overworld(), foot, null);
             gone[0] = attack.applyAsInt(foot);
             check(gone[0] > 0, "the " + gun + " breaks the wall: " + gone[0]);
-            wait = 40;
         });
+        written();
         STEPS.add(() -> {
             op.heard.clear();
             run(op, "ml l t:5m r:20 a:block");
-            wait = 30;
         });
+        written();
         STEPS.add(() -> {
             check(op.heardText("itest_mayor"), "the log knows who fired the " + gun + ": " + op.heard);
             run(op, "ml rb t:5m r:20 a:block");
-            wait = 60;
         });
+        written();
         STEPS.add(() -> {
             int back = wall(server.overworld(), foot, null);
             LOG.info("modlog {}: {} of {} gone, {} stand after the rollback", gun, gone[0], whole[0], back);
             check(back == whole[0], "the wall broken by the " + gun + " is whole again: " + back + " of " + whole[0] + ", " + op.last());
+        });
+    }
+
+    /** The log writes and answers on a thread of its own, in real time; a server that catches up runs through any number of ticks meanwhile. */
+    private static void written() {
+        STEPS.add(() -> {
+            try {
+                Thread.sleep(1500);
+            } catch (InterruptedException ex) {
+                throw new IllegalStateException(ex);
+            }
+            wait = 5;
         });
     }
 
