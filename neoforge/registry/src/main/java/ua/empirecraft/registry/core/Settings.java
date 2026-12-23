@@ -64,6 +64,11 @@ public final class Settings {
     public double villageManpowerCycleDays = 3;
     public double villageManpowerPerLevel = 0.25;
 
+    /** Шпиталь лікує поранених рекрутів держави й союзників: радіус у блоках (0 = не лікує), скільки здоров'я і раз на скільки секунд. */
+    public int hospitalRadius = 16;
+    public double hospitalHealth = 1;
+    public int hospitalSeconds = 10;
+
     /** Відстані з правил сервера. За замовчуванням лише попередження для адміністратора, не заборона. */
     public boolean enforceDistances = false;
     public int cityMinDistance = 1000;

@@ -186,7 +186,7 @@
      "description": "Міська лазня для чистоти й здоров'я.", "requirements": "від 7×7 блоків, 2 казани з водою, піч, лави",
      "bonus": {"once": {"development": 1}}},
     {"id": "hospital", "settlement": "city", "group": "Торгівля й ремесла", "name": "Шпиталь", "limit": 1, "icon": "minecraft:white_bed",
-     "description": "Лікування поранених і хворих.", "requirements": "від 8×8 блоків, 6 ліжок, стіл із зіллям, запаси трав",
+     "description": "Лікування поранених і хворих. Рекрути держави та союзників поруч зі шпиталем поволі одужують, якщо не в бою.", "requirements": "від 8×8 блоків, 6 ліжок, стіл із зіллям, запаси трав",
      "bonus": {"once": {"manpower": 2, "development": 1}}},
     {"id": "barracks", "settlement": "city", "group": "Військові", "name": "Міська казарма", "limit": 2, "icon": "minecraft:iron_sword",
      "description": "Житло для війська міста.", "requirements": "від 10×8 блоків, 8 ліжок, 2 стійки зі зброєю, скриня для спорядження",

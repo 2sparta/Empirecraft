@@ -4,7 +4,7 @@ license="All rights reserved"
 
 [[mods]]
 modId="empirecraft_registry"
-version="1.13.0"
+version="1.14.0"
 displayName="Реєстр будівель EmpireCraft"
 description='''/emc buildings: анкети на поселення й будівлі, панель адміністратора, сповіщення в Discord через feudal, розбійницькі країни. /emc village: видобуток сіл у їхні скрині. /emc raid: рейди розбійників на села. /emc capture: захоплення сіл і фортець, напад на лігво.'''
 # Лише сервер: меню — звичайна скриня, клієнтові мод не потрібен.

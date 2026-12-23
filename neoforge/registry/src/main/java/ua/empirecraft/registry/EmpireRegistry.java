@@ -73,6 +73,7 @@ public final class EmpireRegistry {
         NeoForge.EVENT_BUS.addListener(EmpireRegistry::onPermissions);
         NeoForge.EVENT_BUS.addListener(StatsSync::onTick);
         NeoForge.EVENT_BUS.addListener(Villages::onTick);
+        NeoForge.EVENT_BUS.addListener(Hospitals::onTick);
         NeoForge.EVENT_BUS.addListener(PaperPages::onUse);
         ua.empirecraft.diplomacy.Deeds.lands(PaperPages.LANDS);
         NeoForge.EVENT_BUS.addListener(Raiding::onTick);
