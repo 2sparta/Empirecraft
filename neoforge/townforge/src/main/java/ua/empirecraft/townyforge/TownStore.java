@@ -150,9 +150,12 @@ public final class TownStore extends SavedData {
         if (town.nation == null || !nations.containsKey(town.nation)) newNation(freeName(town.name), town).own = true;
     }
 
-    /** True for a nation players founded or joined; a country's own nation alone is not an alliance. */
+    /**
+     * True for a nation players founded or joined; a country's own nation alone is not an alliance. One band is never a
+     * clan, however its nation came to be: the last band of a clan is free to unite with somebody else.
+     */
     public boolean isAlliance(Nation nation) {
-        return nation != null && (!nation.own || townsIn(nation.id) > 1);
+        return nation != null && (!nation.own && !ua.empirecraft.townyforge.api.Stats.view(nation.capital).bandit() || townsIn(nation.id) > 1);
     }
 
     public int townsIn(UUID nation) {
