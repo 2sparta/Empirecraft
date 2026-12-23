@@ -961,12 +961,12 @@
     "sha256": "1616728f1b51c700ee1d6b854406d7d0cb868a699a10c59c0c43c785995151ce"
   },
   {
-    "jar": "empirecraft-corpse-armor-1.0.1.jar",
+    "jar": "empirecraft-corpse-armor-1.1.0.jar",
     "key": "corpse-armor",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "077dff597243a899804b9560557695822c1bdb3d4d9fbd57cafe633ecc2d985a",
+    "sha256": "1046e0b3be4e2d16a6249a964a18ef4812d23c40c9189568725c11d19c30041c",
     "resolution": "OWN_PORT"
   },
   {
@@ -1051,14 +1051,14 @@
     "sha256": "12859cb9411f84938e4e3c17440db8a578e9f9376f5687d08a350b8ed88f3583"
   },
   {
-    "jar": "empirecraft-home-1.21.1-1.0.2.jar",
+    "jar": "empirecraft-home-1.21.1-1.0.3.jar",
     "key": "home",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT)",
-    "sha256": "e83d8ad76dce450197d22abd1c3ac04ad6a013a276647d5c5951524f1cdb3632"
+    "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT); 1.0.3: міксини вигляду (обладунок, скін) підключено",
+    "sha256": "b8a00853116188843585bb0da1e6fa0f57f91600446da76d70f8b5a8292af0b6"
   },
   {
     "jar": "empirecraft-immersive-crafts-1.1.0.jar",
@@ -1069,20 +1069,13 @@
     "note": "1.21.1 port: hide mounting, silver frames (tfc silver), gem tags on c:, conditions on neoforge:conditions, mixin treats immersive_tanning:finished_leather as harness leather (ModTags, binding leather and scraps excluded)"
   },
   {
-    "jar": "empirecraft-interactions-1.2.2.jar",
+    "jar": "empirecraft-interactions-1.3.0.jar",
     "key": "gameplay-interactions",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "86a529487661b63cfbc1917f2dca50c0aea299f6ba46a088eaf7e826a2f3e6eb"
-  },
-  {
-    "jar": "empirecraft-interactions-1.2.2.jar",
-    "kind": "own",
-    "modrinth": null,
-    "curseforge": null,
-    "sha256": "86a529487661b63cfbc1917f2dca50c0aea299f6ba46a088eaf7e826a2f3e6eb"
+    "sha256": "af992547aa9c873fd68deaf7914828dfbe04f86673b86cd0b0b5d701e6fc6e8d"
   },
   {
     "jar": "empirecraft-kitchen-1.2.0.jar",
