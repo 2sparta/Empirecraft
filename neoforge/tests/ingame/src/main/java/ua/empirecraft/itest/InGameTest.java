@@ -301,6 +301,7 @@ public final class InGameTest {
         corpses(mayor);
         interactions(mayor);
         stage3(mayor, chief, console, ids);
+        hospital(mayor, chief, console, ids);
         stage4(mayor, tramp, console, ids);
         stage5(mayor, chief, console, ids);
         captures(mayor, chief, console, ids);
@@ -463,6 +464,51 @@ public final class InGameTest {
             check(Stats.unlocked(town[0], "diplomacy"), "the diplomacy table unlocks treaties");
             run(mayor, "diplo offer \"Вовча_Зграя\" alliance 7");
             check(mayor.heardText("Договори укладають на папері"), "also with the table: " + mayor.last());
+        });
+    }
+
+    // ---- an accepted hospital heals recruits ----
+
+    private static void hospital(Probe mayor, Probe chief, Console console, int[] ids) {
+        var units = new net.minecraft.world.entity.Mob[4]; // ours, the enemy's, knocked out, far away
+        int[] id = new int[1];
+        STEPS.add(() -> {
+            around(mayor, true);
+            wait = 20;
+        });
+        for (int i = 0; i < 20; i++) STEPS.add(() -> wait = entitiesLoaded(mayor) ? 0 : 20); // nobody is found in a half-loaded chunk
+        STEPS.add(() -> {
+            clearCooldown();
+            var at = aloft(mayor, 0);
+            run(mayor, "emc buildings building " + ids[0] + " hospital at " + at.getX() + " " + at.getY() + " " + at.getZ());
+            id[0] = mayor.heard.stream().mapToInt(InGameTest::idFrom).max().orElse(0); // a warning about the distance comes after it
+            check(id[0] > ids[9], "hospital filed: " + mayor.last());
+            for (int i = 0; i < units.length; i++) {
+                units[i] = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+                units[i].moveTo(at.getX() + 0.5 + i, at.getY() + (i == 3 ? 40 : 0), at.getZ() + 0.5, 0, 0);
+                units[i].setNoAi(true);
+                invoke(units[i], "setOwnerUUID", java.util.Optional.of((i == 1 ? chief : mayor).getUUID())); // no hire: it would cost the country's people
+                invoke(units[i], "setIsOwned", true);
+                units[i].setHealth(5);
+            }
+            units[2].getPersistentData().putInt("TRDowned", 100000);
+            check((int) call("ua.empirecraft.registry.Hospitals", "heal", server) == 0, "a hospital nobody accepted heals nobody");
+            runConsole(console, "emc buildings admin accept " + id[0]);
+            check((int) call("ua.empirecraft.registry.Hospitals", "heal", server) == 1, "one patient at the hospital");
+            check(units[0].getHealth() == 6, "our recruit gets better: " + units[0].getHealth());
+            var foe = (net.minecraft.world.entity.Mob) spawn("minecraft:zombie", mayor); // in peace a recruit takes no other recruit for a target
+            units[0].setTarget(foe);
+            check(units[0].getTarget() == foe, "it has a target");
+            check((int) call("ua.empirecraft.registry.Hospitals", "heal", server) == 0, "not while it fights");
+            units[0].setTarget(null);
+            foe.discard();
+            wait = 420;
+        });
+        STEPS.add(() -> {
+            check(units[0].getHealth() >= 8, "it gets better by itself with time: " + units[0].getHealth());
+            for (int i = 1; i < units.length; i++) check(units[i].getHealth() == 5, "nobody heals " + List.of("ours", "the enemy's recruit", "a knocked out one", "one far away").get(i) + ": " + units[i].getHealth());
+            for (var unit : units) unit.discard();
+            around(mayor, false);
         });
     }
 
@@ -2266,7 +2312,7 @@ public final class InGameTest {
     /** Countries, residents, wars and alliances of the towns mod show up in Villager Recruits by themselves. */
     private static void mirror(Console console) {
         Probe[] p = new Probe[3];
-        UUID[] id = new UUID[3];
+        UUID[] id = new UUID[3], paper = new UUID[4];
         STEPS.add(() -> {
             for (String type : List.of("MessageCreateTeam", "MessageChangeDiplomacyStatus", "MessageSendTreaty", "MessageUpdateClaim")) {
                 try {
@@ -2323,6 +2369,7 @@ public final class InGameTest {
             hand(p[0], p[1], doc);
             stamp(p[1], doc);
             Papers.act(p[1], doc, Papers.SIGN, "B", "");
+            paper[3] = doc;
             check(p[1].heardText("Договір про альянс") && Treaties.alliance(Treaties.of(p[0].getUUID()).orElseThrow().id())
                     && Treaties.of(p[1].getUUID()).equals(Treaties.of(p[0].getUUID())), "the alliance treaty founds the alliance: " + p[1].last());
             wait = 90;
@@ -2333,6 +2380,8 @@ public final class InGameTest {
             id[2] = ua.empirecraft.townyforge.TownyForge.store().townOf(p[2].getUUID()).id;
             unlockDiplomacy(id[0], id[1], id[2]);
             Seals.save(p[2], sign(5), true);
+            paper[0] = treaty(p[0], p[2], "TRADE", "Третя_Земля");
+            check(Papers.view(p[2], paper[0]).status().contains("чинний"), "a trade treaty with the alliance is in force: " + Papers.view(p[2], paper[0]).status());
             Papers.giveBlank(p[0]);
             UUID doc = paperIn(p[0]);
             Papers.act(p[0], doc, Papers.KIND, "UNION_JOIN", "");
@@ -2358,18 +2407,61 @@ public final class InGameTest {
         });
         STEPS.add(() -> {
             check("ALLY".equals(relation(id[2], id[0])) && "ALLY".equals(relation(id[2], id[1])), "the newcomer is an ally of every member in Recruits");
+            String status = Papers.view(p[2], paper[0]).status();
+            check(status.contains("утратив силу") && status.contains("Третя_Земля увійшла до альянсу"), "its own treaty from before is void: " + status);
             run(p[2], "nation leave");
             run(p[1], "nation leave");
             wait = 90;
         });
         STEPS.add(() -> {
             check("NEUTRAL".equals(relation(id[0], id[1])), "leaving the alliance ends it in Recruits: " + relation(id[0], id[1]));
+            paper[1] = treaty(p[0], p[1], "TRADE", "Друг_Землі");
+            check(Papers.view(p[1], paper[1]).status().contains("чинний"), "a treaty of two living countries is in force: " + Papers.view(p[1], paper[1]).status());
+            var store = ua.empirecraft.townyforge.TownyForge.store();
+            store.treatyBetween(Treaties.of(p[0].getUUID()).orElseThrow().id(), Treaties.of(p[1].getUUID()).orElseThrow().id(), java.util.Set.of("TRADE")).status = "ENDED";
+            check(Papers.view(p[1], paper[1]).status().equals("Договір більше не діє."), "a broken treaty is void: " + Papers.view(p[1], paper[1]).status());
+            paper[2] = treaty(p[1], p[2], "PASSAGE", "Третя_Земля");
+            check(Papers.view(p[2], paper[2]).status().contains("чинний"), "a passage treaty is in force: " + Papers.view(p[2], paper[2]).status());
+            run(p[2], "town delete");
+            String status = Papers.view(p[2], paper[2]).status();
+            check(status.contains("утратив силу") && status.contains("держави Третя_Земля більше немає"), "a treaty with a deleted country is void: " + status);
+            check(Papers.view(p[1], paper[2]).status().startsWith("Копія. Договір утратив силу"), "its copy says so too: " + Papers.view(p[1], paper[2]).status());
+            check(lore(p[2], paper[2]).contains("Чинний"), "the sheet in the bag still has its old label");
+            Papers.open(p[2], paper[2]);
+            check(lore(p[2], paper[2]).contains("Утратив силу"), "read once, it is labelled anew: " + lore(p[2], paper[2]));
             run(p[0], "town delete");
             run(p[1], "town delete");
-            run(p[2], "town delete");
             wait = 90;
         });
-        STEPS.add(() -> check(faction(id[0]) == null && faction(id[1]) == null && faction(id[2]) == null, "a disbanded country's faction is gone"));
+        STEPS.add(() -> {
+            check(faction(id[0]) == null && faction(id[1]) == null && faction(id[2]) == null, "a disbanded country's faction is gone");
+            check(Papers.view(p[1], paper[3]).status().contains("альянсу більше немає"), "the alliance's founding paper outlives it: " + Papers.view(p[1], paper[3]).status());
+        });
+    }
+
+    /** A treaty drawn up, sealed and signed by both sides; the sheet stays with the second one. */
+    private static UUID treaty(Probe a, Probe b, String kind, String partner) {
+        for (Probe side : List.of(a, b)) for (int i = 0; i < side.getInventory().getContainerSize(); i++)
+            if (Papers.docId(side.getInventory().getItem(i)) != null) side.getInventory().setItem(i, ItemStack.EMPTY);
+        Papers.giveBlank(a);
+        UUID doc = paperIn(a);
+        Papers.act(a, doc, Papers.KIND, kind, "");
+        Papers.act(a, doc, Papers.PARTY, partner, Papers.view(a, doc).text());
+        stamp(a, doc);
+        Papers.act(a, doc, Papers.SIGN, "A", Papers.view(a, doc).text());
+        hand(a, b, doc);
+        stamp(b, doc);
+        Papers.act(b, doc, Papers.SIGN, "B", "");
+        check(b.heardText("набув чинності"), kind + " signed by both: " + b.last());
+        return doc;
+    }
+
+    private static String lore(Probe player, UUID doc) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (doc.equals(Papers.docId(stack))) return String.valueOf(stack.get(net.minecraft.core.component.DataComponents.LORE));
+        }
+        return "no such paper";
     }
 
     /** Both sides of a treaty need the diplomacy table; the test opens it without building one. */
