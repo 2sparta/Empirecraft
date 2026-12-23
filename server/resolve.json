@@ -955,10 +955,10 @@
     "jar": "empirecraft-content-trim-1.1.0.jar",
     "key": "Empirecraft Content Trim",
     "kind": "own",
-    "note": "Вырезает лишние дропы и мобов, которых нет в паке",
+    "note": "Вырезает лишние дропы и мобов, которых нет в паке; 1.1.0: очистка zombified_flower (spawn) при завантаженні чанків",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "1616728f1b51c700ee1d6b854406d7d0cb868a699a10c59c0c43c785995151ce"
+    "sha256": "2037c183a4d2b8a2eb04e61a86809742b862b7ef914dd8a59855398801be4e33"
   },
   {
     "jar": "empirecraft-corpse-armor-1.0.1.jar",
@@ -1273,20 +1273,14 @@
     "curseforge": null
   },
   {
-    "jar": "empirecraft-towny-journeymap-1.14.1.jar",
-    "kind": "own",
-    "modrinth": null,
-    "curseforge": null
-  },
-  {
-    "jar": "empirecraft-townymap-1.14.5-neoforge.jar",
+    "jar": "empirecraft-townymap-1.14.6-neoforge.jar",
     "key": "empirecraft_townymap",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap; 1.14.5 — пересобрано из исправленного источника (климат и осадки берутся по коду Кёппена (getSerializedName) вместо ordinal; TFC 4.x отдаёт 31 класс вместо 12)",
-    "sha256": "83f3a891c21208ad0c40df7fab2276b757b5946e22b802edffc567fdfd68b442"
+    "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap; 1.14.5 — пересобрано из исправленного источника (климат и осадки берутся по коду Кёппена (getSerializedName) вместо ordinal; TFC 4.x отдаёт 31 класс вместо 12); 1.14.6 — JourneyMap API повністю прибрано (ARM-обмеження), дані міст/кільця показуються на власній мапі empirecraft_atlas",
+    "sha256": "803280a0704aa3085007b659b5711f569a00f4e43d4f525986ab7dcbc6657448"
   },
   {
     "jar": "empirecraft-weavers-1.2.2.jar",
@@ -1295,7 +1289,7 @@
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "sha256": "1e08b4b885645ced79418a4ae4f507f541c6924ea12a1af30ba6c163454d87fe",
+    "sha256": "35e2787723eff61b7d4d687b0bd3ebaf248eeb90a5c957ac5671cd3aea54dea8",
     "note": "Шаблони середньовічної палітри (19+1) для фарбувального чану weaversparadise + реєстрація льняних матеріалів і одягу (weaversparadise:linen_*, shirt_linen, pants_linen, skirt_linen, long_sleeve_linen, linen_cape) у вкладках креативу."
   },
   {
@@ -1740,20 +1734,6 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "jei-1.21.1-neoforge-19.76.1.484.jar"
-  },
-  {
-    "jar": "journeymap-forge-1.20.1-6.0.7.jar",
-    "key": "journeymap",
-    "modrinth": "journeymap",
-    "curseforge": "journeymap",
-    "kind": "third",
-    "mr_version": "1.21.1-6.0.10+neoforge",
-    "mr_file": "journeymap-neoforge-1.21.1-6.0.10.jar",
-    "mr_url": "https://cdn.modrinth.com/data/lfHFW1mp/versions/8eitHTkG/journeymap-neoforge-1.21.1-6.0.10.jar",
-    "mr_deps": [],
-    "mr_status": "OK",
-    "cf_status": "OK",
-    "cf_file": "journeymap-neoforge-1.21.1-6.0.10.jar"
   },
   {
     "jar": "knockedback-1.20.1-1.1.2.jar",
@@ -2385,14 +2365,14 @@
     "note": "прислан вручную"
   },
   {
-    "jar": "townyrecruits-1.5.2-empirecraft.8.jar",
+    "jar": "townyrecruits-1.5.2-empirecraft.9.jar",
     "key": "townyrecruits",
     "kind": "own",
     "resolution": "OWN_PORT",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "0d72267ecf1c0569318c5b80a6dd89568e8a5590b97c91ca1aaeb495c98189c5",
-    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено"
+    "sha256": "8ceccd9130a0fb099f2c8d0152252e41f170a9e2bf804902ce4a1208e3344ebf",
+    "note": "порт Towny Recruits 1.5.0 на NeoForge 21.1 (сорці в neoforge/towny-recruits, з jar .5); 1.5.2-empirecraft.7: TownyAccess читає міста з townyforge (integrationSnapshot + townAt), Bukkit-шлях прибрано; .6 був помилково зібраний зі старих Forge 1.20.1 сорців і на NeoForge не працював; .8: ліміт армії нації — сума лімітів її міст із показників empirecraft-towns 1.4.0, найм списує людський ресурс і розвиток (повертає, якщо найм не відбувся), щитоносці лише після розблокування, у розбійників їх немає; виправлено падіння сервера NoClassDefFoundError ewewukek/musketmod/GunItem, коли існував найманий рекрут, а musketmod не встановлено; .9: прибрано JourneyMap-шар (ARM) і залежність від JourneyMap"
   },
   {
     "jar": "trmt-0.6-1.21.1-neoforge-empirecraft.5.jar",
@@ -2468,7 +2448,7 @@
     "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
   },
   {
-    "jar": "weaversparadise-1.6.4-empirecraft.10.jar",
+    "jar": "weaversparadise-1.6.4-empirecraft.11.jar",
     "key": "weaversparadise",
     "modrinth": "weavers-paradise",
     "curseforge": "weavers-paradise",
@@ -2483,8 +2463,8 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "weaversparadise-1.6.4.jar",
-    "sha256": "ef5655d60bd9323e86cebdcd2e95b52d8323ea042b55629a1b682f57ebc0f234",
-    "note": "Апстрім 1.6.4 патчено під Empirecraft: вбудовані красители weaversparadise (BuiltInDyeTypes) вимкнено в байткоді, лишились середньовічні шаблони з empirecraft_weavers; рецепти modern/pride/jeans вирізано."
+    "sha256": "570473f304f109195b31d43e2ec5f3c41e09acf4e7cd189f2a015e12cbeb035a",
+    "note": "Апстрім 1.6.4 патчено під Empirecraft: вбудовані красители weaversparadise (BuiltInDyeTypes) вимкнено в байткоді, лишились середньовічні шаблони з empirecraft_weavers; рецепти modern/pride/jeans вирізано.; .11: прялку Дженні вирізано, рецепти перероблено; льняна тканина, нитки і одяг додано в jar"
   },
   {
     "jar": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",
@@ -2545,5 +2525,15 @@
     "resolution": "OWN_PORT",
     "note": "реєстр поселень і будівель (/emc buildings): анкети гравців на місто/фортецю/село/лігво й будівлі з вимогами, адмін-панель (нові/прийняті/відхилені, пошук, прийняти/відхилити з причиною, телепорт), сповіщення гравцю й офлайн при вході, Discord через бота feudal (канал BUILDINGS), розбійницькі країни з лігвом і лімітами будівель, SavedData зі схемою й міграцією, історія не видаляється; серверне меню-скриня без клієнтського мода + команди; 1.1.0: внесок поселень і будівель у показники держави (рівні сіл за розвитком 3/6/9/12, ополчення з 3-го рівня, люди від сіл щодоби), меню /t menu (держава, рекрути, села й рівні), каталог схеми 2 з 74 будівлями (міські: ратуша, стіл дипломатії, палац, церква, собор, школа щитоносців тощо; фортечні; нові сільські), оновлення каталогу без втрати правок адміна; у місті спершу ратуша (firstBuilding), «Стіл дипломатії» відкриває договори; залежить від empirecraft-towns 1.4.0",
     "sha256": "1835cde481411199fe076f310268b2376fc477c88207caf5664024198e013941"
+  },
+  {
+    "jar": "empirecraft-atlas-1.0.0-neoforge.jar",
+    "key": "empirecraft_atlas",
+    "kind": "own",
+    "modrinth": null,
+    "curseforge": null,
+    "resolution": "OWN_PORT",
+    "sha256": "02e4417684c6a8fe9455173fa9ad4a53a1e530facf51551eb6f2826fbf6cc7d6",
+    "note": "власна клієнтська мапа замість JourneyMap (ARM): мінімапа, повноекранна мапа з перетягуванням/зумом, мітки вимірів (M — мапа, N — мітка, K — мінімапа, I на мапі — відомості про ділянку)"
   }
 ]

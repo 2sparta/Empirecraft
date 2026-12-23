@@ -1,0 +1,19 @@
+{
+  "atlas.key.category": "Empirecraft Atlas",
+  "atlas.key.map": "Open map",
+  "atlas.key.waypoint": "Add waypoint",
+  "atlas.key.minimap": "Toggle minimap",
+  "atlas.screen.map": "Atlas",
+  "atlas.screen.header": "X %s  Z %s  chunk %s %s  zoom %s",
+  "atlas.screen.hint": "Drag with left mouse to pan, scroll to zoom, right-click a waypoint to remove it, N adds one.",
+  "atlas.screen.waypoint": "Waypoint",
+  "atlas.screen.center": "To player",
+  "atlas.screen.close": "Close",
+  "atlas.waypoint.added": "Waypoint \"%s\" added at %s, %s",
+  "atlas.waypoint.removed": "Waypoint \"%s\" removed",
+  "atlas.waypoint.missing": "Waypoint \"%s\" not found",
+  "atlas.waypoint.none": "No waypoints in this dimension",
+  "atlas.waypoint.cleared": "Waypoints cleared",
+  "atlas.minimap.on": "Minimap enabled",
+  "atlas.minimap.off": "Minimap disabled"
+}

@@ -14,6 +14,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 
 /** Content trim: blocked mobs never enter a level, removed items are swapped where the game asks for them. */
 @Mod(ContentTrim.ID)
@@ -47,6 +48,7 @@ public final class ContentTrim {
 
     public ContentTrim(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::join);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ZombieFlowerCleanup::onChunkLoad);
     }
 
     private void join(EntityJoinLevelEvent event) {

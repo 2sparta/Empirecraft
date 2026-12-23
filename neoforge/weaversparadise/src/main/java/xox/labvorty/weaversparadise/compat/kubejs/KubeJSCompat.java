@@ -1,0 +1,36 @@
+package xox.labvorty.weaversparadise.compat.kubejs;
+
+import dev.latvian.mods.kubejs.event.EventGroupRegistry;
+import dev.latvian.mods.kubejs.plugin.KubeJSPlugin;
+import dev.latvian.mods.kubejs.recipe.RecipeKey;
+import dev.latvian.mods.kubejs.recipe.component.IngredientComponent;
+import dev.latvian.mods.kubejs.recipe.component.ItemStackComponent;
+import dev.latvian.mods.kubejs.recipe.component.NumberComponent;
+import dev.latvian.mods.kubejs.recipe.schema.RecipeSchema;
+import dev.latvian.mods.kubejs.recipe.schema.RecipeSchemaRegistry;
+import dev.latvian.mods.kubejs.script.BindingRegistry;
+import net.minecraft.resources.ResourceLocation;
+
+public class KubeJSCompat implements KubeJSPlugin {
+
+   public void registerRecipeSchemas(RecipeSchemaRegistry event) {
+      RecipeKey<?> ingredient = IngredientComponent.INGREDIENT.inputKey("ingredient");
+      RecipeKey<?> spoolReturn = ItemStackComponent.ITEM_STACK.outputKey("spool_return");
+      RecipeKey<?> gameDuration = NumberComponent.INT.otherKey("game_duration");
+      RecipeKey<?> tiers = OutputTierListComponent.OUTPUT_TIER_LIST.otherKey("tiers");
+      RecipeKey<?> spoolCost = NumberComponent.INT.otherKey("spool_cost").optional(6);
+      RecipeKey<?> spoolReturnCount = NumberComponent.INT.otherKey("spool_return_count").optional(6);
+      event.register(
+         ResourceLocation.fromNamespaceAndPath("weaversparadise", "clothcrafting"),
+         new RecipeSchema(new RecipeKey[]{ingredient, spoolReturn, gameDuration, tiers, spoolCost, spoolReturnCount})
+            .constructor(new RecipeKey[]{ingredient, spoolReturn, gameDuration, tiers})
+            .constructor(new RecipeKey[]{ingredient, spoolReturn, gameDuration, tiers, spoolCost, spoolReturnCount})
+      );
+   }
+
+   public void registerBindings(BindingRegistry event) {
+   }
+
+   public void registerEvents(EventGroupRegistry event) {
+   }
+}

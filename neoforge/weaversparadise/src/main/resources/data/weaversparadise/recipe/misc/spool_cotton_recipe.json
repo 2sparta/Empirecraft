@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "weaversparadise:raw_cotton" },
+    { "item": "weaversparadise:raw_cotton" },
+    { "item": "weaversparadise:raw_cotton" },
+    { "item": "weaversparadise:raw_cotton" },
+    { "item": "weaversparadise:empty_spool" }
+  ],
+  "result": {
+    "id": "weaversparadise:cotton_spool",
+    "count": 1
+  }
+}

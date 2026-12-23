@@ -1,0 +1,19 @@
+{
+  "atlas.key.category": "Empirecraft Atlas",
+  "atlas.key.map": "Відкрити карту",
+  "atlas.key.waypoint": "Поставити мітку",
+  "atlas.key.minimap": "Увімк./вимк. мінікарту",
+  "atlas.screen.map": "Атлас",
+  "atlas.screen.header": "X %s  Z %s  чанк %s %s  масштаб %s",
+  "atlas.screen.hint": "ЛКМ — рухати, колесо — масштаб, ПКМ по мітці — видалити, N — поставити мітку.",
+  "atlas.screen.waypoint": "Мітка",
+  "atlas.screen.center": "До гравця",
+  "atlas.screen.close": "Закрити",
+  "atlas.waypoint.added": "Мітку «%s» поставлено: %s, %s",
+  "atlas.waypoint.removed": "Мітку «%s» видалено",
+  "atlas.waypoint.missing": "Мітку «%s» не знайдено",
+  "atlas.waypoint.none": "У цьому вимірі немає міток",
+  "atlas.waypoint.cleared": "Мітки видалено",
+  "atlas.minimap.on": "Мінікарту увімкнено",
+  "atlas.minimap.off": "Мінікарту вимкнено"
+}

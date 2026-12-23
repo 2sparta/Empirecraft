@@ -1,0 +1,588 @@
+package xox.labvorty.weaversparadise.init;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import xox.labvorty.vortylib.data.creative_tab.ExpandableCreativeTab;
+import xox.labvorty.weaversparadise.items.clothing.defined.DoubleSidedBlockItem;
+import xox.labvorty.weaversparadise.items.clothing.defined.DoubleSidedClothingItem;
+import xox.labvorty.weaversparadise.items.clothing.defined.SingleSidedClothingItem;
+import xox.labvorty.weaversparadise.items.misc.PlushieItem;
+import xox.labvorty.weaversparadise.utilities.CreativeModeTabProviders;
+import xox.labvorty.weaversparadise.utilities.WeaversUtilities;
+
+public class WeaversParadiseCreativeTabs {
+   public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "weaversparadise");
+   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CLOTHING_TAB = CREATIVE_MODE_TABS.register(
+      "clothing_tab",
+      () -> ExpandableCreativeTab.builder()
+         .addGroup(
+            "thigh_highs_cotton",
+            new ItemStack((ItemLike)WeaversParadiseItems.THIGH_HIGHS_COTTON.get()),
+            getVariantItem((Item)WeaversParadiseItems.THIGH_HIGHS_COTTON.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "thigh_highs_silk",
+            new ItemStack((ItemLike)WeaversParadiseItems.THIGH_HIGHS_SILK.get()),
+            getVariantItem((Item)WeaversParadiseItems.THIGH_HIGHS_SILK.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "thigh_highs_wool",
+            new ItemStack((ItemLike)WeaversParadiseItems.THIGH_HIGHS_WOOL.get()),
+            getVariantItem((Item)WeaversParadiseItems.THIGH_HIGHS_WOOL.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "hand_warmers_cotton",
+            new ItemStack((ItemLike)WeaversParadiseItems.HAND_WARMERS_COTTON.get()),
+            getVariantItem((Item)WeaversParadiseItems.HAND_WARMERS_COTTON.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "hand_warmers_silk",
+            new ItemStack((ItemLike)WeaversParadiseItems.HAND_WARMERS_SILK.get()),
+            getVariantItem((Item)WeaversParadiseItems.HAND_WARMERS_SILK.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "hand_warmers_wool",
+            new ItemStack((ItemLike)WeaversParadiseItems.HAND_WARMERS_WOOL.get()),
+            getVariantItem((Item)WeaversParadiseItems.HAND_WARMERS_WOOL.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "t_shirt",
+            new ItemStack((ItemLike)WeaversParadiseItems.T_SHIRT.get()),
+            getVariantItem((Item)WeaversParadiseItems.T_SHIRT.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "tank_top",
+            new ItemStack((ItemLike)WeaversParadiseItems.TANK_TOP.get()),
+            getVariantItem((Item)WeaversParadiseItems.TANK_TOP.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "wool_vest",
+            new ItemStack((ItemLike)WeaversParadiseItems.WOOL_VEST.get()),
+            getVariantItem((Item)WeaversParadiseItems.WOOL_VEST.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "shirt_cotton",
+            new ItemStack((ItemLike)WeaversParadiseItems.SHIRT_COTTON.get()),
+            getVariantItem((Item)WeaversParadiseItems.SHIRT_COTTON.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "shirt_silk",
+            new ItemStack((ItemLike)WeaversParadiseItems.SHIRT_SILK.get()),
+            getVariantItem((Item)WeaversParadiseItems.SHIRT_SILK.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "long_sleeve_cotton",
+            new ItemStack((ItemLike)WeaversParadiseItems.LONG_SLEEVE_COTTON.get()),
+            getVariantItem((Item)WeaversParadiseItems.LONG_SLEEVE_COTTON.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "sweater_wool",
+            new ItemStack((ItemLike)WeaversParadiseItems.SWEATER_WOOL.get()),
+            getVariantItem((Item)WeaversParadiseItems.SWEATER_WOOL.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "cotton_hoodie",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_HOODIE.get()),
+            getVariantItem((Item)WeaversParadiseItems.COTTON_HOODIE.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "wool_hoodie",
+            new ItemStack((ItemLike)WeaversParadiseItems.WOOL_HOODIE.get()),
+            getVariantItem((Item)WeaversParadiseItems.WOOL_HOODIE.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "poncho",
+            new ItemStack((ItemLike)WeaversParadiseItems.PONCHO.get()),
+            getVariantItem((Item)WeaversParadiseItems.PONCHO.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "cotton_crop_top_long_sleeved",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_CROP_TOP_LONG_SLEEVED.get()),
+            getVariantItem((Item)WeaversParadiseItems.COTTON_CROP_TOP_LONG_SLEEVED.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "pants_jeans",
+            new ItemStack((ItemLike)WeaversParadiseItems.PANTS_JEANS.get()),
+            getVariantItem((Item)WeaversParadiseItems.PANTS_JEANS.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "pants_cotton",
+            new ItemStack((ItemLike)WeaversParadiseItems.PANTS_COTTON.get()),
+            getVariantItem((Item)WeaversParadiseItems.PANTS_COTTON.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "pants_silk",
+            new ItemStack((ItemLike)WeaversParadiseItems.PANTS_SILK.get()),
+            getVariantItem((Item)WeaversParadiseItems.PANTS_SILK.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "pants_wool",
+            new ItemStack((ItemLike)WeaversParadiseItems.PANTS_WOOL.get()),
+            getVariantItem((Item)WeaversParadiseItems.PANTS_WOOL.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "overalls",
+            new ItemStack((ItemLike)WeaversParadiseItems.OVERALLS.get()),
+            getVariantItem((Item)WeaversParadiseItems.OVERALLS.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "skirt_cotton",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_SKIRT.get()),
+            getVariantItem((Item)WeaversParadiseItems.COTTON_SKIRT.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "cape_cotton",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_CAPE.get()),
+            getVariantItem((Item)WeaversParadiseItems.COTTON_CAPE.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "cape_silk",
+            new ItemStack((ItemLike)WeaversParadiseItems.SILK_CAPE.get()),
+            getVariantItem((Item)WeaversParadiseItems.SILK_CAPE.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "cape_wool",
+            new ItemStack((ItemLike)WeaversParadiseItems.WOOL_CAPE.get()),
+            getVariantItem((Item)WeaversParadiseItems.WOOL_CAPE.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "pompon_hat",
+            new ItemStack((ItemLike)WeaversParadiseItems.POMPON_HAT.get()),
+            getVariantItem((Item)WeaversParadiseItems.POMPON_HAT.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "cap", new ItemStack((ItemLike)WeaversParadiseItems.CAP.get()), getVariantItem((Item)WeaversParadiseItems.CAP.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "ushanka",
+            new ItemStack((ItemLike)WeaversParadiseItems.USHANKA.get()),
+            getVariantItem((Item)WeaversParadiseItems.USHANKA.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup(
+            "choker",
+            new ItemStack((ItemLike)WeaversParadiseItems.CHOKER.get()),
+            getVariantItem((Item)WeaversParadiseItems.CHOKER.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup("armor_cosmetics", new ItemStack((ItemLike)WeaversParadiseItems.ASTOLFO_COSMETICS.get()), CreativeModeTabProviders.getArmorCosmetics())
+         .addGroup(
+            "bell",
+            ((Item)WeaversParadiseItems.BELL.get()).getDefaultInstance(),
+            CreativeModeTabProviders.getTrinketList((Item)WeaversParadiseItems.BELL.get())
+         )
+         .addGroup(
+            "plate",
+            ((Item)WeaversParadiseItems.PLATE.get()).getDefaultInstance(),
+            CreativeModeTabProviders.getTrinketList((Item)WeaversParadiseItems.PLATE.get())
+         )
+         .addGroup(
+            "ring",
+            ((Item)WeaversParadiseItems.RING.get()).getDefaultInstance(),
+            CreativeModeTabProviders.getTrinketList((Item)WeaversParadiseItems.RING.get())
+         )
+         .addGroup(
+            "cat_ring",
+            ((Item)WeaversParadiseItems.CAT_RING.get()).getDefaultInstance(),
+            CreativeModeTabProviders.getTrinketList((Item)WeaversParadiseItems.CAT_RING.get())
+         )
+         .addGroup(
+            "heart",
+            ((Item)WeaversParadiseItems.HEART.get()).getDefaultInstance(),
+            CreativeModeTabProviders.getTrinketList((Item)WeaversParadiseItems.HEART.get())
+         )
+         .addGroup(
+            "fish",
+            ((Item)WeaversParadiseItems.FISH.get()).getDefaultInstance(),
+            CreativeModeTabProviders.getTrinketList((Item)WeaversParadiseItems.FISH.get())
+         )
+         .title(Component.translatable("itemGroup.weaversparadise.clothing"))
+         .icon(() -> ((Item)WeaversParadiseItems.THIGH_HIGHS_COTTON.get()).getDefaultInstance())
+         .displayItems((parameters, output) -> output.accept(WeaversParadiseItems.LEATHER_GLOVES))
+         .build()
+   );
+   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> QUALITY_MATERIALS_TAB = CREATIVE_MODE_TABS.register(
+      "quality_materials_tab",
+      () -> ExpandableCreativeTab.builder()
+         .addGroup(
+            "cotton_cloth", new ItemStack((ItemLike)WeaversParadiseItems.COTTON_CLOTH.get()), getQualityVariants((Item)WeaversParadiseItems.COTTON_CLOTH.get())
+         )
+         .addGroup(
+            "silk_cloth", new ItemStack((ItemLike)WeaversParadiseItems.SILK_CLOTH.get()), getQualityVariants((Item)WeaversParadiseItems.SILK_CLOTH.get())
+         )
+         .addGroup(
+            "wool_cloth", new ItemStack((ItemLike)WeaversParadiseItems.WOOL_CLOTH.get()), getQualityVariants((Item)WeaversParadiseItems.WOOL_CLOTH.get())
+         )
+         .addGroup(
+            "jeans_cloth", new ItemStack((ItemLike)WeaversParadiseItems.JEANS_CLOTH.get()), getQualityVariants((Item)WeaversParadiseItems.JEANS_CLOTH.get())
+         )
+         .addGroup(
+            "cotton_upperwear_base",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_UPPERWEAR_BASE.get()),
+            getQualityVariants((Item)WeaversParadiseItems.COTTON_UPPERWEAR_BASE.get())
+         )
+         .addGroup(
+            "cotton_upperwear_base_buttons",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_UPPERWEAR_BASE_BUTTONS.get()),
+            getQualityVariants((Item)WeaversParadiseItems.COTTON_UPPERWEAR_BASE_BUTTONS.get())
+         )
+         .addGroup(
+            "cotton_upperwear_base_zipper",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_UPPERWEAR_BASE_ZIPPER.get()),
+            getQualityVariants((Item)WeaversParadiseItems.COTTON_UPPERWEAR_BASE_ZIPPER.get())
+         )
+         .addGroup(
+            "cotton_sleeve_short",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_SLEEVE_SHORT.get()),
+            getQualityVariants((Item)WeaversParadiseItems.COTTON_SLEEVE_SHORT.get())
+         )
+         .addGroup(
+            "cotton_sleeve_long",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_SLEEVE_LONG.get()),
+            getQualityVariants((Item)WeaversParadiseItems.COTTON_SLEEVE_LONG.get())
+         )
+         .addGroup(
+            "cotton_pant_leg",
+            new ItemStack((ItemLike)WeaversParadiseItems.COTTON_PANT_LEG.get()),
+            getQualityVariants((Item)WeaversParadiseItems.COTTON_PANT_LEG.get())
+         )
+         .addGroup(
+            "silk_upperwear_base",
+            new ItemStack((ItemLike)WeaversParadiseItems.SILK_UPPERWEAR_BASE.get()),
+            getQualityVariants((Item)WeaversParadiseItems.SILK_UPPERWEAR_BASE.get())
+         )
+         .addGroup(
+            "silk_upperwear_base_buttons",
+            new ItemStack((ItemLike)WeaversParadiseItems.SILK_UPPERWEAR_BASE_BUTTONS.get()),
+            getQualityVariants((Item)WeaversParadiseItems.SILK_UPPERWEAR_BASE_BUTTONS.get())
+         )
+         .addGroup(
+            "silk_upperwear_base_zipper",
+            new ItemStack((ItemLike)WeaversParadiseItems.SILK_UPPERWEAR_BASE_ZIPPER.get()),
+            getQualityVariants((Item)WeaversParadiseItems.SILK_UPPERWEAR_BASE_ZIPPER.get())
+         )
+         .addGroup(
+            "silk_sleeve_short",
+            new ItemStack((ItemLike)WeaversParadiseItems.SILK_SLEEVE_SHORT.get()),
+            getQualityVariants((Item)WeaversParadiseItems.SILK_SLEEVE_SHORT.get())
+         )
+         .addGroup(
+            "silk_sleeve_long",
+            new ItemStack((ItemLike)WeaversParadiseItems.SILK_SLEEVE_LONG.get()),
+            getQualityVariants((Item)WeaversParadiseItems.SILK_SLEEVE_LONG.get())
+         )
+         .addGroup(
+            "silk_pant_leg",
+            new ItemStack((ItemLike)WeaversParadiseItems.SILK_PANT_LEG.get()),
+            getQualityVariants((Item)WeaversParadiseItems.SILK_PANT_LEG.get())
+         )
+         .addGroup(
+            "wool_upperwear_base",
+            new ItemStack((ItemLike)WeaversParadiseItems.WOOL_UPPERWEAR_BASE.get()),
+            getQualityVariants((Item)WeaversParadiseItems.WOOL_UPPERWEAR_BASE.get())
+         )
+         .addGroup(
+            "wool_upperwear_base_buttons",
+            new ItemStack((ItemLike)WeaversParadiseItems.WOOL_UPPERWEAR_BASE_BUTTONS.get()),
+            getQualityVariants((Item)WeaversParadiseItems.WOOL_UPPERWEAR_BASE_BUTTONS.get())
+         )
+         .addGroup(
+            "wool_sleeve_short",
+            new ItemStack((ItemLike)WeaversParadiseItems.WOOL_SLEEVE_SHORT.get()),
+            getQualityVariants((Item)WeaversParadiseItems.WOOL_SLEEVE_SHORT.get())
+         )
+         .addGroup(
+            "wool_sleeve_long",
+            new ItemStack((ItemLike)WeaversParadiseItems.WOOL_SLEEVE_LONG.get()),
+            getQualityVariants((Item)WeaversParadiseItems.WOOL_SLEEVE_LONG.get())
+         )
+         .addGroup(
+            "wool_pant_leg",
+            new ItemStack((ItemLike)WeaversParadiseItems.WOOL_PANT_LEG.get()),
+            getQualityVariants((Item)WeaversParadiseItems.WOOL_PANT_LEG.get())
+         )
+         .addGroup(
+            "jeans_pant_leg",
+            new ItemStack((ItemLike)WeaversParadiseItems.JEANS_PANT_LEG.get()),
+            getQualityVariants((Item)WeaversParadiseItems.JEANS_PANT_LEG.get())
+         )
+         .title(Component.translatable("itemGroup.weaversparadise.quality_materials"))
+         .icon(() -> ((Item)WeaversParadiseItems.COTTON_CLOTH.get()).getDefaultInstance())
+         .displayItems((parameters, output) -> {})
+         .build()
+   );
+   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DYES_TAB = CREATIVE_MODE_TABS.register(
+      "dyes_tab",
+      () -> CreativeModeTab.builder()
+         .title(Component.translatable("itemGroup.weaversparadise.dye"))
+         .icon(() -> ((Item)WeaversParadiseItems.BOTTLED_DYE.get()).getDefaultInstance())
+         .displayItems((parameters, output) -> {
+            for (ItemStack stack : List.of(WeaversParadiseItems.BOTTLED_DYE.toStack(), WeaversParadiseItems.DYE_CORE.toStack())) {
+               for (String type : WeaversUtilities.dyeTypes) {
+                  if (type.equals("redstone")) {
+                     for (int i = 0; i <= 15; i++) {
+                        ItemStack item = stack.copy();
+                        int color = Mth.lerpInt(i / 15.0F, 100, 255);
+                        int index = i;
+                        CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> {
+                           tag.putString("dyeType", type);
+                           tag.putInt("lightValue", index);
+                           tag.putInt("colorRedOne", color);
+                           tag.putInt("colorGreenOne", 0);
+                           tag.putInt("colorBlueOne", 0);
+                        });
+                        output.accept(item);
+                     }
+                  } else if (type.equals("lamp")) {
+                     for (int i = 0; i <= 15; i++) {
+                        ItemStack item = stack.copy();
+                        int index = i;
+                        CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> {
+                           tag.putString("dyeType", type);
+                           tag.putInt("lightValue", index);
+                           tag.putInt("colorRedOne", 255);
+                           tag.putInt("colorGreenOne", 255);
+                           tag.putInt("colorBlueOne", 255);
+                        });
+                        output.accept(item);
+                     }
+                  } else if (type.equals("polychromatic")) {
+                     ItemStack item = stack.copy();
+                     CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> {
+                        tag.putString("dyeType", type);
+                        tag.putInt("colorRedOne", 255);
+                        tag.putInt("colorGreenOne", 0);
+                        tag.putInt("colorBlueOne", 0);
+                     });
+                     output.accept(item);
+                  } else {
+                     ItemStack item = stack.copy();
+                     CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> {
+                        tag.putString("dyeType", type);
+                        tag.putInt("colorRedOne", 255);
+                        tag.putInt("colorGreenOne", 255);
+                        tag.putInt("colorBlueOne", 255);
+                     });
+                     output.accept(item);
+                  }
+               }
+            }
+         })
+         .withTabsBefore(new ResourceLocation[]{QUALITY_MATERIALS_TAB.getId()})
+         .build()
+   );
+   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ITEMS_TAB = CREATIVE_MODE_TABS.register(
+      "items_tab",
+      () -> ExpandableCreativeTab.builder()
+         .addGroup("contributor_plushies", PlushieItem.createPlushie(Optional.of("Vortianski"), Optional.empty()), CreativeModeTabProviders.getPlayerPlushies())
+         .addGroup(
+            "blahaj",
+            ((DoubleSidedBlockItem)WeaversParadiseItems.BLAHAJ.get()).getDefaultInstance(),
+            getVariantItem((Item)WeaversParadiseItems.BLAHAJ.get(), WeaversUtilities.dyeTypes)
+         )
+         .addGroup("pigments", WeaversParadiseItems.PURE_DYE.toStack(), CreativeModeTabProviders.getPigments())
+         .addGroup("flags", ((Item)WeaversParadiseItems.FLAG_BASIC.get()).getDefaultInstance(), CreativeModeTabProviders.getFlags())
+         .addGroup("stencils", WeaversParadiseItems.BASIC_STENCIL.toStack(), CreativeModeTabProviders.getStencils())
+         .title(Component.translatable("itemGroup.weaversparadise.items"))
+         .icon(() -> ((Item)WeaversParadiseItems.MORTAR_AND_PESTLE.get()).getDefaultInstance())
+         .displayItems(
+            (parameters, output) -> {
+               for (Item entry : List.of(
+                  (Item)WeaversParadiseItems.MORTAR_AND_PESTLE.get(),
+                  (Item)WeaversParadiseItems.PESTLE.get(),
+                  (Item)WeaversParadiseItems.NEEDLE.get(),
+                  (Item)WeaversParadiseItems.NEEDLE_WITH_THREAD.get(),
+                  (Item)WeaversParadiseItems.WEAVERS_SHEARS.get(),
+                  (Item)WeaversParadiseItems.LEATHER_STRIPS.get(),
+                  (Item)WeaversParadiseItems.EMPTY_SPOOL.get(),
+                  (Item)WeaversParadiseItems.COTTON_SPOOL.get(),
+                  (Item)WeaversParadiseItems.COTTON_SPOOL_BLOCK.get(),
+                  (Item)WeaversParadiseItems.COTTON_CLOTH_BLOCK.get(),
+                  (Item)WeaversParadiseItems.SILK_SPOOL.get(),
+                  (Item)WeaversParadiseItems.SILK_SPOOL_BLOCK.get(),
+                  (Item)WeaversParadiseItems.SILK_CLOTH_BLOCK.get(),
+                  (Item)WeaversParadiseItems.WOOL_SPOOL.get(),
+                  (Item)WeaversParadiseItems.WOOL_SPOOL_BLOCK.get(),
+                  (Item)WeaversParadiseItems.WOOL_CLOTH_BLOCK.get(),
+                  (Item)WeaversParadiseItems.JEANS_SPOOL.get(),
+                  (Item)WeaversParadiseItems.BUTTON.get(),
+                  (Item)WeaversParadiseItems.CHROMATIC_BLOOM.get(),
+                  (Item)WeaversParadiseItems.CHROMATIC_BLOOM_FRUIT.get(),
+                  (Item)WeaversParadiseItems.CHROMATIC_DUST.get(),
+                  (Item)WeaversParadiseItems.WITCHROOT.get(),
+                  (Item)WeaversParadiseItems.WITCHROOT_FRUIT.get(),
+                  (Item)WeaversParadiseItems.WITCHROOT_FRUIT_COOKED.get(),
+                  (Item)WeaversParadiseItems.STARBLOOM.get(),
+                  (Item)WeaversParadiseItems.STARBLOOM_FRUIT.get(),
+                  (Item)WeaversParadiseItems.CHROMA_FLOWER.get(),
+                  (Item)WeaversParadiseItems.COTTON_SEEDS.get(),
+                  (Item)WeaversParadiseItems.KOZINAKI.get(),
+                  (Item)WeaversParadiseItems.COTTON_BOLL.get(),
+                  (Item)WeaversParadiseItems.RAW_COTTON.get(),
+                  (Item)WeaversParadiseItems.WILD_COTTON_PLANT.get(),
+                  (Item)WeaversParadiseItems.CLOTHCRAFTING_STATION.get(),
+                  (Item)WeaversParadiseItems.DYEMAKING_BLOCK.get(),
+                  (Item)WeaversParadiseItems.DYEING_BARREL_BLOCK.get()
+               )) {
+                  ItemStack stack = new ItemStack(entry);
+                  output.accept(stack);
+               }
+
+               output.accept(WeaversParadiseItems.PLAYER_PLUSHIE_RENAME_TOKEN);
+               output.accept(WeaversParadiseItems.ARMOR_LOOTBOX);
+            }
+         )
+         .withTabsBefore(new ResourceLocation[]{DYES_TAB.getId()})
+         .build()
+   );
+
+   private static List<ItemStack> getQualityVariants(Item item) {
+      List<ItemStack> items = new ArrayList<>();
+
+      for (int i = 0; i <= 10; i++) {
+         ItemStack itemStack = new ItemStack(item);
+         int f = i;
+         CustomData.update(DataComponents.CUSTOM_DATA, itemStack, tag -> tag.putInt("quality", f));
+         items.add(itemStack);
+      }
+
+      return items;
+   }
+
+   private static List<ItemStack> getVariantItem(Item item, List<String> variants) {
+      List<ItemStack> items = new ArrayList<>();
+      if (item instanceof SingleSidedClothingItem singleSidedClothingItem) {
+         items = getSingleSidedVariants(singleSidedClothingItem, variants);
+      }
+
+      if (item instanceof DoubleSidedClothingItem doubleSidedClothingItem) {
+         items = getDoubleSidedVariants(doubleSidedClothingItem, variants);
+      }
+
+      if (item instanceof DoubleSidedBlockItem doubleSidedBlockItem) {
+         items = getDoubleSidedPlushieVariants(doubleSidedBlockItem, variants);
+      }
+
+      return items;
+   }
+
+   private static List<ItemStack> getSingleSidedVariants(SingleSidedClothingItem singleSidedClothingItem, List<String> variants) {
+      List<ItemStack> items = new ArrayList<>();
+
+      for (String variant : variants) {
+         ItemStack itemStack = new ItemStack(singleSidedClothingItem);
+         CustomData.update(DataComponents.CUSTOM_DATA, itemStack, tag -> {
+            tag.putString("dyeTypeOne", variant);
+            tag.putString("dyeTypeTwo", variant);
+            tag.putInt("colorPriRedOne", 255);
+            tag.putInt("colorPriGreenOne", 255);
+            tag.putInt("colorPriBlueOne", 255);
+            tag.putInt("colorPriRedTwo", 255);
+            tag.putInt("colorPriGreenTwo", 255);
+            tag.putInt("colorPriBlueTwo", 255);
+            tag.putInt("colorSecRedOne", 255);
+            tag.putInt("colorSecGreenOne", 255);
+            tag.putInt("colorSecBlueOne", 255);
+            tag.putInt("colorSecRedTwo", 255);
+            tag.putInt("colorSecGreenTwo", 255);
+            tag.putInt("colorSecBlueTwo", 255);
+         });
+         items.add(itemStack);
+      }
+
+      return items;
+   }
+
+   private static List<ItemStack> getDoubleSidedVariants(DoubleSidedClothingItem doubleSidedClothingItem, List<String> variants) {
+      List<ItemStack> items = new ArrayList<>();
+
+      for (String variant : variants) {
+         ItemStack itemStack = new ItemStack(doubleSidedClothingItem);
+         CustomData.update(DataComponents.CUSTOM_DATA, itemStack, tag -> {
+            tag.putString("dyeTypeLeftOne", variant);
+            tag.putString("dyeTypeLeftTwo", variant);
+            tag.putString("dyeTypeRightOne", variant);
+            tag.putString("dyeTypeRightTwo", variant);
+            tag.putInt("colorPriRedLeftOne", 255);
+            tag.putInt("colorPriGreenLeftOne", 255);
+            tag.putInt("colorPriBlueLeftOne", 255);
+            tag.putInt("colorPriRedLeftTwo", 255);
+            tag.putInt("colorPriGreenLeftTwo", 255);
+            tag.putInt("colorPriBlueLeftTwo", 255);
+            tag.putInt("colorSecRedLeftOne", 255);
+            tag.putInt("colorSecGreenLeftOne", 255);
+            tag.putInt("colorSecBlueLeftOne", 255);
+            tag.putInt("colorSecRedLeftTwo", 255);
+            tag.putInt("colorSecGreenLeftTwo", 255);
+            tag.putInt("colorSecBlueLeftTwo", 255);
+            tag.putInt("colorPriRedRightOne", 255);
+            tag.putInt("colorPriGreenRightOne", 255);
+            tag.putInt("colorPriBlueRightOne", 255);
+            tag.putInt("colorPriRedRightTwo", 255);
+            tag.putInt("colorPriGreenRightTwo", 255);
+            tag.putInt("colorPriBlueRightTwo", 255);
+            tag.putInt("colorSecRedRightOne", 255);
+            tag.putInt("colorSecGreenRightOne", 255);
+            tag.putInt("colorSecBlueRightOne", 255);
+            tag.putInt("colorSecRedRightTwo", 255);
+            tag.putInt("colorSecGreenRightTwo", 255);
+            tag.putInt("colorSecBlueRightTwo", 255);
+         });
+         items.add(itemStack);
+      }
+
+      return items;
+   }
+
+   private static List<ItemStack> getDoubleSidedPlushieVariants(DoubleSidedBlockItem doubleSidedBlockItem, List<String> variants) {
+      List<ItemStack> items = new ArrayList<>();
+
+      for (String variant : variants) {
+         ItemStack itemStack = new ItemStack(doubleSidedBlockItem);
+         CustomData.update(DataComponents.CUSTOM_DATA, itemStack, tag -> {
+            tag.putString("dyeTypeLeftOne", variant);
+            tag.putString("dyeTypeLeftTwo", variant);
+            tag.putString("dyeTypeRightOne", variant);
+            tag.putString("dyeTypeRightTwo", variant);
+            tag.putInt("colorPriRedLeftOne", 255);
+            tag.putInt("colorPriGreenLeftOne", 255);
+            tag.putInt("colorPriBlueLeftOne", 255);
+            tag.putInt("colorPriRedLeftTwo", 255);
+            tag.putInt("colorPriGreenLeftTwo", 255);
+            tag.putInt("colorPriBlueLeftTwo", 255);
+            tag.putInt("colorSecRedLeftOne", 255);
+            tag.putInt("colorSecGreenLeftOne", 255);
+            tag.putInt("colorSecBlueLeftOne", 255);
+            tag.putInt("colorSecRedLeftTwo", 255);
+            tag.putInt("colorSecGreenLeftTwo", 255);
+            tag.putInt("colorSecBlueLeftTwo", 255);
+            tag.putInt("colorPriRedRightOne", 255);
+            tag.putInt("colorPriGreenRightOne", 255);
+            tag.putInt("colorPriBlueRightOne", 255);
+            tag.putInt("colorPriRedRightTwo", 255);
+            tag.putInt("colorPriGreenRightTwo", 255);
+            tag.putInt("colorPriBlueRightTwo", 255);
+            tag.putInt("colorSecRedRightOne", 255);
+            tag.putInt("colorSecGreenRightOne", 255);
+            tag.putInt("colorSecBlueRightOne", 255);
+            tag.putInt("colorSecRedRightTwo", 255);
+            tag.putInt("colorSecGreenRightTwo", 255);
+            tag.putInt("colorSecBlueRightTwo", 255);
+         });
+         items.add(itemStack);
+      }
+
+      return items;
+   }
+}

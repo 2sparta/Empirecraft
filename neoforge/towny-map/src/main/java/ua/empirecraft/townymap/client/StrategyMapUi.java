@@ -3,8 +3,6 @@ package ua.empirecraft.townymap.client;
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import java.util.*;
-import journeymap.api.v2.client.IClientAPI;
-import journeymap.api.v2.common.event.FullscreenEventRegistry;
 import net.minecraft.network.Connection;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.*;
@@ -14,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import ua.empirecraft.townymap.*;
 import static ua.empirecraft.townymap.client.ClientAccess.*;
 
-/** Compact tools and an in-place political sidebar; the JourneyMap screen keeps rendering and panning. */
+/** Compact tools and an in-place political sidebar drawn over the EmpireCraft atlas map screen. */
 @EventBusSubscriber(modid=EmpireTownyMap.MOD_ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.GAME)
 public final class StrategyMapUi {
     private enum Panel { NONE, COUNTRY, ROUTES, FLEET }
@@ -41,28 +39,6 @@ public final class StrategyMapUi {
     private static Connection sessionConnection;
     private static final ShipObservation.Pages pages=new ShipObservation.Pages();
 
-    public static void bind(IClientAPI api) {
-        ShipMapLayer.bind(api);RouteMapLayer.bind(api);
-        FullscreenEventRegistry.FULLSCREEN_POPUP_MENU_EVENT.subscribe(EmpireTownyMap.MOD_ID,event->{
-            var menu=event.getPopupMenu();
-            menu.addMenuItem("Відомості про ділянку",position->mapClick(lastDimension,position.getX(),position.getZ()));
-            if(RecruitsMapTools.available()) {
-                menu.addMenuItem("Recruits · маршрути",position->{showPanel(Panel.ROUTES);});
-                menu.addMenuItem("Recruits · додати точку маршруту",position->act(()->{RecruitsMapTools.add(position.getX(),position.getZ());RouteMapLayer.refresh();}));
-                menu.addMenuItem("Recruits · перемістити обрані загони сюди",position->act(()->RecruitsMapTools.moveGroups(position.getX(),position.getZ())));
-                menu.addMenuItem("Recruits · назва найближчої точки",position->act(()->{
-                    int index=RecruitsMapTools.nearbyPoint(position.getX(),position.getZ());
-                    if(index<0)throw new IllegalArgumentException("Поруч немає точки обраного маршруту");
-                    showPanel(Panel.ROUTES);edit="point/"+index;input=Objects.toString(call(RecruitsMapTools.points().get(index),"getName"));
-                }));
-                menu.addMenuItem("Recruits · перемістити точку",position->act(()->{
-                    int index=RecruitsMapTools.nearbyPoint(position.getX(),position.getZ());
-                    if(index<0)throw new IllegalArgumentException("Поруч немає точки обраного маршруту");
-                    RecruitsMapTools.movePoint(index);message="Натисніть на нове місце точки на мапі";
-                }));
-            }
-        });
-    }
     public static void opened(Object screen) {
         if(!isMap(screen))return;bound=screen;hits.clear();
         closeMenu();cards.cancel();
@@ -202,11 +178,11 @@ public final class StrategyMapUi {
             new Option("+ Наблизити",false,()->call(bound,"zoomIn")),
             new Option("− Віддалити",false,()->call(bound,"zoomOut")),
             new Option("До гравця",false,()->{Object p=player();call(bound,"centerOn",((Number)call(p,"getX")).doubleValue(),((Number)call(p,"getZ")).doubleValue());}),
-            new Option("Панелі JourneyMap",nativeTools,()->{
+            new Option("Панелі карти",nativeTools,()->{
                 nativeTools=!nativeTools;
                 if (nativeTools) {
                     nativeVisibility.forEach((widget,visible)->write(widget,"active",visible));
-                    if (!Boolean.TRUE.equals(call(bound,"isButtonsVisable"))) call(bound,"hideButtons");
+                    call(bound,"showButtons");
                 }
             }));
     }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "tag": "minecraft:wool" },
+    { "item": "weaversparadise:empty_spool" }
+  ],
+  "result": {
+    "id": "weaversparadise:wool_spool",
+    "count": 1
+  }
+}

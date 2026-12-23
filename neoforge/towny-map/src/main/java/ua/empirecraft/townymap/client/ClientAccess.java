@@ -57,7 +57,7 @@ public final class ClientAccess {
     public static Object font(){return field(client(),"font");}
     public static int width(Object screen){return ((Number)field(screen,"width")).intValue();}
     public static int height(Object screen){return ((Number)field(screen,"height")).intValue();}
-    public static boolean isMap(Object screen){return screen!=null&&screen.getClass().getName().equals("journeymap.client.ui.fullscreen.Fullscreen");}
+    public static boolean isMap(Object screen){return screen!=null&&screen.getClass().getName().equals("ua.empirecraft.atlas.MapScreen");}
     public static void fill(Object graphics,int x,int y,int right,int bottom,int color){call(graphics,"fill",x,y,right,bottom,color);}
     public static void text(Object graphics,String text,int x,int y,int color){call(graphics,"drawString",font(),text,x,y,color);}
     public static String trim(String text,int width){
@@ -65,6 +65,6 @@ public final class ClientAccess {
         while(value.length()>1&&((Number)call(font(),"width",value)).intValue()>width)value=value.substring(0,value.length()-1);
         return value;
     }
-    public static Object newMapScreen(){return create("journeymap.client.ui.fullscreen.Fullscreen");}
+    public static Object newMapScreen(){return create("ua.empirecraft.atlas.MapScreen");}
     public static void openMap(){call(client(),"setScreen",newMapScreen());}
 }

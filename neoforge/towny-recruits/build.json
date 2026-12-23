@@ -1,12 +1,9 @@
 {
-  "name": "townyrecruits-1.5.2-empirecraft.8.jar",
+  "name": "townyrecruits-1.5.2-empirecraft.9.jar",
   "compile_mods": [
     "recruits-1.21.1-*.jar",
     "empirecraft-towns-*.jar"
   ],
-  "compile_nested": {
-    "journeymap-neoforge-1.21.1-*.jar": "META-INF/jarjar/journeymap-api-"
-  },
   "prebuilt": {
     "jar": "prebuilt/townyrecruits-1.5.1-empirecraft.5.jar",
     "sources": [

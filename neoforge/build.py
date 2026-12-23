@@ -4,12 +4,14 @@
 usage: python3 build.py <mod-dir>
 
 `<mod-dir>` holds `src/main/java`, `src/main/resources` and an optional
-`build.json` with `{"name": "empirecraft-foo.jar", "jarjars": [...]}`.
+`build.json` with `{"name": "empirecraft-foo.jar", "jarjars": [...]}`; `"base"` rebuilds a
+third-party jar in place (see `base_entries`).
 Extra compile-time jars (Sable, Create, …) are read from `libs/`.
 """
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -108,6 +110,63 @@ def prebuilt_split(mod, config, sources):
     return [path for path in sources if path not in frozen], jar, stems
 
 
+def class_major(data):
+    return int.from_bytes(data[6:8], "big")
+
+
+def base_entries(mod, config, compiled, overridden):
+    """`base` = {"jar": "inputs/x.jar", "drop": ["pkg/Outer$1", ...], "min_class_major": 65}.
+
+    For a third-party mod rebuilt in place (no upstream sources): every entry of the base jar is
+    kept, except
+      - every class of a type compiled here — the outer class and all its `$` classes, so no inner
+        class of an older build can survive next to the fresh outer one;
+      - the classes listed in `drop`: each must be in the base and must not be named by any class
+        that stays (orphans of an older build);
+      - files that `src/main/resources` provides itself.
+    `min_class_major` fails the build if a kept class is older than that class-file version.
+    """
+    spec = config.get("base")
+    if not spec:
+        return []
+    jar = mod / spec["jar"]
+    if not jar.exists():
+        sys.exit(f"missing base jar {jar}")
+    drop = set(spec.get("drop", []))
+    drop_files = set(spec.get("drop_files", []))
+    with zipfile.ZipFile(jar) as base:
+        entries = [(name, base.read(name)) for name in base.namelist() if not name.endswith("/")]
+    names = {name for name, _ in entries}
+    missing_files = sorted(name for name in drop_files if name not in names)
+    if missing_files:
+        sys.exit(f"base: drop_files lists files the base jar does not have: {missing_files}")
+    stems = {name[:-6] for name, _ in entries if name.endswith(".class")}
+    missing = sorted(drop - stems)
+    if missing:
+        sys.exit(f"base: drop lists classes the base jar does not have: {missing}")
+    kept = []
+    for name, data in entries:
+        if name in overridden or name in drop_files:
+            continue
+        if name.endswith(".class"):
+            stem = name[:-6]
+            if stem.split("$", 1)[0] in compiled or stem in drop:
+                continue
+        kept.append((name, data))
+    kept_classes = [(name, data) for name, data in kept if name.endswith(".class")]
+    for stem in sorted(drop):
+        pattern = re.compile(re.escape(stem.encode()) + rb"(?![\w$])")
+        users = [name for name, data in kept_classes if pattern.search(data)]
+        if users:
+            sys.exit(f"base: dropped {stem} is still used by {users[:3]}")
+    floor = spec.get("min_class_major")
+    if floor:
+        old = [name for name, data in kept_classes if class_major(data) < floor]
+        if old:
+            sys.exit(f"base: {len(old)} kept classes are older than class version {floor}: {old[:5]}")
+    return kept
+
+
 def build(mod):
     mod = mod.resolve()
     sources = sorted((mod / "src" / "main" / "java").rglob("*.java"))
@@ -119,6 +178,8 @@ def build(mod):
     name = config.get("name") or f"{mod.name}.jar"
     sources, prebuilt, stems = prebuilt_split(mod, config, sources)
     extra_cp = [str(prebuilt)] if prebuilt else []
+    if config.get("base"):
+        extra_cp.append(str(mod / config["base"]["jar"]))
 
     classes = BUILD / "classes" / mod.name
     shutil.rmtree(classes, ignore_errors=True)
@@ -134,7 +195,17 @@ def build(mod):
     dist = HERE / "dist"
     dist.mkdir(exist_ok=True)
     target = dist / name
+    compiled = {str(path.relative_to(classes))[:-6].replace(os.sep, "/").split("$", 1)[0]
+                for path in classes.rglob("*.class")}
+    overridden = {str(path.relative_to(resources)).replace(os.sep, "/")
+                  for path in resources.rglob("*") if path.is_file()} if resources.is_dir() else set()
+    base_files = base_entries(mod, config, compiled, overridden)
     with Reproducible(target) as jar:
+        # The manifest goes first, as JarInputStream expects; the rest of the base follows the
+        # freshly compiled classes.
+        for entry, data in base_files:
+            if entry == "META-INF/MANIFEST.MF":
+                jar.writestr(entry, data)
         for path in sorted(classes.rglob("*")):
             if path.is_file():
                 jar.write(path, path.relative_to(classes))
@@ -147,6 +218,9 @@ def build(mod):
                         copied += 1
             if not copied:
                 sys.exit("prebuilt: no classes copied")
+        for entry, data in base_files:
+            if entry != "META-INF/MANIFEST.MF":
+                jar.writestr(entry, data)
         if resources.is_dir():
             for path in sorted(resources.rglob("*")):
                 if path.is_file():
@@ -178,7 +252,8 @@ def build(mod):
 
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
     (dist / (name + ".sha256")).write_text(f"{digest}  {name}\n")
-    print(f"PASS {name}: {len(sources)} sources" + (f" + {len(stems)} prebuilt" if stems else "") + f", {target.stat().st_size} bytes, sha256 {digest[:8]}…")
+    print(f"PASS {name}: {len(sources)} sources" + (f" + {len(stems)} prebuilt" if stems else "")
+          + (f" + {len(base_files)} base entries" if base_files else "") + f", {target.stat().st_size} bytes, sha256 {digest[:8]}…")
 
 
 if __name__ == "__main__":

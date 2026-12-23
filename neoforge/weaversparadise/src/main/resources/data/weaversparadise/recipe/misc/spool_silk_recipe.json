@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "gardentrails:silk" },
+    { "item": "gardentrails:silk" },
+    { "item": "gardentrails:silk" },
+    { "item": "gardentrails:silk" },
+    { "item": "gardentrails:silk" },
+    { "item": "weaversparadise:empty_spool" }
+  ],
+  "result": {
+    "id": "weaversparadise:silk_spool",
+    "count": 1
+  }
+}

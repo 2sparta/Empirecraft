@@ -1,0 +1,19 @@
+{
+  "atlas.key.category": "Empirecraft Atlas",
+  "atlas.key.map": "Открыть карту",
+  "atlas.key.waypoint": "Поставить метку",
+  "atlas.key.minimap": "Вкл/выкл миникарту",
+  "atlas.screen.map": "Атлас",
+  "atlas.screen.header": "X %s  Z %s  чанк %s %s  масштаб %s",
+  "atlas.screen.hint": "ЛКМ — двигать, колесо — масштаб, ПКМ по метке — удалить, N — поставить метку.",
+  "atlas.screen.waypoint": "Метка",
+  "atlas.screen.center": "К игроку",
+  "atlas.screen.close": "Закрыть",
+  "atlas.waypoint.added": "Метка «%s» поставлена: %s, %s",
+  "atlas.waypoint.removed": "Метка «%s» удалена",
+  "atlas.waypoint.missing": "Метка «%s» не найдена",
+  "atlas.waypoint.none": "В этом измерении нет меток",
+  "atlas.waypoint.cleared": "Метки удалены",
+  "atlas.minimap.on": "Миникарта включена",
+  "atlas.minimap.off": "Миникарта выключена"
+}

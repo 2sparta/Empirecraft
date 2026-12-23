@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "floraexpansion:flax_fiber" },
+    { "item": "floraexpansion:flax_fiber" },
+    { "item": "floraexpansion:flax_fiber" },
+    { "item": "floraexpansion:flax_fiber" }
+  ],
+  "result": {
+    "id": "weaversparadise:linen_thread",
+    "count": 2
+  }
+}

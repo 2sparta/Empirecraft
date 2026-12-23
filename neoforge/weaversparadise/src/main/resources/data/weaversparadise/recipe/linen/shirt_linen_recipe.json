@@ -1,0 +1,19 @@
+{
+  "type": "weaversparadise:quality_crafting",
+  "category": "misc",
+  "pattern": [
+    "aba"
+  ],
+  "key":{
+    "a": {
+      "item": "weaversparadise:linen_sleeve_long"
+    },
+    "b": {
+      "item": "weaversparadise:linen_upperwear_base_buttons"
+    }
+  },
+  "result": {
+    "id": "weaversparadise:shirt_linen",
+    "count": 1
+  }
+}

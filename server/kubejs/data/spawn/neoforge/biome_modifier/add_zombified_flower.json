@@ -1,6 +1,3 @@
 {
-  "type": "neoforge:add_features",
-  "biomes": "#empirecraft:tropical",
-  "features": "spawn:patch_zombified_flower",
-  "step": "vegetal_decoration"
+  "type": "neoforge:none"
 }

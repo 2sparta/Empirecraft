@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="empirecraft_atlas"
+version="1.0.0"
+displayName="Empirecraft Atlas"
+displayTest="IGNORE_ALL_VERSION"
+description='''Empirecraft's own map mod: a fullscreen world map, a minimap and shared waypoints.'''
+[[dependencies.empirecraft_atlas]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,22)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.empirecraft_atlas]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="CLIENT"

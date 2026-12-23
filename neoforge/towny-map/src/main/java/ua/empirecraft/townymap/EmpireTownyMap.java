@@ -7,6 +7,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
@@ -34,6 +35,7 @@ public final class EmpireTownyMap {
 
     public EmpireTownyMap(ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, SPEC);
+        NeoForge.EVENT_BUS.register(new BridgeService());
     }
 
     @SubscribeEvent public static void payloads(RegisterPayloadHandlersEvent event) {
