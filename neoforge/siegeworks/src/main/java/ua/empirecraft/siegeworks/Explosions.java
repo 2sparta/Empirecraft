@@ -1,5 +1,6 @@
 package ua.empirecraft.siegeworks;
 
+import java.util.UUID;
 import java.util.function.Predicate;
 import me.mss1r.siegeworks.gameplay.ballistics.SiegeBlockBreaker;
 import net.minecraft.core.BlockPos;
@@ -40,6 +41,17 @@ public final class Explosions {
         return shooter == null ? pos -> true : shooter.judge(level);
     }
 
+    /** The player who answers for the blast, or null. */
+    public static UUID person(Explosion explosion, ServerLevel level) {
+        Entity direct = explosion.getDirectSourceEntity(), indirect = explosion.getIndirectSourceEntity();
+        if (siege(direct) || siege(indirect)) {
+            UUID named = SiegeBlockBreaker.responsibleUuid(direct);
+            return named != null ? named : SiegeBlockBreaker.responsibleUuid(indirect);
+        }
+        Shooter shooter = Shooter.of(explosion, level);
+        return shooter == null ? null : shooter.player();
+    }
+
     /** Returns whether any block was spared. */
     public static boolean filter(Explosion explosion, Level level) {
         return level instanceof ServerLevel server && !explosion.getToBlow().isEmpty() && explosion.getToBlow().removeIf(judge(explosion, server).negate());
@@ -47,7 +59,9 @@ public final class Explosions {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void detonate(ExplosionEvent.Detonate event) {
-        if (!filter(event.getExplosion(), event.getLevel()) || siege(event.getExplosion().getDirectSourceEntity())) return;
+        boolean spared = filter(event.getExplosion(), event.getLevel());
+        if (event.getLevel() instanceof ServerLevel level) BlockLog.breaking(level, event.getExplosion(), person(event.getExplosion(), level));
+        if (!spared || siege(event.getExplosion().getDirectSourceEntity())) return;
         Shooter shooter = Shooter.of(event.getExplosion(), (ServerLevel) event.getLevel());
         if (shooter == null || shooter.player() == null) return;
         ServerPlayer player = event.getLevel().getServer().getPlayerList().getPlayer(shooter.player());

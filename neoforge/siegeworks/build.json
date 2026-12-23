@@ -1,5 +1,5 @@
 {
-  "name": "empirecraft-siegeworks-0.1.0-beta.11.3-empirecraft.1.jar",
+  "name": "empirecraft-siegeworks-0.1.0-beta.11.4-empirecraft.1.jar",
   "client_stubs": "stubs",
   "compile_mods": [
     "siegeworks-neoforge-*.jar",

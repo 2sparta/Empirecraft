@@ -66,7 +66,9 @@ public final class Cannons {
     public static boolean mayDamage(Entity shell, Level level, BlockPos pos) {
         if (!(level instanceof ServerLevel server)) return true;
         Shooter shooter = Shooter.on(shell);
-        return shooter == null || shooter.mayDamage(server, CBCCompatTransformers.transformBlockPos(level, pos));
+        boolean may = shooter == null || shooter.mayDamage(server, CBCCompatTransformers.transformBlockPos(level, pos));
+        if (may) BlockLog.breaking(server, pos, shooter == null ? null : shooter.player(), null);
+        return may;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
