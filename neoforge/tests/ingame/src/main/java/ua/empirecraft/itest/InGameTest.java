@@ -7,6 +7,7 @@ import ua.empirecraft.diplomacy.Ink;
 import ua.empirecraft.diplomacy.Papers;
 import ua.empirecraft.diplomacy.Seal;
 import ua.empirecraft.diplomacy.Seals;
+import ua.empirecraft.townyforge.api.Battlefields;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Treaties;
 import ua.empirecraft.townyforge.api.Ranks;
@@ -313,10 +314,11 @@ public final class InGameTest {
         blasts(mayor, chief, tramp, true);
         siege(mayor, chief, tramp, console);
         blasts(mayor, chief, tramp, false);
+        battlefield(mayor, chief);
         papers(mayor, chief, tramp, console);
         mirror(console);
         lands(mayor, chief, console, ids);
-        testDesk(tramp);
+        testDesk(tramp, mayor);
         STEPS.add(() -> {
             server.overworld().getDataStorage().save();
             try {
@@ -586,57 +588,86 @@ public final class InGameTest {
         long[] t = new long[1];
         Probe[] band = new Probe[8];
         STEPS.add(() -> {
-            ua.empirecraft.registry.core.Raids.Config c = (ua.empirecraft.registry.core.Raids.Config) call("ua.empirecraft.registry.Raiding", "config");
-            // A one-minute warning: Raiding also steps itself every 20 ticks, and with no warning it could start the
-            // raid between two steps while nobody is online to hear it. The next step moves the clock past it.
-            c.warnMinutes = 1;
-            c.holdMinutes = 1;
+            var c = (ua.empirecraft.registry.core.Raids.Config) call(RAIDING, "config");
+            c.goodsFromLevel = 1; // the test village is a small one
             runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
             check(console.heardText("ніхто не онлайн"), "no resident of the village country online: no raid");
             runConsole(console, "emc raid start " + ids[5] + " Тестова_Русь");
-            check(console.heardText("лише розбійники"), "a normal country cannot raid");
+            check(console.heardText("ваша власна земля"), "a country does not raid its own village: " + console.heard.get(console.heard.size() - 1));
             online(mayor, true);
             online(chief, true);
             runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
-            check(console.heardText("оголошено"), "with the mayor online the raid is announced");
-            check(mayor.heardText("Увага! Банда «Розбійники_Вовки» нападе на село «Вишгород»"), "the village country is warned");
-            check(chief.heardText("дозволила рейд"), "the band is told");
+            check(console.heardText("оголошено"), "with the mayor online the raid is declared");
+            check(mayor.heardText("Банда «Розбійники_Вовки» нападе на село «Вишгород»") && mayor.heardText("через 7:00"), "the village country is warned, 7 minutes ahead");
+            check(chief.heardText("Рейд на село «Вишгород»"), "the band is told");
+            call(RAIDING, "stepAll", server, raid().lastStep + 1000);
+            check(call("ua.empirecraft.registry.RaidShow", "bars", raid()).toString().contains("бій через 6:5"), "one bar counts the preparation down: " + call("ua.empirecraft.registry.RaidShow", "bars", raid()));
             runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
             check(console.heardText("вже йде"), "one raid per village at a time");
+            check(!Battlefields.fights("minecraft:overworld", 1200, 70, 1050, raid().attacker), "nobody fights during the preparation");
             online(mayor, false);
             online(chief, false);
         });
         STEPS.add(() -> {
             online(mayor, true);
             online(chief, true);
-            chief.setPos(1203, 200, 1052);
-            t[0] = System.currentTimeMillis() + 60_000;
-            call("ua.empirecraft.registry.Raiding", "stepAll", server, t[0] + 1000);
-            check(mayor.heardText("Рейд на село «Вишгород» почався"), "after the warning the raid starts");
+            chief.setPos(1203, 71, 1052);
+            var r = raid();
+            r.spentMs = r.prepareMs;
+            call(RAIDING, "stepAll", server, r.lastStep + 1000);
+            check(r.phase == ua.empirecraft.registry.core.Raids.Phase.ACTIVE && mayor.heardText("Рейд на село «Вишгород» почався"), "after the preparation the battle starts");
+            check(Battlefields.fighting("minecraft:overworld", 1200, 70, 1050, r.attacker, r.defender) && !Battlefields.fights("minecraft:overworld", 1270, 70, 1050, r.attacker),
+                    "the two countries fight inside the border of the village and nowhere else");
+            battle(r, 100);
+            check(r.attackPoints() == 100 && r.defendPoints() == 0, "a point a second for the only side there: " + r.attackPoints() + " : " + r.defendPoints());
+            var home = mayor.position();
+            mayor.setPos(1190, 71, 1050);
+            battle(r, 20);
+            check(r.attackPoints() == 100 && r.defendPoints() == 0, "one against one: nobody scores");
+            mayor.setPos(home);
+            var bars = call("ua.empirecraft.registry.RaidShow", "bars", r).toString();
+            check(bars.contains("Нападники «Розбійники_Вовки»: 100 / 300") && bars.contains("Захисники «Тестова_Русь»: 0 / 300"), "two bars show the points: " + bars);
             int before = logs(chief);
-            call("ua.empirecraft.registry.Raiding", "stepAll", server, t[0] + 31_000);
-            call("ua.empirecraft.registry.Raiding", "stepAll", server, t[0] + 61_000);
-            check(chief.heardText("вдався") && logs(chief) - before >= 36, "a band holding the village wins and takes 3 cycles of logs: " + (logs(chief) - before));
+            battle(r, 200);
+            check(r.phase == ua.empirecraft.registry.core.Raids.Phase.WON && chief.heardText("вдався"), "300 points win the raid: " + r.phase + " " + r.attackPoints());
+            check(logs(chief) - before >= 36 && count(chief, "tfc:food/barley_bread") >= 2, "the band takes 3 cycles of logs and random loot: " + (logs(chief) - before) + " " + r.loot);
             check(state(ids[5]).skipCycles == 4, "the village gives its country nothing for 4 cycles");
             check(mayor.heardText("пограбувала село «Вишгород»"), "the village country is told");
+            check(mayor.heardText("Селяни з «Вишгород» кажуть: банда відійшла на південний захід"), "the villagers say where the band went: " + mayor.last());
+            check(Battlefields.all().isEmpty() && call("ua.empirecraft.registry.RaidShow", "bars", r).toString().equals("[]"), "after the raid the field and the bars are gone");
             online(mayor, false);
             online(chief, false);
         });
         STEPS.add(() -> {
             online(mayor, true);
             online(chief, true);
-            ((ua.empirecraft.registry.core.Raids.Config) call("ua.empirecraft.registry.Raiding", "config")).warnMinutes = 0;
             runConsole(console, "emc raid start " + ids[5] + " Розбійники_Вовки");
-            chief.setPos(5000, 200, 5000);
-            long t1 = System.currentTimeMillis();
-            call("ua.empirecraft.registry.Raiding", "stepAll", server, t1 + 1000);
-            call("ua.empirecraft.registry.Raiding", "stepAll", server, t1 + 40_000);
-            call("ua.empirecraft.registry.Raiding", "stepAll", server, t1 + 80_000);
-            check(mayor.heardText("відбито"), "no raider in the village for over a minute: the raid fails");
+            chief.setPos(5000, 71, 5000);
+            var r = raid();
+            r.spentMs = r.prepareMs;
+            call(RAIDING, "stepAll", server, r.lastStep + 1000);
+            battle(r, 121);
+            check(mayor.heardText("відбито: нападники не прийшли"), "no raider in the village for 2 minutes: the raid fails: " + r.phase + " " + r.note);
             run(mayor, "emc raid status " + ids[5]);
             check(mayor.heardText("немає рейду") && mayor.last().contains("4 цикли"), "raid status for players: " + mayor.last());
             runConsole(console, "emc raid list");
-            check(console.heardText("вдався") && console.heardText("провалився"), "admin raid history");
+            check(console.heardText("вдався") && console.heardText("відбито"), "admin raid history");
+            // the lair: no map and no list, only one's own feet
+            UUID rus = Countries.of(mayor.getUUID()).orElseThrow().id(), wolves = Countries.of(chief.getUUID()).orElseThrow().id();
+            fresh(mayor, "town list");
+            check(mayor.heardText("Тестова_Русь") && !mayor.heardText("Розбійники_Вовки"), "/town list does not name the band");
+            fresh(mayor, "emc capture status " + ids[1]);
+            check(mayor.heardText("не знайдено") && !mayor.heardText("Барліг"), "a lair is not looked up by its number: " + mayor.last());
+            var home = mayor.position();
+            mayor.setPos(-4000 + 60, 70, 4000);
+            for (int i = 0; i < 12; i++) call(LAIRS, "watch", server, System.currentTimeMillis());
+            check(!(boolean) call(LAIRS, "found", wolves, rus), "60 blocks away nothing is found");
+            mayor.setPos(-4000 + 40, 70, 4000);
+            for (int i = 0; i < 9; i++) call(LAIRS, "watch", server, System.currentTimeMillis());
+            check(!(boolean) call(LAIRS, "found", wolves, rus), "nor in 9 seconds");
+            call(LAIRS, "watch", server, System.currentTimeMillis());
+            check((boolean) call(LAIRS, "found", wolves, rus) && mayor.heardText("знаходить лігво банди «Розбійники_Вовки»"), "10 seconds near the lair find it");
+            mayor.setPos(home);
             online(mayor, false);
             online(chief, false);
         });
@@ -652,6 +683,109 @@ public final class InGameTest {
             check(chief.last().contains("не більше 8") && Countries.of(band[7].getUUID()).isEmpty(), "the 9th is refused: " + chief.last());
             for (Probe p : band) online(p, false);
         });
+    }
+
+    private static final String RAIDING = "ua.empirecraft.registry.Raiding", LAIRS = "ua.empirecraft.registry.Lairs";
+
+    /** The raid declared last. */
+    private static ua.empirecraft.registry.core.Raids.Raid raid() {
+        var raids = ((ua.empirecraft.registry.core.Ledger) ledger()).raids;
+        return raids.get(raids.size() - 1);
+    }
+
+    /** So many seconds of the battle. */
+    private static void battle(ua.empirecraft.registry.core.Raids.Raid r, int seconds) {
+        for (int i = 0; i < seconds && r.phase.live(); i++) call(RAIDING, "stepAll", server, r.lastStep + 1000);
+    }
+
+    private static int count(Probe p, String id) {
+        return p.getInventory().items.stream().filter(s -> s.is(item(id))).mapToInt(ItemStack::getCount).sum();
+    }
+
+    /** A raid without a war: recruits, doors, bows and food on somebody else's land. */
+    private static void battlefield(Probe mayor, Probe chief) {
+        var units = new net.minecraft.world.entity.Mob[2];
+        STEPS.add(() -> {
+            around(mayor, true);
+            wait = 20;
+        });
+        for (int i = 0; i < 20; i++) STEPS.add(() -> wait = entitiesLoaded(mayor) ? 0 : 20);
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            UUID rus = Countries.of(mayor.getUUID()).orElseThrow().id(), wolves = Countries.of(chief.getUUID()).orElseThrow().id();
+            check(!Treaties.atWar(Treaties.of(mayor.getUUID()).orElseThrow().id(), Treaties.of(chief.getUUID()).orElseThrow().id()), "the two countries are at peace");
+            var at = new BlockPos((mayor.getBlockX() & ~15) + 3, 262, (mayor.getBlockZ() & ~15) + 3); // all of it in one chunk
+            for (int i = 0; i < 2; i++) {
+                units[i] = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+                units[i].setNoAi(true);
+                units[i].setNoGravity(true);
+                units[i].moveTo(at.getX() + 0.5 + i * 2, at.getY(), at.getZ() + 0.5, 0, 0);
+                check(hire(units[i], i == 0 ? mayor : chief), "battlefield: recruit " + i + " hired: " + mayor.last() + " " + chief.last());
+            }
+            wait = 5;
+        });
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            UUID rus = Countries.of(mayor.getUUID()).orElseThrow().id(), wolves = Countries.of(chief.getUUID()).orElseThrow().id();
+            var at = new BlockPos((mayor.getBlockX() & ~15) + 3, 262, (mayor.getBlockZ() & ~15) + 3); // all of it in one chunk
+            var place = new ua.empirecraft.registry.core.Application();
+            place.dimension = "minecraft:overworld";
+            place.x = at.getX();
+            place.y = at.getY();
+            place.z = at.getZ();
+            check((int) call(RAIDING, "recruits", server, place, 8, rus) == 1 && (int) call(RAIDING, "recruits", server, place, 8, wolves) == 1, "one standing recruit on each side");
+            units[1].getPersistentData().putBoolean("TRDowned", true);
+            check((int) call(RAIDING, "recruits", server, place, 8, wolves) == 0, "a knocked out one does not count");
+            units[1].getPersistentData().remove("TRDowned");
+            check(!combat(units[0], units[1]), "at peace the recruits do not touch each other");
+            var claims = ua.empirecraft.townyforge.TownyForge.store().townOf(mayor.getUUID()).claims;
+            String key = ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", at.getX() >> 4, at.getZ() >> 4);
+            boolean lent = claims.add(key);
+            var stood = chief.position();
+            chief.setPos(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5);
+            var door = at.offset(0, 1, 2);
+            level.setBlockAndUpdate(door.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            level.setBlockAndUpdate(door, net.minecraft.world.level.block.Blocks.OAK_FENCE_GATE.defaultBlockState());
+            var chest = at.offset(1, 1, 2);
+            level.setBlockAndUpdate(chest, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            check(!uses(chief, "minecraft:bow") && !uses(chief, "minecraft:ender_pearl"), "on foreign land in peace no bow");
+            // TFC takes the food out of vanilla bread: it is not eaten anywhere
+            for (String id : new String[] {"tfc:food/barley_bread", "tfc:food/cooked_beef", "minecraft:potion", "minecraft:shield", "minecraft:spyglass"})
+                check(uses(chief, id), "but always allowed: " + id + " " + new ItemStack(item(id)).getUseAnimation() + " " + new ItemStack(item(id)).getComponents().has(DataComponents.FOOD));
+            check(!opens(chief, door), "and the gate stays shut");
+            Battlefields.publish(List.of(new Battlefields.Field("minecraft:overworld", at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 8, 16, wolves, rus)));
+            check(combat(units[0], units[1]) && combat(units[1], units[0]) && combat(units[0], chief), "in a raid the recruits of both sides fight");
+            check(uses(chief, "minecraft:bow") && !uses(chief, "minecraft:ender_eye"), "a raider shoots, but does nothing else");
+            check(opens(chief, door) && !opens(chief, chest), "a raider opens the gate, but no chest");
+            units[1].moveTo(at.getX() + 12.5, at.getY(), at.getZ() + 0.5, 0, 0);
+            check(!combat(units[0], units[1]), "outside the border nobody fights");
+            Battlefields.publish(List.of());
+            check(!combat(units[0], chief) && !uses(chief, "minecraft:bow"), "after the raid there is peace again");
+            for (var pos : new BlockPos[] {chest, door, door.below()}) level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            if (lent) claims.remove(key);
+            for (var unit : units) unit.discard();
+            chief.setPos(stood);
+            around(mayor, false);
+        });
+    }
+
+    private static boolean combat(net.minecraft.world.entity.LivingEntity one, net.minecraft.world.entity.LivingEntity other) {
+        return Boolean.TRUE.equals(call("ua.townyrecruits.Bridge", "combat", one, other));
+    }
+
+    /** The claims let the player use this thing in the air where he stands. */
+    private static boolean uses(Probe player, String id) {
+        player.setItemInHand(HAND, new ItemStack(item(id)));
+        var event = new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem(player, HAND);
+        call("ua.empirecraft.townyforge.ClaimGuard", "rightClickItem", event);
+        player.setItemInHand(HAND, ItemStack.EMPTY);
+        return !event.isCanceled();
+    }
+
+    private static boolean opens(Probe player, BlockPos pos) {
+        var event = new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, HAND, pos, top(pos));
+        call("ua.empirecraft.townyforge.ClaimGuard", "rightClick", event);
+        return !event.isCanceled();
     }
 
     // ---- stage 5: captures ----
@@ -2716,13 +2850,13 @@ public final class InGameTest {
 
     /** Second boot: what the first boot accepted is still there. */
     /** /emc test: one operator tries the whole state alone; nothing of the other countries may change. */
-    private static void testDesk(Probe tramp) {
+    private static void testDesk(Probe tramp, Probe mayor) {
         ServerLevel level = server.overworld();
         Probe op = probe(level, "itest_boss", 20000, 70, 20000);
         int[] before = new int[2];
         String[] was = new String[1];
         UUID[] id = new UUID[2];
-        java.util.function.Supplier<String> others = () -> Countries.all().stream().filter(c -> !c.name().startsWith("Тестова_держава") && !c.name().startsWith("Сусідія"))
+        java.util.function.Supplier<String> others = () -> Countries.all().stream().filter(c -> !c.name().startsWith("Тестова_держава") && !c.name().startsWith("Сусідія") && !c.name().startsWith("Розбійники_Тест"))
                 .map(c -> c.name() + c.leader() + c.residents()).sorted().toList().toString();
         STEPS.add(() -> {
             run(tramp, "emc test start");
@@ -2803,6 +2937,87 @@ public final class InGameTest {
             run(op, "emc test list");
             check(op.heardText("Bot_Boyan"), "the list names test people");
         });
+        // the whole way through the menu, without a command
+        STEPS.add(() -> {
+            online(op, true);
+            online(mayor, true);
+            run(op, "emc test role tsar");
+            for (States.Field field : States.Field.values()) States.set(id[0], field, field.options.get(0).id());
+            raidMenu(op, "Тестова_Русь", "Вишгород");
+            check(name(op, 22).contains("Зараз не можна") && lore(op, 22).contains("недавно був рейд"), "a raided village rests: " + name(op, 22) + " " + lore(op, 22));
+            for (var old : ((ua.empirecraft.registry.core.Ledger) ledger()).raids) old.endedAt = 1;
+            raidMenu(op, "Тестова_Русь", "Вишгород");
+            check(name(op, 20).equals("Рейд (7 хв)") && name(op, 24).equals("Розвідка й рейд (12 хв)"), "two ways to raid: " + buttons(op));
+            click(op, 24);
+            var r = raid();
+            check(r.scouts && r.prepareMs == 12 * 60_000L && !r.test && mayor.heardText("Держава «Тестова_держава» нападе на село «Вишгород»"), "a raid with scouts is declared from the menu: " + op.last());
+            r.spentMs = r.scoutMs;
+            call(RAIDING, "stepAll", server, r.lastStep + 1000);
+            check(op.heardText("Розвідка повернулась із села «Вишгород». Рівень: ") && op.heardText("Видобуток: Дерево"), "the scouts report: " + op.last());
+            run(op, "t menu");
+            check(lore(op, 42).contains("Іде рейд"), "the menu shows the raid: " + lore(op, 42));
+            click(op, 42);
+            check(name(op, 31).equals("Скасувати рейд"), "it can be called off: " + buttons(op));
+            click(op, 31);
+            check(r.phase == ua.empirecraft.registry.core.Raids.Phase.CANCELLED && mayor.heardText("передумали"), "called off: " + r.phase + " " + r.note);
+            raidMenu(op, "Тестова_Русь", "Вишгород");
+            check(lore(op, 22).contains("відпочивають"), "with scouts sent the attempt is spent: " + lore(op, 22));
+            op.closeContainer();
+            // everybody who walks in sees the name of the village
+            var home = mayor.position();
+            call("ua.empirecraft.registry.RaidShow", "borders", server, 100);
+            mayor.setPos(1210, 70, 1050);
+            call("ua.empirecraft.registry.RaidShow", "greet", mayor, System.currentTimeMillis());
+            check(((java.util.Map<?, ?>) field("ua.empirecraft.registry.RaidShow", "INSIDE")).containsKey(mayor.getUUID()), "the border of the village is noticed");
+            mayor.setPos(home);
+            check(ua.empirecraft.townyforge.api.Places.villages().contains("\"name\":\"Вишгород\",\"country\":\"Тестова_Русь\""), "the map gets the villages: " + ua.empirecraft.townyforge.api.Places.villages());
+            online(mayor, false);
+            online(op, false);
+        });
+        STEPS.add(() -> {
+            online(op, true);
+            op.setPos(20000, 70, 20000);
+            run(op, "emc test raid attack");
+            var r = raid();
+            check(r.test && r.prepareMs == 30_000 && r.attacker.equals(id[0]) && r.defender.equals(id[1]), "a short raid on the neighbour's village: " + op.last());
+            run(op, "emc test raid defend");
+            check(op.last().contains("уже йде"), "one test raid at a time: " + op.last());
+            run(op, "emc test raid skip");
+            battle(r, 70);
+            check(r.phase == ua.empirecraft.registry.core.Raids.Phase.WON && op.heardText("Здобич"), "the operator wins it alone: " + r.phase + " " + r.note);
+            run(op, "emc test raid defend");
+            r = raid();
+            check(r.defender.equals(id[0]) && r.ghosts == 2, "the neighbour attacks: " + op.last());
+            run(op, "emc test raid skip");
+            battle(r, 62);
+            check(r.phase == ua.empirecraft.registry.core.Raids.Phase.FAILED && op.heardText("Селяни дякують"), "and is beaten off: " + r.phase + " " + r.note);
+            online(op, false);
+        });
+        STEPS.add(() -> {
+            online(op, true);
+            run(op, "emc test raid lair");
+            var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
+            UUID band = Countries.all().stream().filter(c -> c.name().startsWith("Розбійники_Тест")).findFirst().orElseThrow().id();
+            var lair = ledger.settlements(band, "lair").get(0);
+            check(op.last().contains("120 блоків") && Math.round(Math.hypot(lair.x - op.getX(), lair.z - op.getZ())) == 120, "a lair to look for: " + op.last());
+            op.setPos(lair.x + 5, lair.y, lair.z);
+            for (int i = 0; i < 10; i++) call(LAIRS, "watch", server, System.currentTimeMillis());
+            check((boolean) call(LAIRS, "found", band, id[0]), "it is found on foot: " + op.last());
+            op.closeContainer();
+            for (int win = 1; win <= 2; win++) {
+                run(op, "emc test raid lair");
+                var r = raid();
+                check(r.lair && r.defender.equals(band), "a raid on the lair: " + op.last());
+                run(op, "emc test raid skip");
+                battle(r, 70);
+                check(r.phase == ua.empirecraft.registry.core.Raids.Phase.WON, "victory " + win + ": " + r.phase + " " + r.note);
+                if (win == 1) check(ledger.band(band).defeats == 1 && lair.status == ua.empirecraft.registry.core.Application.Status.ACCEPTED, "the first one does not destroy the band");
+            }
+            check(lair.status == ua.empirecraft.registry.core.Application.Status.WITHDRAWN && ledger.buildings(lair.id).isEmpty() && ledger.settlements(band).isEmpty(), "the second one destroys the lair with its buildings");
+            check(op.heardText("розгромила банду") || op.heardText("взято"), "everybody hears of it: " + op.last());
+            check(!(boolean) call(LAIRS, "found", band, id[0]) && Countries.byId(band).isPresent(), "the band lives on, a new lair would have to be found again");
+            online(op, false);
+        });
         STEPS.add(() -> {
             run(op, "emc test clear");
             check(op.heardText("Прибрано"), "clear: " + op.last());
@@ -2815,6 +3030,26 @@ public final class InGameTest {
             check(Countries.of(op.getUUID()).isEmpty(), "the test country is disbanded: " + op.last());
             server.getPlayerList().deop(op.getGameProfile());
         });
+    }
+
+    /** /t menu, «Дипломатія», «Рейд», the country, the village. */
+    private static void raidMenu(Probe player, String country, String village) {
+        run(player, "t menu");
+        click(player, 42);
+        check(name(player, 22).equals("Рейд на село") && name(player, 20).equals("Аркуш договору"), "the page of diplomacy: " + buttons(player));
+        click(player, 22);
+        press(player, country);
+        press(player, "Село «" + village + "»");
+    }
+
+    private static Object field(String type, String name) {
+        try {
+            Field f = Class.forName(type).getDeclaredField(name);
+            f.setAccessible(true);
+            return f.get(null);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     /** Moves the original of this paper into the main hand. */
@@ -2849,7 +3084,8 @@ public final class InGameTest {
             var village = ((ua.empirecraft.registry.core.Ledger) ledger()).villages.values().stream().filter(st -> "wood".equals(st.resource)).findFirst();
             check(village.isPresent() && village.get().chests.size() == 1 && !village.get().chests.get(0).confirmed && !village.get().log.isEmpty(),
                     "village resource, chest (paused after the capture) and log survive a restart");
-            check(((ua.empirecraft.registry.core.Ledger) ledger()).raids.size() == 2, "raid history survives a restart");
+            check(((ua.empirecraft.registry.core.Ledger) ledger()).raids.size() == 3
+                    && ((ua.empirecraft.registry.core.Ledger) ledger()).raids.get(0).loot.size() >= 2, "raid history survives a restart");
             check(((ua.empirecraft.registry.core.Ledger) ledger()).captures.size() == 4, "capture history survives a restart");
             UUID mayorId = UUID.nameUUIDFromBytes("itest:itest_mayor".getBytes(StandardCharsets.UTF_8));
             check(Papers.hasSignature(mayorId), "signatures survive a restart");
