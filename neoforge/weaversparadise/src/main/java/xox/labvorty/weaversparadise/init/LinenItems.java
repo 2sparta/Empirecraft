@@ -71,7 +71,6 @@ public final class LinenItems {
             SKIRT_LINEN = new SkirtCottonItem();
             LINEN_CAPE = new CapeCottonItem();
             helper.register(id("linen_thread"), LINEN_THREAD);
-            helper.register(id("linen_thread"), LINEN_THREAD);
             helper.register(id("linen_spool"), LINEN_SPOOL);
             helper.register(id("linen_cloth"), LINEN_CLOTH);
             helper.register(id("linen_upperwear_base"), LINEN_UPPERWEAR_BASE);

@@ -2537,7 +2537,7 @@
   "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
  },
  {
-  "jar": "weaversparadise-1.6.4-empirecraft.13.jar",
+  "jar": "weaversparadise-1.6.4-empirecraft.14.jar",
   "key": "weaversparadise",
   "modrinth": "weavers-paradise",
   "curseforge": "weavers-paradise",
@@ -2552,7 +2552,7 @@
   "mr_status": "OK",
   "cf_status": "OK",
   "cf_file": "weaversparadise-1.6.4.jar",
-  "sha256": "f249617a19d90676de52a90bef96c540175b50460228a5620ce831db06aae141",
+  "sha256": "ab6fef1fd74e79a8b5a7ddb704616d37d51a0327e59b220516e7f48d4e7f7d94",
   "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді."
  },
  {
