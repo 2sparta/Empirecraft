@@ -56,7 +56,7 @@ public final class BridgeService {
         var chunk = location == null ? null : ClaimKnowledge.Chunk.tryAt(location.toString(), x, z);
         if (chunk == null) return null;
         String currentDimension = player.serverLevel().dimension().location().toString();
-        var nearby = active.bandits.nearby(currentDimension, player.getX(), player.getZ());
+        var nearby = active.ownBand(player.getUUID());
         var claims = new ArrayList<>(active.bandits.visible(session.mode, currentDimension, nearby));
         var observation = session.knowledge == null ? null : session.knowledge.at(chunk);
         ClaimKnowledge history = observation == null ? null : ClaimKnowledge.restore(active.bandits.history(
@@ -99,6 +99,11 @@ public final class BridgeService {
     private Session session(UUID player) {
         return sessions.computeIfAbsent(player, ignored -> new Session(tick + 100));
     }
+    /** A band's land is a secret: the map shows it to the band alone, however close a stranger comes. */
+    private Set<String> ownBand(UUID player) {
+        String band = towny == null ? null : towny.band(player);
+        return band == null ? Set.of() : Set.of(band);
+    }
     private void save(UUID player, Session session) {
         if (session.knowledge != null && session.knowledge.dirty()) {
             store.save(player, session.knowledge.snapshot()); session.knowledge.saved();
@@ -134,7 +139,7 @@ public final class BridgeService {
         for (var player : server.getPlayerList().getPlayers()) {
             Session session = session(player.getUUID());
             String dimension = player.serverLevel().dimension().location().toString();
-            var nearby = bandits.nearby(dimension, player.getX(), player.getZ());
+            var nearby = ownBand(player.getUUID());
             if (!nearby.equals(session.nearby) || !dimension.equals(session.dimension)) {
                 session.nearby = nearby; session.dimension = dimension; session.visibilityRevision++;
                 // Drop temporary geometry now, even while a replacement is still being built.
