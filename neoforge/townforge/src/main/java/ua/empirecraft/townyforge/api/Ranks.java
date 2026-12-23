@@ -53,7 +53,13 @@ public final class Ranks {
         TownStore.Town town = town(country);
         String own = town == null ? null : town.titles.get(title.name());
         if (own != null && !own.isBlank()) return own;
-        return title == Title.TSAR && town != null && Stats.view(country).bandit() ? "Отаман" : title.standard;
+        if (town == null || !Stats.view(country).bandit()) return title.standard;
+        return switch (title) {
+            case TSAR -> "Отаман";
+            case DEPUTY -> "Осавул";
+            case COMMONER -> "Розбійник";
+            default -> title.standard;
+        };
     }
 
     /** Renames a title; an empty name brings the usual one back. Null on success, otherwise why not. */
