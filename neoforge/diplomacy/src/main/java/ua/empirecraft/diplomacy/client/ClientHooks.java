@@ -11,6 +11,10 @@ public final class ClientHooks {
         Minecraft.getInstance().setScreen(new SignatureScreen(ink));
     }
 
+    public static void name(String surname, String name, String patronymic) {
+        Minecraft.getInstance().setScreen(new NameScreen(surname, name, patronymic));
+    }
+
     public static void seal(byte[] seal, boolean state) {
         Minecraft.getInstance().setScreen(new SealScreen(seal, state));
     }

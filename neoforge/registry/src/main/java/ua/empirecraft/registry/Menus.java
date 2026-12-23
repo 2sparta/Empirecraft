@@ -47,7 +47,7 @@ final class Menus {
         TOWN("Держава"), STATE("Налаштування держави"), CULTURE("Культура"), RELIGION("Віра"), GOVERNMENT("Тип правління"),
         RECRUITS("Рекрути"), VILLAGE("Село: ресурси й скрині"),
         HOLDINGS("Володіння"), HOLDING("Володіння: поселення"), LORD("Кому передати"), PERMITS("Дозволи на реєстрацію"),
-        RESIDENTS("Жителі"), RESIDENT("Житель"), GRANT("Надати володіння"), TITLES("Титули"),
+        RESIDENTS("Жителі"), RESIDENT("Житель"), ESTATE("Володіння жителя"), RIGHTS("Права жителів"), PERSON_RIGHTS("Права жителя"), WELCOME("Прийняти жителя"), GRANT("Надати володіння"), TITLES("Титули"),
         PAPERS("Папери"), ARCHIVE("Архів"),
         DIPLOMACY("Дипломатія"), RAID_COUNTRY("Рейд: чиє село"), RAID_VILLAGE("Рейд: яке село"), RAID_PLAN("Рейд"), LAIRS("Лігва банд"),
         BAND("Банда"), LOOT("Награбоване"), CLAN("Клан");
@@ -268,8 +268,12 @@ final class Menus {
             case HOLDING -> LandPages.holding(player, session, menu);
             case LORD -> LandPages.lord(player, session, menu);
             case PERMITS -> LandPages.permits(player, session, menu);
-            case RESIDENTS -> LandPages.residents(player, session, menu);
-            case RESIDENT -> LandPages.resident(player, session, menu);
+            case RESIDENTS -> ResidentPages.residents(player, session, menu);
+            case RESIDENT -> ResidentPages.resident(player, session, menu);
+            case ESTATE -> ResidentPages.estate(player, session, menu);
+            case RIGHTS -> ResidentPages.rights(player, session, menu);
+            case PERSON_RIGHTS -> ResidentPages.personal(player, session, menu);
+            case WELCOME -> ResidentPages.welcome(player, session, menu);
             case GRANT -> LandPages.grantPage(player, session, menu);
             case TITLES -> LandPages.titles(player, session, menu);
             case PAPERS -> PaperPages.papers(player, session, menu);

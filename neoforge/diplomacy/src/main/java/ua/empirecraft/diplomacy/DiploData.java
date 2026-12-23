@@ -54,6 +54,8 @@ public final class DiploData extends SavedData {
     public final Map<UUID, UUID> passports = new LinkedHashMap<>();
     /** Country → the chest its archive opens from, {@code BlockPos.asLong} and the dimension. */
     public final Map<UUID, String> chests = new LinkedHashMap<>();
+    /** Player → the name they carry in the world, see {@link People}. */
+    public final Map<UUID, People.Name> people = new LinkedHashMap<>();
     public final Map<UUID, byte[]> signatures = new LinkedHashMap<>();
     /** Nation → adviser → their name when appointed. */
     public final Map<UUID, Map<UUID, String>> advisers = new LinkedHashMap<>();
@@ -73,11 +75,20 @@ public final class DiploData extends SavedData {
         CompoundTag signs = new CompoundTag();
         signatures.forEach((player, ink) -> signs.putByteArray(player.toString(), ink));
         tag.put("Signatures", signs);
+        CompoundTag names = new CompoundTag();
+        people.forEach((player, name) -> {
+            CompoundTag one = new CompoundTag();
+            one.putString("Surname", name.surname());
+            one.putString("Name", name.name());
+            one.putString("Patronymic", name.patronymic());
+            names.put(player.toString(), one);
+        });
+        tag.put("People", names);
         CompoundTag counsel = new CompoundTag();
         advisers.forEach((nation, people) -> {
-            CompoundTag names = new CompoundTag();
-            people.forEach((player, name) -> names.putString(player.toString(), name));
-            counsel.put(nation.toString(), names);
+            CompoundTag called = new CompoundTag();
+            people.forEach((player, name) -> called.putString(player.toString(), name));
+            counsel.put(nation.toString(), called);
         });
         tag.put("Advisers", counsel);
         ListTag papers = new ListTag();
@@ -154,6 +165,11 @@ public final class DiploData extends SavedData {
         for (String key : signs.getAllKeys()) {
             byte[] ink = signs.getByteArray(key);
             if (ink.length == Ink.BYTES) data.signatures.put(UUID.fromString(key), ink);
+        }
+        CompoundTag called = tag.getCompound("People");
+        for (String key : called.getAllKeys()) {
+            CompoundTag one = called.getCompound(key);
+            data.people.put(UUID.fromString(key), new People.Name(one.getString("Surname"), one.getString("Name"), one.getString("Patronymic")));
         }
         CompoundTag counsel = tag.getCompound("Advisers");
         for (String nation : counsel.getAllKeys()) {

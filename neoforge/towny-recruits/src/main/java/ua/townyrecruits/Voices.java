@@ -22,7 +22,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Human voices instead of the villager's. Villager Recruits picks the villager sounds by a client option that a
  * dedicated server never has, so recruits kept them there. What each event sounds like is in sounds.json, which
  * tools/voices.py writes from the recordings in sounds/voice. A culture may have its own voice for some of the events
- * (sounds/voice/&lt;culture&gt;); an event without recordings is spoken with the nearest one that has them.
+ * (sounds/voice/&lt;culture&gt;), bandits have theirs; an event without recordings is spoken with the nearest one that has
+ * them. Every recruit has a throat of its own: the pitch follows from its id and height and stays with it for life.
  */
 @EventBusSubscriber(modid = "townyrecruits", bus = EventBusSubscriber.Bus.GAME)
 public final class Voices {
@@ -36,6 +37,9 @@ public final class Voices {
     private static final ModConfigSpec.DoubleValue CULTURE = BUILDER
             .comment("How often a recruit speaks with the voice and war cries of its culture instead of the common ones (0..1)")
             .defineInRange("cultureChance", 0.75, 0.0, 1.0);
+    private static final ModConfigSpec.DoubleValue IDLE_PAUSE = BUILDER
+            .comment("Seconds between the idle remarks of one squad; 0 keeps recruits silent")
+            .defineInRange("idlePauseSeconds", 60.0, 0.0, 3600.0);
     static final ModConfigSpec CONFIG = BUILDER.build();
 
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, "townyrecruits");
@@ -47,11 +51,11 @@ public final class Voices {
         final DeferredHolder<SoundEvent, SoundEvent> common;
         final Map<String, DeferredHolder<SoundEvent, SoundEvent>> byCulture = new HashMap<>();
 
-        Line(String name, Line instead, boolean cultures) {
+        Line(String name, Line instead) {
             this.name = name;
             this.instead = instead;
             common = voice(name);
-            if (cultures) for (String culture : Appearance.BLOCKS.stream().distinct().toList())
+            for (String culture : Appearance.BLOCKS.stream().distinct().toList())
                 byCulture.put(culture, voice(culture + "." + name));
         }
 
@@ -60,16 +64,21 @@ public final class Voices {
             if (own && special != null && recorded(culture + "/" + name)) return special.get();
             return recorded(name) || instead == null ? common.get() : instead.sound(culture, own);
         }
+
+        /** There is something to say: in the culture's voice or the common one. */
+        boolean exists(String culture) {
+            return recorded(name) || culture != null && recorded(culture + "/" + name);
+        }
     }
 
-    public static final Line HURT = new Line("hurt", null, true), DEATH = new Line("death", null, false), HIRE = new Line("hire", null, false),
-            ORDER = new Line("order", null, true), ATTACK = new Line("attack", null, true), DOWNED = new Line("downed", null, false),
-            REVIVED = new Line("revived", null, false), KILL = new Line("kill", ATTACK, true), CHARGE = new Line("charge", ATTACK, true),
-            FOLLOW = new Line("follow", ORDER, false), HOLD = new Line("hold", ORDER, false), FIRE = new Line("fire", ORDER, false),
-            CURSE = new Line("curse", HURT, false);
+    public static final Line HURT = new Line("hurt", null), DEATH = new Line("death", null), HIRE = new Line("hire", null),
+            ORDER = new Line("order", null), ATTACK = new Line("attack", null), DOWNED = new Line("downed", null),
+            REVIVED = new Line("revived", null), KILL = new Line("kill", ATTACK), CHARGE = new Line("charge", ATTACK),
+            FOLLOW = new Line("follow", ORDER), HOLD = new Line("hold", ORDER), FIRE = new Line("fire", ORDER),
+            CURSE = new Line("curse", HURT), IDLE = new Line("idle", null);
     private static final int ORDER_PAUSE = 40, ATTACK_PAUSE = 160, KILL_PAUSE = 60, SQUAD_HURT_PAUSE = 25;
     /** Game time of the last spoken line: one voice answers for a squad, not all of it at once. */
-    private static final Map<LivingEntity, Long> LAST = new WeakHashMap<>(), CRIED = new WeakHashMap<>();
+    private static final Map<LivingEntity, Long> LAST = new WeakHashMap<>(), CRIED = new WeakHashMap<>(), CHATTED = new WeakHashMap<>();
     private static final Map<String, Boolean> RECORDED = new HashMap<>();
 
     private Voices() {}
@@ -83,16 +92,42 @@ public final class Voices {
         return RECORDED.computeIfAbsent(name, n -> Voices.class.getResource("/assets/townyrecruits/sounds/voice/" + n + "_1.ogg") != null);
     }
 
+    private static String culture(LivingEntity recruit) {
+        return recruit instanceof AbstractRecruitEntity r ? Appearance.culture(((Appearance.SyncedSkin) r).townyrecruits$getSkin()) : null;
+    }
+
     /** What this recruit's throat gives for the line: in its culture's voice, if there is one. */
     public static SoundEvent sound(LivingEntity recruit, Line line) {
-        String culture = recruit instanceof AbstractRecruitEntity r
-                ? Appearance.culture(((Appearance.SyncedSkin) r).townyrecruits$getSkin()) : null;
-        return line.sound(culture, culture != null && recruit.getRandom().nextDouble() < CULTURE.get());
+        String culture = culture(recruit);
+        // a line only the culture has is always the culture's; bandits speak like bandits
+        boolean own = culture != null && (culture.equals(Appearance.BANDIT) || !recorded(line.name) || recruit.getRandom().nextDouble() < CULTURE.get());
+        return line.sound(culture, own);
+    }
+
+    /** One recruit always speaks with one voice: deeper or higher than the next one, dwarfs high and giants low. */
+    public static float pitch(LivingEntity recruit) {
+        long bits = recruit.getUUID().getLeastSignificantBits() ^ recruit.getUUID().getMostSignificantBits();
+        float own = Math.floorMod(bits * 0x9E3779B97F4A7C15L >>> 40, 21) / 100F - 0.1F;
+        double height = recruit.getPersistentData().getDouble("TRStature");
+        float body = height > 0.5 && height < 0.95 ? 0.14F : height > 1.05 ? -0.12F : 0F;
+        return 1F + own + body + (recruit.getRandom().nextFloat() - 0.5F) * 0.04F;
     }
 
     public static void say(LivingEntity recruit, Line line) {
         recruit.level().playSound(null, recruit.getX(), recruit.getEyeY(), recruit.getZ(), sound(recruit, line), recruit.getSoundSource(),
-                1F, 0.92F + recruit.getRandom().nextFloat() * 0.16F);
+                1F, pitch(recruit));
+    }
+
+    /** Small talk of a recruit with nothing to do, when somebody is near enough to hear it. */
+    public static void idle(AbstractRecruitEntity r) {
+        if (r.level().isClientSide() || IDLE_PAUSE.get() <= 0 || r.getTarget() != null || r.isSleeping() || Knockout.downed(r)) return;
+        if (!IDLE.exists(culture(r)) || r.level().getNearestPlayer(r, 14) == null) return;
+        long now = r.level().getGameTime();
+        LivingEntity squad = r.getOwner() == null ? r : r.getOwner();
+        int pause = (int) (IDLE_PAUSE.get() * 20);
+        if (!quiet(CHATTED, squad, now, pause) || !quiet(LAST, squad, now, 200)) return;
+        CHATTED.put(squad, now - r.getRandom().nextInt(pause / 2 + 1)); // not by the clock
+        r.level().playSound(null, r.getX(), r.getEyeY(), r.getZ(), sound(r, IDLE), r.getSoundSource(), 0.7F, pitch(r));
     }
 
     /** The cry of a wounded recruit, or null: it does not cry at every scratch, and a squad does not cry in chorus. */

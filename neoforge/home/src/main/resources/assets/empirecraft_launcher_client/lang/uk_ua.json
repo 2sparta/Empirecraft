@@ -1,5 +1,7 @@
 {
-  "empirecraft.home.play": "Увійти до світу",
+  "empirecraft.home.play": "Грати на сервері",
+  "empirecraft.home.solo": "Одиночна гра",
+  "empirecraft.home.solo_tip": "Свої світи на цьому комп'ютері, без сервера",
   "empirecraft.home.subtitle": "Створи свою історію",
   "empirecraft.home.welcome": "Сервер Empirecraft",
   "empirecraft.home.skin": "Змінити скін",

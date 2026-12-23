@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 import ua.empirecraft.diplomacy.Papers;
+import ua.empirecraft.diplomacy.People;
 import ua.empirecraft.diplomacy.Seals;
 import ua.empirecraft.registry.Menus.Page;
 import ua.empirecraft.registry.Menus.RegistryMenu;
@@ -38,6 +39,7 @@ final class StatePages {
     /** What still closes the menu for this player, or null when it is open. Only the head answers for the choices. */
     static String missing(ServerPlayer player) {
         boolean band = BandPages.member(player);
+        if (!People.named(player.getUUID())) return "Спершу придумайте собі ім'я: «Ім'я» у меню " + (band ? "банди." : "держави.");
         if (!Papers.hasSignature(player.getUUID()))
             return band ? "Спершу намалюйте свою мітку: «Мітка» у меню банди." : "Спершу створіть свій підпис: «Підпис» у меню держави.";
         if (band) return null; // no culture, faith, government or seal
@@ -80,7 +82,7 @@ final class StatePages {
     }
 
     /** The button on the country page. */
-    static void button(ServerPlayer player, Session session, RegistryMenu menu, Countries.Country country) {
+    static void button(ServerPlayer player, Session session, RegistryMenu menu, Countries.Country country, int slot) {
         States.State state = States.of(country.id());
         List<String> lore = new ArrayList<>();
         for (States.Field field : States.Field.values()) lore.add(field.title + ": " + state.title(field));
@@ -89,7 +91,7 @@ final class StatePages {
         lore.add("Печатка: " + (sealed ? "вирізана" : "ще не намальована"));
         lore.add(head ? ready ? "Натисніть, щоб переглянути або змінити." : "Оберіть усе, щоб відкрити меню держави."
                 : "Обирає глава держави.");
-        menu.put(36, Menus.glint(Menus.icon("settings", Items.COMPARATOR, "Налаштування держави", lore.toArray(String[]::new)),
+        menu.put(slot, Menus.glint(Menus.icon("settings", Items.COMPARATOR, "Налаштування держави", lore.toArray(String[]::new)),
                 head && !ready), () -> Menus.open(player, session, Page.STATE));
     }
 
@@ -121,12 +123,15 @@ final class StatePages {
         if (state.complete())
             menu.put(31, Menus.icon("name", Items.NAME_TAG, "Титули", "Як у вашій державі звуть царя, князів,", "графів, довірену особу й простих людей."),
                     () -> Menus.open(player, session, Page.TITLES));
-        if (head) {
-            boolean has = Seals.has(country.id());
-            menu.put(26, Menus.glint(PaperPages.icon("document/seal", "confirm", Items.RED_DYE, has ? "Печатка держави" : "Печатка держави: намалюйте",
-                    has ? "Вирізати нову: стара втратить силу." : "Намалюйте знак своєї держави на воску.",
-                    "Ви отримаєте печатку в руки.", "Без її відбитка договори не діють."), !has), () -> Seals.open(player, true));
-        }
+        if (head) sealButton(player, menu, country, 26);
+    }
+
+    /** The head cuts the seal of the country. */
+    static void sealButton(ServerPlayer player, RegistryMenu menu, Countries.Country country, int slot) {
+        boolean has = Seals.has(country.id());
+        menu.put(slot, Menus.glint(PaperPages.icon("resident/seal_stamp", "document/seal", Items.RED_DYE, has ? "Печатка держави" : "Печатка держави: намалюйте",
+                has ? "Вирізати нову: стара втратить силу." : "Намалюйте знак своєї держави на воску.",
+                "Ви отримаєте печатку в руки.", "Без її відбитка договори не діють."), !has), () -> Seals.open(player, true));
     }
 
     private static String name(States.Field field, States.Option option) {

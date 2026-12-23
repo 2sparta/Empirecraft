@@ -21,7 +21,7 @@ final class PassportScreen extends Screen {
     private static final int[] CLOSE = {W - 32, 8, 13, 13}, COPY = {17, 8, 40, 13}, STAMP = {W - 86, 8, 50, 13};
     private static final int[] SAVED = {20, 246, 102, 16}, ANEW = {20, 268, 102, 16};
     private static final int TX = 92, TY = 48, TW = 136, SHOWN = 16, SEAL_X = 196, SEAL_Y = 266;
-    private final Sheet sheet = new Sheet("passport", W, H);
+    private final Sheet sheet = Sheet.of("passport", "passport", W, H);
     private DocView view;
     private int[] runs;
     private boolean asking;
@@ -84,7 +84,7 @@ final class PassportScreen extends Screen {
         scroll = Math.max(0, Math.min(hidden, scroll));
         for (int i = scroll, y = TY; i < rows.size() && i < scroll + SHOWN; i++, y += 10) {
             boolean title = rows.get(i).startsWith("|");
-            if (title && i > scroll && hidden == 0) y += 2;
+            if (title && i > scroll && rows.size() <= SHOWN - 2) y += 2;
             g.drawString(font, Sheet.fit(font, title ? rows.get(i).substring(1) : rows.get(i), TW), TX, y, title ? Sheet.FADED : Sheet.INK, false);
         }
         if (hidden > 0) Sheet.bar(g, 232, TY - 2, SHOWN * 10, Math.max(14, SHOWN * 10 * SHOWN / rows.size()), scroll / (float) hidden, false);

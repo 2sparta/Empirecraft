@@ -86,10 +86,35 @@ final class RegistryCommands {
                             String problems = EmpireRegistry.reload();
                             return say(c, problems.isEmpty() ? "Налаштування й каталог перечитано." : "Перечитано з помилками: " + problems);
                         })));
-        dispatcher.register(Commands.literal("emc").then(buildings).then(Villages.node()).then(Raiding.node()).then(Capturing.node()).then(RecruitHire.node()).then(StatePages.node()).then(LandPages.node()).then(TestDesk.node()));
+        dispatcher.register(Commands.literal("emc").then(buildings).then(Villages.node()).then(Raiding.node()).then(Capturing.node()).then(RecruitHire.node()).then(StatePages.node()).then(LandPages.node()).then(TestDesk.node())
+                .then(Commands.literal("name").requires(EmpireRegistry::admin).then(Commands.literal("clear").then(Commands.argument("player", StringArgumentType.word()).executes(c -> {
+                    // for names that break the server's rules: the player has to choose another one before the menu opens again
+                    String nick = StringArgumentType.getString(c, "player");
+                    var profile = c.getSource().getServer().getProfileCache().get(nick).orElse(null);
+                    if (profile == null || !ua.empirecraft.diplomacy.People.forget(profile.getId())) return say(c, "Гравець " + nick + " не має імені.");
+                    LandPages.tell(profile.getId(), "Адміністрація скасувала ваше ім'я. Придумайте інше: /t menu");
+                    return say(c, "Ім'я гравця " + nick + " скасовано: він придумає нове, коли відкриє /t menu.");
+                })))));
         // Merged into townyforge's /town (and so /t, which redirects to it): the country page with its stats.
         dispatcher.register(Commands.literal("town").then(Commands.literal("menu").executes(c -> {
             Menus.openTown(c.getSource().getPlayerOrException());
+            return 1;
+        })).then(Commands.literal("name").executes(c -> {
+            ua.empirecraft.diplomacy.People.open(c.getSource().getPlayerOrException());
+            return 1;
+        }).then(Commands.argument("words", StringArgumentType.greedyString()).executes(c -> {
+            // «Іваненко Іван Петрович»: for a client without the mod, or simply for the keyboard
+            String[] words = StringArgumentType.getString(c, "words").trim().split("\\s+");
+            if (words.length < 2 || words.length > 3) {
+                c.getSource().sendFailure(Component.literal("Напишіть: /t name <прізвище> <ім'я> [по батькові]"));
+                return 0;
+            }
+            return ua.empirecraft.diplomacy.People.save(c.getSource().getPlayerOrException(), words[0], words[1], words.length > 2 ? words[2] : "").startsWith("§a") ? 1 : 0;
+        }))).then(Commands.literal("signature").executes(c -> {
+            ua.empirecraft.diplomacy.Papers.openSignature(c.getSource().getPlayerOrException());
+            return 1;
+        })).then(Commands.literal("seal").executes(c -> {
+            ua.empirecraft.diplomacy.Seals.open(c.getSource().getPlayerOrException(), true);
             return 1;
         })));
     }

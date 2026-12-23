@@ -1,9 +1,19 @@
 {
-  "name": "empirecraft-home-1.21.1-1.0.3.jar",
+  "name": "empirecraft-home-1.21.1-1.1.0.jar",
+  "compile_mods": [
+    "*uick*kin*.jar"
+  ],
+  "client_stubs": "stubs",
   "prebuilt": {
     "jar": "prebuilt/empirecraft-home-1.0.2-classes.jar",
     "sources": [
-      "ua/**/*.java"
+      "ua/empirecraft/launcherclient/CourtButton.java",
+      "ua/empirecraft/launcherclient/HomeAppearance.java",
+      "ua/empirecraft/launcherclient/HomeArmor.java",
+      "ua/empirecraft/launcherclient/HomeEquipment.java",
+      "ua/empirecraft/launcherclient/HomePortrait.java",
+      "ua/empirecraft/launcherclient/HomePreferences.java",
+      "ua/empirecraft/launcherclient/mixin/*.java"
     ]
   }
 }

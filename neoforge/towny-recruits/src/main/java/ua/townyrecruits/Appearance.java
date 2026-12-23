@@ -15,9 +15,11 @@ import java.util.stream.IntStream;
  */
 public final class Appearance {
     public static final int FIRST_CULTURE = 256, PER_CULTURE = 40, OTHER_TONE = 4;
+    /** The people of a band, whatever culture it had: tools/bandit_skins.py. Not a culture a country may choose. */
+    public static final String BANDIT = "bandit";
     /** Culture ids of townyforge's api.States by block of {@link #PER_CULTURE} skins; a culture may have several. */
     public static final List<String> BLOCKS = List.of("rus", "western", "northern", "steppe", "eastern",
-            "african", "chinese", "japanese", "byzantine", "rus", "western", "northern", "steppe", "eastern");
+            "african", "chinese", "japanese", "byzantine", "rus", "western", "northern", "steppe", "eastern", Appearance.BANDIT, Appearance.BANDIT);
     /** Blocks whose pictures are in this jar: the ones still being drawn are skipped. */
     private static final List<Integer> READY = IntStream.range(0, BLOCKS.size()).filter(b -> Appearance.class.getResource(
             "/assets/townyrecruits/textures/entity/human/skin_" + (FIRST_CULTURE + b * PER_CULTURE) + ".png") != null).boxed().toList();
@@ -34,7 +36,7 @@ public final class Appearance {
 
     /** A skin of this culture; of any culture when it is unknown (a recruit nobody hired yet). */
     int skin(String culture, double otherToneChance) {
-        String set = drawn(culture) ? culture : BLOCKS.get(READY.get(random.nextInt(READY.size())));
+        String set = drawn(culture) ? culture : cultures().get(random.nextInt(cultures().size()));
         boolean rare = random.nextDouble() < otherToneChance;
         List<Integer> pool = pools.computeIfAbsent(set + (rare ? "/r" : "/c"), k -> new ArrayList<>());
         if (pool.isEmpty()) {
@@ -46,6 +48,11 @@ public final class Appearance {
             Collections.shuffle(pool, random);
         }
         return pool.removeLast();
+    }
+
+    /** Cultures with pictures, without the bandits: nobody is born one. */
+    private static List<String> cultures() {
+        return READY.stream().map(BLOCKS::get).filter(c -> !c.equals(BANDIT)).distinct().toList();
     }
 
     /** The culture this skin belongs to, or null for the old ones. */

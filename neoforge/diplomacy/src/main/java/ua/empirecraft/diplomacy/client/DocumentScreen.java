@@ -31,7 +31,7 @@ final class DocumentScreen extends Screen {
     private static final int[] ASK = {30, 168, 190, 52}, SAVED = {38, 190, 84, 16}, ANEW = {128, 190, 84, 16};
     private static final float WAX = 0.6f;
     private static final int MAX_LINES = 80;
-    private final Sheet sheet;
+    private Sheet sheet;
     private DocView view;
     private int[] runsA, runsB, runsSeal;
     private List<int[]> runsStamps;
@@ -48,7 +48,6 @@ final class DocumentScreen extends Screen {
 
     DocumentScreen(DocView view) {
         super(Component.literal(view.heading()));
-        sheet = new Sheet(view.sheet(), W, H);
         update(view);
     }
 
@@ -58,6 +57,10 @@ final class DocumentScreen extends Screen {
 
     void update(DocView fresh) {
         boolean sameText = view != null && text != null && fresh.text().equals(sent);
+        if (view == null || !fresh.paper().equals(view.paper())) {
+            sheet = Sheet.of(fresh.paper(), fresh.sheet(), W, H);
+            sheet.fit(width, height);
+        }
         view = fresh;
         runsA = Ink.runs(fresh.sigA().length == Ink.BYTES ? fresh.sigA() : null);
         runsB = Ink.runs(fresh.sigB().length == Ink.BYTES ? fresh.sigB() : null);
@@ -157,7 +160,7 @@ final class DocumentScreen extends Screen {
         }
         Sheet.rule(g, W / 2, top() - 7, 80);
         body(g, edit);
-        Sheet.rule(g, W / 2, 215, 80);
+        if (!sheet.own) Sheet.rule(g, W / 2, 215, 80);
         side(g, BOX_A, view.sideA(), runsA, view.signerA(), view.canSignA(), mx, my);
         side(g, BOX_B, view.sideB().isEmpty() && view.sheet().equals("document") && !view.before().isEmpty() ? Kinds.BLANK : view.sideB(), runsB, view.signerB(), view.canSignB(), mx, my);
         List<String> status = Sheet.wrap(font, view.status(), W - 28);

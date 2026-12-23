@@ -74,6 +74,7 @@ jobs:
           python3 neoforge/build.py neoforge/interactions
           python3 neoforge/build.py neoforge/corpse-armor
           python3 neoforge/build.py neoforge/home
+          python3 neoforge/tests/run_home_layout_tests.py
       - name: Build empirecraft-registry against the towns jar just built
         run: python3 neoforge/build.py neoforge/registry
       - name: Registry rules tests (limits, bandits, anti-spam, migration)

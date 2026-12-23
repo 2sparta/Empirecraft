@@ -31,7 +31,10 @@
     "BareRecruitMixin",
     "AnyWeaponMixin",
     "PromotedLookMixin",
-    "CorpseLookMixin"
+    "CorpseLookMixin",
+    "MountOrderMixin",
+    "BarebackMixin",
+    "LanceMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -43,6 +46,7 @@
     "PikePoseMixin",
     "SiegeMountMixin",
     "CorpseRenderMixin",
-    "GunPoseMixin"
+    "GunPoseMixin",
+    "VillageClothesMixin"
   ]
 }

@@ -380,7 +380,7 @@ public final class Papers {
                 (clan(doc) ? "між бандою " : "між державою ") + nameA(doc), clan(doc) ? "та бандою" : "та державою", b, nations, doc.text, ink(doc.sigA), ink(doc.sigB), nameA(doc), b,
                 doc.nameA, doc.nameB, editable, signA, signB, stamp, holds(player, id) || Deeds.mayRead(player, doc),
                 hasSignature(me), shorten(status), marks(doc), stamp ? Seals.sign(player) : new byte[0],
-                List.of(), Deeds.NOBODY, "", "", "");
+                List.of(), Deeds.NOBODY, "", "", "", doc.kind.toLowerCase(java.util.Locale.ROOT));
     }
 
     /** Who may stand on the other side. Bands are a secret: only other bands deal with them, and whoever they are at war with. */
@@ -466,7 +466,7 @@ public final class Papers {
                     : "§cЦей договір підписують держава, що вступає, і правителі держав альянсу, які ще не підписали.");
         String problem = rules(player, doc, asCandidate ? candidate : alliance);
         if (problem != null) return say(player, "§c" + problem);
-        String name = player.getGameProfile().getName();
+        String name = People.signs(player);
         if (!asCandidate) doc.approvals.put(member.id(), member.name() + " (" + name + ")");
         if (alliance.equals(doc.a) ? asCandidate : doc.sigB == null) {
             // the right box holds the newcomer's signature, or the first one for the alliance
@@ -645,7 +645,7 @@ public final class Papers {
         if (problem != null) return say(player, "§c" + problem);
         doc.sigA = ink;
         doc.signerA = me;
-        doc.nameA = player.getGameProfile().getName();
+        doc.nameA = People.signs(player);
         if (joining(doc) ? allianceSide(doc).equals(doc.a) : clan(doc)) // a clan may appear before the other band signs
             Countries.of(me).ifPresent(country -> doc.approvals.put(country.id(), country.name() + " (" + doc.nameA + ")"));
         if (joining(doc))
@@ -666,7 +666,7 @@ public final class Papers {
         if (problem != null) return say(player, "§c" + problem);
         doc.sigB = ink;
         doc.signerB = me;
-        doc.nameB = player.getGameProfile().getName();
+        doc.nameB = People.signs(player);
         String told = conclude(player, doc);
         if (!doc.done) {
             doc.sigB = null;

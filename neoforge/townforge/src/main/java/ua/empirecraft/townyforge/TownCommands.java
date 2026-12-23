@@ -35,6 +35,15 @@ public final class TownCommands {
                 .then(Commands.literal("list").executes(TownCommands::list))
                 .then(Commands.literal("add")
                         .then(Commands.argument("player", EntityArgument.player()).executes(TownCommands::add)))
+                .then(ResidentCommands.kick())
+                .then(ResidentCommands.residents())
+                .then(ResidentCommands.trust())
+                .then(ResidentCommands.untrust())
+                .then(ResidentCommands.rights())
+                .then(ResidentCommands.guest())
+                .then(ResidentCommands.say())
+                .then(ResidentCommands.here())
+                .then(ResidentCommands.help())
                 .then(Commands.literal("leave").executes(TownCommands::leave))
                 .then(Commands.literal("heir")
                         .then(Commands.literal("accept").executes(TownCommands::acceptHeir))
@@ -223,8 +232,8 @@ public final class TownCommands {
             say(context, "Спершу заснуйте місто: /town new <назва>");
             return 0;
         }
-        if (!town.mayor.equals(player.getUUID())) {
-            say(context, "Закріплювати землю може лише мер");
+        if (!ua.empirecraft.townyforge.api.Rights.may(town, player.getUUID(), ua.empirecraft.townyforge.api.Rights.Right.CLAIM)) {
+            say(context, "Розширювати землі може глава держави, довірена особа або той, кому дано це право");
             return 0;
         }
         String dimension = player.level().dimension().location().toString();
@@ -311,28 +320,14 @@ public final class TownCommands {
         TownStore store = TownyForge.store();
         if (store == null) return 0;
         TownStore.Town town = store.townOf(player.getUUID());
-        if (town == null || !town.mayor.equals(player.getUUID())) {
-            say(context, "Приймати жителів може лише мер");
-            return 0;
-        }
-        if (town.hungryDays >= Provisions.GROWTH_STOP_DAY) {
-            say(context, "Місто голодує — спершу наповніть комору: /provision deposit");
-            return 0;
-        }
         ServerPlayer guest = EntityArgument.getPlayer(context, "player");
-        if (store.townOf(guest.getUUID()) != null) {
-            say(context, "Гравець уже в місті");
+        String error = town == null ? "Ви не в державі." : ua.empirecraft.townyforge.api.Rights.add(town.id, player.getUUID(), guest.getUUID());
+        if (error != null) {
+            say(context, error);
             return 0;
         }
-        int bandLimit = ua.empirecraft.townyforge.stats.TownStats.settings().banditMembers;
-        if (bandLimit > 0 && ua.empirecraft.townyforge.api.Stats.view(town.id).bandit() && town.residents.size() >= bandLimit) {
-            say(context, "У банді не більше " + bandLimit + " учасників");
-            return 0;
-        }
-        town.residents.add(guest.getUUID());
-        store.setDirty();
         say(context, guest.getGameProfile().getName() + " приєднався до " + town.name);
-        guest.displayClientMessage(Component.literal("Вас прийнято до міста " + town.name), false);
+        guest.displayClientMessage(Component.literal("Вас прийнято до міста " + town.name + ". Меню держави: /t menu"), false);
         return 1;
     }
 
@@ -350,6 +345,7 @@ public final class TownCommands {
             return 0;
         }
         town.residents.remove(player.getUUID());
+        town.personal.remove(player.getUUID());
         store.setDirty();
         say(context, "Ви вийшли з міста " + town.name);
         return 1;

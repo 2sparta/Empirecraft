@@ -26,6 +26,11 @@ public final class Guns {
         return tyw;
     }
 
+    /** Epic Knights and its lances ({@link Lances}). */
+    public static boolean lances() {
+        return ModList.get() != null && ModList.get().isLoaded("magistuarmory");
+    }
+
     public static boolean siege() {
         return ModList.get() != null && ModList.get().isLoaded("siegeworks");
     }

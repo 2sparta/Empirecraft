@@ -112,6 +112,7 @@ public final class TownyRecruits {
    public void stop(ServerStoppingEvent var1) {
       TacticalNetwork.clear();
       RegimentExchange.clear();
+      if (Guns.lances()) Lances.clear();
       if (Bridge.INSTANCE != null) {
          Bridge.INSTANCE.close();
          Bridge.INSTANCE = null;
@@ -138,6 +139,7 @@ public final class TownyRecruits {
             if (Guns.tyw()) var2.goalSelector.addGoal(0, new TywGunGoal(var2));
             if (Guns.siege()) var2.goalSelector.addGoal(0, new SiegeGuns(var2));
             var2.goalSelector.addGoal(0, new ArcherGoal(var2));
+            if (Guns.lances()) var2.goalSelector.addGoal(0, new LanceGoal(var2));
          }
       }
    }
@@ -160,8 +162,24 @@ public final class TownyRecruits {
    public void recruitTick(EntityTickEvent.Post var1) {
       if (var1.getEntity() instanceof AbstractRecruitEntity var2 && !var2.getCommandSenderWorld().isClientSide()) {
          if (var2.tickCount % 20 == 0) RecruitBombs.enforce(var2);
-         if (var2.tickCount % 5 == 0) Arms.tick(var2);
+         if (var2.tickCount % 5 == 0) {
+            Arms.tick(var2);
+            Cavalry.tick(var2);
+         }
+         if (Guns.lances()) Lances.tick(var2);
       }
+   }
+
+   @SubscribeEvent
+   public void lancer(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post var1) {
+      if (!var1.getEntity().level().isClientSide() && Guns.lances()) Lances.tick(var1.getEntity());
+   }
+
+   @SubscribeEvent
+   public void dismount(net.neoforged.neoforge.event.entity.EntityMountEvent var1) {
+      if (var1.getLevel().isClientSide() || !(var1.getEntityMounting() instanceof AbstractRecruitEntity var2)) return;
+      if (var1.isDismounting()) Cavalry.dismounted(var1.getEntityBeingMounted());
+      else Cavalry.mounted(var2);
    }
 
    @SubscribeEvent

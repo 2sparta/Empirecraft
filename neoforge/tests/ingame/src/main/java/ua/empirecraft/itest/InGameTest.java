@@ -5,12 +5,14 @@ import ua.empirecraft.diplomacy.Diplomacy;
 import ua.empirecraft.diplomacy.DocView;
 import ua.empirecraft.diplomacy.Ink;
 import ua.empirecraft.diplomacy.Papers;
+import ua.empirecraft.diplomacy.People;
 import ua.empirecraft.diplomacy.Seal;
 import ua.empirecraft.diplomacy.Seals;
 import ua.empirecraft.townyforge.api.Battlefields;
 import ua.empirecraft.townyforge.api.Countries;
 import ua.empirecraft.townyforge.api.Treaties;
 import ua.empirecraft.townyforge.api.Ranks;
+import ua.empirecraft.townyforge.api.Rights;
 import ua.empirecraft.townyforge.api.States;
 import ua.empirecraft.townyforge.api.Stats;
 
@@ -183,6 +185,32 @@ public final class InGameTest {
             backup(console);
             return;
         }
+        if ("cavalry".equals(System.getenv("ITEST_ONLY"))) {
+            STEPS.add(() -> {
+                run(mayor, "town new Тестова_Русь");
+                run(chief, "town new Розбійники_Вовки");
+                run(mayor, "nation new Русь_Тестова");
+                run(chief, "nation new Вовча_Зграя");
+                runConsole(console, "townyrecruits setlimit \"Тестова_Русь\" 100");
+                runConsole(console, "townyrecruits setlimit \"Розбійники_Вовки\" 100");
+            });
+            cavalry(mayor, chief, console);
+            physics(tramp, console);
+            return;
+        }
+        if ("residents".equals(System.getenv("ITEST_ONLY"))) {
+            STEPS.add(() -> {
+                run(mayor, "town new Тестова_Русь");
+                run(chief, "town new Розбійники_Вовки");
+            });
+            STEPS.add(() -> signatures(mayor, chief, tramp, admin));
+            residents(mayor, console);
+            return;
+        }
+        if ("physics".equals(System.getenv("ITEST_ONLY"))) {
+            physics(tramp, console);
+            return;
+        }
         STEPS.add(() -> {
             run(mayor, "town new Тестова_Русь");
             check(mayor.heardText("засновано"), "Cyrillic country name accepted by /town new");
@@ -316,6 +344,8 @@ public final class InGameTest {
         knockout(mayor, chief);
         orders(mayor);
         shooters(mayor, chief, console);
+        cavalry(mayor, chief, console);
+        physics(tramp, console);
         blasts(mayor, chief, tramp, true);
         siege(mayor, chief, tramp, console);
         blasts(mayor, chief, tramp, false);
@@ -324,6 +354,7 @@ public final class InGameTest {
         mirror(console);
         bandMenu(chief);
         lands(mayor, chief, console, ids);
+        residents(mayor, console);
         testDesk(tramp, mayor);
         if (net.neoforged.fml.ModList.get().isLoaded("modlog")) blockLog(tramp, mayor);
         if (net.neoforged.fml.ModList.get().isLoaded("advancedbackups")) backup(console);
@@ -790,6 +821,28 @@ public final class InGameTest {
         return !event.isCanceled();
     }
 
+    private static boolean breaks(Probe player, BlockPos pos) {
+        var level = player.serverLevel();
+        var event = new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player);
+        call("ua.empirecraft.townyforge.ClaimGuard", "breakBlock", event);
+        return !event.isCanceled();
+    }
+
+    private static boolean strikes(Probe player, net.minecraft.world.entity.Entity beast) {
+        var event = new net.neoforged.neoforge.event.entity.player.AttackEntityEvent(player, beast);
+        call("ua.empirecraft.townyforge.ClaimGuard", "attack", event);
+        return !event.isCanceled();
+    }
+
+    /** A block or a bucket in the hand, used on a block. */
+    private static net.neoforged.neoforge.common.util.TriState places(Probe player, BlockPos on, String id) {
+        player.setItemInHand(HAND, new ItemStack(item(id)));
+        var event = new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, HAND, on, top(on));
+        call("ua.empirecraft.townyforge.ClaimGuard", "rightClick", event);
+        player.setItemInHand(HAND, ItemStack.EMPTY);
+        return event.isCanceled() ? net.neoforged.neoforge.common.util.TriState.FALSE : event.getUseItem();
+    }
+
     private static boolean opens(Probe player, BlockPos pos) {
         var event = new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, HAND, pos, top(pos));
         call("ua.empirecraft.townyforge.ClaimGuard", "rightClick", event);
@@ -1141,6 +1194,299 @@ public final class InGameTest {
             for (int dz = 2; dz <= 6; dz++) mayor.serverLevel().setBlockAndUpdate(new net.minecraft.core.BlockPos(mayor.getBlockX(), ground - 1, mayor.getBlockZ() + dz),
                     net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
             for (int dx = -1; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + dx, (mayor.getBlockZ() >> 4) + dz, false);
+        });
+    }
+
+    /** Riding animals of the three animal mods under recruits, and the lance charge of players and recruits. */
+    private static void cavalry(Probe mayor, Probe chief, Console console) {
+        String[] herd = {"minecraft:horse", "minecraft:donkey", "minecraft:mule", "dragnlivestock:o_horse",
+                "dragnlivestock:o_donkey", "dragnlivestock:o_mule", "dragnlivestock:o_camel", "dragnlivestock:unicorn", "dragnlivestock:caribou"};
+        int ground = 250, lane = 4;
+        var animals = new net.minecraft.world.entity.animal.horse.AbstractHorse[herd.length];
+        var riders = new net.minecraft.world.entity.Mob[herd.length];
+        double[] from = new double[herd.length];
+        Vec3[] home = new Vec3[1];
+        STEPS.add(() -> {
+            for (int x = -2; x <= 5; x++) for (int z = -1; z <= 4; z++)
+                mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + x, (mayor.getBlockZ() >> 4) + z, true);
+            wait = 40;
+        });
+        for (int i = 0; i < 40; i++) STEPS.add(() -> { // the land around may still have to be made
+            var level = mayor.serverLevel();
+            boolean ready = true;
+            for (int x = 0; x <= 60; x += 16) for (int z = 0; z <= 48; z += 16) ready &= level.isPositionEntityTicking(mayor.blockPosition().offset(x, 0, z));
+            wait = ready ? 0 : 20;
+        });
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            for (int x = -4; x <= 60; x++) for (int z = -2; z <= herd.length * lane; z++)
+                level.setBlock(new BlockPos(mayor.getBlockX() + x, ground - 1, mayor.getBlockZ() + z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+            runConsole(console, "emc stats add 50 50 Тестова_Русь");
+            runConsole(console, "emc stats add 50 50 Розбійники_Вовки");
+            for (int i = 0; i < herd.length; i++) {
+                // the livestock mod puts its own animal in place of a vanilla one, and three times in ten nothing at all
+                for (int attempt = 0; attempt < 30 && animals[i] == null; attempt++) {
+                    var beast = net.minecraft.world.entity.EntityType.byString(herd[i]).orElseThrow().create(level);
+                    beast.moveTo(mayor.getBlockX() + 3.5, ground, mayor.getBlockZ() + i * lane + 0.5, -90, 0);
+                    level.addFreshEntity(beast);
+                    animals[i] = level.getEntitiesOfClass(net.minecraft.world.entity.animal.horse.AbstractHorse.class, beast.getBoundingBox().inflate(0.5)).stream().findFirst().orElse(null);
+                }
+                check(animals[i] != null, "an animal in lane " + i + ": " + herd[i]);
+                animals[i].setTamed(true);
+                animals[i].setAge(0);
+                riders[i] = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+                riders[i].moveTo(mayor.getBlockX() + 0.5, ground, mayor.getBlockZ() + i * lane + 0.5, -90, 0);
+                check(hire(riders[i], mayor), "rider " + i + " hired: " + mayor.last());
+            }
+            wait = 5;
+        });
+        STEPS.add(() -> {
+            // the player looks at the first horse; the squad takes the others around it
+            home[0] = mayor.position();
+            mayor.setPos(home[0].x, ground, home[0].z);
+            check(Boolean.TRUE.equals(call("ua.townyrecruits.Cavalry", "order", mayor, animals[4].getUUID(), invoke(riders[0], "getGroup"))), "the mount order is about a horse");
+            wait = 100;
+        });
+        STEPS.add(() -> {
+            for (int i = 0; i < herd.length; i++) if (!riders[i].isPassenger()) {
+                invoke(riders[i], "setShouldMount", false);
+                LOG.info("not mounted by the order: {} {}", herd[i], riders[i].position());
+            }
+            int mounted = 0;
+            for (var r : riders) if (r.isPassenger()) mounted++;
+            check(mounted >= herd.length - 1, "the squad mounts the horses around, not one horse: " + mounted + " " + mayor.last());
+            for (int i = 0; i < herd.length; i++) { // whoever sits where: now everybody on the animal of the lane
+                riders[i].stopRiding();
+            }
+            for (int i = 0; i < herd.length; i++) {
+                animals[i].ejectPassengers();
+                animals[i].moveTo(mayor.getBlockX() + 3.5, ground, mayor.getBlockZ() + i * lane + 0.5, -90, 0);
+                check(riders[i].startRiding(animals[i], true), "a recruit sits on " + herd[i]);
+                invoke(riders[i], "setFollowState", 0);
+            }
+            wait = 20;
+        });
+        STEPS.add(() -> {
+            for (int i = 0; i < herd.length; i++) {
+                check(animals[i].getControllingPassenger() == riders[i], herd[i] + " obeys the recruit without a saddle");
+                from[i] = animals[i].getX();
+                call("ua.townyrecruits.tactics.TacticalActor", "navigate", riders[i], new Vec3(mayor.getBlockX() + 40.5, ground, mayor.getBlockZ() + i * lane + 0.5), 1.15);
+            }
+        });
+        double[] pace = new double[herd.length];
+        int[] clock = new int[1];
+        STEPS.add(() -> wait = 10);
+        STEPS.add(() -> {
+            for (int i = 0; i < herd.length; i++) pace[i] = animals[i].getX();
+            clock[0] = server.getTickCount();
+            wait = 8;
+        });
+        STEPS.add(() -> {
+            for (int i = 0; i < herd.length; i++) pace[i] = (animals[i].getX() - pace[i]) * 20 / (server.getTickCount() - clock[0]);
+            wait = 50;
+        });
+        STEPS.add(() -> {
+            StringBuilder speeds = new StringBuilder();
+            for (int i = 0; i < herd.length; i++) speeds.append(herd[i]).append(String.format(java.util.Locale.ROOT, " %.1f m/s, went %.1f (attribute %.3f); ", pace[i], animals[i].getX() - from[i],
+                    animals[i].getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)));
+            LOG.info("cavalry speeds: {}", speeds);
+            for (int i = 0; i < herd.length; i++) check(pace[i] > 7 && pace[i] < 16, "cavalry outruns infantry on " + herd[i] + ": " + pace[i] + " m/s");
+            for (int i = 0; i < herd.length; i++) check(animals[i].getX() - from[i] > 10, "and stays where it was sent on " + herd[i] + ": " + (animals[i].getX() - from[i]) + " blocks");
+            int goals = animals[3].goalSelector.getAvailableGoals().size();
+            riders[3].stopRiding();
+            check(animals[3].goalSelector.getAvailableGoals().size() > goals, "the horse returns to its herd when the recruit gets off");
+            for (var r : riders) r.discard();
+            for (var a : animals) a.discard();
+        });
+
+        // the lance: a player gallops at a dummy
+        var hero = new net.minecraft.world.entity.LivingEntity[3];
+        float[] life = new float[2];
+        StringBuilder trace = new StringBuilder();
+        STEPS.add(() -> {
+            for (var r : riders) if (r != null) r.discard(); // when the step above failed
+            for (var a : animals) if (a != null) a.discard();
+            runConsole(console, "emc diplo war Русь_Тестова Вовча_Зграя");
+            var horse = (net.minecraft.world.entity.animal.horse.AbstractHorse) spawn("dragnlivestock:o_horse", mayor);
+            horse.setTamed(true);
+            horse.moveTo(mayor.getBlockX() + 3.5, ground, mayor.getBlockZ() + 0.5, -90, 0);
+            horse.setNoAi(true);
+            var foe = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+            check(hire(foe, chief), "the bandits hire a dummy: " + chief.last());
+            if (Stats.view(Countries.of(chief.getUUID()).orElseThrow().id()).bandit()) { // with ITEST_ONLY nobody has a lair
+                int look = foe.getPersistentData().getInt("TRSkin");
+                check(look >= 816 && look < 896, "a cutthroat looks like one: skin " + look);
+                try {
+                    for (String line : List.of("HIRE", "IDLE", "CHARGE", "DEATH", "FOLLOW")) {
+                        String said = ((net.minecraft.sounds.SoundEvent) call("ua.townyrecruits.Voices", "sound", foe, Class.forName("ua.townyrecruits.Voices").getField(line).get(null))).getLocation().getPath();
+                        check(said.equals("voice.bandit." + line.toLowerCase(java.util.Locale.ROOT)), "and speaks like one: " + said);
+                    }
+                } catch (ReflectiveOperationException ex) {
+                    throw new AssertionError("voices: " + ex);
+                }
+            }
+            float pitch = (float) call("ua.townyrecruits.Voices", "pitch", foe);
+            for (int i = 0; i < 20; i++) check(Math.abs((float) call("ua.townyrecruits.Voices", "pitch", foe) - pitch) < 0.05F && pitch > 0.7F && pitch < 1.3F, "one recruit has one voice: " + pitch);
+            foe.setNoAi(true);
+            foe.moveTo(mayor.getBlockX() + 23.5, ground, mayor.getBlockZ() + 0.5, 90, 0);
+            foe.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);
+            foe.setHealth(200);
+            for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) foe.setItemSlot(slot, ItemStack.EMPTY);
+            hero[0] = horse;
+            hero[1] = foe;
+            life[0] = foe.getHealth();
+            wait = 80; // the army register
+        });
+        STEPS.add(() -> {
+            ItemStack lance = new ItemStack(item("magistuarmory:iron_chivalrylance"));
+            mayor.getInventory().clearContent();
+            mayor.getInventory().selected = 0;
+            mayor.getInventory().setItem(0, lance);
+            mayor.getAttributes().addTransientAttributeModifiers(com.google.common.collect.ImmutableListMultimap.of(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+                    new net.minecraft.world.entity.ai.attributes.AttributeModifier(net.minecraft.resources.ResourceLocation.parse("itest:lance"), 6.3, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE)));
+            hero[2] = mayor;
+            mount(mayor, hero[0]); // a fake player refuses startRiding
+            check(mayor.getRootVehicle() == hero[0], "the player mounts");
+            wait = 0;
+        });
+        for (int i = 0; i < 60; i++) STEPS.add(() -> {
+            wait = 0;
+            if (hero[1].getHealth() < life[0]) return; // hit: rein in
+            hero[0].setPos(hero[0].getX() + 0.43, hero[0].getY(), hero[0].getZ());
+            mayor.setPos(hero[0].getX(), hero[0].getY() + 1.2, hero[0].getZ());
+            mayor.setYRot(-90);
+            mayor.setYHeadRot(-90);
+            mayor.setXRot(10);
+            Object struck = call("ua.townyrecruits.Lances", "tick", mayor); // a fake player has no ticks of its own
+            trace.append(String.format(java.util.Locale.ROOT, " %.1f%s%s", hero[1].getX() - mayor.getX(), Boolean.TRUE.equals(invoke(mayor.getMainHandItem().getItem(), "isRaised", mayor)) ? "^" : "", struck == null ? "" : "!"));
+        });
+        STEPS.add(() -> {
+            float dealt = life[0] - hero[1].getHealth();
+            LOG.info("player's ride:{}", trace);
+            LOG.info("player's charge: {} damage of an attribute of {} against armour {}", dealt, mayor.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE), hero[1].getArmorValue());
+            check(dealt > 10 && dealt < 25, "a gallop with an iron lance hits hard: " + dealt);
+            check(Math.hypot(hero[1].getDeltaMovement().x, hero[1].getDeltaMovement().z) > 0.2, "and throws the enemy back: " + hero[1].getDeltaMovement());
+            check(mayor.getMainHandItem().getDamageValue() > 0, "the lance wears out: " + mayor.getMainHandItem().getDamageValue());
+            check(Boolean.TRUE.equals(invoke(mayor.getMainHandItem().getItem(), "isRaised", mayor)), "after the blow the lance goes up");
+            // standing still in front of the enemy does nothing by itself
+            life[0] = hero[1].getHealth();
+            hero[0].setPos(hero[1].getX() - 3, hero[0].getY(), hero[0].getZ());
+            wait = 0;
+        });
+        for (int i = 0; i < 50; i++) {
+            boolean settling = i < 8; // the jump of the test itself still counts as motion for a few ticks
+            STEPS.add(() -> {
+                wait = 0;
+                mayor.setPos(hero[0].getX(), hero[0].getY() + 1.2, hero[0].getZ());
+                mayor.getCooldowns().tick();
+                call("ua.townyrecruits.Lances", "tick", mayor);
+                if (settling) life[0] = hero[1].getHealth();
+            });
+        }
+        STEPS.add(() -> {
+            check(hero[1].getHealth() >= life[0] - 0.01, "a standing horse makes no charge: " + life[0] + " -> " + hero[1].getHealth() + " by " + (hero[1].getLastDamageSource() == null ? null
+                    : hero[1].getLastDamageSource().getMsgId() + " of " + hero[1].getLastDamageSource().getEntity()) + " at " + hero[1].position() + " rider " + mayor.position());
+            check(Boolean.FALSE.equals(invoke(mayor.getMainHandItem().getItem(), "isRaised", mayor)), "after the pause the lance comes down by itself");
+            mayor.stopRiding();
+            mayor.setPos(home[0].x, home[0].y, home[0].z);
+            mayor.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).removeModifier(net.minecraft.resources.ResourceLocation.parse("itest:lance"));
+            mayor.getInventory().clearContent();
+            hero[0].discard();
+            // a recruit does it alone
+            var horse = (net.minecraft.world.entity.animal.horse.AbstractHorse) spawn("dragnlivestock:o_horse", mayor);
+            horse.setTamed(true);
+            horse.moveTo(mayor.getBlockX() + 3.5, ground, mayor.getBlockZ() + 20.5, -90, 0);
+            var lancer = (net.minecraft.world.entity.Mob) spawn("recruits:recruit", mayor);
+            lancer.moveTo(mayor.getBlockX() + 3.5, ground, mayor.getBlockZ() + 20.5, -90, 0);
+            check(hire(lancer, mayor), "a lancer is hired: " + mayor.last());
+            lancer.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(item("magistuarmory:steel_chivalrylance")));
+            check(lancer.startRiding(horse, true), "the lancer mounts");
+            hero[0] = lancer;
+            hero[1].moveTo(mayor.getBlockX() + 27.5, ground, mayor.getBlockZ() + 20.5, 90, 0);
+            hero[1].setHealth(200);
+            wait = 80;
+        });
+        int[] blows = new int[3];
+        StringBuilder ride = new StringBuilder();
+        STEPS.add(() -> {
+            var lancer = (net.minecraft.world.entity.Mob) hero[0];
+            invoke(lancer, "setFollowState", 0);
+            lancer.setTarget(hero[1]);
+            check(lancer.getTarget() == hero[1], "the lancer has a target");
+            life[0] = hero[1].getHealth();
+            wait = 0;
+        });
+        for (int i = 0; i < 500; i++) STEPS.add(() -> {
+            wait = 0;
+            if (++blows[2] % 8 == 0) ride.append(String.format(java.util.Locale.ROOT, " %.0f:%.0f/%.0f", hero[0].getX() - hero[1].getX(), hero[0].getZ() - hero[1].getZ(), hero[0].getY() - ground));
+            if (hero[1].getY() < ground - 1 || !hero[1].isAlive()) return;
+            if (hero[1].getHealth() < life[0]) {
+                blows[0]++;
+                blows[1] = Math.max(blows[1], Math.round(life[0] - hero[1].getHealth()));
+                LOG.info("lancer's blow: {} at distance {}", life[0] - hero[1].getHealth(), hero[0].distanceTo(hero[1]));
+            }
+            life[0] = hero[1].getHealth();
+            ((net.minecraft.world.entity.Mob) hero[0]).setTarget(hero[1]);
+        });
+        STEPS.add(() -> {
+            LOG.info("the lancer's ride around the enemy:{}", ride);
+            check(blows[0] >= 2 && blows[1] >= 10, "the lancer charges again and again: " + blows[0] + " blows, the best " + blows[1]);
+            check(hero[0].getVehicle() != null, "and stays in the saddle");
+            if (hero[0].getVehicle() != null) hero[0].getVehicle().discard();
+            hero[0].discard();
+            hero[1].discard();
+            var level = mayor.serverLevel();
+            for (int x = -4; x <= 60; x++) for (int z = -2; z <= herd.length * lane; z++)
+                level.setBlock(new BlockPos(mayor.getBlockX() + x, ground - 1, mayor.getBlockZ() + z), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            for (int x = -2; x <= 5; x++) for (int z = -1; z <= 4; z++)
+                mayor.serverLevel().setChunkForced((mayor.getBlockX() >> 4) + x, (mayor.getBlockZ() >> 4) + z, false);
+        });
+    }
+
+    /** Create Aeronautics: a contraption put together on the ground, or landing softly, leaves the ground alone. */
+    private static void physics(Probe tramp, Console console) {
+        int ground = 200;
+        int[] drop = {0, 0, 1, 3, 40}; // the blocks of air under the hull
+        String[] hull = {"minecraft:oak_planks", "minecraft:iron_block", "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:iron_block"};
+        BlockPos corner = tramp.blockPosition().atY(ground);
+        STEPS.add(() -> {
+            for (int x = -1; x <= 10; x++) for (int z = -1; z <= 2; z++)
+                tramp.serverLevel().setChunkForced((corner.getX() >> 4) + x, (corner.getZ() >> 4) + z, true);
+            wait = 40;
+        });
+        for (int i = 0; i < 40; i++) STEPS.add(() -> {
+            boolean ready = true;
+            for (int x = -8; x <= 140; x += 16) for (int z = -8; z <= 8; z += 16) ready &= tramp.serverLevel().isPositionEntityTicking(corner.offset(x, 0, z));
+            wait = ready ? 0 : 20;
+        });
+        STEPS.add(() -> {
+            var level = tramp.serverLevel();
+            for (int i = 0; i < drop.length; i++) {
+                BlockPos at = corner.offset(i * 32, 0, 0);
+                for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) for (int y = -4; y < 0; y++)
+                    level.setBlock(at.offset(x, y, z), (y == -4 ? net.minecraft.world.level.block.Blocks.STONE : y == -1 ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK
+                            : net.minecraft.world.level.block.Blocks.DIRT).defaultBlockState(), 2);
+                var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(hull[i])).defaultBlockState();
+                // a deck on four legs with a solid load: all the weight stands on four blocks
+                for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = 0; y < 5; y++)
+                    if (y > 0 || Math.abs(x) == 3 && Math.abs(z) == 3) level.setBlock(at.offset(x, y + drop[i], z), block, 2);
+                BlockPos a = at.offset(-3, drop[i], -3), b = at.offset(3, drop[i] + 4, 3);
+                runConsole(console, "sable assemble area " + a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ());
+            }
+            wait = 100;
+        });
+        STEPS.add(() -> {
+            var level = tramp.serverLevel();
+            int[] broken = new int[drop.length];
+            for (int i = 0; i < drop.length; i++) for (int x = -8; x <= 8; x++) for (int z = -8; z <= 8; z++) for (int y = -4; y < 0; y++)
+                if (level.getBlockState(corner.offset(i * 32 + x, y, z)).isAir()) broken[i]++;
+            LOG.info("contraptions: drops {} broke {} blocks of ground", java.util.Arrays.toString(drop), java.util.Arrays.toString(broken));
+            check(console.heardText("ssembl") || console.heard.stream().anyMatch(h -> h.contains("sub")), "contraptions are assembled: " + console.heard.get(console.heard.size() - 1));
+            runConsole(console, "sable remove @e");
+            for (int i = 0; i < 4; i++) check(broken[i] == 0, "a contraption put down from " + drop[i] + " blocks spares the ground: " + broken[i]);
+            check(broken[4] < 200, "a crash from " + drop[4] + " blocks leaves a dent and no pit: " + broken[4]);
+            for (int x = -1; x <= 10; x++) for (int z = -1; z <= 2; z++)
+                tramp.serverLevel().setChunkForced((corner.getX() >> 4) + x, (corner.getZ() >> 4) + z, false);
         });
     }
 
@@ -1836,8 +2182,11 @@ public final class InGameTest {
             check(tank.getFluidAmount() == 1000 && inBottle(guest.getItemInHand(HAND)).isEmpty(), "and back into the kettle: " + tank.getFluidAmount());
 
             var thirst = net.dries007.tfc.common.player.IPlayerInfo.get(guest);
-            thirst.setThirst(20);
-            ItemStack cup = full.copy().finishUsingItem(level, guest);
+            ItemStack cup = ItemStack.EMPTY; // TFC breaks one bottle in two hundred after a drink
+            for (int i = 0; i < 5 && cup.isEmpty(); i++) {
+                thirst.setThirst(20);
+                cup = full.copy().finishUsingItem(level, guest);
+            }
             check(cup.is(glass) && inBottle(cup).isEmpty() && thirst.getThirst() == 70F, "tea quenches thirst and leaves the bottle: " + thirst.getThirst());
             check(!guest.getActiveEffects().isEmpty(), "tea has its effect: " + guest.getActiveEffects());
 
@@ -1846,9 +2195,13 @@ public final class InGameTest {
             check(holder.fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 200), now) == 200, "a glass bottle still takes water");
             ItemStack boiled = (ItemStack) call("ua.empirecraft.interactions.Glassware", "boiledWater", water);
             check(boiled.getHoverName().toString().contains("empirecraft.water.boiled") && !water.getHoverName().toString().contains("boiled"), "boiled water is named so: " + boiled.getHoverName());
-            thirst.setThirst(20);
-            boiled.finishUsingItem(level, guest);
-            check(thirst.getThirst() > 20F && inBottle(boiled).getAmount() == 100, "water is drunk as TFC does it: " + thirst.getThirst());
+            ItemStack left = ItemStack.EMPTY;
+            for (int i = 0; i < 5 && left.isEmpty(); i++) {
+                thirst.setThirst(20);
+                left = boiled.copy();
+                left.finishUsingItem(level, guest);
+            }
+            check(thirst.getThirst() > 20F && inBottle(left).getAmount() == 100, "water is drunk as TFC does it: " + thirst.getThirst());
             level.setBlockAndUpdate(at, air);
             level.setBlockAndUpdate(at.below(), air);
             level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
@@ -1878,7 +2231,7 @@ public final class InGameTest {
             var death = net.minecraft.world.entity.LivingEntity.class.getDeclaredMethod("getDeathSound");
             death.setAccessible(true);
             var sound = (net.minecraft.sounds.SoundEvent) death.invoke(bowman);
-            check(sound.getLocation().toString().equals("townyrecruits:voice.death"), "a human voice: " + sound.getLocation());
+            check(sound.getLocation().toString().matches("townyrecruits:voice\\.([a-z]+\\.)?death"), "a human voice: " + sound.getLocation());
         } catch (ReflectiveOperationException ex) {
             throw new IllegalStateException(ex);
         }
@@ -1911,11 +2264,26 @@ public final class InGameTest {
 
     private static void signatures(Probe mayor, Probe chief, Probe tramp, Probe admin) {
         call("ua.empirecraft.registry.Menus", "openTown", mayor);
-        check(buttons(mayor).equals(List.of(4, 36, 38, 49)) && name(mayor, 38).contains("Підпис") && name(mayor, 36).contains("Налаштування держави"),
-                "a new country's menu has only the signature and the settings: " + buttons(mayor));
+        check(buttons(mayor).equals(List.of(4, 19, 21, 23, 25, 49)) && name(mayor, 19).startsWith("Ім'я") && name(mayor, 21).startsWith("Підпис")
+                && name(mayor, 23).contains("Налаштування держави") && name(mayor, 25).startsWith("Печатка держави"),
+                "a new country begins with a name, a signature, the settings and a seal: " + buttons(mayor));
+        call("ua.empirecraft.registry.Menus", "openTown", tramp);
+        check(buttons(tramp).equals(List.of(21, 23, 31, 49)) && name(tramp, 21).startsWith("Ім'я") && name(tramp, 23).startsWith("Підпис"),
+                "a player without a country begins with a name and a signature too: " + buttons(tramp));
+        tramp.closeContainer();
         call("ua.empirecraft.registry.Menus", "openHome", mayor);
-        check(mayor.containerMenu.getSlot(38).getItem().getHoverName().getString().contains("Підпис"), "other menus fall back to the town page until signed");
-        check(mayor.heardText("Спершу створіть свій підпис"), "and say why: " + mayor.last());
+        check(name(mayor, 19).startsWith("Ім'я") && mayor.heardText("Спершу придумайте собі ім'я"), "other menus fall back to the town page until then: " + mayor.last());
+        run(mayor, "town name Іваненко");
+        check(mayor.heardText("/t name <прізвище> <ім'я>"), "a surname alone is no name: " + mayor.last());
+        run(mayor, "town name Bot_1 Іван");
+        check(!People.named(mayor.getUUID()) && mayor.heardText("Лише літери"), "a nick is no name: " + mayor.last());
+        run(mayor, "town name ІВАНЕНКО-сірко Іван Петрович");
+        check("Іваненко-Сірко Іван Петрович".equals(People.full(mayor.getUUID())) && mayor.heardText("Тепер вас звуть"), "the mayor has a name: " + People.full(mayor.getUUID()));
+        run(chief, "town name іваненко-сірко іван петрович");
+        check(!People.named(chief.getUUID()) && chief.heardText("уже є"), "every name is one person's: " + chief.last());
+        for (Probe p : List.of(chief, tramp, admin)) baptize(p);
+        call("ua.empirecraft.registry.Menus", "openHome", mayor);
+        check(mayor.heardText("Спершу створіть свій підпис"), "then the signature: " + mayor.last());
         byte[] dot = Ink.blank();
         Ink.line(dot, 50, 20, 53, 21);
         Papers.saveSignature(mayor, dot);
@@ -1975,6 +2343,15 @@ public final class InGameTest {
         mayor.closeContainer();
     }
 
+    /** Any proper name of its own for a probe: the menus ask for it before anything else. */
+    private static void baptize(Probe player) {
+        String nick = player.getGameProfile().getName();
+        StringBuilder letters = new StringBuilder();
+        for (char c : nick.substring(nick.indexOf('_') + 1).toCharArray()) letters.append(Character.isDigit(c) ? "абвгдежзик".charAt(c - '0') : c);
+        People.save(player, letters + "енко", "Тест", "");
+        check(People.named(player.getUUID()), "a name for " + nick + ": " + player.last());
+    }
+
     private static String art(Probe player, int slot) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(player.containerMenu.getSlot(slot).getItem().getItem()).toString();
     }
@@ -1997,7 +2374,7 @@ public final class InGameTest {
     private static void states(Probe mayor, Probe chief) {
         UUID country = Countries.of(mayor.getUUID()).orElseThrow().id();
         call("ua.empirecraft.registry.Menus", "openTown", mayor);
-        check(buttons(mayor).equals(List.of(4, 36, 38, 49)), "signed, but the settings still close the menu: " + buttons(mayor));
+        check(buttons(mayor).equals(List.of(4, 19, 21, 23, 25, 49)), "signed, but the settings still close the menu: " + buttons(mayor));
         call("ua.empirecraft.registry.Menus", "openHome", mayor);
         check("EmpireCraft · Держава".equals(mayor.menuTitle) && mayor.heardText("завершіть «Налаштування держави»"), "the registry waits for the settings too");
         press(mayor, "Налаштування держави");
@@ -2211,6 +2588,7 @@ public final class InGameTest {
             var store = ua.empirecraft.townyforge.TownyForge.store();
             check(founder.heardText("засновано") && store.alliance(store.townOf(founder.getUUID())) == null,
                     "a fresh country is in no alliance: " + founder.last());
+            baptize(founder);
             Papers.saveSignature(founder, scribble());
             Papers.giveBlank(founder);
             check(founder.heardText("Стіл дипломатії") && paperIn(founder) == null, "no diplomacy table, no treaty paper: " + founder.last());
@@ -2427,7 +2805,7 @@ public final class InGameTest {
             Probe right = probe(server.overworld(), "itest_bandit0", -4000, 70, 4000);
             for (Probe p : List.of(chief, right)) server.getProfileCache().add(p.getGameProfile());
             run(chief, "t menu");
-            check("EmpireCraft · Банда".equals(chief.menuTitle) && buttons(chief).equals(List.of(4, 10, 12, 14, 16, 22, 28, 30, 32, 34, 36, 38, 40, 49)),
+            check("EmpireCraft · Банда".equals(chief.menuTitle) && buttons(chief).equals(List.of(4, 10, 12, 14, 16, 22, 28, 30, 32, 34, 36, 38, 40, 42, 49)),
                     "the ataman's menu: " + chief.menuTitle + " " + buttons(chief));
             check(name(chief, 4).equals("Розбійники_Вовки") && lore(chief, 4).contains("Отаман: itest_chief") && lore(chief, 4).contains("Осавул: немає"), "the band's flag: " + lore(chief, 4));
             check(name(chief, 10).equals("Ватага: 8 / 8") && name(chief, 16).equals("Поразки: 0 / 2") && name(chief, 12).startsWith("Головорізи: "), "people and defeats: " + name(chief, 10) + ", " + name(chief, 16));
@@ -2460,25 +2838,172 @@ public final class InGameTest {
             // a common bandit sees less, the right hand of the ataman as much as he does
             online(right, true);
             run(right, "t menu");
-            check(buttons(right).equals(List.of(4, 40, 49)) && name(right, 40).startsWith("Мітка"), "first the mark: " + buttons(right));
+            check(buttons(right).equals(List.of(4, 21, 23, 49)) && name(right, 21).startsWith("Ім'я") && name(right, 23).startsWith("Мітка"), "first a name and the mark: " + buttons(right));
+            baptize(right);
             Papers.saveSignature(right, scribble());
             check(right.heardText("Мітку збережено"), "the mark is drawn: " + right.last());
             run(right, "t menu");
-            check(buttons(right).equals(List.of(4, 10, 12, 14, 16, 28, 32, 34, 38, 40, 49)), "a bandit's menu: " + buttons(right));
+            check(buttons(right).equals(List.of(4, 10, 12, 14, 16, 28, 32, 34, 38, 40, 42, 49)), "a bandit's menu: " + buttons(right));
             run(chief, "t menu");
             click(chief, 32);
-            check("EmpireCraft · Банда: Ватага".equals(chief.menuTitle) && name(chief, 0).equals("itest_chief") && lore(chief, 0).startsWith("Отаман."), "the gang: " + lore(chief, 0));
+            check("EmpireCraft · Банда: Ватага".equals(chief.menuTitle) && name(chief, 0).equals("itest_chief") && lore(chief, 0).contains("Отаман."), "the gang: " + lore(chief, 0));
             press(chief, "itest_bandit0");
-            check(buttons(chief).equals(List.of(4, 22, 45, 49)) && lore(chief, 4).startsWith("Розбійник."), "one bandit: " + buttons(chief) + " " + lore(chief, 4));
+            check(buttons(chief).equals(List.of(4, 22, 32, 40, 45, 49)) && lore(chief, 4).contains("Розбійник."), "one bandit: " + buttons(chief) + " " + lore(chief, 4));
             click(chief, 22);
             check(Ranks.deputy(wolves).filter(right.getUUID()::equals).isPresent() && right.heardText("правою рукою: осавул"), "the ataman names his right hand: " + right.last());
             run(right, "t menu");
-            check(buttons(right).size() == 14 && lore(right, 4).contains("Осавул: itest_bandit0"), "who leads the band with him: " + buttons(right));
+            check(buttons(right).size() == 15 && lore(right, 4).contains("Осавул: itest_bandit0"), "who leads the band with him: " + buttons(right));
             run(chief, "emc land deputy clear");
             online(right, false);
             online(chief, false);
             chief.closeContainer();
         });
+    }
+
+    /** «Жителі» and /t rights, guest, kick: what residents, guests and strangers may do on the country's land. */
+    private static void residents(Probe mayor, Console console) {
+        var no = net.neoforged.neoforge.common.util.TriState.FALSE;
+        STEPS.add(() -> {
+            var level = mayor.serverLevel();
+            UUID country = Countries.of(mayor.getUUID()).orElseThrow().id();
+            Probe settler = probe(server.overworld(), "itest_settler", 1000, 70, 1000), guest = probe(server.overworld(), "itest_guest", 1000, 70, 1000);
+            for (Probe one : List.of(settler, guest)) {
+                server.getProfileCache().add(one.getGameProfile());
+                online(one, true);
+                baptize(one);
+                Papers.saveSignature(one, scribble());
+            }
+            online(mayor, true);
+            // the middle of the chunk: two steps from its edge may be no man's land
+            BlockPos at = new BlockPos((mayor.getBlockX() & ~15) + 8, 230, (mayor.getBlockZ() & ~15) + 8), chest = at.offset(2, 0, 0), door = at.offset(0, 0, 2), stone = at.offset(2, 0, 2);
+            check(ua.empirecraft.townyforge.TownyForge.townAt(level, at) != null && ua.empirecraft.townyforge.TownyForge.townAt(level, at).id.equals(country), "the test stands on the country's land");
+            for (Probe one : List.of(settler, guest)) one.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 1.5);
+            level.setBlockAndUpdate(chest, net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState());
+            level.setBlockAndUpdate(door, net.minecraft.world.level.block.Blocks.OAK_FENCE_GATE.defaultBlockState());
+            level.setBlockAndUpdate(stone, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            var cow = (net.minecraft.world.entity.Entity) spawn("dragnlivestock:o_cow", mayor);
+            cow.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+
+            boolean[] may = {breaks(settler, stone), opens(settler, chest), opens(settler, door), strikes(settler, cow)};
+            check(!may[0] && !may[1] && !may[2] && !may[3], "a stranger touches nothing: " + java.util.Arrays.toString(may) + " at " + at + ", the cow " + cow);
+            openTown(mayor);
+            press(mayor, "Жителі");
+            check("EmpireCraft · Жителі".equals(mayor.menuTitle) && name(mayor, 47).equals("Прийняти") && name(mayor, 51).equals("Права всіх жителів"), "the page of residents: " + mayor.menuTitle + buttons(mayor));
+            press(mayor, "Прийняти");
+            check("EmpireCraft · Прийняти жителя".equals(mayor.menuTitle), "who may be taken in: " + mayor.menuTitle);
+            press(mayor, "itest_settler");
+            check(Countries.of(settler.getUUID()).filter(c -> c.id().equals(country)).isPresent() && settler.heardText("Вас прийнято до держави"), "taken in from the menu: " + settler.last());
+            check("EmpireCraft · Жителі".equals(mayor.menuTitle), "and back to the list: " + mayor.menuTitle);
+
+            // at first a resident may do everything on the land but take people in and claim
+            check(breaks(settler, stone) && opens(settler, chest) && opens(settler, door) && strikes(settler, cow) && places(settler, stone, "minecraft:stone") != no, "a resident lives freely");
+            run(settler, "town claim");
+            check(settler.heardText("Розширювати землі може глава держави"), "but does not claim land: " + settler.last());
+            run(settler, "town add itest_guest");
+            check(Countries.of(guest.getUUID()).isEmpty(), "nor take people in: " + settler.last());
+            run(settler, "town rights all build off");
+            check(Rights.common(country, Rights.Right.BUILD), "nor set rights: " + settler.last());
+            run(settler, "town kick itest_mayor");
+            check(Countries.of(mayor.getUUID()).isPresent(), "nor turn the leader out: " + settler.last());
+
+            run(mayor, "town rights all build off");
+            check(!breaks(settler, stone) && places(settler, stone, "minecraft:stone") == no && places(settler, stone, "minecraft:water_bucket") == no && opens(settler, chest)
+                    && settler.heardText("будувати й ламати заборонено"), "without the right to build: " + settler.last());
+            check(breaks(mayor, stone) && opens(settler, stone), "the leader builds on");
+            check(uses(settler, "minecraft:bread") && uses(settler, "minecraft:bow") && !uses(settler, "minecraft:water_bucket"), "the resident eats and shoots at home but pours no water: " + ua.empirecraft.townyforge.TownyForge.townAt(level, settler.blockPosition()));
+            run(mayor, "town rights itest_settler build on");
+            check(breaks(settler, stone) && settler.heardText("Ваші права в державі"), "one person may be trusted more: " + settler.last());
+            run(mayor, "town rights itest_settler build default");
+            check(!breaks(settler, stone), "or be as everybody again");
+            run(mayor, "town rights all build on");
+
+            // the same in the menu
+            press(mayor, "itest_settler");
+            check("EmpireCraft · Житель".equals(mayor.menuTitle) && buttons(mayor).equals(List.of(4, 20, 22, 24, 30, 32, 40, 45, 49)), "one resident: " + buttons(mayor));
+            check(lore(mayor, 4).contains("Settlerенко Тест") && lore(mayor, 32).contains("✔ Скрині") && lore(mayor, 32).contains("✘ Розширювати"), "who it is and what is allowed: " + lore(mayor, 4) + " / " + lore(mayor, 32));
+            press(mayor, "Права");
+            check("EmpireCraft · Права жителя".equals(mayor.menuTitle) && buttons(mayor).equals(List.of(4, 19, 20, 21, 23, 24, 25, 45, 49)), "personal rights: " + buttons(mayor));
+            press(mayor, "✔ Скрині");
+            check(!opens(settler, chest) && opens(settler, door) && name(mayor, 21).startsWith("✘ Скрині"), "the chests are closed for one person: " + name(mayor, 21));
+            press(mayor, "✘ Скрині");
+            check(opens(settler, chest) && Rights.personal(country, settler.getUUID(), Rights.Right.CHESTS) == null, "and open again");
+            press(mayor, "✔ Тварини");
+            check(!strikes(settler, cow), "somebody else's cow");
+            press(mayor, "✘ Приймати");
+            openTown(settler);
+            press(settler, "Жителі");
+            press(settler, "Прийняти");
+            press(settler, "itest_guest");
+            check(Countries.of(guest.getUUID()).filter(c -> c.id().equals(country)).isPresent(), "a resident with the right takes people in: " + settler.last());
+            check(!buttons(settler).contains(51), "but the rights stay with the leader: " + buttons(settler));
+            press(settler, "itest_mayor");
+            check(buttons(settler).equals(List.of(4, 30, 45, 49)) && name(settler, 30).startsWith("Володіння: "), "a resident only looks: " + buttons(settler));
+            press(settler, "Володіння");
+            check("EmpireCraft · Володіння жителя".equals(settler.menuTitle) && (((ua.empirecraft.registry.core.Ledger) ledger()).settlementByName("Острог") == null || !name(settler, 0).isEmpty()), "what the leader holds: " + name(settler, 0) + " " + lore(settler, 0));
+            settler.closeContainer();
+
+            // common rights in the menu
+            openTown(mayor);
+            press(mayor, "Жителі");
+            press(mayor, "Права всіх");
+            press(mayor, "✔ Скрині");
+            check("EmpireCraft · Права жителів".equals(mayor.menuTitle) && !opens(settler, chest) && !Rights.common(country, Rights.Right.CHESTS), "the chests are closed for everybody: " + mayor.menuTitle);
+
+            // land, a permit and the office go with the resident
+            var ledger = (ua.empirecraft.registry.core.Ledger) ledger();
+            var fort = ledger.settlementByName("Острог");
+            UUID before = fort == null ? null : fort.lord; // with ITEST_ONLY there is no fort
+            if (fort != null) {
+                fort.lord = settler.getUUID();
+                resident(mayor, "itest_settler");
+                check(name(mayor, 30).equals("Володіння: " + ua.empirecraft.registry.core.Lands.holdings(ledger, country, settler.getUUID()).size()) && !name(mayor, 30).endsWith(" 0"), "his land is counted: " + name(mayor, 30));
+                press(mayor, "Володіння");
+                check(java.util.stream.IntStream.range(0, 9).anyMatch(i -> name(mayor, i).equals("Острог")), "and shown: " + name(mayor, 0) + ", " + name(mayor, 1));
+            }
+            resident(mayor, "itest_settler");
+            press(mayor, "Вигнати");
+            check(name(mayor, 40).contains("ще раз") && Countries.of(settler.getUUID()).isPresent(), "the first press only asks: " + name(mayor, 40));
+            press(mayor, "Вигнати");
+            check(Countries.of(settler.getUUID()).isEmpty() && settler.heardText("Вас вигнали з держави"), "the second turns him out: " + settler.last());
+            check(!breaks(settler, stone) && !opens(settler, door), "and the land is closed to him");
+            call("ua.empirecraft.registry.StatsSync", "syncAll");
+            if (fort != null) {
+                check(!settler.getUUID().equals(fort.lord), "his land goes back to the leader: " + fort.lord);
+                fort.lord = before;
+            }
+
+            // a guest is no resident, but may act
+            run(mayor, "town kick itest_guest");
+            check(Countries.of(guest.getUUID()).isEmpty() && !breaks(guest, stone), "turned out by command: " + guest.last());
+            run(mayor, "town guest add itest_guest");
+            check(breaks(guest, stone) && opens(guest, chest) && opens(guest, door) && Countries.of(guest.getUUID()).isEmpty(), "a guest acts on the land: " + mayor.last());
+            run(mayor, "town rights itest_guest doors off");
+            check(!opens(guest, door) && breaks(guest, stone), "within limits: " + mayor.last());
+            run(guest, "town here");
+            check(guest.heardText("Земля держави Тестова_Русь") && guest.heardText("✘ Двері"), "/t here tells him: " + guest.last());
+            run(mayor, "town guest add itest_settler");
+            run(mayor, "town guest remove itest_settler");
+            check(!breaks(settler, stone) && breaks(guest, stone), "a guest no more: " + mayor.last());
+
+            for (String command : List.of("residents", "help", "rights", "guest")) run(mayor, "town " + command);
+            check(mayor.heardText("Жителі держави Тестова_Русь") && mayor.heardText("Команди держави") && mayor.heardText("Гості: itest_guest"), "lists in the chat: " + mayor.last());
+            run(mayor, "town say Збір на площі");
+            check(mayor.heardText("[Тестова_Русь] itest_mayor: Збір на площі"), "/t say: " + mayor.last());
+
+            runConsole(console, "emc name clear itest_settler");
+            check(!People.named(settler.getUUID()) && console.heardText("itest_settler"), "the administration takes a bad name away: " + console.heard.getLast());
+            for (BlockPos block : List.of(chest, door, stone)) level.setBlockAndUpdate(block, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            cow.discard();
+            mayor.closeContainer();
+            for (Probe one : List.of(settler, guest, mayor)) online(one, false);
+        });
+    }
+
+    /** The page of one resident, from the start. */
+    private static void resident(Probe player, String who) {
+        openTown(player);
+        press(player, "Жителі");
+        press(player, who);
     }
 
     /** Titles, land, permits and the deputy: every role sees its own menu and may do only its own things. */
@@ -2493,9 +3018,12 @@ public final class InGameTest {
             server.getProfileCache().add(lord.getGameProfile());
             online(lord, true);
             run(mayor, "town add itest_lord");
+            openTown(lord);
+            check(buttons(lord).equals(List.of(4, 21, 23, 49)), "a newcomer begins with a name and a signature: " + buttons(lord));
+            baptize(lord);
             Papers.saveSignature(lord, scribble());
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 34, 36, 38, 49)), "a commoner has provisions, the passport and papers: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 34, 36, 38, 40, 49)), "a commoner has provisions, the passport and papers: " + buttons(lord));
             check(lore(lord, 4).contains("Смерд Тестова_Русь") && lore(lord, 4).contains("Київ"), "the commoner's title and the main city: " + lore(lord, 4));
             clearCooldown();
             run(lord, "emc buildings building " + at[1] + " well at 1760 70 1010");
@@ -2522,7 +3050,7 @@ public final class InGameTest {
             Papers.act(mayor, charter, Papers.SIGN, "A", Papers.view(mayor, charter).text());
             check(Ranks.describe(lord.getUUID()).equals("Граф Острог") && lord.heardText("Ви тепер володієте «Острог»"), "a fortress makes a count: " + Ranks.describe(lord.getUUID()));
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 10, 12, 14, 16, 28, 30, 34, 36, 38, 49)), "the count's menu: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 10, 12, 14, 16, 28, 30, 34, 36, 38, 40, 49)), "the count's menu: " + buttons(lord));
             press(lord, "Володіння");
             check(name(lord, 0).equals("Острог") && name(lord, 1).equals("Слобода") && lore(lord, 1).contains("через «Острог»"),
                     "the fortress with its village: " + lore(lord, 1));
@@ -2585,7 +3113,7 @@ public final class InGameTest {
             Deeds.passport(lord, lord.getUUID());
             UUID passport = sheet(lord, Diplomacy.PASSPORT.get());
             DocView seen = Papers.view(lord, passport);
-            check(seen.lines().contains("Ім'я|itest_lord") && seen.lines().contains("Держава|Тестова_Русь") && seen.canSignA() && seen.stamps().isEmpty(), "the passport: " + seen.lines());
+            check(seen.lines().containsAll(List.of("Прізвище|Lordенко", "Ім'я|Тест", "Ігровий нік|itest_lord")) && seen.lines().stream().noneMatch(l -> l.startsWith("Альянс")) && seen.lines().contains("Держава|Тестова_Русь") && seen.canSignA() && seen.stamps().isEmpty(), "the passport: " + seen.lines());
             Papers.act(lord, passport, Papers.SIGN, "A", "");
             check(Papers.view(lord, passport).sigA().length == Ink.BYTES && Deeds.hasPassport(lord.getUUID()), "its bearer signs it: " + lord.last());
             Seals.save(mayor, sign(2), true); // the earlier one went with the inventory a step ago
@@ -2669,7 +3197,7 @@ public final class InGameTest {
             press(mayor, "itest_lord");
             check(lord.heardText("Вам дозволено реєструвати села під «Острог»"), "the permit is announced: " + lord.last());
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 28, 34, 36, 38, 49)), "a permit opens the registry: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 28, 34, 36, 38, 40, 49)), "a permit opens the registry: " + buttons(lord));
             clearCooldown();
             run(lord, "emc buildings settlement village under " + at[0] + " at 1600 70 1250 Дозволене");
             int id = idFrom(lord.last());
@@ -2765,6 +3293,7 @@ public final class InGameTest {
             run(p[0], "town delete"); // the named alliance of one goes; the alliance below is made by treaty
             run(p[0], "town new Дзеркало");
             id[0] = ua.empirecraft.townyforge.TownyForge.store().townOf(p[0].getUUID()).id;
+            for (Probe one : p) baptize(one);
             for (Probe one : p) Papers.saveSignature(one, scribble());
             unlockDiplomacy(id[0], id[1]);
             for (int i = 0; i < 2; i++) Seals.save(p[i], sign(3 + i), true);
@@ -2823,11 +3352,13 @@ public final class InGameTest {
         });
         STEPS.add(() -> {
             check("NEUTRAL".equals(relation(id[0], id[1])), "leaving the alliance ends it in Recruits: " + relation(id[0], id[1]));
+            unlockDiplomacy(id[0], id[1], id[2]); // the registry has counted the buildings anew meanwhile
             paper[1] = treaty(p[0], p[1], "TRADE", "Друг_Землі");
             check(Papers.view(p[1], paper[1]).status().contains("чинний"), "a treaty of two living countries is in force: " + Papers.view(p[1], paper[1]).status());
             var store = ua.empirecraft.townyforge.TownyForge.store();
             store.treatyBetween(Treaties.of(p[0].getUUID()).orElseThrow().id(), Treaties.of(p[1].getUUID()).orElseThrow().id(), java.util.Set.of("TRADE")).status = "ENDED";
             check(Papers.view(p[1], paper[1]).status().equals("Договір більше не діє."), "a broken treaty is void: " + Papers.view(p[1], paper[1]).status());
+            unlockDiplomacy(id[0], id[1], id[2]);
             paper[2] = treaty(p[1], p[2], "PASSAGE", "Третя_Земля");
             check(Papers.view(p[2], paper[2]).status().contains("чинний"), "a passage treaty is in force: " + Papers.view(p[2], paper[2]).status());
             run(p[2], "town delete");
@@ -3103,6 +3634,19 @@ public final class InGameTest {
         return n;
     }
 
+    private static void mount(Probe player, net.minecraft.world.entity.Entity vehicle) {
+        try {
+            var field = net.minecraft.world.entity.Entity.class.getDeclaredField("vehicle");
+            field.setAccessible(true);
+            field.set(player, vehicle);
+            var add = net.minecraft.world.entity.Entity.class.getDeclaredMethod("addPassenger", net.minecraft.world.entity.Entity.class);
+            add.setAccessible(true);
+            add.invoke(vehicle, player);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
     private static Object spawn(String id, Probe near) {
         net.minecraft.world.entity.EntityType<?> type = net.minecraft.world.entity.EntityType.byString(id).orElseThrow();
         net.minecraft.world.entity.Entity entity = type.create(near.serverLevel());
@@ -3152,6 +3696,7 @@ public final class InGameTest {
             check(ledgerSize() == before[1] && Countries.all().size() == before[0] + 2, "a second start adds nothing");
         });
         STEPS.add(() -> {
+            baptize(op);
             check(Papers.saveSignature(op, scribble()).contains("збережено"), "the operator signs: " + op.last());
             Seals.save(op, sign(2), true);
             run(op, "emc test treaty nonaggression");
@@ -3187,7 +3732,7 @@ public final class InGameTest {
             op.getInventory().clearContent();
             Deeds.passport(op, bot);
             UUID passport = paperIn(op);
-            check(Papers.view(op, passport).lines().contains("Ім'я|Bot_Boyan"), "a passport for a test resident: " + Papers.view(op, passport).lines());
+            check(Papers.view(op, passport).lines().contains("Ігровий нік|Bot_Boyan"), "a passport for a test resident: " + Papers.view(op, passport).lines());
             take(op, passport);
             run(op, "emc test sign Bot_Boyan");
             check(Papers.view(op, passport).sigA().length == Ink.BYTES, "the test resident signs the passport: " + op.last());
@@ -3302,7 +3847,7 @@ public final class InGameTest {
             var band = Countries.of(op.getUUID()).orElseThrow();
             check(band.name().startsWith("Розбійники_Ватага") && band.isLeader(op.getUUID()) && Countries.byId(id[0]).isPresent(), "the operator leads a band: " + op.last());
             run(op, "t menu");
-            check("EmpireCraft · Банда".equals(op.menuTitle) && buttons(op).size() == 14 && lore(op, 22).startsWith("Банда готова"), "ready to raid: " + op.menuTitle + " " + lore(op, 22));
+            check("EmpireCraft · Банда".equals(op.menuTitle) && buttons(op).size() == 15 && lore(op, 22).startsWith("Банда готова"), "ready to raid: " + op.menuTitle + " " + buttons(op) + " " + lore(op, 22));
             press(op, "Лігво");
             check(buttons(op).stream().filter(s -> s > 21 && s < 45 && lore(op, s).contains("Дає:")).count() == 15 && buttons(op).stream().anyMatch(s -> name(op, s).equals("Сторожова вежа")), "the lair and its 15 buildings: " + buttons(op));
             run(op, "emc test treaty nonaggression");
@@ -3438,6 +3983,10 @@ public final class InGameTest {
             check(((ua.empirecraft.registry.core.Ledger) ledger()).captures.size() == 4, "capture history survives a restart");
             UUID mayorId = UUID.nameUUIDFromBytes("itest:itest_mayor".getBytes(StandardCharsets.UTF_8));
             check(Papers.hasSignature(mayorId), "signatures survive a restart");
+            check("Іваненко-Сірко Іван Петрович".equals(People.full(mayorId)), "names survive a restart: " + People.full(mayorId));
+            UUID guest = UUID.nameUUIDFromBytes("itest:itest_guest".getBytes(StandardCharsets.UTF_8));
+            check(!Rights.common(kyiv, Rights.Right.CHESTS) && Rights.common(kyiv, Rights.Right.BUILD) && Rights.guests(kyiv).contains(guest)
+                    && Rights.may(kyiv, guest, Rights.Right.CHESTS) && !Rights.may(kyiv, guest, Rights.Right.DOORS), "rights and guests survive a restart: " + Rights.describe(kyiv, guest));
             check(States.of(kyiv).culture().equals("rus") && States.of(kyiv).complete(), "culture, religion and government survive a restart: " + States.of(kyiv));
         });
     }

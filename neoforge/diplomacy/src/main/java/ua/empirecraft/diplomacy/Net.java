@@ -42,6 +42,35 @@ public final class Net {
         }
     }
 
+    /** The three lines of a player's name, sent both ways. */
+    public record OpenName(String surname, String name, String patronymic) implements CustomPacketPayload {
+        public static final Type<OpenName> TYPE = typeOf("open_name");
+        public static final StreamCodec<FriendlyByteBuf, OpenName> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeUtf(v.surname, 64);
+            buf.writeUtf(v.name, 64);
+            buf.writeUtf(v.patronymic, 64);
+        }, buf -> new OpenName(buf.readUtf(64), buf.readUtf(64), buf.readUtf(64)));
+
+        @Override
+        public Type<OpenName> type() {
+            return TYPE;
+        }
+    }
+
+    public record SaveName(String surname, String name, String patronymic) implements CustomPacketPayload {
+        public static final Type<SaveName> TYPE = typeOf("save_name");
+        public static final StreamCodec<FriendlyByteBuf, SaveName> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeUtf(v.surname, 64);
+            buf.writeUtf(v.name, 64);
+            buf.writeUtf(v.patronymic, 64);
+        }, buf -> new SaveName(buf.readUtf(64), buf.readUtf(64), buf.readUtf(64)));
+
+        @Override
+        public Type<SaveName> type() {
+            return TYPE;
+        }
+    }
+
     public record OpenDocument(DocView view) implements CustomPacketPayload {
         public static final Type<OpenDocument> TYPE = typeOf("open_document");
         public static final StreamCodec<FriendlyByteBuf, OpenDocument> CODEC = StreamCodec.of(
@@ -99,9 +128,16 @@ public final class Net {
 
     static void register(RegisterPayloadHandlersEvent event) {
         // Optional: a player without the mod can still join; the server then tells them to install it.
-        PayloadRegistrar registrar = event.registrar("2").optional();
+        PayloadRegistrar registrar = event.registrar("3").optional();
         registrar.playToClient(OpenSignature.TYPE, OpenSignature.CODEC,
                 (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.signature(msg.ink())));
+        registrar.playToClient(OpenName.TYPE, OpenName.CODEC,
+                (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.name(msg.surname(), msg.name(), msg.patronymic())));
+        registrar.playToServer(SaveName.TYPE, SaveName.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer player)) return;
+            People.save(player, msg.surname(), msg.name(), msg.patronymic());
+            if (People.named(player.getUUID())) menu(player);
+        }));
         registrar.playToClient(OpenDocument.TYPE, OpenDocument.CODEC,
                 (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.document(msg.view())));
         registrar.playToClient(OpenSeal.TYPE, OpenSeal.CODEC,

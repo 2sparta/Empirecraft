@@ -7,6 +7,7 @@ import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 import ua.empirecraft.diplomacy.Papers;
+import ua.empirecraft.diplomacy.People;
 import ua.empirecraft.registry.Menus.Page;
 import ua.empirecraft.registry.Menus.RegistryMenu;
 import ua.empirecraft.registry.Menus.Session;
@@ -26,10 +27,11 @@ final class TownPages {
     static void town(ServerPlayer player, Session session, RegistryMenu menu) {
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
-        if (StatePages.missing(player) != null) signatureButton(player, menu, 38);
+        boolean start = StatePages.missing(player) != null;
+        if (start) firstSteps(player, session, menu, found.orElse(null));
         else PaperPages.button(player, session, menu);
         if (found.isEmpty()) {
-            menu.put(22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі",
+            menu.put(start ? 31 : 22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі",
                     "Заснуйте свою: /town new <назва>", "або попросіть мера прийняти вас."), null);
             return;
         }
@@ -38,19 +40,24 @@ final class TownPages {
         List<String> lines = Stats.lines(country.id());
         UUID me = player.getUUID();
         boolean rules = Ranks.rules(country.id(), me), lord = !rules && !LandPages.visible(player).isEmpty();
-        if (rules) StatePages.button(player, session, menu, country);
-        else if (StatePages.missing(player) == null) PaperPages.passportButton(player, menu, 36);
+        if (rules && !start) StatePages.button(player, session, menu, country, 36);
+        else if (!start) PaperPages.passportButton(player, menu, 36);
         Application main = ua.empirecraft.registry.core.RecruitPoints.main(RecruitHire.options(country));
         menu.put(4, Menus.icon("crown", Items.WHITE_BANNER, country.name(),
                 "Ваш титул: " + Ranks.describe(me), "Жителів: " + country.residents().size(),
                 "Альянс: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName()),
                 "Головне поселення: " + (main == null ? "немає" : main.name)), null);
-        // A new country starts with two buttons, the signature and the settings; the rest comes when both are done.
-        if (StatePages.missing(player) != null) return;
+        if (start) return;
         menu.put(34, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
         if (rules || lord || Lands.mayRegister(EmpireRegistry.ledger(), country.id(), me))
             menu.put(28, Menus.icon("castle", Items.STONE_BRICKS, "Будівлі й заявки", "Реєстр поселень і будівель: /emc buildings"),
                     () -> Menus.openHome(player));
+        menu.put(40, PaperPages.icon("document/residents", "people", Items.PLAYER_HEAD, "Жителі", rules
+                ? new String[] {"Прийняти, вигнати, права кожного,", "титули, володіння, довірена особа."}
+                : new String[] {"Хто живе в державі, титули й володіння."}), () -> {
+            session.offset = 0;
+            Menus.open(player, session, Page.RESIDENTS);
+        });
         if (!rules && !lord) return;
         menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
                 "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша й бібліотека.",
@@ -72,10 +79,6 @@ final class TownPages {
         if (!rules) return;
         menu.put(32, Menus.icon("recruitment", Items.IRON_HELMET, "Рекрути", "Ціни найму й доступні загони."),
                 () -> Menus.open(player, session, Page.RECRUITS));
-        menu.put(40, PaperPages.icon("document/residents", "people", Items.PLAYER_HEAD, "Жителі", "Титули й володіння жителів,", "призначення довіреної особи."), () -> {
-            session.offset = 0;
-            Menus.open(player, session, Page.RESIDENTS);
-        });
         boolean raided = EmpireRegistry.ledger().raids.stream().anyMatch(r -> r.phase.live() && (country.id().equals(r.defender) || country.id().equals(r.attacker)));
         menu.put(42, Menus.glint(PaperPages.icon("document/treaty", "union", Items.PAPER, "Дипломатія", "Аркуш договору з іншою державою,",
                 "рейд на село, лігва банд.", raided ? "⚠ Іде рейд!" : "Для глави держави й довіреної особи."), raided),
@@ -84,10 +87,32 @@ final class TownPages {
             menu.put(44, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
     }
 
+    /**
+     * What everybody does first, in this order: a name, a signature, and for the head of a country also its settings and
+     * its seal. The rest of the menu comes when all of it is done.
+     */
+    private static void firstSteps(ServerPlayer player, Session session, RegistryMenu menu, Countries.Country country) {
+        boolean head = country != null && country.isLeader(player.getUUID());
+        nameButton(player, menu, head ? 19 : 21);
+        signatureButton(player, menu, head ? 21 : 23);
+        if (!head) return;
+        StatePages.button(player, session, menu, country, 23);
+        StatePages.sealButton(player, menu, country, 25);
+    }
+
+    /** The player's name in the world: surname, name, patronymic. */
+    static void nameButton(ServerPlayer player, RegistryMenu menu, int slot) {
+        String full = People.full(player.getUUID());
+        menu.put(slot, Menus.glint(PaperPages.icon("resident/name", "name", Items.NAME_TAG, full.isEmpty() ? "Ім'я: придумайте його" : full,
+                full.isEmpty() ? new String[] {"Прізвище, ім'я й по батькові вашого героя.", "Стоятимуть у паспорті й під документами."}
+                        : new String[] {"Ваше ім'я у світі: у паспорті й під документами.", "Натисніть, щоб змінити."}), full.isEmpty()),
+                () -> People.open(player));
+    }
+
     /** The player's hand-drawn signature; until there is one, the rest of the menu is locked. */
     static void signatureButton(ServerPlayer player, RegistryMenu menu, int slot) {
         boolean signed = Papers.hasSignature(player.getUUID());
-        menu.put(slot, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Підпис" : "Підпис: створіть його",
+        menu.put(slot, Menus.glint(PaperPages.icon("resident/signature", "quill", Items.FEATHER, signed ? "Підпис" : "Підпис: створіть його",
                 signed ? new String[] {"Ваш намальований підпис для договорів.", "Натисніть, щоб змінити його."}
                         : new String[] {"Меню держави відкриється після цього.", "Намалюйте підпис мишкою на пергаменті."}), !signed),
                 () -> Papers.openSignature(player));
