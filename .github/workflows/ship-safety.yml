@@ -1,9 +1,9 @@
 name: Validate buoy and cannon fixes
+# Вимкнено: падає на звірці закріплених jar Forge 1.20.1 (напр. mods/musketmod-1.20.1-forge-1.5.4.jar,
+# mods/nirvana-forge-1.2.5 (1).jar), яких у репозиторії вже немає. Решта кроків теж перевіряє збірку 1.20.1;
+# на паку NeoForge 1.21.1 ця перевірка не застосовна.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  push:
-    paths: ['sails/**', 'ship-cannons/**', 'mods/vs_sails-*', 'mods/empirecraft-ship-cannons-*', 'server/mods/vs_sails-*', 'server/mods/empirecraft-ship-cannons-*', '.github/workflows/ship-safety.yml']
-  pull_request:
-    paths: ['sails/**', 'ship-cannons/**', 'mods/vs_sails-*', 'mods/empirecraft-ship-cannons-*', 'server/mods/vs_sails-*', 'server/mods/empirecraft-ship-cannons-*', '.github/workflows/ship-safety.yml']
   workflow_dispatch:
 permissions:
   contents: read

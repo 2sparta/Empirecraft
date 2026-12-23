@@ -1,0 +1,50 @@
+name: NeoForge server mods and resolve.json
+# Перевіряє, що server/mods збирається в робочий сервер NeoForge 1.21.1: обов'язкові залежності є
+# і у правильних версіях (з урахуванням jar-in-jar), несумісних модів немає, а моди, прибрані
+# в server/resolve.json, не повернулися. Без завантажень і без запуску Minecraft. Подробиці —
+# у docstring validation/check_server_mods.py.
+# З --strict-resolve кожен jar у server/mods має бути описаний у server/resolve.json: додаєте jar —
+# додайте й запис (resolution ADDED або оновіть jar/sha256 наявного).
+on:
+  pull_request:
+    paths:
+      - 'server/mods/**'
+      - 'server/resolve.json'
+      - 'server/libraries/net/neoforged/neoforge/**'
+      - 'validation/check_server_mods.py'
+      - 'validation/test_check_server_mods.py'
+      - '.github/workflows/server-mods.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'server/mods/**'
+      - 'server/resolve.json'
+      - 'server/libraries/net/neoforged/neoforge/**'
+      - 'validation/check_server_mods.py'
+      - 'validation/test_check_server_mods.py'
+      - '.github/workflows/server-mods.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: server-mods-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /validation/check_server_mods.py
+            /validation/test_check_server_mods.py
+            /server/mods/
+            /server/resolve.json
+            /server/libraries/net/neoforged/neoforge/*/unix_args.txt
+      - name: Unit tests (Maven version order, synthetic server)
+        run: python3 validation/test_check_server_mods.py
+      - name: Dependencies of server/mods and consistency with server/resolve.json
+        run: python3 validation/check_server_mods.py --strict-resolve

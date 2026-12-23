@@ -1,14 +1,11 @@
 name: Smithing integration
 
+# Вимкнено: порівнює байти jar у старих клієнтських mods/ (1.20.1) і server/mods (1.21.1),
+# очікує immersive-smithing 1.3.1 та читає лише META-INF/mods.toml (у NeoForge — neoforge.mods.toml).
+# На NeoForge-паку ці умови хибні за визначенням.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths:
-      - 'immersive-smithing/**'
-      - 'mods/**'
-      - 'server/mods/**'
-      - 'server/kubejs/**'
-      - '.github/workflows/smithing-integration.yml'
-
+  workflow_dispatch:
 permissions:
   contents: read
 

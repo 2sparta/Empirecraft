@@ -1,7 +1,8 @@
 name: Verify furniture replacement
+# Вимкнено: звіряє server/mods із modpack-lock.json пака 1.20.1 і падає на кожному jar 1.21.1
+# («Unrecognized library»). Склад NeoForge-сервера описує server/resolve.json.
+# Запуск лише вручну (Actions → Run workflow).
 on:
-  pull_request:
-    paths: ['furniture-replacement/**', 'mods/*handcrafted*', 'mods/*timber_joinery*', 'mods/mcw*', 'server/mods/*handcrafted*', 'server/mods/*timber_joinery*', 'server/mods/mcw*', '.github/workflows/furniture-replacement.yml']
   workflow_dispatch:
 permissions:
   contents: read
