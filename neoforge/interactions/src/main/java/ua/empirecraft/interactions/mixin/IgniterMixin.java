@@ -13,7 +13,7 @@ import ua.empirecraft.interactions.FireRules;
 
 @Mixin(targets = {"net.minecraft.world.item.FlintAndSteelItem", "net.minecraft.world.item.FireChargeItem"}, remap = false)
 public abstract class IgniterMixin {
-    @Inject(method = "m_6225_", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
     private void empirecraft$onlyOnFuel(UseOnContext context, CallbackInfoReturnable<InteractionResult> reply) {
         var level = context.getLevel();
         var pos = context.getClickedPos();

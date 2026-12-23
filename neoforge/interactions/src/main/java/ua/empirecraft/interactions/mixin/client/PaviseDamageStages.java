@@ -9,6 +9,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(value = LevelRenderer.class, remap = false)
 public interface PaviseDamageStages {
-    @Accessor("f_109409_")
+    @Accessor("destructionProgress")
     Long2ObjectMap<SortedSet<BlockDestructionProgress>> empirecraft$damageStages();
 }

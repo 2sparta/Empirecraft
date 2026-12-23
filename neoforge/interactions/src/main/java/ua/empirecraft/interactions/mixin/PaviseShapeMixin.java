@@ -15,7 +15,7 @@ import ua.empirecraft.interactions.PaviseShapes;
 
 @Mixin(value = {PaviseBlock.class, PaviseUpperCollisionBlock.class}, remap = false)
 public abstract class PaviseShapeMixin {
-    @Inject(method = "m_5940_", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "getShape", at = @At("HEAD"), cancellable = true)
     private void empirecraft$paviseShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context,
                                         CallbackInfoReturnable<VoxelShape> result) {
         result.setReturnValue(state.getBlock() instanceof PaviseBlock

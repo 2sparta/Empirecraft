@@ -1,1 +1,12 @@
-{"name": "empirecraft-interactions-1.2.3.jar"}
+{
+  "name": "empirecraft-interactions-1.3.0.jar",
+  "compile_mods": [
+    "TerraFirmaCraft-NeoForge-*.jar",
+    "epic-knights-1.21.1-*.jar",
+    "axiomata-neoforge-*.jar",
+    "farmersrespite-*.jar",
+    "FarmersDelight-*.jar",
+    "architectury-*.jar"
+  ],
+  "client_stubs": "stubs"
+}

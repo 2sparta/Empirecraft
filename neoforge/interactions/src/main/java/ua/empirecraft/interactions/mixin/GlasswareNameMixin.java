@@ -17,7 +17,7 @@ public abstract class GlasswareNameMixin {
         if (Glassware.isBoiled(stack)) {
             var name = ((Item) (Object) this).getDescriptionId(stack);
             result.setReturnValue(Component.translatable(name + ".filled",
-                Component.translatable("block.tfcrealworld.boiled_water")));
+                Component.translatable("empirecraft.water.boiled")));
         }
     }
 }
