@@ -1,0 +1,20 @@
+#Chance that a lethal hit knocks a recruit out instead of killing it (0..1)
+# Default: 0.6
+# Range: 0.0 ~ 1.0
+chance = 0.6
+#Seconds a knocked out recruit lives before it bleeds out
+# Default: 60
+# Range: 5 ~ 600
+bleedoutSeconds = 60
+#Seconds after the fall when nothing hurts the recruit: otherwise the next blow of the same fight finished it at once
+# Default: 4.0
+# Range: 0.0 ~ 60.0
+graceSeconds = 4.0
+#Seconds of holding Shift + right click to revive
+# Default: 3
+# Range: 1 ~ 30
+reviveSeconds = 3
+#Share of max health a revived recruit gets back
+# Default: 0.3
+# Range: 0.05 ~ 1.0
+reviveHealth = 0.3

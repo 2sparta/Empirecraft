@@ -1,0 +1,51 @@
+{
+  "_comment": "Налаштування реєстру будівель EmpireCraft. Зміни застосовує /emc buildings admin reload.",
+  "maxOpenPerPlayer": 3,
+  "submitCooldownSeconds": 30,
+  "duplicateRadiusBuilding": 6,
+  "duplicateRadiusSettlement": 64,
+  "nameMin": 3,
+  "nameMax": 32,
+  "reasonMin": 3,
+  "discordChannel": "BUILDINGS",
+  "adminPermissionLevel": 2,
+  "onlyLeaderRegistersSettlements": false,
+  "landRights": true,
+  "banditWords": [
+    "Розбійники",
+    "Rozbiynyky",
+    "Разбойники"
+  ],
+  "stateChangeCost": 10,
+  "citiesPerCountry": 3,
+  "fortressesPerCity": 3,
+  "villagesPerFortress": 3,
+  "villagesUnderFirstCity": 6,
+  "lairsPerCountry": 1,
+  "maxResourceBuildingsPerVillage": 3,
+  "firstBuilding": {
+    "city": "town_hall"
+  },
+  "countrysideNeedsTownHall": true,
+  "villageLevels": [
+    3.0,
+    6.0,
+    9.0,
+    12.0
+  ],
+  "militiaMinLevel": 3,
+  "villageMilitiaBase": 2.0,
+  "villageManpowerPerCycle": 4.0,
+  "villageManpowerCycleDays": 3.0,
+  "villageManpowerPerLevel": 0.25,
+  "hospitalRadius": 16,
+  "hospitalHealth": 1.0,
+  "hospitalSeconds": 10,
+  "enforceDistances": false,
+  "cityMinDistance": 1000,
+  "fortressFromCityMin": 200,
+  "fortressFromCityMax": 600,
+  "villageFromParentMin": 100,
+  "villageFromParentMax": 300,
+  "villageMinDistance": 150
+}

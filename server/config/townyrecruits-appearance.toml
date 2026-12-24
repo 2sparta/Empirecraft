@@ -1,0 +1,9 @@
+# Default: 0.05
+# Range: 0.0 ~ 1.0
+dwarfChance = 0.05
+# Default: 0.05
+# Range: 0.0 ~ 1.0
+giantChance = 0.05
+# Default: 0.08
+# Range: 0.0 ~ 1.0
+otherToneChance = 0.08

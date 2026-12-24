@@ -1,0 +1,119 @@
+{
+  "_comment": "Економіка сіл (етап 4). Обсяг предмета за цикл = база × рівень × будівлі × сезон × володіння. intervalDays — цикл у добах TFC (1 доба = 48 хв), winterIntervalDays — взимку; winterMultiplier — множник взимку; levelMultiplier — для рівнів 1..5; buildingBonus — +частка за кожну прийняту ресурсну будівлю свого типу (buildings — значення \"resource\" з каталогу); banditHeld і capturedByCountry — множник, коли село тримають розбійники або інша країна; адмін може задати свій відсоток: /emc village debuff. maxCatchUpCycles — скільки пропущених циклів (сервер вимкнено) доплатити максимум; bufferCap — скільки предметів село тримає, коли скрині повні; maxChests — скринь на село; chestRadius — як далеко від центру села може стояти скриня. Предмети — лише справжні id з паку (TFC 4.2.16 і ванільні).",
+  "intervalDays": 3,
+  "winterIntervalDays": 4,
+  "winterMultiplier": 0.7,
+  "levelMultiplier": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "buildingBonus": 0.5,
+  "banditHeld": 0.5,
+  "capturedByCountry": 0.5,
+  "maxCatchUpCycles": 2,
+  "bufferCap": 1024,
+  "maxChests": 4,
+  "chestRadius": 96,
+  "secondResourceLevel": 5,
+  "resources": {
+    "wood": {
+      "name": "Дерево (кругляк)",
+      "buildings": [
+        "wood"
+      ],
+      "items": {
+        "tfc:wood/log/oak": 12.0
+      }
+    },
+    "agriculture": {
+      "name": "Сільське господарство",
+      "buildings": [
+        "agriculture"
+      ],
+      "items": {
+        "tfc:food/wheat": 8.0,
+        "tfc:food/barley": 4.0,
+        "tfc:food/carrot": 4.0,
+        "tfc:food/potato": 4.0
+      },
+      "winterMultiplier": 0.4
+    },
+    "meat": {
+      "name": "М'ясо",
+      "buildings": [
+        "agriculture"
+      ],
+      "items": {
+        "tfc:food/beef": 3.0,
+        "tfc:food/pork": 3.0,
+        "tfc:food/mutton": 2.0
+      }
+    },
+    "leather": {
+      "name": "Шкіра",
+      "buildings": [
+        "agriculture"
+      ],
+      "items": {
+        "tfc:small_raw_hide": 2.0,
+        "tfc:medium_raw_hide": 2.0
+      }
+    },
+    "dyes": {
+      "name": "Барвники",
+      "buildings": [
+        "agriculture"
+      ],
+      "items": {
+        "minecraft:red_dye": 3.0,
+        "minecraft:yellow_dye": 3.0,
+        "minecraft:blue_dye": 2.0,
+        "minecraft:green_dye": 2.0
+      }
+    },
+    "fish": {
+      "name": "Риба",
+      "buildings": [
+        "fish"
+      ],
+      "items": {
+        "tfc:food/cod": 6.0,
+        "tfc:food/salmon": 3.0
+      }
+    },
+    "ore": {
+      "name": "Руда й вугілля",
+      "buildings": [
+        "ore"
+      ],
+      "items": {
+        "tfc:ore/normal_hematite": 4.0,
+        "tfc:ore/normal_native_gold": 1.0,
+        "tfc:ore/bituminous_coal": 6.0
+      }
+    },
+    "stone": {
+      "name": "Камінь (граніт, діорит, андезит)",
+      "buildings": [
+        "stone"
+      ],
+      "items": {
+        "tfc:rock/cobble/granite": 8.0,
+        "tfc:rock/cobble/diorite": 8.0,
+        "tfc:rock/cobble/andesite": 8.0
+      }
+    },
+    "clay": {
+      "name": "Глина",
+      "buildings": [
+        "clay"
+      ],
+      "items": {
+        "minecraft:clay_ball": 10.0
+      }
+    }
+  }
+}

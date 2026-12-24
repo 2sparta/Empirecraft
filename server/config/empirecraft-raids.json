@@ -1,0 +1,110 @@
+{
+  "_comment": "Рейди на села й лігва. Рейд оголошує глава держави або довірена особа: /t menu → «Дипломатія». prepareMinutes: підготовка; scoutMinutes: скільки додає розвідка (вона звітує після цього часу); watchtowerMinutes: скільки додає захисникам «Вартова вежа» в селі; battleMinutes: найдовший бій; pointsToWin: очки для перемоги (1 за секунду); playerStrength і recruitStrength: сила гравця й рекрута; awaySeconds: скільки в селі може не бути нападників; villageRadius і lairRadius: межа в блоках, fieldHeight: висота вгору й униз; villageCooldownHours, attackerCooldownHours, lairCooldownHours: перерви в годинах; peaceTreatyDays: скільки днів мирний договір забороняє рейд; goodsFromLevel: з якого рівня село віддає ще й свій товар, lootCycles: за скільки циклів; skipCycles: скільки циклів пограбоване село нічого не дає; repelCycles: товар захисникам за відбитий рейд; loot і rareLoot: випадкова здобич, rareChance: шанс рідкісної. lairFindRadius і lairFindSeconds: як близько й довго стояти, щоб знайти лігво; lairDefeats: перемог до знищення банди; bandRestHours: відпочинок банди після поразки; defeatHealDays: за скільки днів банда забуває одну поразку; lootBackHours: за який час здобич банди вважається свіжою (половину забирають); lairReward: нагорода за знищене лігво; lairLandRadius: скільки землі звільняється навколо лігва, якщо в банди є ще поселення. needDefenderOnline: потрібен хоча б один гравець захисників онлайн; wipeDate: дата вайпу РРРР-ММ-ДД (порожньо: без обмежень); peaceDays: дні миру після вайпу; captureFromDay: з якого дня дозволені захоплення. Захоплення (лише через адміністрацію): captureVillageWarnMinutes, captureFortressWarnMinutes, lairAttackWarnMinutes; clanBands: скільки банд у клані потрібно для штурму фортеці.",
+  "prepareMinutes": 7,
+  "scoutMinutes": 5,
+  "watchtowerMinutes": 2,
+  "battleMinutes": 15,
+  "pointsToWin": 300,
+  "playerStrength": 3,
+  "recruitStrength": 1,
+  "awaySeconds": 120,
+  "villageRadius": 64,
+  "lairRadius": 64,
+  "fieldHeight": 64,
+  "villageCooldownHours": 24,
+  "attackerCooldownHours": 6,
+  "lairCooldownHours": 24,
+  "peaceTreatyDays": 7,
+  "goodsFromLevel": 3,
+  "lootCycles": 3,
+  "skipCycles": 4,
+  "repelCycles": 1,
+  "rareChance": 0.1,
+  "loot": [
+    {
+      "item": "tfc:food/barley_bread",
+      "min": 2,
+      "max": 6,
+      "chance": 1.0
+    },
+    {
+      "item": "tfc:food/cooked_beef",
+      "min": 1,
+      "max": 4,
+      "chance": 0.6
+    },
+    {
+      "item": "minecraft:leather",
+      "min": 2,
+      "max": 5,
+      "chance": 0.7
+    },
+    {
+      "item": "farmersdelight:rope",
+      "min": 3,
+      "max": 8,
+      "chance": 0.7
+    },
+    {
+      "item": "empirecraft_coins:bronze_coin",
+      "min": 5,
+      "max": 20,
+      "chance": 1.0
+    },
+    {
+      "item": "empirecraft_coins:silver_coin",
+      "min": 1,
+      "max": 3,
+      "chance": 0.3
+    }
+  ],
+  "rareLoot": [
+    {
+      "item": "tfc:gem/emerald",
+      "min": 1,
+      "max": 2,
+      "chance": 1.0
+    },
+    {
+      "item": "tfc:gem/diamond",
+      "min": 1,
+      "max": 1,
+      "chance": 1.0
+    },
+    {
+      "item": "empirecraft_coins:gold_coin",
+      "min": 2,
+      "max": 4,
+      "chance": 1.0
+    },
+    {
+      "item": "minecraft:saddle",
+      "min": 1,
+      "max": 1,
+      "chance": 1.0
+    }
+  ],
+  "lairFindRadius": 48,
+  "lairFindSeconds": 10,
+  "lairDefeats": 2,
+  "bandRestHours": 24,
+  "defeatHealDays": 3,
+  "lootBackHours": 72,
+  "lairLandRadius": 128,
+  "lairReward": [
+    {
+      "item": "empirecraft_coins:gold_coin",
+      "min": 5,
+      "max": 5,
+      "chance": 1.0
+    }
+  ],
+  "needDefenderOnline": true,
+  "wipeDate": "",
+  "peaceDays": 3,
+  "captureFromDay": 7,
+  "captureVillageWarnMinutes": 30,
+  "captureFortressWarnMinutes": 60,
+  "lairAttackWarnMinutes": 7,
+  "clanBands": 3
+}

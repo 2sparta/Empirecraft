@@ -948,21 +948,21 @@
     "note": "1.21.1 port: RenderFrameEvent.Pre/Post + ClientTickEvent.Pre/Post (RenderTickEvent removed), Checkbox.builder, OptionsScreen moved to screens.options, ClientLevel.getEntityCount; JFR profile unchanged"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.1.jar",
+    "jar": "empirecraft-content-policy-1.2.2.jar",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "148a21779592318eec4c8814646d5f26f50cb8d9555e5219c58dbb9f0518ed72",
+    "sha256": "7d8cc93e6c3b4390549e308717848453a7d5263848f4d22d0b81db9e9cecea4e",
     "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.1.jar",
+    "jar": "empirecraft-content-policy-1.2.2.jar",
     "key": "Empirecraft Content Policy",
     "kind": "own",
     "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "148a21779592318eec4c8814646d5f26f50cb8d9555e5219c58dbb9f0518ed72"
+    "sha256": "7d8cc93e6c3b4390549e308717848453a7d5263848f4d22d0b81db9e9cecea4e"
   },
   {
     "jar": "empirecraft-content-trim-1.0.1.jar",

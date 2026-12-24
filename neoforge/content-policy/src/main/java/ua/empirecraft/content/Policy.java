@@ -30,8 +30,13 @@ public final class Policy {
     private static Set<String> ids(com.google.gson.JsonObject data, String key) {
         var result = new HashSet<String>();
         if (data.has(key)) {
-            for (var row : data.getAsJsonArray(key)) {
-                result.add(row.getAsString());
+            var value = data.get(key);
+            if (value.isJsonArray()) {
+                for (var row : value.getAsJsonArray()) {
+                    result.add(row.getAsString());
+                }
+            } else if (value.isJsonObject()) {
+                result.addAll(value.getAsJsonObject().keySet());
             }
         }
         return Set.copyOf(result);
