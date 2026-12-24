@@ -948,21 +948,21 @@
     "note": "1.21.1 port: RenderFrameEvent.Pre/Post + ClientTickEvent.Pre/Post (RenderTickEvent removed), Checkbox.builder, OptionsScreen moved to screens.options, ClientLevel.getEntityCount; JFR profile unchanged"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.2.jar",
+    "jar": "empirecraft-content-policy-1.2.3.jar",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "7d8cc93e6c3b4390549e308717848453a7d5263848f4d22d0b81db9e9cecea4e",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/"
+    "sha256": "02233f3fc42488fc8c6da8c4db25e526376e188f44ace9f90a8fec9a0724cdf8",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.2.jar",
+    "jar": "empirecraft-content-policy-1.2.3.jar",
     "key": "Empirecraft Content Policy",
     "kind": "own",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "7d8cc93e6c3b4390549e308717848453a7d5263848f4d22d0b81db9e9cecea4e"
+    "sha256": "02233f3fc42488fc8c6da8c4db25e526376e188f44ace9f90a8fec9a0724cdf8"
   },
   {
     "jar": "empirecraft-content-trim-1.0.1.jar",
