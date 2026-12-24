@@ -21,5 +21,11 @@ public final class Wildlife {
 
     private void serverStarting(net.neoforged.neoforge.event.server.ServerStartingEvent event) {
         Rules.load();
+        var level = event.getServer().overworld();
+        var spawn = level.getSharedSpawnPos();
+        double[] lonLat = Geo.lonLat(spawn.getX() + 0.5, spawn.getZ() + 0.5);
+        LOGGER.info("Wildlife geo: spawn {} -> lon/lat {} / realm {}", spawn,
+                lonLat == null ? "n/a" : String.format("%.3f, %.3f", lonLat[0], lonLat[1]),
+                Geo.name(Geo.realmAt(level, spawn)));
     }
 }

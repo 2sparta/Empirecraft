@@ -34,7 +34,7 @@ public final class PlantSeeder {
                 Rules.Plant rule = plants.get(random.nextInt(plants.size()));
                 BlockPos pos = findSpot(level, player, random);
                 if (pos == null) continue;
-                if (!Rules.allows(rule, Climate.temperature(level, pos), Climate.rainfall(level, pos), season)) continue;
+                if (!Rules.allows(rule, Climate.temperature(level, pos), Climate.rainfall(level, pos), season, Geo.realmAt(level, pos))) continue;
                 BlockState state = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(rule.block()).defaultBlockState();
                 if (state.canSurvive(level, pos)) level.setBlock(pos, state, 3);
             }

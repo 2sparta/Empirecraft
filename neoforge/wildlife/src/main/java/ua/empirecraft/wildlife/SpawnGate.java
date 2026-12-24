@@ -16,7 +16,7 @@ public final class SpawnGate {
         Rules.Animal rule = Rules.animalFor(EntityType.getKey(event.getEntity().getType()).toString());
         if (rule == null) return;
         BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());
-        if (!Rules.allows(rule, Climate.temperature(level, pos), Climate.rainfall(level, pos))) {
+        if (!Rules.allows(rule, Climate.temperature(level, pos), Climate.rainfall(level, pos), Geo.realmAt(level, pos))) {
             event.setSpawnCancelled(true);
         }
     }
