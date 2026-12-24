@@ -35,6 +35,7 @@ public class BodyDamageEvents {
       if (var4 instanceof ServerPlayer var5) {
          if (var0.isWasDeath()) {
             DownedBridge.setDowned(var5, false);
+            GarmiderCompat.restore(var5);
          }
 
          BodyDamageSyncPacket.sendToPlayer(var5);
@@ -83,6 +84,7 @@ public class BodyDamageEvents {
                   InfectionManager.tick(var2);
                   PainManager.tick(var2);
                   VitalsManager.tick(var2);
+                  GarmiderCompat.tick(var2);
                }
             }
          }

@@ -470,23 +470,6 @@
     "cf_status": "NONE"
   },
   {
-    "jar": "bettercombat-forge-1.9.0+1.20.1.jar",
-    "key": "bettercombat",
-    "modrinth": "better-combat",
-    "curseforge": "better-combat",
-    "kind": "third",
-    "mr_version": "2.4.0+1.21.1-neoforge",
-    "mr_file": "bettercombat-neoforge-2.4.0+1.21.1.jar",
-    "mr_url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
-    "mr_deps": [
-      "gedNE4y2",
-      "9s6osm5g"
-    ],
-    "mr_status": "OK",
-    "cf_status": "OK",
-    "cf_file": "Better Combat.zip"
-  },
-  {
     "jar": "blockandboard-forge-1.20.1-0.6.0.jar",
     "key": "blockandboard",
     "modrinth": "block-and-board",
@@ -1170,14 +1153,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.27.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.28.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "d4b9379a1672246da7b19721ea889537c2b0a5f17f381366a74d2d4bfa03e750",
+    "sha256": "af80974ccf525a130ee3be90728a05432f200798b972c5d83e8ec536f7cf15f3",
     "resolution": "OWN_PORT",
-    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional; 1.4.21: увімкнений показ броні ховає також іконки пошкоджень (Foreground overlay). ; 1.4.22: режим показу броні ховає й предмети лікування в слотах тіла; м'якші травми від падіння (перелом з 8 блоків, менша тяжкість) і гарантоване пробудження при нокауті ; 1.4.23: кисти снова часть руки, пулевые и стрелковые раны + щипцы ; empirecraft-perelom-1.21.1-1.4.24.jar ; 1.4.25: экран повреждений чужого игрока (шифт+ПКМ по нокаутированному, Alt+R прицелом по игроку), синхронизация цели, кровь на теле/броне при кровотечении; 1.4.26: кровь по UV скина (маска), пятна на земле, экранный оверлей и капли в первом лице; 1.4.27: пятна на земле только из фактически потерянных литров крови, маленькие, рваная полупрозрачная текстура"
+    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional; 1.4.21: увімкнений показ броні ховає також іконки пошкоджень (Foreground overlay). ; 1.4.22: режим показу броні ховає й предмети лікування в слотах тіла; м'якші травми від падіння (перелом з 8 блоків, менша тяжкість) і гарантоване пробудження при нокауті ; 1.4.23: кисти снова часть руки, пулевые и стрелковые раны + щипцы ; empirecraft-perelom-1.21.1-1.4.24.jar ; 1.4.25: экран повреждений чужого игрока (шифт+ПКМ по нокаутированному, Alt+R прицелом по игроку), синхронизация цели, кровь на теле/броне при кровотечении; 1.4.26: кровь по UV скина (маска), пятна на земле, экранный оверлей и капли в первом лице; 1.4.28: наша виньетка боли убрана, эффект боли Garmider (вспышка/шейдер/тряска по всплеску боли) и синхронизация травм с телом Garmider; 1.4.27: пятна на земле только из фактически потерянных литров крови, маленькие, рваная полупрозрачная текстура"
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",
@@ -2646,5 +2629,19 @@
     "resolution": "ADDED",
     "note": "Timeless & Classics Guns: Zero 1.2.0-hotfix2 (NeoForge 1.21.1, ліцензія GPL3 / CC BY-NC-ND 4.0), jar обрізано: вбудований tacz_default_gun лишає тільки верстаки (index/data/display/geo/textures blocks, recipe_filters, дефолтні скрипти/анімації/звуки), усі дефолтні пушки/патрони/обвіси/рецепти вирізано; паки зброї в теці tacz/ (лишаються тільки qkl fk15/fk15p + 16mm); збережено assets/tacz/textures/particle, textures/flash (common_muzzle_flash для murasamet) і tacz_sounds p90/melee_stock",
     "sha256": "fdaf183770313b3b47a38e9fcf1c988ebedfea6cc4113066ee0bffb7d441e8ff"
+  },
+  {
+    "jar": "garmider-neoforge-1.21.1-0.1.0.jar",
+    "key": "garmider",
+    "kind": "third",
+    "note": "Ранний доступ, ARR. Конфликтует с Better Combat (удалён).",
+    "sha256": "ca6b2383b5f4aed1ca84d26ea9e5832434e53357b30ee9e47ea719f3d4ce8e6f"
+  },
+  {
+    "jar": "garmider-throwing-neoforge-1.21.1-0.5.0.jar",
+    "key": "garmider-throwing",
+    "kind": "third",
+    "note": "Аддон метательного оружия для Garmider (ранний доступ, ARR).",
+    "sha256": "956f85eb4d91796da1eb962c5d98f53da7fcbca888b7f8164c5872cb3aabb1b3"
   }
 ]
