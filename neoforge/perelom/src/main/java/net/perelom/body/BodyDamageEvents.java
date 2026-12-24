@@ -2,6 +2,8 @@ package net.perelom.body;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -84,6 +86,35 @@ public class BodyDamageEvents {
                }
             }
          }
+      }
+   }
+
+   @SubscribeEvent
+   public static void onIncomingDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent var0) {
+      LivingEntity var1 = var0.getEntity();
+      DamageSource var2 = var0.getSource();
+      DamageAnalyzer.DamageCategory var3 = DamageAnalyzer.categorize(var2);
+      if (var1 instanceof Player var4) {
+         // A bullet/musket shot must not one-shot a player: it leaves a sliver of health and the
+         // gunshot wound, bleeding and blood loss decide whether the player dies.
+         if (var3 == DamageAnalyzer.DamageCategory.BULLET && !(var4 instanceof FakePlayer) && var0.getAmount() >= var4.getHealth()) {
+            var0.setAmount(Math.max(0.0F, var4.getHealth() - BodyDamageConfig.BULLET_MIN_HEALTH_LEFT));
+         }
+
+         return;
+      }
+
+      if (var1 == null || !var1.isAlive()) {
+         return;
+      }
+
+      float var5 = var0.getAmount();
+      if (var3 == DamageAnalyzer.DamageCategory.BULLET) {
+         var0.setAmount(var5 * BodyDamageConfig.ANIMAL_GUNSHOT_DAMAGE_MULT);
+      } else if (var3 == DamageAnalyzer.DamageCategory.ARROW) {
+         var0.setAmount(var5 * BodyDamageConfig.ANIMAL_THROWN_DAMAGE_MULT);
+      } else if (var2.getDirectEntity() instanceof Player || var2.is(DamageTypeTags.IS_PLAYER_ATTACK)) {
+         var0.setAmount(var5 * BodyDamageConfig.ANIMAL_MELEE_DAMAGE_MULT);
       }
    }
 

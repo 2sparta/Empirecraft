@@ -4,24 +4,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 public class BleedingManager {
    public static void tick(ServerPlayer var0) {
-      if (var0 != null && var0.isAlive()) {
-         int var1 = countBleedingParts(var0);
-         if (var1 > 0) {
-            int var2 = Math.max(1, BodyDamageConfig.BLEEDING_INTERVAL_TICKS);
-            if (var0.tickCount % var2 == 0) {
-               float var3 = BodyDamageConfig.BLEEDING_DAMAGE_PER_INTERVAL * var1;
-               float var4 = BodyDamageConfig.BLEEDING_MIN_HEALTH;
-               float var5 = var0.getHealth();
-               float var6 = Math.max(var4, var5 - var3);
-               if (var6 < var5) {
-                  var0.setHealth(var6);
-                  if (BodyDamageConfig.DEBUG_LOGGING) {
-                     System.out.println("[BodyDamage] Bleeding Player=" + var0.getScoreboardName() + " Wounds=" + var1 + " HP=" + String.format("%.1f", var6));
-                  }
-               }
-            }
-         }
-      }
+      // Bleeding no longer hits the player every few seconds; it drains blood (VitalsManager)
+      // and a lethal blood loss kills through DownedBridge.
    }
 
    public static int countBleedingParts(ServerPlayer var0) {

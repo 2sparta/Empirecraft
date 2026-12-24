@@ -112,6 +112,22 @@ public final class LinenItems {
 
     private static void putWhiteDye(CompoundTag tag) {
         putDye(tag, "cotton");
+        // Raw linen is not pure white: give the default pieces a light yellowish tint.
+        int r = 240;
+        int g = 228;
+        int b = 186;
+        tag.putInt("colorPriRedOne", r);
+        tag.putInt("colorPriGreenOne", g);
+        tag.putInt("colorPriBlueOne", b);
+        tag.putInt("colorPriRedTwo", r);
+        tag.putInt("colorPriGreenTwo", g);
+        tag.putInt("colorPriBlueTwo", b);
+        tag.putInt("colorSecRedOne", r);
+        tag.putInt("colorSecGreenOne", g);
+        tag.putInt("colorSecBlueOne", b);
+        tag.putInt("colorSecRedTwo", r);
+        tag.putInt("colorSecGreenTwo", g);
+        tag.putInt("colorSecBlueTwo", b);
     }
 
     private static void putDye(CompoundTag tag, String variant) {

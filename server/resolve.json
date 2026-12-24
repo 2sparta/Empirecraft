@@ -1170,14 +1170,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.23.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.24.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "0c4ed48d49a96dcecf1dcf02f6e5dd96c9276b959e0beb99bfe25ab506a22c49",
+    "sha256": "86b14afb834f136da2f95e769595c515186a9b99279ace54a9d5e966c72d58bc",
     "resolution": "OWN_PORT",
-    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional; 1.4.21: увімкнений показ броні ховає також іконки пошкоджень (Foreground overlay). ; 1.4.22: режим показу броні ховає й предмети лікування в слотах тіла; м'якші травми від падіння (перелом з 8 блоків, менша тяжкість) і гарантоване пробудження при нокауті ; 1.4.23: кисти снова часть руки, пулевые и стрелковые раны + щипцы"
+    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional; 1.4.21: увімкнений показ броні ховає також іконки пошкоджень (Foreground overlay). ; 1.4.22: режим показу броні ховає й предмети лікування в слотах тіла; м'якші травми від падіння (перелом з 8 блоків, менша тяжкість) і гарантоване пробудження при нокауті ; 1.4.23: кисти снова часть руки, пулевые и стрелковые раны + щипцы ; empirecraft-perelom-1.21.1-1.4.24.jar"
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",
@@ -2537,7 +2537,7 @@
     "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
   },
   {
-    "jar": "weaversparadise-1.6.4-empirecraft.15.jar",
+    "jar": "weaversparadise-1.6.4-empirecraft.16.jar",
     "key": "weaversparadise",
     "modrinth": "weavers-paradise",
     "curseforge": "weavers-paradise",
@@ -2552,8 +2552,8 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "weaversparadise-1.6.4.jar",
-    "sha256": "957b1ad07cb8427df9d58f59fc009aebe026e5f3d10684dfce7fb062136cb830",
-    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді. ; empirecraft.15: прибрано вкладку креативу «Weavers Paradise: Dye» з усіма бутильованими барвниками (вони лишаються результатом станції шаблонів)"
+    "sha256": "25e4c1dd371b035a794e29bb0ff1e2b96554238ab5c54296b40b80c0d64fcd3d",
+    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді. ; empirecraft.15: прибрано вкладку креативу «Weavers Paradise: Dye» з усіма бутильованими барвниками (вони лишаються результатом станції шаблонів) ; weaversparadise-1.6.4-empirecraft.16.jar"
   },
   {
     "jar": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",

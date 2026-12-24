@@ -22,6 +22,15 @@ public final class VitalsManager {
             var1.setBlood(var1.getBlood() + BodyDamageConfig.BLOOD_REGEN_PER_MINUTE / 1200.0F);
          }
 
+         if (var1.getBlood() <= BodyDamageConfig.BLOOD_DEATH_THRESHOLD) {
+            var1.setBlood(0.0F);
+            if (var0.isAlive()) {
+               DownedBridge.killByBloodLoss(var0);
+            }
+
+            return;
+         }
+
          float var3 = PainManager.pain(var0);
          if (var3 >= BodyDamageConfig.PAIN_COLLAPSE_THRESHOLD && !DownedBridge.isDowned(var0)) {
             var1.setShock(var1.getShock() + (var3 - BodyDamageConfig.PAIN_COLLAPSE_THRESHOLD + 1.0F) * BodyDamageConfig.SHOCK_RISE_PER_PAIN_POINT_PER_TICK);
@@ -76,7 +85,7 @@ public final class VitalsManager {
          && !var1.isRecoveryGuarded(var7)) {
          var1.setKnockedOut(true);
          var1.setWokeAtMillis(0L);
-         DownedBridge.setDowned(var0, true);
+         DownedBridge.setDownedWithBleedout(var0, true);
       } else if (var1.isKnockedOut() && var1.getConsciousness() >= BodyDamageConfig.CONSCIOUSNESS_WAKE_THRESHOLD) {
          var1.setKnockedOut(false);
          var1.setWokeAtMillis(var7);

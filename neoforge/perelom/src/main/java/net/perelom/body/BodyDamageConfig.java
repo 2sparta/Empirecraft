@@ -4,6 +4,11 @@ public class BodyDamageConfig {
    public static boolean KEEP_INJURIES_AFTER_DEATH = false;
    public static boolean DEBUG_LOGGING = true;
    public static float MIN_DAMAGE_THRESHOLD = 1.0F;
+   public static float ANIMAL_MELEE_DAMAGE_MULT = 0.6F;
+   public static float ANIMAL_GUNSHOT_DAMAGE_MULT = 3.0F;
+   public static float ANIMAL_THROWN_DAMAGE_MULT = 1.4F;
+   public static float BULLET_MIN_HEALTH_LEFT = 1.0F;
+   public static float BLOOD_DEATH_THRESHOLD = 0.05F;
    public static float MAJOR_DAMAGE_THRESHOLD = 7.0F;
    public static int WEIGHT_BODY = 45;
    public static int WEIGHT_LEFT_ARM = 12;
