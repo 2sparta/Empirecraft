@@ -948,21 +948,21 @@
     "note": "1.21.1 port: RenderFrameEvent.Pre/Post + ClientTickEvent.Pre/Post (RenderTickEvent removed), Checkbox.builder, OptionsScreen moved to screens.options, ClientLevel.getEntityCount; JFR profile unchanged"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.4.jar",
+    "jar": "empirecraft-content-policy-1.2.5.jar",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "5d2dc6f60f35baf8e59a577d6177a79b08f4831a2343d7ed5307aae95ef665de",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed"
+    "sha256": "33ae1e1c172489498bf59ea87bc1c5503f052d3bd4459fd42c7e747b237f1b70",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.4.jar",
+    "jar": "empirecraft-content-policy-1.2.5.jar",
     "key": "Empirecraft Content Policy",
     "kind": "own",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "5d2dc6f60f35baf8e59a577d6177a79b08f4831a2343d7ed5307aae95ef665de"
+    "sha256": "33ae1e1c172489498bf59ea87bc1c5503f052d3bd4459fd42c7e747b237f1b70"
   },
   {
     "jar": "empirecraft-content-trim-1.0.1.jar",

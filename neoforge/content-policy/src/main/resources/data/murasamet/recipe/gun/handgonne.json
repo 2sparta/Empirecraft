@@ -27,12 +27,7 @@
   ],
   "result": {
     "type": "gun",
-    "id": "murasamet:handgonne_lever"
+    "id": "murasamet:handgonne"
   },
-  "type": "tacz:gun_smith_table_crafting",
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
-    }
-  ]
+  "type": "tacz:gun_smith_table_crafting"
 }
