@@ -23,10 +23,5 @@
     "type": "gun",
     "id": "murasamet:blunderbuss"
   },
-  "type": "tacz:gun_smith_table_crafting",
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
-    }
-  ]
+  "type": "tacz:gun_smith_table_crafting"
 }

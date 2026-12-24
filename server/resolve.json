@@ -948,21 +948,21 @@
     "note": "1.21.1 port: RenderFrameEvent.Pre/Post + ClientTickEvent.Pre/Post (RenderTickEvent removed), Checkbox.builder, OptionsScreen moved to screens.options, ClientLevel.getEntityCount; JFR profile unchanged"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.5.jar",
+    "jar": "empirecraft-content-policy-1.2.6.jar",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "33ae1e1c172489498bf59ea87bc1c5503f052d3bd4459fd42c7e747b237f1b70",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored"
+    "sha256": "f3925dc0c0505bd43b984bafe966b5f9cafeb64993f921987e2a3e7b45ba8cf3",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored; 1.2.6: murasamet blunderbuss restored (index + recipe)"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.5.jar",
+    "jar": "empirecraft-content-policy-1.2.6.jar",
     "key": "Empirecraft Content Policy",
     "kind": "own",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored; 1.2.6: murasamet blunderbuss restored (index + recipe)",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "33ae1e1c172489498bf59ea87bc1c5503f052d3bd4459fd42c7e747b237f1b70"
+    "sha256": "f3925dc0c0505bd43b984bafe966b5f9cafeb64993f921987e2a3e7b45ba8cf3"
   },
   {
     "jar": "empirecraft-content-trim-1.0.1.jar",
@@ -2644,7 +2644,7 @@
     "modrinth": null,
     "curseforge": null,
     "resolution": "ADDED",
-    "note": "Timeless & Classics Guns: Zero 1.2.0-hotfix2 (NeoForge 1.21.1, ліцензія GPL3 / CC BY-NC-ND 4.0), jar обрізано: вбудований tacz_default_gun лишає тільки верстаки (index/data/display/geo/textures blocks, recipe_filters, дефолтні скрипти/анімації/звуки), усі дефолтні пушки/патрони/обвіси/рецепти вирізано; паки зброї в теці tacz/ (лишаються тільки qkl fk15/fk15p + 16mm)",
-    "sha256": "ce4e683c5fab1839f6eaac5b41193b296155fda3f91a6a031aa45ce6ff476718"
+    "note": "Timeless & Classics Guns: Zero 1.2.0-hotfix2 (NeoForge 1.21.1, ліцензія GPL3 / CC BY-NC-ND 4.0), jar обрізано: вбудований tacz_default_gun лишає тільки верстаки (index/data/display/geo/textures blocks, recipe_filters, дефолтні скрипти/анімації/звуки), усі дефолтні пушки/патрони/обвіси/рецепти вирізано; паки зброї в теці tacz/ (лишаються тільки qkl fk15/fk15p + 16mm); збережено assets/tacz/textures/particle, textures/flash (common_muzzle_flash для murasamet) і tacz_sounds p90/melee_stock",
+    "sha256": "fdaf183770313b3b47a38e9fcf1c988ebedfea6cc4113066ee0bffb7d441e8ff"
   }
 ]
