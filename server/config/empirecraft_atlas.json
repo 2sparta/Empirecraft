@@ -1,9 +1,0 @@
-{
-  "minimap": true,
-  "minimapSize": 96,
-  "minimapZoom": 2.0,
-  "minimapCorner": 1,
-  "showWaypoints": true,
-  "mapZoom": 2.0,
-  "deathWaypoint": true
-}
