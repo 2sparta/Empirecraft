@@ -1170,14 +1170,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.20.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.21.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "654d49907f12131fe8ecb1c75db9b6e2455777d806820fa5811ce0ab591c526b",
+    "sha256": "b51d49999043a032e327dc0e661cb7d76efba495fb5cbb2f5d067075625a9b45",
     "resolution": "OWN_PORT",
-    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional."
+    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional; 1.4.21: увімкнений показ броні ховає також іконки пошкоджень (Foreground overlay)."
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",

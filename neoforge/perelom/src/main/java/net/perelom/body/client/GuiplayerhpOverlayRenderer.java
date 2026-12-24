@@ -61,6 +61,10 @@ public class GuiplayerhpOverlayRenderer {
 
    @SubscribeEvent
    public static void onRenderForeground(Foreground var0) {
+      if (ArmorProtection.enabled) {
+         return;
+      }
+
       if (var0.getContainerScreen() instanceof GuiplayerhpScreen var2) {
          LocalPlayer var3 = Minecraft.getInstance().player;
          if (var3 != null) {
