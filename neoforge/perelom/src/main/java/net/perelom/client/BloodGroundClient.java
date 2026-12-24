@@ -3,14 +3,15 @@ package net.perelom.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -24,15 +25,29 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.perelom.body.BodyDamageAPI;
+import net.perelom.body.BodyDamageCapability;
+import net.perelom.body.BodyDamageConfig;
 
 @EventBusSubscriber(modid = "perelom", value = Dist.CLIENT)
 public final class BloodGroundClient {
    private static final ResourceLocation TEX = ResourceLocation.parse("perelom121:textures/entity/blood_splat.png");
    private static final List<Stain> STORE = new ArrayList<>();
+   private static final Map<UUID, Drip> DRIPS = new HashMap<>();
    private static ResourceKey<Level> dim;
    private static final int MAX = 500;
+   private static final float LITERS_PER_STAIN = 0.008F;
 
    private BloodGroundClient() {
+   }
+
+   private static final class Drip {
+      float prevBlood;
+      float pending;
+
+      Drip(float var1) {
+         this.prevBlood = var1;
+      }
    }
 
    private record Stain(double x, double y, double z, float size, float rot, float alpha, long born, int life) {}
@@ -44,28 +59,48 @@ public final class BloodGroundClient {
          long var2 = var1.level.getGameTime();
          if (var1.level.dimension() != dim) {
             STORE.clear();
+            DRIPS.clear();
             dim = var1.level.dimension();
          }
 
          STORE.removeIf(var3 -> var2 - var3.born() > var3.life());
+         if (var2 % 200 == 0L) {
+            DRIPS.keySet().removeIf(var4 -> var1.level.getPlayerByUUID(var4) == null);
+         }
 
          for (Player var4 : var1.level.players()) {
             if (!var4.isAlive()) continue;
-            float var5 = BloodDripClient.bloodLevel(var4);
-            if (var5 <= 0.0F) continue;
-            if (var4.tickCount % 8 != 0 || var4.getRandom().nextFloat() >= 0.25F + var5 * 0.5F) continue;
-            int var6 = var4.getRandom().nextInt(3) + 1;
-            for (int var7 = 0; var7 < var6; var7++) {
-               double var8 = var4.getX() + (var4.getRandom().nextDouble() - 0.5) * 3.2;
-               double var9 = var4.getZ() + (var4.getRandom().nextDouble() - 0.5) * 3.2;
-               Vec3 var10 = new Vec3(var8, var4.getY() + 0.8, var9);
-               Vec3 var11 = new Vec3(var8, var4.getY() - 3.5, var9);
-               BlockHitResult var12 = var1.level.clip(new ClipContext(var10, var11, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, var4));
-               if (var12 != null && var12.getType() == HitResult.Type.BLOCK && var12.getDirection().getStepY() != 0) {
-                  Vec3 var13 = var12.getLocation().add(Vec3.atLowerCornerOf(var12.getDirection().getNormal()).scale(0.02));
-                  if (STORE.size() >= MAX) STORE.remove(0);
-                  STORE.add(new Stain(var13.x, var13.y, var13.z, 0.6F + var4.getRandom().nextFloat() * 0.7F, var4.getRandom().nextFloat() * 6.283F, 0.65F + var4.getRandom().nextFloat() * 0.3F, var2, 2400));
-               }
+            BodyDamageCapability var5 = BodyDamageAPI.getCapability(var4);
+            if (var5 == null) continue;
+            float var6 = var5.getBlood();
+            Drip var7 = DRIPS.get(var4.getUUID());
+            if (var7 == null) {
+               DRIPS.put(var4.getUUID(), new Drip(var6));
+               continue;
+            }
+
+            float var8 = var7.prevBlood - var6;
+            var7.prevBlood = var6;
+            if (var8 > 0.0F) {
+               var7.pending = Math.min(0.25F, var7.pending + var8);
+            }
+
+            if (var7.pending < LITERS_PER_STAIN) continue;
+            if (var2 % 3 != 0L) continue;
+            var7.pending -= LITERS_PER_STAIN;
+            float var9 = Math.min(2.0F, Math.max(0.0F, BodyDamageConfig.BLOOD_MAX_LITERS - var6));
+            double var10 = (var4.getRandom().nextDouble() - 0.5) * 2.0 * (0.35 + 0.3 * var9);
+            double var11 = (var4.getRandom().nextDouble() - 0.5) * 2.0 * (0.35 + 0.3 * var9);
+            double var12 = var4.getX() + var10;
+            double var13 = var4.getZ() + var11;
+            Vec3 var14 = new Vec3(var12, var4.getY() + 0.5, var13);
+            Vec3 var15 = new Vec3(var12, var4.getY() - 3.5, var13);
+            BlockHitResult var16 = var1.level.clip(new ClipContext(var14, var15, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, var4));
+            if (var16 != null && var16.getType() == HitResult.Type.BLOCK && var16.getDirection().getStepY() != 0) {
+               Vec3 var17 = var16.getLocation().add(Vec3.atLowerCornerOf(var16.getDirection().getNormal()).scale(0.02));
+               float var18 = (0.1F + 0.18F * (float)Math.sqrt(var9)) * (0.7F + var4.getRandom().nextFloat() * 0.6F);
+               if (STORE.size() >= MAX) STORE.remove(0);
+               STORE.add(new Stain(var17.x, var17.y, var17.z, var18, var4.getRandom().nextFloat() * 6.283F, 0.45F + var4.getRandom().nextFloat() * 0.3F, var2, 2400));
             }
          }
       }
