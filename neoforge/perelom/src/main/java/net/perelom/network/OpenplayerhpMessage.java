@@ -34,6 +34,11 @@ public record OpenplayerhpMessage(int action, int pressedms) implements CustomPa
       Level var3 = var0.level();
       if (var1 == 0) {
          OpenguiplayerhpprocedureProcedure.execute(var3, var0.getX(), var0.getY(), var0.getZ(), var0);
+      } else if (var1 == 1 && var0 instanceof ServerPlayer var4) {
+         net.minecraft.world.entity.Entity var5 = var3.getEntity(var2);
+         if (var5 instanceof ServerPlayer var6 && var6 != var4 && var6.isAlive() && var4.distanceToSqr(var6) <= 36.0) {
+            OpenguiplayerhpprocedureProcedure.executeForTarget(var4, var6);
+         }
       }
    }
 }

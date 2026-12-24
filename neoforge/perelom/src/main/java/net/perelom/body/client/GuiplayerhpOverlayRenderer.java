@@ -66,7 +66,11 @@ public class GuiplayerhpOverlayRenderer {
       }
 
       if (var0.getContainerScreen() instanceof GuiplayerhpScreen var2) {
-         LocalPlayer var3 = Minecraft.getInstance().player;
+         Player var3 = ((GuiplayerhpMenu)var2.getMenu()).getSubject();
+         if (var3 == null) {
+            var3 = Minecraft.getInstance().player;
+         }
+
          if (var3 != null) {
             GuiGraphics var4 = var0.getGuiGraphics();
             int var5 = var0.getMouseX() - var2.getGuiLeft();
@@ -133,7 +137,11 @@ public class GuiplayerhpOverlayRenderer {
    @SubscribeEvent
    public static void onRenderPost(ScreenEvent.Render.Post var0) {
       if (var0.getScreen() instanceof GuiplayerhpScreen var1) {
-         LocalPlayer var2 = Minecraft.getInstance().player;
+         Player var2 = ((GuiplayerhpMenu)var1.getMenu()).getSubject();
+         if (var2 == null) {
+            var2 = Minecraft.getInstance().player;
+         }
+
          if (var2 != null) {
             GuiGraphics var3 = var0.getGuiGraphics();
             int[] var4 = mouse(var0.getMouseX(), var0.getMouseY());
@@ -259,8 +267,11 @@ public class GuiplayerhpOverlayRenderer {
       return var0 >= var2 + var4 && var0 < var2 + var4 + var6 && var1 >= var3 + var5 && var1 < var3 + var5 + var7;
    }
 
-   public static void drawTreatmentGuide(GuiGraphics var0, Font var1, int var2, int var3) {
-      LocalPlayer var4 = Minecraft.getInstance().player;
+   public static void drawTreatmentGuide(GuiGraphics var0, Font var1, int var2, int var3, Player var4) {
+      if (var4 == null) {
+         var4 = Minecraft.getInstance().player;
+      }
+
       if (var1 != null && var4 != null) {
          var0.fill(var2 - 2, var3 - 3, var2 + 161, var3 + 54, -1341124592);
          int var5 = PainManager.pain(var4);
@@ -320,7 +331,7 @@ public class GuiplayerhpOverlayRenderer {
       var0.drawString(var1, var5, var2 + 10, var3, var6, false);
    }
 
-   private static float bleedingLitersPerMinute(LocalPlayer var0) {
+   private static float bleedingLitersPerMinute(Player var0) {
       float var1 = 0.0F;
 
       for (BodyPart var5 : BodyPart.values()) {

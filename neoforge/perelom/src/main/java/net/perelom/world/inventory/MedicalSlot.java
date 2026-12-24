@@ -26,7 +26,7 @@ public class MedicalSlot extends Slot {
    }
 
    private BodyPartData getPartData() {
-      return BodyDamageAPI.getPartData(this.menu.entity, this.bodyPart);
+      return BodyDamageAPI.getPartData(this.menu.getSubject(), this.bodyPart);
    }
 
    public ItemStack getItem() {
@@ -61,7 +61,7 @@ public class MedicalSlot extends Slot {
 
    private boolean handlePlacement(ItemStack var1) {
       if (var1 != null && !var1.isEmpty()) {
-         Player var2 = this.menu.entity;
+         Player var2 = this.menu.getSubject();
          if (!(var2 instanceof ServerPlayer var3)) {
             return false;
          } else {

@@ -13,5 +13,6 @@
   "command.perelom121.list_header": "В§6=== РџРѕРІСЂРµР¶РґРµРЅРёСЏ С‚РµР»Р° ===",
   "item.perelom121.cloth": "РЁРёРЅР°",
   "gui.perelom121.treatment.plaster": "В§7- С†Р°СЂР°РїРёРЅС‹",
-  "command.perelom121.list_entry": "В§e%s: В§c%s"
+  "command.perelom121.list_entry": "В§e%s: В§c%s",
+  "key.perelom.targetplayer": "Осмотреть игрока (Alt+R)"
 }

@@ -13,5 +13,6 @@
   "command.perelom121.list_header": "В§6=== Body Damage ===",
   "item.perelom121.cloth": "Splint",
   "gui.perelom121.treatment.plaster": "В§7- scratches",
-  "command.perelom121.list_entry": "В§e%s: В§c%s"
+  "command.perelom121.list_entry": "В§e%s: В§c%s",
+  "key.perelom.targetplayer": "Inspect player (Alt+R)"
 }

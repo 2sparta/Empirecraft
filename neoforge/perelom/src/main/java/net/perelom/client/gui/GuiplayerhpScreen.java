@@ -21,7 +21,6 @@ public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> 
    private final int x;
    private final int y;
    private final int z;
-   private final Player entity;
    private static final ResourceLocation texture = ResourceLocation.parse("perelom:textures/screens/guiplayerhp.png");
 
    public GuiplayerhpScreen(GuiplayerhpMenu var1, Inventory var2, Component var3) {
@@ -30,7 +29,6 @@ public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> 
       this.x = var1.x;
       this.y = var1.y;
       this.z = var1.z;
-      this.entity = var1.entity;
       this.imageWidth = 256;
       this.imageHeight = 166;
    }
@@ -57,9 +55,11 @@ public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> 
       RenderSystem.defaultBlendFunc();
       var1.blit(texture, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
       var1.blit(ResourceLocation.parse("perelom:textures/screens/player_fuuuuull.png"), this.leftPos + 3, this.topPos + 4, 0.0F, 0.0F, 85, 157, 85, 157);
-      ArmorProtection.renderOverlays(var1, this.entity, this.leftPos, this.topPos, this.font);
+      Player var5 = ((GuiplayerhpMenu)this.menu).getSubject();
+      Player var6 = var5 != null ? var5 : this.minecraft.player;
+      ArmorProtection.renderOverlays(var1, var6, this.leftPos, this.topPos, this.font);
       if (!ArmorProtection.enabled) {
-         GuiplayerhpOverlayRenderer.drawGroupOverlays(var1, this.entity, this.leftPos, this.topPos);
+         GuiplayerhpOverlayRenderer.drawGroupOverlays(var1, var6, this.leftPos, this.topPos);
       }
       RenderSystem.disableBlend();
    }
@@ -88,7 +88,7 @@ public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> 
    }
 
    protected void renderLabels(GuiGraphics var1, int var2, int var3) {
-      GuiplayerhpOverlayRenderer.drawTreatmentGuide(var1, this.font, 92, 10);
+      GuiplayerhpOverlayRenderer.drawTreatmentGuide(var1, this.font, 92, 10, this.menu.getSubject());
    }
 
    public void init() {

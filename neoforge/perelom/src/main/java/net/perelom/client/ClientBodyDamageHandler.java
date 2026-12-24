@@ -10,13 +10,21 @@ public final class ClientBodyDamageHandler {
    private ClientBodyDamageHandler() {
    }
 
-   public static void apply(CompoundTag var0) {
-      if (var0 != null) {
-         LocalPlayer var1 = Minecraft.getInstance().player;
-         if (var1 != null) {
-            BodyDamageCapability var2 = BodyDamageAPI.getCapability(var1);
-            if (var2 != null) {
-               var2.fromNBT(var0);
+   public static void apply(int var0, CompoundTag var1) {
+      if (var1 != null) {
+         net.minecraft.world.entity.player.Player var2;
+         if (var0 == 0) {
+            var2 = Minecraft.getInstance().player;
+         } else {
+            var2 = Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(var0) instanceof net.minecraft.world.entity.player.Player var3
+               ? var3
+               : null;
+         }
+
+         if (var2 != null) {
+            BodyDamageCapability var4 = BodyDamageAPI.getCapability(var2);
+            if (var4 != null) {
+               var4.fromNBT(var1);
             }
          }
       }

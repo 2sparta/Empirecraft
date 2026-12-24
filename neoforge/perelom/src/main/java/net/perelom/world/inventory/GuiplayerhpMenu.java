@@ -17,6 +17,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.perelom.body.BodyDamageSyncPacket;
 import net.perelom.body.BodyPart;
 import net.perelom.registry.PerelomMenus;
 
@@ -24,6 +25,9 @@ public class GuiplayerhpMenu extends AbstractContainerMenu implements Supplier<M
    public static final HashMap<String, Object> guistate = new HashMap<>();
    public final Level world;
    public final Player entity;
+   public final int targetId;
+   private Player subject;
+   private int syncTicks;
    public int x;
    public int y;
    public int z;
@@ -46,6 +50,9 @@ public class GuiplayerhpMenu extends AbstractContainerMenu implements Supplier<M
          this.y = var5.getY();
          this.z = var5.getZ();
          this.access = ContainerLevelAccess.create(this.world, var5);
+         this.targetId = var3.readableBytes() >= 4 ? var3.readInt() : -1;
+      } else {
+         this.targetId = -1;
       }
 
       this.customSlots.put(0, this.addSlot(new MedicalSlot(this, BodyPart.fromSlotIndex(0), 27, 6)));
@@ -82,7 +89,39 @@ public class GuiplayerhpMenu extends AbstractContainerMenu implements Supplier<M
       }
    }
 
+   public Player getSubject() {
+      if (this.targetId < 0) {
+         return this.entity;
+      } else {
+         if (this.subject == null || !this.subject.isAlive()) {
+            net.minecraft.world.entity.Entity var1 = this.world.getEntity(this.targetId);
+            if (var1 instanceof Player var2) {
+               this.subject = var2;
+            }
+         }
+
+         return this.subject;
+      }
+   }
+
+   public void broadcastChanges() {
+      super.broadcastChanges();
+      if (this.targetId >= 0 && this.entity instanceof ServerPlayer var1) {
+         if (this.syncTicks++ % 5 == 0) {
+            Player var2 = this.getSubject();
+            if (var2 instanceof ServerPlayer var3 && this.entity.distanceToSqr(var3) <= 64.0) {
+               BodyDamageSyncPacket.sendFor(var1, var3);
+            }
+         }
+      }
+   }
+
    public boolean stillValid(Player var1) {
+      if (this.targetId >= 0) {
+         Player var2 = this.getSubject();
+         return var2 != null && var2.isAlive() && var1.distanceToSqr(var2) <= 64.0;
+      }
+
       if (this.bound) {
          if (this.boundItemMatcher != null) {
             return this.boundItemMatcher.get();
