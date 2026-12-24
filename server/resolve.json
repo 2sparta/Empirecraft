@@ -893,7 +893,7 @@
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "порт armory 1.3.1 на NeoForge 21.1: реєстри DeferredHolder, мережа payloads (VAR_INT для кнопок каталогу), дані через CUSTOM_DATA замість NBT, Recipe API 1.21 (RecipeInput/MapCodec/StreamCodec/RecipeHolder), асемблери рецептів через AssemblyCatalog, heat TFC не підключено (дані), forge-залежність empirecraft_forging зроблена optional (рефлексія)",
-  "sha256": "1877e3810d9ca5c40f25245dc4bbb881278e09eaec9a5fa087d1cf45206ad7a5"
+  "sha256": "7ed9a431b5d99497436c5225afc92c3abe6d916db4daf078385818c3a4a83e68"
  },
  {
   "jar": "empirecraft-calendar-1.2.4.jar",
@@ -1058,7 +1058,7 @@
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "порт forging-balance 1.2.1 на NeoForge 21.1: SRG→mojmap, CUSTOM_DATA замість тегів, DeferredHolder/Registries, LivingDamageEvent.Pre, BuildCreativeModeTabContentsEvent, MobEffectEvent.Applicable.Result; overgeared прибрано повністю — його роль на immersive_smithing (сталеві листи tfc:metal/sheet/steel, maximilian через immersive_smithing:smithing proto-рецепти); pack_format 34, neoforge.mods.toml. 1.2.3: TfcMetals — інгредієнти рецептів Epic Knights та аддонів (сталь, бронза, залізо/wrought iron, золото, мідь, олово, срібло) переведено на метали TFC і empirecraft_armory:steel_nugget; Gunsmith без приватного CreativeModeTabs.TOOLS_AND_UTILITIES. 1.2.4: повернуто діапазон siegeworks [0.1.0-beta.11,0.2) (у 1.2.3 з джерела повернувся [0.1,), і beta.11 < 0.1 — сервер падав на завантаженні модів); класи ті самі, що в 1.2.3",
-  "sha256": "727bd2ec1033093cadb7f464138b6b9c693659937e2c0f57e210563db1a4e093"
+  "sha256": "937fb15c450ac9634921da20e8967ea261a2ba67b5bec12c0ea294cbdae774ca"
  },
  {
   "jar": "empirecraft-handbook-1.0.9-neoforge.jar",
@@ -1077,7 +1077,7 @@
   "curseforge": null,
   "resolution": "OWN_PORT",
   "note": "порт клієнта 0.3.0 на NeoForge 21.1: домашній екран замкової зали, скін і плащ через Quick Skin 5.0.2, міксини на офіційних іменах (remap=false), клієнтський (dist=CLIENT); 1.0.3: міксини вигляду (обладунок, скін) підключено 1.1.0: кнопка «Одиночна гра».",
-  "sha256": "d2b0d86950e864df5f1b7376024e32e8c007fd618a5e98dcd8df7a5c7127d547"
+  "sha256": "22c15f801a3149973cf4a2a66cb7c036372507f5fa184e26bc9df58bd3f4c671"
  },
  {
   "jar": "empirecraft-immersive-crafts-1.1.0.jar",
@@ -2634,7 +2634,7 @@
   "modrinth": null,
   "curseforge": null,
   "resolution": "OWN_PORT",
-  "sha256": "02e4417684c6a8fe9455173fa9ad4a53a1e530facf51551eb6f2826fbf6cc7d6",
+  "sha256": "e74c8e44d058149c41d75575adae7227db61003c54da03f51521d2084e2a89ef",
   "note": "власна клієнтська мапа замість JourneyMap (ARM): мінімапа, повноекранна мапа з перетягуванням/зумом, мітки вимірів (M — мапа, N — мітка, K — мінімапа, I на мапі — відомості про ділянку)"
  },
  {

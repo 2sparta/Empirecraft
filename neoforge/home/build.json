@@ -9,7 +9,6 @@
     "sources": [
       "ua/empirecraft/launcherclient/CourtButton.java",
       "ua/empirecraft/launcherclient/HomeAppearance.java",
-      "ua/empirecraft/launcherclient/HomeArmor.java",
       "ua/empirecraft/launcherclient/HomeEquipment.java",
       "ua/empirecraft/launcherclient/HomePortrait.java",
       "ua/empirecraft/launcherclient/HomePreferences.java",

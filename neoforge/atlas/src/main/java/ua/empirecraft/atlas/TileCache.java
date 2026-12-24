@@ -146,8 +146,8 @@ public final class TileCache {
             }
         }
         DynamicTexture texture = new DynamicTexture(image);
-        String path = "tile_" + key.dimension().replace(':', '_').replace('/', '_') + "_" + key.x() + "_" + key.z();
-        ResourceLocation id = client.getTextureManager().register(AtlasMod.MOD_ID + ":" + path, texture);
+        String path = AtlasMod.MOD_ID + "/tile_" + key.dimension().replace(':', '_').replace('/', '_') + "_" + key.x() + "_" + key.z();
+        ResourceLocation id = client.getTextureManager().register(path, texture);
         TILES.put(key, new Tile(id, texture));
         return true;
     }

@@ -15,6 +15,6 @@ public final class EquipmentJeiPlugin implements IModPlugin {
         var manager = runtime.getIngredientManager();
         var removed = manager.getAllIngredients(VanillaTypes.ITEM_STACK).stream()
             .filter(stack -> EquipmentContent.removed(stack.getItem()) || EquipmentContent.potionArrow(stack.getItem(), Nbt.of(stack))).toList();
-        manager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, removed);
+        if (!removed.isEmpty()) manager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, removed);
     }
 }

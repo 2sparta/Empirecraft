@@ -72,6 +72,7 @@ public final class Gunsmith {
         }
         if(id(held).equals("minecraft:paper")){
             if(held.getCount()!=1){tell(p,"Візьми один аркуш у головну руку; матеріали — в інвентар.");return;}
+            if(BuiltInRegistries.ITEM.get(ResourceLocation.parse(OUTPUT[selected]))==net.minecraft.world.item.Items.AIR){tell(p,"Цю деталь більше не виготовити: відповідний мод прибрано зі збірки.");return;}
             boolean easy=selected==3&&has(p,NS+":flintlock_blueprint")||selected==6&&has(p,NS+":wheellock_blueprint");
             if(!pay(p,easy?(selected==6?EASY_WHEEL:EASY):COSTS[selected]))return;
             var work=new ItemStack(WORK.get());

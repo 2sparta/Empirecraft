@@ -9,6 +9,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.client.ClientHooks;
 import java.util.*;
@@ -16,13 +17,13 @@ import java.util.*;
 public final class HomeArmor {
  private static HumanoidModel<LivingEntity> inner,outer;
  private static ArmorStand mannequin;
- private static boolean mannequinTried;
+ private static boolean mannequinFailed;
  private static final Set<String> failures=new HashSet<>();
  public static int renderedPieces;
  public static final Set<EquipmentSlot> renderedSlots=EnumSet.noneOf(EquipmentSlot.class);
  private static final class Mannequin extends ArmorStand {
   private EnumMap<EquipmentSlot,ItemStack> items=new EnumMap<>(EquipmentSlot.class);
-  Mannequin(){super(EntityType.ARMOR_STAND,null);}
+  Mannequin(Level level){super(EntityType.ARMOR_STAND,level);}
   @Override public ItemStack getItemBySlot(EquipmentSlot slot){return items==null?ItemStack.EMPTY:items.getOrDefault(slot,ItemStack.EMPTY);}
   @Override public void setItemSlot(EquipmentSlot slot,ItemStack stack){if(items!=null)items.put(slot,stack);}
   @Override public Iterable<ItemStack> getArmorSlots(){return HomeEquipment.SLOTS.stream().map(this::getItemBySlot).toList();}
@@ -32,7 +33,7 @@ public final class HomeArmor {
   if(!HomePortrait.active()||!HomePreferences.armor()||!HomeEquipment.known())return;
   var mc=Minecraft.getInstance();
   if(inner==null){inner=new HumanoidModel<>(mc.getEntityModels().bakeLayer(ModelLayers.PLAYER_INNER_ARMOR));outer=new HumanoidModel<>(mc.getEntityModels().bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR));}
-  if(!mannequinTried)try{mannequinTried=true;mannequin=new Mannequin();}catch(Exception e){if(failures.add("mannequin"))com.mojang.logging.LogUtils.getLogger().warn("Home armor mannequin unavailable; using item models without an entity",e);}
+  if(mannequin==null&&mc.level!=null&&!mannequinFailed)try{mannequin=new Mannequin(mc.level);}catch(Exception e){mannequinFailed=true;if(failures.add("mannequin"))com.mojang.logging.LogUtils.getLogger().warn("Home armor mannequin unavailable; using item models without an entity",e);}
   for(var slot:HomeEquipment.SLOTS)if(mannequin!=null)mannequin.setItemSlot(slot,HomeEquipment.get(slot));
   renderedSlots.clear();
   for(var slot:HomeEquipment.SLOTS){var stack=mannequin==null?HomeEquipment.get(slot):mannequin.getItemBySlot(slot);if(!(stack.getItem() instanceof ArmorItem armor))continue;
