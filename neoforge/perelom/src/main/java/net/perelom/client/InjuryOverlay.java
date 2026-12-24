@@ -21,6 +21,8 @@ import net.perelom.body.PainManager;
 @EventBusSubscriber(modid = "perelom", value = Dist.CLIENT)
 public final class InjuryOverlay {
    private static final ResourceLocation VIGNETTE = ResourceLocation.parse("perelom:textures/overlay/vignette.png");
+   private static float held;
+   private static long lastNs;
 
    private InjuryOverlay() {
    }
@@ -30,6 +32,10 @@ public final class InjuryOverlay {
       LocalPlayer var1 = Minecraft.getInstance().player;
       if (var1 != null) {
          int var2 = PainManager.pain(var1);
+         if (var2 <= 20) {
+            held = 0.0F;
+            lastNs = 0L;
+         }
          GuiGraphics var3 = var0.getGuiGraphics();
          int var4 = var3.guiWidth();
          int var5 = var3.guiHeight();
@@ -42,12 +48,27 @@ public final class InjuryOverlay {
          }
 
          if (var2 > 20) {
-            float var10 = (var2 - 20.0F) / 80.0F;
-            float var12 = Math.min(1.0F, var10 * var10 * 1.3F) * BodyDamageConfig.VIGNETTE_STRENGTH;
+            float var10 = Math.min(1.0F, (var2 - 20.0F) / 80.0F);
+            long var19 = System.nanoTime();
+            if (lastNs != 0L) {
+               float var20 = Math.min(0.1F, (var19 - lastNs) / 1.0E9F);
+               if (var10 >= held) {
+                  held = var10;
+               } else {
+                  held = Math.max(var10, held - var20 * 0.12F);
+               }
+            }
+            lastNs = var19;
+            float var21 = (float)(Math.sin(var19 / 1.0E9 * 6.0) * 0.5 + 0.5);
+            float var22 = 0.04F * var21;
+            float var23 = 1.0F + 3.4F * (1.0F - held) - var22 * held;
+            int var24 = Math.max(var4, var5);
+            float var25 = var24 * var23;
+            float var12 = Math.min(1.0F, (0.35F + 0.75F * held) * (0.85F + 0.15F * var21)) * Math.min(1.0F, BodyDamageConfig.VIGNETTE_STRENGTH * 2.1F);
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
             var3.setColor(1.0F, 1.0F, 1.0F, var12);
-            var3.blit(VIGNETTE, 0, 0, var4, var5, 0.0F, 0.0F, 256, 256, 256, 256);
+            var3.blit(VIGNETTE, (int)((var4 - var25) / 2.0F), (int)((var5 - var25) / 2.0F), (int)var25, (int)var25, 0.0F, 0.0F, 512, 512, 512, 512);
             var3.setColor(1.0F, 1.0F, 1.0F, 1.0F);
             RenderSystem.disableBlend();
          }
