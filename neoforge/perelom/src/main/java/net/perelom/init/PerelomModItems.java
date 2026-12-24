@@ -22,4 +22,5 @@ public class PerelomModItems {
    public static final DeferredItem<Item> TOURNIQUET = REGISTRY.register("tourniquet", () -> new TourniquetItem(new Properties()));
    public static final DeferredItem<Item> POPPY_TINCTURE = REGISTRY.register("poppy_tincture", () -> new PoppyTinctureItem(new Properties()));
    public static final DeferredItem<Item> POULTICE = REGISTRY.register("poultice", () -> new PoulticeItem(new Properties()));
+   public static final DeferredItem<Item> FORCEPS = REGISTRY.register("forceps", () -> new Item((new Properties()).stacksTo(64)));
 }

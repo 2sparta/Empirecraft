@@ -1,9 +1,11 @@
 {
   "command.perelom.set": "§a[BodyDamage] %s -> %s",
   "key.perelom.openplayerhp": "Вікно здоров'я",
-  "gui.perelom.treatment.bandage": "§7- рани, укуси, порізи",
+  "gui.perelom.treatment.bandage": "§7- рани, укуси, порізи, постріли та стріли",
+  "gui.perelom.treatment.forceps": "§7- постріли та стріли (витягти кулю/наконечник)",
   "command.perelom.all_healthy": "§aВсі здорові",
   "item.perelom.bandage": "Бинт",
+  "item.perelom.forceps": "Щипці",
   "command.perelom.unknown_part": "Невідома частина тіла: %s",
   "command.perelom.cleared_all": "§a[BodyDamage] Усі частини очищено",
   "gui.perelom.treatment.cloth": "§7- переломи (шина)",

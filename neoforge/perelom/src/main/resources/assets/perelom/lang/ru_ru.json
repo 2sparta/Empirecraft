@@ -1,9 +1,11 @@
 {
   "command.perelom.set": "§a[BodyDamage] %s -> %s",
   "key.perelom.openplayerhp": "Окно здоровья",
-  "gui.perelom.treatment.bandage": "§7- раны, укусы, порезы",
+  "gui.perelom.treatment.bandage": "§7- раны, укусы, порезы, огнестрел и стрелы",
+  "gui.perelom.treatment.forceps": "§7- огнестрел и стрелы (достать пулю/наконечник)",
   "command.perelom.all_healthy": "§aВсе здоровы",
   "item.perelom.bandage": "Бинт",
+  "item.perelom.forceps": "Щипцы",
   "command.perelom.unknown_part": "Неизвестная часть тела: %s",
   "command.perelom.cleared_all": "§a[BodyDamage] Все части очищены",
   "gui.perelom.treatment.cloth": "§7- переломы (шина)",

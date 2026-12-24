@@ -177,10 +177,7 @@ public class BodyPartSelector {
                return armorValue(var0, EquipmentSlot.CHEST) * 0.8F + armorValue(var0, EquipmentSlot.LEGS) * 0.2F;
             case LEFT_ARM:
             case RIGHT_ARM:
-               return armorValue(var0, EquipmentSlot.CHEST) * 0.5F;
-            case LEFT_HAND:
-            case RIGHT_HAND:
-               return armorValue(var0, EquipmentSlot.CHEST) * 0.15F + curioHandArmor(var0);
+               return armorValue(var0, EquipmentSlot.CHEST) * 0.5F + curioHandArmor(var0);
             case LEFT_LEG:
             case RIGHT_LEG:
                return armorValue(var0, EquipmentSlot.LEGS) * 0.8F;
@@ -317,8 +314,6 @@ public class BodyPartSelector {
          + (
             var4 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_ARM, BodyDamageConfig.WEIGHT_LEFT_ARM)
                + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_ARM, BodyDamageConfig.WEIGHT_RIGHT_ARM)
-               + applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_HAND, BodyDamageConfig.WEIGHT_LEFT_HAND)
-               + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_HAND, BodyDamageConfig.WEIGHT_RIGHT_HAND)
          )
          + (
             var3 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_LEG, BodyDamageConfig.WEIGHT_LEFT_LEG)
@@ -348,10 +343,8 @@ public class BodyPartSelector {
       int var6;
       int var8 = var7
          + (var6 = applyArmorWeight(var0, BodyPart.BodyGroup.HEAD, BodyDamageConfig.CRAWL_WEIGHT_HEAD))
-         + (var5 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_ARM, BodyDamageConfig.CRAWL_WEIGHT_LEFT_ARM)
-            + applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_HAND, BodyDamageConfig.CRAWL_WEIGHT_LEFT_HAND))
-         + (var4 = applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_ARM, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_ARM)
-            + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_HAND, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_HAND))
+         + (var5 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_ARM, BodyDamageConfig.CRAWL_WEIGHT_LEFT_ARM))
+         + (var4 = applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_ARM, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_ARM))
          + (var3 = applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_LEG, BodyDamageConfig.CRAWL_WEIGHT_LEFT_LEG)
             + applyArmorWeight(var0, BodyPart.BodyGroup.LEFT_FOOT, BodyDamageConfig.CRAWL_WEIGHT_LEFT_FOOT))
          + applyArmorWeight(var0, BodyPart.BodyGroup.RIGHT_LEG, BodyDamageConfig.CRAWL_WEIGHT_RIGHT_LEG)

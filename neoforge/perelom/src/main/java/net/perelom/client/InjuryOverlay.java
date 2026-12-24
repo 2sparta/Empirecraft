@@ -90,7 +90,11 @@ public final class InjuryOverlay {
       for (BodyPart var4 : BodyPart.values()) {
          if (var4.getGroup() == BodyPart.BodyGroup.HEAD && BodyDamageAPI.hasInjury(var0, var4)) {
             InjuryType var5 = BodyDamageAPI.getInjury(var0, var4);
-            if (var5 == InjuryType.FRACTURE || var5 == InjuryType.BURN || var5 == InjuryType.OPEN_WOUND) {
+            if (var5 == InjuryType.FRACTURE
+               || var5 == InjuryType.BURN
+               || var5 == InjuryType.OPEN_WOUND
+               || var5 == InjuryType.GUNSHOT
+               || var5 == InjuryType.ARROW_WOUND) {
                return true;
             }
          }

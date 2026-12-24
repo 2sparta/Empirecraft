@@ -21,7 +21,7 @@ public class DamageAnalyzer {
       if (var0.is(DamageTypeTags.IS_PROJECTILE) || var0.is(DamageTypes.ARROW) || var0.is(DamageTypes.TRIDENT)
          || var0.is(DamageTypes.MOB_PROJECTILE) || var0.getDirectEntity() != null
          && var0.getDirectEntity() != var0.getEntity()) {
-         return DamageAnalyzer.DamageCategory.PROJECTILE;
+         return isBullet(var0) ? DamageAnalyzer.DamageCategory.BULLET : DamageAnalyzer.DamageCategory.ARROW;
       }
 
       if (var0.is(DamageTypes.FALLING_BLOCK) || var0.is(DamageTypes.FALLING_ANVIL) || var0.is(DamageTypes.FALLING_STALACTITE)) {
@@ -43,10 +43,30 @@ public class DamageAnalyzer {
       }
    }
 
+   /** Firearms (TaCZ and similar): kinetic bullet entities or a damage type whose id mentions bullets/shot. */
+   private static boolean isBullet(DamageSource var0) {
+      Entity var1 = var0.getDirectEntity();
+      if (var1 != null) {
+         String var2 = var1.getClass().getSimpleName().toLowerCase();
+         if (var2.contains("bullet") || var2.contains("projectile")) {
+            return true;
+         }
+      }
+
+      String var3 = var0.getMsgId().toLowerCase();
+      if (var3.contains("bullet") || var3.contains("gunshot")) {
+         return true;
+      }
+
+      String var4 = var0.typeHolder().unwrapKey().map(var5 -> var5.location().getPath().toLowerCase()).orElse("");
+      return var4.contains("bullet") || var4.contains("gunshot");
+   }
+
    public enum DamageCategory {
       FALL,
       FALLING_BLOCK,
-      PROJECTILE,
+      BULLET,
+      ARROW,
       BITE_OR_CLAW,
       BLUNT_HEAVY,
       GENERIC_HIT;

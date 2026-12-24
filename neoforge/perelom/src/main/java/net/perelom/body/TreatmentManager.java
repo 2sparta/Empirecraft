@@ -30,6 +30,20 @@ public class TreatmentManager {
             return salve == null
                ? new Item[]{(Item)PerelomModItems.BANDAGE.get(), (Item)PerelomModItems.POULTICE.get()}
                : new Item[]{(Item)PerelomModItems.BANDAGE.get(), (Item)PerelomModItems.POULTICE.get(), salve};
+         case GUNSHOT:
+            // Forceps pull the bullet out first; then a bandage or a poultice closes the wound.
+            return salve == null
+               ? new Item[]{(Item)PerelomModItems.FORCEPS.get(), (Item)PerelomModItems.BANDAGE.get(), (Item)PerelomModItems.POULTICE.get()}
+               : new Item[]{(Item)PerelomModItems.FORCEPS.get(), (Item)PerelomModItems.BANDAGE.get(), (Item)PerelomModItems.POULTICE.get(), salve};
+         case ARROW_WOUND:
+            // Arrowhead first (forceps), then a plaster, bandage or poultice.
+            return salve == null
+               ? new Item[]{
+                  (Item)PerelomModItems.FORCEPS.get(), (Item)PerelomModItems.PLASTER.get(), (Item)PerelomModItems.BANDAGE.get(), (Item)PerelomModItems.POULTICE.get()
+               }
+               : new Item[]{
+                  (Item)PerelomModItems.FORCEPS.get(), (Item)PerelomModItems.PLASTER.get(), (Item)PerelomModItems.BANDAGE.get(), (Item)PerelomModItems.POULTICE.get(), salve
+               };
          case FRACTURE:
             return salve == null
                ? new Item[]{(Item)PerelomModItems.CLOTH.get()}
@@ -59,9 +73,35 @@ public class TreatmentManager {
       return var0 != null && !var0.isEmpty() && (var0.getItem() == PerelomModItems.POULTICE.get() || isNirvanaSalve(var0));
    }
 
+   /** A gunshot or arrow wound needs forceps first (pull the bullet/arrowhead out), then a dressing. */
+   public static Item getRequiredTreatmentItem(BodyPartData var0) {
+      if (var0 != null) {
+         InjuryType var1 = var0.getInjuryType();
+         if ((var1 == InjuryType.GUNSHOT || var1 == InjuryType.ARROW_WOUND) && !var0.isForeignBodyRemoved()) {
+            return PerelomModItems.FORCEPS.get();
+         }
+      }
+
+      return var0 != null ? getRequiredTreatmentItem(var0.getInjuryType()) : null;
+   }
+
    public static Item getRequiredTreatmentItem(InjuryType var0) {
       Item[] var1 = getTreatmentItems(var0);
       return var1.length > 0 ? var1[0] : null;
+   }
+
+   public static boolean isCorrectTreatmentItem(BodyPartData var0, ItemStack var1) {
+      if (var0 == null || var1 == null || var1.isEmpty() || !var0.hasInjury() || var0.isTreated()) {
+         return false;
+      }
+
+      InjuryType var2 = var0.getInjuryType();
+      if (var2 == InjuryType.GUNSHOT || var2 == InjuryType.ARROW_WOUND) {
+         boolean var3 = var1.getItem() == PerelomModItems.FORCEPS.get();
+         return var0.isForeignBodyRemoved() ? !var3 && isCorrectTreatmentItem(var2, var1) : var3;
+      }
+
+      return isCorrectTreatmentItem(var2, var1);
    }
 
    public static boolean isCorrectTreatmentItem(InjuryType var0, ItemStack var1) {
@@ -124,13 +164,43 @@ public class TreatmentManager {
             }
          }
 
+         // A gunshot or arrow wound is two steps: forceps pull the bullet/arrowhead out, then a
+         // dressing closes the wound. Neither step alone treats the limb.
+         if (var4.getInjuryType() == InjuryType.GUNSHOT || var4.getInjuryType() == InjuryType.ARROW_WOUND) {
+            Item var8 = var2.getItem();
+            if (!var4.isForeignBodyRemoved()) {
+               if (var8 != PerelomModItems.FORCEPS.get()) {
+                  return false;
+               }
+
+               var4.setForeignBodyRemoved(true);
+               BodyDamageSyncPacket.syncIfServer(var0);
+               if (BodyDamageConfig.DEBUG_LOGGING) {
+                  System.out.println("[BodyDamage] Foreign body removed");
+                  System.out.println("Player=" + var0.getScoreboardName());
+                  System.out.println("Part=" + var1.name());
+               }
+
+               return false;
+            }
+
+            if (var8 == PerelomModItems.FORCEPS.get() || var4.isDressingApplied()) {
+               return false;
+            }
+
+            var4.setDressingApplied(true);
+         }
+
          var4.setTreatmentItem(var2.getItem());
          var4.setTreated(true);
          var4.setHealingProgress(0.0F);
          var4.setTreatmentTimer(0);
          var4.setBleeding(false);
          BodyDamageCapability var3;
-         if ((var4.getInjuryType() == InjuryType.BITE || var4.getInjuryType() == InjuryType.OPEN_WOUND)
+         if ((var4.getInjuryType() == InjuryType.BITE
+               || var4.getInjuryType() == InjuryType.OPEN_WOUND
+               || var4.getInjuryType() == InjuryType.GUNSHOT
+               || var4.getInjuryType() == InjuryType.ARROW_WOUND)
             && (var3 = BodyDamageAPI.getCapability(var0)) != null
             && var3.isInfected()
             && !var3.isInfectionNeutralized()
@@ -241,6 +311,10 @@ public class TreatmentManager {
             return BodyDamageConfig.BITE_HEAL_TIME_TICKS;
          case OPEN_WOUND:
             return BodyDamageConfig.OPEN_WOUND_HEAL_TIME_TICKS;
+         case GUNSHOT:
+            return BodyDamageConfig.GUNSHOT_HEAL_TIME_TICKS;
+         case ARROW_WOUND:
+            return BodyDamageConfig.ARROW_WOUND_HEAL_TIME_TICKS;
          case OPEN_FRACTURE:
             return BodyDamageConfig.OPEN_FRACTURE_HEAL_TIME_TICKS;
          case FRACTURE:

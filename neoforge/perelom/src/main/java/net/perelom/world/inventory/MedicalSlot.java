@@ -48,7 +48,7 @@ public class MedicalSlot extends Slot {
 
    public boolean mayPlace(ItemStack var1) {
       BodyPartData var2 = this.getPartData();
-      return var2 != null && var2.hasInjury() && !var2.isTreated() ? TreatmentManager.isCorrectTreatmentItem(var2.getInjuryType(), var1) : false;
+      return TreatmentManager.isCorrectTreatmentItem(var2, var1);
    }
 
    public void set(ItemStack var1) {
@@ -67,7 +67,7 @@ public class MedicalSlot extends Slot {
          } else {
             BodyPartData var4 = this.getPartData();
             if (var4 != null && var4.hasInjury() && !var4.isTreated()) {
-               if (!TreatmentManager.isCorrectTreatmentItem(var4.getInjuryType(), var1)) {
+               if (!TreatmentManager.isCorrectTreatmentItem(var4, var1)) {
                   return false;
                }
 

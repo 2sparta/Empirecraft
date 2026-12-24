@@ -46,6 +46,8 @@ public class BodyDamageHealthLimiter {
             case BITE -> BodyDamageConfig.BITE_HEALTH_CAP_PENALTY;
             case SCRATCH -> BodyDamageConfig.SCRATCH_HEALTH_CAP_PENALTY;
             case OPEN_WOUND -> BodyDamageConfig.OPEN_WOUND_HEALTH_CAP_PENALTY;
+            case GUNSHOT -> BodyDamageConfig.GUNSHOT_HEALTH_CAP_PENALTY;
+            case ARROW_WOUND -> BodyDamageConfig.ARROW_WOUND_HEALTH_CAP_PENALTY;
             case OPEN_FRACTURE -> BodyDamageConfig.OPEN_FRACTURE_HEALTH_CAP_PENALTY;
             default -> 0.0F;
          };

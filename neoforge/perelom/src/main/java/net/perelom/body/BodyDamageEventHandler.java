@@ -34,21 +34,26 @@ public class BodyDamageEventHandler {
                      float var11 = BodyPartSelector.getBiteChance(var2, var7.getGroup());
                      InjuryManager.InjuryResult var12 = InjuryManager.calculateInjury(var9, var10, var6, var4, var5, var11);
                      int var13 = ArmorCover.level(var2, var7);
-                     if (var6 == DamageAnalyzer.DamageCategory.PROJECTILE) {
-                        // A bullet or a grapeshot ball goes through padding: armour halves the
-                        // effect instead of erasing it, and the wound bleeds.
-                        if (var12.type == InjuryType.SCRATCH) {
-                           var12 = new InjuryManager.InjuryResult(InjuryType.OPEN_WOUND, var12.severityDelta);
+                     if (var6 == DamageAnalyzer.DamageCategory.BULLET || var6 == DamageAnalyzer.DamageCategory.ARROW) {
+                        boolean var16 = var6 == DamageAnalyzer.DamageCategory.BULLET;
+                        if (var12.type == InjuryType.SCRATCH && var4 >= BodyDamageConfig.BULLET_MIN_GRAZE_DAMAGE) {
+                           var12 = new InjuryManager.InjuryResult(var16 ? InjuryType.GUNSHOT : InjuryType.ARROW_WOUND, var12.severityDelta);
                         }
 
                         if (var13 > 0) {
-                           var12 = new InjuryManager.InjuryResult(
-                              var12.type == InjuryType.NONE ? InjuryType.BRUISE : var12.type,
-                              Math.max(3, Math.round(var12.severityDelta * BodyDamageConfig.PROJECTILE_ARMOR_PENETRATION))
-                           );
+                           float var17 = var16 ? BodyDamageConfig.BULLET_ARMOR_PENETRATION : BodyDamageConfig.ARROW_ARMOR_PENETRATION;
+                           InjuryType var18 = var12.type == InjuryType.NONE ? InjuryType.BRUISE : var12.type;
+                           if (!var16 && var13 == 2 && var12.type != InjuryType.FRACTURE && var5.nextFloat() < 0.4F) {
+                              var18 = InjuryType.BRUISE;
+                           }
+
+                           var12 = new InjuryManager.InjuryResult(var18, Math.max(3, Math.round(var12.severityDelta * var17)));
                         }
 
-                        var12 = new InjuryManager.InjuryResult(var12.type, Math.max(var12.severityDelta, Math.round(var4 * BodyDamageConfig.PROJECTILE_SEVERITY_MULTIPLIER)));
+                        var12 = new InjuryManager.InjuryResult(
+                           var12.type,
+                           Math.max(var12.severityDelta, Math.round(var4 * (var16 ? BodyDamageConfig.BULLET_SEVERITY_MULTIPLIER : BodyDamageConfig.ARROW_SEVERITY_MULTIPLIER)))
+                        );
                      } else if (var13 > 0 && (var12.type == InjuryType.SCRATCH || var12.type == InjuryType.BITE || var12.type == InjuryType.OPEN_WOUND)) {
                         if (var13 == 2) {
                            InjuryType var14 = InjuryType.BRUISE;
@@ -70,7 +75,11 @@ public class BodyDamageEventHandler {
 
                      if (var12.type != InjuryType.NONE && var12.severityDelta > 0) {
                         BodyDamageAPI.applyDamage(var2, var7, var12.type, var12.severityDelta);
-                        if (BodyDamageConfig.INFECTION_FROM_BITE && (var12.type == InjuryType.BITE || var12.type == InjuryType.OPEN_WOUND)) {
+                        if (BodyDamageConfig.INFECTION_FROM_BITE
+                           && (var12.type == InjuryType.BITE
+                              || var12.type == InjuryType.OPEN_WOUND
+                              || var12.type == InjuryType.GUNSHOT
+                              || var12.type == InjuryType.ARROW_WOUND)) {
                            BodyDamageAPI.startInfection(var2);
                         }
 

@@ -89,7 +89,11 @@ public class GuiplayerhpOverlayRenderer {
                   RenderSystem.defaultBlendFunc();
                   RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                   float var19 = 0.0F;
-                  if (var12 == InjuryType.SCRATCH || var12 == InjuryType.BITE || var12 == InjuryType.OPEN_WOUND) {
+                  if (var12 == InjuryType.SCRATCH
+                     || var12 == InjuryType.BITE
+                     || var12 == InjuryType.OPEN_WOUND
+                     || var12 == InjuryType.GUNSHOT
+                     || var12 == InjuryType.ARROW_WOUND) {
                      var19 = Mth.clamp(var14.getInjuryRotation(), -180.0F, 180.0F);
                   }
 
@@ -230,7 +234,7 @@ public class GuiplayerhpOverlayRenderer {
    }
 
    private static BodyPart.BodyGroup hoveredGroup(int var0, int var1, int var2, int var3) {
-      for (BodyPart.BodyGroup sub : new BodyPart.BodyGroup[]{BodyPart.BodyGroup.LEFT_HAND, BodyPart.BodyGroup.RIGHT_HAND, BodyPart.BodyGroup.LEFT_FOOT, BodyPart.BodyGroup.RIGHT_FOOT}) {
+      for (BodyPart.BodyGroup sub : new BodyPart.BodyGroup[]{BodyPart.BodyGroup.LEFT_FOOT, BodyPart.BodyGroup.RIGHT_FOOT}) {
          int[] sr = ArmorProtection.RECTS.get(sub);
          if (sr != null && inside(var0, var1, var2, var3, sr[0], sr[1], sr[2], sr[3])) {
             return sub;

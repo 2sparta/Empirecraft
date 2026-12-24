@@ -146,15 +146,30 @@ public class BodyDamageAPI {
             var5.setTreated(false);
             var5.setTreatmentItem(null);
             var5.assignInjuryRotation(var6, var2, var0.getRandom());
-            if (var2 == InjuryType.SCRATCH || var2 == InjuryType.BITE || var2 == InjuryType.OPEN_WOUND) {
+            if (var2 == InjuryType.SCRATCH || var2 == InjuryType.BITE || var2 == InjuryType.OPEN_WOUND
+               || var2 == InjuryType.ARROW_WOUND) {
                var5.setBleeding(true);
+            } else if (var2 == InjuryType.GUNSHOT) {
+               var5.setBleeding(true);
+               var5.setForeignBodyRemoved(false);
+               var5.setDressingApplied(false);
             } else if (var2 == InjuryType.OPEN_FRACTURE) {
                var5.setBleeding(true);
                var5.setSeverity(Math.min(100.0F, var5.getSeverity() * (1.0F + BodyDamageConfig.OPEN_FRACTURE_BLEEDING_MULTIPLIER)));
             }
 
+            if (var2 == InjuryType.ARROW_WOUND) {
+               var5.setForeignBodyRemoved(false);
+               var5.setDressingApplied(false);
+            }
+
             var4.setAdrenaline(var4.getAdrenaline() + BodyDamageConfig.ADRENALINE_GAIN_ON_DAMAGE);
-            var4.setConsciousness(var4.getConsciousness() - Math.max(var3 * 2.0F, BodyDamageConfig.CONSCIOUSNESS_LOSS_ON_INJURY));
+            float var8 = Math.max(var3 * 2.0F, BodyDamageConfig.CONSCIOUSNESS_LOSS_ON_INJURY);
+            if (var2 == InjuryType.GUNSHOT || var2 == InjuryType.ARROW_WOUND) {
+               var8 = Math.min(var8, BodyDamageConfig.BULLET_CONSCIOUSNESS_LOSS_CAP);
+            }
+
+            var4.setConsciousness(var4.getConsciousness() - var8);
             BodyDamageSyncPacket.syncIfServer(var0);
          }
       }

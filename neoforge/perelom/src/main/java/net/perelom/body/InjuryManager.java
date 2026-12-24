@@ -10,7 +10,16 @@ public class InjuryManager {
    public static InjuryManager.InjuryResult calculateInjury(
       InjuryType var0, int var1, DamageAnalyzer.DamageCategory var2, float var3, RandomSource var4, float var5
    ) {
-      float var9 = var2 == DamageAnalyzer.DamageCategory.FALL ? BodyDamageConfig.FALL_SEVERITY_MULTIPLIER : 6.0F;
+      float var9;
+      if (var2 == DamageAnalyzer.DamageCategory.FALL) {
+         var9 = BodyDamageConfig.FALL_SEVERITY_MULTIPLIER;
+      } else if (var2 == DamageAnalyzer.DamageCategory.BULLET) {
+         var9 = BodyDamageConfig.BULLET_SEVERITY_MULTIPLIER;
+      } else if (var2 == DamageAnalyzer.DamageCategory.ARROW) {
+         var9 = BodyDamageConfig.ARROW_SEVERITY_MULTIPLIER;
+      } else {
+         var9 = 6.0F;
+      }
       int var6 = Math.max(5, Math.round(var3 * var9));
       InjuryType var7 = determineIncomingInjuryType(var2, var3, var4, var5);
       if (var7 == InjuryType.NONE) {
@@ -30,8 +39,10 @@ public class InjuryManager {
       }
 
       float var4 = BodyDamageConfig.OPEN_FRACTURE_CHANCE;
-      if (var1 == DamageAnalyzer.DamageCategory.PROJECTILE) {
+      if (var1 == DamageAnalyzer.DamageCategory.BULLET) {
          var4 += 0.2F;
+      } else if (var1 == DamageAnalyzer.DamageCategory.ARROW) {
+         var4 += 0.1F;
       }
 
       return var3.nextFloat() < var4 ? InjuryType.OPEN_FRACTURE : var0;
@@ -53,14 +64,22 @@ public class InjuryManager {
       }
 
       if (var0 != DamageAnalyzer.DamageCategory.FALLING_BLOCK && var0 != DamageAnalyzer.DamageCategory.BLUNT_HEAVY) {
-         if (var0 == DamageAnalyzer.DamageCategory.PROJECTILE) {
-            // Arrows, bolts,CBC grapeshot and cannon shot punch through armour: high severity,
-            // a deep wound and heavy bleeding instead of a mere scratch.
-            if (var1 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD) {
-               return var2.nextFloat() < 0.5F ? InjuryType.FRACTURE : InjuryType.OPEN_WOUND;
+         if (var0 == DamageAnalyzer.DamageCategory.BULLET) {
+            // A bullet leaves its own wound (needs forceps, then a dressing); a fracture only
+            // from a heavy hit, so an ordinary shot no longer breaks the bone every other time.
+            if (var1 >= BodyDamageConfig.BULLET_FRACTURE_MIN_DAMAGE && var2.nextFloat() < BodyDamageConfig.BULLET_FRACTURE_CHANCE) {
+               return InjuryType.FRACTURE;
             }
 
-            return var2.nextFloat() < 0.8F ? InjuryType.OPEN_WOUND : InjuryType.SCRATCH;
+            return var1 < BodyDamageConfig.BULLET_MIN_GRAZE_DAMAGE ? InjuryType.SCRATCH : InjuryType.GUNSHOT;
+         }
+
+         if (var0 == DamageAnalyzer.DamageCategory.ARROW) {
+            if (var1 >= BodyDamageConfig.ARROW_FRACTURE_MIN_DAMAGE && var2.nextFloat() < BodyDamageConfig.ARROW_FRACTURE_CHANCE) {
+               return InjuryType.FRACTURE;
+            }
+
+            return var1 < BodyDamageConfig.BULLET_MIN_GRAZE_DAMAGE ? InjuryType.SCRATCH : InjuryType.ARROW_WOUND;
          }
 
          if (var0 == DamageAnalyzer.DamageCategory.BITE_OR_CLAW) {
@@ -105,6 +124,10 @@ public class InjuryManager {
             return 2;
          case OPEN_WOUND:
             return 3;
+         case ARROW_WOUND:
+            return 3;
+         case GUNSHOT:
+            return 4;
          case FRACTURE:
             return 4;
          case OPEN_FRACTURE:

@@ -24,6 +24,7 @@ public class PerelomModTabs {
          var0.accept((ItemLike)PerelomModItems.TOURNIQUET.get());
          var0.accept((ItemLike)PerelomModItems.POPPY_TINCTURE.get());
          var0.accept((ItemLike)PerelomModItems.POULTICE.get());
+         var0.accept((ItemLike)PerelomModItems.FORCEPS.get());
       }
    }
 }

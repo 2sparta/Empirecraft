@@ -1,9 +1,11 @@
 {
   "command.perelom.set": "§a[BodyDamage] %s -> %s",
   "key.perelom.openplayerhp": "Health window",
-  "gui.perelom.treatment.bandage": "§7- wounds, bites, cuts",
+  "gui.perelom.treatment.bandage": "§7- wounds, bites, cuts, gunshots and arrows",
+  "gui.perelom.treatment.forceps": "§7- gunshots and arrows (pull the bullet/arrowhead out)",
   "command.perelom.all_healthy": "§aAll healthy",
   "item.perelom.bandage": "Bandage",
+  "item.perelom.forceps": "Forceps",
   "command.perelom.unknown_part": "Unknown part: %s",
   "command.perelom.cleared_all": "§a[BodyDamage] All parts cleared",
   "gui.perelom.treatment.cloth": "§7- fractures (splint)",

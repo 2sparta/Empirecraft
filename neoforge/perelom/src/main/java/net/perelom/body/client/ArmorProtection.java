@@ -61,9 +61,9 @@ public final class ArmorProtection {
          case HEAD -> slot == EquipmentSlot.HEAD ? new float[]{1.0F} : null;
          case BODY -> slot == EquipmentSlot.CHEST ? new float[]{0.8F} : (slot == EquipmentSlot.LEGS ? new float[]{0.2F} : null);
          case LEFT_ARM, RIGHT_ARM -> slot == EquipmentSlot.CHEST ? new float[]{0.5F} : null;
-         case LEFT_HAND, RIGHT_HAND -> slot == EquipmentSlot.CHEST ? new float[]{0.15F} : null;
          case LEFT_LEG, RIGHT_LEG -> slot == EquipmentSlot.LEGS ? new float[]{0.8F} : null;
          case LEFT_FOOT, RIGHT_FOOT -> slot == EquipmentSlot.FEET ? new float[]{1.0F} : null;
+         default -> null;
       };
    }
 
@@ -144,7 +144,7 @@ public final class ArmorProtection {
 
    private static List<ItemStack> curioPieces(Player player, BodyPart.BodyGroup group) {
       List<ItemStack> out = new ArrayList<>();
-      if (group != BodyPart.BodyGroup.LEFT_HAND && group != BodyPart.BodyGroup.RIGHT_HAND) {
+      if (group != BodyPart.BodyGroup.LEFT_ARM && group != BodyPart.BodyGroup.RIGHT_ARM) {
          return out;
       }
       for (ItemStack stack : net.perelom.body.BodyPartSelector.curioHands(player)) {
@@ -285,12 +285,10 @@ public final class ArmorProtection {
       java.util.Map<BodyPart.BodyGroup, int[]> map = new java.util.EnumMap<>(BodyPart.BodyGroup.class);
       map.put(BodyPart.BodyGroup.HEAD, new int[]{25, 4, 39, 39});
       map.put(BodyPart.BodyGroup.BODY, new int[]{24, 44, 41, 58});
-      map.put(BodyPart.BodyGroup.LEFT_ARM, new int[]{4, 44, 21, 44});
-      map.put(BodyPart.BodyGroup.RIGHT_ARM, new int[]{64, 44, 21, 44});
+      map.put(BodyPart.BodyGroup.LEFT_ARM, new int[]{4, 44, 21, 58});
+      map.put(BodyPart.BodyGroup.RIGHT_ARM, new int[]{64, 44, 21, 58});
       map.put(BodyPart.BodyGroup.LEFT_LEG, new int[]{24, 103, 21, 44});
       map.put(BodyPart.BodyGroup.RIGHT_LEG, new int[]{44, 103, 21, 44});
-      map.put(BodyPart.BodyGroup.LEFT_HAND, new int[]{4, 88, 21, 14});
-      map.put(BodyPart.BodyGroup.RIGHT_HAND, new int[]{64, 88, 21, 14});
       map.put(BodyPart.BodyGroup.LEFT_FOOT, new int[]{24, 147, 21, 14});
       map.put(BodyPart.BodyGroup.RIGHT_FOOT, new int[]{44, 147, 21, 14});
       return map;

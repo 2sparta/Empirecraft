@@ -18,6 +18,7 @@ public class BodyPartData {
    private float injuryRotation = 0.0F;
    private boolean splintApplied = false;
    private boolean dressingApplied = false;
+   private boolean foreignBodyRemoved = false;
 
    public BodyPartData(BodyPart var1) {
       this.bodyPart = var1;
@@ -120,9 +121,21 @@ public class BodyPartData {
       this.dressingApplied = var1;
    }
 
+   public boolean isForeignBodyRemoved() {
+      return this.foreignBodyRemoved;
+   }
+
+   public void setForeignBodyRemoved(boolean var1) {
+      this.foreignBodyRemoved = var1;
+   }
+
    public void assignInjuryRotation(InjuryType var1, InjuryType var2, RandomSource var3) {
       InjuryType var4 = var2 != null ? var2 : InjuryType.NONE;
-      if (var4 != InjuryType.SCRATCH && var4 != InjuryType.BITE && var4 != InjuryType.OPEN_WOUND) {
+      if (var4 != InjuryType.SCRATCH
+         && var4 != InjuryType.BITE
+         && var4 != InjuryType.OPEN_WOUND
+         && var4 != InjuryType.GUNSHOT
+         && var4 != InjuryType.ARROW_WOUND) {
          this.injuryRotation = 0.0F;
       } else if (var1 != var4) {
          this.injuryRotation = randomInjuryRotation(var3);
@@ -151,6 +164,7 @@ public class BodyPartData {
       this.injuryRotation = 0.0F;
       this.splintApplied = false;
       this.dressingApplied = false;
+      this.foreignBodyRemoved = false;
    }
 
    public void copyFrom(BodyPartData var1) {
@@ -165,6 +179,7 @@ public class BodyPartData {
          this.injuryRotation = var1.injuryRotation;
          this.splintApplied = var1.splintApplied;
          this.dressingApplied = var1.dressingApplied;
+         this.foreignBodyRemoved = var1.foreignBodyRemoved;
       }
    }
 
@@ -182,6 +197,7 @@ public class BodyPartData {
       var1.putFloat("injuryRotation", this.injuryRotation);
       var1.putBoolean("splintApplied", this.splintApplied);
       var1.putBoolean("dressingApplied", this.dressingApplied);
+      var1.putBoolean("foreignBodyRemoved", this.foreignBodyRemoved);
       return var1;
    }
 
@@ -196,6 +212,7 @@ public class BodyPartData {
          this.injuryRotation = var1.getFloat("injuryRotation");
          this.splintApplied = var1.getBoolean("splintApplied");
          this.dressingApplied = var1.getBoolean("dressingApplied");
+         this.foreignBodyRemoved = var1.getBoolean("foreignBodyRemoved");
          this.treatmentItem = null;
          String var3 = var1.getString("treatmentItem");
          ResourceLocation var2;

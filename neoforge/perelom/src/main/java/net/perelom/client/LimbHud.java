@@ -31,12 +31,7 @@ public final class LimbHud {
    private static final int TORSO_W = 6;
    private static final int TORSO_H = 8;
    private static final int ARM_W = 3;
-   private static final int ARM_H = 6;
-   private static final int HAND_W = 3;
-   private static final int HAND_H = 2;
-   private static final int HAND_Y = 12;
-   private static final int LEFT_HAND_X = 3;
-   private static final int RIGHT_HAND_X = 12;
+   private static final int ARM_H = 8;
    private static final int LEFT_ARM_X = 3;
    private static final int RIGHT_ARM_X = 12;
    private static final int ARM_Y = 6;
@@ -97,8 +92,6 @@ public final class LimbHud {
       drawLimb(var3, var2, BodyGroup.RIGHT_ARM, var6 + RIGHT_ARM_X, var7 + ARM_Y, ARM_W, ARM_H, var8);
       drawLimb(var3, var2, BodyGroup.LEFT_LEG, var6 + LEFT_LEG_X, var7 + LEG_Y, LEG_W, LEG_H, var8);
       drawLimb(var3, var2, BodyGroup.RIGHT_LEG, var6 + RIGHT_LEG_X, var7 + LEG_Y, LEG_W, LEG_H, var8);
-      drawLimb(var3, var2, BodyGroup.LEFT_HAND, var6 + LEFT_ARM_X, var7 + HAND_Y, HAND_W, HAND_H, var8);
-      drawLimb(var3, var2, BodyGroup.RIGHT_HAND, var6 + RIGHT_ARM_X, var7 + HAND_Y, HAND_W, HAND_H, var8);
       drawLimb(var3, var2, BodyGroup.LEFT_FOOT, var6 + LEFT_LEG_X, var7 + FOOT_Y, FOOT_W, FOOT_H, var8);
       drawLimb(var3, var2, BodyGroup.RIGHT_FOOT, var6 + RIGHT_LEG_X, var7 + FOOT_Y, FOOT_W, FOOT_H, var8);
       drawHoverTooltip(var3, var1, var2, var6, var7);
@@ -137,11 +130,7 @@ public final class LimbHud {
    }
 
    private static BodyGroup hovered(int var0, int var1, int var2, int var3) {
-      if (in(var0, var1, var2 + LEFT_HAND_X, var3 + HAND_Y, HAND_W, HAND_H)) {
-         return BodyGroup.LEFT_HAND;
-      } else if (in(var0, var1, var2 + RIGHT_HAND_X, var3 + HAND_Y, HAND_W, HAND_H)) {
-         return BodyGroup.RIGHT_HAND;
-      } else if (in(var0, var1, var2 + LEFT_LEG_X, var3 + FOOT_Y, FOOT_W, FOOT_H)) {
+      if (in(var0, var1, var2 + LEFT_LEG_X, var3 + FOOT_Y, FOOT_W, FOOT_H)) {
          return BodyGroup.LEFT_FOOT;
       } else if (in(var0, var1, var2 + RIGHT_LEG_X, var3 + FOOT_Y, FOOT_W, FOOT_H)) {
          return BodyGroup.RIGHT_FOOT;

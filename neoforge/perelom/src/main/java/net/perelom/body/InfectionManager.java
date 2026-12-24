@@ -93,7 +93,12 @@ public class InfectionManager {
    public static boolean hasActiveBites(ServerPlayer var0) {
       for (BodyPart var4 : BodyPart.values()) {
          BodyPartData var5 = BodyDamageAPI.getPartData(var0, var4);
-         if (var5 != null && var5.hasInjury() && (var5.getInjuryType() == InjuryType.BITE || var5.getInjuryType() == InjuryType.OPEN_WOUND)) {
+         if (var5 != null
+            && var5.hasInjury()
+            && (var5.getInjuryType() == InjuryType.BITE
+               || var5.getInjuryType() == InjuryType.OPEN_WOUND
+               || var5.getInjuryType() == InjuryType.GUNSHOT
+               || var5.getInjuryType() == InjuryType.ARROW_WOUND)) {
             return true;
          }
       }

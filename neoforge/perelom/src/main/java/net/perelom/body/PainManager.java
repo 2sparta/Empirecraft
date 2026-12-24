@@ -20,6 +20,8 @@ public final class PainManager {
                case OPEN_FRACTURE -> 1.0F;
                case BURN -> 0.65F;
                case OPEN_WOUND -> 0.55F;
+               case GUNSHOT -> 0.7F;
+               case ARROW_WOUND -> 0.5F;
                case BITE -> 0.45F;
                default -> 0.3F;
             };
