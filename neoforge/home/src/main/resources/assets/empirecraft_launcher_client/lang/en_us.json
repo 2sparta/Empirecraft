@@ -18,5 +18,8 @@
   "empirecraft.home.framing_tip": "Switch between a close portrait and full body",
   "empirecraft.home.armor_tip": "Show or hide the last armor equipped on our server",
   "empirecraft.home.armor_cached": "Last equipment synced from server",
-  "empirecraft.home.armor_empty": "Join the server to save your armor"
+  "empirecraft.home.armor_empty": "Join the server to save your armor",
+  "empirecraft.home.address": "Server address",
+  "empirecraft.home.address_hint": "IP:port",
+  "empirecraft.home.address_tip": "Enter the server IP here. The Play on the server button connects to it."
 }

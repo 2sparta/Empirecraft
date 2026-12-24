@@ -18,5 +18,8 @@
   "empirecraft.home.framing_tip": "Переключить крупный план и полный рост",
   "empirecraft.home.armor_tip": "Показать или скрыть последний комплект брони с нашего сервера",
   "empirecraft.home.armor_cached": "Последний комплект с сервера",
-  "empirecraft.home.armor_empty": "Зайди на сервер, чтобы сохранить броню"
+  "empirecraft.home.armor_empty": "Зайди на сервер, чтобы сохранить броню",
+  "empirecraft.home.address": "Адрес сервера",
+  "empirecraft.home.address_hint": "IP:порт",
+  "empirecraft.home.address_tip": "Впиши сюда IP сервера. Кнопка «Играть на сервере» подключает именно к нему."
 }
