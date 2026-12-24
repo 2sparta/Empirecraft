@@ -1,0 +1,98 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 20
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 10
+    },
+    {
+      "item": {
+        "item": "minecraft:nether_star"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:hay_block"
+      },
+      "count": 3
+    },
+    {
+      "item": {
+        "item": "minecraft:leather"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:rabbit_hide"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:blaze_rod"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:skeleton_skull"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:zombie_head"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:creeper_head"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:gold_ingot"
+      },
+      "count": 10
+    },
+    {
+      "item": {
+        "item": "minecraft:emerald"
+      },
+      "count": 5
+    },
+    {
+      "item": {
+        "item": "minecraft:lead"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:saddle"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "qkl:colt1860_cowboy"
+  },
+  "type": "tacz:gun_smith_table_crafting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

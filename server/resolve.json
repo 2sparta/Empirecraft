@@ -948,21 +948,21 @@
     "note": "1.21.1 port: RenderFrameEvent.Pre/Post + ClientTickEvent.Pre/Post (RenderTickEvent removed), Checkbox.builder, OptionsScreen moved to screens.options, ClientLevel.getEntityCount; JFR profile unchanged"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.3.jar",
+    "jar": "empirecraft-content-policy-1.2.4.jar",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "02233f3fc42488fc8c6da8c4db25e526376e188f44ace9f90a8fec9a0724cdf8",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync"
+    "sha256": "5d2dc6f60f35baf8e59a577d6177a79b08f4831a2343d7ed5307aae95ef665de",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.3.jar",
+    "jar": "empirecraft-content-policy-1.2.4.jar",
     "key": "Empirecraft Content Policy",
     "kind": "own",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "02233f3fc42488fc8c6da8c4db25e526376e188f44ace9f90a8fec9a0724cdf8"
+    "sha256": "5d2dc6f60f35baf8e59a577d6177a79b08f4831a2343d7ed5307aae95ef665de"
   },
   {
     "jar": "empirecraft-content-trim-1.0.1.jar",
@@ -2644,7 +2644,7 @@
     "modrinth": null,
     "curseforge": null,
     "resolution": "ADDED",
-    "note": "Timeless & Classics Guns: Zero 1.2.0-hotfix2 (NeoForge 1.21.1, ліцензія GPL3 / CC BY-NC-ND 4.0), jar не змінено; паки зброї лежать у теці tacz/ (KhanPowder v0.9.23)",
-    "sha256": "b7e1ce718ae38d62fa20d50708038265128350c1f9b363c21ca084613c8d6ce1"
+    "note": "Timeless & Classics Guns: Zero 1.2.0-hotfix2 (NeoForge 1.21.1, ліцензія GPL3 / CC BY-NC-ND 4.0), jar обрізано: вбудований tacz_default_gun лишає тільки верстаки (index/data/display/geo/textures blocks, recipe_filters, дефолтні скрипти/анімації/звуки), усі дефолтні пушки/патрони/обвіси/рецепти вирізано; паки зброї в теці tacz/ (лишаються тільки qkl fk15/fk15p + 16mm)",
+    "sha256": "ce4e683c5fab1839f6eaac5b41193b296155fda3f91a6a031aa45ce6ff476718"
   }
 ]
