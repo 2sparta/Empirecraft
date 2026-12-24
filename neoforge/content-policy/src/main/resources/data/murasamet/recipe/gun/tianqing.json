@@ -1,0 +1,44 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 64
+    },
+    {
+      "item": {
+        "tag": "c:ingots/gold"
+      },
+      "count": 5
+    },
+    {
+      "item": {
+        "tag": "minecraft:logs"
+      },
+      "count": 24
+    },
+    {
+      "item": {
+        "item": "minecraft:blue_dye"
+      },
+      "count": 6
+    },
+    {
+      "item": {
+        "item": "minecraft:white_dye"
+      },
+      "count": 6
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "murasamet:tianqing"
+  },
+  "type": "tacz:gun_smith_table_crafting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

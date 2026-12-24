@@ -1,0 +1,38 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:ingots/gold"
+      },
+      "count": 64
+    },
+    {
+      "item": {
+        "tag": "c:ingots/netherite"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 270
+    },
+    {
+      "item": {
+        "tag": "c:rods/blaze"
+      },
+      "count": 5
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "murasamet:ptrs"
+  },
+  "type": "tacz:gun_smith_table_crafting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "tacz:nbt",
+      "items": [
+        "tacz:modern_kinetic_gun"
+      ],
+      "nbt": "{GunId:\"murasamet:rpg7_og7he\"}",
+      "partial": true
+    }
+  ],
+  "result": {
+    "id": "tacz:modern_kinetic_gun",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": "{GunCurrentAmmoCount:0,GunFireMode:\"SEMI\",GunId:\"murasamet:rpg7_pg7heat\",HasBulletInBarrel:0b}"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

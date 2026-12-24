@@ -1,0 +1,42 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:gems/diamond"
+      },
+      "count": 24
+    },
+    {
+      "item": {
+        "tag": "c:ingots/gold"
+      },
+      "count": 48
+    },
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 128
+    },
+    {
+      "item": {
+        "tag": "c:gems/quartz"
+      },
+      "count": 64
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "murasamet:tdf97ar",
+    "attachments": {
+      "scope": "murasamet:sight_rp355",
+      "laser": "murasamet:laser_module"
+    }
+  },
+  "type": "tacz:gun_smith_table_crafting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

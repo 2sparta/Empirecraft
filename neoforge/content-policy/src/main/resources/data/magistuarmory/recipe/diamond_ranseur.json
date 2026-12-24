@@ -13,12 +13,12 @@
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_ranseur",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_ranseur"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

@@ -6,7 +6,7 @@
   ],
   "key": {
     "m": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:gems/diamond"
     },
     "t": {
       "item": "magistuarmory:diamond_shortsword"
@@ -16,12 +16,12 @@
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_guisarme",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_guisarme"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

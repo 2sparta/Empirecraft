@@ -8,16 +8,16 @@
       "item": "magistuarmory:diamond_shortsword"
     },
     "m": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:gems/diamond"
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_claymore",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_claymore"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "materials": [
+    {
+      "item": {
+        "type": "tacz:nbt",
+        "items": [
+          "tacz:modern_kinetic_gun"
+        ],
+        "nbt": "{GunCurrentAmmoCount:0,GunId:\"murasamet:at4\"}",
+        "partial": true
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "c:ingots/copper"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "tag": "c:gunpowders"
+      },
+      "count": 6
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "murasamet:at4",
+    "ammo_count": 1,
+    "components": {
+      "minecraft:custom_data": "{DummyAmmo:0,HideFlags:16}"
+    }
+  },
+  "type": "tacz:gun_smith_table_crafting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

@@ -7,19 +7,19 @@
   ],
   "key": {
     "m": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:gems/diamond"
     },
     "p": {
       "tag": "magistuarmory:poles"
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_lochaberaxe",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_lochaberaxe"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

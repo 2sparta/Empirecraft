@@ -1,0 +1,50 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 12
+    },
+    {
+      "item": {
+        "tag": "minecraft:logs"
+      },
+      "count": 48
+    },
+    {
+      "item": {
+        "tag": "c:gems/lapis"
+      },
+      "count": 20
+    },
+    {
+      "item": {
+        "tag": "c:gems/diamond"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:white_dye"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:cyan_dye"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "murasamet:mika"
+  },
+  "type": "tacz:gun_smith_table_crafting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

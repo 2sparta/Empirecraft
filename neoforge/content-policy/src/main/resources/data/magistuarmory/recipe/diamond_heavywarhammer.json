@@ -7,22 +7,22 @@
   ],
   "key": {
     "s": {
-      "tag": "forge:rods/wooden"
+      "tag": "c:rods/wooden"
     },
     "m": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:gems/diamond"
     },
     "h": {
       "tag": "magistuarmory:hilts"
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_heavywarhammer",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_heavywarhammer"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

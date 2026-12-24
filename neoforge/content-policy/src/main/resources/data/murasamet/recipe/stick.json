@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "tacz:modern_kinetic_gun"
+  },
+  "result": {
+    "id": "minecraft:stick",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

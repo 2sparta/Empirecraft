@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "result": {
+    "count": 1,
+    "id": "thirtyyearswar:baroque_wheellock_pistol"
+  },
+  "pattern": [
+    "EB ",
+    "DAA",
+    "C  "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "A": {
+      "tag": "c:ingots/steel"
+    },
+    "B": {
+      "tag": "c:nuggets/iron"
+    },
+    "C": {
+      "tag": "c:nuggets/steel"
+    },
+    "D": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

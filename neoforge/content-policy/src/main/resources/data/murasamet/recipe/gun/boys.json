@@ -1,0 +1,38 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:gems/diamond"
+      },
+      "count": 15
+    },
+    {
+      "item": {
+        "tag": "c:ingots/gold"
+      },
+      "count": 32
+    },
+    {
+      "item": {
+        "tag": "c:ingots/netherite"
+      },
+      "count": 1
+    },
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 240
+    }
+  ],
+  "result": {
+    "type": "gun",
+    "id": "murasamet:boys"
+  },
+  "type": "tacz:gun_smith_table_crafting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

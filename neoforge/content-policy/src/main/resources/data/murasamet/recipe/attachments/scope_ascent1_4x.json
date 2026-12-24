@@ -1,0 +1,38 @@
+{
+  "materials": [
+    {
+      "item": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 15
+    },
+    {
+      "item": {
+        "tag": "c:ingots/copper"
+      },
+      "count": 5
+    },
+    {
+      "item": {
+        "tag": "c:dusts/redstone"
+      },
+      "count": 5
+    },
+    {
+      "item": {
+        "tag": "c:glass_blocks"
+      },
+      "count": 5
+    }
+  ],
+  "result": {
+    "type": "attachment",
+    "id": "murasamet:scope_ascent1_4x"
+  },
+  "type": "tacz:gun_smith_table_crafting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

@@ -7,15 +7,15 @@
     "item": "minecraft:netherite_ingot"
   },
   "result": {
-    "item": "magistuarmory:netherite_chivalrylance",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:netherite_chivalrylance"
   },
   "template": {
     "item": "minecraft:netherite_upgrade_smithing_template"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

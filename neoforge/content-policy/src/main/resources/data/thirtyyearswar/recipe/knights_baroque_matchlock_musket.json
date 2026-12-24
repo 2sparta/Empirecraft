@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "result": {
+    "count": 1,
+    "id": "thirtyyearswar:baroque_matchlock_musket"
+  },
+  "pattern": [
+    "CB ",
+    "AAA",
+    "DD "
+  ],
+  "key": {
+    "A": {
+      "tag": "c:ingots/steel"
+    },
+    "B": {
+      "tag": "c:strings"
+    },
+    "C": {
+      "tag": "c:nuggets/steel"
+    },
+    "D": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

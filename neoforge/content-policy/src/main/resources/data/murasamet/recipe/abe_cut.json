@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "P": {
+      "tag": "c:gunpowders"
+    }
+  },
+  "pattern": [
+    "RI",
+    "LP"
+  ],
+  "result": {
+    "id": "tacz:modern_kinetic_gun",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": "{DummyAmmo:0,GunCurrentAmmoCount:2,GunFireMode:\"SEMI\",GunId:\"murasamet:abe_pipe_gun\",HasBulletInBarrel:0b,HideFlags:16}"
+    }
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

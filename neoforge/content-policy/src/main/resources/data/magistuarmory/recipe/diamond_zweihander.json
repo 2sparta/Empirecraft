@@ -10,19 +10,19 @@
       "item": "magistuarmory:diamond_shortsword"
     },
     "m": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:gems/diamond"
     },
     "h": {
       "tag": "magistuarmory:hilts"
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_zweihander",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_zweihander"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

@@ -7,19 +7,19 @@
   ],
   "key": {
     "m": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:gems/diamond"
     },
     "h": {
       "tag": "magistuarmory:hilts"
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_katzbalger",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_katzbalger"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

@@ -7,7 +7,7 @@
   ],
   "key": {
     "m": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:gems/diamond"
     },
     "p": {
       "tag": "magistuarmory:poles"
@@ -17,12 +17,12 @@
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_chivalrylance",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_chivalrylance"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }

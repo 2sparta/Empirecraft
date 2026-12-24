@@ -1,7 +1,7 @@
 {
 	"guns": {
 		"baroque_matchlock_musket": {
-			"enabled": true,
+			"enabled": false,
 			"durability": 250,
 			"reloadTicks": 45,
 			"cooldownTicks": 80,
@@ -11,7 +11,7 @@
 			"armorPiercing": 50
 		},
 		"baroque_wheellock_pistol": {
-			"enabled": true,
+			"enabled": false,
 			"durability": 200,
 			"reloadTicks": 59,
 			"cooldownTicks": 40,

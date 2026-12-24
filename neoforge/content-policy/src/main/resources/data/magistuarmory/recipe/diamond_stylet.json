@@ -7,19 +7,19 @@
   ],
   "key": {
     "m": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:gems/diamond"
     },
     "h": {
       "tag": "magistuarmory:hilts"
     }
   },
   "result": {
-    "item": "magistuarmory:diamond_stylet",
-    "count": 1
+    "count": 1,
+    "id": "magistuarmory:diamond_stylet"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:false"
+      "type": "neoforge:false"
     }
   ]
 }
