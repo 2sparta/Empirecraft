@@ -10,7 +10,8 @@ public class InjuryManager {
    public static InjuryManager.InjuryResult calculateInjury(
       InjuryType var0, int var1, DamageAnalyzer.DamageCategory var2, float var3, RandomSource var4, float var5
    ) {
-      int var6 = Math.max(5, Math.round(var3 * 6.0F));
+      float var9 = var2 == DamageAnalyzer.DamageCategory.FALL ? BodyDamageConfig.FALL_SEVERITY_MULTIPLIER : 6.0F;
+      int var6 = Math.max(5, Math.round(var3 * var9));
       InjuryType var7 = determineIncomingInjuryType(var2, var3, var4, var5);
       if (var7 == InjuryType.NONE) {
          return new InjuryManager.InjuryResult(var0, 0);

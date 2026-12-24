@@ -8,10 +8,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.Level;
 import net.perelom.body.client.ArmorProtection;
 import net.perelom.body.client.GuiplayerhpOverlayRenderer;
 import net.perelom.world.inventory.GuiplayerhpMenu;
+import net.perelom.world.inventory.MedicalSlot;
 
 public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> {
    private static final HashMap<String, Object> guistate = GuiplayerhpMenu.guistate;
@@ -60,6 +62,20 @@ public class GuiplayerhpScreen extends AbstractContainerScreen<GuiplayerhpMenu> 
          GuiplayerhpOverlayRenderer.drawGroupOverlays(var1, this.entity, this.leftPos, this.topPos);
       }
       RenderSystem.disableBlend();
+   }
+
+   protected void renderSlot(GuiGraphics var1, Slot var2) {
+      if (ArmorProtection.enabled && var2 instanceof MedicalSlot) {
+         return;
+      }
+      super.renderSlot(var1, var2);
+   }
+
+   protected void renderTooltip(GuiGraphics var1, int var2, int var3) {
+      if (ArmorProtection.enabled && this.hoveredSlot instanceof MedicalSlot) {
+         return;
+      }
+      super.renderTooltip(var1, var2, var3);
    }
 
    public boolean keyPressed(int var1, int var2, int var3) {

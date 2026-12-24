@@ -55,6 +55,10 @@ public final class VitalsManager {
             var3 += 50.0F - var2;
          }
 
+         if (var1.isKnockedOut()) {
+            var3 = Math.max(var3, BodyDamageConfig.CONSCIOUSNESS_WAKE_THRESHOLD + 5.0F);
+         }
+
          var3 = Math.min(var3, var1.getBlood() / BodyDamageConfig.BLOOD_MAX_LITERS * 100.0F);
       }
 

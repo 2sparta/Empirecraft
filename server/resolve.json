@@ -948,21 +948,21 @@
     "note": "1.21.1 port: RenderFrameEvent.Pre/Post + ClientTickEvent.Pre/Post (RenderTickEvent removed), Checkbox.builder, OptionsScreen moved to screens.options, ClientLevel.getEntityCount; JFR profile unchanged"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.6.jar",
+    "jar": "empirecraft-content-policy-1.2.7.jar",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
-    "sha256": "f3925dc0c0505bd43b984bafe966b5f9cafeb64993f921987e2a3e7b45ba8cf3",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored; 1.2.6: murasamet blunderbuss restored (index + recipe)"
+    "sha256": "ded80f012c37806da93ac51d801d7a6c23e9c74b88d4570ee5454459691de216",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored; 1.2.6: murasamet blunderbuss restored (index + recipe) ; 1.2.7: весь контент TACZ зібрано в одну вкладку креативу tacz:other (інші вкладки TACZ не реєструються)"
   },
   {
-    "jar": "empirecraft-content-policy-1.2.6.jar",
+    "jar": "empirecraft-content-policy-1.2.7.jar",
     "key": "Empirecraft Content Policy",
     "kind": "own",
-    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored; 1.2.6: murasamet blunderbuss restored (index + recipe)",
+    "note": "1.21.1: recipe blockers use neoforge:conditions/neoforge:false, c: tags, biome modifiers under neoforge/; 1.2.3 drops null removal stubs from TACZ client sync; 1.2.4: TACZ default pack trimmed to workbenches, qkl keeps only fk15/fk15p + 16mm ammo, murasamet guns removed; 1.2.5: murasamet handgonne/brownbess (+bayonet_musket, powder_and_bullet) restored; 1.2.6: murasamet blunderbuss restored (index + recipe) ; 1.2.7: весь контент TACZ зібрано в одну вкладку креативу tacz:other (інші вкладки TACZ не реєструються)",
     "mr_status": "NONE",
     "cf_status": "NONE",
-    "sha256": "f3925dc0c0505bd43b984bafe966b5f9cafeb64993f921987e2a3e7b45ba8cf3"
+    "sha256": "ded80f012c37806da93ac51d801d7a6c23e9c74b88d4570ee5454459691de216"
   },
   {
     "jar": "empirecraft-content-trim-1.0.1.jar",
@@ -1170,14 +1170,14 @@
     "note": "1.21.1 port of pack-fixes; embeds the uk/ru translation pack under builtin/translations; flag renderers (VS/Sable) dropped"
   },
   {
-    "jar": "empirecraft-perelom-1.21.1-1.4.21.jar",
+    "jar": "empirecraft-perelom-1.21.1-1.4.22.jar",
     "key": "perelom",
     "modrinth": null,
     "curseforge": null,
     "kind": "own",
-    "sha256": "b51d49999043a032e327dc0e661cb7d76efba495fb5cbb2f5d067075625a9b45",
+    "sha256": "b2f19fe7775cc5dd1869ea49817bb83609d432a190c7a5ec004051e8d86a709c",
     "resolution": "OWN_PORT",
-    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional; 1.4.21: увімкнений показ броні ховає також іконки пошкоджень (Foreground overlay)."
+    "note": "Система пошкоджень частин тіла: канал OpenplayerhpMessage реєструється без optional() (NeoForge 21.1 інакше не дає надсилати payload), clientbound BodyDamageSyncPacket лишається optional; 1.4.21: увімкнений показ броні ховає також іконки пошкоджень (Foreground overlay). ; 1.4.22: режим показу броні ховає й предмети лікування в слотах тіла; м'якші травми від падіння (перелом з 8 блоків, менша тяжкість) і гарантоване пробудження при нокауті"
   },
   {
     "jar": "empirecraft-potato-1.0.0.jar",
@@ -2537,7 +2537,7 @@
     "note": "отказываемся целиком; паруса и корпус — Create: Aeronautics / Sable"
   },
   {
-    "jar": "weaversparadise-1.6.4-empirecraft.14.jar",
+    "jar": "weaversparadise-1.6.4-empirecraft.15.jar",
     "key": "weaversparadise",
     "modrinth": "weavers-paradise",
     "curseforge": "weavers-paradise",
@@ -2552,8 +2552,8 @@
     "mr_status": "OK",
     "cf_status": "OK",
     "cf_file": "weaversparadise-1.6.4.jar",
-    "sha256": "ab6fef1fd74e79a8b5a7ddb704616d37d51a0327e59b220516e7f48d4e7f7d94",
-    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді."
+    "sha256": "957b1ad07cb8427df9d58f59fc009aebe026e5f3d10684dfce7fb062136cb830",
+    "note": "Апстрім 1.6.4 патчено під Empirecraft (MIT/ARR-контент вирізано з рецептів): 6 рецептів прибрано, 132 лишилось; modern/pride/jeans більше не крафтяться. Java-хук spool silk не застосовано (--skip-hooks), станок у апстрім-вигляді. ; empirecraft.15: прибрано вкладку креативу «Weavers Paradise: Dye» з усіма бутильованими барвниками (вони лишаються результатом станції шаблонів)"
   },
   {
     "jar": "wonderoussea-1.0.4-empirecraft.2-forge-1.20.1.jar",

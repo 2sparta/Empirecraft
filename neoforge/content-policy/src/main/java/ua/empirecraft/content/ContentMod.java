@@ -9,6 +9,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /** Content policy: blocked mobs never join, blocked blocks can neither be placed nor opened. */
@@ -22,6 +23,13 @@ public final class ContentMod {
         game.addListener(this::interact);
         game.addListener(this::place);
         game.addListener(this::placeMulti);
+        modBus.addListener(this::fillTaczTab);
+    }
+
+    private void fillTaczTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().location().toString().equals("tacz:other")) {
+            TaczCreativeTabs.fill(event);
+        }
     }
 
     private void join(EntityJoinLevelEvent event) {

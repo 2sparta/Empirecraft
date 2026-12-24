@@ -28,10 +28,11 @@ public class BodyDamageConfig {
    public static float CHANCE_SCRATCH_LIGHT = 0.65F;
    public static float CHANCE_BITE_BEAST = 0.55F;
    public static float CHANCE_FRACTURE_HEAVY = 0.5F;
-   public static float FALL_FRACTURE_START_DAMAGE = 3.0F;
-   public static float FALL_FRACTURE_CHANCE = 0.4F;
+   public static float FALL_FRACTURE_START_DAMAGE = 5.0F;
+   public static float FALL_FRACTURE_CHANCE = 0.3F;
    public static float FALL_MAJOR_FRACTURE_CHANCE = 0.8F;
-   public static float FALL_LIGHT_SCRATCH_CHANCE = 0.35F;
+   public static float FALL_LIGHT_SCRATCH_CHANCE = 0.2F;
+   public static float FALL_SEVERITY_MULTIPLIER = 4.0F;
    public static float FALL_DOUBLE_LEG_FRACTURE_THRESHOLD = 12.0F;
    public static float FALL_DOUBLE_LEG_FRACTURE_CHANCE = 0.5F;
    public static float FALL_INSTANT_DEATH_DAMAGE = 14.0F;

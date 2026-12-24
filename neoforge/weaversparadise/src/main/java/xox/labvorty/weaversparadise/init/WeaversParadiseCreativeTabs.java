@@ -322,66 +322,6 @@ public class WeaversParadiseCreativeTabs {
          .displayItems((parameters, output) -> {})
          .build()
    );
-   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DYES_TAB = CREATIVE_MODE_TABS.register(
-      "dyes_tab",
-      () -> CreativeModeTab.builder()
-         .title(Component.translatable("itemGroup.weaversparadise.dye"))
-         .icon(() -> ((Item)WeaversParadiseItems.BOTTLED_DYE.get()).getDefaultInstance())
-         .displayItems((parameters, output) -> {
-            for (ItemStack stack : List.of(WeaversParadiseItems.BOTTLED_DYE.toStack(), WeaversParadiseItems.DYE_CORE.toStack())) {
-               for (String type : WeaversUtilities.dyeTypes) {
-                  if (type.equals("redstone")) {
-                     for (int i = 0; i <= 15; i++) {
-                        ItemStack item = stack.copy();
-                        int color = Mth.lerpInt(i / 15.0F, 100, 255);
-                        int index = i;
-                        CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> {
-                           tag.putString("dyeType", type);
-                           tag.putInt("lightValue", index);
-                           tag.putInt("colorRedOne", color);
-                           tag.putInt("colorGreenOne", 0);
-                           tag.putInt("colorBlueOne", 0);
-                        });
-                        output.accept(item);
-                     }
-                  } else if (type.equals("lamp")) {
-                     for (int i = 0; i <= 15; i++) {
-                        ItemStack item = stack.copy();
-                        int index = i;
-                        CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> {
-                           tag.putString("dyeType", type);
-                           tag.putInt("lightValue", index);
-                           tag.putInt("colorRedOne", 255);
-                           tag.putInt("colorGreenOne", 255);
-                           tag.putInt("colorBlueOne", 255);
-                        });
-                        output.accept(item);
-                     }
-                  } else if (type.equals("polychromatic")) {
-                     ItemStack item = stack.copy();
-                     CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> {
-                        tag.putString("dyeType", type);
-                        tag.putInt("colorRedOne", 255);
-                        tag.putInt("colorGreenOne", 0);
-                        tag.putInt("colorBlueOne", 0);
-                     });
-                     output.accept(item);
-                  } else {
-                     ItemStack item = stack.copy();
-                     CustomData.update(DataComponents.CUSTOM_DATA, item, tag -> {
-                        tag.putString("dyeType", type);
-                        tag.putInt("colorRedOne", 255);
-                        tag.putInt("colorGreenOne", 255);
-                        tag.putInt("colorBlueOne", 255);
-                     });
-                     output.accept(item);
-                  }
-               }
-            }
-         })
-         .withTabsBefore(new ResourceLocation[]{QUALITY_MATERIALS_TAB.getId()})
-         .build()
-   );
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ITEMS_TAB = CREATIVE_MODE_TABS.register(
       "items_tab",
       () -> ExpandableCreativeTab.builder()
@@ -443,7 +383,7 @@ public class WeaversParadiseCreativeTabs {
                output.accept(WeaversParadiseItems.ARMOR_LOOTBOX);
             }
          )
-         .withTabsBefore(new ResourceLocation[]{DYES_TAB.getId()})
+         .withTabsBefore(new ResourceLocation[]{QUALITY_MATERIALS_TAB.getId()})
          .build()
    );
 
