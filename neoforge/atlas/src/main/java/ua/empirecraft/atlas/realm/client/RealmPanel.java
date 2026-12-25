@@ -97,7 +97,7 @@ public final class RealmPanel {
         Frame.rule(g, left + 8, right - 8, faceBottom + 5);
 
         // what is known
-        int buttons = r.own() ? 0 : 46, listTop = faceBottom + 10, listBottom = bottom - 5 - buttons;
+        int buttons = asks(r) ? 46 : 0, listTop = faceBottom + 10, listBottom = bottom - 5 - buttons;
         ui.clip(left + 3, listTop, right - 3, listBottom);
         int start = listTop - scroll;
         y = start;
@@ -129,7 +129,7 @@ public final class RealmPanel {
             g.fill(right - 5, listTop, right - 3, listBottom, 0x50000000);
             g.fill(right - 5, at, right - 3, at + thumb, MapTheme.ACCENT_DIM);
         }
-        if (!r.own()) buttons(ui, r, actions);
+        if (asks(r)) buttons(ui, r, actions);
     }
 
     private static List<String> lines(Font font, String text, int width, int most) {
@@ -151,6 +151,12 @@ public final class RealmPanel {
         }
         g.fill(left + 8, y + height - 1, right - 8, y + height, 0x30C9A060);
         return y + height;
+    }
+
+    /** Whether there is still something to ask of this country. */
+    private static boolean asks(Realm r) {
+        Desk desk = RealmBook.INSTANCE.desk();
+        return !r.own() && ((r.known() & Topic.ALL) != Topic.ALL || r.id().equals(desk.spyTarget()));
     }
 
     private void buttons(Ui ui, Realm r, Actions actions) {

@@ -132,8 +132,9 @@ public final class StrategyMapUi {
     private static void act(Runnable action){try{message="";action.run();}catch(RuntimeException failure){message=Objects.toString(failure.getMessage(),"Дія недоступна");}}
     private static void button(Object g,String label,int x,int y,int width,boolean active,Runnable action,int mx,int my) {
         boolean hover=mx>=x&&mx<x+width&&my>=y&&my<y+18;
-        fill(g,x,y,x+width,y+18,active?0xff394b44:hover?0xff3b4140:0xff242f32);
-        fill(g,x,y,x+width,y+1,active?0xffd4ba7e:0xff76654b);
+        fill(g,x,y,x+width,y+18,active?0xff5f431f:hover?0xff4a3720:0xff30241a);
+        int edge=active||hover?0xffe8c77e:0xff8a6a3e;
+        fill(g,x,y,x+width,y+1,edge);fill(g,x,y+17,x+width,y+18,edge);fill(g,x,y,x+1,y+18,edge);fill(g,x+width-1,y,x+width,y+18,edge);
         text(g,trim(label,width-8),x+4,y+5,active?0xffe9d5a5:0xffd5cfbe);
         hits.add(new Hit(x,y,width,18,action));
     }
@@ -166,7 +167,7 @@ public final class StrategyMapUi {
             .map(next->new Option(next.label,next==mode,()->choose(next))).toList();
         int x=StrategyLayout.LEFT,w=layout.menuWidth(),y=StrategyLayout.MENU_TOP,rows=layout.menuRows(options.size());
         menuScroll=Math.min(menuScroll,options.size()-rows);
-        fill(g,x,y,x+w,y+rows*StrategyLayout.ROW,0xff182328);
+        fill(g,x,y,x+w,y+rows*StrategyLayout.ROW,0xff1c1511);
         for (int i=0;i<rows;i++) {
             var option=options.get(menuScroll+i);
             button(g,(option.active()?"✓ ":"")+option.label(),x+2,y+i*StrategyLayout.ROW+1,w-4,
@@ -177,10 +178,10 @@ public final class StrategyMapUi {
     private static void drawPanel(Object g,StrategyLayout layout,int mx,int my) {
         int left=StrategyLayout.LEFT, top=layout.panelTop(), right=left+layout.panelWidth(), bottom=layout.panelBottom();
         if (bottom<=top+26) return;
-        fill(g,left,top,right,bottom,0xff172226);
-        fill(g,left,top,right,top+27,0xff243135);
+        fill(g,left,top,right,bottom,0xff1c1511);
+        fill(g,left,top,right,top+27,0xff2c2118);
         fill(g,left,top,right,top+1,0xffb99a61);
-        fill(g,left,top+26,right,top+27,0xff44514e);
+        fill(g,left,top+26,right,top+27,0xff5c4730);
         String title=switch(panel){
             case COUNTRY -> mode.environmental()?mode.label:"Володіння та правителі";
             case ROUTES -> "Накази та маршрути";
@@ -206,13 +207,13 @@ public final class StrategyMapUi {
         if (reply==null) return;
         entry=Math.min(entry,reply.entries().size()-1);var selected=reply.entries().get(entry);
         if (mode.environmental()) {
-            fill(g,14,68,w-2,91,0xff263737);
+            fill(g,14,68,w-2,91,0xff33271b);
             label(g,selected.name(),75,w,0xffefdca9);
             var lines=new ArrayList<String>();
             for(String paragraph:selected.detail().split("\\R")) lines.addAll(wrap(paragraph,w-22));
             int y=101, rows=layout.rows(y,15);
             scroll=Math.min(scroll,Math.max(0,lines.size()-rows));
-            for(int i=scroll;i<lines.size()&&i<scroll+rows;i++){label(g,lines.get(i),y,w,0xffb8ccc2);y+=15;}
+            for(int i=scroll;i<lines.size()&&i<scroll+rows;i++){label(g,lines.get(i),y,w,0xffd8ccb2);y+=15;}
             return;
         }
         if(reply.entries().size()>1)button(g,(entry+1)+"/"+reply.entries().size()+" ›",w-63,62,61,false,()->{entry=(entry+1)%reply.entries().size();scroll=0;},mx,my);
@@ -263,8 +264,8 @@ public final class StrategyMapUi {
         int w=layout.panelWidth();
         if(!RecruitsMapTools.available()){label(g,"Потрібен Recruits",70,w,0xffbbb29d);return;}
         if(!edit.isEmpty()) {
-            label(g,edit.equals("transfer")?"Передати гравцеві онлайн:":edit.equals("delete")?"Для видалення введіть ТАК:":edit.startsWith("point/")?"Назва точки:":"Назва маршруту:",67,w,0xffc1cdbb);
-            fill(g,14,82,w-2,102,0xff101b20);text(g,trim(input+"_",w-30),19,88,0xffefd8a0);
+            label(g,edit.equals("transfer")?"Передати гравцеві онлайн:":edit.equals("delete")?"Для видалення введіть ТАК:":edit.startsWith("point/")?"Назва точки:":"Назва маршруту:",67,w,0xffd8ccb2);
+            fill(g,14,82,w-2,102,0xff140e0a);text(g,trim(input+"_",w-30),19,88,0xffefd8a0);
             int half=(w-32)/2;
             button(g,"Зберегти",14,108,half,false,StrategyMapUi::finishEdit,mx,my);
             button(g,"Скасувати",18+half,108,half,false,()->edit="",mx,my);return;
@@ -273,7 +274,7 @@ public final class StrategyMapUi {
         button(g,"Завершити вибір",118,64,w-128,false,()->{RecruitsMapTools.drawing(false);RecruitsMapTools.select(null);RouteMapLayer.refresh();},mx,my);
         if(RecruitsMapTools.selected()==null) {
             int y=92;var rows=RecruitsMapTools.routes();
-            if(rows.isEmpty())for(String line:wrap("Створіть маршрут і додайте точки на мапі.",w-24)){label(g,line,y,w,0xffa8b7a7);y+=14;}
+            if(rows.isEmpty())for(String line:wrap("Створіть маршрут і додайте точки на мапі.",w-24)){label(g,line,y,w,0xffa8977c);y+=14;}
             for(int i=scroll;i<rows.size()&&y<layout.panelBottom()-22;i++){Object route=rows.get(i);button(g,RecruitsMapTools.name(route),14,y,w-23,false,
                     ()->{RecruitsMapTools.select(route);scroll=0;RouteMapLayer.refresh();},mx,my);y+=22;}
             return;
@@ -289,7 +290,7 @@ public final class StrategyMapUi {
         int y=155;var points=RecruitsMapTools.points();scroll=Math.min(scroll,Math.max(0,points.size()-layout.rows(y,40)));
         for(int i=scroll;i<points.size()&&y<layout.panelBottom()-40;i++) {
             final int index=i;var point=points.get(i);var position=RecruitsMapTools.position(point);int seconds=RecruitsMapTools.waitSeconds(point);
-            label(g,(i+1)+". "+position.getX()+", "+position.getZ()+" · "+seconds+" с",y,w,0xffbbcabc);
+            label(g,(i+1)+". "+position.getX()+", "+position.getZ()+" · "+seconds+" с",y,w,0xffd8ccb2);
             int step=(w-24)/5,bw=step-3;
             button(g,"↑",14,y+13,bw,false,()->{RecruitsMapTools.move(index,-1);RouteMapLayer.refresh();},mx,my);
             button(g,"↓",14+step,y+13,bw,false,()->{RecruitsMapTools.move(index,1);RouteMapLayer.refresh();},mx,my);
@@ -310,15 +311,15 @@ public final class StrategyMapUi {
         edit="";scroll=0;RouteMapLayer.refresh();
     });}
     private static void fleetPanel(Object g,StrategyLayout layout,int mx,int my) {
-        int y=68,w=layout.panelWidth();label(g,"Стрілка — останній курс руху",y,w,0xffaac4c3);y+=15;
+        int y=68,w=layout.panelWidth();label(g,"Стрілка — останній курс руху",y,w,0xffd8ccb2);y+=15;
         label(g,"Бліда позначка — дані вже застаріли",y,w,0xffa3aa9b);y+=22;
         if(observations.isEmpty()){for(String line:wrap("Кораблі поруч видно автоматично. Для запису позиції наведіть підзорну трубу й натисніть клавішу фіксації (типово L).",w-24)){label(g,line,y,w,0xffd7c18c);y+=14;}return;}
         scroll=Math.min(scroll,Math.max(0,observations.size()-layout.rows(y,72)));
         for(int i=scroll;i<observations.size()&&y<layout.panelBottom()-66;i++){
             var row=observations.get(i);button(g,row.name(),14,y,w-24,false,()->call(bound,"centerOn",row.x(),row.z()),mx,my);
             label(g,row.country()+" · "+ShipMapLayer.flag(row.flagMode()),y+22,w,0xffd0bd92);
-            label(g,ShipMapLayer.motion(row),y+36,w,0xffa7c3c1);
-            label(g,FleetWaypoints.description(row.observed()).replace("Останнє спостереження: ",""),y+50,w,0xff8b9a93);y+=72;
+            label(g,ShipMapLayer.motion(row),y+36,w,0xffbfae8f);
+            label(g,FleetWaypoints.description(row.observed()).replace("Останнє спостереження: ",""),y+50,w,0xffa8977c);y+=72;
         }
     }
     @SubscribeEvent public static void click(ScreenEvent.MouseButtonPressed.Pre event) {

@@ -1,5 +1,9 @@
 package ua.empirecraft.itest;
 
+import ua.empirecraft.atlas.realm.AtlasNet;
+import ua.empirecraft.atlas.realm.Desk;
+import ua.empirecraft.atlas.realm.Realm;
+import ua.empirecraft.atlas.realm.Topic;
 import ua.empirecraft.diplomacy.Deeds;
 import ua.empirecraft.diplomacy.Diplomacy;
 import ua.empirecraft.diplomacy.DocView;
@@ -220,6 +224,11 @@ public final class InGameTest {
             residents(mayor, console);
             return;
         }
+        if ("map".equals(System.getenv("ITEST_ONLY"))) {
+            STEPS.add(() -> run(chief, "town new Розбійники_Вовки"));
+            worldMap(level, admin, chief);
+            return;
+        }
         if ("physics".equals(System.getenv("ITEST_ONLY"))) {
             physics(tramp, console);
             return;
@@ -371,6 +380,7 @@ public final class InGameTest {
         lands(mayor, chief, console, ids);
         residents(mayor, console);
         testDesk(tramp, mayor);
+        worldMap(level, admin, chief);
         if (net.neoforged.fml.ModList.get().isLoaded("modlog")) blockLog(tramp, mayor);
         if (net.neoforged.fml.ModList.get().isLoaded("advancedbackups")) backup(console);
         STEPS.add(() -> {
@@ -4370,6 +4380,124 @@ public final class InGameTest {
             }
     }
 
+    // ---- the world map: discovery, letters, spies ----
+
+    @SuppressWarnings("unchecked")
+    private static <T> T realms(String method, Class<?>[] types, Object... args) {
+        try {
+            Method m = Class.forName("ua.empirecraft.registry.Realms").getDeclaredMethod(method, types);
+            m.setAccessible(true);
+            return (T) m.invoke(null, args);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    private static List<Realm> atlasOf(Probe who) {
+        return realms("view", new Class<?>[] {UUID.class}, who.getUUID());
+    }
+
+    private static Realm onMap(Probe who, UUID country) {
+        return atlasOf(who).stream().filter(one -> one.id().equals(country)).findFirst().orElse(null);
+    }
+
+    private static Desk deskOf(Probe who) {
+        return realms("desk", new Class<?>[] {UUID.class, long.class}, who.getUUID(), System.currentTimeMillis());
+    }
+
+    /** What the button of the map answers: a Component when it was done, a String with the reason when not. */
+    private static Object act(Probe who, AtlasNet.Act act) {
+        return realms("perform", new Class<?>[] {net.minecraft.server.level.ServerPlayer.class, AtlasNet.Act.class, long.class}, who, act, System.currentTimeMillis());
+    }
+
+    /** Puts the player into a chunk and lets them look around. */
+    private static void walk(Probe who, int chunkX, int chunkZ) {
+        who.setPos(chunkX * 16 + 8, 100, chunkZ * 16 + 8);
+        realms("look", new Class<?>[] {net.minecraft.server.level.ServerPlayer.class, String.class, net.minecraft.world.level.ChunkPos.class},
+                who, "minecraft:overworld", new net.minecraft.world.level.ChunkPos(chunkX, chunkZ));
+    }
+
+    private static int seenChunks(Realm realm) {
+        return realm.lands().stream().mapToInt(l -> l.chunks().length).sum();
+    }
+
+    private static void worldMap(ServerLevel level, Probe admin, Probe bandit) {
+        int x = 1600, z = 1600; // chunks: nobody else is near
+        Probe north = probe(level, "itest_north", x * 16 + 8, 100, z * 16 + 8), south = probe(level, "itest_south", (x + 40) * 16 + 8, 100, z * 16 + 8);
+        Probe walker = probe(level, "itest_walker", 0, 100, 0);
+        UUID[] id = new UUID[3];
+        STEPS.add(() -> {
+            run(north, "town new Північне_Князівство");
+            run(south, "town new Південне_Князівство");
+            var store = ua.empirecraft.townyforge.TownyForge.store();
+            id[0] = store.townOf(north.getUUID()).id;
+            id[1] = store.townOf(south.getUUID()).id;
+            id[2] = store.townOf(bandit.getUUID()).id;
+            for (int dx = 0; dx < 12; dx++) for (int dz = 0; dz < 12; dz++) {
+                store.townOf(north.getUUID()).claims.add(ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", x + dx, z + dz));
+                store.townOf(south.getUUID()).claims.add(ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", x + 40 + dx, z + dz));
+            }
+            var gov = States.Field.GOVERNMENT.options.get(0);
+            States.set(id[1], States.Field.GOVERNMENT, gov.id());
+            check(atlasOf(walker).isEmpty(), "somebody without a country starts with an empty map");
+            Realm own = onMap(north, id[0]);
+            check(own != null && own.own() && own.known() == Topic.ALL && seenChunks(own) >= 144, "a citizen sees their own country whole");
+            check(atlasOf(north).size() == 1, "and nobody else's");
+        });
+        STEPS.add(() -> {
+            walk(north, x + 38, z + 5);
+            check(onMap(north, id[1]) == null, "two chunks from the border nothing is seen yet");
+            walk(north, x + 39, z + 5);
+            Realm met = onMap(north, id[1]);
+            check(met != null && met.known() == 0 && met.name().equals("Південне_Князівство") && "itest_south".equals(met.leader().nick()), "a chunk from the border the country, its name and its head appear");
+            check(seenChunks(met) == 21 && met.lands().get(0).open().length > 0, "with the piece of border walked by: " + seenChunks(met));
+            check(met.government().isEmpty() && met.culture().isEmpty() && met.religion().isEmpty() && met.alliance().isEmpty() && met.places().isEmpty(), "the rest stays unknown and is never sent");
+            check(onMap(south, id[0]) == null, "the neighbour noticed nothing");
+            walk(walker, x + 39, z + 5);
+            check(onMap(walker, id[1]) != null, "strangers without a country discover too");
+        });
+        STEPS.add(() -> {
+            check(act(walker, new AtlasNet.Act(AtlasNet.Kind.WRITE, id[1], Topic.ALL, 0, "")) instanceof String, "without a country no letters");
+            check(act(south, new AtlasNet.Act(AtlasNet.Kind.WRITE, id[0], Topic.ALL, 0, "")) instanceof String, "an unseen country gets no letter");
+            check(act(north, new AtlasNet.Act(AtlasNet.Kind.WRITE, id[1], Topic.GOVERNMENT.bit | Topic.BORDERS.bit, Topic.CULTURE.bit, "Пізнаймося")) instanceof Component, "the head writes a letter");
+            check(deskOf(north).letters().size() == 1 && !deskOf(north).letters().get(0).incoming(), "it is on the writer's desk");
+            Desk.Letter in = deskOf(south).letters().get(0);
+            check(in.incoming() && in.want() == (Topic.GOVERNMENT.bit | Topic.BORDERS.bit) && in.give() == Topic.CULTURE.bit && in.note().equals("Пізнаймося"), "and on the other's");
+            check(onMap(north, id[1]).known() == 0, "nothing is learned before the answer");
+            check(act(north, AtlasNet.Act.letter(AtlasNet.Kind.ACCEPT, in.id())) instanceof String, "nobody answers their own letter");
+            check(act(south, AtlasNet.Act.letter(AtlasNet.Kind.ACCEPT, in.id())) instanceof Component, "the other head agrees");
+            Realm there = onMap(north, id[1]), back = onMap(south, id[0]);
+            check(there.known() == (Topic.GOVERNMENT.bit | Topic.BORDERS.bit) && !there.government().isEmpty() && there.culture().isEmpty() && seenChunks(there) >= 144, "the asker knows what was asked, not more");
+            check(back != null && back.known() == Topic.CULTURE.bit && back.lands().isEmpty(), "the other learns what was promised: " + back);
+            check(act(south, new AtlasNet.Act(AtlasNet.Kind.WRITE, id[0], Topic.HOLDINGS.bit, 0, "")) instanceof Component, "now they can write back");
+            check(act(north, AtlasNet.Act.letter(AtlasNet.Kind.REFUSE, deskOf(north).letters().stream().filter(Desk.Letter::incoming).findFirst().orElseThrow().id())) instanceof Component, "and be refused");
+            check(onMap(south, id[0]).known() == Topic.CULTURE.bit, "a refusal teaches nothing");
+        });
+        STEPS.add(() -> {
+            check(act(north, new AtlasNet.Act(AtlasNet.Kind.SPY, id[1], 0, 0, "")) instanceof String, "no spy without the building");
+            server.getPlayerList().op(admin.getGameProfile());
+            run(admin, "emc buildings admin instant secret_chancery Північне_Князівство");
+            check(deskOf(north).chancery(), "the secret chancery stands: " + admin.last());
+            check(act(north, new AtlasNet.Act(AtlasNet.Kind.SPY, id[1], 0, 0, "")) instanceof Component, "a spy leaves");
+            check(act(north, new AtlasNet.Act(AtlasNet.Kind.SPY, id[1], 0, 0, "")) instanceof String, "one at a time");
+            check(id[1].equals(deskOf(north).spyTarget()) && deskOf(north).spyLeft() > 0, "he is on his way");
+            server.getPlayerList().op(north.getGameProfile());
+            run(north, "emc map spy now");
+            server.getPlayerList().deop(north.getGameProfile());
+            wait = 30; // upkeep runs once a second
+        });
+        STEPS.add(() -> {
+            check(onMap(north, id[1]).known() == Topic.ALL && deskOf(north).spyTarget() == null, "the spy returned with everything");
+            check(realms("hidden", new Class<?>[] {UUID.class}, id[2]).equals(Stats.view(id[2]).bandit()), "bands hide from the map");
+            if (Stats.view(id[2]).bandit()) {
+                ua.empirecraft.townyforge.TownyForge.store().towns.get(id[2]).claims.add(ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", x + 80, z));
+                walk(walker, x + 80, z);
+                check(onMap(walker, id[2]) == null, "even to somebody who stands on their land");
+                check(act(bandit, new AtlasNet.Act(AtlasNet.Kind.WRITE, id[1], Topic.ALL, 0, "")) instanceof String, "and write no letters");
+            }
+        });
+    }
+
     private static void persistence() {
         STEPS.add(() -> {
             int before;
@@ -4403,6 +4531,12 @@ public final class InGameTest {
             check(!Rights.common(kyiv, Rights.Right.CHESTS) && Rights.common(kyiv, Rights.Right.BUILD) && Rights.guests(kyiv).contains(guest)
                     && Rights.may(kyiv, guest, Rights.Right.CHESTS) && !Rights.may(kyiv, guest, Rights.Right.DOORS), "rights and guests survive a restart: " + Rights.describe(kyiv, guest));
             check(Rights.openDoors(kyiv), "and the doors open for strangers");
+            UUID south = Countries.byName("Південне_Князівство").orElseThrow().id(), north = UUID.nameUUIDFromBytes("itest:itest_north".getBytes(StandardCharsets.UTF_8));
+            List<Realm> map = realms("view", new Class<?>[] {UUID.class}, north);
+            check(map.stream().anyMatch(one -> one.id().equals(south) && one.known() == Topic.ALL), "what the spy learned survives a restart");
+            UUID walker = UUID.nameUUIDFromBytes("itest:itest_walker".getBytes(StandardCharsets.UTF_8));
+            map = realms("view", new Class<?>[] {UUID.class}, walker);
+            check(map.stream().anyMatch(one -> one.id().equals(south) && one.known() == 0 && seenChunks(one) == 21), "and what was walked by");
             check(States.of(kyiv).culture().equals("rus") && States.of(kyiv).complete(), "culture, religion and government survive a restart: " + States.of(kyiv));
         });
     }

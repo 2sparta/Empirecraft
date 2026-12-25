@@ -309,7 +309,8 @@ final class Realms {
         String own = town.color == null ? "" : town.color.replace("#", "");
         if (own.matches("[0-9a-fA-F]{6}")) return Integer.parseInt(own, 16);
         int hash = town.id.hashCode() * 0x9E3779B9;
-        return Color.HSBtoRGB((hash >>> 20) / 4096f, 0.50f + (hash >>> 12 & 7) * 0.03f, 0.58f + (hash >>> 8 & 7) * 0.035f) & 0xFFFFFF;
+        float hue = 0.17f + (hash >>> 20) / 4096f * 0.90f; // without the ochre of the map's own paper
+        return Color.HSBtoRGB(hue, 0.50f + (hash >>> 12 & 7) * 0.03f, 0.58f + (hash >>> 8 & 7) * 0.035f) & 0xFFFFFF;
     }
 
     // ---- letters and spies ----

@@ -34,7 +34,7 @@ public final class WaypointEditScreen extends Screen {
         panelRight = panelLeft + panelWidth;
         panelBottom = panelTop + panelHeight;
 
-        nameBox = new EditBox(font, panelLeft + 12, panelTop + 24, panelWidth - 24, 18, Component.translatable("atlas.edit.name"));
+        nameBox = new EditBox(font, panelLeft + 12, panelTop + 28, panelWidth - 24, 16, Component.translatable("atlas.edit.name"));
         nameBox.setMaxLength(48);
         nameBox.setValue(waypoint.name == null ? "" : waypoint.name);
         addRenderableWidget(nameBox);
@@ -47,7 +47,7 @@ public final class WaypointEditScreen extends Screen {
         MapTheme.header(graphics, panelLeft, panelTop, panelRight, panelTop + 18);
         graphics.drawString(font, Component.translatable("atlas.screen.edit_waypoint").getString(), panelLeft + 8, panelTop + 5, MapTheme.ACCENT, false);
 
-        graphics.drawString(font, Component.translatable("atlas.edit.name").getString(), panelLeft + 12, panelTop + 14, MapTheme.TEXT_DIM, false);
+        graphics.drawString(font, Component.translatable("atlas.edit.name").getString(), panelLeft + 12, panelTop + 19, MapTheme.TEXT_DIM, false);
         nameBox.render(graphics, mouseX, mouseY, partialTick);
 
         String coords = AtlasText.coords(waypoint.x, waypoint.y, waypoint.z) + " · " + AtlasText.dimension(waypoint.dimension);

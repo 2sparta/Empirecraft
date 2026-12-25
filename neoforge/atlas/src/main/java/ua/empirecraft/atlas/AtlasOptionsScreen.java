@@ -92,10 +92,10 @@ public final class AtlasOptionsScreen extends Screen {
             if (option.left() != null) {
                 String value = value(option, config);
                 int textWidth = font.width(value);
-                MapTheme.button(graphics, font, "−", controlRight - textWidth - 40, rowTop + 1, controlRight - textWidth - 20, rowTop + 17, false, false);
-                graphics.drawString(font, value, controlRight - textWidth - 16, rowTop + 5, MapTheme.ACCENT, false);
+                MapTheme.button(graphics, font, "−", controlRight - textWidth - 46, rowTop + 1, controlRight - textWidth - 28, rowTop + 17, false, false);
+                graphics.drawString(font, value, controlRight - textWidth - 23, rowTop + 5, MapTheme.ACCENT, false);
                 MapTheme.button(graphics, font, "+", controlRight - 18, rowTop + 1, controlRight, rowTop + 17, false, false);
-                hits.add(new MapScreen.Hit(controlRight - textWidth - 40, rowTop + 1, controlRight - textWidth - 20, rowTop + 17, () -> {
+                hits.add(new MapScreen.Hit(controlRight - textWidth - 46, rowTop + 1, controlRight - textWidth - 28, rowTop + 17, () -> {
                     option.left().run();
                     AtlasConfig.save();
                 }));
@@ -105,8 +105,8 @@ public final class AtlasOptionsScreen extends Screen {
                 }));
             } else {
                 boolean state = option.getter().getAsBoolean();
-                MapTheme.button(graphics, font, state ? "◉" : "○", controlRight - 22, rowTop + 1, controlRight, rowTop + 17, false, state);
-                hits.add(new MapScreen.Hit(controlRight - 22, rowTop + 1, controlRight, rowTop + 17, () -> {
+                MapTheme.button(graphics, font, Component.translatable(state ? "atlas.opt.yes" : "atlas.opt.no").getString(), controlRight - 30, rowTop + 1, controlRight, rowTop + 17, false, state);
+                hits.add(new MapScreen.Hit(controlRight - 30, rowTop + 1, controlRight, rowTop + 17, () -> {
                     option.toggle().run();
                     AtlasConfig.save();
                 }));

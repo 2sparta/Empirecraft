@@ -157,7 +157,8 @@ public final class AtlasNet {
 
     /** True when the player's client has this map. */
     public static boolean has(ServerPlayer player) {
-        return player.connection != null && player.connection.hasChannel(RealmData.TYPE);
+        // made-up players of machines have a connection that leads nowhere
+        return player.connection != null && player.connection.getConnection().channel() != null && player.connection.hasChannel(RealmData.TYPE);
     }
 
     public static void send(ServerPlayer player, CustomPacketPayload payload) {

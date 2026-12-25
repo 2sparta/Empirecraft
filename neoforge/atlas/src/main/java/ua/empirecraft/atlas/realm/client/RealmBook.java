@@ -136,12 +136,12 @@ public final class RealmBook implements AtlasNet.Client {
     }
 
     /** The last answer of the server, under the top bar for a few seconds. */
-    public void drawNotice(Ui ui, int width, int top) {
+    public void drawNotice(Ui ui, int from, int to, int top) {
         long age = System.currentTimeMillis() - noticeAt;
         if (notice.isEmpty() || age > 7000) return;
         double fade = Math.min(1, (7000 - age) / 700.0);
-        List<String> lines = Frame.wrap(ui.font, notice, Math.min(300, width - 40));
-        int wide = lines.stream().mapToInt(ui.font::width).max().orElse(0) + 20, left = (width - wide) / 2, high = lines.size() * 10 + 12;
+        List<String> lines = Frame.wrap(ui.font, notice, Math.max(120, Math.min(300, to - from - 40)));
+        int wide = lines.stream().mapToInt(ui.font::width).max().orElse(0) + 20, left = (from + to - wide) / 2, high = lines.size() * 10 + 12;
         var graphics = ui.graphics;
         graphics.flush();
         graphics.pose().pushPose();
@@ -149,7 +149,7 @@ public final class RealmBook implements AtlasNet.Client {
         Frame.panel(graphics, left, top, left + wide, top + high);
         graphics.fill(left + 2, top + 2, left + 5, top + high - 2, noticeGood ? 0xFF7FA85C : 0xFFB3503C);
         int ink = Brush.alpha(noticeGood ? 0xFFDDEBC4 : 0xFFF3C9B8, Math.max(0.1, fade));
-        for (int i = 0; i < lines.size(); i++) graphics.drawCenteredString(ui.font, lines.get(i), width / 2, top + 7 + i * 10, ink);
+        for (int i = 0; i < lines.size(); i++) graphics.drawCenteredString(ui.font, lines.get(i), (from + to) / 2, top + 7 + i * 10, ink);
         graphics.flush();
         graphics.pose().popPose();
     }

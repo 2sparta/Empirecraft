@@ -210,7 +210,7 @@ public final class Terrain {
             int depth = 0;
             while (depth < 14 && y - depth - 1 > chunk.getMinBuildHeight() && !chunk.getFluidState(pos.setY(y - depth - 1)).isEmpty()) depth++;
             pos.setY(y);
-            rgb = Brush.mix(0x7FA3A8, 0x2E5570, Math.min(1, depth / 11.0));
+            rgb = Brush.mix(0x78A9BE, 0x28587F, Math.min(1, depth / 11.0));
             shade = 1;
         } else {
             if (map == MapColor.GRASS || map == MapColor.PLANT || map == MapColor.WOOD || map == MapColor.QUARTZ) {
@@ -346,12 +346,13 @@ public final class Terrain {
         return colour == 0 ? 0 : (int) (255 * cover(region, x, z)) << 24 | colour & 0xFFFFFF;
     }
 
-    private static ResourceLocation picture(Region region, boolean small) {
+    /** Paints the region's picture anew when it is out of date and there is time left in this frame. */
+    private static void picture(Region region, boolean small) {
         boolean stale = small ? region.smallStale : region.largeStale;
         ResourceLocation id = small ? region.small : region.large;
-        if (!stale || id != null && tick - region.redrawn < 10) return id;
+        if (!stale || id != null && tick - region.redrawn < 10) return;
         // a few milliseconds of painting a frame, the rest waits for the next one
-        if (System.nanoTime() > paintUntil || !loaded(region) || region.colours.length == 0) return id != null ? id : small ? region.large : region.small;
+        if (System.nanoTime() > paintUntil || !loaded(region) || region.colours.length == 0) return;
         region.redrawn = tick;
         int side = small ? SMALL : SIDE, step = SIDE / side;
         NativeImage image = new NativeImage(side, side, false);
@@ -382,7 +383,6 @@ public final class Terrain {
         texture.upload(image, true, false);
         if (small) region.smallStale = false;
         else region.largeStale = false;
-        return id;
     }
 
     /** Draws the known land; {@code tint} colours it (white leaves it as it is). Unknown land stays untouched. */
@@ -392,11 +392,20 @@ public final class Terrain {
         paintUntil = System.nanoTime() + 7_000_000;
         int x0 = (int) Math.floor(view.blockX(view.left()) / SIDE), x1 = (int) Math.floor(view.blockX(view.right()) / SIDE);
         int z0 = (int) Math.floor(view.blockZ(view.top()) / SIDE), z1 = (int) Math.floor(view.blockZ(view.bottom()) / SIDE);
+        List<Region> seen = new ArrayList<>();
         for (int rz = z0; rz <= z1; rz++) for (int rx = x0; rx <= x1; rx++) {
             Region region = region(dimension, rx, rz);
-            if (!region.read && !loaded(region) || region.known.isEmpty()) continue;
-            ResourceLocation id = picture(region, small);
-            if (id != null) Brush.image(graphics, id, view.x(rx * (double) SIDE), view.y(rz * (double) SIDE), view.x((rx + 1.0) * SIDE), view.y((rz + 1.0) * SIDE), tint);
+            if ((region.read || loaded(region)) && !region.known.isEmpty()) seen.add(region);
+        }
+        // land without any picture goes first, or the land around the player, which changes all the time, would take every turn
+        List<Region> queue = new ArrayList<>(seen);
+        queue.sort(Comparator.comparingLong(r -> (small ? r.small : r.large) == null ? -1 : r.redrawn));
+        for (Region region : queue) picture(region, small);
+        for (Region region : seen) {
+            ResourceLocation id = small ? region.small : region.large;
+            if (id == null) id = small ? region.large : region.small;
+            double x = region.key.x * (double) SIDE, z = region.key.z * (double) SIDE;
+            if (id != null) Brush.image(graphics, id, view.x(x), view.y(z), view.x(x + SIDE), view.y(z + SIDE), tint);
         }
     }
 

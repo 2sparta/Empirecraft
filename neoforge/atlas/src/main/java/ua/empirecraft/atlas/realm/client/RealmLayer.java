@@ -16,7 +16,7 @@ import ua.empirecraft.atlas.realm.Topic;
  */
 public final class RealmLayer {
     /** Between these scales (pixels for a block) names fade out and holdings fade in. */
-    private static final double FAR = 1.25, NEAR = 1.9;
+    private static final double FAR = 0.9, NEAR = 1.35;
     private static final int GOLD = 0xFFFFD98A, INK = 0xFF1C1008;
 
     /** What the mouse is over: a country, and closer also one of its holdings. */
@@ -155,7 +155,7 @@ public final class RealmLayer {
             Realm.Place place = hover.holding().place();
             lines.add(kind(place.kind()) + (place.capital() ? ", столиця" : "") + " · держава " + realm.name().replace('_', ' '));
         } else lines.add(realm.own() ? "Ваша держава" : "Держава");
-        lines.add(head.title() + (hover.holding() == null ? "" : " " + seat(hover)));
+        lines.add(head.title() + (hover.holding() == null ? "" : " · " + seat(hover)));
         lines.add(head.called());
         if (hover.holding() == null && !realm.own() && realm.known() != Topic.ALL) lines.add("Клацніть, щоб дізнатися більше");
         double size = 8;

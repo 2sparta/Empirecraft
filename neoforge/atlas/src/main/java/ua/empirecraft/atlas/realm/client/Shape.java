@@ -82,7 +82,7 @@ final class Shape {
         double half = width / 2;
         for (float[] line : made.lines) {
             // far away many points fall on one pixel: take every n-th
-            int points = line.length / 2, step = Math.max(1, Math.min(points / 8, (int) (1.2 / (made.perPixel * view.scale()))));
+            int points = line.length / 2, step = Math.max(1, Math.min(points / 8, (int) (Math.max(1.2, (half + soft) * 0.6) / (made.perPixel * view.scale()))));
             boolean loop = line[0] == line[line.length - 2] && line[1] == line[line.length - 1];
             List<double[]> path = new ArrayList<>();
             for (int i = 0; i < points; i += step) path.add(new double[] {view.x(line[i * 2]), view.y(line[i * 2 + 1])});
@@ -142,14 +142,24 @@ final class Shape {
             blur(mine, w, h, radius);
         }
         float[] deep = depth(all, w, h);
+        // where the land goes on unseen its colour thins out over a couple of chunks
+        float[] wideAll = null, wideMine = null;
+        if (!open.isEmpty()) {
+            wideAll = all.clone();
+            wideMine = mine.clone();
+            for (int pass = 0; pass < 2; pass++) {
+                blur(wideAll, w, h, s * 3 / 2);
+                blur(wideMine, w, h, s * 3 / 2);
+            }
+        }
         byte[] fill = new byte[w * h];
         for (int i = 0; i < fill.length; i++) {
             double cover = Math.max(0, Math.min(1, (all[i] - 0.5) * s * 0.9 + 0.5));
             if (cover <= 0) continue;
             double inside = deep[i] / s; // chunks from the border
-            double seenHere = all[i] <= 0 ? 0 : Math.min(1, mine[i] / all[i]);
+            double seenHere = wideAll == null ? 1 : Math.max(0, Math.min(1, (wideMine[i] / Math.max(1e-6, wideAll[i]) - 0.45) * 2.2));
             double alpha = 0.40 + 0.46 * Math.exp(-inside * 1.7);
-            fill[i] = (byte) (int) Math.round(255 * cover * alpha * seenHere * seenHere);
+            fill[i] = (byte) (int) Math.round(255 * cover * alpha * seenHere);
         }
         double per = 16.0 / s, left = minX * 16.0, top = minZ * 16.0;
         return new Made(w, h, fill, left, top, per, lines(all, mine, w, h, left, top, per), middle(seen));
@@ -243,9 +253,22 @@ final class Shape {
                     break;
                 }
             }
+            smooth(loop);
             cut(loop, out);
         }
         return out;
+    }
+
+    /** Takes the small steps of the grid out of a closed line. */
+    private static void smooth(List<float[]> loop) {
+        int n = loop.size() - 1; // the last point is the first one again
+        if (n < 6) return;
+        for (int pass = 0; pass < 4; pass++) {
+            float[][] old = new float[n][];
+            for (int i = 0; i < n; i++) old[i] = loop.get(i).clone();
+            for (int i = 0; i < n; i++) for (int axis = 0; axis < 2; axis++)
+                loop.get(i)[axis] = (old[(i + n - 1) % n][axis] + 2 * old[i][axis] + old[(i + 1) % n][axis]) / 4;
+        }
     }
 
     private static void link(int[] to, List<Integer> starts, int from, int next) {

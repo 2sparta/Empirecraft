@@ -158,7 +158,7 @@ public final class MapScreen extends Screen {
             }
             int left = RealmPanel.WIDTH + 10, right = AtlasConfig.get().mapSidePanel ? SIDEBAR + 10 : 10;
             double roomX = Math.max(120, width - left - right), roomY = height - TOP - BOTTOM - 20;
-            double zoom = Math.min(1.1, Math.min(roomX / ((x1 - x0) * 16.0), roomY / ((z1 - z0) * 16.0)) * 0.85);
+            double zoom = Math.min(0.9, Math.min(roomX / ((x1 - x0) * 16.0), roomY / ((z1 - z0) * 16.0)) * 0.85);
             zoom = Math.max(MIN_ZOOM, zoom);
             fly((x0 + x1) * 8.0 - (left - right) / 2.0 / zoom, (z0 + z1) * 8.0, zoom);
             return;
@@ -205,7 +205,7 @@ public final class MapScreen extends Screen {
         if (hovered != null) waypointTip(hovered);
         else if (hover != null && !dragged) RealmLayer.tooltip(graphics, hover, mouseX, mouseY, width, height, TOP);
         sheet.draw(ui, width, height);
-        RealmBook.INSTANCE.drawNotice(ui, width, TOP + 8);
+        RealmBook.INSTANCE.drawNotice(ui, realmPanel.shown() ? RealmPanel.WIDTH + 10 : 0, config.mapSidePanel && !buttonsHidden ? width - SIDEBAR - 10 : width, TOP + 8);
         ui.drawTip(width, height);
     }
 
