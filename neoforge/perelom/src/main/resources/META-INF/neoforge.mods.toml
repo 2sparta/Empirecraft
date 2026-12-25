@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="perelom"
-version="1.4.31"
+version="1.4.32"
 displayName="Perelom"
 displayURL="https://modrinth.com/mod/perelom"
 credits="Body damage system for Minecraft"

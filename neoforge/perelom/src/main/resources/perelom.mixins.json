@@ -11,7 +11,9 @@
   "client": [
     "RenderChunkRegionFluidMixin",
     "BlockRenderDispatcherFluidMixin",
-    "DownedOverlayMixin"
+    "DownedOverlayMixin",
+    "ItemInHandRendererMixin",
+    "ItemInHandLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
