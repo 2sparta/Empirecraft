@@ -25,6 +25,9 @@ public class BodyDamageEventHandler {
                if (!(var4 < BodyDamageConfig.MIN_DAMAGE_THRESHOLD)) {
                   RandomSource var5 = var2.getRandom();
                   DamageAnalyzer.DamageCategory var6 = DamageAnalyzer.categorize(var3);
+                  if (var6 == DamageAnalyzer.DamageCategory.HAND) {
+                     var4 *= BodyDamageConfig.HAND_HIT_DAMAGE_SCALE;
+                  }
                   BodyPart var7 = BodyPartSelector.selectTargetPart(var2, var6, var5);
                   if (var7 != null) {
                      BodyDamageAPI.damageLimb(var2, var7.getGroup(), var4);
@@ -69,7 +72,7 @@ public class BodyDamageEventHandler {
                         }
                      }
 
-                     if (var13 == 2 && var12.type == InjuryType.NONE && var4 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD && var5.nextFloat() < 0.25F) {
+                     if (var13 == 2 && var6 != DamageAnalyzer.DamageCategory.HAND && var12.type == InjuryType.NONE && var4 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD && var5.nextFloat() < 0.25F) {
                         var12 = new InjuryManager.InjuryResult(InjuryType.FRACTURE, Math.max(5, Math.round(var4 * 4.0F)));
                      }
 
@@ -123,6 +126,7 @@ public class BodyDamageEventHandler {
             var4.setConsciousness(0.0F);
             var4.setShock(100.0F);
             BodyDamageSyncPacket.sendToPlayer(var0);
+            DownedBridge.markDying(var0);
             var0.hurt(var0.damageSources().fellOutOfWorld(), 10000.0F);
             if (BodyDamageConfig.DEBUG_LOGGING) {
                System.out.println("[BodyDamage] INSTANT DEATH | " + var0.getScoreboardName() + " | " + var1.getMsgId() + " | " + var2);

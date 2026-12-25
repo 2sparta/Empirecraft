@@ -7,6 +7,8 @@ public final class Waypoint {
     public int z;
     public int color;
     public String dimension;
+    public boolean visible = true;
+    public boolean death = false;
 
     public Waypoint() {
     }

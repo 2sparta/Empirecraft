@@ -54,6 +54,7 @@ public class InfectionManager {
                            System.out.println("[BodyDamage] Infection lethal - killing player Player=" + var0.getScoreboardName());
                         }
 
+                        DownedBridge.markDying(var0);
                         var0.hurt(var0.damageSources().magic(), 10000.0F);
                      }
                   } else if (var0.tickCount % 40 == 0) {

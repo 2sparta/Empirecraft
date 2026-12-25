@@ -26,6 +26,9 @@ public class BodyDamageConfig {
    public static int CRAWL_WEIGHT_RIGHT_LEG = 3;
    public static int CRAWL_WEIGHT_LEFT_FOOT = 1;
    public static int CRAWL_WEIGHT_RIGHT_FOOT = 1;
+   public static float HAND_HIT_DAMAGE_SCALE = 0.5F;
+   public static float HAND_HIT_SEVERITY_MULTIPLIER = 2.0F;
+   public static float HAND_HIT_BRUISE_CHANCE = 0.75F;
    public static float CHANCE_SCRATCH_LIGHT = 0.65F;
    public static float CHANCE_BITE_BEAST = 0.55F;
    public static float CHANCE_FRACTURE_HEAVY = 0.5F;

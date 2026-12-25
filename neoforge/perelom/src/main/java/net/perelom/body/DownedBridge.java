@@ -54,8 +54,8 @@ public final class DownedBridge {
       }
    }
 
-   /** Death by blood loss: bypasses DownedState's "drop instead of die" once, so the player dies. */
-   public static void killByBloodLoss(ServerPlayer var0) {
+   /** Marks the player as truly dying so DownedState lets the next lethal hit kill (and drops/corpse spawn). */
+   public static void markDying(ServerPlayer var0) {
       resolve();
       if (getData != null && isDyingField != null) {
          try {
@@ -66,7 +66,11 @@ public final class DownedBridge {
          } catch (ReflectiveOperationException | LinkageError var1) {
          }
       }
+   }
 
+   /** Death by blood loss: bypasses DownedState's "drop instead of die" once, so the player dies. */
+   public static void killByBloodLoss(ServerPlayer var0) {
+      markDying(var0);
       var0.kill();
    }
 

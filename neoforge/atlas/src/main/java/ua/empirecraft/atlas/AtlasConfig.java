@@ -17,9 +17,19 @@ public final class AtlasConfig {
     public int minimapSize = 96;
     public double minimapZoom = 2.0;
     public int minimapCorner = 1;
+    public int minimapShape = 1;
+    public boolean minimapRotate = true;
+    public boolean minimapCompass = true;
+    public boolean minimapInfo = true;
     public boolean showWaypoints = true;
+    public boolean minimapEdgeWaypoints = true;
+    public boolean radarHostiles = true;
+    public boolean radarPlayers = true;
+    public boolean radarAnimals = true;
     public double mapZoom = 2.0;
     public boolean deathWaypoint = true;
+    public boolean mapGrid = false;
+    public boolean mapSidePanel = true;
 
     public static AtlasConfig get() {
         return INSTANCE;
@@ -53,8 +63,18 @@ public final class AtlasConfig {
         minimapSize = Math.max(48, Math.min(256, other.minimapSize));
         minimapZoom = Math.max(0.5, Math.min(8.0, other.minimapZoom));
         minimapCorner = Math.floorMod(other.minimapCorner, 4);
+        minimapShape = Math.floorMod(other.minimapShape, 2);
+        minimapRotate = other.minimapRotate;
+        minimapCompass = other.minimapCompass;
+        minimapInfo = other.minimapInfo;
         showWaypoints = other.showWaypoints;
+        minimapEdgeWaypoints = other.minimapEdgeWaypoints;
+        radarHostiles = other.radarHostiles;
+        radarPlayers = other.radarPlayers;
+        radarAnimals = other.radarAnimals;
         mapZoom = Math.max(0.25, Math.min(16.0, other.mapZoom));
         deathWaypoint = other.deathWaypoint;
+        mapGrid = other.mapGrid;
+        mapSidePanel = other.mapSidePanel;
     }
 }

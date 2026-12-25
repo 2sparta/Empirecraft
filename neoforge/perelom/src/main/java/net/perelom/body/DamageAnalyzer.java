@@ -5,6 +5,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Zombie;
 
@@ -34,6 +35,10 @@ public class DamageAnalyzer {
             String var2 = var1.getClass().getSimpleName().toLowerCase();
             if (var1 instanceof Zombie || var1 instanceof Spider || var1 instanceof Wolf || var2.contains("ghoul")) {
                return DamageAnalyzer.DamageCategory.BITE_OR_CLAW;
+            }
+
+            if (var1 instanceof Player player && var0.is(DamageTypes.PLAYER_ATTACK) && player.getMainHandItem().isEmpty()) {
+               return DamageAnalyzer.DamageCategory.HAND;
             }
          }
 
@@ -69,6 +74,7 @@ public class DamageAnalyzer {
       ARROW,
       BITE_OR_CLAW,
       BLUNT_HEAVY,
+      HAND,
       GENERIC_HIT;
    }
 }

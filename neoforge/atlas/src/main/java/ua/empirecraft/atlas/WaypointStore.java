@@ -27,7 +27,14 @@ public final class WaypointStore {
             if (Files.exists(FILE)) {
                 List<Waypoint> rows = GSON.fromJson(Files.readString(FILE, StandardCharsets.UTF_8), LIST_TYPE);
                 if (rows != null) {
-                    WAYPOINTS.addAll(rows);
+                    for (Waypoint waypoint : rows) {
+                        if (waypoint != null && waypoint.name != null && waypoint.dimension != null) {
+                            if (waypoint.color == 0) {
+                                waypoint.color = pickColor(waypoint.name);
+                            }
+                            WAYPOINTS.add(waypoint);
+                        }
+                    }
                 }
             }
         } catch (IOException | RuntimeException ignored) {
@@ -59,6 +66,23 @@ public final class WaypointStore {
         return waypoint;
     }
 
+    public static Waypoint add(String name, int x, int y, int z, String dimension, int color) {
+        Waypoint waypoint = new Waypoint(name, x, y, z, color, dimension);
+        WAYPOINTS.add(waypoint);
+        save();
+        return waypoint;
+    }
+
+    /** JourneyMap-style death point: one per dimension, replaced on the next death. */
+    public static Waypoint addDeath(int x, int y, int z, String dimension) {
+        WAYPOINTS.removeIf(w -> w.death && w.dimension != null && w.dimension.equals(dimension));
+        Waypoint waypoint = new Waypoint("Смерть", x, y, z, 0xFFFF4A4A, dimension);
+        waypoint.death = true;
+        WAYPOINTS.add(waypoint);
+        save();
+        return waypoint;
+    }
+
     public static boolean remove(String name, String dimension) {
         boolean removed = WAYPOINTS.removeIf(w ->
             w.dimension != null && w.dimension.equals(dimension) && w.name != null && w.name.equalsIgnoreCase(name)
@@ -69,11 +93,42 @@ public final class WaypointStore {
         return removed;
     }
 
+    public static boolean remove(Waypoint waypoint) {
+        boolean removed = WAYPOINTS.remove(waypoint);
+        if (removed) {
+            save();
+        }
+        return removed;
+    }
+
+    /** Removes a death point the player has reached, like JourneyMap does. */
+    public static Waypoint removeReachedDeath(String dimension, double blockX, double blockZ, double radius) {
+        Waypoint best = null;
+        double bestDistance = radius * radius;
+        for (Waypoint waypoint : WAYPOINTS) {
+            if (!waypoint.death || waypoint.dimension == null || !waypoint.dimension.equals(dimension)) {
+                continue;
+            }
+            double dx = waypoint.x + 0.5 - blockX;
+            double dz = waypoint.z + 0.5 - blockZ;
+            double distance = dx * dx + dz * dz;
+            if (distance <= bestDistance) {
+                bestDistance = distance;
+                best = waypoint;
+            }
+        }
+        if (best != null) {
+            WAYPOINTS.remove(best);
+            save();
+        }
+        return best;
+    }
+
     public static Waypoint findNear(String dimension, double blockX, double blockZ, double radius) {
         Waypoint best = null;
         double bestDistance = radius * radius;
         for (Waypoint waypoint : WAYPOINTS) {
-            if (waypoint.dimension == null || !waypoint.dimension.equals(dimension)) {
+            if (waypoint.dimension == null || !waypoint.dimension.equals(dimension) || !waypoint.visible) {
                 continue;
             }
             double dx = waypoint.x + 0.5 - blockX;
@@ -87,6 +142,28 @@ public final class WaypointStore {
         return best;
     }
 
+    public static String nextName(String dimension) {
+        List<Waypoint> list = all(dimension);
+        for (int i = 1; i <= 9999; i++) {
+            String candidate = "Точка " + i;
+            boolean used = false;
+            for (Waypoint waypoint : list) {
+                if (candidate.equalsIgnoreCase(waypoint.name)) {
+                    used = true;
+                    break;
+                }
+            }
+            if (!used) {
+                return candidate;
+            }
+        }
+        return "Точка";
+    }
+
+    public static void touch() {
+        save();
+    }
+
     public static void clear(String dimension) {
         WAYPOINTS.removeIf(w -> w.dimension != null && w.dimension.equals(dimension));
         save();
@@ -94,7 +171,6 @@ public final class WaypointStore {
 
     private static int pickColor(String name) {
         int hash = Math.abs(name == null ? 0 : name.hashCode());
-        int[] palette = {0xFFE04F5F, 0xFF4FA7E0, 0xFF57C46A, 0xFFE0B84F, 0xFFB06FE0, 0xFFE08A4F};
-        return palette[hash % palette.length];
+        return MapTheme.WAYPOINT_COLORS[hash % MapTheme.WAYPOINT_COLORS.length];
     }
 }
