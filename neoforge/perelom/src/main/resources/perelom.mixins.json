@@ -13,7 +13,8 @@
     "BlockRenderDispatcherFluidMixin",
     "DownedOverlayMixin",
     "ItemInHandRendererMixin",
-    "ItemInHandLayerMixin"
+    "ItemInHandLayerMixin",
+    "GarmiderBladeHandRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

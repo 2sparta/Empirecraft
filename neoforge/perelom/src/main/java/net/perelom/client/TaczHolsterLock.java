@@ -65,6 +65,15 @@ public final class TaczHolsterLock {
       }
    }
 
+   public static boolean holsterActive() {
+      Minecraft mc = Minecraft.getInstance();
+      if (mc.player == null || !mc.options.getCameraType().isFirstPerson()) {
+         return false;
+      }
+
+      return lockActive(mc);
+   }
+
    public static boolean hide(LivingEntity entity, ItemStack stack, ItemDisplayContext context) {
       if (entity == null || stack == null || stack.isEmpty() || context == null || !context.firstPerson()) {
          return false;
