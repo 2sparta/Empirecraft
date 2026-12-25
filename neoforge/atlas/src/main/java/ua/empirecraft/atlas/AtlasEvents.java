@@ -13,6 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import ua.empirecraft.atlas.realm.client.RealmBook;
 
 @EventBusSubscriber(modid = AtlasMod.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
 public final class AtlasEvents {
@@ -78,18 +79,19 @@ public final class AtlasEvents {
             }
         }
         wasDead = dead;
-        TileCache.tick();
+        Terrain.tick();
     }
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        TileCache.clear();
+        RealmBook.INSTANCE.clear();
+        Terrain.clear();
         wasDead = false;
     }
 
     @SubscribeEvent
     public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
-        TileCache.clear();
+        Terrain.clear();
         WaypointStore.load();
         wasDead = false;
     }

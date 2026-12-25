@@ -5,9 +5,9 @@
   "atlas.key.minimap": "Toggle minimap",
   "atlas.key.waypoints": "Waypoint list",
   "atlas.key.options": "Atlas settings",
-  "atlas.screen.map": "Atlas",
+  "atlas.screen.map": "World map",
   "atlas.screen.header": "X %s  Z %s  chunk %s %s  zoom %s",
-  "atlas.screen.hint": "LMB drag — pan, scroll — zoom, B — waypoint at cursor, N — at player, J — list, G — grid, RMB on waypoint — delete",
+  "atlas.screen.hint": "Wheel: zoom · B: waypoint · G: grid",
   "atlas.screen.waypoint": "Waypoint",
   "atlas.screen.center": "To player",
   "atlas.screen.close": "Close",
@@ -68,5 +68,11 @@
   "atlas.facing.south": "South",
   "atlas.facing.west": "West",
   "atlas.facing.north": "North",
-  "atlas.facing.east": "East"
+  "atlas.facing.east": "East",
+  "atlas.screen.political": "Countries",
+  "atlas.screen.political.hint": "Show or hide countries",
+  "atlas.tab.countries": "Countries",
+  "atlas.tab.countries.title": "Known countries",
+  "atlas.tab.letters": "Letters",
+  "atlas.tab.letters.title": "Exchange of knowledge"
 }

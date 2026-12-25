@@ -5,9 +5,9 @@
   "atlas.key.minimap": "Вкл/выкл миникарту",
   "atlas.key.waypoints": "Список меток",
   "atlas.key.options": "Настройки атласа",
-  "atlas.screen.map": "Атлас",
+  "atlas.screen.map": "Карта мира",
   "atlas.screen.header": "X %s  Z %s  чанк %s %s  масштаб %s",
-  "atlas.screen.hint": "ЛКМ — двигать, колесо — масштаб, B — метка у курсора, N — у игрока, J — список, G — сетка, ПКМ по метке — удалить",
+  "atlas.screen.hint": "Колесо: масштаб · B: метка · G: сетка",
   "atlas.screen.waypoint": "Метка",
   "atlas.screen.center": "К игроку",
   "atlas.screen.close": "Закрыть",
@@ -68,5 +68,11 @@
   "atlas.facing.south": "Юг",
   "atlas.facing.west": "Запад",
   "atlas.facing.north": "Север",
-  "atlas.facing.east": "Восток"
+  "atlas.facing.east": "Восток",
+  "atlas.screen.political": "Государства",
+  "atlas.screen.political.hint": "Показать или скрыть государства",
+  "atlas.tab.countries": "Государства",
+  "atlas.tab.countries.title": "Известные государства",
+  "atlas.tab.letters": "Письма",
+  "atlas.tab.letters.title": "Обмен знаниями"
 }

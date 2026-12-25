@@ -26,10 +26,15 @@ public final class AtlasConfig {
     public boolean radarHostiles = true;
     public boolean radarPlayers = true;
     public boolean radarAnimals = true;
-    public double mapZoom = 2.0;
+    /** Pixels for a block on the world map. */
+    public double worldZoom = 0.9;
     public boolean deathWaypoint = true;
     public boolean mapGrid = false;
     public boolean mapSidePanel = true;
+    /** Open tab of the side panel: countries, letters, waypoints. */
+    public int mapTab = 0;
+    /** Countries over the land; without them the map shows the land alone. */
+    public boolean mapPolitical = true;
 
     public static AtlasConfig get() {
         return INSTANCE;
@@ -72,9 +77,11 @@ public final class AtlasConfig {
         radarHostiles = other.radarHostiles;
         radarPlayers = other.radarPlayers;
         radarAnimals = other.radarAnimals;
-        mapZoom = Math.max(0.25, Math.min(16.0, other.mapZoom));
+        worldZoom = Math.max(MapScreen.MIN_ZOOM, Math.min(MapScreen.MAX_ZOOM, other.worldZoom));
         deathWaypoint = other.deathWaypoint;
         mapGrid = other.mapGrid;
         mapSidePanel = other.mapSidePanel;
+        mapTab = Math.floorMod(other.mapTab, 3);
+        mapPolitical = other.mapPolitical;
     }
 }
