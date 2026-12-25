@@ -111,7 +111,7 @@ public final class LinenItems {
     }
 
     private static void putWhiteDye(CompoundTag tag) {
-        putDye(tag, "cotton");
+        putDye(tag, "default");
         // Raw linen is not pure white: give the default pieces a light yellowish tint.
         int r = 240;
         int g = 228;
@@ -133,18 +133,18 @@ public final class LinenItems {
     private static void putDye(CompoundTag tag, String variant) {
         tag.putString("dyeTypeOne", variant);
         tag.putString("dyeTypeTwo", variant);
-        tag.putInt("colorPriRedOne", 255);
-        tag.putInt("colorPriGreenOne", 255);
-        tag.putInt("colorPriBlueOne", 255);
-        tag.putInt("colorPriRedTwo", 255);
-        tag.putInt("colorPriGreenTwo", 255);
-        tag.putInt("colorPriBlueTwo", 255);
-        tag.putInt("colorSecRedOne", 255);
-        tag.putInt("colorSecGreenOne", 255);
-        tag.putInt("colorSecBlueOne", 255);
-        tag.putInt("colorSecRedTwo", 255);
-        tag.putInt("colorSecGreenTwo", 255);
-        tag.putInt("colorSecBlueTwo", 255);
+        tag.putInt("colorPriRedOne", 240);
+        tag.putInt("colorPriGreenOne", 228);
+        tag.putInt("colorPriBlueOne", 186);
+        tag.putInt("colorPriRedTwo", 240);
+        tag.putInt("colorPriGreenTwo", 228);
+        tag.putInt("colorPriBlueTwo", 186);
+        tag.putInt("colorSecRedOne", 240);
+        tag.putInt("colorSecGreenOne", 228);
+        tag.putInt("colorSecBlueOne", 186);
+        tag.putInt("colorSecRedTwo", 240);
+        tag.putInt("colorSecGreenTwo", 228);
+        tag.putInt("colorSecBlueTwo", 186);
     }
 
     @SubscribeEvent

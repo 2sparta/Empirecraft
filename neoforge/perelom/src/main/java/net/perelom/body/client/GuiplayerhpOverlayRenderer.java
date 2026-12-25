@@ -396,8 +396,10 @@ public class GuiplayerhpOverlayRenderer {
          drawGroup(var0, var1, BodyPart.BodyGroup.BODY, TEX_TORSO_ORANGE, TEX_TORSO_RED, 24, 44, 41, 58, var2, var3);
          drawGroup(var0, var1, BodyPart.BodyGroup.LEFT_ARM, TEX_LEFT_ARM_ORANGE, TEX_LEFT_ARM_RED, 4, 44, 21, 58, var2, var3);
          drawGroup(var0, var1, BodyPart.BodyGroup.RIGHT_ARM, TEX_RIGHT_ARM_ORANGE, TEX_RIGHT_ARM_RED, 64, 44, 21, 58, var2, var3);
-         drawGroup(var0, var1, BodyPart.BodyGroup.LEFT_LEG, TEX_LEFT_LEG_ORANGE, TEX_LEFT_LEG_RED, 24, 103, 21, 58, var2, var3);
-         drawGroup(var0, var1, BodyPart.BodyGroup.RIGHT_LEG, TEX_RIGHT_LEG_ORANGE, TEX_RIGHT_LEG_RED, 44, 103, 21, 58, var2, var3);
+         drawGroupSlice(var0, var1, BodyPart.BodyGroup.LEFT_LEG, TEX_LEFT_LEG_ORANGE, TEX_LEFT_LEG_RED, 24, 103, 21, 44, 0, 58, var2, var3);
+         drawGroupSlice(var0, var1, BodyPart.BodyGroup.RIGHT_LEG, TEX_RIGHT_LEG_ORANGE, TEX_RIGHT_LEG_RED, 44, 103, 21, 44, 0, 58, var2, var3);
+         drawGroupSlice(var0, var1, BodyPart.BodyGroup.LEFT_FOOT, TEX_LEFT_LEG_ORANGE, TEX_LEFT_LEG_RED, 24, 147, 21, 14, 44, 58, var2, var3);
+         drawGroupSlice(var0, var1, BodyPart.BodyGroup.RIGHT_FOOT, TEX_RIGHT_LEG_ORANGE, TEX_RIGHT_LEG_RED, 44, 147, 21, 14, 44, 58, var2, var3);
          RenderSystem.disableBlend();
       }
    }
@@ -420,6 +422,29 @@ public class GuiplayerhpOverlayRenderer {
          boolean var12 = var11.maxSeverity >= BodyDamageConfig.OVERLAY_RED_SEVERITY_THRESHOLD || var11.fractures >= BodyDamageConfig.OVERLAY_RED_FRACTURE_COUNT;
          ResourceLocation var13 = var12 ? var4 : var3;
          var0.blit(var13, var9 + var5, var10 + var6, 0.0F, 0.0F, var7, var8, var7, var8);
+      }
+   }
+
+   private static void drawGroupSlice(
+      GuiGraphics var0,
+      Player var1,
+      BodyPart.BodyGroup var2,
+      ResourceLocation var3,
+      ResourceLocation var4,
+      int var5,
+      int var6,
+      int var7,
+      int var8,
+      int var9,
+      int var10,
+      int var11,
+      int var12
+   ) {
+      GuiplayerhpOverlayRenderer.GroupState var13 = getGroupState(var1, var2);
+      if (var13.any) {
+         boolean var14 = var13.maxSeverity >= BodyDamageConfig.OVERLAY_RED_SEVERITY_THRESHOLD || var13.fractures >= BodyDamageConfig.OVERLAY_RED_FRACTURE_COUNT;
+         ResourceLocation var15 = var14 ? var4 : var3;
+         var0.blit(var15, var11 + var5, var12 + var6, 0.0F, (float)var9, var7, var8, 21, var10);
       }
    }
 

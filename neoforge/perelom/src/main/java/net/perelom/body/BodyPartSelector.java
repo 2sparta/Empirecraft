@@ -23,6 +23,7 @@ public class BodyPartSelector {
    private static final BodyPart[] LEG_PARTS = new BodyPart[]{
       BodyPart.LEFT_LEG_1, BodyPart.LEFT_LEG_2, BodyPart.LEFT_LEG_3, BodyPart.RIGHT_LEG_1, BodyPart.RIGHT_LEG_2, BodyPart.RIGHT_LEG_3
    };
+   private static final BodyPart[] FOOT_PARTS = new BodyPart[]{BodyPart.LEFT_LEG_3, BodyPart.RIGHT_LEG_3};
 
    public static BodyPart randomLeg(RandomSource var0) {
       return LEG_PARTS[var0.nextInt(6)];
@@ -288,7 +289,7 @@ public class BodyPartSelector {
 
    public static BodyPart selectTargetPart(Player var0, DamageAnalyzer.DamageCategory var1, RandomSource var2) {
       if (var1 == DamageAnalyzer.DamageCategory.FALL) {
-         BodyPart var4 = randomLeg(var2, var0);
+         BodyPart var4 = randomLegPreferUnbroken(var2, var0, FOOT_PARTS);
          if (BodyDamageConfig.DEBUG_LOGGING) {
             System.out.println("[BodyDamage] FALL selected part=" + var4.name());
          }

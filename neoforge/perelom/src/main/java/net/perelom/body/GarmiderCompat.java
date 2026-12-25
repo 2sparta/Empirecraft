@@ -1,7 +1,10 @@
 package net.perelom.body;
 
 import java.lang.reflect.Method;
+import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
 
@@ -12,15 +15,23 @@ public final class GarmiderCompat {
    private static Method mDamageBodyPart;
    private static Method mHealBodyPart;
    private static Method mRestoreFullBody;
-   private static Method mAddBleedWound;
    private static Method mClearBleeds;
    private static Method mGetCondition;
    private static Method mGetMaxIntegrity;
+   private static Method mGetIntegrityFraction;
    private static Method mGetBleedWoundCount;
    private static Method mIsSevered;
+   private static Method mBruisedBelow;
+   private static Method mInjuredBelow;
+   private static Method mCrippledBelow;
    private static Object[] parts;
    private static Object typeBlunt;
    private static Object typePierce;
+   private static final Map<UUID, int[]> SHIFT = new ConcurrentHashMap<>();
+   private static final int TARGETS = 0;
+   private static final int PENDING = 7;
+   private static final int PENDING_VALUE = 14;
+   private static final int STABLE_CYCLES = 2;
 
    private GarmiderCompat() {
    }
@@ -36,10 +47,14 @@ public final class GarmiderCompat {
          mDamageBodyPart = var0.getMethod("damageBodyPart", net.minecraft.world.entity.LivingEntity.class, var1, float.class, var2);
          mHealBodyPart = var0.getMethod("healBodyPart", net.minecraft.world.entity.LivingEntity.class, var1, float.class);
          mRestoreFullBody = var0.getMethod("restoreFullBody", net.minecraft.world.entity.LivingEntity.class);
-         mAddBleedWound = var0.getMethod("addBleedWound", net.minecraft.world.entity.LivingEntity.class, var1, float.class, float.class);
          mClearBleeds = var0.getMethod("clearBleeds", net.minecraft.world.entity.LivingEntity.class);
          mGetCondition = var3.getMethod("getCondition", var1);
          mGetMaxIntegrity = var3.getMethod("getMaxIntegrity", var1);
+         mGetIntegrityFraction = var3.getMethod("getIntegrityFraction", var1);
+         Class<?> var5 = Class.forName("dev.garmider.core.config.GarmiderConfigs");
+         mBruisedBelow = var5.getMethod("bruisedBelowFrac");
+         mInjuredBelow = var5.getMethod("injuredBelowFrac");
+         mCrippledBelow = var5.getMethod("crippledBelowFrac");
          mGetBleedWoundCount = var3.getMethod("getBleedWoundCount");
          mIsSevered = var3.getMethod("isSevered", var1);
          parts = new Object[7];
@@ -149,31 +164,39 @@ public final class GarmiderCompat {
                }
             }
 
-            for (int var16 = 0; var16 < 7; var16++) {
-               Object var17 = parts[var16];
+            int[] var16 = SHIFT.computeIfAbsent(var0.getUUID(), var0x -> {
+               int[] a = new int[21];
+               java.util.Arrays.fill(a, TARGETS, TARGETS + 7, -1);
+               java.util.Arrays.fill(a, PENDING_VALUE, PENDING_VALUE + 7, -1);
+               return a;
+            });
+
+            for (int var16x = 0; var16x < 7; var16x++) {
+               Object var17 = parts[var16x];
                if ((Boolean)mIsSevered.invoke(var2, var17)) continue;
-               int var18 = target(var4[var16]);
+               int var18 = settleTarget(var16, var16x, target(var4[var16x]));
                int var19 = ((Enum<?>)mGetCondition.invoke(var2, var17)).ordinal();
                if (var19 == var18) continue;
-               float var20 = (Float)mGetMaxIntegrity.invoke(var2, var17);
-               Object var21 = var16 == var6 && var5 ? typePierce : typeBlunt;
-               if (var19 < var18) {
-                  for (int var22 = 0; var22 < 4 && var19 < var18; var22++) {
-                     mDamageBodyPart.invoke(null, var0, var17, var20 * 0.3F, var21);
-                     var19 = ((Enum<?>)mGetCondition.invoke(var2, var17)).ordinal();
+               Object var21 = var16x == var6 && var5 ? typePierce : typeBlunt;
+               for (int var22 = 0; var22 < 3 && var19 != var18; var22++) {
+                  float var20 = (Float)mGetMaxIntegrity.invoke(var2, var17);
+                  float var23 = (Float)mGetIntegrityFraction.invoke(var2, var17);
+                  float var24 = bandCenter(var18);
+                  float var25 = (var24 - var23) * var20;
+                  if (var19 > var18) {
+                     mHealBodyPart.invoke(null, var0, var17, Math.max(var20 * 0.02F, var25));
+                  } else {
+                     mDamageBodyPart.invoke(null, var0, var17, Math.max(var20 * 0.02F, -var25), var21);
                   }
-               } else {
-                  for (int var23 = 0; var23 < 4 && var19 > var18; var23++) {
-                     mHealBodyPart.invoke(null, var0, var17, var20 * 0.6F);
-                     var19 = ((Enum<?>)mGetCondition.invoke(var2, var17)).ordinal();
-                  }
+
+                  int var26 = ((Enum<?>)mGetCondition.invoke(var2, var17)).ordinal();
+                  if (var26 == var19) break;
+                  var19 = var26;
                }
             }
 
-            int var24 = (Integer)mGetBleedWoundCount.invoke(var2);
-            if (var5 && var24 == 0) {
-               mAddBleedWound.invoke(null, var0, parts[var6], 0.35F, 30.0F);
-            } else if (!var5 && var24 > 0) {
+            int var24x = (Integer)mGetBleedWoundCount.invoke(var2);
+            if (!var5 && var24x > 0) {
                mClearBleeds.invoke(null, var0);
             }
          }
@@ -182,6 +205,49 @@ public final class GarmiderCompat {
 
    private static int target(int var0) {
       return var0 >= 3 ? 3 : var0;
+   }
+
+   private static int settleTarget(int[] var0, int var1, int var2) {
+      int var3 = var0[TARGETS + var1];
+      if (var3 < 0) {
+         var0[TARGETS + var1] = var2;
+         var0[PENDING + var1] = 0;
+         var0[PENDING_VALUE + var1] = var2;
+         return var2;
+      }
+
+      if (var2 == var3) {
+         var0[PENDING + var1] = 0;
+         var0[PENDING_VALUE + var1] = var2;
+         return var3;
+      }
+
+      if (var0[PENDING_VALUE + var1] != var2) {
+         var0[PENDING_VALUE + var1] = var2;
+         var0[PENDING + var1] = 1;
+         return var3;
+      }
+
+      var0[PENDING + var1]++;
+      if (var0[PENDING + var1] >= STABLE_CYCLES) {
+         var0[TARGETS + var1] = var2;
+         var0[PENDING + var1] = 0;
+         return var2;
+      }
+
+      return var3;
+   }
+
+   private static float bandCenter(int var0) throws Exception {
+      double var1 = (Double)mBruisedBelow.invoke(null);
+      double var3 = (Double)mInjuredBelow.invoke(null);
+      double var5 = (Double)mCrippledBelow.invoke(null);
+      return switch (var0) {
+         case 0 -> (float)((var1 + 1.0) * 0.5);
+         case 1 -> (float)((var3 + var1) * 0.5);
+         case 2 -> (float)((var5 + var3) * 0.5);
+         default -> (float)(var5 * 0.5);
+      };
    }
 
    private static BodyPart groupProbe(BodyPart.BodyGroup var0) {
