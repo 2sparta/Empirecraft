@@ -4479,6 +4479,8 @@ public final class InGameTest {
             server.getPlayerList().op(admin.getGameProfile());
             run(admin, "emc buildings admin instant secret_chancery Північне_Князівство");
             check(deskOf(north).chancery(), "the secret chancery stands: " + admin.last());
+            check(onMap(north, id[0]).places().stream().anyMatch(p -> p.kind() == Realm.CITY && p.buildings().contains("Таємна канцелярія")
+                    && "itest_north".equals(p.owner().nick())), "the card of a holding tells its lord and buildings: " + onMap(north, id[0]).places());
             check(act(north, new AtlasNet.Act(AtlasNet.Kind.SPY, id[1], 0, 0, "")) instanceof Component, "a spy leaves");
             check(act(north, new AtlasNet.Act(AtlasNet.Kind.SPY, id[1], 0, 0, "")) instanceof String, "one at a time");
             check(id[1].equals(deskOf(north).spyTarget()) && deskOf(north).spyLeft() > 0, "he is on his way");

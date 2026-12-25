@@ -33,8 +33,12 @@ public record Realm(UUID id, String name, int color, boolean own, int known, Per
         }
     }
 
-    /** A city, a fortress or a village with the person who holds it. */
-    public record Place(int id, int kind, String name, String dimension, int x, int z, boolean capital, Person owner) {
+    /**
+     * A city, a fortress or a village with the person who holds it. {@code parent} is the place above it, 0 when it answers to
+     * the head of the country; {@code level} is 0 where there are no levels; {@code buildings} are ready to read: "Кузня ×2".
+     */
+    public record Place(int id, int kind, String name, String dimension, int x, int z, boolean capital, Person owner, int parent, int level,
+                        List<String> buildings) {
         void write(FriendlyByteBuf buf) {
             buf.writeVarInt(id);
             buf.writeByte(kind);
@@ -44,11 +48,28 @@ public record Realm(UUID id, String name, int color, boolean own, int known, Per
             buf.writeInt(z);
             buf.writeBoolean(capital);
             owner.write(buf);
+            buf.writeVarInt(parent);
+            buf.writeVarInt(level);
+            buf.writeCollection(buildings, (b, s) -> b.writeUtf(s, 128));
         }
 
         static Place read(FriendlyByteBuf buf) {
-            return new Place(buf.readVarInt(), buf.readByte(), buf.readUtf(128), buf.readUtf(256), buf.readInt(), buf.readInt(), buf.readBoolean(), Person.read(buf));
+            return new Place(buf.readVarInt(), buf.readByte(), buf.readUtf(128), buf.readUtf(256), buf.readInt(), buf.readInt(), buf.readBoolean(), Person.read(buf),
+                    buf.readVarInt(), buf.readVarInt(), buf.readList(b -> b.readUtf(128)));
         }
+    }
+
+    public Place place(int id) {
+        for (Place place : places) if (place.id == id) return place;
+        return null;
+    }
+
+    /** The holder of a place with their skin: a skin travels once for each person. */
+    public Person owner(Place place) {
+        if (!place.owner.skin.isEmpty()) return place.owner;
+        Person known = leader.id.equals(place.owner.id) ? leader : null;
+        for (Place other : places) if (known == null && other.owner.id.equals(place.owner.id) && !other.owner.skin.isEmpty()) known = other.owner;
+        return known == null ? place.owner : new Person(place.owner.id, place.owner.title, place.owner.name, place.owner.nick, known.skin, known.signature);
     }
 
     public boolean knows(Topic topic) {

@@ -20,7 +20,11 @@ public final class RealmLayer {
     private static final int GOLD = 0xFFFFD98A, INK = 0xFF1C1008;
 
     /** What the mouse is over: a country, and closer also one of its holdings. */
-    public record Hover(Realm realm, RealmBook.Holding holding) {}
+    public record Hover(Realm realm, RealmBook.Holding holding) {
+        public int place() {
+            return holding == null ? 0 : holding.place().id();
+        }
+    }
 
     private RealmLayer() {}
 
@@ -61,7 +65,7 @@ public final class RealmLayer {
                 view.blockX(view.left()) * view.scale() / tile, view.blockZ(view.top()) * view.scale() / tile, tile, Brush.alpha(0xFFFFFFFF, 0.05 + 0.24 * far));
     }
 
-    public static void draw(GuiGraphics graphics, View view, String dimension, Hover hover, UUID selected) {
+    public static void draw(GuiGraphics graphics, View view, String dimension, Hover hover, UUID selected, int chosen) {
         double near = near(view), pulse = 0.5 + 0.5 * Math.sin(System.currentTimeMillis() / 420.0);
         List<Realm> realms = new ArrayList<>(RealmBook.INSTANCE.all());
         for (Realm realm : realms) {
@@ -79,7 +83,7 @@ public final class RealmLayer {
         }
         for (Realm realm : realms) {
             boolean over = hover != null && hover.holding() == null && hover.realm().id().equals(realm.id());
-            if (!over && !realm.id().equals(selected)) continue;
+            if (!over && (chosen != 0 || !realm.id().equals(selected))) continue;
             Shape shape = RealmBook.INSTANCE.shape(realm, dimension);
             if (shape == null) continue;
             shape.line(graphics, view, 2.2, 4 + 2 * pulse, Brush.alpha(GOLD, 0.30 + 0.12 * pulse));
@@ -88,6 +92,11 @@ public final class RealmLayer {
         if (near > 0.02) {
             for (Realm realm : realms) for (RealmBook.Holding holding : RealmBook.INSTANCE.holdings(realm, dimension))
                 holding.shape().line(graphics, view, 0.6, 0.7, Brush.alpha(Brush.mix(0xFF000000 | realm.color(), INK, 0.6), 0.75 * near));
+            if (chosen != 0) for (Realm realm : realms) if (realm.id().equals(selected)) for (RealmBook.Holding holding : RealmBook.INSTANCE.holdings(realm, dimension)) {
+                if (holding.place().id() != chosen || hover != null && hover.holding() == holding) continue;
+                holding.shape().line(graphics, view, 2.0, 3.5 + 1.5 * pulse, Brush.alpha(GOLD, 0.28 * near));
+                holding.shape().line(graphics, view, 1.3, 0.7, Brush.alpha(GOLD, near));
+            }
             if (hover != null && hover.holding() != null) {
                 hover.holding().shape().fill(graphics, view, Brush.alpha(0xFFFFE9B8, 0.45));
                 hover.holding().shape().line(graphics, view, 2.0, 3.5 + 1.5 * pulse, Brush.alpha(GOLD, 0.34));
@@ -96,7 +105,7 @@ public final class RealmLayer {
         }
         if (near < 0.98) for (Realm realm : realms) name(graphics, view, dimension, realm, 1 - near);
         if (near > 0.02) for (Realm realm : realms) for (RealmBook.Holding holding : RealmBook.INSTANCE.holdings(realm, dimension))
-            place(graphics, view, holding, near, hover != null && hover.holding() == holding);
+            place(graphics, view, holding, near, hover != null && hover.holding() == holding || holding.place().id() == chosen);
     }
 
     /** The name along the country, as large as the land allows. */

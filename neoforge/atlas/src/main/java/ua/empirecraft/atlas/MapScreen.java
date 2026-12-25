@@ -191,7 +191,7 @@ public final class MapScreen extends Screen {
         Terrain.draw(graphics, dimension, view, 0xFFFFFFFF);
         RealmLayer.veil(graphics, view);
         if (config.mapGrid && ppb >= 0.5) drawGrid(graphics, view);
-        if (config.mapPolitical) RealmLayer.draw(graphics, view, dimension, hover, realmPanel.shown() ? realmPanel.realm() : null);
+        if (config.mapPolitical) RealmLayer.draw(graphics, view, dimension, hover, realmPanel.shown() ? realmPanel.realm() : null, realmPanel.holding());
         for (Waypoint waypoint : WaypointStore.all(dimension)) if (waypoint.visible) drawWaypoint(graphics, waypoint, view, waypoint == hovered);
         MinimapLayer.drawPlayerArrow(graphics, view.x(minecraft.player.getX()), view.y(minecraft.player.getZ()), minecraft.player.getYRot());
         shadow(graphics);
@@ -490,7 +490,8 @@ public final class MapScreen extends Screen {
             dragged = false;
             if (moved) return true;
             if (hovered != null) minecraft.setScreen(new WaypointEditScreen(this, hovered));
-            else realmPanel.open(hover == null ? null : hover.realm().id());
+            else if (hover == null) realmPanel.open(null);
+            else realmPanel.open(hover.realm().id(), hover.place());
             return true;
         }
         return super.mouseReleased(mouseX, mouseY, button);
@@ -517,7 +518,7 @@ public final class MapScreen extends Screen {
         switch (keyCode) {
             case 256 -> {
                 if (!realmPanel.shown()) return super.keyPressed(keyCode, scanCode, modifiers);
-                realmPanel.open(null);
+                realmPanel.back();
             }
             case 262 -> centerX += step;
             case 263 -> centerX -= step;

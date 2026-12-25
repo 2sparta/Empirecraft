@@ -13,7 +13,7 @@ import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.entity.player.PlayerModelPart;
 import ua.empirecraft.atlas.realm.Realm;
 
-/** The head of a country drawn as a player, with their own skin even when they are not in the game. */
+/** The head of a country or the holder of a place drawn as a player, with their own skin even when they are not in the game. */
 final class Figure {
     private Figure() {}
 

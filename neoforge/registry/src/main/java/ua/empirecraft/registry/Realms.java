@@ -32,6 +32,7 @@ import ua.empirecraft.atlas.realm.Realm;
 import ua.empirecraft.atlas.realm.Topic;
 import ua.empirecraft.diplomacy.People;
 import ua.empirecraft.registry.core.Application;
+import ua.empirecraft.registry.core.Growth;
 import ua.empirecraft.registry.core.Knowledge;
 import ua.empirecraft.registry.core.Lands;
 import ua.empirecraft.townyforge.TownStore;
@@ -283,6 +284,9 @@ final class Realms {
                 best = distance;
             }
         }
+        Map<Integer, Integer> levels = new HashMap<>();
+        for (var village : Growth.of(EmpireRegistry.ledger(), EmpireRegistry.catalog(), EmpireRegistry.settings(), town.id).villages()) levels.put(village.id(), village.level());
+        Set<UUID> drawn = new java.util.HashSet<>(List.of(town.mayor)); // a skin travels once for each person, the head's with the country
         for (Application a : all) {
             int kind = switch (a.settlementType) {
                 case "city" -> Realm.CITY;
@@ -293,10 +297,22 @@ final class Realms {
             Application seat = Lands.seat(EmpireRegistry.ledger(), a);
             Realm.Person owner = seat == null ? person(town.mayor, Ranks.name(town.id, Ranks.Title.TSAR))
                     : person(seat.lord, Ranks.name(town.id, "city".equals(seat.settlementType) ? Ranks.Title.PRINCE : Ranks.Title.COUNT));
-            // the skin travels once, with the head of the country
-            out.add(new Realm.Place(a.id, kind, a.name, a.dimension, a.x, a.z, a == capital, new Realm.Person(owner.id(), owner.title(), owner.name(), owner.nick(), "", "")));
+            if (!drawn.add(owner.id())) owner = new Realm.Person(owner.id(), owner.title(), owner.name(), owner.nick(), "", "");
+            Application above = Lands.above(EmpireRegistry.ledger(), a);
+            out.add(new Realm.Place(a.id, kind, a.name, a.dimension, a.x, a.z, a == capital, owner, above == null ? 0 : above.id,
+                    levels.getOrDefault(a.id, 0), buildings(a)));
         }
         return out;
+    }
+
+    /** "Кузня ×2" for every kind of accepted building of the settlement. */
+    private static List<String> buildings(Application settlement) {
+        Map<String, Integer> count = new LinkedHashMap<>();
+        for (Application b : EmpireRegistry.ledger().buildings(settlement.id)) {
+            var type = EmpireRegistry.catalog().buildings.get(b.buildingType);
+            count.merge(type == null ? b.buildingType : type.name(), 1, Integer::sum);
+        }
+        return count.entrySet().stream().map(e -> e.getKey() + (e.getValue() > 1 ? " ×" + e.getValue() : "")).toList();
     }
 
     private static Realm.Person person(UUID id, String title) {

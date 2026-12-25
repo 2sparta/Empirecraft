@@ -22,7 +22,7 @@ public final class RealmBook implements AtlasNet.Client {
     public static final RealmBook INSTANCE = new RealmBook();
 
     /** A holding's own land: the chunks of the country that lie nearest to it. */
-    record Holding(Realm realm, Realm.Place place, Shape shape) {}
+    record Holding(Realm realm, Realm.Place place, Shape shape, int chunks) {}
 
     private final Map<UUID, Realm> realms = new LinkedHashMap<>();
     private final Map<UUID, Map<String, Shape>> shapes = new HashMap<>();
@@ -166,6 +166,12 @@ public final class RealmBook implements AtlasNet.Client {
         return out.stream().filter(h -> h.place.dimension().equals(dimension)).toList();
     }
 
+    /** How many chunks of the country lie nearest to this place. */
+    int chunks(Realm realm, Realm.Place place) {
+        for (Holding holding : holdings(realm, place.dimension())) if (holding.place.id() == place.id()) return holding.chunks;
+        return 0;
+    }
+
     private static List<Holding> divide(Realm realm) {
         List<Holding> out = new ArrayList<>();
         Map<Realm.Place, List<Long>> parts = new LinkedHashMap<>();
@@ -184,7 +190,7 @@ public final class RealmBook implements AtlasNet.Client {
             }
             if (best != null) parts.get(best).add(chunk);
         }
-        parts.forEach((place, chunks) -> out.add(new Holding(realm, place, new Shape(chunks.stream().mapToLong(Long::longValue).toArray(), new long[0]))));
+        parts.forEach((place, chunks) -> out.add(new Holding(realm, place, new Shape(chunks.stream().mapToLong(Long::longValue).toArray(), new long[0]), chunks.size())));
         return out;
     }
 }
