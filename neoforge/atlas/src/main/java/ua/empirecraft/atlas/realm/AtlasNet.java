@@ -34,6 +34,8 @@ public final class AtlasNet {
         void notice(boolean good, String text);
 
         void open(int tab);
+
+        void ring(Ring ring);
     }
 
     /** Set by the registry on the server and by the client setup on the client. */
@@ -105,6 +107,25 @@ public final class AtlasNet {
         }
     }
 
+    /**
+     * The circle of a raid, shown on the ground while it is sent again at least every two seconds. {@code lead}: above zero
+     * the raiders hold the place, below zero the defenders do.
+     */
+    public record Ring(double x, double z, int radius, int lead) implements CustomPacketPayload {
+        public static final Type<Ring> TYPE = typeOf("ring");
+        public static final StreamCodec<FriendlyByteBuf, Ring> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeDouble(v.x);
+            buf.writeDouble(v.z);
+            buf.writeVarInt(v.radius);
+            buf.writeByte(v.lead);
+        }, buf -> new Ring(buf.readDouble(), buf.readDouble(), buf.readVarInt(), buf.readByte()));
+
+        @Override
+        public Type<Ring> type() {
+            return TYPE;
+        }
+    }
+
     public enum Kind { OPENED, WRITE, ACCEPT, REFUSE, WITHDRAW, SPY, RECALL }
 
     /** What the player does on the map. WRITE: want, give and a note to {@code target}; ACCEPT, REFUSE, WITHDRAW: the letter's id in {@code a}. */
@@ -144,6 +165,7 @@ public final class AtlasNet {
         net.playToClient(DeskData.TYPE, DeskData.CODEC, (v, c) -> tell(to -> to.desk(v.desk)));
         net.playToClient(Notice.TYPE, Notice.CODEC, (v, c) -> tell(to -> to.notice(v.good, v.text)));
         net.playToClient(OpenMap.TYPE, OpenMap.CODEC, (v, c) -> tell(to -> to.open(v.tab)));
+        net.playToClient(Ring.TYPE, Ring.CODEC, (v, c) -> tell(to -> to.ring(v)));
         net.playToServer(Act.TYPE, Act.CODEC, (v, c) -> {
             Server to = server;
             if (to != null && c.player() instanceof ServerPlayer player) to.act(player, v);
@@ -157,11 +179,20 @@ public final class AtlasNet {
 
     /** True when the player's client has this map. */
     public static boolean has(ServerPlayer player) {
+        return has(player, RealmData.TYPE);
+    }
+
+    private static boolean has(ServerPlayer player, CustomPacketPayload.Type<?> type) {
         // made-up players of machines have a connection that leads nowhere
-        return player.connection != null && player.connection.getConnection().channel() != null && player.connection.hasChannel(RealmData.TYPE);
+        return player.connection != null && player.connection.getConnection().channel() != null && player.connection.hasChannel(type);
+    }
+
+    /** True when the player's client draws the circle of a raid by itself. */
+    public static boolean rings(ServerPlayer player) {
+        return has(player, Ring.TYPE);
     }
 
     public static void send(ServerPlayer player, CustomPacketPayload payload) {
-        if (has(player)) PacketDistributor.sendToPlayer(player, payload);
+        if (has(player, payload.type())) PacketDistributor.sendToPlayer(player, payload);
     }
 }

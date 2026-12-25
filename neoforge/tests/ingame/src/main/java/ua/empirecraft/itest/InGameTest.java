@@ -222,6 +222,7 @@ public final class InGameTest {
             });
             STEPS.add(() -> signatures(mayor, chief, tramp, admin));
             residents(mayor, console);
+            pockets(mayor);
             return;
         }
         if ("map".equals(System.getenv("ITEST_ONLY"))) {
@@ -379,6 +380,7 @@ public final class InGameTest {
         bandMenu(chief);
         lands(mayor, chief, console, ids);
         residents(mayor, console);
+        pockets(mayor);
         testDesk(tramp, mayor);
         worldMap(level, admin, chief);
         if (net.neoforged.fml.ModList.get().isLoaded("modlog")) blockLog(tramp, mayor);
@@ -692,6 +694,15 @@ public final class InGameTest {
             check(r.phase == ua.empirecraft.registry.core.Raids.Phase.ACTIVE && mayor.heardText("Рейд на село «Вишгород» почався"), "after the preparation the battle starts");
             check(Battlefields.fighting("minecraft:overworld", 1200, 70, 1050, r.attacker, r.defender) && !Battlefields.fights("minecraft:overworld", 1270, 70, 1050, r.attacker),
                     "the two countries fight inside the border of the village and nowhere else");
+            var target = ((ua.empirecraft.registry.core.Ledger) ledger()).get(ids[5]);
+            check(hint(chief, r, target, 1).equals("Ви в колі: очки йдуть вам") && hint(chief, r, target, -1).contains("ворог тут сильніший") && hint(chief, r, target, 0).contains("сили рівні"),
+                    "in the circle a raider reads whose the points are: " + hint(chief, r, target, 1));
+            var fought = chief.position();
+            chief.setPos(1200.5, 71, 1050.5 - 84);
+            check(hint(chief, r, target, 1).equals("Станьте в коло рейду: ще 20 бл. на південь"), "outside they read where to go: " + hint(chief, r, target, 1));
+            chief.setPos(1200.5, 71, 1050.5 - 500);
+            check(hint(chief, r, target, 1) == null, "far away nothing is shown");
+            chief.setPos(fought);
             battle(r, 100);
             check(r.attackPoints() == 100 && r.defendPoints() == 0, "a point a second for the only side there: " + r.attackPoints() + " : " + r.defendPoints());
             var home = mayor.position();
@@ -3010,6 +3021,53 @@ public final class InGameTest {
             online(right, false);
             online(chief, false);
             chief.closeContainer();
+        });
+    }
+
+    private static String hint(Probe who, Object raid, Object place, int lead) {
+        return (String) call("ua.empirecraft.registry.RaidShow", "hint", who, raid, place, 64, lead);
+    }
+
+    /** /t claim around a piece of land: the land inside joins the country by itself. */
+    private static void pockets(Probe mayor) {
+        STEPS.add(() -> {
+            var store = ua.empirecraft.townyforge.TownyForge.store();
+            var town = store.townOf(mayor.getUUID());
+            var before = java.util.Set.copyOf(town.claims);
+            var stood = mayor.position();
+            // a ring of 5 by 5 without its corners: they may join by the corners of chunks
+            int x = 700, z = 700;
+            java.util.function.IntFunction<List<String>> ring = dx -> {
+                List<String> out = new java.util.ArrayList<>();
+                for (int i = 1; i <= 3; i++) for (int[] c : new int[][]{{i, 0}, {i, 4}, {0, i}, {4, i}}) out.add(ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", dx + c[0], z + c[1]));
+                return out;
+            };
+            String last = ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", x + 2, z);
+            town.claims.addAll(ring.apply(x));
+            town.claims.remove(last);
+            int size = town.claims.size();
+            long cost = ua.empirecraft.townyforge.Provisions.dailyCost(town, 0, 30);
+            mayor.setPos(x * 16 + 40, 100, z * 16 + 8);
+            run(mayor, "town claim");
+            check(town.claims.contains(last) && town.claims.size() == size + 10 && mayor.heardText("Коло замкнено! Земля всередині теж ваша: ще 9 чанк."),
+                    "a closed ring gives the 9 chunks inside: " + (town.claims.size() - size) + " " + mayor.last());
+            long now = ua.empirecraft.townyforge.Provisions.dailyCost(town, 0, 30);
+            check(now == cost / size * (size + 10) && mayor.heardText("Провізія держави:"), "and they are fed like any other: " + cost + " -> " + now);
+
+            var wolves = store.towns.values().stream().filter(o -> o != town && !ua.empirecraft.townyforge.api.Stats.view(o.id).bandit()).findFirst().orElseThrow();
+            int far = 720;
+            String gap = ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", far + 2, z), theirs = ua.empirecraft.townyforge.TownStore.claimKey("minecraft:overworld", far + 2, z + 2);
+            town.claims.addAll(ring.apply(far));
+            town.claims.remove(gap);
+            wolves.claims.add(theirs);
+            size = town.claims.size();
+            mayor.setPos(far * 16 + 40, 100, z * 16 + 8);
+            run(mayor, "town claim");
+            check(town.claims.size() == size + 1 && wolves.claims.contains(theirs) && mayor.heardText("всередині є чужа земля"), "a ring around a neighbour takes nothing: " + mayor.last());
+            wolves.claims.remove(theirs);
+            town.claims.clear();
+            town.claims.addAll(before);
+            mayor.setPos(stood);
         });
     }
 
