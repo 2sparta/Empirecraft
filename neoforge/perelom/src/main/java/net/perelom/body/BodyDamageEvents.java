@@ -120,7 +120,7 @@ public class BodyDamageEvents {
       }
    }
 
-   @SubscribeEvent
+   @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
    public static void onLivingDamage(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post var0) {
       if (var0.getEntity() instanceof ServerPlayer var1) {
          if (var0.getSource().is(DamageTypeTags.IS_EXPLOSION)) {
@@ -129,6 +129,9 @@ public class BodyDamageEvents {
                var3.setHearingLoss(var3.getHearingLoss() + 30.0F);
                BodyDamageSyncPacket.syncIfServer(var1);
             }
+         }
+         if (GarmiderBladeBridge.consumeRecent(var1)) {
+            GarmiderCompat.syncNow(var1);
          }
       }
    }

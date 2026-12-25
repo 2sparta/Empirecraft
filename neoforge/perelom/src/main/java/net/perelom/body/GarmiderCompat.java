@@ -79,7 +79,19 @@ public final class GarmiderCompat {
       init();
       if (failed) return;
       try {
-         reconcile(var0);
+         reconcile(var0, false);
+      } catch (Throwable var2) {
+         failed = true;
+      }
+   }
+
+   public static void syncNow(ServerPlayer var0) {
+      if (!PRESENT || failed) return;
+      if (var0.isCreative() || var0.isSpectator()) return;
+      init();
+      if (failed) return;
+      try {
+         reconcile(var0, true);
       } catch (Throwable var2) {
          failed = true;
       }
@@ -107,7 +119,7 @@ public final class GarmiderCompat {
       };
    }
 
-   private static void reconcile(ServerPlayer var0) throws Exception {
+   private static void reconcile(ServerPlayer var0, boolean force) throws Exception {
       Optional<?> var1 = (Optional<?>)mGetBodyState.invoke(null, var0);
       if (var1 != null && !var1.isEmpty()) {
          Object var2 = var1.get();
@@ -181,7 +193,7 @@ public final class GarmiderCompat {
             for (int var16x = 0; var16x < 7; var16x++) {
                Object var17 = parts[var16x];
                if ((Boolean)mIsSevered.invoke(var2, var17)) continue;
-               int var18 = settleTarget(var16, var16x, target(var4[var16x]));
+               int var18 = force ? target(var4[var16x]) : settleTarget(var16, var16x, target(var4[var16x]));
                int var19 = ((Enum<?>)mGetCondition.invoke(var2, var17)).ordinal();
                if (var19 == var18) continue;
                Object var21 = var16x == var6 && var5 ? typePierce : typeBlunt;
@@ -213,7 +225,7 @@ public final class GarmiderCompat {
             }
 
             int var24x = (Integer)mGetBleedWoundCount.invoke(var2);
-            if (!var5 && var24x > 0) {
+            if (var24x > 0) {
                GarmiderInjuryGuard.beginApi();
                try {
                   mClearBleeds.invoke(null, var0);
