@@ -32,6 +32,15 @@ public final class Diplomacy {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredItem<Item> SEAL = ITEMS.registerSimpleItem("seal_stamp"), PASSPORT = ITEMS.registerSimpleItem("passport"),
             PETITION = ITEMS.registerSimpleItem("petition"), CHARTER = ITEMS.registerSimpleItem("charter");
+    /** One item for each everyday paper ({@link Forms}). */
+    static final java.util.Map<Forms, DeferredItem<Item>> FORMS = new java.util.EnumMap<>(Forms.class);
+    static {
+        for (Forms form : Forms.values()) FORMS.put(form, ITEMS.registerSimpleItem(form.id()));
+    }
+    public static Item item(Forms form) {
+        return FORMS.get(form).get();
+    }
+
     static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("EmpireCraft/diplomacy");
 
     public Diplomacy(IEventBus modBus) {
@@ -47,7 +56,13 @@ public final class Diplomacy {
             NeoForge.EVENT_BUS.addListener(Diplomacy::commands);
             NeoForge.EVENT_BUS.addListener(Diplomacy::rightClick);
             NeoForge.EVENT_BUS.addListener(Diplomacy::show);
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent.class, e -> {
+                if (e.getEntity() instanceof ServerPlayer player) Nameplates.joined(player);
+            });
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent.class, e -> Showing.forget(e.getEntity().getUUID()));
+            NeoForge.EVENT_BUS.addListener(Nameplates::tab);
         }
+        NeoForge.EVENT_BUS.addListener(Nameplates::name); // on the client too: the plate over a head is drawn there
     }
 
     private static void rightClick(PlayerInteractEvent.RightClickItem event) {
@@ -72,14 +87,13 @@ public final class Diplomacy {
         Papers.open(player, id);
     }
 
-    /** A passport in hand and a click on somebody: they see it. */
+    /** Any paper in hand and a click on somebody: they see it. */
     private static void show(PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getTarget() instanceof net.minecraft.world.entity.player.Player) || !event.getItemStack().is(PASSPORT.get())
-                || Papers.docId(event.getItemStack()) == null) return;
+        if (!(event.getTarget() instanceof net.minecraft.world.entity.player.Player) || Papers.docId(event.getItemStack()) == null) return;
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
         if (event.getEntity() instanceof ServerPlayer from && event.getTarget() instanceof ServerPlayer to)
-            Deeds.show(from, to, Papers.docId(event.getItemStack()));
+            Showing.show(from, to, Papers.docId(event.getItemStack()));
     }
 
     private static void commands(RegisterCommandsEvent event) {
@@ -107,6 +121,16 @@ public final class Diplomacy {
                     Deeds.letter(c.getSource().getPlayerOrException());
                     return 1;
                 }))
+                .then(Commands.literal("form").then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                java.util.Arrays.stream(Forms.values()).filter(f -> f != Forms.BREAK).map(Forms::id), b))
+                        .executes(c -> {
+                            Forms form = Forms.of(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "kind").toUpperCase(java.util.Locale.ROOT));
+                            ServerPlayer player = c.getSource().getPlayerOrException();
+                            if (form == null) Papers.say(player, "§cТакого виду паперу немає.");
+                            else Forms.give(player, form);
+                            return form == null ? 0 : 1;
+                        })))
                 .then(Commands.literal("petition").executes(c -> {
                     Deeds.petition(c.getSource().getPlayerOrException());
                     return 1;

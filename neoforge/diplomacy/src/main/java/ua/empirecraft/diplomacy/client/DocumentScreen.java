@@ -26,6 +26,8 @@ final class DocumentScreen extends Screen {
     private static final int[] BOX_A = {17, 230, 104, 40}, BOX_B = {129, 230, 104, 40};
     private static final int[] KIND_PREV = {16, 31, 14, 13}, KIND_NEXT = {220, 31, 14, 13};
     private static final int[] PARTY_PREV = {16, 59, 14, 13}, PARTY_NEXT = {220, 59, 14, 13};
+    /** A warrant has the face of the wanted person on the left, so its lines about whom stand to the right of it. */
+    private static final int[] FACE = {18, 54, 60}, WANTED_PREV = {84, 59, 14, 13};
     private static final int[] CLOSE = {W - 32, 8, 13, 13}, COPY = {17, 8, 40, 13}, STAMP = {W - 86, 8, 50, 13};
     /** The question «which signature» over the sheet. */
     private static final int[] ASK = {30, 168, 190, 52}, SAVED = {38, 190, 84, 16}, ANEW = {128, 190, 84, 16};
@@ -91,8 +93,17 @@ final class DocumentScreen extends Screen {
         return view.editable() && !view.nations().isEmpty();
     }
 
+    private boolean wanted() {
+        return view.paper().equals("warrant");
+    }
+
+    private int[] partyPrev() {
+        return wanted() ? WANTED_PREV : PARTY_PREV;
+    }
+
     /** The first line of the text: higher on papers with nothing written above it. */
     private int top() {
+        if (wanted()) return 124;
         if (!view.before().isEmpty() || parties()) return 84;
         if (!view.above().isEmpty()) return 72;
         return kinds() || !view.kind().isEmpty() && !view.kind().equalsIgnoreCase(view.heading()) ? 56 : 44;
@@ -142,12 +153,17 @@ final class DocumentScreen extends Screen {
         boolean edit = view.editable(), kinds = kinds(), parties = parties();
         String kind = view.kind().equalsIgnoreCase(view.heading()) && !edit ? "" : view.kind();
         Sheet.centered(g, font, kind.isEmpty() && kinds ? "оберіть стрілками" : Sheet.fit(font, kind, 186), W / 2, 34, kind.isEmpty() ? Sheet.FADED : Sheet.INK);
-        Sheet.centered(g, font, Sheet.fit(font, view.above(), 210), W / 2, 50, Sheet.INK);
+        int mid = wanted() ? 159 : W / 2;
+        Sheet.centered(g, font, Sheet.fit(font, view.above(), wanted() ? 142 : 210), mid, 50, Sheet.INK);
         if (!view.before().isEmpty())
             if (view.nationB().isEmpty() && edit && !parties && view.sheet().equals("document"))
                 // nobody to choose: say so instead of a blank the arrows cannot fill
                 Sheet.centered(g, font, "інших держав на сервері поки немає", W / 2, 62, Sheet.FADED);
-            else
+            else if (wanted()) {
+                Sheet.centered(g, font, Sheet.fit(font, view.nationB().isEmpty() ? "оберіть стрілками" : view.nationB(), 118), mid, 62, view.nationB().isEmpty() ? Sheet.FADED : Sheet.INK);
+                if (!view.nationB().isEmpty()) PassportScreen.face(g, view, FACE[0], FACE[1], FACE[2]);
+                else Sheet.frame(g, FACE[0] - 1, FACE[1] - 1, FACE[2] + 2, FACE[2] + 2, Sheet.FADED);
+            } else
                 Sheet.centered(g, font, Sheet.fit(font, view.before() + " " + (view.nationB().isEmpty() ? Kinds.BLANK : view.nationB()), 186), W / 2, 62,
                         view.nationB().isEmpty() ? Sheet.FADED : Sheet.INK);
         if (kinds) {
@@ -155,14 +171,14 @@ final class DocumentScreen extends Screen {
             arrow(g, KIND_NEXT, "›", mx, my);
         }
         if (parties) {
-            arrow(g, PARTY_PREV, "‹", mx, my);
+            arrow(g, partyPrev(), "‹", mx, my);
             arrow(g, PARTY_NEXT, "›", mx, my);
         }
         Sheet.rule(g, W / 2, top() - 7, 80);
         body(g, edit);
         if (!sheet.own) Sheet.rule(g, W / 2, 215, 80);
         side(g, BOX_A, view.sideA(), runsA, view.signerA(), view.canSignA(), mx, my);
-        side(g, BOX_B, view.sideB().isEmpty() && view.sheet().equals("document") && !view.before().isEmpty() ? Kinds.BLANK : view.sideB(), runsB, view.signerB(), view.canSignB(), mx, my);
+        if (!view.sideB().isEmpty() || view.sheet().equals("document")) side(g, BOX_B, view.sideB().isEmpty() && view.sheet().equals("document") && !view.before().isEmpty() ? Kinds.BLANK : view.sideB(), runsB, view.signerB(), view.canSignB(), mx, my);
         List<String> status = Sheet.wrap(font, view.status(), W - 28);
         boolean cut = status.size() > 2;
         for (int i = 0; i < status.size() && i < 2; i++)
@@ -330,7 +346,7 @@ final class DocumentScreen extends Screen {
             cycleKind(-1);
         } else if (view.editable() && !view.kinds().isEmpty() && on(KIND_NEXT, x, y)) {
             cycleKind(1);
-        } else if (view.editable() && !view.nations().isEmpty() && on(PARTY_PREV, x, y)) {
+        } else if (view.editable() && !view.nations().isEmpty() && on(partyPrev(), x, y)) {
             cycleParty(-1);
         } else if (view.editable() && !view.nations().isEmpty() && on(PARTY_NEXT, x, y)) {
             cycleParty(1);

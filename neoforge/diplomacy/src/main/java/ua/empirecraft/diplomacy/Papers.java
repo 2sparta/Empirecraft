@@ -138,6 +138,15 @@ public final class Papers {
         return clan(doc) ? "отаман або осавул" : "глава або довірена особа";
     }
 
+    /** Whether the player is the head of this country, not the deputy. */
+    static boolean leads(UUID country, UUID player) {
+        return Countries.byId(country).filter(c -> c.isLeader(player)).isPresent();
+    }
+
+    static String titleOf(DiploData.Doc doc) {
+        return "LETTER".equals(doc.kind) ? doc.landName : doc.kind.isEmpty() ? "Аркуш договору" : Kinds.title(doc.kind);
+    }
+
     static String nationName(UUID nation) {
         return nation == null ? "" : Treaties.nation(nation).map(Treaties.Nation::name).orElse("(держави вже немає)");
     }
@@ -204,6 +213,12 @@ public final class Papers {
     static void give(ServerPlayer player, DiploData.Doc doc) {
         ItemStack paper = paper(doc);
         if (!player.getInventory().add(paper)) player.drop(paper, false);
+        Sounds.fold(player);
+    }
+
+    static void giveCopy(ServerPlayer player, DiploData.Doc doc) {
+        ItemStack stack = copies(doc, 1);
+        if (!player.getInventory().add(stack)) player.drop(stack, false);
         Sounds.fold(player);
     }
 
@@ -286,7 +301,7 @@ public final class Papers {
         if (joining(doc) && !doc.approvals.isEmpty())
             lines.add(line((clan(doc) ? "За клан підписали: " : "За альянс підписали: ") + String.join(", ", doc.approvals.values()), ChatFormatting.GRAY));
         if (copy) lines.add(line("Копія: підписує й змінює лише оригінал", ChatFormatting.GRAY));
-        lines.add(line("ПКМ з аркушем у руці: відкрити", ChatFormatting.DARK_GRAY));
+        lines.add(line("ПКМ: відкрити, ПКМ по гравцеві: показати", ChatFormatting.DARK_GRAY));
         stack.set(DataComponents.LORE, new ItemLore(lines));
         if (doc.done && !lapsed && !copy) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         else stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
@@ -350,6 +365,8 @@ public final class Papers {
         String status;
         String lapsed = lapsed(doc);
         if (lapsed != null) status = lapsed;
+        else if (doc.done && Treaties.ending(doc.a, doc.b, doc.kind) > 0)
+            status = "Договір розірвано. Він діє до " + Breaking.when(Treaties.ending(doc.a, doc.b, doc.kind)) + ".";
         else if (doc.done) status = free ? "Підписано обома сторонами. Умови тримаються на слові." : "Договір чинний: його підписали всі сторони.";
         else if (doc.sigA != null && joining(doc)) {
             UUID alliance = allianceSide(doc), candidate = alliance.equals(doc.a) ? doc.b : doc.a;
