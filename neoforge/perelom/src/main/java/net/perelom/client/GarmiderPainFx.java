@@ -35,9 +35,15 @@ public final class GarmiderPainFx {
       float var2 = PainManager.pain(var1);
       float var3 = var2 - prevPain;
       prevPain = var2;
-      if (var3 < 8.0F) return;
       long var4 = System.nanoTime();
-      if (lastTriggerNs != 0L && var4 - lastTriggerNs < 500000000L) return;
+      if (var3 >= 8.0F) {
+         if (lastTriggerNs != 0L && var4 - lastTriggerNs < 500000000L) return;
+      } else {
+         if (var2 < 45.0F) return;
+         long var5 = (long)((4.0F - (var2 - 45.0F) * 0.045F) * 1.0E9F);
+         if (lastTriggerNs != 0L && var4 - lastTriggerNs < var5) return;
+      }
+
       lastTriggerNs = var4;
       try {
          if (onHurt == null) {

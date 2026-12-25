@@ -367,7 +367,7 @@ public class GuiplayerhpOverlayRenderer {
       if (var5 != null) {
          InjuryType var6 = var4.getInjuryType();
          String var7 = I18n.get("gui.perelom.injury." + var6.name().toLowerCase(Locale.ROOT), new Object[0]);
-         Item var8 = TreatmentManager.getRequiredTreatmentItem(var6);
+         Item var8 = TreatmentManager.getRequiredTreatmentItem(var4);
          String var9 = var8 != null
             ? I18n.get("gui.perelom.treat.hint", new Object[]{new ItemStack(var8).getHoverName().getString()})
             : I18n.get("gui.perelom.treat.none", new Object[0]);

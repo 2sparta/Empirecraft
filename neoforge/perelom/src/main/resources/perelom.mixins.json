@@ -5,11 +5,13 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "LevelFluidMixin",
-    "LevelChunkFluidMixin"
+    "LevelChunkFluidMixin",
+    "BodyStateManagerMixin"
   ],
   "client": [
     "RenderChunkRegionFluidMixin",
-    "BlockRenderDispatcherFluidMixin"
+    "BlockRenderDispatcherFluidMixin",
+    "DownedOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

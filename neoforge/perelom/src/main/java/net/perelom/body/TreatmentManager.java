@@ -80,6 +80,16 @@ public class TreatmentManager {
          if ((var1 == InjuryType.GUNSHOT || var1 == InjuryType.ARROW_WOUND) && !var0.isForeignBodyRemoved()) {
             return PerelomModItems.FORCEPS.get();
          }
+
+         if (var1 == InjuryType.OPEN_FRACTURE) {
+            if (!var0.isSplintApplied()) {
+               return (Item)PerelomModItems.CLOTH.get();
+            }
+
+            if (!var0.isDressingApplied()) {
+               return (Item)PerelomModItems.BANDAGE.get();
+            }
+         }
       }
 
       return var0 != null ? getRequiredTreatmentItem(var0.getInjuryType()) : null;
@@ -99,6 +109,17 @@ public class TreatmentManager {
       if (var2 == InjuryType.GUNSHOT || var2 == InjuryType.ARROW_WOUND) {
          boolean var3 = var1.getItem() == PerelomModItems.FORCEPS.get();
          return var0.isForeignBodyRemoved() ? !var3 && isCorrectTreatmentItem(var2, var1) : var3;
+      }
+
+      if (var2 == InjuryType.OPEN_FRACTURE) {
+         Item var3 = var1.getItem();
+         if (var3 == PerelomModItems.CLOTH.get() && var0.isSplintApplied()) {
+            return false;
+         }
+
+         if (var3 == PerelomModItems.BANDAGE.get() && var0.isDressingApplied()) {
+            return false;
+         }
       }
 
       return isCorrectTreatmentItem(var2, var1);
