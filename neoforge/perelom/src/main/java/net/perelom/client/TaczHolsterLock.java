@@ -65,6 +65,32 @@ public final class TaczHolsterLock {
       }
    }
 
+   private static Method bladeCombatActive;
+   private static boolean bladeCombatLookedUp;
+
+   public static boolean bladeCombatActive() {
+      if (!bladeCombatLookedUp) {
+         bladeCombatLookedUp = true;
+
+         try {
+            bladeCombatActive = Class.forName("dev.garmider.client.ClientBladeController").getMethod("isCombatActive");
+         } catch (Throwable var1) {
+            bladeCombatActive = null;
+         }
+      }
+
+      boolean active = true;
+      if (bladeCombatActive != null) {
+         try {
+            active = (Boolean)bladeCombatActive.invoke(null);
+         } catch (Throwable var2) {
+            active = true;
+         }
+      }
+
+      return active && !holsterActive();
+   }
+
    public static boolean holsterActive() {
       Minecraft mc = Minecraft.getInstance();
       if (mc.player == null || !mc.options.getCameraType().isFirstPerson()) {
