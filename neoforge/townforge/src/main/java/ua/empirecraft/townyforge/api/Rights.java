@@ -143,6 +143,7 @@ public final class Rights {
         int band = ua.empirecraft.townyforge.stats.TownStats.settings().banditMembers;
         if (band > 0 && Stats.view(country).bandit() && town.residents.size() >= band) return "У банді не більше " + band + " учасників.";
         town.personal.remove(player); // a guest becomes one of the residents
+        town.honours.remove(player);
         town.residents.add(player);
         store.setDirty();
         return null;
@@ -166,6 +167,7 @@ public final class Rights {
         TownStore.Town town = town(country);
         town.residents.remove(player);
         town.personal.remove(player);
+        town.honours.remove(player);
         if (player.equals(town.deputy)) town.deputy = null;
         if (player.equals(town.heir)) {
             town.heir = null;

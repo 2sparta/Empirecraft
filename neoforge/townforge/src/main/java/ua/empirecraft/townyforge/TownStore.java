@@ -54,6 +54,8 @@ public final class TownStore extends SavedData {
         public UUID deputy;
         /** The country's own names of titles: api.Ranks.Title id to name; absent = the usual one. */
         public final Map<String, String> titles = new LinkedHashMap<>();
+        /** Titles given by the head without any land («Воєвода»), see api.Ranks: resident to title. */
+        public final Map<UUID, String> honours = new LinkedHashMap<>();
         /** Rights of all residents that differ from the usual ones, see api.Rights: right id to allowed. */
         public final Map<String, Boolean> common = new LinkedHashMap<>();
         /** Rights of single people, residents and guests, stronger than the common ones. */
@@ -474,6 +476,9 @@ public final class TownStore extends SavedData {
             CompoundTag titles = new CompoundTag();
             town.titles.forEach(titles::putString);
             entry.put("Titles", titles);
+            CompoundTag honours = new CompoundTag();
+            town.honours.forEach((who, title) -> honours.putString(who.toString(), title));
+            entry.put("Honours", honours);
             entry.put("Rights", rights(town.common));
             CompoundTag personal = new CompoundTag();
             town.personal.forEach((who, own) -> personal.put(who.toString(), rights(own)));
@@ -688,6 +693,14 @@ public final class TownStore extends SavedData {
             CompoundTag titles = entry.getCompound("Titles");
             for (String key : titles.getAllKeys()) town.titles.put(key, titles.getString(key));
             town.common.putAll(rights(entry.getCompound("Rights")));
+            CompoundTag honours = entry.getCompound("Honours");
+            for (String key : honours.getAllKeys()) {
+                try {
+                    town.honours.put(UUID.fromString(key), honours.getString(key));
+                } catch (IllegalArgumentException bad) {
+                    // not a player: skipped
+                }
+            }
             CompoundTag personal = entry.getCompound("PersonalRights");
             for (String key : personal.getAllKeys()) {
                 try {

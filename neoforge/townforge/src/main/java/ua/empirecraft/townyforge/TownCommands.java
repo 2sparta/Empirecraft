@@ -597,19 +597,9 @@ public final class TownCommands {
             return 0;
         }
         TownStore.Nation nation = store.nations.get(town.nation);
-        if (!store.isAlliance(nation)) {
-            say(context, "Ваша держава не в альянсі");
-            return 0;
-        }
-        if (town.id.equals(nation.capital)) {
-            say(context, "Столиця не виходить із власної нації");
-            return 0;
-        }
-        say(context, town.name + " вийшло з " + nation.name);
-        town.nation = null;
-        store.wrap(town);
-        store.setDirty();
-        return 1;
+        String problem = ua.empirecraft.townyforge.api.Treaties.leave(town.id);
+        say(context, problem != null ? problem : town.name + " вийшло з " + nation.name);
+        return problem == null ? 1 : 0;
     }
 
     private static int nationInfo(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

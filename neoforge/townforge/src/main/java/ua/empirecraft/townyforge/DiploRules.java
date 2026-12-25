@@ -46,8 +46,48 @@ public final class DiploRules {
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("war").then(Commands.argument("nations", StringArgumentType.greedyString())
                         .executes(c -> war(c, true))))
+                .then(Commands.literal("break").then(Commands.argument("nations", StringArgumentType.greedyString())
+                        .executes(DiploRules::breakAll)))
+                .then(Commands.literal("dissolve").then(Commands.argument("nation", StringArgumentType.greedyString())
+                        .executes(DiploRules::dissolve)))
                 .then(Commands.literal("peace").then(Commands.argument("nations", StringArgumentType.greedyString())
                         .executes(c -> war(c, false))));
+    }
+
+    /** Every treaty between the two ends at once; an alliance they are both in is {@code dissolve}'s business. */
+    private static int breakAll(CommandContext<CommandSourceStack> c) {
+        TownStore store = TownyForge.store();
+        String[] names = StringArgumentType.getString(c, "nations").trim().split("\\s+");
+        TownStore.Nation a = store == null || names.length != 2 ? null : store.realm(names[0]), b = a == null ? null : store.realm(names[1]);
+        if (a == null || b == null || a.id.equals(b.id)) {
+            c.getSource().sendFailure(Component.literal("Формат: /emc diplo break <держава> <держава>. Країни одного альянсу: /emc diplo dissolve <держава>"));
+            return 0;
+        }
+        int broken = 0;
+        for (ua.empirecraft.townyforge.api.Treaties.Pact pact : ua.empirecraft.townyforge.api.Treaties.pacts(a.id))
+            if (pact.other(a.id).equals(b.id) && ua.empirecraft.townyforge.api.Treaties.breakOff(pact.id(), null) == null) broken++;
+        if (broken == 0) {
+            c.getSource().sendFailure(Component.literal("Чинних договорів між ними немає"));
+            return 0;
+        }
+        String text = "Розірвано договорів: " + broken + " (" + a.name + " і " + b.name + ")";
+        c.getSource().sendSuccess(() -> Component.literal(text), true);
+        TownStats.LOG.info("Admin {}: {}", c.getSource().getTextName(), text);
+        return broken;
+    }
+
+    private static int dissolve(CommandContext<CommandSourceStack> c) {
+        TownStore store = TownyForge.store();
+        TownStore.Nation nation = store == null ? null : store.realm(StringArgumentType.getString(c, "nation").trim());
+        String problem = ua.empirecraft.townyforge.api.Treaties.dissolve(nation == null ? null : nation.id);
+        if (problem != null) {
+            c.getSource().sendFailure(Component.literal(problem));
+            return 0;
+        }
+        String text = "Альянс " + nation.name + " розпущено";
+        c.getSource().sendSuccess(() -> Component.literal(text), true);
+        TownStats.LOG.info("Admin {}: {}", c.getSource().getTextName(), text);
+        return 1;
     }
 
     private static int war(CommandContext<CommandSourceStack> c, boolean war) {

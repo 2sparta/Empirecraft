@@ -111,11 +111,54 @@ public final class Ranks {
         return land != null ? land : new Held(Title.COMMONER, town.name);
     }
 
-    /** "Князь Київ"; empty for somebody without a country. */
+    /** "Князь Київ", "Воєвода Русь" or "Князь Київ, воєвода"; empty for somebody without a country. */
     public static String describe(UUID player) {
         Held held = of(player);
-        TownStore store = TownyForge.store();
-        return held == null ? "" : name(store.townOf(player).id, held.title) + " " + held.place;
+        if (held == null) return "";
+        UUID country = TownyForge.store().townOf(player).id;
+        String own = honour(country, player);
+        if (held.title == Title.COMMONER && !own.isEmpty()) return own + " " + held.place;
+        return name(country, held.title) + " " + held.place + (own.isEmpty() ? "" : ", " + own.toLowerCase(Locale.ROOT));
+    }
+
+    // ---- titles without land ----
+
+    /** What the head usually gives; any other word of his own will do too. */
+    public static final List<String> HONOURS = List.of("Воєвода", "Скарбник", "Суддя", "Канцлер", "Посол", "Боярин", "Лицар", "Писар",
+            "Сотник", "Тіун", "Митрополит", "Лікар", "Коваль двору", "Ловчий", "Радник");
+
+    /** The title the head gave this resident, or an empty line. */
+    public static String honour(UUID country, UUID player) {
+        TownStore.Town town = town(country);
+        return town == null || player == null || !town.residents.contains(player) ? "" : town.honours.getOrDefault(player, "");
+    }
+
+    /** Null when the resident may get this title, otherwise why not. Changes nothing. */
+    public static String checkHonour(UUID country, UUID player, String title) {
+        TownStore.Town town = town(country);
+        if (town == null) return "Такої країни немає.";
+        if (player == null || !town.residents.contains(player)) return "Титул отримує лише житель країни.";
+        if (player.equals(town.mayor)) return "Глава держави вже має найвищий титул.";
+        if (title == null || !NAME.matcher(title.trim()).matches()) return "Титул це 2-20 літер (можна пробіл, дефіс, апостроф).";
+        for (Title own : Title.values())
+            if (name(country, own).equalsIgnoreCase(title.trim())) return "«" + title.trim() + "» дає земля або посада, грамотою його не жалують.";
+        return null;
+    }
+
+    /** Gives the title, or takes it away with an empty one. Null on success, otherwise why not. */
+    public static String honour(UUID country, UUID player, String title) {
+        TownStore.Town town = town(country);
+        if (town == null) return "Такої країни немає.";
+        if (title == null || title.isBlank()) {
+            if (town.honours.remove(player) == null) return "Такого титулу в цієї людини немає.";
+        } else {
+            String problem = checkHonour(country, player, title);
+            if (problem != null) return problem;
+            String text = title.trim().replaceAll("\\s+", " ");
+            town.honours.put(player, text.substring(0, 1).toUpperCase(Locale.ROOT) + text.substring(1));
+        }
+        TownyForge.store().setDirty();
+        return null;
     }
 
     public static List<Title> all() {
