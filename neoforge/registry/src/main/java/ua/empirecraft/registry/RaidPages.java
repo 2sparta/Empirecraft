@@ -41,7 +41,7 @@ final class RaidPages {
             if (r.phase.live() && country.id().equals(r.defender)) live.addAll(Menus.wrap("⚠ «" + r.attackerName + "» іде на " + (r.lair ? "ваше лігво" : Raiding.target(r)) + ": " + state(r)));
         if (mine != null) live.addAll(Menus.wrap("Ваш рейд на " + Raiding.target(mine) + ": " + state(mine)));
         menu.put(4, Menus.icon("treaty", Items.WRITABLE_BOOK, country.name(), live.isEmpty() ? new String[] {"Рейдів зараз немає."} : live.toArray(String[]::new)), null);
-        menu.put(20, PaperPages.icon("document/treaty", "union", Items.PAPER, "Аркуш договору",
+        menu.put(19, PaperPages.icon("document/treaty", "union", Items.PAPER, "Аркуш договору",
                 "Чистий пергамент для договору з іншою державою:", "ненапад, торгівля, прохід, мир, альянс чи вільний.",
                 "Складають і підписують глава держави", "та довірена особа. Потрібні «Стіл дипломатії»", "й державна печатка («Налаштування держави»)."), () -> {
             Papers.giveBlank(player);
@@ -49,7 +49,7 @@ final class RaidPages {
         });
         int pacts = Breaking.rows(player).size();
         boolean alliance = Treaties.alliance(country.nation());
-        menu.put(29, PaperPages.icon("document/break", "document/treaty", Items.BOOK, "Чинні договори: " + (pacts + (alliance ? 1 : 0)),
+        menu.put(20, PaperPages.icon("document/break", "document/treaty", Items.BOOK, "Чинні договори: " + (pacts + (alliance ? 1 : 0)),
                 "З ким і про що домовлено.", "Тут договір можна розірвати."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.TREATIES);
@@ -60,13 +60,13 @@ final class RaidPages {
             session.offset = 0;
             Menus.open(player, session, Page.RAID_COUNTRY);
         });
-        menu.put(24, Menus.icon("settlement/lair", Items.CAMPFIRE, "Лігва банд", "Знайдені лігва й чутки від селян.",
+        menu.put(25, Menus.icon("settlement/lair", Items.CAMPFIRE, "Лігва банд", "Знайдені лігва й чутки від селян.",
                 "Лігва немає на мапі: його шукають пішки."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.LAIRS);
         });
         if (mine != null && mine.phase == Raids.Phase.WARNING)
-            menu.put(31, Menus.icon("remove", Items.BARRIER, "Скасувати рейд", mine.scouts ? "Розвідку вже вислано: спробу буде втрачено." : "Бій ще не почався."), () -> {
+            menu.put(23, Menus.icon("remove", Items.BARRIER, "Скасувати рейд", mine.scouts ? "Розвідку вже вислано: спробу буде втрачено." : "Бій ще не почався."), () -> {
                 String error = Raiding.cancel(player.server, country.id(), player.getGameProfile().getName());
                 if (error != null) player.sendSystemMessage(EmpireRegistry.header(error));
                 Menus.open(player, session, Page.DIPLOMACY);

@@ -27,11 +27,11 @@ import ua.empirecraft.townyforge.api.Rights.Right;
  * the same for {@code /t kick}, {@code /t rights} and these buttons.
  */
 final class ResidentPages {
-    private static final Map<Right, Item> ITEMS = Map.of(Right.BUILD, Items.BRICKS, Right.DOORS, Items.OAK_DOOR, Right.CHESTS, Items.CHEST,
+    private static final Map<Right, Item> ITEMS = Map.of(Right.BUILD, Items.BRICKS, Right.DOORS, Items.OAK_DOOR, Right.CHESTS, Items.CHEST, Right.MACHINES, Items.PISTON,
             Right.ANIMALS, Items.LEAD, Right.INVITE, Items.PLAYER_HEAD, Right.CLAIM, Items.MAP);
-    private static final Map<Right, String> OLDER = Map.of(Right.BUILD, "castle", Right.DOORS, "open", Right.CHESTS, "storage",
+    private static final Map<Right, String> OLDER = Map.of(Right.BUILD, "castle", Right.DOORS, "open", Right.CHESTS, "storage", Right.MACHINES, "building/workshop",
             Right.ANIMALS, "wheat", Right.INVITE, "people", Right.CLAIM, "map");
-    private static final int[] SLOTS = {19, 20, 21, 23, 24, 25};
+    private static final int[] SLOTS = {19, 20, 21, 22, 23, 24, 25};
 
     private ResidentPages() {}
 
@@ -64,7 +64,7 @@ final class ResidentPages {
                 Menus.open(player, session, Page.WELCOME);
             });
         if (LandPages.rules(player))
-            menu.put(51, PaperPages.icon("resident/rights", "authority", Items.COMPARATOR, "Права всіх жителів", "Що можна кожному на землі держави.",
+            menu.put(51, PaperPages.icon("resident/rights", "authority", Items.COMPARATOR, "Права всіх жителів", "Що можна жителям, гостям і чужим на вашій землі.",
                     "Права однієї людини: відкрийте її сторінку."), () -> Menus.open(player, session, Page.RIGHTS));
     }
 
@@ -112,13 +112,13 @@ final class ResidentPages {
         menu.put(4, LandPages.person(country, who, ""), null);
         if (!band) {
             int lands = lands(country, who).size();
-            menu.put(30, PaperPages.icon("resident/estate", "map", Items.MAP, "Володіння: " + lands, "Міста, фортеці й села цієї людини:", "де вони, який рівень, що в них збудовано."), () -> {
+            menu.put(19, PaperPages.icon("resident/estate", "map", Items.MAP, "Володіння: " + lands, "Міста, фортеці й села цієї людини:", "де вони, який рівень, що в них збудовано."), () -> {
                 session.offset = 0;
                 Menus.open(player, session, Page.ESTATE);
             });
         }
         if (rules && !band)
-            menu.put(22, PaperPages.icon("document/passport", "name", Items.BOOK, ua.empirecraft.diplomacy.Deeds.hasPassport(who) ? "Виписати новий паспорт" : "Виписати паспорт",
+            menu.put(25, PaperPages.icon("document/passport", "name", Items.BOOK, ua.empirecraft.diplomacy.Deeds.hasPassport(who) ? "Виписати новий паспорт" : "Виписати паспорт",
                     "Ви отримаєте паспорт у руки й передасте його.", "Попередній паспорт стане недійсним.", "Печатка ставиться сама, якщо вона при вас."), () -> {
                 ua.empirecraft.diplomacy.Deeds.passport(player, who);
                 Menus.open(player, session, Page.RESIDENT);
@@ -128,7 +128,7 @@ final class ResidentPages {
         if (head || !rules) return;
         if (!band) {
             String honour = Ranks.honour(country.id(), who);
-            menu.put(28, PaperPages.icon("resident/appoint", "title/count", Items.GOLDEN_HELMET, honour.isEmpty() ? "Титул" : "Титул: " + honour, "Воєвода, скарбник, суддя чи свій.",
+            menu.put(21, PaperPages.icon("resident/appoint", "title/count", Items.GOLDEN_HELMET, honour.isEmpty() ? "Титул" : "Титул: " + honour, "Воєвода, скарбник, суддя чи свій.",
                     "Потрібні лише підпис і печатка глави."), () -> {
                 session.offset = 0;
                 Menus.open(player, session, Page.APPOINT);
@@ -144,12 +144,12 @@ final class ResidentPages {
             String[] about = band ? new String[] {"Права рука отамана: набіги, найм, клан.", "Він один: новий замінює попереднього."}
                     : new String[] {"Керує державою разом із вами: дипломатія,", "володіння, жителі, рекрути.", "Не змінює налаштувань держави й титулів.",
                     "Довірена особа одна: нова замінює попередню."};
-            menu.put(band ? 22 : 24, Menus.glint(PaperPages.icon("resident/trusted", band ? "title/deputy" : "council", Items.LECTERN,
+            menu.put(24, Menus.glint(PaperPages.icon("resident/trusted", band ? "title/deputy" : "council", Items.LECTERN,
                     (deputy ? "Усунути: " : "Призначити: ") + title, about), deputy),
                     () -> LandPages.done(player, session, LandPages.deputy(player, deputy ? null : who), Page.RESIDENT));
         }
         if (!deputy)
-            menu.put(32, PaperPages.icon("resident/rights", "authority", Items.COMPARATOR, "Права", summary(country, who)), () -> Menus.open(player, session, Page.PERSON_RIGHTS));
+            menu.put(23, PaperPages.icon("resident/rights", "authority", Items.COMPARATOR, "Права", summary(country, who)), () -> Menus.open(player, session, Page.PERSON_RIGHTS));
         if (Rights.cannotKick(country.id(), me, who) != null) return;
         boolean sure = session.pending.equals("kick:" + who);
         menu.put(40, Menus.glint(PaperPages.icon("resident/kick", "remove", Items.BARRIER, sure ? "Вигнати: натисніть ще раз" : band ? "Вигнати з банди" : "Вигнати з держави",
@@ -239,6 +239,7 @@ final class ResidentPages {
         String art = switch (right) {
             case INVITE -> "resident/add";
             case CLAIM -> "map";
+            case MACHINES -> "building/workshop";
             default -> "resident/" + right.id();
         };
         return Menus.glint(PaperPages.icon(art, OLDER.get(right), ITEMS.get(right), (allowed ? "✔ " : "✘ ") + right.title, lore.toArray(String[]::new)), allowed);
@@ -258,6 +259,15 @@ final class ResidentPages {
                 LandPages.done(player, session, error, Page.RIGHTS);
             });
         }
+        boolean open = Rights.openDoors(country.id());
+        menu.put(31, Menus.glint(PaperPages.icon("resident/doors", "open", Items.OAK_DOOR, (open ? "✔ " : "✘ ") + "Двері для всіх чужих",
+                open ? "Зараз: чужі відчиняють двері, і все." : "Зараз: чужим не можна нічого.", "Двері, люки й хвіртки.", "Скрині, механізми Create, важелі, тварини", "й будівництво для чужих закриті завжди.",
+                "Натисніть, щоб змінити"), open), () -> {
+            String error = Rights.openDoors(country.id(), player.getUUID(), !open);
+            if (error == null) for (UUID resident : country.residents())
+                LandPages.tell(resident, open ? "Чужі більше не відчиняють ваших дверей." : "Двері держави відчинені для всіх. Решта для чужих закрита.");
+            LandPages.done(player, session, error, Page.RIGHTS);
+        });
         List<UUID> guests = Rights.guests(country.id());
         List<String> lore = new ArrayList<>(guests.isEmpty() ? List.of("Гостей немає.") : Menus.wrap(String.join(", ", guests.stream().map(TownyForge::playerName).toList())));
         lore.addAll(List.of("Гість не житель, але діє на вашій землі.", "Додати: /t guest add <гравець>", "Забрати: /t guest remove <гравець>"));

@@ -78,9 +78,9 @@ final class PaperPages {
         return Menus.icon(drawn ? art : older, fallback, name, lore);
     }
 
-    /** The last button of the country page: the signature until the menu is open, then everything about papers. */
-    static void button(ServerPlayer player, Session session, RegistryMenu menu) {
-        menu.put(38, icon("document/petition", "quill", Items.PAPER, "Папери", "Підпис, паспорт, чолобитна,", "вільний аркуш, печатка, архів."),
+    /** «Папери» on the country page. */
+    static void button(ServerPlayer player, Session session, RegistryMenu menu, int slot) {
+        menu.put(slot, icon("document/petition", "quill", Items.PAPER, "Папери", "Підпис, паспорт, чолобитна,", "вільний аркуш, печатка, архів."),
                 () -> Menus.open(player, session, Page.PAPERS));
     }
 
@@ -97,9 +97,7 @@ final class PaperPages {
         back(player, session, menu, Page.TOWN, "До меню держави");
         Countries.Country country = Countries.of(player.getUUID()).orElse(null);
         boolean rules = LandPages.rules(player);
-        int slot = 18;
-        TownPages.nameButton(player, menu, slot++);
-        TownPages.signatureButton(player, menu, slot++);
+        int slot = 18; // papers first; what is chosen once (the name, the signature, the seal) stands below them
         if (country != null) passportButton(player, menu, slot++);
         if (country != null && !country.isLeader(player.getUUID()))
             menu.put(slot++, icon("document/petition", "quill", Items.WRITABLE_BOOK, "Чолобитна", "Прохання до глави держави на папері:",
@@ -115,7 +113,9 @@ final class PaperPages {
             player.closeContainer();
             Deeds.letter(player);
         });
-        menu.put(slot++, icon("document/seal", "confirm", Items.RED_DYE, "Власна печатка", "Виріжте печатку зі своїм знаком.",
+        TownPages.nameButton(player, menu, 27);
+        TownPages.signatureButton(player, menu, 28);
+        menu.put(29, icon("document/seal", "confirm", Items.RED_DYE, "Власна печатка", "Виріжте печатку зі своїм знаком.",
                 "Для листів і вільних аркушів.", "Договори скріплює лише державна."), () -> Seals.open(player, false));
         if (rules)
             menu.put(slot, icon("document/archive_chest", "storage", Items.CHISELED_BOOKSHELF, "Архів", "Копії всіх чинних паперів держави.",

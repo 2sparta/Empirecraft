@@ -4,7 +4,7 @@ license="All rights reserved"
 
 [[mods]]
 modId="empirecraft_registry"
-version = "1.18.0"
+version = "1.19.0"
 displayName="Реєстр будівель EmpireCraft"
 description='''/emc buildings: анкети на поселення й будівлі, панель адміністратора, сповіщення в Discord через feudal, розбійницькі країни. /emc village: видобуток сіл у їхні скрині. Рейди на села й лігва банд (/t menu, «Дипломатія»). /emc capture: захоплення сіл і фортець, напад на лігво.'''
 # Лише сервер: меню — звичайна скриня, клієнтові мод не потрібен.
@@ -27,7 +27,7 @@ side="SERVER"
 [[dependencies.empirecraft_registry]]
 modId="townyforge"
 type="required"
-versionRange="[1.13.0,)"
+versionRange="[1.14.0,)"
 ordering="AFTER"
 side="SERVER"
 

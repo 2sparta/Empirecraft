@@ -41,7 +41,7 @@ import ua.empirecraft.registry.core.Rules;
  */
 final class Menus {
     enum Page {
-        HOME("Реєстр будівель"), SETTLEMENT("Анкета 1: поселення"), BUILDING("Анкета 2: будівля"),
+        HOME("Будівлі й заявки"), SETTLEMENT("Реєстрація поселення"), BUILDING("Реєстрація будівлі"),
         PICK_TYPE("Тип поселення"), PICK_PARENT("Кому підпорядковане"), PICK_SETTLEMENT("Оберіть поселення"), PICK_BUILDING("Оберіть будівлю"),
         MINE("Мої заявки"), ADMIN("Панель адміністратора"), INSTANT("Миттєві будівлі"), VIEW("Заявка"),
         TOWN("Держава"), STATE("Налаштування держави"), CULTURE("Культура"), RELIGION("Віра"), GOVERNMENT("Тип правління"),
@@ -187,6 +187,9 @@ final class Menus {
         if (page != session.page) session.pending = "";
         session.page = page;
         session.expires = System.nanoTime() + TimeUnit.MINUTES.toNanos(10);
+        // From one page to the next the client must not hear "close": it would grab the mouse and put it back in the middle
+        // of the window. The new page simply takes the old one's place, and the cursor stays where it was.
+        if (player.containerMenu instanceof RegistryMenu) player.doCloseContainer();
         RegistryMenu[] holder = new RegistryMenu[1];
         player.openMenu(new SimpleMenuProvider((id, inventory, who) -> {
             holder[0] = new RegistryMenu(id, inventory, session.token);
@@ -224,7 +227,7 @@ final class Menus {
                 long now = System.nanoTime();
                 if (session == null || !session.token.equals(token) || now > session.expires) {
                     server.closeContainer();
-                    server.sendSystemMessage(EmpireRegistry.header("Сесію завершено. Відкрийте меню знову: /emc buildings"));
+                    server.sendSystemMessage(EmpireRegistry.header("Меню застаріло. Відкрийте його знову: /t menu"));
                     return;
                 }
                 if (now < session.nextClick) {
@@ -303,9 +306,9 @@ final class Menus {
         Rules.Who who = EmpireRegistry.who(player);
         Ledger ledger = EmpireRegistry.ledger();
         menu.put(4, countryIcon(who, false), null);
-        menu.put(20, icon("castle", Items.STONE_BRICKS, "Анкета 1: реєстрація поселення",
+        menu.put(20, icon("castle", Items.STONE_BRICKS, "Зареєструвати поселення",
                 "Село, місто або фортеця.", "Назва, тип і координати."), () -> show(player, session, Page.SETTLEMENT));
-        menu.put(22, icon("quill", Items.FEATHER, "Анкета 2: реєстрація будівлі",
+        menu.put(22, icon("quill", Items.FEATHER, "Зареєструвати будівлю",
                 "Будівля у вашому прийнятому поселенні.", "Вимоги показано біля кожного типу."), () -> show(player, session, Page.BUILDING));
         long open = ledger.find(a -> player.getUUID().equals(a.player) && a.status.open()).size();
         menu.put(24, icon("parchment", Items.PAPER, "Мої заявки", "На розгляді: " + open,
