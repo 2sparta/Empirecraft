@@ -6,6 +6,7 @@ import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import ua.empirecraft.diplomacy.Breaking;
 import ua.empirecraft.diplomacy.Papers;
 import ua.empirecraft.registry.Menus.Page;
 import ua.empirecraft.registry.Menus.RegistryMenu;
@@ -14,6 +15,7 @@ import ua.empirecraft.registry.core.Application;
 import ua.empirecraft.registry.core.Raids;
 import ua.empirecraft.registry.core.Raids.Raid;
 import ua.empirecraft.townyforge.api.Countries;
+import ua.empirecraft.townyforge.api.Treaties;
 
 /** «Дипломатія» in {@code /t menu}: the treaty sheet, raids on villages, and the bandit lairs that have been found. */
 final class RaidPages {
@@ -45,6 +47,13 @@ final class RaidPages {
             Papers.giveBlank(player);
             player.closeContainer();
         });
+        int pacts = Breaking.rows(player).size();
+        boolean alliance = Treaties.alliance(country.nation());
+        menu.put(29, PaperPages.icon("document/break", "document/treaty", Items.BOOK, "Чинні договори: " + (pacts + (alliance ? 1 : 0)),
+                "З ким і про що домовлено.", "Тут договір можна розірвати."), () -> {
+            session.offset = 0;
+            Menus.open(player, session, Page.TREATIES);
+        });
         menu.put(22, Menus.icon("garrison", Items.IRON_SWORD, "Рейд на село", "Оберіть державу й село.",
                 "Захисники дізнаються відразу й матимуть", Raiding.config().prepareMinutes + " хв, щоб зібратися.",
                 "Потрібна будівля «" + EmpireRegistry.catalog().buildings.get(Raiding.TABLE).name() + "»."), () -> {
@@ -62,6 +71,40 @@ final class RaidPages {
                 if (error != null) player.sendSystemMessage(EmpireRegistry.header(error));
                 Menus.open(player, session, Page.DIPLOMACY);
             });
+    }
+
+    /** Every treaty in force; two clicks on one tear it up. The alliance, if there is one, comes first. */
+    static void treaties(ServerPlayer player, Session session, RegistryMenu menu) {
+        Countries.Country country = frame(player, session, menu, Page.DIPLOMACY, "До дипломатії");
+        if (country == null) return;
+        List<Breaking.Row> rows = new ArrayList<>(Breaking.rows(player));
+        Treaties.Nation nation = Treaties.nation(country.nation()).orElse(null);
+        boolean capital = nation != null && country.id().equals(nation.capital()), head = country.isLeader(player.getUUID());
+        if (nation != null && Treaties.alliance(nation.id())) rows.add(0, new Breaking.Row(nation.id(), "ALLIANCE", "Альянс «" + nation.nationName() + "»", "", ""));
+        Menus.list(player, session, menu, rows, row -> {
+            boolean union = row.kind().equals("ALLIANCE"), sure = session.pending.equals("break:" + row.id());
+            List<String> lore = new ArrayList<>();
+            if (union) lore.addAll(Menus.wrap("Держави: " + String.join(", ", Countries.all().stream().filter(c -> nation.id().equals(c.nation())).map(Countries.Country::name).toList())));
+            else lore.add("Друга сторона: " + row.other());
+            if (!row.ends().isEmpty()) lore.add("Розірвано, діє до " + row.ends());
+            else if (union && !head) lore.add("Вийти може лише глава держави.");
+            else {
+                String what = union ? capital ? "розпустити альянс" : "вийти з альянсу" : "розірвати";
+                lore.add(sure ? "⚠ Натисніть ще раз, щоб " + what : "Натисніть двічі, щоб " + what);
+                if (row.kind().equals("NONAGGRESSION")) lore.add("Ненапад діятиме ще добу після розриву.");
+            }
+            return Menus.glint(PaperPages.icon(union ? "union" : "document/treaty", "union", Items.PAPER, row.title(), lore.toArray(String[]::new)), sure);
+        }, row -> {
+            boolean union = row.kind().equals("ALLIANCE");
+            if (!row.ends().isEmpty() || union && !head) return;
+            if (!session.pending.equals("break:" + row.id())) {
+                session.pending = "break:" + row.id();
+                Menus.open(player, session, Page.TREATIES);
+                return;
+            }
+            session.pending = "";
+            LandPages.done(player, session, union ? Breaking.alliance(player, LandPages::tell) : Breaking.treaty(player, row.id(), LandPages::tell), Page.TREATIES);
+        }, "Чинних договорів немає. Скласти новий: «Аркуш договору».");
     }
 
     static String state(Raid r) {

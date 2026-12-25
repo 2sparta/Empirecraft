@@ -14,6 +14,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import ua.empirecraft.diplomacy.Deeds;
+import ua.empirecraft.diplomacy.Forms;
 import ua.empirecraft.diplomacy.LandBook;
 import ua.empirecraft.diplomacy.Papers;
 import ua.empirecraft.diplomacy.Seals;
@@ -102,10 +103,13 @@ final class PaperPages {
         if (country != null) passportButton(player, menu, slot++);
         if (country != null && !country.isLeader(player.getUUID()))
             menu.put(slot++, icon("document/petition", "quill", Items.WRITABLE_BOOK, "Чолобитна", "Прохання до глави держави на папері:",
-                    "віддати вам місто, фортецю чи село.", "Князь просить і за інших: про графів у своїх землях.", "Діє, коли глава підпише аркуш."), () -> {
+                    "земля, титул чи інша милість.", "Князь просить і за інших: про графів у своїх землях.", "Діє, коли глава підпише аркуш."), () -> {
                 player.closeContainer();
                 Deeds.petition(player);
             });
+        if (rules)
+            menu.put(slot++, icon("document/decree", "document/charter", Items.PAPER, "Державні папери", "Указ, виклик, розшук, вирок, подорожня,", "патент, військовий наказ."), () -> forms(player, session, "state"));
+        menu.put(slot++, icon("document/letters", "document/free_paper", Items.PAPER, "Угоди між людьми", "Розписка, найм, купча, шлюб, присяга.", "Підписують двоє."), () -> forms(player, session, "private"));
         menu.put(slot++, icon("document/free_paper", "parchment", Items.PAPER, "Вільний аркуш", "Лист, указ, присяга чи що завгодно.",
                 "Будь-які підписи й печатки.", "Сили в грі не має: лише для людей."), () -> {
             player.closeContainer();
@@ -119,6 +123,23 @@ final class PaperPages {
                 session.offset = 0;
                 Menus.open(player, session, Page.ARCHIVE);
             });
+    }
+
+    private static void forms(ServerPlayer player, Session session, String group) {
+        session.offset = 0;
+        session.group = group;
+        Menus.open(player, session, Page.FORMS);
+    }
+
+    /** Blank sheets of one group: a click puts one into the hands. */
+    static void forms(ServerPlayer player, Session session, RegistryMenu menu) {
+        back(player, session, menu, Page.PAPERS, "До паперів");
+        boolean state = "state".equals(session.group) && LandPages.rules(player);
+        Menus.list(player, session, menu, Forms.offered(state).stream().filter(f -> f != Forms.APPOINTMENT).toList(),
+                form -> icon("document/" + form.id(), state ? "document/charter" : "document/petition", Items.PAPER, form.title(), Menus.wrap(form.about()).toArray(String[]::new)), form -> {
+                    player.closeContainer();
+                    Forms.give(player, form);
+                }, "Таких аркушів немає.");
     }
 
     static boolean archiveBuilt(UUID country) {

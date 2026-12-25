@@ -58,7 +58,15 @@ final class TownPages {
             session.offset = 0;
             Menus.open(player, session, Page.RESIDENTS);
         });
-        if (!rules && !lord) return;
+        if (!rules && !lord) {
+            // a commoner's page of land is empty, and there he may ask for something
+            menu.put(30, PaperPages.icon("document/holdings", "map", Items.MAP, "Володіння", "Ваша земля й титул. Поки що порожньо:", "попросіть главу держави листом."), () -> {
+                session.offset = 0;
+                session.person = me;
+                Menus.open(player, session, Page.ESTATE);
+            });
+            return;
+        }
         menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
                 "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша й бібліотека.",
                 "Витрачається на найм рекрутів."), null);

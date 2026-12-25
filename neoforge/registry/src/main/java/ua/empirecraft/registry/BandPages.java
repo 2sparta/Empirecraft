@@ -46,7 +46,7 @@ final class BandPages {
     /** Pages a band has. The rest belongs to a state. */
     static boolean open(Page page) {
         return switch (page) {
-            case TOWN, STATE, CULTURE, RELIGION, GOVERNMENT, TITLES, LORD, PERMITS, GRANT, PAPERS, ARCHIVE, DIPLOMACY, LAIRS, ESTATE -> false;
+            case TOWN, STATE, CULTURE, RELIGION, GOVERNMENT, TITLES, LORD, PERMITS, GRANT, APPOINT, PAPERS, FORMS, ARCHIVE, DIPLOMACY, TREATIES, LAIRS, ESTATE -> false;
             default -> true;
         };
     }

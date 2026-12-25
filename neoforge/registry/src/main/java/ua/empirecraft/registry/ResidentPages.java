@@ -59,7 +59,7 @@ final class ResidentPages {
             Menus.open(player, session, Page.RESIDENT);
         }, "Жителів немає.");
         if (welcomes(player))
-            menu.put(47, PaperPages.icon("resident/add", "people", Items.PLAYER_HEAD, "Прийняти", "Гравці в грі, які ще не мають держави.", "Або: /t add <гравець>"), () -> {
+            menu.put(47, PaperPages.icon("resident/add", "people", Items.PLAYER_HEAD, "Прийняти", "Будь-хто без держави, згода не потрібна.", "Або: /t add <гравець>"), () -> {
                 session.offset = 0;
                 Menus.open(player, session, Page.WELCOME);
             });
@@ -71,16 +71,27 @@ final class ResidentPages {
     static void welcome(ServerPlayer player, Session session, RegistryMenu menu) {
         back(player, session, menu, Page.RESIDENTS, "До жителів");
         Countries.Country country = country(player);
-        List<ServerPlayer> free = player.server.getPlayerList().getPlayers().stream().filter(p -> Countries.of(p.getUUID()).isEmpty()).toList();
-        Menus.list(player, session, menu, free, who -> PaperPages.icon("resident/add", "people", Items.PLAYER_HEAD, who.getGameProfile().getName(),
-                People.named(who.getUUID()) ? People.full(who.getUUID()) : "Без держави", "Натисніть, щоб прийняти"), who -> {
-            String error = Rights.add(country.id(), player.getUUID(), who.getUUID());
+        Menus.list(player, session, menu, strangers(player), who -> PaperPages.icon("resident/add", "people", Items.PLAYER_HEAD, LandPages.name(who),
+                People.named(who) ? People.full(who) : "Без держави", player.server.getPlayerList().getPlayer(who) == null ? "Не в грі: дізнається, коли зайде" : "Зараз у грі",
+                "Натисніть, щоб прийняти"), who -> {
+            String error = Rights.add(country.id(), player.getUUID(), who);
             if (error == null) {
-                LandPages.tell(who.getUUID(), "Вас прийнято до держави " + country.name() + ". Меню держави: /t menu");
-                player.sendSystemMessage(EmpireRegistry.header(who.getGameProfile().getName() + " тепер житель держави " + country.name() + "."));
+                LandPages.tell(who, "Вас прийнято до держави " + country.name() + ". Меню держави: /t menu");
+                player.sendSystemMessage(EmpireRegistry.header(LandPages.name(who) + " тепер житель держави " + country.name() + "."));
             }
             LandPages.done(player, session, error, Page.RESIDENTS);
-        }, "Усі гравці в грі вже мають державу.");
+        }, "Усі гравці, які заходили на сервер, уже мають державу.");
+    }
+
+    /** Everybody without a country: those in the game first, then whoever has ever been here. */
+    private static List<UUID> strangers(ServerPlayer player) {
+        java.util.Set<UUID> out = new java.util.LinkedHashSet<>();
+        player.server.getPlayerList().getPlayers().forEach(p -> out.add(p.getUUID()));
+        var seen = new ArrayList<>(TownyForge.store().lastSeen.entrySet());
+        seen.sort(Map.Entry.<UUID, Long>comparingByValue().reversed());
+        var cache = player.server.getProfileCache();
+        for (var one : seen) if (cache != null && cache.get(one.getKey()).isPresent()) out.add(one.getKey());
+        return out.stream().filter(p -> Countries.of(p).isEmpty()).toList();
     }
 
     // ---- one person ----
@@ -112,7 +123,17 @@ final class ResidentPages {
                 ua.empirecraft.diplomacy.Deeds.passport(player, who);
                 Menus.open(player, session, Page.RESIDENT);
             });
+        if (who.equals(me) && !head && !band)
+            menu.put(38, PaperPages.icon("resident/request", "quill", Items.WRITABLE_BOOK, "Написати прохання", "Попросити в глави держави землю, титул", "чи будь-що інше."), () -> plea(player));
         if (head || !rules) return;
+        if (!band) {
+            String honour = Ranks.honour(country.id(), who);
+            menu.put(28, PaperPages.icon("resident/appoint", "title/count", Items.GOLDEN_HELMET, honour.isEmpty() ? "Титул" : "Титул: " + honour, "Воєвода, скарбник, суддя чи свій.",
+                    "Потрібні лише підпис і печатка глави."), () -> {
+                session.offset = 0;
+                Menus.open(player, session, Page.APPOINT);
+            });
+        }
         if (!band)
             menu.put(20, Menus.icon("castle", Items.STONE_BRICKS, "Надати володіння", "Місто, фортеця або село.", "Титул залежить від найбільшого володіння."), () -> {
                 session.offset = 0;
@@ -165,6 +186,35 @@ final class ResidentPages {
         return Lands.ordered(EmpireRegistry.ledger(), country.id()).stream().filter(a -> Lands.seat(EmpireRegistry.ledger(), a) == null).toList();
     }
 
+    /** A petition to the head of the country in the player's hands, opened at once. */
+    private static void plea(ServerPlayer player) {
+        player.closeContainer();
+        ua.empirecraft.diplomacy.Deeds.ask(player);
+    }
+
+    /** Titles without land: the head's usual ones or a word of his own; the paper opens and waits for his signature. */
+    static void appoint(ServerPlayer player, Session session, RegistryMenu menu) {
+        Countries.Country country = country(player);
+        back(player, session, menu, Page.RESIDENT, "До жителя");
+        if (gone(player, session, menu, country)) return;
+        UUID who = session.person;
+        String now = Ranks.honour(country.id(), who);
+        java.util.function.BiConsumer<ServerPlayer, String> give = (p, title) -> {
+            String error = ua.empirecraft.diplomacy.Forms.appoint(p, who, title);
+            if (error != null) LandPages.done(p, session, error, Page.APPOINT);
+        };
+        Menus.list(player, session, menu, Ranks.HONOURS, title -> Menus.glint(PaperPages.icon("resident/appoint", "title/count", Items.GOLDEN_HELMET, title,
+                title.equals(now) ? "✔ Цей титул уже є" : "Натисніть, щоб скласти грамоту"), title.equals(now)), title -> give.accept(player, title), "");
+        menu.put(47, Menus.icon("name", Items.NAME_TAG, "Свій титул", "Напишіть будь-яке слово в чат: 2-20 літер."),
+                () -> Prompts.ask(player, "Який титул отримає " + LandPages.name(who) + "?", give));
+        if (!now.isEmpty() && country.isLeader(player.getUUID()))
+            menu.put(51, Menus.icon("remove", Items.BARRIER, "Забрати титул: " + now, "Відразу, без паперів."), () -> {
+                String error = Ranks.honour(country.id(), who, "");
+                if (error == null) LandPages.tell(who, "Глава держави забрав у вас титул «" + now + "».");
+                LandPages.done(player, session, error, Page.APPOINT);
+            });
+    }
+
     static void estate(ServerPlayer player, Session session, RegistryMenu menu) {
         Countries.Country country = country(player);
         back(player, session, menu, Page.RESIDENT, "До жителя");
@@ -174,7 +224,10 @@ final class ResidentPages {
             if (!open.contains(a)) return;
             session.view = a.id;
             Menus.open(player, session, Page.HOLDING);
-        }, country.isLeader(session.person) ? "Усе вже роздано або поселень ще немає." : "Володінь немає.");
+        }, country.isLeader(session.person) ? "Усе вже роздано або поселень ще немає." : session.person.equals(player.getUUID())
+                ? "Землі у вас ще немає. Напишіть главі держави прохання: кнопка внизу." : "Володінь немає.");
+        if (session.person.equals(player.getUUID()) && !country.isLeader(session.person))
+            menu.put(47, PaperPages.icon("resident/request", "quill", Items.WRITABLE_BOOK, "Написати прохання", "Лист до глави держави: пожалувати вам", "землю, титул чи щось інше."), () -> plea(player));
     }
 
     // ---- rights ----
