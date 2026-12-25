@@ -35,10 +35,11 @@ public final class BridgeService {
     BridgeService() { }
 
     public static void select(UUID player, MapMode mode) {
-        if (active != null) active.session(player).mode = mode;
+        // countries belong to the atlas's own map, where they have to be discovered; here only the land itself is told
+        if (active != null) active.session(player).mode = mode.environmental() ? mode : MapMode.CLIMATE;
     }
     public static MapMode selected(UUID player) {
-        return active == null || !active.sessions.containsKey(player) ? MapMode.KINGDOMS : active.sessions.get(player).mode;
+        return active == null || !active.sessions.containsKey(player) ? MapMode.CLIMATE : active.sessions.get(player).mode;
     }
     /** Queries never touch Towny and never refresh a remote observation. */
     static MapHistoryNetwork.Reply describe(ServerPlayer player, MapHistoryNetwork.Query query) {
@@ -192,7 +193,7 @@ public final class BridgeService {
     private static final class Session {
         final long readyAt;
         long loadAt, queryAt = -1;
-        MapMode mode = MapMode.KINGDOMS;
+        MapMode mode = MapMode.CLIMATE;
         final LocalSurvey survey = new LocalSurvey();
         ClaimKnowledge knowledge;
         Session(long readyAt) { this.readyAt = readyAt; }

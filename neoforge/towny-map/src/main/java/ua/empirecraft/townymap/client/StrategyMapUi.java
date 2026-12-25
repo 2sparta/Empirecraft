@@ -20,13 +20,13 @@ public final class StrategyMapUi {
         boolean contains(double mx,double my){return mx>=x&&mx<x+width&&my>=y&&my<y+height;}
     }
     private static final Gson JSON=new Gson();
+    private static final int COUNT=(int)Arrays.stream(MapMode.values()).filter(MapMode::environmental).count();
+    private static Object country;
     private static final List<Hit> hits=new ArrayList<>();
     private static Object bound;
     private static Panel panel=Panel.NONE;
-    private static MapMode mode=MapMode.KINGDOMS;
-    private static boolean modes,layers,ships=true,army=true,routes=true;
-    private static boolean nativeTools;
-    private static final Map<Object,Boolean> nativeVisibility=new IdentityHashMap<>();
+    private static MapMode mode=MapMode.CLIMATE;
+    private static boolean modes;
     private static String message="",input="",edit="";
     private static final MapCardSelection cards=new MapCardSelection();
     private static MapHistoryNetwork.Reply reply;
@@ -42,8 +42,6 @@ public final class StrategyMapUi {
     public static void opened(Object screen) {
         if(!isMap(screen))return;bound=screen;hits.clear();
         closeMenu();cards.cancel();
-        nativeTools=false;
-        nativeVisibility.clear();
         if(connected())net.neoforged.neoforge.network.PacketDistributor.sendToServer(new CurrencyNetwork.MapQuery());
         Object player=player();if(player!=null){Object level=field(client(),"level");Object key=call(level,"dimension");lastDimension=Objects.toString(call(key,"location"));}
         RouteMapLayer.refresh();
@@ -69,11 +67,11 @@ public final class StrategyMapUi {
         if (panel==Panel.COUNTRY && target!=null) {
             showPanel(Panel.NONE);
             query(target.dimension(),target.x(),target.z());
-        }
+        } else message="Наведіть на місце й натисніть I: "+mode.label.toLowerCase(Locale.ROOT);
     }
 
     public static void mapClick(String dimension,int x,int z) {
-        if (modes || layers) return;
+        if (modes) return;
         if (RecruitsMapTools.drawing()) {
             act(()->{RecruitsMapTools.add(x,z);RouteMapLayer.refresh();});
             return;
@@ -106,7 +104,7 @@ public final class StrategyMapUi {
     }
 
     private static void closeMenu() {
-        modes=layers=false;
+        modes=false;
         menuScroll=0;
     }
 
@@ -143,54 +141,30 @@ public final class StrategyMapUi {
     @SubscribeEvent public static void render(ScreenEvent.Render.Post event) {
         Object screen=call(event,"getScreen");if(!isMap(screen))return;if(bound!=screen)opened(screen);
         Object g=call(event,"getGuiGraphics");int mx=event.getMouseX(),my=event.getMouseY();var layout=layout(screen);hits.clear();
-        if(!nativeTools) {
-            if(Boolean.TRUE.equals(call(screen,"isButtonsVisable")))call(screen,"hideButtons");
-            for(Object widget:(List<?>)call(screen,"getRenderables")) {
-                if(!type("net.minecraft.client.gui.components.AbstractWidget").isInstance(widget))continue;
-                nativeVisibility.putIfAbsent(widget,Boolean.TRUE.equals(field(widget,"active")));
-                write(widget,"active",false);
-            }
-        }
+        // a country's card opens in the same corner: these panels make room for it
+        Object chosen=call(screen,"selected");
+        if(chosen!=null&&!chosen.equals(country)&&panel!=Panel.NONE)showPanel(Panel.NONE);
+        country=chosen;
         int ty=StrategyLayout.TOP;
-        button(g,mode.label+" ▾",layout.toolLeft(0),ty,layout.toolWidth(0),modes,()->{
+        button(g,"Природа ▾",layout.toolLeft(0),ty,layout.toolWidth(0),modes,()->{
             boolean open=!modes;closeMenu();cards.cancel();modes=open;
         },mx,my);
-        button(g,"Шари",layout.toolLeft(1),ty,layout.toolWidth(1),layers,()->{
-            boolean open=!layers;closeMenu();cards.cancel();layers=open;
-        },mx,my);
-        button(g,"Війська",layout.toolLeft(2),ty,layout.toolWidth(2),panel==Panel.ROUTES,
+        button(g,"Війська",layout.toolLeft(1),ty,layout.toolWidth(1),panel==Panel.ROUTES,
             ()->showPanel(panel==Panel.ROUTES?Panel.NONE:Panel.ROUTES),mx,my);
-        button(g,"Флот",layout.toolLeft(3),ty,layout.toolWidth(3),panel==Panel.FLEET,
+        button(g,"Флот",layout.toolLeft(2),ty,layout.toolWidth(2),panel==Panel.FLEET,
             ()->showPanel(panel==Panel.FLEET?Panel.NONE:Panel.FLEET),mx,my);
 
-        if (modes || layers) drawMenu(g,layout,mx,my);
+        if (modes) drawMenu(g,layout,mx,my);
         else if (panel!=Panel.NONE) drawPanel(g,layout,mx,my);
         if(!message.isEmpty()) {
             int y=layout.height()-45;fill(g,6,y-3,Math.min(layout.width()-6,480),y+14,0xe02d2020);text(g,trim(message,layout.width()-30),12,y,0xffdfb28e);
         }
     }
     private record Option(String label,boolean active,Runnable action) {}
-    private static List<Option> layerOptions() {
-        return List.of(
-            new Option("Кораблі",ships,()->{ships=!ships;ShipMapLayer.enabled(ships);}),
-            new Option("Війська та знамена",army,()->{army=!army;RecruitsMapTools.armyVisible(army);}),
-            new Option("Маршрути",routes,()->{routes=!routes;RouteMapLayer.enabled(routes);}),
-            new Option("+ Наблизити",false,()->call(bound,"zoomIn")),
-            new Option("− Віддалити",false,()->call(bound,"zoomOut")),
-            new Option("До гравця",false,()->{Object p=player();call(bound,"centerOn",((Number)call(p,"getX")).doubleValue(),((Number)call(p,"getZ")).doubleValue());}),
-            new Option("Панелі карти",nativeTools,()->{
-                nativeTools=!nativeTools;
-                if (nativeTools) {
-                    nativeVisibility.forEach((widget,visible)->write(widget,"active",visible));
-                    call(bound,"showButtons");
-                }
-            }));
-    }
-
     private static void drawMenu(Object g,StrategyLayout layout,int mx,int my) {
-        List<Option> options=layers?layerOptions():Arrays.stream(MapMode.values())
+        List<Option> options=Arrays.stream(MapMode.values()).filter(MapMode::environmental)
             .map(next->new Option(next.label,next==mode,()->choose(next))).toList();
-        int x=layout.menuLeft(layers),w=layout.menuWidth(),y=StrategyLayout.MENU_TOP,rows=layout.menuRows(options.size());
+        int x=StrategyLayout.LEFT,w=layout.menuWidth(),y=StrategyLayout.MENU_TOP,rows=layout.menuRows(options.size());
         menuScroll=Math.min(menuScroll,options.size()-rows);
         fill(g,x,y,x+w,y+rows*StrategyLayout.ROW,0xff182328);
         for (int i=0;i<rows;i++) {
@@ -358,8 +332,8 @@ public final class StrategyMapUi {
             return;
         }
         var layout=layout(screen);
-        if (modes || layers) {
-            if (!layout.menu(layers,MapMode.values().length,x,y)) closeMenu();
+        if (modes) {
+            if (!layout.menu(COUNT,x,y)) closeMenu();
             event.setCanceled(true);
             return;
         }
@@ -369,9 +343,9 @@ public final class StrategyMapUi {
         Object screen=call(event,"getScreen");if(!isMap(screen))return;
         var layout=layout(screen);
         int direction=event.getScrollDeltaY()>0?-1:1;
-        if (modes || layers) {
-            int count=MapMode.values().length;
-            if (layout.menu(layers,count,event.getMouseX(),event.getMouseY()))
+        if (modes) {
+            int count=COUNT;
+            if (layout.menu(count,event.getMouseX(),event.getMouseY()))
                 menuScroll=Math.max(0,Math.min(count-layout.menuRows(count),menuScroll+direction));
             event.setCanceled(true);
         } else if (panel!=Panel.NONE&&layout.panel(event.getMouseX(),event.getMouseY())) {
@@ -382,7 +356,7 @@ public final class StrategyMapUi {
     @SubscribeEvent public static void key(ScreenEvent.KeyPressed.Pre event) {
         if(!isMap(call(event,"getScreen")))return;
         if (event.getKeyCode()==256) {
-            if (modes || layers) closeMenu();
+            if (modes) closeMenu();
             else if (!edit.isEmpty()) edit="";
             else if (panel!=Panel.NONE) showPanel(Panel.NONE);
             else return;
@@ -431,7 +405,7 @@ public final class StrategyMapUi {
     private static void session(Connection next) {
         if(sessionConnection==next)return;
         bound=null;showPanel(Panel.NONE);cards.clear();nextQueryAt=0;reply=null;observations=List.of();focus=-1;message="";edit="";
-        pages.clear();observationConnection=null;nativeVisibility.clear();hits.clear();routeDimension="";retries=0;
+        pages.clear();observationConnection=null;hits.clear();routeDimension="";retries=0;
         ShipMapLayer.clear();ShipReconClient.clear();RouteMapLayer.clear();RecruitsMapTools.clear();HeraldryIcon.clear();sessionConnection=next;
     }
     @SubscribeEvent public static void hud(RenderGuiEvent.Post event) {ShipReconClient.hud(event);}

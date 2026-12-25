@@ -1,10 +1,12 @@
 {
- "name": "empirecraft-townymap-1.14.7-neoforge.jar",
+ "name": "empirecraft-townymap-1.15.0-neoforge.jar",
  "compile_mods": [
   "sable-neoforge-1.21.1-*.jar",
-  "chatplus-neoforge-*.jar"
+  "chatplus-neoforge-*.jar",
+  "TerraFirmaCraft-NeoForge-1.21.1-*.jar"
  ],
  "compile_nested": {
   "sable-neoforge-1.21.1-*.jar": "META-INF/jarjar/sable-companion-"
- }
+ },
+ "client_stubs": "stubs"
 }
