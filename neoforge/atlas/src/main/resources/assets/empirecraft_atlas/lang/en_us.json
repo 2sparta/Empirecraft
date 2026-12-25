@@ -42,7 +42,7 @@
   "atlas.list.empty": "No waypoints yet",
   "atlas.list.hint": "Click a waypoint to edit it, ✕ to delete",
   "atlas.opt.minimap": "Minimap",
-  "atlas.opt.minimap_shape": "Shape (round/square)",
+  "atlas.opt.minimap_shape": "Round minimap",
   "atlas.opt.minimap_rotate": "Rotate with player",
   "atlas.opt.minimap_compass": "Compass",
   "atlas.opt.minimap_info": "Info lines",

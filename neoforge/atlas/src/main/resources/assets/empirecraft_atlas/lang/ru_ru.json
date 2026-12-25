@@ -42,7 +42,7 @@
   "atlas.list.empty": "Меток пока нет",
   "atlas.list.hint": "Клик — изменить, ✕ — удалить",
   "atlas.opt.minimap": "Миникарта",
-  "atlas.opt.minimap_shape": "Форма (круг/квадрат)",
+  "atlas.opt.minimap_shape": "Круглая миникарта",
   "atlas.opt.minimap_rotate": "Поворот по игроку",
   "atlas.opt.minimap_compass": "Компас",
   "atlas.opt.minimap_info": "Строки информации",

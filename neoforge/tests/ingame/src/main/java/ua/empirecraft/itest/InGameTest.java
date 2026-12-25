@@ -4427,6 +4427,7 @@ public final class InGameTest {
         Probe walker = probe(level, "itest_walker", 0, 100, 0);
         UUID[] id = new UUID[3];
         STEPS.add(() -> {
+            for (Probe one : List.of(north, south)) server.getProfileCache().add(one.getGameProfile()); // as after a real login
             run(north, "town new Північне_Князівство");
             run(south, "town new Південне_Князівство");
             var store = ua.empirecraft.townyforge.TownyForge.store();
