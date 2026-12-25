@@ -32,7 +32,8 @@ public class ZombieCloneManager {
                boolean var5 = BodyDamageAPI.isInfected(var2);
                boolean var6 = InfectionManager.hasActiveBites(var2);
                if (var5 || var6) {
-                  var0.setCanceled(true);
+                  // Clear drops instead of cancelling the event so the Corpse mod still spawns a body.
+                  var0.getDrops().clear();
                   List var7 = collectInventory(var2);
                   Zombie var8 = new Zombie(var4);
                   var8.moveTo(var2.getX(), var2.getY(), var2.getZ(), var2.getYRot(), var2.getXRot());

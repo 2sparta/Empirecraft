@@ -123,6 +123,7 @@ public class BodyDamageEventHandler {
             var4.setConsciousness(0.0F);
             var4.setShock(100.0F);
             BodyDamageSyncPacket.sendToPlayer(var0);
+            DownedBridge.markDying(var0);
             var0.hurt(var0.damageSources().fellOutOfWorld(), 10000.0F);
             if (BodyDamageConfig.DEBUG_LOGGING) {
                System.out.println("[BodyDamage] INSTANT DEATH | " + var0.getScoreboardName() + " | " + var1.getMsgId() + " | " + var2);
