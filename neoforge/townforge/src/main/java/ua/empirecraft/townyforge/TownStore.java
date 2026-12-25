@@ -660,6 +660,7 @@ public final class TownStore extends SavedData {
     public static TownStore load(CompoundTag tag, HolderLookup.Provider registries) {
         TownStore store = new TownStore();
         ListTag towns = tag.getList("Towns", CompoundTag.TAG_COMPOUND);
+        java.util.Set<String> taken = new java.util.HashSet<>();
         for (int i = 0; i < towns.size(); i++) {
             CompoundTag entry = towns.getCompound(i);
             if (!entry.hasUUID("Id") || !entry.hasUUID("Mayor")) continue;
@@ -672,7 +673,9 @@ public final class TownStore extends SavedData {
                 }
             }
             town.residents.add(town.mayor);
-            for (Tag claim : entry.getList("Claims", CompoundTag.TAG_STRING)) town.claims.add(claim.getAsString());
+            // Until 1.14.0 a second country could be founded on land that was already taken: the older one keeps it.
+            for (Tag claim : entry.getList("Claims", CompoundTag.TAG_STRING))
+                if (taken.add(claim.getAsString())) town.claims.add(claim.getAsString());
             town.nation = entry.hasUUID("Nation") ? entry.getUUID("Nation") : null;
             town.color = entry.getString("Color");
             town.market = entry.getBoolean("Market");
