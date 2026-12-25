@@ -257,10 +257,28 @@ public final class TownCommands {
             say(context, "Новий чанк має межувати з містом");
             return 0;
         }
+        long before = upkeep(town);
         town.claims.add(TownStore.claimKey(dimension, chunk.x, chunk.z));
+        Pockets.Found pocket = Pockets.fill(store, town, dimension, chunk.x, chunk.z);
         store.setDirty();
         say(context, "Чанк закріплено за " + town.name + " (усього " + town.claims.size() + ")");
+        int more = pocket.chunks().size();
+        if (more > 0) {
+            say(context, "Коло замкнено! Земля всередині теж ваша: ще " + more + " чанк. без /t claim.");
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 60, 20));
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
+                    Component.literal("Земля всередині теж ваша: +" + more + " чанк.").withStyle(net.minecraft.ChatFormatting.YELLOW)));
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(
+                    Component.literal("Коло замкнено!").withStyle(net.minecraft.ChatFormatting.GOLD)));
+            player.playNotifySound(net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, net.minecraft.sounds.SoundSource.MASTER, 0.7f, 1f);
+        }
+        if (pocket.foreign()) say(context, "Коло замкнено, але всередині є чужа земля, тож там нічого не додано. Вільні чанки можна закріпити вручну.");
+        say(context, "Провізія держави: " + upkeep(town) + " од. на добу (було " + before + ").");
         return 1;
+    }
+
+    private static long upkeep(TownStore.Town town) {
+        return Provisions.dailyCost(town, TownyForge.calendarDay(), Provisions.MONTH_LENGTH);
     }
 
     private static int unclaim(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
