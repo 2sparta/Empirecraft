@@ -67,7 +67,9 @@ def main():
     if target.exists():
         shutil.rmtree(target)
     prepare(target, [j.resolve() for j in options.jar])
-    ok = boot(target, options.timeout, "boot1") and boot(target, options.timeout, "boot2")
+    # the second boot runs even after a miss in the first: what is kept over a restart is a question of its own
+    first = boot(target, options.timeout, "boot1")
+    ok = (target / "itest-phase1.done").exists() and boot(target, options.timeout, "boot2") and first
     print("ITEST_PASS" if ok else "ITEST_FAIL", f"dir={target}")
     if ok and not options.keep:
         shutil.rmtree(target.parent, ignore_errors=True)

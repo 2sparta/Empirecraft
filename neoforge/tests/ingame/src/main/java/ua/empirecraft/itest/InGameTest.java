@@ -364,6 +364,16 @@ public final class InGameTest {
         if (net.neoforged.fml.ModList.get().isLoaded("modlog")) blockLog(tramp, mayor);
         if (net.neoforged.fml.ModList.get().isLoaded("advancedbackups")) backup(console);
         STEPS.add(() -> {
+            // left for the check after the restart
+            var rus = Countries.of(mayor.getUUID()).orElseThrow();
+            UUID judge = rus.residents().stream().filter(one -> !rus.isLeader(one)).findFirst().orElseGet(() -> {
+                var town = ua.empirecraft.townyforge.TownyForge.store().towns.get(rus.id());
+                UUID one = UUID.nameUUIDFromBytes("itest:judge".getBytes(StandardCharsets.UTF_8));
+                town.residents.add(one);
+                return one;
+            });
+            check(Ranks.honour(rus.id(), judge, "Суддя") == null, "a title to keep");
+            People.show(mayor.getUUID(), 0);
             server.overworld().getDataStorage().save();
             try {
                 Files.writeString(marker, String.valueOf(ledgerSize()));
@@ -4275,6 +4285,9 @@ public final class InGameTest {
             check(((ua.empirecraft.registry.core.Ledger) ledger()).captures.size() == 4, "capture history survives a restart");
             UUID mayorId = UUID.nameUUIDFromBytes("itest:itest_mayor".getBytes(StandardCharsets.UTF_8));
             check(Papers.hasSignature(mayorId), "signatures survive a restart");
+            var titled = Countries.byId(kyiv).orElseThrow().residents().stream().filter(one -> "Суддя".equals(Ranks.honour(kyiv, one))).toList();
+            check(titled.size() == 1, "a title without land survives a restart: " + titled);
+            check(People.shown(mayorId).equals("Іван"), "what the nameplate shows survives a restart: " + People.shown(mayorId));
             check("Іваненко-Сірко Іван Петрович".equals(People.full(mayorId)), "names survive a restart: " + People.full(mayorId));
             UUID guest = UUID.nameUUIDFromBytes("itest:itest_guest".getBytes(StandardCharsets.UTF_8));
             check(!Rights.common(kyiv, Rights.Right.CHESTS) && Rights.common(kyiv, Rights.Right.BUILD) && Rights.guests(kyiv).contains(guest)
