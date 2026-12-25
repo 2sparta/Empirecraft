@@ -6,7 +6,10 @@
   "mixins": [
     "LevelFluidMixin",
     "LevelChunkFluidMixin",
-    "BodyStateManagerMixin"
+    "BodyStateManagerMixin",
+    "SpawnFlyCapabilityMixin",
+    "SpawnFlyDataMixin",
+    "SpawnFlyContainerMixin"
   ],
   "client": [
     "RenderChunkRegionFluidMixin",
@@ -15,7 +18,8 @@
     "ItemInHandRendererMixin",
     "ItemInHandLayerMixin",
     "GarmiderBladeHandRendererMixin",
-    "GarmiderHurtFxMixin"
+    "GarmiderHurtFxMixin",
+    "SpawnFlyParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1
