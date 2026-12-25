@@ -23,6 +23,10 @@ public final class GarmiderInjuryGuard {
       apiAllowed = false;
    }
 
+   static boolean isApiAllowed() {
+      return apiAllowed;
+   }
+
    public static void register() {
       if (registered || ModList.get() == null || !ModList.get().isLoaded("garmider")) {
          return;
