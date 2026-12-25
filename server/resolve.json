@@ -1779,20 +1779,6 @@
     "cf_file": "jei-1.21.1-neoforge-19.76.1.484.jar"
   },
   {
-    "jar": "journeymap-forge-1.20.1-6.0.7.jar",
-    "key": "journeymap",
-    "modrinth": "journeymap",
-    "curseforge": "journeymap",
-    "kind": "third",
-    "mr_version": "1.21.1-6.0.10+neoforge",
-    "mr_file": "journeymap-neoforge-1.21.1-6.0.10.jar",
-    "mr_url": "https://cdn.modrinth.com/data/lfHFW1mp/versions/8eitHTkG/journeymap-neoforge-1.21.1-6.0.10.jar",
-    "mr_deps": [],
-    "mr_status": "OK",
-    "cf_status": "OK",
-    "cf_file": "journeymap-neoforge-1.21.1-6.0.10.jar"
-  },
-  {
     "jar": "knockedback-1.20.1-1.1.2.jar",
     "key": "knockedback",
     "kind": "third",
@@ -2611,14 +2597,14 @@
     "note": "Повні серверні ZIP світу за активності гравців. Ротація за кількістю та розміром."
   },
   {
-    "jar": "empirecraft-atlas-1.0.0-neoforge.jar",
+    "jar": "empirecraft-atlas-1.1.0-neoforge.jar",
     "key": "empirecraft_atlas",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "sha256": "e74c8e44d058149c41d75575adae7227db61003c54da03f51521d2084e2a89ef",
-    "note": "власна клієнтська мапа замість JourneyMap (ARM): мінімапа, повноекранна мапа з перетягуванням/зумом, мітки вимірів (M — мапа, N — мітка, K — мінімапа, I на мапі — відомості про ділянку)"
+    "sha256": "0395c84321aa189f478e430e6838d9f429d5175a1c379293408a23811623ffae",
+    "note": "власна клієнтська мапа в стилі Xaero замість JourneyMap (ARM): мінімапа з рамкою/компасом/поворотом/радаром/інфо, повноекранна мапа з перетягуванням/зумом/сіткою, мітки з кольорами та видимістю, точка смерті, список меток (J), редактор метки, налаштування (O), команди /atlas (M — мапа, N — мітка, K — мінімапа)"
   },
   {
     "jar": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
