@@ -92,6 +92,7 @@ public final class InGameTest {
 
         @Override
         public OptionalInt openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
+            if (containerMenu != inventoryMenu) closeContainer(); // as ServerPlayer.openMenu does
             AbstractContainerMenu menu = provider.createMenu(++counter, getInventory(), this);
             if (menu == null) return OptionalInt.empty();
             containerMenu = menu;
@@ -102,6 +103,15 @@ public final class InGameTest {
         @Override
         public OptionalInt openMenu(MenuProvider provider) {
             return openMenu(provider, (Consumer<RegistryFriendlyByteBuf>) null);
+        }
+
+        /** How many times the client was told to close a menu: every time it grabs the mouse and centres the cursor. */
+        int closed;
+
+        @Override
+        public void closeContainer() {
+            closed++;
+            super.closeContainer();
         }
 
         String last() {
@@ -269,11 +279,11 @@ public final class InGameTest {
             run(chief, "emc buildings building " + ids[1] + " hut here");
             check(chief.heardText("не будується"), "village building refused in a lair");
         });
-        // The chest menu: Анкета 1 with a chat prompt for the name, then submit.
+        // The chest menu: a settlement's form with a chat prompt for the name, then submit.
         STEPS.add(() -> {
             clearCooldown();
             call("ua.empirecraft.registry.Menus", "openHome", mayor);
-            check(name(mayor, 20).contains("Анкета 1") && name(mayor, 22).contains("Анкета 2"), "home page shows both forms");
+            check(name(mayor, 20).equals("Зареєструвати поселення") && name(mayor, 22).equals("Зареєструвати будівлю"), "home page shows both forms");
             click(mayor, 20);
         });
         STEPS.add(() -> {
@@ -2331,6 +2341,12 @@ public final class InGameTest {
         buttons.removeAll(List.of(4, 10, 12, 14, 16));
         check("EmpireCraft · Держава".equals(mayor.menuTitle) && filled.containsAll(List.of(4, 10, 12, 14, 16, 49))
                 && buttons.size() <= 10, "the town page fits the ledger layout: " + mayor.menuTitle + " " + filled);
+        int closed = mayor.closed;
+        press(mayor, "Володіння");
+        press(mayor, "Назад");
+        press(mayor, "Папери");
+        press(mayor, "Назад");
+        check(mayor.closed == closed && "EmpireCraft · Держава".equals(mayor.menuTitle), "from page to page the client is never told to close, so the cursor stays: " + (mayor.closed - closed));
         // every other page is drawn by menu-art Ledger too: heading from the title, body from slots 0-44, navigation 45-53
         for (String page : List.of("Рекрути", "Володіння")) {
             int at = -1;
@@ -2352,18 +2368,18 @@ public final class InGameTest {
     /** The «Тип» button opens a list, a city's buildings come in groups, and emblems replace the vanilla items. */
     private static void pickers(Probe mayor) {
         call("ua.empirecraft.registry.Menus", "openHome", mayor);
-        press(mayor, "Анкета 2");
+        press(mayor, "Зареєструвати будівлю");
         press(mayor, "Тип: ");
         check("EmpireCraft · Тип поселення".equals(mayor.menuTitle) && buttons(mayor).stream().filter(s -> s < 45).count() == 3, "three types to choose: " + buttons(mayor));
         press(mayor, "Місто");
-        check("EmpireCraft · Анкета 2: будівля".equals(mayor.menuTitle) && name(mayor, 20).equals("Тип: Місто"), "back on the form: " + name(mayor, 20));
+        check("EmpireCraft · Реєстрація будівлі".equals(mayor.menuTitle) && name(mayor, 20).equals("Тип: Місто"), "back on the form: " + name(mayor, 20));
         check(art(mayor, 20).equals("empirecraft_menu_art:settlement/city"), "the city's emblem: " + art(mayor, 20));
         press(mayor, "Будівля");
         check(buttons(mayor).stream().filter(s -> s < 45).count() == 5, "thirty city buildings in five groups: " + buttons(mayor));
         press(mayor, "Управління");
         check(art(mayor, 0).equals("empirecraft_menu_art:building/town_hall"), "the town hall's emblem: " + art(mayor, 0));
         press(mayor, "Архів");
-        check("EmpireCraft · Анкета 2: будівля".equals(mayor.menuTitle) && name(mayor, 25).equals("Архів"), "picked from the group: " + name(mayor, 25));
+        check("EmpireCraft · Реєстрація будівлі".equals(mayor.menuTitle) && name(mayor, 25).equals("Архів"), "picked from the group: " + name(mayor, 25));
         mayor.closeContainer();
     }
 
@@ -2957,7 +2973,7 @@ public final class InGameTest {
             click(chief, 18);
             check("EmpireCraft · Банда: Будівля лігва".equals(chief.menuTitle) && name(chief, 24).equals("Поселення: Барліг"), "the form knows the lair: " + chief.menuTitle + " " + name(chief, 24));
             run(chief, "t menu");
-            click(chief, 30);
+            click(chief, 28);
             check("EmpireCraft · Банда: Головорізи".equals(chief.menuTitle) && name(chief, 18).equals("Найняти головоріза") && name(chief, 19).equals("Лігво «Барліг»"), "cutthroats: " + buttons(chief) + " " + name(chief, 19));
             click(chief, 45);
             press(chief, "Клан");
@@ -2970,13 +2986,13 @@ public final class InGameTest {
             Papers.saveSignature(right, scribble());
             check(right.heardText("Мітку збережено"), "the mark is drawn: " + right.last());
             run(right, "t menu");
-            check(buttons(right).equals(List.of(4, 10, 12, 14, 16, 28, 32, 34, 38, 40, 42, 49)), "a bandit's menu: " + buttons(right));
+            check(buttons(right).equals(List.of(4, 10, 12, 14, 16, 30, 32, 34, 36, 40, 42, 49)), "a bandit's menu: " + buttons(right));
             run(chief, "t menu");
-            click(chief, 32);
+            click(chief, 36);
             check("EmpireCraft · Банда: Ватага".equals(chief.menuTitle) && name(chief, 0).equals("itest_chief") && lore(chief, 0).contains("Отаман."), "the gang: " + lore(chief, 0));
             press(chief, "itest_bandit0");
-            check(buttons(chief).equals(List.of(4, 22, 32, 40, 45, 49)) && lore(chief, 4).contains("Розбійник."), "one bandit: " + buttons(chief) + " " + lore(chief, 4));
-            click(chief, 22);
+            check(buttons(chief).equals(List.of(4, 23, 24, 40, 45, 49)) && lore(chief, 4).contains("Розбійник."), "one bandit: " + buttons(chief) + " " + lore(chief, 4));
+            click(chief, 24);
             check(Ranks.deputy(wolves).filter(right.getUUID()::equals).isPresent() && right.heardText("правою рукою: осавул"), "the ataman names his right hand: " + right.last());
             run(right, "t menu");
             check(buttons(right).size() == 15 && lore(right, 4).contains("Осавул: itest_bandit0"), "who leads the band with him: " + buttons(right));
@@ -3013,6 +3029,11 @@ public final class InGameTest {
 
             boolean[] may = {breaks(settler, stone), opens(settler, chest), opens(settler, door), strikes(settler, cow)};
             check(!may[0] && !may[1] && !may[2] && !may[3], "a stranger touches nothing: " + java.util.Arrays.toString(may) + " at " + at + ", the cow " + cow);
+            run(settler, "town new Чужа_Держава");
+            check(Countries.of(settler.getUUID()).isEmpty() && settler.heardText("вже належить державі «Тестова_Русь»"), "one piece of land, one country: " + settler.last());
+            openTown(settler);
+            check(buttons(settler).equals(List.of(20, 22, 24, 49)) && lore(settler, 22).contains("чужій землі"), "nor from the menu: " + buttons(settler) + lore(settler, 22));
+            strangers(mayor, settler, level, at, chest, door, stone, cow);
             openTown(mayor);
             press(mayor, "Жителі");
             check("EmpireCraft · Жителі".equals(mayor.menuTitle) && name(mayor, 47).equals("Прийняти") && name(mayor, 51).equals("Права всіх жителів"), "the page of residents: " + mayor.menuTitle + buttons(mayor));
@@ -3046,10 +3067,10 @@ public final class InGameTest {
 
             // the same in the menu
             press(mayor, "itest_settler");
-            check("EmpireCraft · Житель".equals(mayor.menuTitle) && buttons(mayor).equals(List.of(4, 20, 22, 24, 28, 30, 32, 40, 45, 49)), "one resident: " + buttons(mayor));
-            check(lore(mayor, 4).contains("Settlerенко Тест") && lore(mayor, 32).contains("✔ Скрині") && lore(mayor, 32).contains("✘ Розширювати"), "who it is and what is allowed: " + lore(mayor, 4) + " / " + lore(mayor, 32));
+            check("EmpireCraft · Житель".equals(mayor.menuTitle) && buttons(mayor).equals(List.of(4, 19, 20, 21, 23, 24, 25, 40, 45, 49)), "one resident: " + buttons(mayor));
+            check(lore(mayor, 4).contains("Settlerенко Тест") && lore(mayor, 23).contains("✔ Скрині") && lore(mayor, 23).contains("✘ Розширювати"), "who it is and what is allowed: " + lore(mayor, 4) + " / " + lore(mayor, 23));
             press(mayor, "Права");
-            check("EmpireCraft · Права жителя".equals(mayor.menuTitle) && buttons(mayor).equals(List.of(4, 19, 20, 21, 23, 24, 25, 45, 49)), "personal rights: " + buttons(mayor));
+            check("EmpireCraft · Права жителя".equals(mayor.menuTitle) && buttons(mayor).equals(List.of(4, 19, 20, 21, 22, 23, 24, 25, 45, 49)), "personal rights: " + buttons(mayor));
             press(mayor, "✔ Скрині");
             check(!opens(settler, chest) && opens(settler, door) && name(mayor, 21).startsWith("✘ Скрині"), "the chests are closed for one person: " + name(mayor, 21));
             press(mayor, "✘ Скрині");
@@ -3064,7 +3085,7 @@ public final class InGameTest {
             check(Countries.of(guest.getUUID()).filter(c -> c.id().equals(country)).isPresent(), "a resident with the right takes people in: " + settler.last());
             check(!buttons(settler).contains(51), "but the rights stay with the leader: " + buttons(settler));
             press(settler, "itest_mayor");
-            check(buttons(settler).equals(List.of(4, 30, 45, 49)) && name(settler, 30).startsWith("Володіння: "), "a resident only looks: " + buttons(settler));
+            check(buttons(settler).equals(List.of(4, 19, 45, 49)) && name(settler, 19).startsWith("Володіння: "), "a resident only looks: " + buttons(settler));
             press(settler, "Володіння");
             check("EmpireCraft · Володіння жителя".equals(settler.menuTitle) && (((ua.empirecraft.registry.core.Ledger) ledger()).settlementByName("Острог") == null || !name(settler, 0).isEmpty()), "what the leader holds: " + name(settler, 0) + " " + lore(settler, 0));
             settler.closeContainer();
@@ -3083,7 +3104,7 @@ public final class InGameTest {
             if (fort != null) {
                 fort.lord = settler.getUUID();
                 resident(mayor, "itest_settler");
-                check(name(mayor, 30).equals("Володіння: " + ua.empirecraft.registry.core.Lands.holdings(ledger, country, settler.getUUID()).size()) && !name(mayor, 30).endsWith(" 0"), "his land is counted: " + name(mayor, 30));
+                check(name(mayor, 19).equals("Володіння: " + ua.empirecraft.registry.core.Lands.holdings(ledger, country, settler.getUUID()).size()) && !name(mayor, 19).endsWith(" 0"), "his land is counted: " + name(mayor, 19));
                 press(mayor, "Володіння");
                 check(java.util.stream.IntStream.range(0, 9).anyMatch(i -> name(mayor, i).equals("Острог")), "and shown: " + name(mayor, 0) + ", " + name(mayor, 1));
             }
@@ -3107,16 +3128,17 @@ public final class InGameTest {
             run(mayor, "town rights itest_guest doors off");
             check(!opens(guest, door) && breaks(guest, stone), "within limits: " + mayor.last());
             run(guest, "town here");
-            check(guest.heardText("Земля держави Тестова_Русь") && guest.heardText("✘ Двері"), "/t here tells him: " + guest.last());
+            check(guest.heardText("Земля: Тестова_Русь") && guest.heardText("✘ Двері"), "/t here tells him: " + guest.last());
             run(mayor, "town guest add itest_settler");
             run(mayor, "town guest remove itest_settler");
             check(!breaks(settler, stone) && breaks(guest, stone), "a guest no more: " + mayor.last());
 
             for (String command : List.of("residents", "help", "rights", "guest")) run(mayor, "town " + command);
-            check(mayor.heardText("Жителі держави Тестова_Русь") && mayor.heardText("Команди держави") && mayor.heardText("Гості: itest_guest"), "lists in the chat: " + mayor.last());
+            check(mayor.heardText("❖ Жителі: ") && mayor.heardText("Команди держави") && mayor.heardText("Гості: itest_guest"), "lists in the chat: " + mayor.last());
             run(mayor, "town say Збір на площі");
             check(mayor.heardText("[Тестова_Русь] itest_mayor: Збір на площі"), "/t say: " + mayor.last());
 
+            run(mayor, "t rights strangers doors on"); // the restart must remember it
             runConsole(console, "emc name clear itest_settler");
             check(!People.named(settler.getUUID()) && console.heardText("itest_settler"), "the administration takes a bad name away: " + console.heard.getLast());
             for (BlockPos block : List.of(chest, door, stone)) level.setBlockAndUpdate(block, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
@@ -3124,6 +3146,94 @@ public final class InGameTest {
             mayor.closeContainer();
             for (Probe one : List.of(settler, guest, mayor)) online(one, false);
         });
+    }
+
+    /** What people from outside may do: open doors if the leader says so, and never touch the machines of Create. */
+    private static void strangers(Probe mayor, Probe stranger, ServerLevel level, BlockPos at, BlockPos chest, BlockPos door, BlockPos stone, net.minecraft.world.entity.Entity cow) {
+        UUID country = Countries.of(mayor.getUUID()).orElseThrow().id();
+        BlockPos lever = at.offset(-2, 0, 2), motor = at.offset(-2, 0, 0);
+        level.setBlockAndUpdate(lever, net.minecraft.world.level.block.Blocks.LEVER.defaultBlockState());
+        openTown(mayor);
+        press(mayor, "Жителі");
+        press(mayor, "Права всіх");
+        press(mayor, "✘ Двері для всіх чужих");
+        check(Rights.openDoors(country) && name(mayor, 31).startsWith("✔"), "the leader opens the doors for everybody: " + name(mayor, 31));
+        check(opens(stranger, door) && places(stranger, door, "minecraft:stone") == net.neoforged.neoforge.common.util.TriState.FALSE && !opens(stranger, chest) && !opens(stranger, lever) && !breaks(stranger, stone)
+                && !breaks(stranger, door) && !strikes(stranger, cow), "strangers open doors and nothing else");
+        run(stranger, "t here");
+        check(stranger.heardText("(лише двері)"), "/t here says so: " + stranger.last());
+        run(stranger, "t rights strangers doors off");
+        check(Rights.openDoors(country), "only the leader decides: " + stranger.last());
+        run(mayor, "t rights strangers doors off");
+        check(!Rights.openDoors(country) && !opens(stranger, door), "and closes them again: " + mayor.last());
+        run(stranger, "t");
+        check(stranger.heardText("Ви ще не в державі") && stranger.heardText("[Заснувати]"), "/t of a man without a country: " + stranger.last());
+        run(mayor, "t");
+        check(mayor.heardText("❖ Тестова_Русь ❖") && mayor.heardText("Жителів: ") && mayor.heardText("[Права]"), "/t of a country: " + mayor.last());
+
+        // machines
+        level.setBlockAndUpdate(motor, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("create:creative_motor")).defaultBlockState());
+        var engine = (com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity) level.getBlockEntity(motor);
+        engine.initialize();
+        java.util.function.BiConsumer<Probe, Integer> turn = (who, speed) -> new com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsPacket(motor, 0, speed, null, top(motor), net.minecraft.core.Direction.UP, false, 0).handle(who);
+        int before = engine.generatedSpeed.getValue();
+        check(!opens(stranger, motor) && !breaks(stranger, motor), "a stranger's hand off the motor");
+        stranger.heard.clear();
+        turn.accept(stranger, 77);
+        check(engine.generatedSpeed.getValue() == before, "his packet changes nothing: " + before + " -> " + engine.generatedSpeed.getValue());
+        Rights.invite(country, mayor.getUUID(), stranger.getUUID());
+        check(opens(stranger, motor), "a guest runs the machines");
+        stranger.setPos(motor.getX() + 0.5, motor.getY(), motor.getZ() + 1.5);
+        turn.accept(stranger, 33);
+        check(Math.abs(engine.generatedSpeed.getValue()) == 33, "and his packet counts: " + engine.generatedSpeed.getValue());
+        Rights.set(country, mayor.getUUID(), stranger.getUUID(), Rights.Right.MACHINES, false);
+        turn.accept(stranger, 44);
+        check(Math.abs(engine.generatedSpeed.getValue()) == 33 && !opens(stranger, motor) && opens(stranger, chest), "unless that one right is taken away");
+        Rights.dismiss(country, mayor.getUUID(), stranger.getUUID());
+        var parcel = (net.minecraft.world.entity.Entity) spawn("create:package", mayor);
+        parcel.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        check(!strikes(stranger, parcel) && strikes(mayor, parcel), "packages lie untouched");
+        parcel.discard();
+
+        // a drill on nobody's land beside the border
+        var store = ua.empirecraft.townyforge.TownyForge.townAt(level, at);
+        BlockPos outside = null;
+        for (int d = 1; d < 400 && outside == null; d++) if (ua.empirecraft.townyforge.TownyForge.townAt(level, at.offset(d, 0, 0)) == null) outside = at.offset(d, 0, 0);
+        check(store != null && outside != null && ua.empirecraft.townyforge.TownyForge.townAt(level, outside.west()) == store, "the border: " + outside);
+        var drillBlock = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("create:mechanical_drill"));
+        var facing = net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
+        level.setBlockAndUpdate(outside, drillBlock.defaultBlockState().setValue(facing, net.minecraft.core.Direction.WEST));
+        level.setBlockAndUpdate(outside.west(2), drillBlock.defaultBlockState().setValue(facing, net.minecraft.core.Direction.WEST));
+        try {
+            Field aim = com.simibubi.create.content.kinetics.base.BlockBreakingKineticBlockEntity.class.getDeclaredField("breakingPos");
+            aim.setAccessible(true);
+            var rock = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+            var foreign = (com.simibubi.create.content.kinetics.base.BlockBreakingKineticBlockEntity) level.getBlockEntity(outside);
+            aim.set(foreign, outside.west());
+            boolean across = foreign.canBreak(rock, 1.5F);
+            aim.set(foreign, outside.east());
+            boolean own = foreign.canBreak(rock, 1.5F);
+            var home = (com.simibubi.create.content.kinetics.base.BlockBreakingKineticBlockEntity) level.getBlockEntity(outside.west(2));
+            aim.set(home, outside.west(3));
+            check(!across && own && home.canBreak(rock, 1.5F), "a drill does not dig over the border: " + across + " " + own);
+            // every way into Create that no event sees is watched: the mixins have found their methods
+            for (String type : List.of("com.simibubi.create.content.contraptions.AbstractContraptionEntity", "com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity",
+                    "com.simibubi.create.content.redstone.link.controller.LinkedControllerPacketBase", "com.simibubi.create.content.trains.entity.TrainRelocationPacket",
+                    "com.simibubi.create.content.contraptions.elevator.ElevatorTargetFloorPacket", "com.simibubi.create.content.contraptions.glue.SuperGlueRemovalPacket",
+                    "com.simibubi.create.content.contraptions.glue.SuperGlueSelectionPacket", "com.simibubi.create.content.contraptions.wrench.RadialWrenchMenuSubmitPacket",
+                    "com.simibubi.create.content.contraptions.sync.ContraptionInteractionPacket", "com.simibubi.create.content.logistics.packagePort.PackagePortPlacementPacket",
+                    "com.simibubi.create.content.logistics.depot.EjectorPlacementPacket", "com.simibubi.create.content.logistics.depot.EjectorElytraPacket",
+                    "com.simibubi.create.content.equipment.clipboard.ClipboardEditPacket", "com.simibubi.create.content.equipment.toolbox.ToolboxEquipPacket",
+                    "com.simibubi.create.content.equipment.toolbox.ToolboxDisposeAllPacket", "com.simibubi.create.content.equipment.extendoGrip.ExtendoGripInteractionPacket",
+                    "com.simibubi.create.content.kinetics.mechanicalArm.ArmPlacementPacket", "rbasamoyai.createbigcannons.network.ServerboundSetFixedCannonMountValuePacket",
+                    "rbasamoyai.createbigcannons.network.ServerboundUseWelderPacket", "com.enzonic.aeronauticswinds.network.SailLoftEditPayload",
+                    "com.enzonic.aeronauticswinds.network.RiggingLinePayload", "com.enzonic.aeronauticswinds.network.ClimateSensorSettingsPayload"))
+                check(java.util.Arrays.stream(Class.forName(type).getDeclaredMethods()).anyMatch(m -> m.getName().contains("townyforge$")), "the land is asked by " + type);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+        for (BlockPos block : List.of(lever, motor, outside, outside.west(2))) level.setBlockAndUpdate(block, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        stranger.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 1.5);
     }
 
     /** The page of one resident, from the start. */
@@ -3150,7 +3260,7 @@ public final class InGameTest {
             baptize(lord);
             Papers.saveSignature(lord, scribble());
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 30, 34, 36, 38, 40, 49)), "a commoner has his empty estate, provisions, the passport and papers: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 30, 34, 37, 39, 43, 49)), "a commoner has his empty estate, provisions, the passport and papers: " + buttons(lord));
             check(lore(lord, 4).contains("Смерд Тестова_Русь") && lore(lord, 4).contains("Київ"), "the commoner's title and the main city: " + lore(lord, 4));
             clearCooldown();
             run(lord, "emc buildings building " + at[1] + " well at 1760 70 1010");
@@ -3158,7 +3268,7 @@ public final class InGameTest {
             run(lord, "emc land grant " + at[0] + " itest_lord");
             check(lord.heardText("Володіння роздає"), "nobody gives land to himself: " + lord.last());
             openTown(mayor);
-            check(buttons(mayor).equals(List.of(4, 10, 12, 14, 16, 28, 30, 32, 34, 36, 38, 40, 42, 44, 49)), "the tsar's menu: " + buttons(mayor));
+            check(buttons(mayor).equals(List.of(4, 10, 12, 14, 16, 28, 30, 32, 34, 37, 39, 41, 43, 49)), "the tsar's menu: " + buttons(mayor));
             press(mayor, "Володіння");
             check(name(mayor, 0).equals("Київ") && buttons(mayor).size() >= 5, "the whole country as a tree: " + buttons(mayor));
             openTown(mayor);
@@ -3177,7 +3287,7 @@ public final class InGameTest {
             Papers.act(mayor, charter, Papers.SIGN, "A", Papers.view(mayor, charter).text());
             check(Ranks.describe(lord.getUUID()).equals("Граф Острог") && lord.heardText("Ви тепер володієте «Острог»"), "a fortress makes a count: " + Ranks.describe(lord.getUUID()));
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 10, 12, 14, 16, 28, 30, 34, 36, 38, 40, 49)), "the count's menu: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 10, 12, 14, 16, 28, 30, 34, 37, 39, 43, 49)), "the count's menu: " + buttons(lord));
             press(lord, "Володіння");
             check(name(lord, 0).equals("Острог") && name(lord, 1).equals("Слобода") && lore(lord, 1).contains("через «Острог»"),
                     "the fortress with its village: " + lore(lord, 1));
@@ -3327,7 +3437,7 @@ public final class InGameTest {
             press(mayor, "itest_lord");
             check(lord.heardText("Вам дозволено реєструвати села під «Острог»"), "the permit is announced: " + lord.last());
             openTown(lord);
-            check(buttons(lord).equals(List.of(4, 28, 30, 34, 36, 38, 40, 49)), "a permit opens the registry: " + buttons(lord));
+            check(buttons(lord).equals(List.of(4, 28, 30, 34, 37, 39, 43, 49)), "a permit opens the registry: " + buttons(lord));
             clearCooldown();
             run(lord, "emc buildings settlement village under " + at[0] + " at 1600 70 1250 Дозволене");
             int id = idFrom(lord.last());
@@ -4076,10 +4186,10 @@ public final class InGameTest {
             call(RAIDING, "stepAll", server, r.lastStep + 1000);
             check(op.heardText("Розвідка повернулась із села «Вишгород». Рівень: ") && op.heardText("Видобуток: Дерево"), "the scouts report: " + op.last());
             run(op, "t menu");
-            check(lore(op, 42).contains("Іде рейд"), "the menu shows the raid: " + lore(op, 42));
-            click(op, 42);
-            check(name(op, 31).equals("Скасувати рейд"), "it can be called off: " + buttons(op));
-            click(op, 31);
+            check(lore(op, 41).contains("Іде рейд"), "the menu shows the raid: " + lore(op, 41));
+            click(op, 41);
+            check(name(op, 23).equals("Скасувати рейд"), "it can be called off: " + buttons(op));
+            click(op, 23);
             check(r.phase == ua.empirecraft.registry.core.Raids.Phase.CANCELLED && mayor.heardText("передумали"), "called off: " + r.phase + " " + r.note);
             raidMenu(op, "Тестова_Русь", "Вишгород");
             check(lore(op, 22).contains("відпочивають"), "with scouts sent the attempt is spent: " + lore(op, 22));
@@ -4231,8 +4341,8 @@ public final class InGameTest {
     /** /t menu, «Дипломатія», «Рейд», the country, the village. */
     private static void raidMenu(Probe player, String country, String village) {
         run(player, "t menu");
-        click(player, 42);
-        check(name(player, 22).equals("Рейд на село") && name(player, 20).equals("Аркуш договору"), "the page of diplomacy: " + buttons(player));
+        click(player, 41);
+        check(name(player, 22).equals("Рейд на село") && name(player, 19).equals("Аркуш договору"), "the page of diplomacy: " + buttons(player));
         click(player, 22);
         press(player, country);
         press(player, "Село «" + village + "»");
@@ -4292,6 +4402,7 @@ public final class InGameTest {
             UUID guest = UUID.nameUUIDFromBytes("itest:itest_guest".getBytes(StandardCharsets.UTF_8));
             check(!Rights.common(kyiv, Rights.Right.CHESTS) && Rights.common(kyiv, Rights.Right.BUILD) && Rights.guests(kyiv).contains(guest)
                     && Rights.may(kyiv, guest, Rights.Right.CHESTS) && !Rights.may(kyiv, guest, Rights.Right.DOORS), "rights and guests survive a restart: " + Rights.describe(kyiv, guest));
+            check(Rights.openDoors(kyiv), "and the doors open for strangers");
             check(States.of(kyiv).culture().equals("rus") && States.of(kyiv).complete(), "culture, religion and government survive a restart: " + States.of(kyiv));
         });
     }

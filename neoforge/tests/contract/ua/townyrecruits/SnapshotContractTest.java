@@ -12,6 +12,8 @@ public final class SnapshotContractTest {
     private static int checks;
 
     public static void main(String[] args) {
+        int[] kept = SnapshotFixture.overlap();
+        check(kept[0] == 1 && kept[1] == 1, "shared land stays with the older country: " + kept[0] + " " + kept[1]);
         String json = SnapshotFixture.build();
         TownyAccess.ForgeData data = TownyAccess.parse(json);
         check(data.schema() == 2, "schema is 2, got " + data.schema());
