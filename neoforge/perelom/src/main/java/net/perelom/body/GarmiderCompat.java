@@ -114,6 +114,7 @@ public final class GarmiderCompat {
          BodyDamageCapability var3 = BodyDamageAPI.getCapability(var0);
          if (var3 != null) {
             int[] var4 = new int[7];
+            boolean[] varTreated = new boolean[7];
             boolean var5 = false;
             int var6 = 1;
 
@@ -124,7 +125,10 @@ public final class GarmiderCompat {
                   InjuryType var10 = var9.getInjuryType();
                   float var11 = var9.getSeverity();
                   int var12 = 0;
-                  if (var9.hasInjury() || var11 > 0.0F) {
+                  boolean varTreatedPart = var9.hasInjury() && var9.isTreated() && var9.getSeverity() > 0.0F;
+                  if (varTreatedPart) {
+                     varTreated[var8] = true;
+                  } else if (var9.hasInjury() || var11 > 0.0F) {
                      if (var11 >= 60.0F) {
                         var12 = 3;
                      } else if (var11 >= 20.0F
@@ -156,6 +160,9 @@ public final class GarmiderCompat {
 
             for (BodyPart.BodyGroup var13 : BodyPart.BodyGroup.values()) {
                int var14 = mapGroup(groupProbe(var13));
+               if (varTreated[var14]) {
+                  continue;
+               }
                float var15 = var3.getLimbHealth(var13) / BodyDamageCapability.maxLimbHealth(var13);
                if (var3.isLimbCrippled(var13) || var15 < 0.4F) {
                   var4[var14] = Math.max(var4[var14], 3);
@@ -184,9 +191,19 @@ public final class GarmiderCompat {
                   float var24 = bandCenter(var18);
                   float var25 = (var24 - var23) * var20;
                   if (var19 > var18) {
-                     mHealBodyPart.invoke(null, var0, var17, Math.max(var20 * 0.02F, var25));
+                     GarmiderInjuryGuard.beginApi();
+                     try {
+                        mHealBodyPart.invoke(null, var0, var17, Math.max(var20 * 0.02F, var25));
+                     } finally {
+                        GarmiderInjuryGuard.endApi();
+                     }
                   } else {
-                     mDamageBodyPart.invoke(null, var0, var17, Math.max(var20 * 0.02F, -var25), var21);
+                     GarmiderInjuryGuard.beginApi();
+                     try {
+                        mDamageBodyPart.invoke(null, var0, var17, Math.max(var20 * 0.02F, -var25), var21);
+                     } finally {
+                        GarmiderInjuryGuard.endApi();
+                     }
                   }
 
                   int var26 = ((Enum<?>)mGetCondition.invoke(var2, var17)).ordinal();
@@ -197,7 +214,12 @@ public final class GarmiderCompat {
 
             int var24x = (Integer)mGetBleedWoundCount.invoke(var2);
             if (!var5 && var24x > 0) {
-               mClearBleeds.invoke(null, var0);
+               GarmiderInjuryGuard.beginApi();
+               try {
+                  mClearBleeds.invoke(null, var0);
+               } finally {
+                  GarmiderInjuryGuard.endApi();
+               }
             }
          }
       }

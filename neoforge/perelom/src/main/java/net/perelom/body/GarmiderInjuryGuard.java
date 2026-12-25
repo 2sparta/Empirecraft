@@ -10,8 +10,17 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 
 public final class GarmiderInjuryGuard {
    private static boolean registered;
+   private static boolean apiAllowed;
 
    private GarmiderInjuryGuard() {
+   }
+
+   static void beginApi() {
+      apiAllowed = true;
+   }
+
+   static void endApi() {
+      apiAllowed = false;
    }
 
    public static void register() {
@@ -27,6 +36,9 @@ public final class GarmiderInjuryGuard {
          Method setCanceled = Class.forName("net.neoforged.bus.api.ICancellableEvent").getMethod("setCanceled", boolean.class);
          Consumer<Object> handler = event -> {
             try {
+               if (apiAllowed) {
+                  return;
+               }
                Object victim = getVictim.invoke(event);
                if (victim instanceof ServerPlayer player && !(player instanceof FakePlayer)) {
                   setCanceled.invoke(event, true);

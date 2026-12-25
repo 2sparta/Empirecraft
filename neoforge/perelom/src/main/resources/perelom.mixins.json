@@ -14,7 +14,8 @@
     "DownedOverlayMixin",
     "ItemInHandRendererMixin",
     "ItemInHandLayerMixin",
-    "GarmiderBladeHandRendererMixin"
+    "GarmiderBladeHandRendererMixin",
+    "GarmiderHurtFxMixin"
   ],
   "injectors": {
     "defaultRequire": 1

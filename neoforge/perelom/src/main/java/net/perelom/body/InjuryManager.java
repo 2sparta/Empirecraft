@@ -17,6 +17,8 @@ public class InjuryManager {
          var9 = BodyDamageConfig.BULLET_SEVERITY_MULTIPLIER;
       } else if (var2 == DamageAnalyzer.DamageCategory.ARROW) {
          var9 = BodyDamageConfig.ARROW_SEVERITY_MULTIPLIER;
+      } else if (var2 == DamageAnalyzer.DamageCategory.HAND) {
+         var9 = BodyDamageConfig.HAND_HIT_SEVERITY_MULTIPLIER;
       } else {
          var9 = 6.0F;
       }
@@ -80,6 +82,15 @@ public class InjuryManager {
             }
 
             return var1 < BodyDamageConfig.BULLET_MIN_GRAZE_DAMAGE ? InjuryType.SCRATCH : InjuryType.ARROW_WOUND;
+         }
+
+         if (var0 == DamageAnalyzer.DamageCategory.HAND) {
+            float var4 = BodyDamageConfig.HAND_HIT_BRUISE_CHANCE;
+            if (var1 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD) {
+               var4 = 1.0F;
+            }
+
+            return var2.nextFloat() < var4 ? InjuryType.BRUISE : InjuryType.NONE;
          }
 
          if (var0 == DamageAnalyzer.DamageCategory.BITE_OR_CLAW) {
