@@ -19,6 +19,7 @@ public final class Rights {
         BUILD("Будувати й ламати", "Ставити й ламати блоки.", true),
         DOORS("Двері й важелі", "Відчиняти двері, ворота, тиснути кнопки.", true),
         CHESTS("Скрині й печі", "Відкривати скрині, діжки, печі.", true),
+        MACHINES("Механізми", "Користуватися механізмами Create: швидкість, фільтри, важелі, поїзди.", true),
         ANIMALS("Тварини", "Доїти, стригти, сідлати й забивати худобу.", true),
         INVITE("Приймати жителів", "Команда /t add та кнопка «Прийняти».", false),
         CLAIM("Розширювати землі", "Команда /t claim.", false);
@@ -55,6 +56,8 @@ public final class Rights {
         if (player.equals(town.mayor) || player.equals(town.deputy) && town.residents.contains(player)) return true;
         Boolean own = town.personal.getOrDefault(player, Map.of()).get(right.id());
         if (own != null) return own;
+        // a guest invited before there was a right to machines: whoever builds may use them
+        if (right == Right.MACHINES && !town.residents.contains(player)) return may(town, player, Right.BUILD);
         return town.residents.contains(player) && town.common.getOrDefault(right.id(), right.usual);
     }
 
@@ -99,6 +102,29 @@ public final class Rights {
         return null;
     }
 
+    // ---- everybody else: people who neither live here nor were invited ----
+
+    /** Kept beside the common rights. Doors are the only thing strangers can ever be allowed. */
+    private static final String OPEN_DOORS = "strangers_doors";
+
+    /** Strangers may open doors, trapdoors and gates here (not levers and buttons). */
+    public static boolean openDoors(TownStore.Town town) {
+        return town != null && town.common.getOrDefault(OPEN_DOORS, false);
+    }
+
+    public static boolean openDoors(UUID country) {
+        return openDoors(town(country));
+    }
+
+    public static String openDoors(UUID country, UUID actor, boolean open) {
+        String error = check(country, actor);
+        if (error != null) return error;
+        if (open) town(country).common.put(OPEN_DOORS, true);
+        else town(country).common.remove(OPEN_DOORS);
+        TownyForge.store().setDirty();
+        return null;
+    }
+
     private static String check(UUID country, UUID actor) {
         if (town(country) == null) return "Такої держави немає.";
         return actor == null || Ranks.rules(country, actor) ? null : "Права роздає глава держави або довірена особа.";
@@ -106,7 +132,7 @@ public final class Rights {
 
     // ---- guests: people from outside whom the country lets in ----
 
-    private static final List<Right> OF_GUESTS = List.of(Right.BUILD, Right.DOORS, Right.CHESTS, Right.ANIMALS);
+    private static final List<Right> OF_GUESTS = List.of(Right.BUILD, Right.DOORS, Right.CHESTS, Right.MACHINES, Right.ANIMALS);
 
     public static List<UUID> guests(UUID country) {
         TownStore.Town town = town(country);
