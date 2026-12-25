@@ -1432,6 +1432,14 @@ public final class InGameTest {
             LOG.info("the lancer's ride around the enemy:{}", ride);
             check(blows[0] >= 2 && blows[1] >= 10, "the lancer charges again and again: " + blows[0] + " blows, the best " + blows[1]);
             check(hero[0].getVehicle() != null, "and stays in the saddle");
+            // the same rider with a sword
+            hero[0].setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+            hero[1].setHealth(200);
+            ((net.minecraft.world.entity.Mob) hero[0]).setTarget(hero[1]);
+            wait = 200;
+        });
+        STEPS.add(() -> {
+            check(hero[0].getVehicle() != null && hero[1].getHealth() < 190, "a mounted recruit wounds with a sword too: " + hero[1].getHealth() + " of 200");
             if (hero[0].getVehicle() != null) hero[0].getVehicle().discard();
             hero[0].discard();
             hero[1].discard();

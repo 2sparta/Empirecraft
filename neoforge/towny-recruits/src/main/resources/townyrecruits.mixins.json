@@ -35,7 +35,7 @@
     "MountOrderMixin",
     "BarebackMixin",
     "LanceMixin",
-    "GarmiderLancerMixin",
+    "GarmiderRiderMixin",
     "PerelomChargeMixin"
   ],
   "injectors": {
