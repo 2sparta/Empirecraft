@@ -34,7 +34,9 @@
     "CorpseLookMixin",
     "MountOrderMixin",
     "BarebackMixin",
-    "LanceMixin"
+    "LanceMixin",
+    "GarmiderLancerMixin",
+    "PerelomChargeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
