@@ -4,7 +4,7 @@ license="All rights reserved"
 
 [[mods]]
 modId="empirecraft_registry"
-version = "1.19.0"
+version = "1.20.0"
 displayName="Реєстр будівель EmpireCraft"
 description='''/emc buildings: анкети на поселення й будівлі, панель адміністратора, сповіщення в Discord через feudal, розбійницькі країни. /emc village: видобуток сіл у їхні скрині. Рейди на села й лігва банд (/t menu, «Дипломатія»). /emc capture: захоплення сіл і фортець, напад на лігво.'''
 # Лише сервер: меню — звичайна скриня, клієнтові мод не потрібен.
@@ -51,5 +51,13 @@ side="SERVER"
 modId="empirecraft_diplomacy"
 type="required"
 versionRange="[2.5.0,)"
+ordering="AFTER"
+side="SERVER"
+
+# Держави на карті світу: пакети й екрани живуть в атласі, знання про держави рахує реєстр.
+[[dependencies.empirecraft_registry]]
+modId="empirecraft_atlas"
+type="optional"
+versionRange="[2.0.0,)"
 ordering="AFTER"
 side="SERVER"

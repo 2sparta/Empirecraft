@@ -69,6 +69,14 @@ public final class Settings {
     public double hospitalHealth = 1;
     public int hospitalSeconds = 10;
 
+    /** Карта світу: за скільки чанків від кордону гравець помічає державу і скільки чанків її землі навколо себе бачить. */
+    public int mapNoticeChunks = 1;
+    public int mapSeenChunks = 3;
+    /** Скільки діб лист до іншої держави чекає на відповідь. */
+    public int letterDays = 7;
+    /** За скільки справжніх хвилин шпигун («Таємна канцелярія») дізнається все про державу. */
+    public int spyMinutes = 180;
+
     /** Відстані з правил сервера. За замовчуванням лише попередження для адміністратора, не заборона. */
     public boolean enforceDistances = false;
     public int cityMinDistance = 1000;

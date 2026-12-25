@@ -78,7 +78,13 @@ public final class EmpireRegistry {
         ua.empirecraft.diplomacy.Deeds.lands(PaperPages.LANDS);
         NeoForge.EVENT_BUS.addListener(Raiding::onTick);
         NeoForge.EVENT_BUS.addListener(Capturing::onTick);
+        if (atlas()) Realms.init();
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> Menus.forget(e.getEntity().getUUID()));
+    }
+
+    /** The world map of the atlas shows countries only when the server has the atlas mod too. */
+    static boolean atlas() {
+        return net.neoforged.fml.ModList.get().isLoaded("empirecraft_atlas");
     }
 
     // ---- lifecycle ----
