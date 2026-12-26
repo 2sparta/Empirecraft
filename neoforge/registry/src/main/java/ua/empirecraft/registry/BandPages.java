@@ -46,7 +46,7 @@ final class BandPages {
     /** Pages a band has. The rest belongs to a state. */
     static boolean open(Page page) {
         return switch (page) {
-            case TOWN, STATE, CULTURE, RELIGION, GOVERNMENT, TITLES, LORD, PERMITS, GRANT, PAPERS, ARCHIVE, DIPLOMACY, LAIRS, ESTATE -> false;
+            case TOWN, STATE, CULTURE, RELIGION, GOVERNMENT, TITLES, LORD, PERMITS, GRANT, APPOINT, PAPERS, FORMS, ARCHIVE, DIPLOMACY, TREATIES, LAIRS, ESTATE -> false;
             default -> true;
         };
     }
@@ -88,10 +88,12 @@ final class BandPages {
                 Ranks.name(band.id(), Ranks.Title.DEPUTY) + ": " + (deputy == null ? "немає" : LandPages.name(deputy))), null);
         boolean signed = Papers.hasSignature(player.getUUID()), named = ua.empirecraft.diplomacy.People.named(player.getUUID()), start = !signed || !named;
         if (start) TownPages.nameButton(player, menu, 21);
-        menu.put(start ? 23 : 40, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Мітка" : "Мітка: намалюйте її",
+        menu.put(start ? 23 : 42, Menus.glint(Menus.icon("quill", Items.FEATHER, signed ? "Мітка" : "Мітка: намалюйте її",
                 signed ? new String[] {"Ваш підпис для союзу банд.", "Натисніть, щоб змінити."}
                         : new String[] {"Меню банди відкриється після цього.", "Це ваш підпис: намалюйте його мишкою."}), !signed), () -> Papers.openSignature(player));
         if (start) return;
+        // Below the raid, in pairs: 28 30 who fights and what they brought, 32 34 the lair and its food, 36 38 the gang and
+        // its clan, 40 42 the player himself.
         boolean rules = Ranks.rules(band.id(), player.getUUID());
         Stats.View v = Stats.view(band.id());
         Raids.Config config = Raiding.config();
@@ -108,29 +110,29 @@ final class BandPages {
         Raid mine = ledger.liveRaidBy(band.id());
         if (rules) {
             raid(player, session, menu, band, mine);
-            menu.put(30, Menus.icon("recruit/recruit", Items.IRON_HELMET, "Головорізи", "Найм і місце, де вони з'являються."),
+            menu.put(28, Menus.icon("recruit/recruit", Items.IRON_HELMET, "Головорізи", "Найм і місце, де вони з'являються."),
                     () -> Menus.open(player, session, Page.RECRUITS));
             boolean clan = Treaties.alliance(band.nation());
-            menu.put(36, Menus.icon("union", Items.PAPER, "Клан", clan ? "Банд у клані: " + clan(band).size() + "." : "Клану немає.", "Союз кількох банд."),
+            menu.put(38, Menus.icon("union", Items.PAPER, "Клан", clan ? "Банд у клані: " + clan(band).size() + "." : "Клану немає.", "Союз кількох банд."),
                     () -> Menus.open(player, session, Page.CLAN));
         }
         long won = spoils(band.id()).stream().filter(r -> r.phase == Raids.Phase.WON).count();
-        menu.put(28, Menus.icon("building/loot_cache", Items.CHEST, "Награбоване", "Вдалих набігів: " + won + ".", "Що й де ви взяли."), () -> {
+        menu.put(30, Menus.icon("building/loot_cache", Items.CHEST, "Награбоване", "Вдалих набігів: " + won + ".", "Що й де ви взяли."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.LOOT);
         });
-        menu.put(32, Menus.icon("title/ataman", Items.PLAYER_HEAD, "Ватага", "Отаман, осавул і розбійники."), () -> {
+        menu.put(36, Menus.icon("title/ataman", Items.PLAYER_HEAD, "Ватага", "Отаман, осавул і розбійники."), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.RESIDENTS);
         });
         Raid hunt = ledger.raids.stream().filter(r -> r.phase.live() && r.lair && band.id().equals(r.defender)).findFirst().orElse(null);
         Application lair = Lairs.of(band.id());
-        menu.put(34, Menus.glint(Menus.icon("settlement/lair", Items.CAMPFIRE, "Лігво", hunt != null ? "⚠ Іде «" + hunt.attackerName + "»: " + RaidPages.state(hunt)
+        menu.put(32, Menus.glint(Menus.icon("settlement/lair", Items.CAMPFIRE, "Лігво", hunt != null ? "⚠ Іде «" + hunt.attackerName + "»: " + RaidPages.state(hunt)
                         : lair == null ? "Лігва ще немає: зареєструйте його." : "«" + lair.name + "», будівель: " + ledger.buildings(lair.id).size() + ".",
                 "Реєстрація лігва і його будівель."), hunt != null || lair == null), () -> Menus.open(player, session, Page.HOME));
-        menu.put(38, Menus.icon("provisions", Items.BREAD, "Припаси", "Комора банди: /t provision"), () -> TownPages.run(player, "town provision"));
+        menu.put(34, Menus.icon("provisions", Items.BREAD, "Припаси", "Комора банди: /t provision"), () -> TownPages.run(player, "town provision"));
         boolean warned = rules && mine != null && mine.phase == Raids.Phase.WARNING;
-        if (!warned) TownPages.nameButton(player, menu, 42); // the sheet has room for eight buttons
+        if (!warned) TownPages.nameButton(player, menu, 40); // the sheet has room for eight buttons
         if (warned)
             menu.put(44, Menus.icon("remove", Items.BARRIER, "Скасувати набіг", mine.scouts ? "Розвідку вже вислано: спробу буде втрачено." : "Бій ще не почався."), () -> {
                 String error = Raiding.cancel(player.server, band.id(), player.getGameProfile().getName());

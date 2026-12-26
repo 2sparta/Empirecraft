@@ -54,6 +54,8 @@ public final class TownStore extends SavedData {
         public UUID deputy;
         /** The country's own names of titles: api.Ranks.Title id to name; absent = the usual one. */
         public final Map<String, String> titles = new LinkedHashMap<>();
+        /** Titles given by the head without any land («Воєвода»), see api.Ranks: resident to title. */
+        public final Map<UUID, String> honours = new LinkedHashMap<>();
         /** Rights of all residents that differ from the usual ones, see api.Rights: right id to allowed. */
         public final Map<String, Boolean> common = new LinkedHashMap<>();
         /** Rights of single people, residents and guests, stronger than the common ones. */
@@ -474,6 +476,9 @@ public final class TownStore extends SavedData {
             CompoundTag titles = new CompoundTag();
             town.titles.forEach(titles::putString);
             entry.put("Titles", titles);
+            CompoundTag honours = new CompoundTag();
+            town.honours.forEach((who, title) -> honours.putString(who.toString(), title));
+            entry.put("Honours", honours);
             entry.put("Rights", rights(town.common));
             CompoundTag personal = new CompoundTag();
             town.personal.forEach((who, own) -> personal.put(who.toString(), rights(own)));
@@ -655,6 +660,7 @@ public final class TownStore extends SavedData {
     public static TownStore load(CompoundTag tag, HolderLookup.Provider registries) {
         TownStore store = new TownStore();
         ListTag towns = tag.getList("Towns", CompoundTag.TAG_COMPOUND);
+        java.util.Set<String> taken = new java.util.HashSet<>();
         for (int i = 0; i < towns.size(); i++) {
             CompoundTag entry = towns.getCompound(i);
             if (!entry.hasUUID("Id") || !entry.hasUUID("Mayor")) continue;
@@ -667,7 +673,9 @@ public final class TownStore extends SavedData {
                 }
             }
             town.residents.add(town.mayor);
-            for (Tag claim : entry.getList("Claims", CompoundTag.TAG_STRING)) town.claims.add(claim.getAsString());
+            // Until 1.14.0 a second country could be founded on land that was already taken: the older one keeps it.
+            for (Tag claim : entry.getList("Claims", CompoundTag.TAG_STRING))
+                if (taken.add(claim.getAsString())) town.claims.add(claim.getAsString());
             town.nation = entry.hasUUID("Nation") ? entry.getUUID("Nation") : null;
             town.color = entry.getString("Color");
             town.market = entry.getBoolean("Market");
@@ -688,6 +696,14 @@ public final class TownStore extends SavedData {
             CompoundTag titles = entry.getCompound("Titles");
             for (String key : titles.getAllKeys()) town.titles.put(key, titles.getString(key));
             town.common.putAll(rights(entry.getCompound("Rights")));
+            CompoundTag honours = entry.getCompound("Honours");
+            for (String key : honours.getAllKeys()) {
+                try {
+                    town.honours.put(UUID.fromString(key), honours.getString(key));
+                } catch (IllegalArgumentException bad) {
+                    // not a player: skipped
+                }
+            }
             CompoundTag personal = entry.getCompound("PersonalRights");
             for (String key : personal.getAllKeys()) {
                 try {

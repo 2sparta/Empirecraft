@@ -27,7 +27,7 @@ public final class Kinds {
             case "CHARTER" -> "Жалувана грамота";
             case "PASSPORT" -> "Паспорт";
             case "LETTER" -> "Грамота";
-            default -> "Договір";
+            default -> Forms.of(kind) == null ? "Договір" : Forms.of(kind).title;
         };
     }
 

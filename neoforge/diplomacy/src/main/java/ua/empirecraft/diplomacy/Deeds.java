@@ -51,7 +51,7 @@ public final class Deeds {
     }
 
     static boolean is(DiploData.Doc doc) {
-        return KINDS.contains(doc.kind);
+        return KINDS.contains(doc.kind) || Forms.of(doc) != null;
     }
 
     static Item item(String kind) {
@@ -59,7 +59,7 @@ public final class Deeds {
             case "PETITION" -> Diplomacy.PETITION.get();
             case "CHARTER" -> Diplomacy.CHARTER.get();
             case "PASSPORT" -> Diplomacy.PASSPORT.get();
-            default -> Items.PAPER;
+            default -> Forms.of(kind) == null ? Items.PAPER : Diplomacy.FORMS.get(Forms.of(kind)).get();
         };
     }
 
@@ -70,7 +70,7 @@ public final class Deeds {
                 && now - d.created > Papers.DRAFT_LIFE);
     }
 
-    private static DiploData.Doc start(ServerPlayer author, String kind, UUID country) {
+    static DiploData.Doc start(ServerPlayer author, String kind, UUID country) {
         DiploData data = Papers.data();
         forgetDrafts(data);
         DiploData.Doc doc = data.newDoc();
@@ -101,8 +101,6 @@ public final class Deeds {
         Countries.Country country = Countries.of(player.getUUID()).orElse(null);
         if (Papers.data() == null || country == null) return Papers.say(player, "§cЧолобитну пишуть главі своєї держави, а ви не в державі.");
         if (country.isLeader(player.getUUID())) return Papers.say(player, "§cВи й так глава держави: жалуйте землю грамотою, /t menu → «Володіння».");
-        if (lands == null || options(country.id(), player.getUUID()).isEmpty())
-            return Papers.say(player, "§cУ державі немає поселень, яких можна просити: спершу глава реєструє місто.");
         if (Papers.data().docs.values().stream().filter(d -> "PETITION".equals(d.kind) && player.getUUID().equals(d.author) && d.sigA == null).count() >= MAX_DRAFTS)
             return Papers.say(player, "§cУ вас уже є " + MAX_DRAFTS + " непідписаних чолобитних: допишіть їх.");
         DiploData.Doc doc = start(player, "PETITION", country.id());
@@ -110,6 +108,16 @@ public final class Deeds {
         doc.whoName = player.getGameProfile().getName();
         Papers.give(player, doc);
         return Papers.say(player, "§aВи отримали аркуш для чолобитної. Візьміть його в руку й натисніть ПКМ.");
+    }
+
+    /** The same, and the sheet opens at once: the button «Написати прохання». */
+    public static void ask(ServerPlayer player) {
+        petition(player);
+        DiploData data = Papers.data();
+        DiploData.Doc doc = null;
+        if (data != null) for (DiploData.Doc one : data.docs.values())
+            if ("PETITION".equals(one.kind) && one.sigA == null && player.getUUID().equals(one.author) && Papers.holdsOriginal(player, one.id)) doc = one;
+        if (doc != null) Papers.open(player, doc.id);
     }
 
     /** A charter that gives this land to this resident once the ruler signs it. Null: made and opened; otherwise why not. */
@@ -177,7 +185,7 @@ public final class Deeds {
     // ---- passports ----
 
     /** The bearer's looks, kept as a portrait; taken whenever they are online and there is none yet. */
-    private static void looks(DiploData.Doc doc) {
+    static void looks(DiploData.Doc doc) {
         ServerPlayer online = doc.who == null ? null : ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayer(doc.who);
         if (online == null || !doc.skin.isEmpty()) return;
         for (var texture : online.getGameProfile().getProperties().get("textures")) {
@@ -191,9 +199,10 @@ public final class Deeds {
         List<String> out = new ArrayList<>();
         People.Name name = People.of(doc.who);
         if (name != null) {
-            out.add("Прізвище|" + name.surname());
+            People.Custom custom = People.custom(ua.empirecraft.townyforge.api.States.of(country.id()).culture());
+            if (!name.surname().isEmpty()) out.add(custom.surname() + "|" + name.surname());
             out.add("Ім'я|" + name.name());
-            if (!name.patronymic().isEmpty()) out.add("По батькові|" + name.patronymic());
+            if (!name.patronymic().isEmpty()) out.add((custom.patronymic().isEmpty() ? "По батькові" : custom.patronymic()) + "|" + name.patronymic());
         }
         out.add("Ігровий нік|" + name(doc.who));
         out.add("Держава|" + country.name());
@@ -239,14 +248,6 @@ public final class Deeds {
         return doc != null && valid(doc);
     }
 
-    static void show(ServerPlayer from, ServerPlayer to, UUID id) {
-        DiploData.Doc doc = Papers.data() == null ? null : Papers.data().docs.get(id);
-        if (doc == null) return;
-        Papers.say(to, "§7" + from.getGameProfile().getName() + " показує вам паспорт.");
-        Papers.say(from, "§7Ви показали паспорт: " + to.getGameProfile().getName() + ".");
-        Papers.open(to, id);
-    }
-
     /** A close look at a seal in the hand: the sign on wax, nothing else. */
     static void look(ServerPlayer player, ItemStack seal) {
         if (!Net.reachable(player, Net.OpenDocument.TYPE)) return;
@@ -264,6 +265,9 @@ public final class Deeds {
     }
 
     static boolean mayStamp(ServerPlayer player, DiploData.Doc doc) {
+        Forms form = Forms.of(doc);
+        if (form != null) return form != Forms.BREAK && (form.state ? doc.a != null && Ranks.rules(doc.a, player.getUUID())
+                : player.getUUID().equals(doc.author) || player.getUUID().equals(doc.who));
         return switch (doc.kind) {
             case "LETTER" -> true;
             case "PETITION" -> !doc.done && (player.getUUID().equals(doc.author) || Ranks.rules(doc.a, player.getUUID()));
@@ -277,17 +281,36 @@ public final class Deeds {
         return lands == null ? List.of() : lands.all(country).stream().filter(l -> !author.equals(l.lord())).toList();
     }
 
+    /** Asking for something that is not land: anything in one's own words, or a title. */
+    static final String FAVOUR = "іншу милість";
+    private static final String TITLE = "титул «";
+
+    /** Everything a petition may ask for: any favour, the land, the titles. */
+    private static List<String> wishes(UUID country, UUID author) {
+        List<String> out = new ArrayList<>(List.of(FAVOUR));
+        options(country, author).forEach(land -> out.add(land.label()));
+        Ranks.HONOURS.forEach(title -> out.add(TITLE + title + "»"));
+        return out;
+    }
+
+    /** The title a petition asks for, or an empty line. */
+    private static String wanted(DiploData.Doc doc) {
+        return doc.land == 0 && doc.landName.startsWith(TITLE) ? doc.landName.substring(TITLE.length(), doc.landName.length() - 1) : "";
+    }
+
     private static List<UUID> people(DiploData.Doc doc) {
         List<UUID> out = new ArrayList<>();
         Countries.Country country = Countries.byId(doc.a).orElse(null);
-        if (country == null || lands == null) return out;
-        if (!lands.under(doc.land, doc.author)) out.add(doc.author);
+        if (country == null) return out;
+        if (lands == null || doc.land == 0 || !lands.under(doc.land, doc.author)) out.add(doc.author);
         else for (UUID one : country.residents()) if (!country.isLeader(one) && !one.equals(doc.author)) out.add(one);
         return out;
     }
 
     static DocView view(ServerPlayer player, DiploData.Doc doc) {
+        if (Forms.of(doc) != null) return Forms.view(player, doc);
         UUID me = player.getUUID();
+        boolean head = doc.a != null && Papers.leads(doc.a, me);
         boolean original = Papers.holdsOriginal(player, doc.id), copy = original || Papers.holds(player, doc.id) || mayRead(player, doc);
         boolean stamp = original && mayStamp(player, doc);
         boolean author = me.equals(doc.author), rules = doc.a != null && Ranks.rules(doc.a, me);
@@ -303,16 +326,16 @@ public final class Deeds {
                 before = "просить для:";
                 b = doc.whoName;
                 if (editable) {
-                    kinds = options(doc.a, doc.author).stream().map(LandBook.Land::label).toList();
+                    kinds = wishes(doc.a, doc.author);
                     people = people(doc).stream().map(Deeds::name).toList();
                 }
                 sideA = "Чолобитник";
                 sideB = "Глава держави";
                 signA = editable;
-                signB = original && !doc.done && doc.sigA != null && rules;
-                status = doc.done ? "Прохання вволено: " + doc.whoName + " має титул " + doc.titleB + "."
-                        : doc.sigA != null ? "Чекає на підпис глави держави чи довіреної особи: передайте аркуш у руки."
-                        : editable ? "Оберіть стрілками землю, напишіть своє прохання й підпишіть зліва." : "Чернетка чолобитної.";
+                signB = original && !doc.done && doc.sigA != null && head;
+                status = doc.done ? doc.titleB.isEmpty() ? "Прохання вволено." : "Прохання вволено: " + doc.whoName + " має титул " + doc.titleB + "."
+                        : doc.sigA != null ? "Чекає на підпис глави держави: передайте аркуш у руки."
+                        : editable ? "Оберіть стрілками, чого просите: землю, титул чи іншу милість. Напишіть прохання й підпишіть зліва." : "Чернетка чолобитної.";
             }
             case "CHARTER" -> {
                 kind = doc.landName;
@@ -321,9 +344,9 @@ public final class Deeds {
                 b = doc.whoName;
                 sideA = "Глава держави";
                 sideB = "Власник";
-                signA = original && !doc.done && rules;
+                signA = original && !doc.done && head;
                 signB = original && doc.done && doc.sigB == null && me.equals(doc.who);
-                status = doc.done ? "Грамота чинна: " + doc.whoName + ", " + doc.titleB + "." : "Набере сили, щойно її підпише глава держави чи довірена особа.";
+                status = doc.done ? "Грамота чинна: " + doc.whoName + ", " + doc.titleB + "." : "Набере сили, щойно її підпише глава держави. Ніхто інший за нього не підписує.";
             }
             case "PASSPORT" -> {
                 boolean valid = valid(doc);
@@ -356,12 +379,13 @@ public final class Deeds {
     }
 
     static void label(ItemStack stack, DiploData.Doc doc, boolean copy) {
-        String title = "LETTER".equals(doc.kind) ? doc.landName : Kinds.title(doc.kind);
+        String title = Papers.titleOf(doc);
         if ("PASSPORT".equals(doc.kind)) title += ": " + doc.whoName;
         String name = title + (copy ? " (копія)" : "");
         stack.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(s -> s.withItalic(false).withColor(ChatFormatting.GOLD)));
         List<Component> lines = new ArrayList<>();
-        switch (doc.kind) {
+        if (Forms.of(doc) != null) Forms.label(stack, doc, lines);
+        else switch (doc.kind) {
             case "PETITION", "CHARTER" -> {
                 if (!doc.landName.isEmpty()) lines.add(Papers.line(doc.whoName + ": " + doc.landName, ChatFormatting.GRAY));
                 lines.add(Papers.line(doc.done ? "Підписано: має силу" : doc.sigA != null ? "Чекає на підпис глави держави" : "Чернетка",
@@ -369,11 +393,10 @@ public final class Deeds {
             }
             case "PASSPORT" -> {
                 for (String line : doc.snapshot.split("\n")) if (line.startsWith("Держава|")) lines.add(Papers.line(line.replace("|", ": "), ChatFormatting.GRAY));
-                lines.add(Papers.line("ПКМ по гравцеві: показати йому паспорт", ChatFormatting.DARK_GRAY));
             }
             default -> { }
         }
-        lines.add(Papers.line("ПКМ: відкрити", ChatFormatting.DARK_GRAY));
+        lines.add(Papers.line("ПКМ: відкрити, ПКМ по гравцеві: показати", ChatFormatting.DARK_GRAY));
         stack.set(DataComponents.LORE, new ItemLore(lines));
     }
 
@@ -381,21 +404,23 @@ public final class Deeds {
 
     static boolean edit(ServerPlayer player, DiploData.Doc doc, String text) {
         if (doc.done || doc.sigA != null || doc.sigB != null || "PASSPORT".equals(doc.kind)) return false;
-        if (!player.getUUID().equals(doc.author) && !("CHARTER".equals(doc.kind) && Ranks.rules(doc.a, player.getUUID()))) return false;
+        if (Forms.of(doc) != null ? !Forms.mayEdit(player, doc)
+                : !player.getUUID().equals(doc.author) && !("CHARTER".equals(doc.kind) && Ranks.rules(doc.a, player.getUUID()))) return false;
         doc.text = Papers.clean(text);
         return true;
     }
 
     static String act(ServerPlayer player, DiploData.Doc doc, int action, String arg, String text, byte[] ink) {
+        if (Forms.of(doc) != null) return Forms.act(player, doc, action, arg, text, ink);
         switch (action) {
             case Papers.SAVE -> edit(player, doc, text);
             case Papers.KIND -> {
                 if (!edit(player, doc, text)) return Papers.say(player, "§7Цей документ уже не можна змінити.");
                 if ("LETTER".equals(doc.kind) && HEADINGS.contains(arg)) doc.landName = arg;
-                if ("PETITION".equals(doc.kind)) options(doc.a, doc.author).stream().filter(l -> l.label().equals(arg)).findFirst().ifPresent(l -> {
+                if ("PETITION".equals(doc.kind) && wishes(doc.a, doc.author).contains(arg)) {
                     boolean fresh = doc.text.isBlank() || doc.text.equals(plea(doc));
-                    doc.land = l.id();
-                    doc.landName = l.label();
+                    doc.land = options(doc.a, doc.author).stream().filter(l -> l.label().equals(arg)).findFirst().map(LandBook.Land::id).orElse(0);
+                    doc.landName = arg;
                     // a prince asks for somebody else; everybody else only for himself
                     List<UUID> people = people(doc);
                     if (!people.contains(doc.who)) {
@@ -403,7 +428,7 @@ public final class Deeds {
                         doc.whoName = doc.who == null ? "" : name(doc.who);
                     }
                     if (fresh) doc.text = plea(doc);
-                });
+                }
             }
             case Papers.PARTY -> {
                 if (!edit(player, doc, text)) return Papers.say(player, "§7Цей документ уже не можна змінити.");
@@ -424,6 +449,8 @@ public final class Deeds {
 
     private static String plea(DiploData.Doc doc) {
         if (doc.landName.isEmpty()) return "";
+        if (!wanted(doc).isEmpty()) return "Володарю, чолом б'ю й прошу пожалувати мені " + doc.landName + ".\nМоя служба: " + Kinds.BLANK;
+        if (doc.land == 0) return "Володарю, чолом б'ю й прошу: " + Kinds.BLANK + "\nЗа це обіцяю: " + Kinds.BLANK;
         String title = land(doc).map(LandBook.Land::title).orElse("");
         return doc.author.equals(doc.who) ? "Володарю, чолом б'ю й прошу віддати мені " + doc.landName + ", щоб я беріг цю землю й носив титул: " + title + "."
                 : "Володарю, чолом б'ю й прошу віддати " + doc.landName + " під руку " + doc.whoName + " з титулом: " + title + ".";
@@ -432,7 +459,8 @@ public final class Deeds {
     private static String sign(ServerPlayer player, DiploData.Doc doc, boolean right, String text, byte[] ink) {
         UUID me = player.getUUID();
         String name = People.signs(player);
-        boolean rules = doc.a != null && Ranks.rules(doc.a, me);
+        // land and titles are given by the head alone: a deputy may write the paper, never sign it for him
+        boolean head = doc.a != null && Papers.leads(doc.a, me);
         if ((right ? doc.sigB : doc.sigA) != null) return Papers.say(player, "§7Тут уже є підпис.");
         switch (doc.kind) {
             case "LETTER" -> {
@@ -451,7 +479,7 @@ public final class Deeds {
                     put(doc, true, ink, me, name);
                     return Papers.say(player, "§aВи прийняли грамоту.");
                 }
-                if (!rules) return Papers.say(player, "§cГрамоту підписує глава держави або довірена особа.");
+                if (!head) return Papers.say(player, "§cГрамоту підписує глава держави, ніхто інший за нього не підпише. Віднесіть її йому.");
                 edit(player, doc, text);
                 String problem = give(player, doc);
                 if (problem != null) return Papers.say(player, "§c" + problem);
@@ -461,22 +489,24 @@ public final class Deeds {
             default -> {
                 if (!right) {
                     if (!me.equals(doc.author)) return Papers.say(player, "§cЗліва підписує той, хто склав чолобитну.");
-                    if (doc.landName.isEmpty() || doc.who == null) return Papers.say(player, "§cОберіть, якої землі просите.");
+                    if (doc.landName.isEmpty() || doc.who == null) return Papers.say(player, "§cОберіть стрілками, чого просите.");
                     edit(player, doc, text);
                     put(doc, false, ink, me, name);
                     return Papers.say(player, "§aЧолобитну підписано. Віднесіть її главі держави.");
                 }
                 if (doc.sigA == null) return Papers.say(player, "§cСпершу чолобитну підписує той, хто просить.");
-                if (!rules) return Papers.say(player, "§cСправа підписує глава держави або довірена особа.");
+                if (!head) return Papers.say(player, "§cСправа підписує глава держави, ніхто інший за нього не підпише.");
                 String problem = give(player, doc);
                 if (problem != null) return Papers.say(player, "§c" + problem);
                 put(doc, true, ink, me, name);
-                return Papers.say(player, "§aПрохання вволено: " + doc.whoName + " тепер " + doc.titleB + ".");
+                ServerPlayer asker = ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayer(doc.author);
+                if (asker != null && asker != player) Papers.say(asker, "§aГлава держави вволив ваше прохання: " + doc.landName + ".");
+                return Papers.say(player, doc.titleB.isEmpty() ? "§aПрохання вволено." : "§aПрохання вволено: " + doc.whoName + " тепер " + doc.titleB + ".");
             }
         }
     }
 
-    private static void put(DiploData.Doc doc, boolean right, byte[] ink, UUID signer, String name) {
+    static void put(DiploData.Doc doc, boolean right, byte[] ink, UUID signer, String name) {
         if (right) {
             doc.sigB = ink;
             doc.signerB = signer;
@@ -490,7 +520,17 @@ public final class Deeds {
 
     /** The signature that gives the land. Null when it is given. */
     private static String give(ServerPlayer ruler, DiploData.Doc doc) {
-        if (lands == null || doc.who == null) return "Земель немає.";
+        if (doc.who == null) return "Не вказано, для кого це.";
+        if ("PETITION".equals(doc.kind) && doc.land == 0) {
+            String title = wanted(doc), problem = title.isEmpty() ? null : Ranks.honour(doc.a, doc.who, title);
+            if (problem != null) return problem;
+            doc.done = true;
+            doc.titleA = Countries.byId(doc.a).map(Countries.Country::name).orElse("");
+            doc.titleB = title.isEmpty() ? "" : Ranks.describe(doc.who);
+            doc.archives.add(doc.a);
+            return null;
+        }
+        if (lands == null) return "Земель немає.";
         Optional<LandBook.Land> land = land(doc);
         if (land.isEmpty()) return "Цього володіння в державі вже немає.";
         String problem = lands.grant(ruler, doc.land, doc.who);
@@ -513,7 +553,9 @@ public final class Deeds {
         if (data == null) return out;
         for (DiploData.Doc doc : data.docs.values()) {
             if (!doc.done || !doc.archives.contains(country)) continue;
-            String about = "PASSPORT".equals(doc.kind) ? doc.whoName : is(doc) ? doc.whoName + ", " + doc.titleB : doc.titleA + " і " + doc.titleB;
+            Forms form = Forms.of(doc);
+            String about = form != null ? String.join(", ", java.util.stream.Stream.of(doc.landName, doc.whoName).filter(s -> !s.isEmpty()).toList())
+                    : "PASSPORT".equals(doc.kind) ? doc.whoName : is(doc) ? doc.whoName + ", " + doc.titleB : doc.titleA + " і " + doc.titleB;
             out.add(0, new Entry(doc.id, Kinds.title(doc.kind), about, date(doc.created),
                     is(doc) ? doc.kind.toLowerCase(java.util.Locale.ROOT) : "FREE".equals(doc.kind) ? "free_paper" : "treaty"));
         }

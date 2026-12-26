@@ -42,14 +42,16 @@ public final class Net {
         }
     }
 
-    /** The three lines of a player's name, sent both ways. */
-    public record OpenName(String surname, String name, String patronymic) implements CustomPacketPayload {
+    /** The lines of a player's name, which of them stand over the head, and whose customs (a culture's id) they follow. */
+    public record OpenName(String surname, String name, String patronymic, int shown, String culture) implements CustomPacketPayload {
         public static final Type<OpenName> TYPE = typeOf("open_name");
         public static final StreamCodec<FriendlyByteBuf, OpenName> CODEC = StreamCodec.of((buf, v) -> {
             buf.writeUtf(v.surname, 64);
             buf.writeUtf(v.name, 64);
             buf.writeUtf(v.patronymic, 64);
-        }, buf -> new OpenName(buf.readUtf(64), buf.readUtf(64), buf.readUtf(64)));
+            buf.writeVarInt(v.shown);
+            buf.writeUtf(v.culture, 32);
+        }, buf -> new OpenName(buf.readUtf(64), buf.readUtf(64), buf.readUtf(64), buf.readVarInt(), buf.readUtf(32)));
 
         @Override
         public Type<OpenName> type() {
@@ -57,16 +59,55 @@ public final class Net {
         }
     }
 
-    public record SaveName(String surname, String name, String patronymic) implements CustomPacketPayload {
+    public record SaveName(String surname, String name, String patronymic, int shown) implements CustomPacketPayload {
         public static final Type<SaveName> TYPE = typeOf("save_name");
         public static final StreamCodec<FriendlyByteBuf, SaveName> CODEC = StreamCodec.of((buf, v) -> {
             buf.writeUtf(v.surname, 64);
             buf.writeUtf(v.name, 64);
             buf.writeUtf(v.patronymic, 64);
-        }, buf -> new SaveName(buf.readUtf(64), buf.readUtf(64), buf.readUtf(64)));
+            buf.writeVarInt(v.shown);
+        }, buf -> new SaveName(buf.readUtf(64), buf.readUtf(64), buf.readUtf(64), buf.readVarInt()));
 
         @Override
         public Type<SaveName> type() {
+            return TYPE;
+        }
+    }
+
+    /** What stands over players' heads instead of the bare nick; an empty line brings the nick back. */
+    public record Names(java.util.Map<UUID, String> names) implements CustomPacketPayload {
+        public static final Type<Names> TYPE = typeOf("names");
+        public static final StreamCodec<FriendlyByteBuf, Names> CODEC = StreamCodec.of(
+                (buf, v) -> buf.writeMap(v.names, (b, id) -> b.writeUUID(id), (b, name) -> b.writeUtf(name, 128)),
+                buf -> new Names(buf.readMap(b -> b.readUUID(), b -> b.readUtf(128))));
+
+        @Override
+        public Type<Names> type() {
+            return TYPE;
+        }
+    }
+
+    /** Somebody holds this paper out to the player. The client opens it unless something is on the screen, and says which. */
+    public record ShowDocument(DocView view) implements CustomPacketPayload {
+        public static final Type<ShowDocument> TYPE = typeOf("show_document");
+        public static final StreamCodec<FriendlyByteBuf, ShowDocument> CODEC = StreamCodec.of(
+                (buf, v) -> v.view.write(buf), buf -> new ShowDocument(DocView.read(buf)));
+
+        @Override
+        public Type<ShowDocument> type() {
+            return TYPE;
+        }
+    }
+
+    public record Shown(UUID id, boolean seen) implements CustomPacketPayload {
+        public static final Type<Shown> TYPE = typeOf("shown");
+        public static final StreamCodec<FriendlyByteBuf, Shown> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeUUID(v.id);
+            buf.writeBoolean(v.seen);
+        }, buf -> new Shown(buf.readUUID(), buf.readBoolean()));
+
+        @Override
+        public Type<Shown> type() {
             return TYPE;
         }
     }
@@ -128,15 +169,22 @@ public final class Net {
 
     static void register(RegisterPayloadHandlersEvent event) {
         // Optional: a player without the mod can still join; the server then tells them to install it.
-        PayloadRegistrar registrar = event.registrar("3").optional();
+        PayloadRegistrar registrar = event.registrar("4").optional();
         registrar.playToClient(OpenSignature.TYPE, OpenSignature.CODEC,
                 (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.signature(msg.ink())));
         registrar.playToClient(OpenName.TYPE, OpenName.CODEC,
-                (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.name(msg.surname(), msg.name(), msg.patronymic())));
+                (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.name(msg)));
         registrar.playToServer(SaveName.TYPE, SaveName.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer player)) return;
-            People.save(player, msg.surname(), msg.name(), msg.patronymic());
+            People.save(player, msg.surname(), msg.name(), msg.patronymic(), msg.shown());
             if (People.named(player.getUUID())) menu(player);
+        }));
+        registrar.playToClient(Names.TYPE, Names.CODEC,
+                (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.names(msg.names())));
+        registrar.playToClient(ShowDocument.TYPE, ShowDocument.CODEC,
+                (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.shown(msg.view())));
+        registrar.playToServer(Shown.TYPE, Shown.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer player) Showing.answer(player, msg.id(), msg.seen());
         }));
         registrar.playToClient(OpenDocument.TYPE, OpenDocument.CODEC,
                 (msg, ctx) -> ctx.enqueueWork(() -> ua.empirecraft.diplomacy.client.ClientHooks.document(msg.view())));

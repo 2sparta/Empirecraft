@@ -161,7 +161,7 @@ public final class TownyForge {
         if (server == null) return;
         for (UUID resident : town.residents) {
             ServerPlayer online = server.getPlayerList().getPlayer(resident);
-            if (online != null) online.sendSystemMessage(Component.literal(text));
+            if (online != null) online.sendSystemMessage(Chat.say(text));
         }
     }
 

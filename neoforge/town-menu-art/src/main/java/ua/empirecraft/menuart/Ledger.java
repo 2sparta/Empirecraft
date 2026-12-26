@@ -24,7 +24,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * Every EmpireCraft menu ("EmpireCraft · …", 9×6) drawn as a ledger sheet instead of a grid of slots: the page's
  * name as a heading, then its buttons as wide rows with their explanation (two columns for long lists), six at a time,
  * turned with the mouse wheel; the navigation (back, pages: slots 45–53) as a row at the bottom, and a cross in the corner.
- * The country page keeps its own layout: the country's name, four stat cards, buttons in pairs that belong together.
+ * The country page keeps its own layout: the country's name, four stat cards, buttons in pairs under the name of what they
+ * are about (land, army, people, state).
  * A bandit country has pages of its own ("EmpireCraft · Банда…"): a charred sheet, pale ink, and one big button for the raid.
  *
  * <p>The menu itself stays the server's chest menu: a press on a button is a click on its slot, so the server
@@ -53,8 +54,16 @@ final class Ledger {
     /** Card titles that would not fit, shortened. */
     private static final Map<String, String> SHORT = Map.of("Людський ресурс", "Люди", "Ліміт армії", "Армія");
 
-    /** The country page's buttons in pairs that belong together: land, army, people, abroad, the state itself. */
+    /** The country page of a server before 1.19.0: land, army, people, abroad, the state itself, without captions. */
     private static final int[] TOWN_ORDER = {28, 30, 32, 34, 40, 38, 42, 44, 36};
+
+    /** What a pair of buttons is about, and the slots it may take. */
+    private record Section(String name, int... slots) {}
+
+    private static final List<Section> SECTIONS = List.of(new Section("Земля", 28, 30), new Section("Військо й запаси", 32, 34),
+            new Section("Люди й папери", 37, 39), new Section("Держава", 41, 43));
+    /** Where the first section starts and how far apart they are: a caption of 7, a button of 16 and its shadow. */
+    private static final int SECTION_Y = 106, SECTION_PITCH = 24;
     /** The raid: the bandits' one big button. */
     static final int RAID = 22;
 
@@ -107,7 +116,13 @@ final class Ledger {
         for (int slot : TOWN_ORDER) if (!item(menu, slot).isEmpty()) buttons.add(slot);
         for (int slot = 0; slot < 54; slot++)
             if (slot != HEAD && slot != CLOSE && !isStat(slot) && !item(menu, slot).isEmpty() && !buttons.contains(slot)) buttons.add(slot);
-        int n = buttons.size();
+        List<Section> sections = card == 0 ? List.of() : sections(menu, buttons);
+        for (int s = 0; s < sections.size(); s++) {
+            int[] slots = sections.get(s).slots;
+            for (int i = 0; i < slots.length; i++)
+                spots.add(new Spot(slots[i], 10 + i * 82, SECTION_Y + s * SECTION_PITCH + 7, slots.length == 1 ? 156 : 74, 16, Style.WIDE));
+        }
+        int n = sections.isEmpty() ? buttons.size() : 0;
         for (int i = 0; i < n; i++) {
             if (card == 0) {
                 if (i < SHOWN) spots.add(new Spot(buttons.get(i), 10, BODY + i * PITCH, 156, 20, Style.ROW));
@@ -118,6 +133,19 @@ final class Ledger {
         }
         close(menu, spots);
         return spots;
+    }
+
+    /** The sections that have a button, each with the slots that are filled; none when the page has buttons of another layout. */
+    private static List<Section> sections(AbstractContainerMenu menu, List<Integer> buttons) {
+        List<Section> out = new ArrayList<>();
+        int known = 0;
+        for (Section section : SECTIONS) {
+            int[] filled = java.util.Arrays.stream(section.slots).filter(slot -> !item(menu, slot).isEmpty()).toArray();
+            known += filled.length;
+            // without «Дипломатія» the last pair is the player's own passport
+            if (filled.length > 0) out.add(new Section(section.name.equals("Держава") && filled.length == 1 ? "Особисте" : section.name, filled));
+        }
+        return known == buttons.size() ? out : List.of();
     }
 
     /** The bandits' page: their four cards, the raid across the whole sheet, the rest in pairs; before the first signature wide rows. */
@@ -278,6 +306,7 @@ final class Ledger {
             }
         }
         if (cards) rule(g, 88, 103);
+        if (cards && TOWN.equals(title)) captions(g, font, menu);
         if (nav) rule(g, 88, 180);
         // the hover marks the head too, so its details are one mouse move away
         if (!head.isEmpty() && hovered == null && mouseY >= 6 && mouseY < 36) hovered = new Spot(HEAD, 0, 0, 176, 36, Style.CARD);
@@ -291,6 +320,23 @@ final class Ledger {
             } finally {
                 drawingTooltip = false;
             }
+        }
+    }
+
+    /** The names of the sections, small, with a thin line to the edge of the sheet. */
+    private static void captions(GuiGraphics g, Font font, AbstractContainerMenu menu) {
+        List<Integer> buttons = new ArrayList<>();
+        for (int slot = 0; slot < 54; slot++) if (slot != HEAD && slot != CLOSE && !isStat(slot) && !item(menu, slot).isEmpty()) buttons.add(slot);
+        List<Section> sections = sections(menu, buttons);
+        for (int s = 0; s < sections.size(); s++) {
+            int y = SECTION_Y + s * SECTION_PITCH;
+            String name = sections.get(s).name;
+            g.pose().pushPose();
+            g.pose().translate(11, y, 0);
+            g.pose().scale(0.65F, 0.65F, 1);
+            g.drawString(font, name, 0, 0, paint.faded, false);
+            g.pose().popPose();
+            g.fill(14 + Math.round(font.width(name) * 0.65F), y + 3, 166, y + 4, paint.shade);
         }
     }
 

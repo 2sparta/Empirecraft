@@ -74,7 +74,7 @@ public final class ClaimGuard {
             }
             return;
         }
-        if (opens(state) && raids(player, level, pos)) {
+        if (opens(state) && (raids(player, level, pos) || !resident && Rights.openDoors(owner))) {
             event.setUseItem(TriState.FALSE); // the door opens, nothing is built with what is in the hand
             return;
         }
@@ -97,14 +97,34 @@ public final class ClaimGuard {
 
     static void attack(AttackEntityEvent event) {
         livestock(event.getEntity(), event.getTarget(), event);
+        machine(event.getEntity(), event.getTarget(), event);
     }
 
     static void touch(PlayerInteractEvent.EntityInteract event) {
         livestock(event.getEntity(), event.getTarget(), event);
+        machine(event.getEntity(), event.getTarget(), event);
     }
 
     static void touchPart(PlayerInteractEvent.EntityInteractSpecific event) {
         livestock(event.getEntity(), event.getTarget(), event);
+        machine(event.getEntity(), event.getTarget(), event);
+    }
+
+    /** Trains, contraptions, packages and seats of Create standing on this land. Whoever already rides one is let be. */
+    private static void machine(Player who, Entity target, ICancellableEvent event) {
+        if (event.isCanceled() || !(who instanceof ServerPlayer player) || !(target.level() instanceof ServerLevel level) || !Machines.entity(target)
+                || player.getRootVehicle() == target.getRootVehicle()) return;
+        BlockPos pos = target.blockPosition();
+        if (!keepsMachine(player, level, pos, Machines.cannon(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType())))) return;
+        event.setCanceled(true);
+        refuse(player, TownyForge.townAt(level, pos), Right.MACHINES);
+    }
+
+    /** The land here keeps its machines from this player. A gun is not kept from those who fight here: they may have brought it. */
+    static boolean keepsMachine(ServerPlayer player, ServerLevel level, BlockPos pos, boolean gun) {
+        TownStore.Town owner = guarded(player, level, pos);
+        return owner != null && !Rights.may(owner, player.getUUID(), Right.MACHINES)
+                && !(gun && (TownyForge.atWarWith(player, level, pos) || raids(player, level, pos)));
     }
 
     /** Livestock belongs to the land it stands on. A player's own horse and a mount in a fight are another matter. */
@@ -123,9 +143,9 @@ public final class ClaimGuard {
         return player.hasPermissions(2) ? null : TownyForge.townAt(level, pos);
     }
 
-    private static void refuse(ServerPlayer player, TownStore.Town owner, Right right) {
+    static void refuse(ServerPlayer player, TownStore.Town owner, Right right) {
         player.displayClientMessage(net.minecraft.network.chat.Component.literal(owner.residents.contains(player.getUUID())
-                ? "Глава держави не дав вам цього права: " + right.title.toLowerCase(java.util.Locale.ROOT) : "Ця земля належить іншому місту"), true);
+                ? "Глава держави не дав вам цього права: " + right.title.toLowerCase(java.util.Locale.ROOT) : "Ця земля належить державі " + owner.name), true);
     }
 
     /** The right a block asks for when it is used, or null for blocks that keep nothing and open nothing. */
@@ -133,8 +153,15 @@ public final class ClaimGuard {
         if (opens(state) || state.is(BlockTags.BUTTONS) || state.is(Blocks.LEVER)) return Right.DOORS;
         var entity = level.getBlockEntity(pos);
         if (entity == null) return null;
+        var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        if (Machines.ours(block) && !stores(block.getPath())) return Right.MACHINES;
         return entity instanceof Container || entity instanceof MenuProvider || level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) != null
                 ? Right.CHESTS : null;
+    }
+
+    /** Vaults, toolboxes and barrels of Create are chests, not machines. */
+    private static boolean stores(String block) {
+        return block.contains("vault") || block.contains("toolbox") || block.contains("barrel");
     }
 
     /** Blocks, tools that turn earth and wood, fire, bone meal and buckets. */

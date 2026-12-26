@@ -148,6 +148,85 @@ public final class Treaties {
         return null;
     }
 
+    // ---- breaking treaties ----
+
+    /** A promise not to attack outlives its breaking by this much, so nobody tears it up and raids the same minute. */
+    public static final long NOTICE = java.util.concurrent.TimeUnit.DAYS.toMillis(1);
+
+    /** A treaty in force; {@code ends} is 0, or the moment a broken one stops working. */
+    public record Pact(UUID id, UUID a, UUID b, String kind, long ends) {
+        public UUID other(UUID side) {
+            return side.equals(a) ? b : a;
+        }
+    }
+
+    /** Treaties of this nation in force now. Wars are not treaties. */
+    public static List<Pact> pacts(UUID nation) {
+        TownStore store = TownyForge.store();
+        List<Pact> out = new ArrayList<>();
+        if (store != null && nation != null) for (TownStore.Treaty t : store.treaties.values())
+            if ("ACTIVE".equals(t.status) && !"WAR".equals(t.kind) && (nation.equals(t.a) || nation.equals(t.b))) out.add(new Pact(t.id, t.a, t.b, t.kind, t.ends));
+        return out;
+    }
+
+    /** When the broken treaty of this kind between the two stops working; 0 while nobody broke it (or there is none). */
+    public static long ending(UUID a, UUID b, String kind) {
+        TownStore store = TownyForge.store();
+        TownStore.Treaty treaty = store == null || a == null || b == null ? null : store.treatyBetween(a, b, Set.of(kind));
+        return treaty == null ? 0 : treaty.ends;
+    }
+
+    /**
+     * One side breaks a treaty ({@code nation} null: the administration, at once). A non-aggression pact goes on for
+     * {@link #NOTICE}. Null on success, otherwise why not. Who may do it is the caller's business.
+     */
+    public static String breakOff(UUID pact, UUID nation) {
+        TownStore store = TownyForge.store();
+        TownStore.Treaty treaty = store == null || pact == null ? null : store.treaties.get(pact);
+        if (treaty == null || !"ACTIVE".equals(treaty.status) || "WAR".equals(treaty.kind)) return "Такого договору вже немає.";
+        if (nation != null && !nation.equals(treaty.a) && !nation.equals(treaty.b)) return "Це не ваш договір.";
+        long now = System.currentTimeMillis();
+        if (nation != null && "NONAGGRESSION".equals(treaty.kind)) {
+            if (treaty.ends > 0) return "Цей договір уже розірвано: він доживає останню добу.";
+            treaty.ends = now + NOTICE;
+        } else {
+            treaty.status = "ENDED";
+            treaty.ends = now;
+        }
+        store.setDirty();
+        return null;
+    }
+
+    /** The country leaves its alliance and stands on its own again. Null on success, otherwise why not. */
+    public static String leave(UUID country) {
+        TownStore store = TownyForge.store();
+        TownStore.Town town = store == null || country == null ? null : store.towns.get(country);
+        TownStore.Nation nation = town == null || town.nation == null ? null : store.nations.get(town.nation);
+        if (!store.isAlliance(nation)) return "Ваша держава не в альянсі.";
+        if (town.id.equals(nation.capital)) return "Столиця не виходить з альянсу, вона може лише розпустити його.";
+        if (store.atWarAny(nation.id)) return "Альянс воює: з нього виходять після миру.";
+        town.nation = null;
+        store.wrap(town);
+        store.setDirty();
+        return null;
+    }
+
+    /** The alliance ends, every country is on its own again. Null on success, otherwise why not. */
+    public static String dissolve(UUID alliance) {
+        TownStore store = TownyForge.store();
+        TownStore.Nation nation = store == null || alliance == null ? null : store.nations.get(alliance);
+        if (nation == null || !store.isAlliance(nation)) return "Такого альянсу немає.";
+        if (store.atWarAny(alliance)) return "Альянс воює: розпустити його можна після миру.";
+        List<TownStore.Town> members = store.towns.values().stream().filter(town -> alliance.equals(town.nation)).toList();
+        store.dissolveNation(alliance);
+        for (TownStore.Town town : members) {
+            town.nation = null;
+            store.wrap(town);
+        }
+        store.setDirty();
+        return null;
+    }
+
     /** True for a nation of several countries (or one a player founded), false for a country on its own. */
     public static boolean alliance(UUID nation) {
         TownStore store = TownyForge.store();

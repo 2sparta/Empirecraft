@@ -41,15 +41,15 @@ import ua.empirecraft.registry.core.Rules;
  */
 final class Menus {
     enum Page {
-        HOME("Реєстр будівель"), SETTLEMENT("Анкета 1: поселення"), BUILDING("Анкета 2: будівля"),
+        HOME("Будівлі й заявки"), SETTLEMENT("Реєстрація поселення"), BUILDING("Реєстрація будівлі"),
         PICK_TYPE("Тип поселення"), PICK_PARENT("Кому підпорядковане"), PICK_SETTLEMENT("Оберіть поселення"), PICK_BUILDING("Оберіть будівлю"),
-        MINE("Мої заявки"), ADMIN("Панель адміністратора"), VIEW("Заявка"),
+        MINE("Мої заявки"), ADMIN("Панель адміністратора"), INSTANT("Миттєві будівлі"), VIEW("Заявка"),
         TOWN("Держава"), STATE("Налаштування держави"), CULTURE("Культура"), RELIGION("Віра"), GOVERNMENT("Тип правління"),
         RECRUITS("Рекрути"), VILLAGE("Село: ресурси й скрині"),
         HOLDINGS("Володіння"), HOLDING("Володіння: поселення"), LORD("Кому передати"), PERMITS("Дозволи на реєстрацію"),
-        RESIDENTS("Жителі"), RESIDENT("Житель"), ESTATE("Володіння жителя"), RIGHTS("Права жителів"), PERSON_RIGHTS("Права жителя"), WELCOME("Прийняти жителя"), GRANT("Надати володіння"), TITLES("Титули"),
-        PAPERS("Папери"), ARCHIVE("Архів"),
-        DIPLOMACY("Дипломатія"), RAID_COUNTRY("Рейд: чиє село"), RAID_VILLAGE("Рейд: яке село"), RAID_PLAN("Рейд"), LAIRS("Лігва банд"),
+        RESIDENTS("Жителі"), RESIDENT("Житель"), ESTATE("Володіння жителя"), RIGHTS("Права жителів"), PERSON_RIGHTS("Права жителя"), WELCOME("Прийняти жителя"), GRANT("Надати володіння"), TITLES("Титули"), APPOINT("Титул жителя"),
+        PAPERS("Папери"), FORMS("Аркуші"), ARCHIVE("Архів"),
+        DIPLOMACY("Дипломатія"), TREATIES("Чинні договори"), RAID_COUNTRY("Рейд: чиє село"), RAID_VILLAGE("Рейд: яке село"), RAID_PLAN("Рейд"), LAIRS("Лігва банд"),
         BAND("Банда"), LOOT("Награбоване"), CLAN("Клан");
 
         final String title;
@@ -94,6 +94,8 @@ final class Menus {
         UUID country;
         Application.Status filter = Application.Status.NEW;
         boolean all;
+        /** «Миттєві будівлі»: a click takes a building away instead of putting one up. */
+        boolean removing;
         String search = "";
         /** A paid change of culture or religion clicked once: the second click pays. */
         String pending = "";
@@ -108,7 +110,7 @@ final class Menus {
     }
 
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();
-    private static final int PAGE = 45, ONE_PAGE = 24;
+    static final int PAGE = 44, ONE_PAGE = 24;
 
     private Menus() {}
 
@@ -185,6 +187,9 @@ final class Menus {
         if (page != session.page) session.pending = "";
         session.page = page;
         session.expires = System.nanoTime() + TimeUnit.MINUTES.toNanos(10);
+        // From one page to the next the client must not hear "close": it would grab the mouse and put it back in the middle
+        // of the window. The new page simply takes the old one's place, and the cursor stays where it was.
+        if (player.containerMenu instanceof RegistryMenu) player.doCloseContainer();
         RegistryMenu[] holder = new RegistryMenu[1];
         player.openMenu(new SimpleMenuProvider((id, inventory, who) -> {
             holder[0] = new RegistryMenu(id, inventory, session.token);
@@ -222,7 +227,7 @@ final class Menus {
                 long now = System.nanoTime();
                 if (session == null || !session.token.equals(token) || now > session.expires) {
                     server.closeContainer();
-                    server.sendSystemMessage(EmpireRegistry.header("Сесію завершено. Відкрийте меню знову: /emc buildings"));
+                    server.sendSystemMessage(EmpireRegistry.header("Меню застаріло. Відкрийте його знову: /t menu"));
                     return;
                 }
                 if (now < session.nextClick) {
@@ -256,6 +261,7 @@ final class Menus {
             case MINE -> mine(player, session, menu);
             case ADMIN -> admin(player, session, menu);
             case VIEW -> view(player, session, menu);
+            case INSTANT -> InstantPages.page(player, session, menu);
             case TOWN -> TownPages.town(player, session, menu);
             case STATE -> StatePages.state(player, session, menu);
             case CULTURE, RELIGION, GOVERNMENT -> StatePages.choose(player, session, menu);
@@ -276,9 +282,12 @@ final class Menus {
             case WELCOME -> ResidentPages.welcome(player, session, menu);
             case GRANT -> LandPages.grantPage(player, session, menu);
             case TITLES -> LandPages.titles(player, session, menu);
+            case APPOINT -> ResidentPages.appoint(player, session, menu);
             case PAPERS -> PaperPages.papers(player, session, menu);
+            case FORMS -> PaperPages.forms(player, session, menu);
             case ARCHIVE -> PaperPages.archive(player, session, menu);
             case DIPLOMACY -> RaidPages.diplomacy(player, session, menu);
+            case TREATIES -> RaidPages.treaties(player, session, menu);
             case RAID_COUNTRY -> RaidPages.countries(player, session, menu);
             case RAID_VILLAGE -> RaidPages.pickVillage(player, session, menu);
             case RAID_PLAN -> RaidPages.plan(player, session, menu);
@@ -297,9 +306,9 @@ final class Menus {
         Rules.Who who = EmpireRegistry.who(player);
         Ledger ledger = EmpireRegistry.ledger();
         menu.put(4, countryIcon(who, false), null);
-        menu.put(20, icon("castle", Items.STONE_BRICKS, "Анкета 1: реєстрація поселення",
+        menu.put(20, icon("castle", Items.STONE_BRICKS, "Зареєструвати поселення",
                 "Село, місто або фортеця.", "Назва, тип і координати."), () -> show(player, session, Page.SETTLEMENT));
-        menu.put(22, icon("quill", Items.FEATHER, "Анкета 2: реєстрація будівлі",
+        menu.put(22, icon("quill", Items.FEATHER, "Зареєструвати будівлю",
                 "Будівля у вашому прийнятому поселенні.", "Вимоги показано біля кожного типу."), () -> show(player, session, Page.BUILDING));
         long open = ledger.find(a -> player.getUUID().equals(a.player) && a.status.open()).size();
         menu.put(24, icon("parchment", Items.PAPER, "Мої заявки", "На розгляді: " + open,
@@ -544,7 +553,7 @@ final class Menus {
     }
 
     /** "Управління (один раз)" → "Управління"; the button shows a short name. */
-    private static String groupName(String group) {
+    static String groupName(String group) {
         if (group.startsWith("Можна будувати")) return "Житло й майстерні";
         int bracket = group.indexOf(" (");
         return bracket > 0 ? group.substring(0, bracket) : group;
@@ -598,6 +607,13 @@ final class Menus {
                     show(p, session, Page.ADMIN);
                 });
             }
+        });
+        menu.put(51, PaperPages.icon("building/instant", "castle", Items.BRICKS, "Миттєві будівлі", "Будь-яка будівля одразу, без анкети", "й без будівництва. Для перевірки."), () -> {
+            session.offset = 0;
+            session.group = "";
+            session.country = null;
+            session.removing = false;
+            show(player, session, Page.INSTANT);
         });
         menu.put(45, icon("back", Items.ARROW, "Назад", "До попереднього меню"), () -> show(player, session, Page.HOME));
     }
@@ -667,7 +683,7 @@ final class Menus {
         session.offset = from;
         for (int i = 0; i < PAGE && from + i < rows.size(); i++) {
             T row = rows.get(from + i);
-            menu.put(i, icon.apply(row), () -> action.accept(row));
+            menu.put(i < 4 ? i : i + 1, icon.apply(row), () -> action.accept(row)); // slot 4 is the page's heading, not a button
         }
         Page page = session.page;
         if (from > 0) menu.put(52, icon("back", Items.ARROW, "Попередня сторінка", "Показати попередні записи"), () -> {

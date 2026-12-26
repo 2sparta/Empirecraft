@@ -38,7 +38,7 @@ import ua.empirecraft.townyforge.api.Testing;
  * {@code /emc test clear} takes away exactly that and nothing of real players.
  */
 final class TestDesk {
-    private static final String PREFIX = "Bot_", MARK = "test";
+    private static final String PREFIX = "Bot_", MARK = "test", INSTANT = "instant";
     private static final List<String> ROLES = List.of("tsar", "deputy", "prince", "count", "commoner");
     /** What «start» puts up in a city: seals, the archive, treaties. */
     private static final List<String> BASICS = List.of("town_hall", "archive", "diplomacy_table");
@@ -197,6 +197,12 @@ final class TestDesk {
 
     private static Application plant(ServerPlayer by, Countries.Country country, Application.Kind kind, String type, String building,
                                      String name, int parent, int settlement, BlockPos at) {
+        return plant(by, country, kind, type, building, name, parent, settlement, at, true);
+    }
+
+    /** {@code mark}: made by {@code /emc test}, so {@code /emc test clear} takes it away. */
+    private static Application plant(ServerPlayer by, Countries.Country country, Application.Kind kind, String type, String building,
+                                     String name, int parent, int settlement, BlockPos at, boolean mark) {
         Ledger ledger = EmpireRegistry.ledger();
         Application a = new Application();
         a.id = ledger.nextId++;
@@ -217,7 +223,7 @@ final class TestDesk {
         a.z = at.getZ();
         a.createdAt = System.currentTimeMillis();
         if (kind == Application.Kind.SETTLEMENT) a.owner = a.country;
-        a.extra.put(MARK, "1");
+        a.extra.put(mark ? MARK : INSTANT, "1");
         ledger.applications.add(a);
         EmpireRegistry.acceptTest(a, a.playerName);
         return a;
@@ -255,6 +261,47 @@ final class TestDesk {
             Catalog.BuildingType type = EmpireRegistry.catalog().buildings.get(id);
             if (type != null) raise(by, country, type);
         }
+    }
+
+    /**
+     * The admin panel's instant building: accepted where the administrator stands, for any country, without a form. What
+     * the country has no settlement for gets one here. It stays until the administrator takes it down. Red text if not.
+     */
+    static String instant(ServerPlayer by, Countries.Country country, Catalog.BuildingType type) {
+        String frozen = EmpireRegistry.frozen();
+        if (frozen != null) return "§c" + frozen;
+        Catalog.SettlementType of = EmpireRegistry.catalog().settlements.get(type.settlement());
+        if (of == null || of.bandit() != EmpireRegistry.rules().bandit(country.name())) return "§cБудівлі «" + type.name() + "» у такої держави бути не може.";
+        Application at = lasting(by, country, type.settlement(), by.blockPosition());
+        plant(by, country, Application.Kind.BUILDING, type.settlement(), type.id(), at.name, 0, at.id, by.blockPosition(), false);
+        long count = EmpireRegistry.ledger().buildings(at.id).stream().filter(b -> type.id().equals(b.buildingType)).count();
+        StatsSync.syncAll();
+        return "«" + type.name() + "» стоїть і діє: держава «" + country.name() + "», поселення «" + at.name + "»" + (count > 1 ? " (уже " + count + ")" : "") + ".";
+    }
+
+    /** Takes down buildings of this type put up from the panel, never what players have built. Returns how many. */
+    static int instantAway(ServerPlayer by, Countries.Country country, Catalog.BuildingType type) {
+        int gone = 0;
+        for (Application place : EmpireRegistry.ledger().settlements(country.id()))
+            for (Application b : List.copyOf(EmpireRegistry.ledger().buildings(place.id)))
+                if (type.id().equals(b.buildingType) && b.extra.containsKey(INSTANT)) {
+                    EmpireRegistry.withdrawTest(b, by.getGameProfile().getName());
+                    gone++;
+                }
+        if (gone > 0) StatsSync.syncAll();
+        return gone;
+    }
+
+    private static Application lasting(ServerPlayer by, Countries.Country country, String type, BlockPos at) {
+        List<Application> have = places(country.id(), type);
+        if (!have.isEmpty()) return have.get(0);
+        int parent = switch (type) {
+            case "fortress" -> lasting(by, country, "city", at.offset(-300, 0, 0)).id;
+            case "village" -> lasting(by, country, "fortress", at.offset(-300, 0, 0)).id;
+            default -> 0;
+        };
+        String called = EmpireRegistry.catalog().settlements.get(type).name() + " " + country.name();
+        return plant(by, country, Application.Kind.SETTLEMENT, type, "", free(called, n -> EmpireRegistry.ledger().settlementByName(n) != null), parent, 0, at, false);
     }
 
     // ---- actions ----

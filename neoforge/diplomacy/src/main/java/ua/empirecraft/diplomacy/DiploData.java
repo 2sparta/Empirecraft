@@ -56,6 +56,8 @@ public final class DiploData extends SavedData {
     public final Map<UUID, String> chests = new LinkedHashMap<>();
     /** Player → the name they carry in the world, see {@link People}. */
     public final Map<UUID, People.Name> people = new LinkedHashMap<>();
+    /** Player → which parts of the name stand over their head, {@link People#SURNAME} and {@link People#PATRONYMIC}. */
+    public final Map<UUID, Integer> shown = new LinkedHashMap<>();
     public final Map<UUID, byte[]> signatures = new LinkedHashMap<>();
     /** Nation → adviser → their name when appointed. */
     public final Map<UUID, Map<UUID, String>> advisers = new LinkedHashMap<>();
@@ -81,6 +83,7 @@ public final class DiploData extends SavedData {
             one.putString("Surname", name.surname());
             one.putString("Name", name.name());
             one.putString("Patronymic", name.patronymic());
+            if (shown.containsKey(player)) one.putInt("Shown", shown.get(player));
             names.put(player.toString(), one);
         });
         tag.put("People", names);
@@ -170,6 +173,7 @@ public final class DiploData extends SavedData {
         for (String key : called.getAllKeys()) {
             CompoundTag one = called.getCompound(key);
             data.people.put(UUID.fromString(key), new People.Name(one.getString("Surname"), one.getString("Name"), one.getString("Patronymic")));
+            if (one.contains("Shown")) data.shown.put(UUID.fromString(key), one.getInt("Shown"));
         }
         CompoundTag counsel = tag.getCompound("Advisers");
         for (String nation : counsel.getAllKeys()) {

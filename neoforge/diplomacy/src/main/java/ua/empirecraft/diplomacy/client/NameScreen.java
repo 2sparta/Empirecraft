@@ -7,21 +7,54 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import ua.empirecraft.diplomacy.Net;
 import ua.empirecraft.diplomacy.People;
 
-/** Three ink lines to write a name on: surname, name, patronymic. The server checks the same rules again. */
+/**
+ * Ink lines to write a name on. Which lines there are and what they are called depends on the culture of the player's
+ * country; the box beside a line says whether that part stands over the head. The server checks the same rules again.
+ */
 final class NameScreen extends Screen {
-    private static final int W = 236, H = 150, X = 96, LINE = 122, FIRST = 34, STEP = 20;
-    private static final int[] SAVE = {46, 100, 68, 16}, CANCEL = {122, 100, 68, 16};
-    private static final String[] TITLES = {"Прізвище", "Ім'я", "По батькові"};
+    private static final int W = 236, H = 150, X = 96, LINE = 104, FIRST = 38, STEP = 18, BOX = 206;
+    private static final int[] SAVE = {46, 92, 68, 15}, CANCEL = {122, 92, 68, 15};
+    private final String[] titles;
+    private final People.Custom custom;
+    private final String culture;
+    /** Bits of {@link People#SURNAME} and {@link People#PATRONYMIC}. */
+    private int shown;
     private final Sheet sheet = new Sheet("signature", W, H);
     private final StringBuilder[] words = new StringBuilder[3];
     private int at;
     private long blink = System.currentTimeMillis();
 
-    NameScreen(String surname, String name, String patronymic) {
+    NameScreen(Net.OpenName now) {
         super(Component.literal("Ваше ім'я у світі"));
-        words[0] = new StringBuilder(surname);
-        words[1] = new StringBuilder(name);
-        words[2] = new StringBuilder(patronymic);
+        words[0] = new StringBuilder(now.surname());
+        words[1] = new StringBuilder(now.name());
+        culture = now.culture();
+        custom = People.custom(culture);
+        words[2] = new StringBuilder(custom.patronymics() == People.Part.NONE ? "" : now.patronymic());
+        titles = new String[] {custom.surname(), "Ім'я", custom.patronymic()};
+        shown = now.shown();
+        at = 1;
+    }
+
+    /** The third line is missing where people have no such word. */
+    private int count() {
+        return custom.patronymics() == People.Part.NONE ? 2 : 3;
+    }
+
+    private static int bit(int line) {
+        return line == 0 ? People.SURNAME : People.PATRONYMIC;
+    }
+
+    private boolean optional(int line) {
+        return line == 0 && custom.surnames() == People.Part.MAY || line == 2 && custom.patronymics() == People.Part.MAY;
+    }
+
+    /** What others will see over the head. */
+    private String plate() {
+        String surname = (shown & People.SURNAME) == 0 ? "" : words[0].toString().strip(), father = (shown & People.PATRONYMIC) == 0 ? "" : words[2].toString().strip();
+        String said = String.join(" ", java.util.stream.Stream.of(custom.surnameFirst() ? surname : "", words[1].toString().strip(), father,
+                custom.surnameFirst() ? "" : surname).filter(word -> !word.isEmpty()).toList());
+        return said + " (" + minecraft.getUser().getName() + ")";
     }
 
     @Override
@@ -30,7 +63,7 @@ final class NameScreen extends Screen {
     }
 
     private String problem() {
-        return People.problem(words[0].toString(), words[1].toString(), words[2].toString());
+        return People.problem(words[0].toString(), words[1].toString(), words[2].toString(), culture);
     }
 
     @Override
@@ -40,14 +73,17 @@ final class NameScreen extends Screen {
         double mx = sheet.x(mouseX), my = sheet.y(mouseY);
         sheet.begin(g);
         Sheet.heading(g, font, "Ваше ім'я у світі", W / 2, 10, 1.5f, W - 40);
-        for (int i = 0; i < 3; i++) {
+        Sheet.centered(g, font, "у ніку", BOX + 4, FIRST - 12, Sheet.FADED);
+        for (int i = 0; i < count(); i++) {
             int y = FIRST + i * STEP;
-            g.drawString(font, TITLES[i], 24, y, i == at ? Sheet.INK : Sheet.FADED, false);
+            Sheet.frame(g, BOX, y - 1, 9, 9, i == 1 ? Sheet.FADED : Sheet.INK);
+            if (i == 1 || (shown & bit(i)) != 0) g.fill(BOX + 2, y + 1, BOX + 7, y + 6, i == 1 ? Sheet.FADED : Sheet.INK);
+            g.drawString(font, Sheet.fit(font, titles[i], X - 26), 20, y, i == at ? Sheet.INK : Sheet.FADED, false);
             g.fill(X, y + 10, X + LINE, y + 11, i == at ? Sheet.INK : Sheet.FADED);
             if (i == at) g.fill(X, y - 2, X + LINE, y + 10, 0x14603818);
             String word = words[i].toString();
-            if (word.isEmpty() && i == 2 && at != 2) g.drawString(font, "можна не вказувати", X + 2, y, 0x807D6347, false);
-            g.drawString(font, word, X + 2, y, Sheet.INK, false);
+            if (word.isEmpty() && optional(i) && at != i) g.drawString(font, "можна не вказувати", X + 2, y, 0x807D6347, false);
+            g.drawString(font, Sheet.fit(font, word, LINE), X + 2, y, Sheet.INK, false);
             if (i == at && (System.currentTimeMillis() - blink) / 500 % 2 == 0) {
                 int cx = X + 3 + font.width(word);
                 g.fill(cx, y - 1, cx + 1, y + 9, Sheet.INK);
@@ -56,8 +92,9 @@ final class NameScreen extends Screen {
         String problem = problem();
         button(g, SAVE, "Зберегти", mx, my, problem == null);
         button(g, CANCEL, "Скасувати", mx, my, true);
-        Sheet.centered(g, font, problem == null ? "Так вас назвуть паспорт і підписи." : Sheet.fit(font, problem, W - 24), W / 2, 124, problem == null ? Sheet.FADED : Sheet.RED);
-        Sheet.centered(g, font, "Нік у грі лишається той самий.", W / 2, 135, Sheet.FADED);
+        Sheet.centered(g, font, Sheet.fit(font, problem == null ? "Над головою: " + plate() : problem, W - 24), W / 2, 111, problem == null ? Sheet.INK : Sheet.RED);
+        Sheet.centered(g, font, Sheet.fit(font, "Наприклад: " + custom.example(), W - 24), W / 2, 121, Sheet.FADED);
+        Sheet.centered(g, font, "У паспорті видно все ім'я.", W / 2, 131, Sheet.FADED);
         sheet.end(g);
     }
 
@@ -73,26 +110,31 @@ final class NameScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button != 0) return false;
         double x = sheet.x(mouseX), y = sheet.y(mouseY);
-        for (int i = 0; i < 3; i++) if (Sheet.inside(x, y, 20, FIRST + i * STEP - 4, W - 40, STEP - 2)) choose(i);
+        for (int i = 0; i < count(); i++) {
+            int row = FIRST + i * STEP - 4;
+            if (i != 1 && Sheet.inside(x, y, BOX - 4, row, 18, STEP - 1)) shown ^= bit(i);
+            else if (Sheet.inside(x, y, 20, row, X + LINE - 20, STEP - 1)) choose(i);
+        }
         if (on(CANCEL, x, y)) onClose();
         else if (on(SAVE, x, y)) save();
         return true;
     }
 
     private void choose(int line) {
-        at = (line + 3) % 3;
+        at = (line + count()) % count();
         blink = System.currentTimeMillis();
     }
 
     private void save() {
         if (problem() != null) return;
-        PacketDistributor.sendToServer(new Net.SaveName(words[0].toString(), words[1].toString(), words[2].toString()));
+        PacketDistributor.sendToServer(new Net.SaveName(words[0].toString(), words[1].toString(), words[2].toString(), shown));
         onClose();
     }
 
     private void insert(String text) {
-        for (char c : text.toCharArray())
-            if (words[at].length() < People.MAX && (Character.isLetter(c) || c == '\'' || c == '’' || c == 'ʼ' || c == '-')) words[at].append(c);
+        for (char c : text.toCharArray()) // a number belongs to the name itself: «Філіп 3»
+            if (words[at].length() < (at == 1 ? People.MAX + 8 : People.MAX) && (Character.isLetter(c) || c == '\'' || c == '’' || c == 'ʼ' || c == '-'
+                    || at == 1 && (Character.isDigit(c) || c == ' ' && words[at].length() > 0))) words[at].append(c);
         blink = System.currentTimeMillis();
     }
 
@@ -111,7 +153,7 @@ final class NameScreen extends Screen {
             case 258, 264 -> choose(at + 1); // tab, down
             case 265 -> choose(at - 1);
             case 257, 335 -> { // enter: the next line, on the last one it saves
-                if (at < 2) choose(at + 1);
+                if (at < count() - 1) choose(at + 1);
                 else save();
             }
             case 86 -> {
