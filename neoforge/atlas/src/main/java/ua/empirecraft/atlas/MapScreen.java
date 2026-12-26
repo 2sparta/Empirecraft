@@ -275,6 +275,12 @@ public final class MapScreen extends Screen {
             config.mapPolitical = !config.mapPolitical;
             AtlasConfig.save();
         });
+        String chunks = text("atlas.screen.chunks");
+        left = bottom(left, font.width(chunks) + 12, chunks, config.mapPolitical && config.mapChunks, text("atlas.screen.chunks.hint"), () -> {
+            config.mapChunks = !(config.mapPolitical && config.mapChunks);
+            config.mapPolitical = true;
+            AtlasConfig.save();
+        });
         int blockX = (int) Math.floor(view.blockX(cursorX)), blockZ = (int) Math.floor(view.blockZ(cursorY));
         String where = AtlasText.dimension(dimension);
         if (Terrain.known(dimension, blockX, blockZ)) {

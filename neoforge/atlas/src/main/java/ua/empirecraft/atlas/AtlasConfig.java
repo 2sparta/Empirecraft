@@ -35,6 +35,10 @@ public final class AtlasConfig {
     public int mapTab = 0;
     /** Countries over the land; without them the map shows the land alone. */
     public boolean mapPolitical = true;
+    /** Countries as they are, chunk by chunk, instead of soft borders. */
+    public boolean mapChunks = false;
+    /** The name of the country on the way into its land and under the minimap. */
+    public boolean landName = true;
 
     public static AtlasConfig get() {
         return INSTANCE;
@@ -83,5 +87,7 @@ public final class AtlasConfig {
         mapSidePanel = other.mapSidePanel;
         mapTab = Math.floorMod(other.mapTab, 3);
         mapPolitical = other.mapPolitical;
+        mapChunks = other.mapChunks;
+        landName = other.landName;
     }
 }

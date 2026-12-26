@@ -131,6 +131,15 @@ public final class RealmBook implements AtlasNet.Client {
         return id == null ? null : realms.get(id);
     }
 
+    /** Whose land this chunk is, as far as the player knows; null for nobody's. */
+    public Realm at(String dimension, int chunkX, int chunkZ) {
+        for (Realm realm : realms.values()) {
+            Shape shape = shape(realm, dimension);
+            if (shape != null && shape.contains(chunkX, chunkZ)) return realm;
+        }
+        return null;
+    }
+
     public Desk desk() {
         return desk;
     }

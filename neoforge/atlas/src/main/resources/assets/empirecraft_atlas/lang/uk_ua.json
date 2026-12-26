@@ -76,5 +76,9 @@
   "atlas.tab.countries": "Держави",
   "atlas.tab.countries.title": "Відомі держави",
   "atlas.tab.letters": "Листи",
-  "atlas.tab.letters.title": "Обмін знаннями"
+  "atlas.tab.letters.title": "Обмін знаннями",
+  "atlas.screen.chunks": "Чанки",
+  "atlas.screen.chunks.hint": "Держави точно по чанках або з м’якими кордонами",
+  "atlas.opt.map_chunks": "Держави по чанках",
+  "atlas.opt.land_name": "Назва держави, на чиїй ви землі"
 }

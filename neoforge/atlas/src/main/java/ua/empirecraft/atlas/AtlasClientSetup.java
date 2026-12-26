@@ -37,5 +37,6 @@ public final class AtlasClientSetup {
     @SubscribeEvent
     public static void registerLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(AtlasMod.MOD_ID, "minimap"), new MinimapLayer());
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(AtlasMod.MOD_ID, "here"), new ua.empirecraft.atlas.realm.client.HereLayer());
     }
 }

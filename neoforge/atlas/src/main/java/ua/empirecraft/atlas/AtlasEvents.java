@@ -13,6 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import ua.empirecraft.atlas.realm.client.HereLayer;
 import ua.empirecraft.atlas.realm.client.RealmBook;
 
 @EventBusSubscriber(modid = AtlasMod.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
@@ -80,11 +81,13 @@ public final class AtlasEvents {
         }
         wasDead = dead;
         Terrain.tick();
+        HereLayer.tick(client);
     }
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         RealmBook.INSTANCE.clear();
+        HereLayer.clear();
         Terrain.clear();
         wasDead = false;
     }

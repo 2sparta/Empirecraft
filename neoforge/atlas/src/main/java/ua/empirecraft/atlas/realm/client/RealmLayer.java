@@ -6,6 +6,7 @@ import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import ua.empirecraft.atlas.AtlasConfig;
 import ua.empirecraft.atlas.MapTheme;
 import ua.empirecraft.atlas.realm.Realm;
 import ua.empirecraft.atlas.realm.Topic;
@@ -19,8 +20,11 @@ public final class RealmLayer {
     private static final double FAR = 0.9, NEAR = 1.35;
     private static final int GOLD = 0xFFFFD98A, INK = 0xFF1C1008;
 
-    /** What the mouse is over: a country, and closer also one of its holdings. */
-    public record Hover(Realm realm, RealmBook.Holding holding) {
+    /** A country smaller than this on the screen is shown with a mark, so even one chunk can be found from afar. */
+    private static final double SMALL = 13;
+
+    /** What the mouse is over: a country and its chunk, and closer also one of its holdings. */
+    public record Hover(Realm realm, RealmBook.Holding holding, int chunkX, int chunkZ) {
         public int place() {
             return holding == null ? 0 : holding.place().id();
         }
@@ -39,14 +43,18 @@ public final class RealmLayer {
         boolean close = near(view) > 0.5;
         for (Realm realm : RealmBook.INSTANCE.all()) {
             if (close) for (RealmBook.Holding holding : RealmBook.INSTANCE.holdings(realm, dimension))
-                if (Math.hypot(view.x(holding.place().x()) - mouseX, view.y(holding.place().z()) - mouseY) < 13) return new Hover(realm, holding);
+                if (Math.hypot(view.x(holding.place().x()) - mouseX, view.y(holding.place().z()) - mouseY) < 13) return new Hover(realm, holding, cx, cz);
+        }
+        for (Realm realm : RealmBook.INSTANCE.all()) {
+            Shape.Piece mark = mark(view, realm, dimension);
+            if (mark != null && Math.hypot(view.x(mark.x()) - mouseX, view.y(mark.z()) - mouseY) < 9) return new Hover(realm, null, cx, cz);
         }
         for (Realm realm : RealmBook.INSTANCE.all()) {
             Shape shape = RealmBook.INSTANCE.shape(realm, dimension);
             if (shape == null || !shape.contains(cx, cz)) continue;
             if (close) for (RealmBook.Holding holding : RealmBook.INSTANCE.holdings(realm, dimension))
-                if (holding.shape().contains(cx, cz)) return new Hover(realm, holding);
-            return new Hover(realm, null);
+                if (holding.shape().contains(cx, cz)) return new Hover(realm, holding, cx, cz);
+            return new Hover(realm, null, cx, cz);
         }
         return null;
     }
@@ -66,6 +74,7 @@ public final class RealmLayer {
     }
 
     public static void draw(GuiGraphics graphics, View view, String dimension, Hover hover, UUID selected, int chosen) {
+        boolean squares = AtlasConfig.get().mapChunks;
         double near = near(view), pulse = 0.5 + 0.5 * Math.sin(System.currentTimeMillis() / 420.0);
         List<Realm> realms = new ArrayList<>(RealmBook.INSTANCE.all());
         for (Realm realm : realms) {
@@ -74,6 +83,14 @@ public final class RealmLayer {
             boolean lit = hover != null && hover.realm().id().equals(realm.id()) || realm.id().equals(selected);
             int colour = 0xFF000000 | realm.color();
             shape.fill(graphics, view, Brush.alpha(lit ? Brush.mix(colour, 0xFFFFFFFF, 0.16) : colour, 1 - 0.38 * near));
+            if (squares && view.scale() >= 0.3) shape.grid(graphics, view, Brush.alpha(Brush.mix(colour, INK, 0.7), 0.5 * Math.min(1, (view.scale() - 0.3) / 0.4)));
+            // a far-off scrap of land would be thinner than a pixel
+            for (Shape.Piece piece : shape.pieces()) if (piece.size() * view.scale() < 4) {
+                double x = view.x(piece.x()), y = view.y(piece.z());
+                if (x < view.left() || x > view.right() || y < view.top() || y > view.bottom()) continue;
+                new Brush.Quads(graphics, null).rect(x - 2.5, y - 2.5, x + 2.5, y + 2.5, 0, 0, 0, 0, Brush.mix(colour, INK, 0.75))
+                        .rect(x - 1.75, y - 1.75, x + 1.75, y + 1.75, 0, 0, 0, 0, colour).end();
+            }
         }
         for (Realm realm : realms) {
             Shape shape = RealmBook.INSTANCE.shape(realm, dimension);
@@ -103,9 +120,50 @@ public final class RealmLayer {
                 hover.holding().shape().line(graphics, view, 1.3, 0.7, GOLD);
             }
         }
-        if (near < 0.98) for (Realm realm : realms) name(graphics, view, dimension, realm, 1 - near);
+        if (squares && hover != null && view.scale() >= 0.3) {
+            double x = view.x(hover.chunkX() * 16), y = view.y(hover.chunkZ() * 16), side = 16 * view.scale();
+            Shape shape = RealmBook.INSTANCE.shape(hover.realm(), dimension);
+            if (shape != null && shape.contains(hover.chunkX(), hover.chunkZ()))
+                new Brush.Quads(graphics, null).rect(x, y, x + side, y + side, 0, 0, 0, 0, 0x70FFF3D0).end();
+        }
+        for (Realm realm : realms) {
+            if (mark(view, realm, dimension) != null) continue;
+            // with no holdings to show, the name is all there is: it stays
+            double alpha = RealmBook.INSTANCE.holdings(realm, dimension).isEmpty() ? 1 : 1 - near;
+            if (alpha > 0.02) name(graphics, view, dimension, realm, alpha);
+        }
+        for (Realm realm : realms) mark(graphics, view, dimension, realm, hover != null && hover.realm().id().equals(realm.id()) || realm.id().equals(selected));
         if (near > 0.02) for (Realm realm : realms) for (RealmBook.Holding holding : RealmBook.INSTANCE.holdings(realm, dimension))
             place(graphics, view, holding, near, hover != null && hover.holding() == holding || holding.place().id() == chosen);
+    }
+
+    /** Where a country too small to see gets its mark; null for one that can be seen. */
+    private static Shape.Piece mark(View view, Realm realm, String dimension) {
+        Shape shape = RealmBook.INSTANCE.shape(realm, dimension);
+        if (shape == null || !shape.ready() || shape.pieces().isEmpty()) return null;
+        for (Shape.Piece piece : shape.pieces()) if (piece.size() * view.scale() >= SMALL) return null;
+        return shape.pieces().getFirst();
+    }
+
+    /** A little shield of the country's colour with the name under it. */
+    private static void mark(GuiGraphics graphics, View view, String dimension, Realm realm, boolean lit) {
+        Shape.Piece at = mark(view, realm, dimension);
+        if (at == null) return;
+        double x = view.x(at.x()), y = view.y(at.z());
+        if (x < view.left() - 60 || x > view.right() + 60 || y < view.top() - 20 || y > view.bottom() + 20) return;
+        int colour = 0xFF000000 | realm.color();
+        Brush.Quads quads = new Brush.Quads(graphics, null);
+        shield(quads, x, y, lit ? 7.5 : 6.5, INK);
+        shield(quads, x, y, lit ? 6.5 : 5.5, GOLD);
+        shield(quads, x, y, lit ? 5.2 : 4.4, colour);
+        quads.end();
+        if (lit || view.scale() >= 0.1) // from the very far names would run over each other
+            Lettering.draw(graphics, realm.name().replace('_', ' '), x, y + 15, 6.5, 0.5, lit ? GOLD : 0xFFF8EED6, 0xE0160C05);
+    }
+
+    private static void shield(Brush.Quads quads, double x, double y, double r, int color) {
+        quads.rect(x - r * 0.85, y - r, x + r * 0.85, y + r * 0.2, 0, 0, 0, 0, color)
+                .corner(x - r * 0.85, y + r * 0.2, 0, 0, color).corner(x, y + r * 1.15, 0, 0, color).corner(x, y + r * 1.15, 0, 0, color).corner(x + r * 0.85, y + r * 0.2, 0, 0, color);
     }
 
     /** The name along the country, as large as the land allows. */
@@ -115,7 +173,6 @@ public final class RealmLayer {
         Shape.Middle m = shape.middle();
         String text = realm.name().replace('_', ' ');
         double length = (m.to() - m.from()) * view.scale(), thick = m.thickness() * view.scale();
-        if (length < 10) return; // too far away to read anything
         double one = Lettering.width(text, 1);
         double size = Math.min(thick * 0.42, length * 0.80 / one);
         size = Math.max(6.5, Math.min(120, size));
@@ -167,6 +224,7 @@ public final class RealmLayer {
         lines.add(head.title() + (hover.holding() == null ? "" : " · " + seat(hover)));
         lines.add(head.called());
         if (hover.holding() == null && !realm.own() && realm.known() != Topic.ALL) lines.add("Клацніть, щоб дізнатися більше");
+        if (AtlasConfig.get().mapChunks) lines.add("Чанк " + hover.chunkX() + ", " + hover.chunkZ());
         double size = 8;
         int wide = (int) Math.ceil(Lettering.width(title, size));
         for (String line : lines) wide = Math.max(wide, font.width(line));
