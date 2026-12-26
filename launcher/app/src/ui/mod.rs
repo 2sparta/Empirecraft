@@ -42,8 +42,9 @@ struct Notice {
     action: Option<(&'static str, Action)>,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 enum Action {
+    Remove(String),
     Repair,
     Page(Page),
     Report,
@@ -162,6 +163,12 @@ impl App {
 
     fn act(&mut self, action: Action) {
         match action {
+            Action::Remove(file) => {
+                if let Err(e) = extras::remove(&self.settings.dirs(), &file) {
+                    self.fail(&e);
+                }
+                self.refresh();
+            }
             Action::Repair => self.sync(false, true),
             Action::Page(page) => self.page = page,
             Action::Report => self.work.report(self.settings.dirs(), self.settings.clone()),
@@ -634,8 +641,10 @@ impl App {
             p.rect_filled(Rect::from_min_size(pos2(list.right() - 2.0, top), vec2(4.0, list.height() * share)), 2, LINE);
         }
         let dirs = self.settings.dirs();
-        let result = toggled.map(|e| extras::toggle(&dirs, &e)).or(removed.map(|f| extras::remove(&dirs, &f)));
-        if let Some(result) = result {
+        if let Some(file) = removed {
+            self.notice = Some(Notice { title: "Прибрати мод?".into(), text: format!("Файл {file} буде видалено. Якщо він ще знадобиться, краще вимкніть його перемикачем."), action: Some(("Прибрати", Action::Remove(file))) });
+        }
+        if let Some(result) = toggled.map(|e| extras::toggle(&dirs, &e)) {
             if let Err(e) = result {
                 self.fail(&e);
             }
@@ -816,11 +825,11 @@ impl App {
         theme::panel(&p, card);
         line(&p, card.min + vec2(34.0, 24.0), Align2::LEFT_TOP, width - 68.0, &notice.title, title(30.0), GOLD);
         p.galley(card.min + vec2(34.0, 72.0), text, CREAM);
-        let action = notice.action;
+        let action = notice.action.clone();
         let mut right = card.right() - 34.0;
         let mut chosen = None;
         let y = card.bottom() - 70.0;
-        if let Some((name, action)) = action {
+        if let Some((name, action)) = action.clone() {
             let wide = p.layout_no_wrap(name.into(), title(20.0), CREAM).size().x + 44.0;
             if button(ui, Rect::from_min_size(pos2(right - wide, y), vec2(wide, 44.0)), "act", name, Kind::Main, true).clicked() || ui.input(|i| i.key_pressed(Key::Enter)) {
                 chosen = Some(Some(action));
