@@ -1,0 +1,42 @@
+# Після кожної зміни збірки в main лаунчер гравців сам дізнається про нові моди.
+name: Update launcher pack (1.21.1)
+on:
+  push:
+    branches: [main]
+    paths: ['server/mods/**', 'server/config/**', 'server/kubejs/**', 'server/tacz/**', 'launcher/channel/pack.json', 'launcher/channel/news.json', 'launcher/dist/EmpireCraft.exe', 'launcher/tools/make_channel.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: launcher-pack
+  cancel-in-progress: true
+jobs:
+  channel:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            server
+            launcher
+      - name: List the files of this commit
+        run: python3 launcher/tools/make_channel.py --commit "$GITHUB_SHA"
+      - name: Publish to the launcher-channel branch
+        run: |
+          set -eu
+          cp launcher/channel/neoforge.json "$RUNNER_TEMP/neoforge.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin launcher-channel; then
+            git worktree add --detach "$RUNNER_TEMP/channel" FETCH_HEAD
+          else
+            git worktree add --detach --no-checkout "$RUNNER_TEMP/channel"
+            git -C "$RUNNER_TEMP/channel" switch --orphan launcher-channel
+          fi
+          cd "$RUNNER_TEMP/channel"
+          cp "$RUNNER_TEMP/neoforge.json" neoforge.json
+          git add --sparse neoforge.json
+          git diff --cached --quiet || git commit -m "Збірка лаунчера: ${GITHUB_SHA::9}"
+          git push origin HEAD:refs/heads/launcher-channel

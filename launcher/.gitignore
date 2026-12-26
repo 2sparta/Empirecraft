@@ -7,3 +7,5 @@
 *.pem
 *private*key*
 *.key
+!/dist/EmpireCraft.exe
+/app/target/
