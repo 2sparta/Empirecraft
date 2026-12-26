@@ -57,9 +57,6 @@ public final class MinimapLayer implements LayeredDraw.Layer {
         float rotation = config.minimapRotate ? 180.0F - player.getYRot() : 0.0F;
         double angle = Math.toRadians(rotation);
 
-        int chunks = Math.max(4, (int) Math.ceil(size / ppb / 32.0) + 1);
-        TileCache.request(dimension, player.chunkPosition().x, player.chunkPosition().z, chunks);
-
         graphics.pose().pushPose();
         if (rotation != 0.0F) {
             graphics.pose().translate((float) midX, (float) midY, 0.0F);
@@ -67,7 +64,10 @@ public final class MinimapLayer implements LayeredDraw.Layer {
             graphics.pose().translate((float) -midX, (float) -midY, 0.0F);
         }
         graphics.enableScissor(left, top, right, bottom);
-        TileCache.draw(graphics, dimension, px, pz, ppb, left, top, right, bottom);
+        graphics.fill(left, top, right, bottom, 0xFF1B1713);
+        // turned, the corners of the square look further than its sides
+        int reach = rotation != 0.0F ? size / 4 : 0;
+        Terrain.draw(graphics, dimension, new ua.empirecraft.atlas.realm.client.View(px, pz, ppb, midX, midY, left - reach, top - reach, right + reach, bottom + reach), 0xFFFFFFFF);
         graphics.disableScissor();
         graphics.pose().popPose();
 

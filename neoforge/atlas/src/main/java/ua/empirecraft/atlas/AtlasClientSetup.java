@@ -21,6 +21,11 @@ public final class AtlasClientSetup {
     }
 
     @SubscribeEvent
+    public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        ua.empirecraft.atlas.realm.AtlasNet.client = ua.empirecraft.atlas.realm.client.RealmBook.INSTANCE;
+    }
+
+    @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(KEY_MAP);
         event.register(KEY_WAYPOINT);

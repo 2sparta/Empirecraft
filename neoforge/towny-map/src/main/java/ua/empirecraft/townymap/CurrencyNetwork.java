@@ -74,7 +74,7 @@ public final class CurrencyNetwork {
 
     @SubscribeEvent public static void commands(RegisterCommandsEvent event) {
         var command = net.minecraft.commands.Commands.literal("tmap");
-        for (MapMode mode : MapMode.values()) command.then(net.minecraft.commands.Commands.literal(mode.name().toLowerCase(Locale.ROOT)).executes(ctx -> {
+        for (MapMode mode : MapMode.values()) if (mode.environmental()) command.then(net.minecraft.commands.Commands.literal(mode.name().toLowerCase(Locale.ROOT)).executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException(); BridgeService.select(player.getUUID(), mode); sendMode(player);
             ctx.getSource().sendSuccess(() -> Component.literal("Мапа: " + mode.label), false); return 1;
         }));

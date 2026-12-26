@@ -101,6 +101,7 @@ final class RegistryCommands {
                     LandPages.tell(profile.getId(), "Адміністрація скасувала ваше ім'я. Придумайте інше: /t menu");
                     return say(c, "Ім'я гравця " + nick + " скасовано: він придумає нове, коли відкриє /t menu.");
                 })))));
+        if (EmpireRegistry.atlas()) dispatcher.register(Commands.literal("emc").then(Realms.node()));
         // Merged into townyforge's /town (and so /t, which redirects to it): the country page with its stats.
         dispatcher.register(Commands.literal("town").then(Commands.literal("menu").executes(c -> {
             Menus.openTown(c.getSource().getPlayerOrException());
