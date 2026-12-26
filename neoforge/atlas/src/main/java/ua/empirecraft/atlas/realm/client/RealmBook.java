@@ -38,6 +38,11 @@ public final class RealmBook implements AtlasNet.Client {
     // ---- from the server ----
 
     @Override
+    public void ring(AtlasNet.Ring ring) {
+        RaidRing.put(ring);
+    }
+
+    @Override
     public void realm(Realm realm) {
         Realm old = realms.put(realm.id(), realm);
         if (old != null && sameLand(old, realm)) {

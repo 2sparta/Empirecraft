@@ -70,6 +70,13 @@ final class Realms {
     private static long tick;
     private static AtlasData data;
 
+    /** Shows the circle of a raid with the player's own map; false when the player's map cannot do that. */
+    static boolean ring(ServerPlayer player, double x, double z, int radius, int lead) {
+        if (!AtlasNet.rings(player)) return false;
+        AtlasNet.send(player, new AtlasNet.Ring(x, z, radius, lead));
+        return true;
+    }
+
     static void init() {
         AtlasNet.server = Realms::act;
         NeoForge.EVENT_BUS.addListener(Realms::onTick);
