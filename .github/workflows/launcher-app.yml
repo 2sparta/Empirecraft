@@ -1,0 +1,43 @@
+name: EmpireCraft launcher (1.21.1)
+on:
+  push:
+    branches: [main]
+    paths: ['launcher/app/**', 'launcher/channel/**', 'launcher/tools/make_channel.py', '.github/workflows/launcher-app.yml']
+  pull_request:
+    paths: ['launcher/app/**', 'launcher/channel/**', 'launcher/tools/make_channel.py', '.github/workflows/launcher-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: launcher
+      - name: Tests
+        working-directory: launcher/app
+        run: cargo test --release --locked
+      - name: Build
+        working-directory: launcher/app
+        run: cargo build --release --locked
+      - name: Real installation on Windows
+        timeout-minutes: 12
+        shell: pwsh
+        env:
+          EMPIRECRAFT_CHANNEL: ${{ github.workspace }}\launcher\channel\neoforge.json
+        run: |
+          foreach ($mode in '--install', '--check') {
+            $run = Start-Process launcher\app\target\release\EmpireCraft.exe $mode -PassThru -Wait
+            "$mode : exit code $($run.ExitCode)"
+            if ($run.ExitCode -ne 0) { break }
+          }
+          Get-Content "$env:APPDATA\EmpireCraft Launcher\launcher.log" -Encoding utf8
+          (Get-ChildItem "$env:LOCALAPPDATA\EmpireCraft-1.21\game\mods").Count
+          exit $run.ExitCode
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: EmpireCraft-Launcher-Windows-x64
+          path: launcher/app/target/release/EmpireCraft.exe
+          if-no-files-found: error
