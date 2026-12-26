@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * The mounted charge with Epic Knights' lances, for players and recruits, decided on the server.
@@ -48,6 +49,8 @@ public final class Lances {
         long ready, hint;
         boolean held; // the player raised the lance with the right button
     }
+
+    private static DamageSource charge; // the blow being dealt right now, server thread only
 
     private Lances() {}
 
@@ -162,7 +165,13 @@ public final class Lances {
         DamageSource source = rider instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().mobAttack(rider);
         victim.invulnerableTime = 0;
         float before = victim.getHealth();
-        boolean hurt = victim.hurt(source, damage);
+        boolean hurt;
+        charge = source;
+        try {
+            hurt = victim.hurt(source, damage);
+        } finally {
+            charge = null;
+        }
         rider.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         if (!hurt) {
             if (victim instanceof Player shield && shield.isBlocking()) shield.disableShield();
@@ -180,6 +189,11 @@ public final class Lances {
                     ? String.format(java.util.Locale.ROOT, "§6Удар списом: §f%.0f §6шкоди на швидкості §f%.0f м/с", dealt, speed * 20)
                     : "§7Удар списом відбито щитом"), true);
         }
+    }
+
+    /** Is this the blow of a charge at a recruit, the one being dealt right now? */
+    public static boolean atRecruit(LivingIncomingDamageEvent event) {
+        return charge != null && event.getSource() == charge && event.getEntity() instanceof AbstractRecruitEntity;
     }
 
     /** Has this rider's lance hit anybody since that game time? */

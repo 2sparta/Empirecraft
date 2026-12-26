@@ -1,5 +1,5 @@
 {
-  "name": "townyrecruits-1.5.2-empirecraft.22.jar",
+  "name": "townyrecruits-1.5.2-empirecraft.23.jar",
   "compile_mods": [
     "siegeworks-neoforge-*.jar",
     "axiomata-neoforge-*.jar",
@@ -17,5 +17,6 @@
       "ua/townyrecruits/mixin/ProjectileMixin.java",
       "ua/townyrecruits/GunGoal.java"
     ]
-  }
+  },
+  "client_stubs": "stubs"
 }
