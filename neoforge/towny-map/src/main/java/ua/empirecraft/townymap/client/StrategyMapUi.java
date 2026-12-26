@@ -12,27 +12,25 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import ua.empirecraft.townymap.*;
 import static ua.empirecraft.townymap.client.ClientAccess.*;
 
-/** Compact tools and an in-place political sidebar drawn over the EmpireCraft atlas map screen. */
+/** The card about a place (key I), drawn over the EmpireCraft atlas map screen. */
 @EventBusSubscriber(modid=EmpireTownyMap.MOD_ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.GAME)
 public final class StrategyMapUi {
-    private enum Panel { NONE, COUNTRY, ROUTES, FLEET }
+    private enum Panel { NONE, COUNTRY }
     private record Hit(int x,int y,int width,int height,Runnable action) {
         boolean contains(double mx,double my){return mx>=x&&mx<x+width&&my>=y&&my<y+height;}
     }
     private static final Gson JSON=new Gson();
-    private static final int COUNT=(int)Arrays.stream(MapMode.values()).filter(MapMode::environmental).count();
     private static Object country;
     private static final List<Hit> hits=new ArrayList<>();
     private static Object bound;
     private static Panel panel=Panel.NONE;
     private static MapMode mode=MapMode.CLIMATE;
-    private static boolean modes;
-    private static String message="",input="",edit="";
+    private static String message="";
     private static final MapCardSelection cards=new MapCardSelection();
     private static MapHistoryNetwork.Reply reply;
-    private static long nextQueryAt,focus=-1;
-    private static int scroll,entry,ticks,retries,menuScroll;
-    private static String routeDimension="";
+    private static long nextQueryAt;
+    private static int scroll,entry,ticks,retries;
+    private static String cardDimension="";
     private static String lastDimension="minecraft:overworld";
     private static List<ShipObservation> observations=List.of();
     private static Connection observationConnection;
@@ -41,10 +39,9 @@ public final class StrategyMapUi {
 
     public static void opened(Object screen) {
         if(!isMap(screen))return;bound=screen;hits.clear();
-        closeMenu();cards.cancel();
+        cards.cancel();
         if(connected())net.neoforged.neoforge.network.PacketDistributor.sendToServer(new CurrencyNetwork.MapQuery());
         Object player=player();if(player!=null){Object level=field(client(),"level");Object key=call(level,"dimension");lastDimension=Objects.toString(call(key,"location"));}
-        RouteMapLayer.refresh();
     }
     private static boolean connected() { return Net.serverPresent(); }
     public static void selected(MapMode next) {
@@ -53,29 +50,7 @@ public final class StrategyMapUi {
         cards.cancel();
         if (panel==Panel.COUNTRY) showPanel(Panel.NONE);
     }
-    private static void choose(MapMode next) {
-        if (!connected()) {
-            message="Потрібне оновлення Bridge на клієнті й сервері";
-            return;
-        }
-        closeMenu();
-        if (next==mode) return;
-        mode=next;
-        cards.cancel();
-        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new CurrencyNetwork.MapSelection(mode));
-        var target=cards.active();
-        if (panel==Panel.COUNTRY && target!=null) {
-            showPanel(Panel.NONE);
-            query(target.dimension(),target.x(),target.z());
-        } else message="Наведіть на місце й натисніть I: "+mode.label.toLowerCase(Locale.ROOT);
-    }
-
     public static void mapClick(String dimension,int x,int z) {
-        if (modes) return;
-        if (RecruitsMapTools.drawing()) {
-            act(()->{RecruitsMapTools.add(x,z);RouteMapLayer.refresh();});
-            return;
-        }
         query(dimension,x,z);
     }
 
@@ -87,34 +62,19 @@ public final class StrategyMapUi {
 
     public static void receive(MapHistoryNetwork.Reply next) {
         if (!isMap(screen()) || !cards.accept(next)) return;
-        if (panel==Panel.ROUTES) RecruitsMapTools.drawing(false);
         panel=Panel.COUNTRY;
-        edit="";
         reply=next;
         entry=scroll=0;
     }
 
     private static void showPanel(Panel next) {
-        closeMenu();
         cards.cancel();
-        if (panel==Panel.ROUTES && next!=Panel.ROUTES) RecruitsMapTools.drawing(false);
         panel=next;
         scroll=0;
-        edit="";
-    }
-
-    private static void closeMenu() {
-        modes=false;
-        menuScroll=0;
     }
 
     private static StrategyLayout layout(Object screen) {
-        int contentHeight = switch(panel) {
-            case COUNTRY -> mode==MapMode.SEASONS ? 160 : mode.environmental() ? 132 : 0;
-            case ROUTES -> RecruitsMapTools.selected()==null && edit.isEmpty() && RecruitsMapTools.routes().isEmpty() ? 100 : 0;
-            case FLEET -> observations.isEmpty() ? 106 : 0;
-            default -> 0;
-        };
+        int contentHeight = panel!=Panel.COUNTRY ? 0 : mode==MapMode.SEASONS ? 160 : mode.environmental() ? 132 : 0;
         return StrategyLayout.of(width(screen),height(screen),contentHeight);
     }
     public static void observations(String json,long selected,long batch,int part,int total,Connection source) {
@@ -124,7 +84,7 @@ public final class StrategyMapUi {
             session(source);
             if(observationConnection!=source){pages.clear();observationConnection=source;observations=List.of();ShipMapLayer.observations(List.of());}
             List<ShipObservation> rows=JSON.fromJson(json,new TypeToken<List<ShipObservation>>(){}.getType());
-            pages.accept(batch,part,total,rows).ifPresent(view->{observations=view;focus=selected;ShipMapLayer.observations(observations);});
+            pages.accept(batch,part,total,rows).ifPresent(view->{observations=view;ShipMapLayer.observations(observations);});
         }catch(RuntimeException invalid){message="Пошкоджені відомості про кораблі";}
     }
     public static void attachConnection(Connection source){session(source);}
@@ -146,35 +106,11 @@ public final class StrategyMapUi {
         Object chosen=call(screen,"selected");
         if(chosen!=null&&!chosen.equals(country)&&panel!=Panel.NONE)showPanel(Panel.NONE);
         country=chosen;
-        int ty=StrategyLayout.TOP;
-        button(g,"Природа ▾",layout.toolLeft(0),ty,layout.toolWidth(0),modes,()->{
-            boolean open=!modes;closeMenu();cards.cancel();modes=open;
-        },mx,my);
-        button(g,"Війська",layout.toolLeft(1),ty,layout.toolWidth(1),panel==Panel.ROUTES,
-            ()->showPanel(panel==Panel.ROUTES?Panel.NONE:Panel.ROUTES),mx,my);
-        button(g,"Флот",layout.toolLeft(2),ty,layout.toolWidth(2),panel==Panel.FLEET,
-            ()->showPanel(panel==Panel.FLEET?Panel.NONE:Panel.FLEET),mx,my);
-
-        if (modes) drawMenu(g,layout,mx,my);
-        else if (panel!=Panel.NONE) drawPanel(g,layout,mx,my);
+        if (panel!=Panel.NONE) drawPanel(g,layout,mx,my);
         if(!message.isEmpty()) {
             int y=layout.height()-45;fill(g,6,y-3,Math.min(layout.width()-6,480),y+14,0xe02d2020);text(g,trim(message,layout.width()-30),12,y,0xffdfb28e);
         }
     }
-    private record Option(String label,boolean active,Runnable action) {}
-    private static void drawMenu(Object g,StrategyLayout layout,int mx,int my) {
-        List<Option> options=Arrays.stream(MapMode.values()).filter(MapMode::environmental)
-            .map(next->new Option(next.label,next==mode,()->choose(next))).toList();
-        int x=StrategyLayout.LEFT,w=layout.menuWidth(),y=StrategyLayout.MENU_TOP,rows=layout.menuRows(options.size());
-        menuScroll=Math.min(menuScroll,options.size()-rows);
-        fill(g,x,y,x+w,y+rows*StrategyLayout.ROW,0xff1c1511);
-        for (int i=0;i<rows;i++) {
-            var option=options.get(menuScroll+i);
-            button(g,(option.active()?"✓ ":"")+option.label(),x+2,y+i*StrategyLayout.ROW+1,w-4,
-                option.active(),option.action(),mx,my);
-        }
-    }
-
     private static void drawPanel(Object g,StrategyLayout layout,int mx,int my) {
         int left=StrategyLayout.LEFT, top=layout.panelTop(), right=left+layout.panelWidth(), bottom=layout.panelBottom();
         if (bottom<=top+26) return;
@@ -182,20 +118,13 @@ public final class StrategyMapUi {
         fill(g,left,top,right,top+27,0xff2c2118);
         fill(g,left,top,right,top+1,0xffb99a61);
         fill(g,left,top+26,right,top+27,0xff5c4730);
-        String title=switch(panel){
-            case COUNTRY -> mode.environmental()?mode.label:"Володіння та правителі";
-            case ROUTES -> "Накази та маршрути";
-            case FLEET -> "Морська розвідка";
-            default -> "";
-        };
+        String title=mode.environmental()?mode.label:"Володіння та правителі";
         label(g,title,top+10,layout.panelWidth()-34,0xffe5ca92);
         button(g,"×",right-25,top+4,20,false,()->showPanel(Panel.NONE),mx,my);
         int first=hits.size();
         call(g,"enableScissor",left,top+27,right,bottom);
         try {
-            if(panel==Panel.COUNTRY)country(g,layout,mx,my);
-            if(panel==Panel.ROUTES)routePanel(g,layout,mx,my);
-            if(panel==Panel.FLEET)fleetPanel(g,layout,mx,my);
+            country(g,layout,mx,my);
         } finally {
             call(g,"disableScissor");
             hits.subList(first,hits.size()).removeIf(hit->hit.y()<top+27 || hit.y()+hit.height()>bottom);
@@ -260,68 +189,6 @@ public final class StrategyMapUi {
                 lines.add(part);remaining=remaining.substring(part.length()).stripLeading();}
         }return lines;
     }
-    private static void routePanel(Object g,StrategyLayout layout,int mx,int my) {
-        int w=layout.panelWidth();
-        if(!RecruitsMapTools.available()){label(g,"Потрібен Recruits",70,w,0xffbbb29d);return;}
-        if(!edit.isEmpty()) {
-            label(g,edit.equals("transfer")?"Передати гравцеві онлайн:":edit.equals("delete")?"Для видалення введіть ТАК:":edit.startsWith("point/")?"Назва точки:":"Назва маршруту:",67,w,0xffd8ccb2);
-            fill(g,14,82,w-2,102,0xff140e0a);text(g,trim(input+"_",w-30),19,88,0xffefd8a0);
-            int half=(w-32)/2;
-            button(g,"Зберегти",14,108,half,false,StrategyMapUi::finishEdit,mx,my);
-            button(g,"Скасувати",18+half,108,half,false,()->edit="",mx,my);return;
-        }
-        button(g,"+ Маршрут",14,64,100,false,()->{edit="new";input="Новий маршрут";},mx,my);
-        button(g,"Завершити вибір",118,64,w-128,false,()->{RecruitsMapTools.drawing(false);RecruitsMapTools.select(null);RouteMapLayer.refresh();},mx,my);
-        if(RecruitsMapTools.selected()==null) {
-            int y=92;var rows=RecruitsMapTools.routes();
-            if(rows.isEmpty())for(String line:wrap("Створіть маршрут і додайте точки на мапі.",w-24)){label(g,line,y,w,0xffa8977c);y+=14;}
-            for(int i=scroll;i<rows.size()&&y<layout.panelBottom()-22;i++){Object route=rows.get(i);button(g,RecruitsMapTools.name(route),14,y,w-23,false,
-                    ()->{RecruitsMapTools.select(route);scroll=0;RouteMapLayer.refresh();},mx,my);y+=22;}
-            return;
-        }
-        label(g,RecruitsMapTools.name(RecruitsMapTools.selected()),91,w,0xffe1c58f);
-        int compact=Math.max(35,(w-36)/3);
-        button(g,RecruitsMapTools.drawing()?"✓ Точки на мапі":"Додати точки",14,106,compact,RecruitsMapTools.drawing(),
-                ()->RecruitsMapTools.drawing(!RecruitsMapTools.drawing()),mx,my);
-        button(g,"Назва",14+compact+4,106,compact,false,()->{edit="rename";input=RecruitsMapTools.name(RecruitsMapTools.selected());},mx,my);
-        button(g,"Передати",14+2*(compact+4),106,compact,false,()->{edit="transfer";input="";},mx,my);
-        button(g,"Призначити патрулю",14,129,2*compact+4,false,StrategyMapUi::assignPatrol,mx,my);
-        button(g,"Видалити",14+2*(compact+4),129,compact,false,()->{edit="delete";input="";},mx,my);
-        int y=155;var points=RecruitsMapTools.points();scroll=Math.min(scroll,Math.max(0,points.size()-layout.rows(y,40)));
-        for(int i=scroll;i<points.size()&&y<layout.panelBottom()-40;i++) {
-            final int index=i;var point=points.get(i);var position=RecruitsMapTools.position(point);int seconds=RecruitsMapTools.waitSeconds(point);
-            label(g,(i+1)+". "+position.getX()+", "+position.getZ()+" · "+seconds+" с",y,w,0xffd8ccb2);
-            int step=(w-24)/5,bw=step-3;
-            button(g,"↑",14,y+13,bw,false,()->{RecruitsMapTools.move(index,-1);RouteMapLayer.refresh();},mx,my);
-            button(g,"↓",14+step,y+13,bw,false,()->{RecruitsMapTools.move(index,1);RouteMapLayer.refresh();},mx,my);
-            button(g,"+10 с",14+2*step,y+13,bw,false,()->{RecruitsMapTools.waitSeconds(index,Math.min(86400,seconds+10));RouteMapLayer.refresh();},mx,my);
-            button(g,"0 с",14+3*step,y+13,bw,false,()->{RecruitsMapTools.waitSeconds(index,0);RouteMapLayer.refresh();},mx,my);
-            button(g,"−",14+4*step,y+13,bw,false,()->{RecruitsMapTools.remove(index);RouteMapLayer.refresh();},mx,my);y+=40;
-        }
-    }
-    private static void assignPatrol(){
-        Object entity=field(client(),"crosshairPickEntity");
-        if(entity==null)throw new IllegalArgumentException("Наведіться на свого командира патруля перед відкриттям мапи");
-        RecruitsMapTools.patrol((UUID)call(entity,"getUUID"));message="Маршрут надіслано командиру; права перевіряє сервер";
-    }
-    private static void finishEdit(){act(()->{
-        if(edit.startsWith("point/")){RecruitsMapTools.renamePoint(Integer.parseInt(edit.substring(6)),input);edit="";RouteMapLayer.refresh();return;}
-        switch(edit){case "new"->RecruitsMapTools.createRoute(input);case "rename"->RecruitsMapTools.rename(input);
-            case "transfer"->RecruitsMapTools.transfer(input);case "delete"->{if(!input.equals("ТАК"))throw new IllegalArgumentException("Для видалення введіть ТАК");RecruitsMapTools.delete();}}
-        edit="";scroll=0;RouteMapLayer.refresh();
-    });}
-    private static void fleetPanel(Object g,StrategyLayout layout,int mx,int my) {
-        int y=68,w=layout.panelWidth();label(g,"Стрілка — останній курс руху",y,w,0xffd8ccb2);y+=15;
-        label(g,"Бліда позначка — дані вже застаріли",y,w,0xffa3aa9b);y+=22;
-        if(observations.isEmpty()){for(String line:wrap("Кораблі поруч видно автоматично. Для запису позиції наведіть підзорну трубу й натисніть клавішу фіксації (типово L).",w-24)){label(g,line,y,w,0xffd7c18c);y+=14;}return;}
-        scroll=Math.min(scroll,Math.max(0,observations.size()-layout.rows(y,72)));
-        for(int i=scroll;i<observations.size()&&y<layout.panelBottom()-66;i++){
-            var row=observations.get(i);button(g,row.name(),14,y,w-24,false,()->call(bound,"centerOn",row.x(),row.z()),mx,my);
-            label(g,row.country()+" · "+ShipMapLayer.flag(row.flagMode()),y+22,w,0xffd0bd92);
-            label(g,ShipMapLayer.motion(row),y+36,w,0xffbfae8f);
-            label(g,FleetWaypoints.description(row.observed()).replace("Останнє спостереження: ",""),y+50,w,0xffa8977c);y+=72;
-        }
-    }
     @SubscribeEvent public static void click(ScreenEvent.MouseButtonPressed.Pre event) {
         Object screen=call(event,"getScreen");if(!isMap(screen))return;
         double x=event.getMouseX(),y=event.getMouseY();
@@ -333,48 +200,22 @@ public final class StrategyMapUi {
             return;
         }
         var layout=layout(screen);
-        if (modes) {
-            if (!layout.menu(COUNT,x,y)) closeMenu();
-            event.setCanceled(true);
-            return;
-        }
         if (panel!=Panel.NONE && layout.panel(x,y)) event.setCanceled(true);
     }
     @SubscribeEvent public static void scroll(ScreenEvent.MouseScrolled.Pre event) {
         Object screen=call(event,"getScreen");if(!isMap(screen))return;
         var layout=layout(screen);
         int direction=event.getScrollDeltaY()>0?-1:1;
-        if (modes) {
-            int count=COUNT;
-            if (layout.menu(count,event.getMouseX(),event.getMouseY()))
-                menuScroll=Math.max(0,Math.min(count-layout.menuRows(count),menuScroll+direction));
-            event.setCanceled(true);
-        } else if (panel!=Panel.NONE&&layout.panel(event.getMouseX(),event.getMouseY())) {
+        if (panel!=Panel.NONE&&layout.panel(event.getMouseX(),event.getMouseY())) {
             scroll=Math.max(0,scroll+direction);
             event.setCanceled(true);
         }
     }
     @SubscribeEvent public static void key(ScreenEvent.KeyPressed.Pre event) {
         if(!isMap(call(event,"getScreen")))return;
-        if (event.getKeyCode()==256) {
-            if (modes) closeMenu();
-            else if (!edit.isEmpty()) edit="";
-            else if (panel!=Panel.NONE) showPanel(Panel.NONE);
-            else return;
-            event.setCanceled(true);
-            return;
-        }
-        if(!edit.isEmpty()) {
-            if(event.getKeyCode()==259&&!input.isEmpty())input=input.substring(0,input.offsetByCodePoints(input.length(),-1));
-            else if(event.getKeyCode()==257)finishEdit();
-            else if(event.getKeyCode()==261)input="";
-            event.setCanceled(true);
-        }
-    }
-    @SubscribeEvent public static void character(ScreenEvent.CharacterTyped.Pre event) {
-        if(isMap(call(event,"getScreen"))&&!edit.isEmpty()) {
-            int code=event.getCodePoint();if(input.length()+Character.charCount(code)<=64&&!Character.isISOControl(code))input+=new String(Character.toChars(code));event.setCanceled(true);
-        }
+        if (event.getKeyCode()!=256 || panel==Panel.NONE) return;
+        showPanel(Panel.NONE);
+        event.setCanceled(true);
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         
@@ -384,8 +225,8 @@ public final class StrategyMapUi {
         Object level=field(client(),"level");
         if(level!=null) {
             String dimension=Objects.toString(call(call(level,"dimension"),"location"));
-            if(!routeDimension.equals(dimension)) {
-                RecruitsMapTools.clear();RouteMapLayer.clear();routeDimension=dimension;lastDimension=dimension;
+            if(!cardDimension.equals(dimension)) {
+                cardDimension=dimension;lastDimension=dimension;
                 showPanel(Panel.NONE);cards.clear();reply=null;
             }
         }
@@ -405,9 +246,9 @@ public final class StrategyMapUi {
     }
     private static void session(Connection next) {
         if(sessionConnection==next)return;
-        bound=null;showPanel(Panel.NONE);cards.clear();nextQueryAt=0;reply=null;observations=List.of();focus=-1;message="";edit="";
-        pages.clear();observationConnection=null;hits.clear();routeDimension="";retries=0;
-        ShipMapLayer.clear();ShipReconClient.clear();RouteMapLayer.clear();RecruitsMapTools.clear();HeraldryIcon.clear();sessionConnection=next;
+        bound=null;showPanel(Panel.NONE);cards.clear();nextQueryAt=0;reply=null;observations=List.of();message="";
+        pages.clear();observationConnection=null;hits.clear();cardDimension="";retries=0;
+        ShipMapLayer.clear();ShipReconClient.clear();HeraldryIcon.clear();sessionConnection=next;
     }
     @SubscribeEvent public static void hud(RenderGuiEvent.Post event) {ShipReconClient.hud(event);}
 }

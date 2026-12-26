@@ -76,5 +76,9 @@
   "atlas.tab.countries": "Countries",
   "atlas.tab.countries.title": "Known countries",
   "atlas.tab.letters": "Letters",
-  "atlas.tab.letters.title": "Exchange of knowledge"
+  "atlas.tab.letters.title": "Exchange of knowledge",
+  "atlas.screen.chunks": "Chunks",
+  "atlas.screen.chunks.hint": "Countries chunk by chunk or with soft borders",
+  "atlas.opt.map_chunks": "Countries by chunks",
+  "atlas.opt.land_name": "Name of the country you stand in"
 }

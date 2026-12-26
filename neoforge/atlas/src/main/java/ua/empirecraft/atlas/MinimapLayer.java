@@ -14,6 +14,8 @@ import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
+import ua.empirecraft.atlas.realm.Realm;
+import ua.empirecraft.atlas.realm.client.HereLayer;
 
 /** Xaero-style minimap: round/square bezel, heading-up or north-up, radar dots, waypoint markers, coords/biome/time info. */
 public final class MinimapLayer implements LayeredDraw.Layer {
@@ -129,6 +131,9 @@ public final class MinimapLayer implements LayeredDraw.Layer {
             graphics.drawCenteredString(client.font, coords, (int) Math.round(midX), baseY, MapTheme.TEXT);
             graphics.drawCenteredString(client.font, line2, (int) Math.round(midX), baseY + 10, MapTheme.TEXT_DIM);
             graphics.drawCenteredString(client.font, facing, (int) Math.round(midX), baseY + 20, MapTheme.TEXT_DIM);
+            Realm here = config.landName ? HereLayer.here() : null;
+            if (here != null) graphics.drawCenteredString(client.font, MapTheme.trim(client.font, here.name().replace('_', ' '), size + 40), (int) Math.round(midX),
+                    topCorner ? baseY + 30 : baseY - 10, MapTheme.ACCENT);
         }
     }
 

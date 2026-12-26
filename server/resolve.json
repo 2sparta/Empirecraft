@@ -1306,14 +1306,14 @@
     "curseforge": null
   },
   {
-    "jar": "empirecraft-townymap-1.15.0-neoforge.jar",
+    "jar": "empirecraft-townymap-1.16.0-neoforge.jar",
     "key": "empirecraft_townymap",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap; 1.14.5 — пересобрано из исправленного источника (климат и осадки берутся по коду Кёппена (getSerializedName) вместо ordinal; TFC 4.x отдаёт 31 класс вместо 12); 1.14.6: коло навколо сіл, лігво видно лише самій банді",
-    "sha256": "7ce3a2631d48d8faac5119448503faa6cff6095cd21fdef7fb33b76a88f92cfb"
+    "note": "перенос Bukkit-плагина bridge/empirecraft_townymap на NeoForge 21.1: JourneyMap API 2.0 (Context в client.display, OverlayShapeProps-рекорд), TFC Climate.getAverageRainfall и ICalendar.getAbsoluteCalendarMonthOfYear, Sable вместо Valkyrien Skies (SubLevel по UUID), payload-сеть NeoForge, NBT через NbtAccounter/DataComponents, миксины ChatPlus без refmap; 1.14.5 — пересобрано из исправленного источника (климат и осадки берутся по коду Кёппена (getSerializedName) вместо ordinal; TFC 4.x отдаёт 31 класс вместо 12); 1.14.6: коло навколо сіл, лігво видно лише самій банді 1.16.0: без кнопок «Природа», «Війська», «Флот» на карті.",
+    "sha256": "85bf36fb620b2fa7faeb0afe082055d34ff7d711c91b99c108a74395732db094"
   },
   {
     "jar": "empirecraft-weavers-1.2.2.jar",
@@ -2597,14 +2597,14 @@
     "note": "Повні серверні ZIP світу за активності гравців. Ротація за кількістю та розміром."
   },
   {
-    "jar": "empirecraft-atlas-2.1.0-neoforge.jar",
+    "jar": "empirecraft-atlas-2.2.0-neoforge.jar",
     "key": "empirecraft_atlas",
     "kind": "own",
     "modrinth": null,
     "curseforge": null,
     "resolution": "OWN_PORT",
-    "sha256": "96ed97bfdee31062da4bac0aa3c87677f7079fb6a37d99cf77e8e3ef944c39d0",
-    "note": "власна мінікарта й велика карта світу (M): місцевість, туман незвіданого, держави, володіння, листи про обмін знаннями, шпигун; мітки (N, J), налаштування (O). Дані про держави дає empirecraft-registry"
+    "sha256": "ece14bd5dbf2fc722c301642a5193ca9a0dcc3e2b699fab81ebbe37898d4c8e0",
+    "note": "власна мінікарта й велика карта світу (M): місцевість, туман незвіданого, держави, володіння, листи про обмін знаннями, шпигун; мітки (N, J), налаштування (O). Дані про держави дає empirecraft-registry 2.2.0: держави по чанках, видно навіть 1 чанк, назва держави під ногами."
   },
   {
     "jar": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",

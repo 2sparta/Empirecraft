@@ -53,6 +53,8 @@ public final class AtlasOptionsScreen extends Screen {
         options.add(new Option("atlas.opt.death_waypoint", () -> config.deathWaypoint, () -> config.deathWaypoint = !config.deathWaypoint, "", null, null));
         options.add(new Option("atlas.opt.map_grid", () -> config.mapGrid, () -> config.mapGrid = !config.mapGrid, "", null, null));
         options.add(new Option("atlas.opt.side_panel", () -> config.mapSidePanel, () -> config.mapSidePanel = !config.mapSidePanel, "", null, null));
+        options.add(new Option("atlas.opt.map_chunks", () -> config.mapChunks, () -> config.mapChunks = !config.mapChunks, "", null, null));
+        options.add(new Option("atlas.opt.land_name", () -> config.landName, () -> config.landName = !config.landName, "", null, null));
     }
 
     @Override

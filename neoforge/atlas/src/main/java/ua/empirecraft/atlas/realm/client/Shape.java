@@ -12,17 +12,26 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ChunkPos;
+import ua.empirecraft.atlas.AtlasConfig;
 
 /**
  * A piece of land ready to be drawn: the squares of its chunks become a soft-cornered area, darker towards its border,
- * with a smooth outline and a line through its middle for the name. Worked out aside, so the game does not stutter.
+ * with a smooth outline and a line through its middle for the name. The same land can be drawn as it is, square by square.
+ * Worked out aside, so the game does not stutter.
  */
 final class Shape {
     /** Where the name goes: a curve y = a·x² + b·x + c in axes turned by {@code angle} around the centre, in blocks. */
     record Middle(double x, double z, double angle, double a, double b, double c, double from, double to, double thickness) {}
 
+    /** A connected piece of land: its middle and its longer side, in blocks. */
+    record Piece(double x, double z, double size) {}
+
+    /** The land square by square, in blocks: rows of chunks and the straight pieces of the border, both as x1, z1, x2, z2. */
+    private record Squares(List<int[]> rows, List<int[]> border) {}
+
     /** What the background work gives back. {@code line}: points in blocks, NaN between separate outlines. */
-    private record Made(int width, int height, byte[] fill, double left, double top, double perPixel, List<float[]> lines, Middle middle) {}
+    private record Made(int width, int height, byte[] fill, double left, double top, double perPixel, List<float[]> lines, Middle middle,
+                        Squares squares, List<Piece> pieces) {}
 
     final LongSet chunks;
     private CompletableFuture<Made> work;
@@ -68,8 +77,23 @@ final class Shape {
         return made == null ? null : made.middle;
     }
 
+    /** The separate pieces of the land, the largest first. */
+    List<Piece> pieces() {
+        return made == null ? List.of() : made.pieces;
+    }
+
     void fill(GuiGraphics graphics, View view, int color) {
         if (!ready()) return;
+        if (AtlasConfig.get().mapChunks) {
+            Brush.Quads quads = new Brush.Quads(graphics, null);
+            for (int[] r : made.squares.rows) {
+                double left = view.x(r[0]), top = view.y(r[1]), right = view.x(r[2]), bottom = view.y(r[3]);
+                if (right < view.left() || left > view.right() || bottom < view.top() || top > view.bottom()) continue;
+                quads.rect(left, top, right, bottom, 0, 0, 0, 0, Brush.alpha(color, 0.62));
+            }
+            quads.end();
+            return;
+        }
         double x = view.x(made.left), y = view.y(made.top), scale = made.perPixel * view.scale();
         Brush.image(graphics, texture, x, y, x + made.width * scale, y + made.height * scale, color);
     }
@@ -80,6 +104,11 @@ final class Shape {
         Brush.Quads quads = new Brush.Quads(graphics, null);
         int clear = color & 0xFFFFFF;
         double half = width / 2;
+        if (AtlasConfig.get().mapChunks) {
+            for (int[] b : made.squares.border) straight(quads, view, b, half, soft, color, clear);
+            quads.end();
+            return;
+        }
         for (float[] line : made.lines) {
             // far away many points fall on one pixel: take every n-th
             int points = line.length / 2, step = Math.max(1, Math.min(points / 8, (int) (Math.max(1.2, (half + soft) * 0.6) / (made.perPixel * view.scale()))));
@@ -105,6 +134,34 @@ final class Shape {
         quads.end();
     }
 
+    /** One straight piece of the border, long enough to close the corner with the next one. */
+    private static void straight(Brush.Quads quads, View view, int[] b, double half, double soft, int color, int clear) {
+        double x1 = view.x(b[0]), y1 = view.y(b[1]), x2 = view.x(b[2]), y2 = view.y(b[3]), far = half + soft;
+        if (x2 < view.left() - far || x1 > view.right() + far || y2 < view.top() - far || y1 > view.bottom() + far) return;
+        boolean flat = b[1] == b[3];
+        double[] p = flat ? new double[] {0, 1} : new double[] {1, 0};
+        double[] from = flat ? new double[] {x1 - half, y1} : new double[] {x1, y1 + half}, to = flat ? new double[] {x2 + half, y2} : new double[] {x2, y2 - half};
+        band(quads, from, to, p, p, -far, -half, clear, color);
+        band(quads, from, to, p, p, -half, half, color, color);
+        band(quads, from, to, p, p, half, far, color, clear);
+    }
+
+    /** Thin lines between the chunks of the land, for a map close enough to tell them apart. */
+    void grid(GuiGraphics graphics, View view, int color) {
+        if (!ready()) return;
+        Brush.Quads quads = new Brush.Quads(graphics, null);
+        for (int[] r : made.squares.rows) {
+            double top = view.y(r[1]), bottom = view.y(r[3]);
+            if (bottom < view.top() || top > view.bottom()) continue;
+            for (int x = r[0]; x < r[2]; x += 16) {
+                double left = view.x(x), right = view.x(x + 16);
+                if (right < view.left() || left > view.right()) continue;
+                quads.rect(left, top, left + 0.5, bottom, 0, 0, 0, 0, color).rect(left, top, right, top + 0.5, 0, 0, 0, 0, color);
+            }
+        }
+        quads.end();
+    }
+
     private static void band(Brush.Quads quads, double[] a, double[] b, double[] p, double[] q, double from, double to, int start, int stop) {
         quads.corner(a[0] + p[0] * from, a[1] + p[1] * from, 0, 0, start).corner(a[0] + p[0] * to, a[1] + p[1] * to, 0, 0, stop)
                 .corner(b[0] + q[0] * to, b[1] + q[1] * to, 0, 0, stop).corner(b[0] + q[0] * from, b[1] + q[1] * from, 0, 0, start);
@@ -113,7 +170,7 @@ final class Shape {
     // ---- background work ----
 
     private static Made make(LongSet seen, LongSet open) {
-        if (seen.isEmpty()) return new Made(0, 0, null, 0, 0, 1, List.of(), null);
+        if (seen.isEmpty()) return new Made(0, 0, null, 0, 0, 1, List.of(), null, new Squares(List.of(), List.of()), List.of());
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
         for (long chunk : seen) {
             minX = Math.min(minX, ChunkPos.getX(chunk));
@@ -136,11 +193,13 @@ final class Shape {
                 if (part == seen) mine[z * w + x] = 1;
             }
         }
+        float[] rawAll = all.clone(), rawMine = mine.clone();
         int radius = Math.max(1, s * 5 / 8);
         for (int pass = 0; pass < 2; pass++) {
             blur(all, w, h, radius);
             blur(mine, w, h, radius);
         }
+        keepSmall(seen, open, all, mine, rawAll, rawMine, w, h, s, minX, minZ);
         float[] deep = depth(all, w, h);
         // where the land goes on unseen its colour thins out over a couple of chunks
         float[] wideAll = null, wideMine = null;
@@ -162,7 +221,75 @@ final class Shape {
             fill[i] = (byte) (int) Math.round(255 * cover * alpha * seenHere);
         }
         double per = 16.0 / s, left = minX * 16.0, top = minZ * 16.0;
-        return new Made(w, h, fill, left, top, per, lines(all, mine, w, h, left, top, per), middle(seen));
+        return new Made(w, h, fill, left, top, per, lines(all, mine, w, h, left, top, per), middle(pieces(seen).getFirst()),
+                squares(seen, open), sizes(seen));
+    }
+
+    /** Rounding the corners eats land one or two chunks wide: there the corners are cut much less. */
+    private static void keepSmall(LongSet seen, LongSet open, float[] all, float[] mine, float[] rawAll, float[] rawMine, int w, int h, int s, int minX, int minZ) {
+        List<int[]> lost = new ArrayList<>();
+        for (LongSet part : List.of(seen, open)) for (long chunk : part) {
+            int px = (ChunkPos.getX(chunk) - minX) * s, pz = (ChunkPos.getZ(chunk) - minZ) * s;
+            if (px >= 0 && pz >= 0 && px < w && pz < h && all[(pz + s / 2) * w + px + s / 2] < 0.62f) lost.add(new int[] {px, pz});
+        }
+        if (lost.isEmpty()) return;
+        int radius = s / 4;
+        if (radius > 0) for (int pass = 0; pass < 2; pass++) {
+            blur(rawAll, w, h, radius);
+            blur(rawMine, w, h, radius);
+        }
+        for (int[] at : lost) for (int z = Math.max(0, at[1] - radius); z < Math.min(h, at[1] + s + radius); z++)
+            for (int x = Math.max(0, at[0] - radius); x < Math.min(w, at[0] + s + radius); x++) {
+                int i = z * w + x;
+                all[i] = Math.max(all[i], rawAll[i]);
+                mine[i] = Math.max(mine[i], rawMine[i]);
+            }
+    }
+
+    private static Squares squares(LongSet seen, LongSet open) {
+        List<int[]> rows = new ArrayList<>(), border = new ArrayList<>();
+        for (long chunk : seen) {
+            int x = ChunkPos.getX(chunk), z = ChunkPos.getZ(chunk);
+            if (!seen.contains(ChunkPos.asLong(x - 1, z))) {
+                int end = x + 1;
+                while (seen.contains(ChunkPos.asLong(end, z))) end++;
+                rows.add(new int[] {x * 16, z * 16, end * 16, z * 16 + 16});
+            }
+            for (int side = -1; side <= 1; side += 2) {
+                if (edge(seen, open, x, z, 0, side) && !edge(seen, open, x - 1, z, 0, side)) {
+                    int end = x + 1, line = (side < 0 ? z : z + 1) * 16;
+                    while (edge(seen, open, end, z, 0, side)) end++;
+                    border.add(new int[] {x * 16, line, end * 16, line});
+                }
+                if (edge(seen, open, x, z, side, 0) && !edge(seen, open, x, z - 1, side, 0)) {
+                    int end = z + 1, line = (side < 0 ? x : x + 1) * 16;
+                    while (edge(seen, open, x, end, side, 0)) end++;
+                    border.add(new int[] {line, z * 16, line, end * 16});
+                }
+            }
+        }
+        return new Squares(rows, border);
+    }
+
+    /** Does the land end on this side of the chunk? Where it goes on unseen, it does not. */
+    private static boolean edge(LongSet seen, LongSet open, int x, int z, int dx, int dz) {
+        long next = ChunkPos.asLong(x + dx, z + dz);
+        return seen.contains(ChunkPos.asLong(x, z)) && !seen.contains(next) && !open.contains(next);
+    }
+
+    private static List<Piece> sizes(LongSet seen) {
+        List<Piece> out = new ArrayList<>();
+        for (List<long[]> piece : pieces(seen)) {
+            long x0 = Long.MAX_VALUE, x1 = Long.MIN_VALUE, z0 = Long.MAX_VALUE, z1 = Long.MIN_VALUE;
+            for (long[] p : piece) {
+                x0 = Math.min(x0, p[0]);
+                x1 = Math.max(x1, p[0] + 1);
+                z0 = Math.min(z0, p[1]);
+                z1 = Math.max(z1, p[1] + 1);
+            }
+            out.add(new Piece((x0 + x1) * 8.0, (z0 + z1) * 8.0, Math.max(x1 - x0, z1 - z0) * 16.0));
+        }
+        return out;
     }
 
     private static void blur(float[] field, int w, int h, int radius) {
@@ -312,10 +439,10 @@ final class Shape {
         }
     }
 
-    /** The longest direction of the largest connected piece and a gentle curve through its middle. */
-    private static Middle middle(LongSet seen) {
+    /** Chunks that touch each other, piece by piece, the largest first. */
+    private static List<List<long[]>> pieces(LongSet seen) {
         LongSet left = new LongOpenHashSet(seen);
-        List<long[]> best = List.of();
+        List<List<long[]>> out = new ArrayList<>();
         while (!left.isEmpty()) {
             List<long[]> piece = new ArrayList<>();
             java.util.ArrayDeque<Long> queue = new java.util.ArrayDeque<>();
@@ -331,8 +458,14 @@ final class Shape {
                     if (left.remove(near)) queue.add(near);
                 }
             }
-            if (piece.size() > best.size()) best = piece;
+            out.add(piece);
         }
+        out.sort((a, b) -> b.size() - a.size());
+        return out;
+    }
+
+    /** The longest direction of the largest connected piece and a gentle curve through its middle. */
+    private static Middle middle(List<long[]> best) {
         int n = best.size();
         double cx = 0, cz = 0;
         for (long[] p : best) {
