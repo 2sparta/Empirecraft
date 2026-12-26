@@ -49,4 +49,17 @@ public final class SnapshotFixture {
         store.treaties.put(draft.id, draft);
         return TownyForge.integrationSnapshot(store, id -> "p" + id.toString().substring(33));
     }
+
+    /** Two countries on one piece of land, as /town new allowed until 1.14.0: how many pieces each keeps after a restart. */
+    public static int[] overlap() {
+        TownStore store = new TownStore();
+        TownStore.Town elder = new TownStore.Town(KYIV, "Kyiv", MAYOR), younger = new TownStore.Town(LVIV, "Lviv", LORD);
+        elder.claims.add(TownStore.claimKey("minecraft:overworld", 0, 0));
+        younger.claims.add(TownStore.claimKey("minecraft:overworld", 0, 0));
+        younger.claims.add(TownStore.claimKey("minecraft:overworld", 0, 1));
+        store.towns.put(KYIV, elder);
+        store.towns.put(LVIV, younger);
+        TownStore read = TownStore.load(store.save(new net.minecraft.nbt.CompoundTag(), null), null);
+        return new int[] {read.towns.get(KYIV).claims.size(), read.towns.get(LVIV).claims.size()};
+    }
 }

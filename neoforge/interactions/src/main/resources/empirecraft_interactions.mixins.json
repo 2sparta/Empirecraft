@@ -13,7 +13,9 @@
     "GlassBottleDrinkMixin",
     "GlasswareNameMixin",
     "KettleGlasswareMixin",
-    "IngredientItemsMixin"
+    "IngredientItemsMixin",
+    "HorseSeatMixin",
+    "CreativeSlotMixin"
   ],
   "injectors": {
     "defaultRequire": 1

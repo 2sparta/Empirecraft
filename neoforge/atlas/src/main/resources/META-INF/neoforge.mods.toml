@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="empirecraft_atlas"
-version="1.0.0"
+version="2.2.0"
 displayName="Empirecraft Atlas"
 displayTest="IGNORE_ALL_VERSION"
 description='''Empirecraft's own map mod: a fullscreen world map, a minimap and shared waypoints.'''

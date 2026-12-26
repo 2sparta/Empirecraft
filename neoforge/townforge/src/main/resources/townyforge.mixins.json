@@ -1,0 +1,17 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "ua.empirecraft.townyforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ArmMixin",
+    "CannonPacketMixin",
+    "ContraptionActorsMixin",
+    "DrillMixin",
+    "MachinePacketMixin",
+    "RiggingPacketMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

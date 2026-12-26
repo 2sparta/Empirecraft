@@ -24,15 +24,26 @@ import ua.empirecraft.townyforge.api.Stats;
 final class TownPages {
     private TownPages() {}
 
+    private static final int PEOPLE = 37, PAPERS = 39, ABROAD = 41, STATE = 43;
+
     static void town(ServerPlayer player, Session session, RegistryMenu menu) {
         Optional<Countries.Country> found = Countries.of(player.getUUID());
         menu.put(49, Menus.icon("close", Items.BARRIER, "Закрити", "Повернутися до гри"), player::closeContainer);
         boolean start = StatePages.missing(player) != null;
         if (start) firstSteps(player, session, menu, found.orElse(null));
-        else PaperPages.button(player, session, menu);
         if (found.isEmpty()) {
-            menu.put(start ? 31 : 22, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі",
-                    "Заснуйте свою: /town new <назва>", "або попросіть мера прийняти вас."), null);
+            if (start) {
+                menu.put(31, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі", "Спершу ім'я й підпис, потім держава."), null);
+                return;
+            }
+            menu.put(20, Menus.icon("help", Items.OAK_SIGN, "Ви не в державі", "Заснуйте свою або попросіть главу держави прийняти вас."), null);
+            boolean free = Countries.at(player.serverLevel(), player.blockPosition()).isEmpty();
+            menu.put(22, Menus.icon("crown", Items.GOLDEN_HELMET, "Заснувати державу", free ? "Земля під вами стане її першою ділянкою." : "Закрито: ви на чужій землі. Відійдіть на нічию.",
+                    "Натисніть і напишіть назву в чат.", "Або: /t new <назва>"), !free ? null : () -> Prompts.ask(player, "Назва держави (3-24 символи, без пробілів):", (p, text) -> {
+                run(p, "town new " + text.trim().replace(' ', '_'));
+                Menus.openTown(p);
+            }));
+            PaperPages.button(player, session, menu, 24);
             return;
         }
         Countries.Country country = found.get();
@@ -40,25 +51,36 @@ final class TownPages {
         List<String> lines = Stats.lines(country.id());
         UUID me = player.getUUID();
         boolean rules = Ranks.rules(country.id(), me), lord = !rules && !LandPages.visible(player).isEmpty();
-        if (rules && !start) StatePages.button(player, session, menu, country, 36);
-        else if (!start) PaperPages.passportButton(player, menu, 36);
         Application main = ua.empirecraft.registry.core.RecruitPoints.main(RecruitHire.options(country));
         menu.put(4, Menus.icon("crown", Items.WHITE_BANNER, country.name(),
                 "Ваш титул: " + Ranks.describe(me), "Жителів: " + country.residents().size(),
                 "Альянс: " + (country.nationName() == null || country.nationName().isBlank() ? "немає" : country.nationName()),
                 "Головне поселення: " + (main == null ? "немає" : main.name)), null);
         if (start) return;
+        // Four pairs, the same for the client's sheet (menu-art Ledger) and for a plain chest:
+        // 28 30 the land, 32 34 the army and its food, 37 39 the people and their papers, 41 43 the state itself.
+        PaperPages.button(player, session, menu, PAPERS);
+        if (rules) StatePages.button(player, session, menu, country, STATE);
+        else PaperPages.passportButton(player, menu, STATE);
         menu.put(34, Menus.icon("provisions", Items.BREAD, "Провізія", "Комора держави: /t provision"), () -> run(player, "town provision"));
         if (rules || lord || Lands.mayRegister(EmpireRegistry.ledger(), country.id(), me))
             menu.put(28, Menus.icon("castle", Items.STONE_BRICKS, "Будівлі й заявки", "Реєстр поселень і будівель: /emc buildings"),
                     () -> Menus.openHome(player));
-        menu.put(40, PaperPages.icon("document/residents", "people", Items.PLAYER_HEAD, "Жителі", rules
+        menu.put(PEOPLE, PaperPages.icon("document/residents", "people", Items.PLAYER_HEAD, "Жителі", rules
                 ? new String[] {"Прийняти, вигнати, права кожного,", "титули, володіння, довірена особа."}
                 : new String[] {"Хто живе в державі, титули й володіння."}), () -> {
             session.offset = 0;
             Menus.open(player, session, Page.RESIDENTS);
         });
-        if (!rules && !lord) return;
+        if (!rules && !lord) {
+            // a commoner's page of land is empty, and there he may ask for something
+            menu.put(30, PaperPages.icon("document/holdings", "map", Items.MAP, "Володіння", "Ваша земля й титул. Поки що порожньо:", "попросіть главу держави листом."), () -> {
+                session.offset = 0;
+                session.person = me;
+                Menus.open(player, session, Page.ESTATE);
+            });
+            return;
+        }
         menu.put(10, Menus.icon("ascend", Items.EXPERIENCE_BOTTLE, lines.get(0),
                 "Поточний запас / приріст за добу.", "Разово дають прийняті будівлі,", "щодоби - ратуша й бібліотека.",
                 "Витрачається на найм рекрутів."), null);
@@ -80,11 +102,9 @@ final class TownPages {
         menu.put(32, Menus.icon("recruitment", Items.IRON_HELMET, "Рекрути", "Ціни найму й доступні загони."),
                 () -> Menus.open(player, session, Page.RECRUITS));
         boolean raided = EmpireRegistry.ledger().raids.stream().anyMatch(r -> r.phase.live() && (country.id().equals(r.defender) || country.id().equals(r.attacker)));
-        menu.put(42, Menus.glint(PaperPages.icon("document/treaty", "union", Items.PAPER, "Дипломатія", "Аркуш договору з іншою державою,",
+        menu.put(ABROAD, Menus.glint(PaperPages.icon("document/treaty", "union", Items.PAPER, "Дипломатія", "Аркуш договору з іншою державою,",
                 "рейд на село, лігва банд.", raided ? "⚠ Іде рейд!" : "Для глави держави й довіреної особи."), raided),
                 () -> Menus.open(player, session, Page.DIPLOMACY));
-        if (net.neoforged.fml.ModList.get().isLoaded("empirecraft_feudal"))
-            menu.put(44, Menus.icon("treaty", Items.WRITABLE_BOOK, "Феодальне меню", "Скарбниця та договори: /feudal menu"), () -> run(player, "feudal menu"));
     }
 
     /**

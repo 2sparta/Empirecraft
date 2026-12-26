@@ -24,11 +24,16 @@ public class BodyDamageEventHandler {
                checkInstantDeath(var2, var3, var4);
                if (!(var4 < BodyDamageConfig.MIN_DAMAGE_THRESHOLD)) {
                   RandomSource var5 = var2.getRandom();
-                  DamageAnalyzer.DamageCategory var6 = DamageAnalyzer.categorize(var3);
+                  GarmiderBladeBridge.PendingHit varHit = GarmiderBladeBridge.takePending(var2);
+                  DamageAnalyzer.DamageCategory var6 = varHit != null && varHit.category != null
+                     ? varHit.category
+                     : DamageAnalyzer.categorize(var3);
                   if (var6 == DamageAnalyzer.DamageCategory.HAND) {
                      var4 *= BodyDamageConfig.HAND_HIT_DAMAGE_SCALE;
                   }
-                  BodyPart var7 = BodyPartSelector.selectTargetPart(var2, var6, var5);
+                  BodyPart var7 = varHit != null && varHit.group != null
+                     ? BodyPartSelector.selectInGroup(varHit.group, var5)
+                     : BodyPartSelector.selectTargetPart(var2, var6, var5);
                   if (var7 != null) {
                      BodyDamageAPI.damageLimb(var2, var7.getGroup(), var4);
                      BodyPartData var8 = BodyDamageAPI.getPartData(var2, var7);

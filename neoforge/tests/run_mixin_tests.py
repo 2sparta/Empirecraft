@@ -46,8 +46,16 @@ def main():
     subprocess.run(["javac", "-encoding", "UTF-8", "-nowarn", "--release", "21", "-d", str(out), "-cp", base,
                     *map(str, sorted((HERE / "mixins").rglob("*.java")))], check=True)
     shutil.copytree(HERE / "mixins" / "META-INF", out / "META-INF")
+    # Create's classes extend those of Ponder and Catnip, which it carries inside.
+    nested = []
+    for create in MODS.glob("create-1.21.1-*.jar"):
+        with zipfile.ZipFile(create) as z:
+            for name in z.namelist():
+                if name.startswith("META-INF/jarjar/ponder") and name.endswith(".jar"):
+                    nested.append(out / Path(name).name)
+                    nested[-1].write_bytes(z.read(name))
     # The jars under test first: they may be newer than the ones already in the pack.
-    classpath = os.pathsep.join([str(out), *map(str, jars), base, *map(str, sorted(MODS.glob("*.jar")))])
+    classpath = os.pathsep.join([str(out), *map(str, jars), base, *map(str, sorted(MODS.glob("*.jar"))), *map(str, nested)])
     args = out / "java.args"
     args.write_text(f'-cp "{classpath}"\n')
     named = [f"{j}={','.join(found)}" for j in jars if (found := configs(j))]

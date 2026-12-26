@@ -13,6 +13,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import ua.empirecraft.atlas.realm.client.HereLayer;
+import ua.empirecraft.atlas.realm.client.RealmBook;
 
 @EventBusSubscriber(modid = AtlasMod.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
 public final class AtlasEvents {
@@ -35,12 +37,22 @@ public final class AtlasEvents {
         }
         while (AtlasClientSetup.KEY_WAYPOINT.consumeClick()) {
             String dimension = client.level.dimension().location().toString();
-            int index = WaypointStore.all(dimension).size() + 1;
+            String name = WaypointStore.nextName(dimension);
             int x = (int) Math.floor(player.getX());
             int z = (int) Math.floor(player.getZ());
             int y = client.level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-            WaypointStore.add("Точка " + index, x, y, z, dimension);
-            player.displayClientMessage(Component.translatable("atlas.waypoint.added", "Точка " + index, x, z), false);
+            WaypointStore.add(name, x, y, z, dimension);
+            player.displayClientMessage(Component.translatable("atlas.waypoint.added", name, x, z), false);
+        }
+        while (AtlasClientSetup.KEY_WAYPOINTS.consumeClick()) {
+            if (client.screen == null) {
+                client.setScreen(new WaypointListScreen(null));
+            }
+        }
+        while (AtlasClientSetup.KEY_OPTIONS.consumeClick()) {
+            if (client.screen == null) {
+                client.setScreen(new AtlasOptionsScreen(null));
+            }
         }
         while (AtlasClientSetup.KEY_MINIMAP.consumeClick()) {
             AtlasConfig config = AtlasConfig.get();
@@ -55,21 +67,34 @@ public final class AtlasEvents {
             int x = (int) Math.floor(player.getX());
             int z = (int) Math.floor(player.getZ());
             int y = (int) Math.floor(player.getY());
-            WaypointStore.add("Смерть", x, y, z, dimension);
+            Waypoint death = WaypointStore.addDeath(x, y, z, dimension);
+            if (death != null) {
+                player.displayClientMessage(Component.translatable("atlas.waypoint.death_added", x, z), false);
+            }
+        }
+        if (!dead) {
+            String dimension = client.level.dimension().location().toString();
+            Waypoint reached = WaypointStore.removeReachedDeath(dimension, player.getX(), player.getZ(), 8.0);
+            if (reached != null) {
+                player.displayClientMessage(Component.translatable("atlas.waypoint.death_removed"), false);
+            }
         }
         wasDead = dead;
-        TileCache.tick();
+        Terrain.tick();
+        HereLayer.tick(client);
     }
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        TileCache.clear();
+        RealmBook.INSTANCE.clear();
+        HereLayer.clear();
+        Terrain.clear();
         wasDead = false;
     }
 
     @SubscribeEvent
     public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
-        TileCache.clear();
+        Terrain.clear();
         WaypointStore.load();
         wasDead = false;
     }
@@ -126,6 +151,17 @@ public final class AtlasEvents {
                                 context.getSource().sendSuccess(() -> Component.literal(waypoint.name + " — " + waypoint.x + ", " + waypoint.z), false);
                             }
                             return Math.max(1, waypoints.size());
+                        }))
+                    .then(net.minecraft.commands.Commands.literal("death")
+                        .executes(context -> {
+                            LocalPlayer player = (LocalPlayer) context.getSource().getEntity();
+                            int x = (int) Math.floor(player.getX());
+                            int z = (int) Math.floor(player.getZ());
+                            int y = (int) Math.floor(player.getY());
+                            String dimension = player.level().dimension().location().toString();
+                            Waypoint death = WaypointStore.addDeath(x, y, z, dimension);
+                            context.getSource().sendSuccess(() -> Component.translatable("atlas.waypoint.death_added", x, z), false);
+                            return death != null ? 1 : 0;
                         }))
                     .then(net.minecraft.commands.Commands.literal("clear")
                         .executes(context -> {

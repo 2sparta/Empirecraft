@@ -40,6 +40,7 @@ public class PerelomMod {
       PerelomMenus.REGISTRY.register(var1);
       BodyDamageAPI.ATTACHMENT_TYPES.register(var1);
       net.perelom.body.GarmiderInjuryGuard.register();
+      net.perelom.body.GarmiderBladeBridge.register();
    }
 
    public static void sendToServer(CustomPacketPayload var0) {

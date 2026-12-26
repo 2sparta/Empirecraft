@@ -119,7 +119,7 @@ final class Raiding {
             }
             if (r.phase == Raids.Phase.ACTIVE)
                 fields.add(new Battlefields.Field(place.dimension, place.x + 0.5, place.y, place.z + 0.5, radius(r), config.fieldHeight, r.attacker, r.defender));
-            if (r.phase.live()) RaidShow.update(server, r, place);
+            if (r.phase.live()) RaidShow.update(server, r, place, attack.players.isEmpty() && ghosts == 0 ? 0 : attack.strength() + r.ghosts, defend.strength());
             else RaidShow.end(r);
         }
         Battlefields.publish(fields);

@@ -56,8 +56,9 @@ final class LandPages {
             case RESIDENTS, RESIDENT, ESTATE -> Countries.of(player.getUUID()).isPresent(); // people of one country know each other
             case RIGHTS, PERSON_RIGHTS -> rules(player);
             case WELCOME -> ResidentPages.welcomes(player);
-            case RECRUITS, GRANT, LORD, TITLES, ARCHIVE,
-                    DIPLOMACY, RAID_COUNTRY, RAID_VILLAGE, RAID_PLAN, LAIRS, CLAN -> rules(player);
+            case RECRUITS, GRANT, APPOINT, LORD, TITLES, ARCHIVE,
+                    DIPLOMACY, TREATIES, RAID_COUNTRY, RAID_VILLAGE, RAID_PLAN, LAIRS, CLAN -> rules(player);
+            case INSTANT -> EmpireRegistry.admin(player);
             case HOLDINGS, HOLDING, PERMITS, VILLAGE -> !visible(player).isEmpty() || rules(player);
             default -> true;
         };

@@ -47,13 +47,22 @@ final class PassportScreen extends Screen {
         sheet.fit(width, height);
     }
 
-    private PlayerSkin skin() {
+    private static PlayerSkin skin(DocView view) {
+        net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
         GameProfile profile = new GameProfile(view.person(), view.personName().isEmpty() ? "?" : view.personName());
         if (!view.skin().isEmpty())
             profile.getProperties().put("textures", new Property("textures", view.skin(), view.skinSignature().isEmpty() ? null : view.skinSignature()));
         else if (minecraft.getConnection() != null && minecraft.getConnection().getPlayerInfo(view.person()) != null)
             return minecraft.getConnection().getPlayerInfo(view.person()).getSkin();
         return minecraft.getSkinManager().getInsecureSkin(profile);
+    }
+
+    /** The bearer's portrait in an ink frame: the face from the skin picture, then its hat layer. */
+    static void face(GuiGraphics g, DocView view, int x, int y, int size) {
+        net.minecraft.resources.ResourceLocation skin = skin(view).texture();
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        for (float u : new float[] {8, 40}) g.blit(skin, x, y, size, size, u, 8f, 8, 8, 64, 64);
+        Sheet.frame(g, x - 1, y - 1, size + 2, size + 2, Sheet.INK);
     }
 
     @Override
@@ -67,11 +76,7 @@ final class PassportScreen extends Screen {
         if (view.canStamp() && view.seal().length == Seal.BYTES) button(g, STAMP, "Печатка", mx, my);
         Sheet.heading(g, font, "ПАСПОРТ", 111, 11, 1.6f, 100);
         Sheet.rule(g, W / 2, 34, 80);
-        // the face from the skin picture, then its hat layer
-        net.minecraft.resources.ResourceLocation skin = skin().texture();
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        for (float u : new float[] {8, 40}) g.blit(skin, FACE[0], FACE[1], FACE[2], FACE[3], u, 8f, 8, 8, 64, 64);
-        Sheet.frame(g, FACE[0] - 1, FACE[1] - 1, FACE[2] + 2, FACE[3] + 2, Sheet.INK);
+        face(g, view, FACE[0], FACE[1], FACE[2]);
         // sixteen lines fit; a longer description is turned with the wheel
         java.util.List<String> rows = new java.util.ArrayList<>();
         for (String line : view.lines()) {

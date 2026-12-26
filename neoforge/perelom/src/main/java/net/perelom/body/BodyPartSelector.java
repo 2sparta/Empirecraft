@@ -18,6 +18,8 @@ public class BodyPartSelector {
    private static final BodyPart[] ARM_PARTS = new BodyPart[]{
       BodyPart.LEFT_ARM_1, BodyPart.LEFT_ARM_2, BodyPart.LEFT_ARM_3, BodyPart.RIGHT_ARM_1, BodyPart.RIGHT_ARM_2, BodyPart.RIGHT_ARM_3
    };
+   private static final BodyPart[] LEFT_LEG_1_2 = new BodyPart[]{BodyPart.LEFT_LEG_1, BodyPart.LEFT_LEG_2};
+   private static final BodyPart[] RIGHT_LEG_1_2 = new BodyPart[]{BodyPart.RIGHT_LEG_1, BodyPart.RIGHT_LEG_2};
    private static final BodyPart[] LEFT_LEG_PARTS = new BodyPart[]{BodyPart.LEFT_LEG_1, BodyPart.LEFT_LEG_2, BodyPart.LEFT_LEG_3};
    private static final BodyPart[] RIGHT_LEG_PARTS = new BodyPart[]{BodyPart.RIGHT_LEG_1, BodyPart.RIGHT_LEG_2, BodyPart.RIGHT_LEG_3};
    private static final BodyPart[] LEG_PARTS = new BodyPart[]{
@@ -106,6 +108,20 @@ public class BodyPartSelector {
 
    public static BodyPart randomArm(RandomSource var0) {
       return ARM_PARTS[var0.nextInt(6)];
+   }
+
+   /** A random perelom part inside one body group, for hits that report the limb from outside. */
+   public static BodyPart selectInGroup(BodyPart.BodyGroup var0, RandomSource var1) {
+      return switch (var0) {
+         case HEAD -> HEAD_PARTS[var1.nextInt(HEAD_PARTS.length)];
+         case BODY -> BODY_PARTS[var1.nextInt(BODY_PARTS.length)];
+         case LEFT_ARM, LEFT_HAND -> LEFT_ARM_PARTS[var1.nextInt(LEFT_ARM_PARTS.length)];
+         case RIGHT_ARM, RIGHT_HAND -> RIGHT_ARM_PARTS[var1.nextInt(RIGHT_ARM_PARTS.length)];
+         case LEFT_LEG -> LEFT_LEG_1_2[var1.nextInt(LEFT_LEG_1_2.length)];
+         case RIGHT_LEG -> RIGHT_LEG_1_2[var1.nextInt(RIGHT_LEG_1_2.length)];
+         case LEFT_FOOT -> BodyPart.LEFT_LEG_3;
+         case RIGHT_FOOT -> BodyPart.RIGHT_LEG_3;
+      };
    }
 
    /** Defence of gloves, gauntlets and mittens worn in the Curios "hands"/"gloves" slots. */

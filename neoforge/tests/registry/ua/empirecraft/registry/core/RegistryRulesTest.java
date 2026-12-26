@@ -35,6 +35,7 @@ public final class RegistryRulesTest {
         check(payment.count() == 6, "gold across main inventory and offhand");
         payment.take(5, (stack, amount) -> stack[0] -= amount);
         check(payment.count() == 1 && offhand[0] == 1 && other[0] == 64, "only gold debited once");
+        knowledge();
         System.out.println("REGISTRY_TESTS_PASS checks=" + checks);
     }
 
@@ -42,10 +43,10 @@ public final class RegistryRulesTest {
         check(c.settlements.keySet().equals(java.util.Set.of("city", "fortress", "village", "lair")), "four settlement types");
         check(c.settlements.get("lair").bandit() && !c.settlements.get("village").bandit(), "lair is the bandit type");
         check(c.buildingsFor("village").size() == 22 && c.buildingsFor("lair").size() == 15, "22 village and 15 lair buildings");
-        check(c.buildingsFor("city").size() == 30 && c.buildingsFor("fortress").size() == 11, "30 city and 11 fortress buildings");
+        check(c.buildingsFor("city").size() == 31 && c.buildingsFor("fortress").size() == 11, "31 city and 11 fortress buildings");
         check("shieldmen".equals(c.buildings.get("shieldmen_school").unlocks()), "the shieldmen school unlocks shieldmen");
         long unlocking = c.buildings.values().stream().filter(b -> !b.unlocks().isBlank()).count();
-        check(unlocking == 2, "two buildings unlock something");
+        check(unlocking == 3 && "spies".equals(c.buildings.get("secret_chancery").unlocks()), "three buildings unlock something, the secret chancery spies");
         check("diplomacy".equals(c.buildings.get("diplomacy_table").unlocks()), "the diplomacy table unlocks treaties");
         for (Catalog.BuildingType b : c.buildings.values())
             check(b.icon().startsWith("minecraft:") && !b.requirements().isBlank() && !b.description().isBlank(), "icon, requirements and description of " + b.id());
@@ -653,6 +654,49 @@ public final class RegistryRulesTest {
         l.recruitSpawn.put(me, 3);
         check(Ledger.read(l.write()).recruitSpawn.get(me) == 3, "the choice is saved");
         check(Ledger.read("{\"schema\":2}").recruitSpawn.isEmpty(), "older saves read with no choice");
+    }
+
+    /** What countries learn about each other: letters, answers, spies. */
+    static void knowledge() {
+        UUID a = UUID.randomUUID(), b = UUID.randomUUID(), c = UUID.randomUUID();
+        int all = 0b111111;
+        Knowledge k = new Knowledge();
+        check(k.mask(a, b) == 0 && !k.met(a, b), "nothing is known at first");
+        check(k.write(a, a, "x", all, 0, "", all, 1) instanceof String, "no letters to oneself");
+        check(k.write(a, b, "x", 0, all, "", all, 1) instanceof String, "a letter asks for something");
+        Object sent = k.write(a, b, "Данило", 0b11, 0b100, "Вітаю\n§cвас" + "!".repeat(300), all, 1);
+        check(sent instanceof Knowledge.Letter, "a letter goes: " + sent);
+        Knowledge.Letter letter = (Knowledge.Letter) sent;
+        check(letter.note.length() <= Knowledge.NOTE && !letter.note.contains("§") && !letter.note.contains("\n"), "the note is cleaned: " + letter.note);
+        check(k.met(b, a) && k.mask(b, a) == 0 && k.mask(a, b) == 0, "the addressee learns who writes and nobody learns more yet");
+        check(k.write(a, b, "x", all, 0, "", all, 2) instanceof String, "one letter at a time");
+        check(k.write(b, a, "x", 1, 0, "", all, 2) instanceof Knowledge.Letter, "the other way is free");
+        check(k.answer(letter.id, a, true, 3) != null && k.answer(letter.id, c, true, 3) != null, "only the addressee answers");
+        check(k.answer(letter.id, b, true, 3) == null, "agreed");
+        check(k.mask(a, b) == 0b11 && k.mask(b, a) == 0b100, "both learn exactly what was agreed");
+        check(k.answer(letter.id, b, false, 4) != null && k.withdraw(letter.id, a, 4) != null, "an answer is final");
+        Knowledge.Letter more = (Knowledge.Letter) k.write(a, b, "x", 0b111, 0, "", all, 5);
+        check(more.want == 0b100, "known things are not asked again: " + more.want);
+        check(k.withdraw(more.id, b, 6) != null && k.withdraw(more.id, a, 6) == null && k.mask(a, b) == 0b11, "the writer takes it back");
+        Knowledge.Letter no = (Knowledge.Letter) k.write(a, b, "x", all, all, "", all, 7);
+        check(k.answer(no.id, b, false, 8) == null && k.mask(a, b) == 0b11 && k.mask(b, a) == 0b100, "a refusal teaches nothing");
+        Knowledge.Letter old = (Knowledge.Letter) k.write(a, c, "x", all, all, "", all, 10);
+        check(k.expire(50, 100).isEmpty() && k.expire(110, 100).size() == 2 && old.status == Knowledge.Status.EXPIRED, "unanswered letters run out");
+        check(k.answer(old.id, c, true, 120) != null, "too late");
+
+        check(k.spy(a, a, all, 0, 10) != null, "no spy at home");
+        check(k.spy(a, b, all, 100, 50) == null && k.spy(a, c, all, 100, 50) != null, "one spy at a time");
+        check(k.finish(all, 149).isEmpty() && k.mask(a, b) == 0b11, "still on the way");
+        check(Knowledge.read(k.write()).missions.get(a).end == 150, "a spy survives a restart");
+        check(k.finish(all, 150).size() == 1 && k.mask(a, b) == all && k.missions.isEmpty(), "back with everything");
+        check(k.mask(b, a) == 0b100, "and nobody noticed");
+        check(k.spy(a, b, all, 200, 50) != null && k.write(a, b, "x", all, 0, "", all, 200) instanceof String, "nothing left to learn");
+        Knowledge read = Knowledge.read(k.write());
+        check(read.mask(a, b) == all && read.letters.size() == k.letters.size() && read.nextId == k.nextId, "all of it is saved");
+        check(read.forget(id -> !id.equals(b)) && !read.met(a, b) && read.letters.stream().noneMatch(l -> l.from.equals(b) || l.to.equals(b)), "a fallen country is forgotten");
+        check(!read.forget(id -> !id.equals(b)), "once");
+        for (int i = 0; i < 200; i++) k.answer(((Knowledge.Letter) k.write(b, c, "x", 1 << 5, 0, "", all, 300 + i)).id, c, false, 300 + i);
+        check(k.desk(b).size() <= 60, "old letters are thrown away: " + k.desk(b).size());
     }
 
     static Application point(Ledger l, int id, String type, UUID country, boolean accepted) {

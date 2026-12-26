@@ -77,6 +77,12 @@ final class RegistryCommands {
                                 .then(Commands.argument("reason", StringArgumentType.greedyString())
                                         .executes(c -> say(c, EmpireRegistry.reject(actor(c), IntegerArgumentType.getInteger(c, "id"),
                                                 StringArgumentType.getString(c, "reason")))))))
+                        .then(Commands.literal("instant").then(Commands.argument("building", StringArgumentType.word())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(EmpireRegistry.catalog().buildings.keySet(), b))
+                                .executes(c -> say(c, InstantPages.command(c, "")))
+                                .then(Commands.argument("country", StringArgumentType.greedyString())
+                                        .suggests((c, b) -> SharedSuggestionProvider.suggest(ua.empirecraft.townyforge.api.Countries.all().stream().map(ua.empirecraft.townyforge.api.Countries.Country::name), b))
+                                        .executes(c -> say(c, InstantPages.command(c, StringArgumentType.getString(c, "country")))))))
                         .then(Commands.literal("tp").then(Commands.argument("id", IntegerArgumentType.integer(1)).executes(c -> {
                             Application a = EmpireRegistry.ledger().get(IntegerArgumentType.getInteger(c, "id"));
                             if (a == null) return say(c, "Такої заявки немає.");
@@ -95,6 +101,7 @@ final class RegistryCommands {
                     LandPages.tell(profile.getId(), "Адміністрація скасувала ваше ім'я. Придумайте інше: /t menu");
                     return say(c, "Ім'я гравця " + nick + " скасовано: він придумає нове, коли відкриє /t menu.");
                 })))));
+        if (EmpireRegistry.atlas()) dispatcher.register(Commands.literal("emc").then(Realms.node()));
         // Merged into townyforge's /town (and so /t, which redirects to it): the country page with its stats.
         dispatcher.register(Commands.literal("town").then(Commands.literal("menu").executes(c -> {
             Menus.openTown(c.getSource().getPlayerOrException());
@@ -104,12 +111,16 @@ final class RegistryCommands {
             return 1;
         }).then(Commands.argument("words", StringArgumentType.greedyString()).executes(c -> {
             // «Іваненко Іван Петрович»: for a client without the mod, or simply for the keyboard
-            String[] words = StringArgumentType.getString(c, "words").trim().split("\\s+");
-            if (words.length < 2 || words.length > 3) {
-                c.getSource().sendFailure(Component.literal("Напишіть: /t name <прізвище> <ім'я> [по батькові]"));
+            // A number belongs to the word before it («Нігга Філіп 3»), a dash stands for a part that is not there.
+            java.util.List<String> words = new java.util.ArrayList<>();
+            for (String word : StringArgumentType.getString(c, "words").trim().split("\\s+"))
+                if (words.size() == 2 && word.matches("\\d{1,3}|[IVXLCDM]{1,7}")) words.set(1, words.get(1) + " " + word);
+                else words.add(word.equals("-") ? "" : word);
+            if (words.size() < 2 || words.size() > 3) {
+                c.getSource().sendFailure(Component.literal("Напишіть: /t name <прізвище> <ім'я> [по батькові]. Чого немає, поставте «-»."));
                 return 0;
             }
-            return ua.empirecraft.diplomacy.People.save(c.getSource().getPlayerOrException(), words[0], words[1], words.length > 2 ? words[2] : "").startsWith("§a") ? 1 : 0;
+            return ua.empirecraft.diplomacy.People.save(c.getSource().getPlayerOrException(), words.get(0), words.get(1), words.size() > 2 ? words.get(2) : "").startsWith("§a") ? 1 : 0;
         }))).then(Commands.literal("signature").executes(c -> {
             ua.empirecraft.diplomacy.Papers.openSignature(c.getSource().getPlayerOrException());
             return 1;
