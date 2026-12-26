@@ -27,6 +27,7 @@ public final class GarmiderCompat {
    private static Object[] parts;
    private static Object typeBlunt;
    private static Object typePierce;
+   private static java.lang.reflect.Field fBleedAccum;
    private static final Map<UUID, int[]> SHIFT = new ConcurrentHashMap<>();
    private static final int TARGETS = 0;
    private static final int PENDING = 7;
@@ -48,6 +49,12 @@ public final class GarmiderCompat {
          mHealBodyPart = var0.getMethod("healBodyPart", net.minecraft.world.entity.LivingEntity.class, var1, float.class);
          mRestoreFullBody = var0.getMethod("restoreFullBody", net.minecraft.world.entity.LivingEntity.class);
          mClearBleeds = var0.getMethod("clearBleeds", net.minecraft.world.entity.LivingEntity.class);
+         try {
+            fBleedAccum = Class.forName("dev.garmider.body.BodyStateManager").getDeclaredField("BLEED_ACCUM_100");
+            fBleedAccum.setAccessible(true);
+         } catch (Throwable varBleedAccum) {
+            fBleedAccum = null;
+         }
          mGetCondition = var3.getMethod("getCondition", var1);
          mGetMaxIntegrity = var3.getMethod("getMaxIntegrity", var1);
          mGetIntegrityFraction = var3.getMethod("getIntegrityFraction", var1);
@@ -237,6 +244,16 @@ public final class GarmiderCompat {
                   mClearBleeds.invoke(null, var0);
                } finally {
                   GarmiderInjuryGuard.endApi();
+               }
+            }
+
+            if (fBleedAccum != null) {
+               try {
+                  Object varBleedMap = fBleedAccum.get(null);
+                  if (varBleedMap instanceof Map<?, ?> varBleedMapTyped) {
+                     varBleedMapTyped.remove(var0.getUUID());
+                  }
+               } catch (Throwable varBleedReset) {
                }
             }
          }
