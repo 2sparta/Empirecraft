@@ -468,7 +468,7 @@ impl App {
         }
 
         let middle = Rect::from_min_max(pos2(left + 290.0, deck.top() + 14.0), pos2(deck.right() - 306.0, deck.bottom() - 14.0));
-        self.middle(ui, &p, middle, clock);
+        self.middle(&p, middle, clock);
 
         let big = Rect::from_min_size(pos2(deck.right() - 280.0, deck.top() + 22.0), vec2(254.0, 72.0));
         let enter = ui.input(|i| i.key_pressed(Key::Enter)) && ui.memory(|m| m.focused().is_none());
@@ -502,7 +502,7 @@ impl App {
         }
     }
 
-    fn middle(&mut self, ui: &mut Ui, p: &Painter, rect: Rect, clock: f32) {
+    fn middle(&mut self, p: &Painter, rect: Rect, clock: f32) {
         let (head, note) = match self.phase {
             Phase::Checking => ("Дивлюся, чи є нове".to_string(), "Це кілька секунд".to_string()),
             Phase::Offline => ("Немає зв'язку".into(), "Перевірте інтернет і натисніть «Ще раз»".into()),
@@ -525,13 +525,6 @@ impl App {
             theme::bar(p, Rect::from_min_size(rect.min + vec2(0.0, 34.0), vec2(rect.width(), 18.0)), counting.then(|| done as f32 / total as f32), clock);
             let text = if counting { self.speed(done, total) } else { note };
             paragraph(p, rect.min + vec2(0.0, 58.0), rect.width(), &text, body(15.5), MUTED);
-        }
-        if matches!(self.phase, Phase::Idle(_)) && self.manual.iter().any(|(_, have)| *have != Presence::Right) {
-            let name = format!("Немає файлу {}. Як додати", self.manual[0].0.name);
-            let spot = Rect::from_min_size(pos2(56.0, 474.0), vec2(330.0, 38.0));
-            if button(ui, spot, "manual", &name, Kind::Plain, true).clicked() {
-                self.page = Page::Mods;
-            }
         }
     }
 
