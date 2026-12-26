@@ -84,7 +84,8 @@ public final class EmpireHome extends Screen {
         }
         scaledLabel(g, Component.literal("EMPIRECRAFT"), center, m + 37, layout.panelWidth() - 22, 1.35f, 0xe8d4a7);
         scaledLabel(g, text("subtitle"), center, m + 58, layout.panelWidth() - 22, 1f, 0x9f9e8c);
-        g.hLine(layout.buttonX() + 12, layout.buttonX() + layout.buttonWidth() - 12, layout.firstButtonY() - 12, 0xff66583e);
+        // На низьких екранах під підписом немає місця для риски.
+        if (layout.firstButtonY() - 12 > m + 68) g.hLine(layout.buttonX() + 12, layout.buttonX() + layout.buttonWidth() - 12, layout.firstButtonY() - 12, 0xff66583e);
         if (height >= 320) {
             g.drawCenteredString(font, text("welcome"), center, layout.firstButtonY() - 32, 0xbdb9a8);
         }
