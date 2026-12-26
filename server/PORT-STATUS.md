@@ -19,7 +19,7 @@
 | `mods-alternatives/*` | все 11 jar перенесены в `mods/` (дубль `ritchiesprojectilelib` удалён) |
 | `empirecraft-earth`, `seasonal-world`, `ore-retrogen` | не портируются: рельеф, климат, тектоника, реки и вулканы идут из `tfc_real_world` (см. `TFC-REAL-WORLD.uk.md`) |
 | `SereneSeasons` + `GlitchCore` | выброшены из пака вместе с `config/sereneseasons` и тегами `kubejs/data/sereneseasons`: климат и сезоны теперь TFC Real World; LSO берёт температуру из TFC напрямую |
-| Оптимизация | добавлены Lithium, BadOptimizations, Saturn, FastSuite, Particle Core (+Fzzy Config), Krypton Reno; Ultra Fast Pregen — как инструмент предгенерации; Async отклонён (альфа). Разбор — `OPTIMIZATION.uk.md` |
+| Оптимизация | добавлены Lithium, BadOptimizations, Saturn, FastSuite, Particle Core (+Fzzy Config), Krypton Reno; Ultra Fast Pregen — как инструмент предгенерации; Async отклонён (альфа). C2ME добавлен 26.12.2026 (только сервер): генерация чанков на нескольких ядрах, замер 2601 чанк за 46 с вместо 64. Разбор — `OPTIMIZATION.uk.md` |
 | `fauna`, `flora-integration` (региональный спавн) | перенесены в свой мод `mods/empirecraft-wildlife-1.0.0.jar`: спавн по TFC-климату карт и сезону TFC, правила в `wildlife_rules.json` |
 
 

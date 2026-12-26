@@ -2629,5 +2629,19 @@
     "kind": "third",
     "note": "Аддон метательного оружия для Garmider (ранний доступ, ARR).",
     "sha256": "956f85eb4d91796da1eb962c5d98f53da7fcbca888b7f8164c5872cb3aabb1b3"
+  },
+  {
+    "jar": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+    "key": "c2me",
+    "modrinth": "c2me-neoforge",
+    "kind": "third",
+    "note": "Лише сервер, MIT. Генерація й завантаження чанків на кількох ядрах; моби й механізми лишаються в одному потоці. Альфа: перед оновленням копія world. Можна прибрати, світ відкриється.",
+    "mr_version": "0.4.0-alpha.0.124+1.21.1",
+    "mr_file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+    "mr_url": "https://cdn.modrinth.com/data/COlSi5iR/versions/VACgDPOc/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+    "mr_deps": [],
+    "mr_status": "OK",
+    "cf_status": "NONE",
+    "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
   }
 ]
