@@ -130,9 +130,7 @@ public class BodyDamageEvents {
                BodyDamageSyncPacket.syncIfServer(var1);
             }
          }
-         if (GarmiderBladeBridge.consumeRecent(var1)) {
-            GarmiderCompat.syncNow(var1);
-         }
+
       }
    }
 
