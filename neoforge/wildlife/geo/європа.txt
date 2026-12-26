@@ -1,0 +1,104 @@
+# Європа докладно. Рядок замінює європейську частину виду з «види.txt», решта світу лишається як була.
+# «-край» віднімає. Краї: europe.py, групи: групи.txt. Діє останній рядок, що підійшов.
+## дерева
+ash | europa -iceland -fjell -aegean -russian_north
+aspen | europa -iceland -sicily -aegean -greece -andalusia -south_italy
+birch | isles scandinavia german polish carpathians alps massif paris burgundy brittany low_countries cantabria denmark pannonia rus_forest kola_karelia dnipro podolia chernozem sloboda volga
+chestnut | warm_med -aegean cantabria meseta france england wales_cornwall rhineland bavaria alps po_valley pannonia transylvania serbia bosnia bulgaria carpathia crimea
+maple | europa -iceland -fjell -russian_north -aegean -sicily
+oak | europa -iceland -fjell -russian_north
+palm | andalusia levante sicily aegean
+pine | europa -iceland -ireland -england -wales_cornwall -wallachia
+spruce | far_north sweden baltic belarus novgorod muscovy prussia lesser_poland silesia bohemia thuringia bavaria burgundy high_mountains bosnia serbia bulgaria kola_karelia
+sycamore | hellas south_italy sicily dalmatia bulgaria crimea
+willow | europa
+## рослини: плоди
+vinery:* | warm_med meseta cantabria france po_valley alps rhineland bavaria bohemia slovakia pannonia transylvania wallachia moldavia serbia bosnia bulgaria crimea black_sea_steppe carpathia
+tfc:plant/cherry vinery:tree_cherry floraexpansion:orchard_cherry_tree_placed | europa -iceland -far_north
+tfc:plant/green_apple tfc:plant/red_apple fruitsdelight:tree/apple_tree floraexpansion:apple_* floraexpansion:fancy_apple_* vinery:tree_apple | europa -iceland -far_north -aegean
+tfc:plant/lemon tfc:plant/orange fruitsdelight:lemon_tree fruitsdelight:tree/orange_tree | andalusia levante lusitania sicily south_italy corsica_sardinia aegean greece
+tfc:plant/olive | warm_med meseta crimea
+tfc:plant/peach fruitsdelight:tree/peach_tree | warm_med meseta aquitaine massif paris po_valley pannonia serbia bulgaria wallachia moldavia crimea black_sea_steppe
+tfc:plant/plum | europa -iceland -far_north
+fruitsdelight:tree/fig_tree | warm_med meseta aquitaine bulgaria crimea
+fruitsdelight:tree/pear_tree | europa -iceland -far_north
+fruitsdelight:blueberry_bush floraexpansion:blueberry_bush_placed tfc:plant/blueberry_bush* | scandinavia kola_karelia rus_forest polish german alps carpathians scotland ireland wales_cornwall england low_countries denmark massif burgundy
+fruitsdelight:cranberry_bush tfc:plant/cranberry_bush* | scandinavia -iceland kola_karelia rus_forest prussia great_poland north_germany denmark scotland ireland low_countries
+tfc:plant/blackberry_bush* | europa -iceland -far_north
+tfc:plant/cloudberry_bush* | scandinavia -sweden kola_karelia russian_north urals novgorod baltic scotland
+tfc:plant/elderberry_bush* | europa -iceland -far_north
+tfc:plant/gooseberry_bush* | europa -iceland -fjell -warm_med provence
+tfc:plant/raspberry_bush* | europa -iceland -aegean -sicily -greece -andalusia -steppe volga
+tfc:plant/strawberry_bush* floraexpansion:wild_strawberry_placed | europa -aegean
+gardentrails:mulberry_placed | warm_med po_valley pannonia serbia bulgaria wallachia crimea black_sea_steppe
+ecologics:walnut | warm_med -aegean meseta aquitaine massif burgundy po_valley alps pannonia carpathians danube podolia dnipro black_sea_steppe crimea bavaria rhineland
+## рослини: культури
+tfc:plant/wild_crop/wheat* | europa -iceland -far_north -ireland
+tfc:plant/wild_crop/barley* | europa -lapland -kola_karelia
+tfc:plant/wild_crop/rye* | german polish north_germany denmark sweden finland baltic belarus novgorod muscovy polissia podolia dnipro carpathians alps pannonia chernozem low_countries burgundy
+tfc:plant/wild_crop/oat* | isles scandinavia -iceland -lapland france low_countries german polish denmark rus_forest carpathians cantabria podolia dnipro
+tfc:plant/wild_crop/rice* | levante po_valley andalusia
+farmersdelight:patch_wild_rice farmersdelight:wild_rice | levante po_valley andalusia
+tfc:plant/wild_crop/beet* farmersdelight:patch_wild_beetroots farmersdelight:wild_beetroots | warm_med po_valley france england low_countries denmark german polish podolia dnipro sloboda chernozem danube
+tfc:plant/wild_crop/cabbage* farmersdelight:patch_wild_cabbages farmersdelight:wild_cabbages | europa -iceland -lapland -kola_karelia
+tfc:plant/wild_crop/carrot* farmersdelight:patch_wild_carrots farmersdelight:wild_carrots | europa -iceland -far_north
+tfc:plant/wild_crop/garlic* tfc:plant/wild_crop/onion* farmersdelight:patch_wild_onions farmersdelight:wild_onions | europa -iceland -far_north
+tfc:plant/wild_crop/lentil* | warm_med meseta aquitaine massif po_valley danube black_sea_steppe crimea
+tfc:plant/wild_crop/alfalfa* | meseta andalusia levante provence po_valley south_italy hellas danube steppe dnipro chernozem
+tfc:plant/wild_crop/radish* | europa -iceland -far_north
+tfc:plant/wild_crop/canola* | europa -iceland -far_north -aegean -sicily -greece
+nirvana:patch_wild_hemp | steppe dnipro podolia polissia chernozem muscovy moldavia wallachia baltic
+floraexpansion:wild_flax_placed floraexpansion:pile_flax | baltic belarus polissia novgorod muscovy podolia dnipro ireland scotland low_countries brittany paris german polish denmark sweden finland pannonia po_valley south_italy lusitania
+## рослини: квіти й кущі
+tfc:plant/labrador_tea* | far_north sweden baltic novgorod belarus polissia muscovy prussia great_poland north_germany scotland
+tfc:plant/kinnikinnick* | scandinavia kola_karelia russian_north urals novgorod baltic belarus scotland alps carpathians prussia
+tfc:plant/tulip_* | steppe hellas bulgaria wallachia moldavia dnipro south_italy sicily andalusia meseta
+tfc:plant/edelweiss* | high_mountains bulgaria serbia cantabria
+tfc:plant/foxglove* | isles norway sweden denmark france -provence low_countries german alps cantabria meseta lusitania corsica_sardinia slovakia
+tfc:plant/heather* | isles scandinavia kola_karelia france -provence low_countries denmark german polish cantabria lusitania meseta baltic novgorod belarus polissia carpathians alps
+tfc:plant/lilac* | serbia bosnia bulgaria macedonia transylvania wallachia epirus
+tfc:plant/lily_of_the_valley* | europa -iceland -lapland -kola_karelia -warm_med -ireland dalmatia
+tfc:plant/primrose* | europa -lapland -aegean -steppe
+tfc:plant/pulsatilla* | denmark sweden england france -brittany german polish alps carpathians pannonia moldavia podolia dnipro polissia belarus baltic muscovy chernozem sloboda don_steppe volga urals bulgaria
+tfc:plant/snapdragon_* | warm_med meseta aquitaine massif
+tfc:plant/ramunda* | serbia macedonia epirus bosnia bulgaria cantabria levante
+tfc:plant/grape_hyacinth* | warm_med meseta france po_valley alps danube bohemia slovakia bavaria rhineland crimea black_sea_steppe podolia
+tfc:plant/poppy* | europa -iceland -far_north
+tfc:plant/cornflower* tfc:plant/oxeye_daisy* tfc:plant/maiden_pink* | europa -iceland -lapland -kola_karelia -aegean -sicily
+tfc:plant/calendula* | warm_med meseta
+tfc:plant/goldenrod* | europa -aegean -sicily -iceland
+tfc:plant/ivy_* gardentrails:ivy_placed | europa -iceland -fjell -finland -russian_north -urals -muscovy -volga -don_steppe
+gardentrails:cypress_placed | warm_med crimea
+gardentrails:boxwood_bush_placed | warm_med -sicily -aegean cantabria aquitaine massif burgundy england alps bosnia serbia bulgaria
+gardentrails:geranium_* | europa -iceland -lapland
+## тварини
+tfc:cow | europa -lapland -kola_karelia
+tfc:pig | europa -iceland -lapland -kola_karelia
+tfc:donkey tfc:mule | warm_med meseta cantabria aquitaine massif paris po_valley serbia bosnia bulgaria wallachia crimea ireland
+tfc:bison alexsmobs:bison | polissia belarus baltic prussia lesser_poland carpathia transylvania moldavia podolia
+tfc:grizzly_bear naturalist:bear alexsmobs:grizzly_bear | far_north sweden kola_karelia baltic novgorod belarus polissia muscovy carpathians alps lesser_poland prussia bosnia dalmatia serbia bulgaria macedonia epirus cantabria tuscany
+tfc:polar_bear minecraft:polar_bear |
+tfc:boar naturalist:boar | europa -iceland -far_north -ireland -scotland -aegean
+tfc:caribou dragnlivestock:caribou | lapland kola_karelia norway norrland finland russian_north
+tfc:deer naturalist:deer | europa -iceland -lapland -aegean
+tfc:fox | europa
+tfc:grouse | isles scandinavia kola_karelia rus_forest polish german alps carpathians denmark low_countries burgundy massif cantabria
+tfc:jerboa | don_steppe volga sloboda crimea black_sea_steppe
+tfc:lemming | lapland kola_karelia norway norrland russian_north
+tfc:mongoose | andalusia lusitania
+tfc:moose alexsmobs:moose | norway norrland sweden finland lapland kola_karelia rus_forest prussia great_poland
+tfc:pheasant | england france low_countries german po_valley pannonia bulgaria thrace danube bohemia
+tfc:quail | europa -iceland -far_north
+tfc:rabbit | europa -iceland
+tfc:wolf | europa -iceland -england -sicily -corsica_sardinia -aegean
+naturalist:hedgehog | europa -iceland -fjell -russian_north
+naturalist:mole | europa -iceland -ireland -fjell -aegean -sicily -corsica_sardinia
+naturalist:vulture | meseta andalusia levante lusitania cantabria provence corsica_sardinia sicily hellas bulgaria serbia bosnia dalmatia transylvania crimea
+naturalist:tortoise | provence corsica_sardinia levante andalusia tuscany south_italy sicily hellas dalmatia serbia bulgaria wallachia
+ecologics:squirrel | europa -iceland -aegean -sicily -corsica_sardinia
+spawn:hamster | steppe dnipro podolia chernozem pannonia slovakia bohemia thuringia lesser_poland silesia moldavia wallachia bulgaria transylvania low_countries
+## тварини: риби
+tfc:arctic_char | scandinavia kola_karelia scotland ireland wales_cornwall alps
+tfc:burbot tfc:northern_pike | europa -iberia -iceland -warm_med provence tuscany
+tfc:spotted_gudgeon | europa -iceland -lapland -ireland -aegean -sicily -corsica_sardinia
+tfc:salmon | isles scandinavia kola_karelia russian_north baltic novgorod prussia great_poland north_germany rhineland low_countries denmark brittany aquitaine paris burgundy cantabria lusitania

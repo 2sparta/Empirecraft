@@ -1,0 +1,46 @@
+# Група | регіони або інші групи. Останні вісім назв старі: ними користуються правила config/empirecraft_wildlife.json.
+# Великі регіони Європи (britain, scandinavia, iberia, gaul, italy, central_europe, balkans, eastern_europe) беруться з europe.py.
+north_europe | britain scandinavia central_europe eastern_europe
+south_europe | iberia gaul italy balkans
+all_europe | north_europe south_europe caucasus
+west_asia | anatolia levant persia caucasus
+med | south_europe anatolia levant maghreb
+boreal | arctic scandinavia eastern_europe siberia far_east canada
+north_eurasia | scandinavia eastern_europe siberia far_east mongolia central_asia manchuria
+east_asia | north_china south_china japan manchuria
+india | north_india south_india
+sea_asia | indochina malesia new_guinea
+all_africa | maghreb egypt sahara west_africa congo ethiopia east_africa southern_africa madagascar
+savanna | west_africa ethiopia east_africa southern_africa
+black_africa | savanna congo
+deserts | sahara egypt arabia levant persia maghreb
+both_australia | north_australia south_australia
+north_am | canada pacific_coast southwest great_plains southeast_us northeast_us
+tropical_am | mesoamerica caribbean andes amazonia brazil
+south_am | andes patagonia pampas amazonia brazil
+americas | arctic north_am tropical_am patagonia pampas
+eurasia | arctic all_europe west_asia arabia central_asia mongolia tibet east_asia siberia far_east india indochina
+old_world | all_europe west_asia arabia central_asia mongolia tibet east_asia siberia far_east india indochina malesia maghreb egypt sahara west_africa congo ethiopia east_africa southern_africa madagascar
+tropics | tropical_am black_africa madagascar india sea_asia south_china north_australia pacific_islands
+africa | all_africa
+europe | all_europe
+asia | siberia far_east central_asia mongolia tibet east_asia india indochina malesia
+mid_east | anatolia levant arabia persia
+north_america | arctic north_am mesoamerica caribbean
+south_america | south_am
+oceania | both_australia new_zealand new_guinea pacific_islands
+# Краї Європи для європа.txt
+isles | ireland scotland wales_cornwall england
+fjell | lapland kola_karelia norrland norway
+far_north | fjell finland russian_north urals
+france | brittany aquitaine paris burgundy massif provence
+german | north_germany rhineland thuringia bavaria bohemia silesia
+polish | great_poland lesser_poland prussia silesia
+carpathians | slovakia carpathia transylvania
+high_mountains | alps carpathians
+rus_forest | polissia belarus baltic novgorod muscovy russian_north urals
+steppe | black_sea_steppe don_steppe crimea sloboda volga
+danube | pannonia wallachia moldavia serbia bosnia bulgaria
+warm_italy | tuscany south_italy sicily corsica_sardinia
+hellas | epirus macedonia greece aegean thrace
+warm_med | andalusia lusitania levante provence warm_italy dalmatia hellas
