@@ -4,6 +4,7 @@ import com.quickskin.mod.client.gui.screen.PlayerCapeMenuScreen;
 import com.quickskin.mod.client.gui.screen.PlayerSkinMenuScreen;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -17,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 public final class EmpireHome extends Screen {
     private static final ResourceLocation HALL = ResourceLocation.fromNamespaceAndPath("empirecraft_launcher_client", "textures/gui/castle_hall.png");
     private HomeLayout layout;
+    private EditBox addressBox;
     private final HomeAppearance appearance = new HomeAppearance();
     private float rotation = 18;
     private boolean dragging;
@@ -30,9 +32,12 @@ public final class EmpireHome extends Screen {
         appearance.refresh();
         com.mojang.logging.LogUtils.getLogger().info("Empirecraft home screen ready: {}x{}", width, height);
         addRenderableWidget(new CourtButton(layout.buttonX(), layout.buttonY(0), layout.buttonWidth(), layout.buttonHeight(), text("play"), b -> {
+            String address = addressBox != null ? addressBox.getValue().trim() : LauncherServer.get();
+            if (address.isEmpty()) address = LauncherServer.get();
+            LauncherServer.set(address);
             LauncherClient.requestConnection();
-            ServerData server = new ServerData("Empirecraft", LauncherClient.SERVER, ServerData.Type.OTHER);
-            ConnectScreen.startConnecting(this, minecraft, ServerAddress.parseString(LauncherClient.SERVER), server, false, null);
+            ServerData server = new ServerData("Empirecraft", address, ServerData.Type.OTHER);
+            ConnectScreen.startConnecting(this, minecraft, ServerAddress.parseString(address), server, false, null);
         }, true));
         var solo = addRenderableWidget(new CourtButton(layout.buttonX(), layout.buttonY(1), layout.buttonWidth(), layout.buttonHeight(), text("solo"), b -> minecraft.setScreen(new SelectWorldScreen(this)), false));
         solo.setTooltip(Tooltip.create(text("solo_tip")));
@@ -51,6 +56,12 @@ public final class EmpireHome extends Screen {
         left.setTooltip(Tooltip.create(text("rotate_left")));
         var right = addRenderableWidget(new CourtButton(layout.stageRight() - 20, layout.clipBottom() - 20, 20, 20, Component.literal(">"), b -> rotate(30), false));
         right.setTooltip(Tooltip.create(text("rotate_right")));
+        addressBox = new EditBox(font, layout.buttonX(), layout.addressY(), layout.buttonWidth(), 18, text("address"));
+        addressBox.setMaxLength(100);
+        addressBox.setValue(LauncherServer.get());
+        addressBox.setHint(text("address_hint"));
+        addressBox.setTooltip(Tooltip.create(text("address_tip")));
+        addRenderableWidget(addressBox);
     }
     private void rotate(float delta) { rotation = (rotation + delta) % 360; }
     @Override public void tick() {
@@ -76,8 +87,8 @@ public final class EmpireHome extends Screen {
         g.hLine(layout.buttonX() + 12, layout.buttonX() + layout.buttonWidth() - 12, layout.firstButtonY() - 12, 0xff66583e);
         if (height >= 320) {
             g.drawCenteredString(font, text("welcome"), center, layout.firstButtonY() - 32, 0xbdb9a8);
-            g.drawCenteredString(font, LauncherClient.SERVER, center, height - m - 25, 0x969b93);
         }
+        g.drawCenteredString(font, text("address"), center, layout.addressY() - 12, 0x8f9389);
         g.enableScissor(layout.stageLeft(),layout.clipTop(),layout.stageRight(),layout.clipBottom());
         try {
         // Soft ground contact keeps the character visually anchored to the hall floor.
@@ -126,6 +137,7 @@ public final class EmpireHome extends Screen {
         return super.mouseReleased(x, y, button);
     }
     @Override public boolean keyPressed(int key, int scan, int mods) {
+        if (addressBox != null && addressBox.isFocused()) return super.keyPressed(key, scan, mods);
         if (key == 82 /* GLFW_KEY_R */) { rotation = 18; return true; }
         return super.keyPressed(key, scan, mods);
     }
