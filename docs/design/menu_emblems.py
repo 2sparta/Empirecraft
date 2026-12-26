@@ -427,6 +427,17 @@ READY = {
     "document/holdings": "Володіння", "document/residents": "Жителі", "document/permit": "Дозвіл",
 }
 
+# Pictures by new_documents.py; they come last in the catalog.
+NEW_DOCUMENTS = {
+    "document/decree": "Указ", "document/appointment": "Грамота про титул", "document/summons": "Виклик",
+    "document/warrant": "Розшук", "document/verdict": "Вирок суду", "document/road_pass": "Подорожня",
+    "document/trade_licence": "Торговий патент", "document/receipt": "Боргова розписка", "document/hire": "Угода про найм",
+    "document/order": "Військовий наказ", "document/marriage": "Шлюбна грамота", "document/oath": "Присяга",
+    "document/bill_of_sale": "Купча", "document/break": "Розірвання договору", "document/show": "Показати документ",
+    "document/letters": "Листи", "resident/appoint": "Призначити", "resident/request": "Подати прохання",
+    "resident/nameplate": "Табличка імені", "building/instant": "Миттєво побудувати",
+}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -454,6 +465,7 @@ def main():
             shown.append((name, image))
         if args.preview_group in (None, folder):
             groups.append((title, "#752e49", shown))
+    items.update(NEW_DOCUMENTS)
     for path in items:
         if not (ASSETS / f"textures/item/{path}.png").exists():
             raise SystemExit(f"no picture for {path}")

@@ -57,6 +57,7 @@ RECRUITS = {
 BUILDINGS = {
     "authority": {
         "town_hall": (("pediment", 0, 0, 1),),
+        "secret_chancery": (("eye", 0, 0, 1),),
         "diplomacy_table": (("banners", 0, 0, 1),),
         "palace": (("crown", 0, 0, 1),),
         "treasury": (("key", 0, 0, 1),),
@@ -394,6 +395,13 @@ def key(p):
     p.poly([(10, 19), (23, 6), (27, 9), (24, 12), (28, 16), (25, 19), (21, 15), (14, 22)], GOLD)
     p.oval(3, 16, 17, 29)
     p.oval(7, 20, 13, 25, INK)
+
+
+def eye(p):
+    p.poly([(1, 16), (8, 9), (16, 6), (24, 9), (31, 16), (24, 23), (16, 26), (8, 23)])
+    p.oval(9, 9, 23, 23, GOLD)
+    p.oval(12, 12, 20, 20, INK)
+    p.oval(16, 12, 19, 15, GLINT)
 
 
 def bars(p):
@@ -842,7 +850,7 @@ def catapult(p):
 CHARGES = {draw.__name__: draw for draw in (
     house, barn, townhouse, round_hut, wheat, sheaf, well, crate, mill, anvil, saw, hammer,
     pick, stones, fish, wave, jug, bath, cross, hive, bread, loom, smoke, ram, pediment,
-    banners, crown, key, bars, scales, watch, sword, swords, helmet, bars_horizontal,
+    banners, crown, key, eye, bars, scales, watch, sword, swords, helmet, bars_horizontal,
     axe, shield, shields, horseshoe, lances, fortification, wall, tower, keep, gate, standard,
     wheel, sack, bandages, chapel, church, cathedral, flame, candle, book, quill, sun,
     scroll, spark, stall, mug, tankard, coins, pavilion, tools, anchor, lantern, beacon,
