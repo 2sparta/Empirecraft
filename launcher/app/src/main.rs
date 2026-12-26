@@ -20,7 +20,15 @@ fn main() {
     let folder = core::paths::settings_dir();
     let _ = std::fs::create_dir_all(&folder);
     let lock = std::fs::File::create(folder.join("lock"));
-    if lock.as_ref().is_ok_and(|f| matches!(f.try_lock(), Err(std::fs::TryLockError::WouldBlock))) {
+    let taken = || lock.as_ref().is_ok_and(|f| matches!(f.try_lock(), Err(std::fs::TryLockError::WouldBlock)));
+    // Після оновлення лаунчера стара копія ще мить закривається.
+    if (0..20).all(|_| {
+        let busy = taken();
+        if busy {
+            std::thread::sleep(std::time::Duration::from_millis(200));
+        }
+        busy
+    }) {
         message("Лаунчер уже відкрито. Подивіться на панелі завдань.");
         return;
     }
