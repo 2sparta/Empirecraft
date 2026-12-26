@@ -109,9 +109,46 @@ public class BodyDamageEventHandler {
 
                         applySecondLegFracture(var2, var6, var7, var12.type, var4, var5);
                      }
+
+                     if (var6 == DamageAnalyzer.DamageCategory.FALL) {
+                        applyFallCompanionLeg(var2, var7, var4, var5);
+                     }
                   }
                }
             }
+         }
+      }
+   }
+
+   /** A fall lands on the foot but the shin absorbs part of it, so the leg above the foot is hurt as well. */
+   private static void applyFallCompanionLeg(ServerPlayer var0, BodyPart var1, float var2, RandomSource var3) {
+      BodyPart var4 = BodyPartSelector.shinOfFoot(var1);
+      if (var4 != null) {
+         float var5 = var2 * BodyDamageConfig.FALL_LEG_DAMAGE_SHARE;
+         BodyDamageAPI.damageLimb(var0, var4.getGroup(), var5);
+         BodyPartData var6 = BodyDamageAPI.getPartData(var0, var4);
+         InjuryType var7 = var6 != null && var6.hasInjury() ? var6.getInjuryType() : InjuryType.NONE;
+         int var8 = var6 != null ? (int)var6.getSeverity() : 0;
+         InjuryManager.InjuryResult var9 = InjuryManager.calculateInjury(var7, var8, DamageAnalyzer.DamageCategory.FALL, var5, var3);
+         if (var9.type != InjuryType.NONE && var9.severityDelta > 0) {
+            BodyDamageAPI.applyDamage(var0, var4, var9.type, var9.severityDelta);
+         } else if (var7 == InjuryType.NONE) {
+            int var10 = Math.max(BodyDamageConfig.FALL_LEG_MIN_BRUISE, Math.round(var5));
+            BodyDamageAPI.applyDamage(var0, var4, InjuryType.BRUISE, var10);
+         }
+
+         if (BodyDamageConfig.DEBUG_LOGGING) {
+            System.out
+               .println(
+                  String.format(
+                     "[BodyDamage] Fall companion leg Player=%s Foot=%s Leg=%s Amount=%.1f Result=%s",
+                     var0.getScoreboardName(),
+                     var1.name(),
+                     var4.name(),
+                     var5,
+                     var9.type.name()
+                  )
+               );
          }
       }
    }

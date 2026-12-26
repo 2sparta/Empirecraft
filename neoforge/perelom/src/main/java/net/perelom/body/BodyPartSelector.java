@@ -386,4 +386,12 @@ public class BodyPartSelector {
       int var13;
       return (var13 = var9 - var4) < var3 ? randomLegPreferUnbroken(var1, var0, LEFT_LEG_PARTS) : randomLegPreferUnbroken(var1, var0, RIGHT_LEG_PARTS);
    }
+
+   public static BodyPart shinOfFoot(BodyPart var0) {
+      if (var0 == BodyPart.LEFT_LEG_3) {
+         return BodyPart.LEFT_LEG_2;
+      } else {
+         return var0 == BodyPart.RIGHT_LEG_3 ? BodyPart.RIGHT_LEG_2 : null;
+      }
+   }
 }

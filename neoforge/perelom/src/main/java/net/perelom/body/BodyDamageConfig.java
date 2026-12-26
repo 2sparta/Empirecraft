@@ -35,7 +35,9 @@ public class BodyDamageConfig {
    public static float FALL_FRACTURE_START_DAMAGE = 5.0F;
    public static float FALL_FRACTURE_CHANCE = 0.3F;
    public static float FALL_MAJOR_FRACTURE_CHANCE = 0.8F;
-   public static float FALL_LIGHT_SCRATCH_CHANCE = 0.2F;
+   public static float FALL_LIGHT_BRUISE_CHANCE = 0.6F;
+   public static float FALL_LEG_DAMAGE_SHARE = 0.6F;
+   public static int FALL_LEG_MIN_BRUISE = 3;
    public static float FALL_SEVERITY_MULTIPLIER = 4.0F;
    public static float FALL_DOUBLE_LEG_FRACTURE_THRESHOLD = 12.0F;
    public static float FALL_DOUBLE_LEG_FRACTURE_CHANCE = 0.5F;

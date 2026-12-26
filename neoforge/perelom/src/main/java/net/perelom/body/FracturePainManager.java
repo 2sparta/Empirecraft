@@ -42,8 +42,6 @@ public class FracturePainManager {
             boolean var6 = WAS_ON_GROUND.getOrDefault(var2, true);
             boolean var7 = var0.onGround();
             if (var6 && !var7 && var0.getDeltaMovement().y > 0.0 && var1 > 0) {
-               float var8 = BodyDamageConfig.FRACTURE_PAIN_JUMP_DAMAGE_BASE + BodyDamageConfig.FRACTURE_PAIN_JUMP_DAMAGE_PER_FRACTURE * var1;
-               applyJumpPainDamage(var0, var8, var1);
                BodyDamageCapability var9 = BodyDamageAPI.getCapability(var0);
                if (var9 != null) {
                   var9.addPainBurst(BodyDamageConfig.FRACTURE_JUMP_PAIN_PER_FRACTURE * var1);
@@ -52,27 +50,6 @@ public class FracturePainManager {
             }
 
             WAS_ON_GROUND.put(var2, var7);
-         }
-      }
-   }
-
-   private static void applyJumpPainDamage(ServerPlayer var0, float var1, int var2) {
-      float var3 = var0.getHealth();
-      float var4 = Math.max(1.0F, var3 - var1);
-      if (var4 < var3) {
-         var0.setHealth(var4);
-         if (BodyDamageConfig.DEBUG_LOGGING) {
-            System.out
-               .println(
-                  "[BodyDamage] Jump pain Player="
-                     + var0.getScoreboardName()
-                     + " Damage="
-                     + String.format("%.1f", var1)
-                     + " HP="
-                     + String.format("%.1f", var4)
-                     + " LegFractures="
-                     + var2
-               );
          }
       }
    }

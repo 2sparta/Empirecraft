@@ -109,11 +109,11 @@ public class InjuryManager {
 
    private static InjuryType determineFallInjuryType(float var0, RandomSource var1) {
       if (var0 < BodyDamageConfig.FALL_FRACTURE_START_DAMAGE) {
-         return var1.nextFloat() < BodyDamageConfig.FALL_LIGHT_SCRATCH_CHANCE ? InjuryType.SCRATCH : InjuryType.NONE;
+         return var1.nextFloat() < BodyDamageConfig.FALL_LIGHT_BRUISE_CHANCE ? InjuryType.BRUISE : InjuryType.NONE;
       } else if (var0 >= BodyDamageConfig.MAJOR_DAMAGE_THRESHOLD) {
-         return var1.nextFloat() < BodyDamageConfig.FALL_MAJOR_FRACTURE_CHANCE ? InjuryType.FRACTURE : InjuryType.SCRATCH;
+         return var1.nextFloat() < BodyDamageConfig.FALL_MAJOR_FRACTURE_CHANCE ? InjuryType.FRACTURE : InjuryType.BRUISE;
       } else {
-         return var1.nextFloat() < BodyDamageConfig.FALL_FRACTURE_CHANCE ? InjuryType.FRACTURE : InjuryType.SCRATCH;
+         return var1.nextFloat() < BodyDamageConfig.FALL_FRACTURE_CHANCE ? InjuryType.FRACTURE : InjuryType.BRUISE;
       }
    }
 
