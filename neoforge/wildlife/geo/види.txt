@@ -1,0 +1,275 @@
+# Де в природі (або з давніх часів) живе вид. Рядок: вид або кілька через пробіл (можна з *) | регіони й групи.
+# Кого тут немає, той росте чи живе всюди, де підходить клімат.
+## дерева: ліси TerraFirmaCraft
+acacia | all_africa deserts india both_australia southwest mesoamerica caribbean brazil pampas andes indochina
+ash | all_europe med persia central_asia mongolia tibet north_india east_asia far_east north_am
+aspen | all_europe anatolia persia north_eurasia tibet north_china japan maghreb canada great_plains northeast_us pacific_coast southwest
+birch | all_europe anatolia north_eurasia arctic tibet east_asia canada great_plains northeast_us pacific_coast
+blackwood | black_africa sahara egypt madagascar arabia india both_australia brazil pampas
+chestnut | south_europe britain central_europe anatolia caucasus persia maghreb east_asia northeast_us southeast_us
+douglas_fir | pacific_coast great_plains canada southwest
+hickory | northeast_us southeast_us great_plains south_china
+kapok | tropics southeast_us
+mangrove | tropics southeast_us southwest arabia egypt persia japan south_australia new_zealand
+maple | all_europe anatolia levant persia central_asia tibet north_india indochina east_asia far_east canada pacific_coast great_plains northeast_us southeast_us mesoamerica
+oak | all_europe med persia tibet north_india indochina malesia east_asia far_east north_am mesoamerica andes
+palm | deserts tropics arabia southwest southeast_us pampas iberia italy
+pine | all_europe med persia north_eurasia arctic tibet north_india indochina malesia east_asia north_am mesoamerica caribbean
+rosewood | brazil amazonia mesoamerica madagascar india indochina malesia south_china black_africa
+sequoia | pacific_coast
+spruce | all_europe anatolia north_eurasia arctic tibet east_asia canada pacific_coast great_plains northeast_us southwest
+sycamore | all_europe anatolia levant persia central_asia tibet north_am mesoamerica
+white_cedar | northeast_us canada
+willow | eurasia med egypt north_am mesoamerica andes patagonia pampas southern_africa
+## рослини: плодові дерева й кущі
+tfc:plant/banana | malesia new_guinea indochina south_china india madagascar east_africa congo west_africa pacific_islands
+tfc:plant/cherry vinery:tree_cherry floraexpansion:orchard_cherry_tree_placed | all_europe west_asia central_asia north_china south_china japan manchuria
+tfc:plant/green_apple tfc:plant/red_apple fruitsdelight:tree/apple_tree floraexpansion:apple_forest_placed floraexpansion:apple_dark_forest_placed floraexpansion:apple_sparse_placed floraexpansion:fancy_apple_* vinery:tree_apple | all_europe west_asia central_asia mongolia tibet north_china siberia
+tfc:plant/lemon fruitsdelight:lemon_tree | north_india south_india south_china indochina persia arabia levant egypt maghreb iberia italy
+tfc:plant/orange fruitsdelight:tree/orange_tree | south_china indochina india persia levant egypt maghreb iberia italy
+tfc:plant/olive | med egypt
+tfc:plant/peach fruitsdelight:tree/peach_tree | north_china south_china japan manchuria persia west_asia south_europe central_asia
+tfc:plant/plum | all_europe west_asia central_asia east_asia northeast_us southeast_us great_plains
+fruitsdelight:tree/bayberry_tree | south_china japan
+fruitsdelight:tree/durian_tree fruitsdelight:tree/mangosteen_tree | malesia indochina new_guinea
+fruitsdelight:tree/fig_tree | med persia arabia egypt north_india caucasus
+fruitsdelight:tree/hawberry_tree | north_china manchuria mongolia
+fruitsdelight:tree/kiwi_tree | south_china north_china
+fruitsdelight:tree/lychee_tree | south_china indochina
+fruitsdelight:tree/mango_tree | india indochina malesia south_china
+fruitsdelight:tree/pear_tree | all_europe west_asia central_asia east_asia maghreb
+fruitsdelight:tree/persimmon_tree | east_asia northeast_us southeast_us
+fruitsdelight:pineapple | brazil amazonia caribbean mesoamerica pampas
+fruitsdelight:hamimelon | mongolia central_asia persia north_china
+fruitsdelight:blueberry_bush floraexpansion:blueberry_bush_placed tfc:plant/blueberry_bush* | canada northeast_us southeast_us pacific_coast great_plains north_europe siberia far_east japan caucasus
+fruitsdelight:cranberry_bush tfc:plant/cranberry_bush* | canada northeast_us north_europe siberia far_east pacific_coast
+tfc:plant/blackberry_bush* | all_europe med north_am east_asia persia andes
+tfc:plant/bunchberry_bush* | canada northeast_us pacific_coast arctic far_east japan manchuria
+tfc:plant/cloudberry_bush* | boreal britain
+tfc:plant/elderberry_bush* | all_europe med persia north_am east_asia
+tfc:plant/gooseberry_bush* | all_europe anatolia maghreb tibet north_am siberia
+tfc:plant/raspberry_bush* | all_europe anatolia north_eurasia tibet east_asia north_am
+tfc:plant/snowberry_bush* | north_am north_china
+tfc:plant/strawberry_bush* floraexpansion:wild_strawberry_placed | all_europe anatolia north_eurasia east_asia tibet north_am andes patagonia
+tfc:plant/wintergreen_berry_bush* | northeast_us canada
+vinery:* | south_europe central_europe caucasus west_asia levant maghreb egypt central_asia north_china northeast_us southeast_us
+gardentrails:mulberry_placed | east_asia central_asia persia anatolia caucasus levant south_europe northeast_us southeast_us india
+## рослини: дикі культури
+tfc:plant/wild_crop/barley* tfc:plant/wild_crop/wheat* | all_europe med persia arabia egypt ethiopia central_asia mongolia tibet north_china north_india
+tfc:plant/wild_crop/rye* | all_europe anatolia persia central_asia siberia
+tfc:plant/wild_crop/oat* | all_europe med mongolia north_china siberia
+tfc:plant/wild_crop/rice* farmersdelight:patch_wild_rice | south_china north_china japan manchuria indochina malesia india west_africa madagascar persia
+tfc:plant/wild_crop/maize* | mesoamerica andes southwest southeast_us northeast_us great_plains amazonia caribbean brazil
+tfc:plant/wild_crop/beet* farmersdelight:patch_wild_beetroots | all_europe med egypt persia
+tfc:plant/wild_crop/cabbage* farmersdelight:patch_wild_cabbages | all_europe med north_china south_china japan manchuria
+tfc:plant/wild_crop/carrot* farmersdelight:patch_wild_carrots | all_europe med persia central_asia north_india
+tfc:plant/wild_crop/garlic* tfc:plant/wild_crop/onion* farmersdelight:patch_wild_onions | all_europe med egypt persia arabia central_asia mongolia siberia tibet east_asia north_india
+tfc:plant/wild_crop/green_bean* | mesoamerica andes southwest southeast_us northeast_us brazil caribbean
+tfc:plant/wild_crop/potato* farmersdelight:patch_wild_potatoes | andes patagonia
+tfc:plant/wild_crop/cassava* | amazonia brazil mesoamerica caribbean andes
+tfc:plant/wild_crop/tomato* farmersdelight:patch_wild_tomatoes | andes mesoamerica
+tfc:plant/wild_crop/red_bell_pepper* tfc:plant/wild_crop/yellow_bell_pepper* rusticdelight:*bell_pepper* | mesoamerica andes amazonia caribbean southwest brazil
+tfc:plant/wild_crop/squash* tfc:plant/wild_crop/pumpkin* | mesoamerica andes southwest southeast_us northeast_us great_plains amazonia caribbean pampas
+tfc:plant/wild_crop/sugarcane* | new_guinea malesia indochina south_china india pacific_islands
+tfc:plant/wild_crop/soybean* | north_china south_china manchuria japan
+tfc:plant/wild_crop/jute* | india indochina south_china
+tfc:plant/wild_crop/papyrus* | egypt black_africa madagascar levant
+tfc:plant/wild_crop/lentil* | med egypt persia caucasus central_asia india ethiopia
+tfc:plant/wild_crop/melon* | black_africa egypt sahara persia central_asia levant india mongolia
+tfc:plant/wild_crop/peanut* | brazil pampas andes amazonia
+tfc:plant/wild_crop/radish* | all_europe med east_asia india persia
+tfc:plant/wild_crop/alfalfa* | med persia caucasus central_asia eastern_europe
+tfc:plant/wild_crop/canola* | all_europe med east_asia north_india
+rusticdelight:wild_coffee_placed farmersrespite:patch_wild_coffee | ethiopia arabia east_africa congo west_africa
+farmersrespite:patch_wild_tea | south_china indochina north_india japan
+rusticdelight:wild_cotton_placed weaversparadise:wild_cotton_feature aeronauticswinds:wild_cotton_patch | india egypt ethiopia southern_africa west_africa mesoamerica andes caribbean southwest persia central_asia
+nirvana:patch_wild_hemp | central_asia mongolia siberia tibet north_india north_china eastern_europe persia caucasus
+floraexpansion:wild_flax_placed floraexpansion:pile_flax | all_europe med egypt persia central_asia north_india
+## рослини: пустельні й тропічні
+tfc:plant/saguaro* | southwest
+floraexpansion:giant_cactus_placed floraexpansion:fallen_giant_cactus_placed floraexpansion:small_cactus_placed tfc:plant/barrel_cactus* | southwest mesoamerica
+tfc:plant/prickly_pear* ecologics:prickly_pear floraexpansion:prickly_pear_cactus_placed | southwest mesoamerica great_plains southeast_us caribbean andes brazil pampas
+tfc:plant/silken_pincushion_cactus* | pampas brazil andes
+tfc:plant/sacred_datura* tfc:plant/ramirezella* | southwest mesoamerica
+tfc:plant/yucca* | southwest mesoamerica great_plains southeast_us
+tfc:plant/sagebrush* | great_plains pacific_coast southwest
+tfc:bamboo tfc:rare_bamboo | south_china north_china japan manchuria india indochina malesia new_guinea madagascar ethiopia east_africa congo
+tfc:bamboo_golden tfc:rare_bamboo_golden | south_china indochina
+tfc:plant/flame_vine tfc:plant/raddia_grass* tfc:plant/blue_ginger* | brazil amazonia pampas
+tfc:plant/guzmania* tfc:plant/vriesea* tfc:plant/tank_bromeliad* tfc:plant/silver_bromeliad* tfc:plant/heliconia* tfc:plant/anthurium* tfc:plant/philodendron_* tfc:plant/toquilla_palm* tfc:plant/black_orchid* tfc:plant/tropical_milkweed* | tropical_am
+tfc:plant/canna* tfc:plant/water_canna* | tropical_am southeast_us pampas
+tfc:plant/spanish_moss | tropical_am southeast_us pampas
+tfc:plant/qantu* | andes
+tfc:plant/sapphire_tower* | andes patagonia
+tfc:plant/pampas_grass* | pampas patagonia brazil andes
+tfc:plant/nasturtium* | andes amazonia
+tfc:plant/marigold* | mesoamerica southwest andes
+tfc:plant/strelitzia* tfc:plant/silver_spurflower* | southern_africa
+tfc:plant/kangaroo_paw* | both_australia
+tfc:plant/king_fern* | both_australia new_guinea malesia new_zealand
+tfc:plant/tree_fern | new_zealand both_australia tropics andes pacific_islands
+tfc:plant/cycad | tropics south_australia southeast_us
+tfc:plant/sago* | japan south_china malesia new_guinea indochina
+tfc:plant/red_sealing_wax_palm* | malesia indochina new_guinea
+tfc:plant/palash* | india indochina
+tfc:plant/blue_orchid* | indochina north_india tibet malesia south_china
+tfc:plant/lotus* | india sea_asia east_asia persia north_australia egypt
+tfc:plant/water_taro* | india sea_asia south_china japan pacific_islands
+tfc:plant/red_oat_grass* | all_africa india both_australia arabia
+tfc:plant/fountain_grass* | all_africa arabia levant india east_asia
+tfc:plant/hibiscus* | tropics east_asia
+ecologics:coconut spawn:date_tree | tropics arabia deserts
+## рослини: помірні
+tfc:plant/sunflower* spawn:patch_sunflower | great_plains southwest northeast_us southeast_us pacific_coast
+tfc:plant/meads_milkweed* tfc:plant/butterfly_milkweed* tfc:plant/switchgrass* tfc:plant/houstonia* | northeast_us southeast_us great_plains
+tfc:plant/bear_grass* | pacific_coast great_plains
+tfc:plant/licorice_fern* | pacific_coast
+tfc:plant/pickerelweed* | americas
+tfc:plant/goldenrod* | north_am all_europe siberia
+tfc:plant/trillium* | north_am east_asia far_east
+tfc:plant/labrador_tea* tfc:plant/kinnikinnick* | boreal northeast_us pacific_coast great_plains britain central_europe
+tfc:plant/perovskia* | central_asia persia tibet
+tfc:plant/tulip_* | anatolia central_asia persia caucasus levant balkans iberia italy eastern_europe mongolia
+tfc:plant/edelweiss* | central_europe italy gaul balkans iberia tibet mongolia siberia central_asia
+tfc:plant/foxglove* | all_europe maghreb
+tfc:plant/heather* | north_europe gaul iberia balkans anatolia maghreb
+tfc:plant/lilac* | balkans north_china manchuria japan far_east
+tfc:plant/lily_of_the_valley* | all_europe siberia far_east manchuria japan north_china northeast_us
+tfc:plant/primrose* | all_europe anatolia persia tibet south_china
+tfc:plant/pulsatilla* | all_europe north_eurasia canada great_plains
+tfc:plant/snapdragon_* | south_europe maghreb levant anatolia
+tfc:plant/ramunda* | balkans iberia
+tfc:plant/grape_hyacinth* | all_europe med
+tfc:plant/poppy* | all_europe med persia egypt central_asia
+tfc:plant/oxeye_daisy* tfc:plant/cornflower* tfc:plant/maiden_pink* | all_europe anatolia siberia persia
+tfc:plant/calendula* | med
+tfc:plant/ivy_* gardentrails:ivy_placed | all_europe med persia
+tfc:plant/azalea* ecologics:rooted_azalea_tree | east_asia tibet north_india caucasus anatolia northeast_us southeast_us pacific_coast
+gardentrails:camellia_placed | east_asia indochina
+gardentrails:cypress_placed | med persia
+gardentrails:boxwood_bush_placed | south_europe britain caucasus anatolia maghreb east_asia
+gardentrails:geranium_* | all_europe west_asia southern_africa north_am
+gardentrails:*_maple_placed | japan manchuria north_china northeast_us canada
+ecologics:*_maple | northeast_us canada japan manchuria north_china great_plains
+ecologics:maple_bees* | northeast_us canada japan manchuria north_china great_plains
+ecologics:walnut | all_europe west_asia central_asia tibet northeast_us southeast_us north_china
+## блоки: рослини, які мод підсаджує біля гравців
+farmersdelight:wild_rice | south_china north_china japan manchuria indochina malesia india west_africa madagascar persia
+farmersdelight:wild_tomatoes | andes mesoamerica
+farmersdelight:wild_potatoes | andes patagonia
+farmersdelight:wild_cabbages | all_europe med north_china south_china japan manchuria
+farmersdelight:wild_carrots | all_europe med persia central_asia north_india
+farmersdelight:wild_beetroots | all_europe med egypt persia
+farmersdelight:wild_onions | all_europe med egypt persia arabia central_asia mongolia siberia tibet east_asia north_india
+farmersrespite:wild_tea_bush | south_china indochina north_india japan
+farmersrespite:wild_coffee_bush rusticdelight:wild_coffee | ethiopia arabia east_africa congo west_africa
+rusticdelight:wild_cotton | india egypt ethiopia southern_africa west_africa mesoamerica andes caribbean southwest persia central_asia
+rusticdelight:wild_bell_peppers | mesoamerica andes amazonia caribbean southwest brazil
+vinery:* | south_europe central_europe caucasus west_asia levant maghreb egypt central_asia north_china northeast_us southeast_us
+fruitsdelight:wild_pineapple | brazil amazonia caribbean mesoamerica pampas
+fruitsdelight:blueberry_bush | canada northeast_us southeast_us pacific_coast great_plains north_europe siberia far_east japan caucasus
+fruitsdelight:cranberry_bush | canada northeast_us north_europe siberia far_east pacific_coast
+fruitsdelight:lemon_tree | north_india south_india south_china indochina persia arabia levant egypt maghreb iberia italy
+fruitsdelight:hamimelon | mongolia central_asia persia north_china
+ecologics:prickly_pear | southwest mesoamerica great_plains southeast_us caribbean andes brazil pampas
+spawn:sunflower | great_plains southwest northeast_us southeast_us pacific_coast
+spawn:tropical_wildflowers | tropics
+## тварини: домашні
+tfc:cow | all_europe west_asia arabia central_asia mongolia tibet east_asia india indochina maghreb egypt sahara savanna madagascar
+tfc:pig | all_europe west_asia east_asia india sea_asia maghreb egypt pacific_islands
+tfc:goat dragnlivestock:farm_goat | all_europe west_asia arabia central_asia mongolia tibet north_china india maghreb egypt sahara savanna
+tfc:sheep | all_europe west_asia arabia central_asia mongolia tibet north_china north_india maghreb egypt sahara ethiopia west_africa
+tfc:chicken | all_europe west_asia arabia central_asia east_asia india sea_asia maghreb egypt black_africa madagascar pacific_islands
+tfc:horse | all_europe west_asia arabia central_asia mongolia tibet siberia east_asia north_india maghreb egypt sahara west_africa ethiopia
+tfc:donkey tfc:mule | med south_europe persia arabia caucasus central_asia mongolia tibet north_china egypt sahara ethiopia east_africa
+tfc:alpaca | andes patagonia
+tfc:yak | tibet mongolia
+tfc:musk_ox | arctic canada
+tfc:bactrian_camel | mongolia central_asia north_china persia
+tfc:dromedary_camel ecologics:camel minecraft:camel | arabia levant sahara egypt maghreb ethiopia persia north_india west_africa east_africa
+tfc:turkey naturalist:turkey | northeast_us southeast_us great_plains southwest mesoamerica
+## тварини: звірі
+tfc:armadillo | mesoamerica southwest southeast_us great_plains south_am
+tfc:bison alexsmobs:bison | great_plains canada northeast_us eastern_europe central_europe caucasus
+tfc:black_bear | north_am mesoamerica japan manchuria far_east north_china south_china tibet indochina
+naturalist:black_bear | north_am mesoamerica
+tfc:grizzly_bear naturalist:bear alexsmobs:grizzly_bear | canada pacific_coast great_plains scandinavia eastern_europe central_europe balkans iberia italy caucasus anatolia siberia far_east japan tibet mongolia central_asia manchuria persia
+tfc:polar_bear minecraft:polar_bear | arctic canada siberia far_east scandinavia
+tfc:boar naturalist:boar | all_europe med west_asia central_asia mongolia siberia far_east east_asia india indochina malesia tibet
+tfc:bongo | congo west_africa east_africa
+tfc:caribou dragnlivestock:caribou | boreal mongolia
+tfc:cougar | north_am mesoamerica south_am
+tfc:crocodile | black_africa egypt madagascar india sea_asia north_australia mesoamerica caribbean amazonia
+naturalist:alligator | southeast_us south_china
+tfc:deer naturalist:deer | eurasia med north_am mesoamerica south_am malesia
+tfc:direwolf | north_am
+tfc:sabertooth | north_am south_am
+tfc:fox | eurasia med egypt north_am sahara
+tfc:gazelle | savanna sahara egypt maghreb arabia levant persia anatolia central_asia mongolia tibet north_india
+tfc:grouse | all_europe anatolia north_eurasia arctic japan canada great_plains northeast_us pacific_coast
+tfc:hyena | savanna sahara egypt maghreb arabia levant persia india anatolia caucasus central_asia
+tfc:jerboa | deserts arabia central_asia mongolia eastern_europe anatolia caucasus
+tfc:lemming | boreal
+tfc:lion naturalist:lion | savanna maghreb egypt levant persia india
+tfc:mongoose | all_africa arabia levant persia india indochina malesia south_china iberia
+tfc:moose alexsmobs:moose | scandinavia eastern_europe siberia far_east canada northeast_us great_plains mongolia manchuria pacific_coast
+tfc:ocelot minecraft:ocelot | mesoamerica southwest tropical_am pampas
+tfc:panda minecraft:panda | south_china tibet north_china
+tfc:panther | black_africa india indochina malesia south_china north_china manchuria far_east persia caucasus tibet arabia tropical_am southwest pampas
+tfc:peafowl | india indochina malesia
+tfc:penguin ecologics:penguin | antarctica patagonia southern_africa south_australia new_zealand
+tfc:pheasant | caucasus central_asia mongolia east_asia far_east tibet indochina north_india persia north_europe gaul
+tfc:quail | all_europe med west_asia arabia central_asia mongolia east_asia india indochina all_africa north_am mesoamerica both_australia
+tfc:rabbit | eurasia med all_africa north_am mesoamerica south_am
+tfc:tiger naturalist:tiger | india indochina malesia south_china north_china manchuria far_east persia caucasus central_asia
+tfc:wildebeest | east_africa southern_africa
+tfc:wolf | eurasia med egypt ethiopia north_am
+naturalist:hedgehog | all_europe med west_asia arabia central_asia mongolia siberia far_east east_asia india all_africa
+naturalist:mole | all_europe anatolia siberia far_east east_asia mongolia north_am
+naturalist:capybara | amazonia brazil pampas
+naturalist:ostrich | savanna sahara arabia
+naturalist:elephant | black_africa india indochina malesia south_china
+naturalist:giraffe | savanna
+naturalist:zebra | east_africa southern_africa ethiopia
+naturalist:hippo | black_africa egypt
+naturalist:rhino | savanna north_india malesia indochina
+naturalist:komodo_dragon | malesia
+naturalist:mammoth | arctic siberia far_east
+naturalist:vulture | south_europe anatolia west_asia arabia central_asia mongolia tibet india all_africa americas
+naturalist:desert_scorpion | deserts arabia central_asia mongolia southwest savanna both_australia north_india
+naturalist:jungle_scorpion | tropics
+naturalist:tortoise | med persia central_asia arabia india indochina black_africa madagascar sahara southwest southeast_us south_am
+ecologics:squirrel | eurasia north_am mesoamerica india malesia
+alexsmobs:raccoon | north_am mesoamerica
+alexsmobs:bald_eagle | north_am
+spawn:hamster | levant anatolia balkans central_europe eastern_europe caucasus central_asia mongolia siberia north_china
+spawn:iguana | mesoamerica caribbean amazonia brazil andes southwest
+spawn:marine_iguana | andes
+spawn:sea_cow | far_east
+spawn:dodo | madagascar
+ecologics:coconut_crab | malesia new_guinea pacific_islands madagascar east_africa south_india
+## тварини: риби й водяні
+tfc:red_piranha tfc:pacu tfc:peacock_bass naturalist:piranha | amazonia brazil pampas andes
+tfc:bluegill tfc:crappie tfc:smallmouth_bass tfc:largemouth_bass tfc:lake_trout naturalist:bass | north_am mesoamerica
+tfc:rainbow_trout | pacific_coast canada great_plains southwest far_east
+tfc:arctic_char | boreal britain central_europe
+tfc:burbot tfc:northern_pike | all_europe north_eurasia arctic north_china anatolia canada northeast_us great_plains
+tfc:muksun | siberia far_east arctic
+tfc:spotted_gudgeon | all_europe anatolia persia central_asia mongolia siberia far_east east_asia tibet india indochina malesia
+tfc:tilapia | all_africa levant
+tfc:salmon | north_europe gaul iberia siberia far_east japan manchuria arctic canada pacific_coast northeast_us
+tfc:manatee | southeast_us caribbean mesoamerica amazonia west_africa congo
+tfc:leopard_seal | antarctica patagonia south_australia new_zealand
+tfc:horseshoe_crab | northeast_us southeast_us mesoamerica indochina malesia south_china japan india
+## руди в чужих споруд світу: де немає копалини, немає й структури
+tfc:cassiterite_deposit tfc:cassiterite_deep_deposit antiquelegacy:ore_tin | руда cassiterite
+tfc:native_copper_deposit tfc:native_copper_deep_deposit | руда native_copper malachite tetrahedrite
+tfc:native_gold_deposit tfc:native_gold_deep_deposit | руда native_gold
+tfc:native_silver_deposit tfc:native_silver_deep_deposit | руда native_silver
+create:zinc_ore | руда sphalerite
+tfc:geode | руда amethyst
+tfc:*diamond_volcano_fissure | руда diamond
+tfc:*emerald_volcano_spring_water_fissure tfc:emerald_hot_spring tfc:emerald_empty_hot_spring | руда emerald
+tfc:*sapphire_volcano_spring_water_fissure tfc:sapphire_hot_spring tfc:sapphire_empty_hot_spring | руда sapphire
+tfc:*topaz_volcano_fissure | руда topaz
+floraexpansion:salt_* floraexpansion:rooted_brine_spring_placed | руда halite

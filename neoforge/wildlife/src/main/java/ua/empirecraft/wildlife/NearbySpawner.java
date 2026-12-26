@@ -51,7 +51,7 @@ public final class NearbySpawner {
             if (!rule.night() && isNight(level) && random.nextInt(4) != 0) continue;
             BlockPos pos = findSpot(level, player, random, rule.water());
             if (pos == null) continue;
-            if (!Rules.allows(rule, Climate.temperature(level, pos), Climate.rainfall(level, pos), Geo.realmAt(level, pos))) continue;
+            if (!Rules.allows(rule, Climate.temperature(level, pos), Climate.rainfall(level, pos), Geo.regionAt(pos.getX(), pos.getZ()))) continue;
             if (Rules.animalFor(rule.id()) == null && !net.minecraft.world.entity.SpawnPlacements.checkSpawnRules(
                     rule.type(), level, MobSpawnType.NATURAL, pos, random)) continue;
             if (countNearby(level, player, rule.type()) >= NEARBY_CAP) continue;

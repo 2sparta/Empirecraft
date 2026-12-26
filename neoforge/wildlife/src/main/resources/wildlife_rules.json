@@ -403,9 +403,6 @@
    "ids": [
     "naturalist:capybara"
    ],
-   "regions": [
-    "south_america"
-   ],
    "chances": [
     20,
     25,
@@ -423,9 +420,6 @@
   {
    "ids": [
     "naturalist:alligator"
-   ],
-   "regions": [
-    "north_america"
    ],
    "chances": [
     15,
@@ -445,9 +439,6 @@
    "ids": [
     "naturalist:ostrich"
    ],
-   "regions": [
-    "africa"
-   ],
    "chances": [
     15,
     20,
@@ -465,10 +456,6 @@
    "ids": [
     "naturalist:lion"
    ],
-   "regions": [
-    "africa",
-    "asia"
-   ],
    "chances": [
     10,
     15,
@@ -485,10 +472,6 @@
   {
    "ids": [
     "naturalist:elephant"
-   ],
-   "regions": [
-    "africa",
-    "asia"
    ],
    "chances": [
     10,
@@ -542,11 +525,6 @@
   {
    "ids": [
     "ecologics:camel"
-   ],
-   "regions": [
-    "africa",
-    "mid_east",
-    "asia"
    ],
    "chances": [
     10,
@@ -617,9 +595,6 @@
    "ids": [
     "naturalist:giraffe"
    ],
-   "regions": [
-    "africa"
-   ],
    "chances": [
     10,
     15,
@@ -663,10 +638,6 @@
   },
   {
    "block": "farmersdelight:wild_tomatoes",
-   "regions": [
-    "south_america",
-    "north_america"
-   ],
    "weight": 6,
    "min_temperature": 14,
    "max_temperature": 40,
@@ -693,9 +664,6 @@
   },
   {
    "block": "farmersdelight:wild_potatoes",
-   "regions": [
-    "south_america"
-   ],
    "weight": 6,
    "min_temperature": 0,
    "max_temperature": 24,
@@ -722,10 +690,6 @@
   },
   {
    "block": "farmersdelight:wild_rice",
-   "regions": [
-    "asia",
-    "africa"
-   ],
    "weight": 6,
    "min_temperature": 2,
    "max_temperature": 36,
@@ -739,9 +703,6 @@
   },
   {
    "block": "farmersrespite:wild_tea_bush",
-   "regions": [
-    "asia"
-   ],
    "weight": 6,
    "min_temperature": 14,
    "max_temperature": 40,
@@ -755,11 +716,6 @@
   },
   {
    "block": "farmersrespite:wild_coffee_bush",
-   "regions": [
-    "africa",
-    "south_america",
-    "asia"
-   ],
    "weight": 6,
    "min_temperature": 14,
    "max_temperature": 40,
@@ -773,10 +729,6 @@
   },
   {
    "block": "rusticdelight:wild_cotton",
-   "regions": [
-    "africa",
-    "asia"
-   ],
    "weight": 6,
    "min_temperature": 14,
    "max_temperature": 40,
@@ -790,11 +742,6 @@
   },
   {
    "block": "rusticdelight:wild_coffee",
-   "regions": [
-    "africa",
-    "south_america",
-    "asia"
-   ],
    "weight": 6,
    "min_temperature": 14,
    "max_temperature": 40,
@@ -808,10 +755,6 @@
   },
   {
    "block": "rusticdelight:wild_bell_peppers",
-   "regions": [
-    "south_america",
-    "north_america"
-   ],
    "weight": 6,
    "min_temperature": 14,
    "max_temperature": 40,
@@ -929,10 +872,6 @@
   },
   {
    "block": "fruitsdelight:wild_pineapple",
-   "regions": [
-    "south_america",
-    "asia"
-   ],
    "weight": 6,
    "min_temperature": 20,
    "max_temperature": 46,
@@ -972,10 +911,6 @@
   },
   {
    "block": "fruitsdelight:lemon_tree",
-   "regions": [
-    "asia",
-    "mid_east"
-   ],
    "weight": 6,
    "min_temperature": 14,
    "max_temperature": 40,

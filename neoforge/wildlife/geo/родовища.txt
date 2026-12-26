@@ -1,0 +1,530 @@
+# Гірничі райони світу. Рядок: назва | довгота | широта | радіус, км | копалини.
+# Копалина:число означає багатство (1 звичайне, 2 вдвічі частіше, 0.5 вдвічі рідше).
+# Координати й склад приблизні, за загальновідомими історичними гірничими районами.
+## Британія та Ірландія
+Корнуолл і Девон | -4.9 | 50.35 | 75 | cassiterite:2 malachite tetrahedrite:0.7 kaolin:2 bismuthinite:0.5
+Уельс | -3.9 | 52.7 | 75 | malachite sphalerite native_silver:0.4 native_gold:0.4
+Південний Уельс | -3.4 | 51.75 | 45 | bituminous_coal:2 limonite
+Середня Англія | -1.9 | 53.1 | 75 | bituminous_coal:2 limonite sphalerite:0.7 gypsum
+Чешир | -2.5 | 53.2 | 30 | halite:2
+Північна Англія | -1.8 | 54.8 | 65 | bituminous_coal:1.5 hematite sphalerite graphite:0.7
+Шотландія | -3.8 | 55.8 | 60 | bituminous_coal limonite native_silver:0.4
+Високий край Шотландії | -4.6 | 57.2 | 70 | amethyst native_gold:0.3 topaz
+Ірландія, Вікло й Манстер | -8.0 | 52.2 | 110 | malachite native_copper:0.6 native_gold:0.4 sphalerite native_silver:0.5
+Ольстер | -6.4 | 54.7 | 55 | halite limonite:0.7
+Мендіпські пагорби | -2.7 | 51.3 | 30 | sphalerite native_silver:0.7
+Вілд, Кент і Сассекс | 0.3 | 51.0 | 45 | limonite:2
+Острів Мен | -4.5 | 54.2 | 25 | sphalerite:1.5 native_silver
+Англсі, гора Періс | -4.3 | 53.35 | 22 | malachite:2.5 native_copper:0.5
+Камберленд | -3.2 | 54.5 | 30 | hematite:2.5 graphite:3 malachite:0.7
+Дройтвіч | -2.15 | 52.25 | 25 | halite:2
+Лоутерські пагорби | -3.8 | 55.4 | 25 | native_gold native_silver
+## Піренеї
+Ріо-Тінто | -6.6 | 37.7 | 80 | malachite:2 tetrahedrite native_silver native_gold:0.6 limonite sulfur:0.5
+Альмаден | -4.8 | 38.8 | 50 | cinnabar:3
+Сьєрра-Морена | -3.7 | 38.2 | 70 | native_silver:1.5 malachite sphalerite
+Картахена | -1.1 | 37.6 | 45 | native_silver:1.5 sphalerite hematite
+Галісія й північ Португалії | -7.8 | 42.0 | 110 | cassiterite:1.5 native_gold:1.5 kaolin
+Астурія й Леон | -5.9 | 43.0 | 80 | bituminous_coal:1.5 native_gold cinnabar:0.5 limonite
+Країна Басків | -3.0 | 43.2 | 50 | hematite:2 limonite:2
+Каталонія, Кардона | 1.7 | 41.9 | 45 | halite:2 sylvite:2
+Ебро | -0.6 | 41.6 | 80 | gypsum:2 halite lignite
+Лас-Медулас | -6.8 | 42.5 | 35 | native_gold:3
+Гранада й Альпухарра | -3.3 | 37.0 | 45 | hematite:1.5 native_silver native_gold:0.5
+Теруель | -1.0 | 40.8 | 50 | lignite:2 sulfur:1.5
+Арагонські Піренеї | 0.2 | 42.6 | 35 | hematite:1.5 native_silver
+Толедські гори | -4.4 | 39.6 | 50 | hematite native_gold:0.6
+Саламанка | -6.4 | 40.8 | 55 | cassiterite:1.5 native_gold:0.5
+Алентежу, Алжуштрел | -8.0 | 37.8 | 45 | malachite:2 cassiterite:0.7 tetrahedrite
+Бейра | -7.6 | 40.2 | 50 | cassiterite:1.5 topaz:0.5
+Ібіца | 1.4 | 39.0 | 25 | halite:1.5 native_silver
+## Франція й Нідерланди
+Бретань | -2.8 | 47.9 | 90 | cassiterite kaolin limonite:0.7
+Лімузен | 1.4 | 45.8 | 65 | native_gold cassiterite:0.5 kaolin:2
+Центральний масив | 3.2 | 45.3 | 90 | native_silver bismuthinite:0.6 topaz:0.6 amethyst sulfur:0.3
+Севени | 4.0 | 44.1 | 50 | bituminous_coal sphalerite native_silver:0.7
+Лотарингія | 6.2 | 49.2 | 65 | limonite:2.5 halite
+Вогези | 7.1 | 48.2 | 45 | native_silver:1.5 malachite tetrahedrite
+Північ Франції та Валлонія | 4.3 | 50.4 | 90 | bituminous_coal:2 sphalerite limonite
+Паризький басейн | 2.4 | 48.8 | 70 | gypsum:2 saltpeter:0.6
+Прованс | 6.0 | 43.6 | 55 | lignite limonite
+Ар'єж | 1.5 | 42.8 | 45 | hematite:2 native_silver:0.7
+Сентонж | -1.1 | 45.9 | 35 | halite:2
+Нормандія | -0.4 | 49.0 | 50 | hematite:1.5 limonite
+Ле-Крезо | 4.4 | 46.8 | 35 | bituminous_coal:1.5 limonite
+Сален, Франш-Конте | 5.9 | 46.9 | 35 | halite:2 gypsum
+Дофіне, Аллевар | 6.1 | 45.3 | 40 | limonite:2 native_silver amethyst
+Корсика | 9.1 | 42.3 | 45 | malachite hematite:0.7
+Чорна гора, Лангедок | 2.4 | 43.4 | 35 | native_gold:1.5 malachite:0.7
+Твенте | 6.5 | 52.4 | 50 | limonite:2 halite
+Кампіне | 5.4 | 51.1 | 35 | limonite:1.5
+Арденни | 5.3 | 50.0 | 45 | limonite:1.5 sphalerite
+## Середня Європа
+Рудні гори | 13.0 | 50.55 | 70 | cassiterite:2 native_silver:2 bismuthinite:1.5 hematite topaz:0.7 kaolin
+Кутна-Гора | 15.3 | 49.9 | 45 | native_silver:2 tetrahedrite sphalerite garnierite:0.3
+Богемія, Їлове | 14.4 | 49.6 | 55 | native_gold graphite:1.5 limonite
+Богемський рай | 15.4 | 50.6 | 35 | amethyst opal:0.3
+Сілезія | 18.8 | 50.3 | 70 | bituminous_coal:2 sphalerite:2 native_silver limonite
+Нижня Сілезія | 16.0 | 51.1 | 60 | malachite:1.5 native_gold:0.5 garnierite:0.7
+Величка й Бохня | 20.2 | 49.95 | 40 | halite:3
+Святокшиські гори | 20.8 | 50.9 | 50 | limonite:2 hematite malachite:0.5
+Гарц | 10.5 | 51.7 | 50 | native_silver:1.5 malachite sphalerite:1.5 tetrahedrite
+Мансфельд | 11.5 | 51.6 | 35 | malachite:2 sylvite:2 halite:1.5 lignite
+Рур | 7.4 | 51.5 | 60 | bituminous_coal:2.5 sphalerite limonite
+Зігерланд | 8.0 | 50.8 | 45 | limonite:2 hematite:1.5
+Саар | 6.9 | 49.4 | 35 | bituminous_coal:1.5 limonite
+Шварцвальд | 8.1 | 48.0 | 45 | native_silver bismuthinite:0.7
+Люнебург | 10.4 | 53.2 | 50 | halite:2
+Лужиця | 14.3 | 51.6 | 55 | lignite:2.5 kaolin
+Пассау | 13.6 | 48.7 | 35 | graphite:2 kaolin
+Зальцкаммергут | 13.4 | 47.6 | 50 | halite:2.5 gypsum
+Тіроль, Швац | 11.8 | 47.3 | 60 | tetrahedrite:2 native_silver:2 malachite
+Гоге-Тауерн | 13.0 | 47.1 | 40 | native_gold:1.5 emerald:0.7
+Штирія, Ерцберг | 14.9 | 47.5 | 45 | limonite:2.5 magnetite graphite
+Ідрія | 14.0 | 46.0 | 35 | cinnabar:3
+Словацькі Рудні гори | 19.0 | 48.6 | 60 | native_gold:1.5 native_silver:1.5 malachite:1.5 tetrahedrite opal:0.5
+Гемер і Спіш | 20.6 | 48.8 | 55 | malachite tetrahedrite limonite:1.5 opal
+Альпи Швейцарії | 8.4 | 46.4 | 60 | halite:0.5 limonite:0.5 amethyst
+Тюрингський ліс | 10.8 | 50.65 | 35 | hematite:1.5 malachite:0.7
+Верхній Пфальц, Амберг | 11.9 | 49.5 | 40 | limonite:2.5 hematite
+Фіхтель | 11.9 | 50.05 | 25 | cassiterite:1.5 native_gold:0.7
+Шпессарт | 9.4 | 50.0 | 35 | malachite native_silver:0.5
+Айфель | 6.7 | 50.4 | 35 | limonite:1.5 sphalerite kaolin
+Ідар-Оберштайн | 7.3 | 49.7 | 25 | amethyst:3 opal malachite:0.5
+Рейнські розсипи | 8.2 | 48.8 | 30 | native_gold:0.7
+Кольберг | 15.6 | 54.1 | 30 | halite:1.5
+Олькуш | 19.5 | 50.3 | 25 | native_silver:2 sphalerite:2
+Куявія, Іновроцлав | 18.3 | 52.8 | 35 | halite:2
+Злоти-Сток | 16.9 | 50.45 | 25 | native_gold:2
+Мазовія | 21.0 | 52.3 | 70 | limonite:1.2
+Їглава | 15.6 | 49.4 | 30 | native_silver:2
+Пршибрам | 14.0 | 49.7 | 25 | native_silver:1.5 sphalerite
+Єсеники | 17.3 | 50.1 | 35 | native_gold limonite hematite
+Острава | 18.2 | 49.8 | 25 | bituminous_coal:2
+Мостецький басейн | 13.7 | 50.5 | 25 | lignite:2
+Кашперські Гори | 13.5 | 49.15 | 25 | native_gold:1.5
+Рудабаня | 20.6 | 48.4 | 25 | limonite:2 malachite native_silver
+Мечек | 18.2 | 46.1 | 25 | bituminous_coal:1.5
+Матра | 19.9 | 47.9 | 25 | malachite lignite native_silver:0.7
+Токай | 21.3 | 48.35 | 20 | kaolin:2 opal
+Потисся | 20.3 | 46.5 | 60 | saltpeter:1.5
+Блайберг, Каринтія | 13.7 | 46.6 | 30 | sphalerite:2 native_gold:0.5
+Гюттенберг, Каринтія | 14.55 | 46.95 | 25 | limonite:2.5
+Вале | 7.6 | 46.2 | 35 | malachite garnierite:0.7 native_silver:0.7
+Агордо, Доломіти | 12.0 | 46.3 | 30 | malachite:1.5
+Аоста | 7.4 | 45.7 | 30 | magnetite:2 malachite
+Тренто | 11.2 | 46.1 | 25 | native_silver:1.5
+## Північ
+Фалун і Берґслаґен | 15.2 | 60.2 | 110 | malachite:2 magnetite:2 hematite:1.5 native_silver sphalerite
+Кіруна | 20.4 | 67.8 | 120 | magnetite:3 malachite
+Шеллефтео | 19.5 | 65.0 | 80 | native_gold native_silver malachite sphalerite
+Рьорус | 11.2 | 62.6 | 80 | malachite:2 sphalerite
+Конґсберг | 9.6 | 59.7 | 45 | native_silver:3
+Сконе | 13.3 | 55.9 | 40 | bituminous_coal:0.7 kaolin
+Оутокумпу | 29.0 | 62.7 | 90 | malachite:1.5 garnierite graphite
+Лапландія | 26.5 | 67.6 | 130 | native_gold amethyst
+Ісландія | -18.5 | 65.0 | 220 | sulfur:2 opal:0.4
+Шпіцберген | 15.6 | 78.2 | 120 | bituminous_coal:1.5
+Сала | 16.6 | 59.9 | 20 | native_silver:3
+Смоланд, Таберг | 14.2 | 57.6 | 60 | limonite:1.5 magnetite
+Даннемора | 17.9 | 60.2 | 20 | magnetite:2.5
+Отвідаберг | 16.0 | 58.1 | 25 | malachite:1.5
+Телемарк | 8.6 | 59.4 | 45 | malachite native_silver:0.6 native_gold:0.3
+Сульїтельма | 16.1 | 67.1 | 35 | malachite:2
+Рана | 14.5 | 66.3 | 35 | magnetite:2
+Фіскарс | 23.5 | 60.1 | 35 | magnetite malachite
+Борнгольм | 15.0 | 55.1 | 15 | kaolin:1.5 bituminous_coal:0.7
+Ютландія | 9.0 | 56.1 | 60 | limonite:1.5
+Лесьо | 11.0 | 57.3 | 20 | halite:1.5
+Фарери, Сувурой | -6.8 | 61.5 | 15 | lignite:1.2
+Західні фіорди Ісландії | -22.5 | 65.7 | 40 | lignite limonite
+## Італія
+Тоскана | 10.9 | 43.0 | 60 | cinnabar:1.5 borax:3 malachite native_silver
+Ельба | 10.3 | 42.8 | 25 | hematite:4 magnetite:2
+Сардинія | 8.7 | 39.5 | 80 | native_silver:1.5 sphalerite:2 malachite:0.7 kaolin:0.6
+Сицилія | 13.9 | 37.5 | 80 | sulfur:3 halite:1.5 gypsum:1.5
+Неаполь | 14.3 | 40.8 | 45 | sulfur:1.5
+Брешія й Бергамо | 10.2 | 45.9 | 50 | limonite:2 hematite sphalerite
+П'ємонт | 7.6 | 45.6 | 55 | native_gold magnetite malachite graphite:0.7
+Апулія | 16.5 | 41.2 | 60 | saltpeter:1.5 halite
+Калабрія, Сіла | 16.4 | 39.1 | 45 | halite limonite native_silver:0.7 graphite:0.7
+Тольфа | 12.0 | 42.1 | 25 | kaolin limonite
+Романья | 12.1 | 44.1 | 30 | sulfur:2
+Комаккьо | 12.2 | 44.65 | 25 | halite:1.5
+Апуанські Альпи | 10.2 | 44.0 | 25 | native_silver limonite
+Пелоританські гори | 15.3 | 38.0 | 25 | native_silver sphalerite:0.6
+## Балкани
+Боснія, Срібрениця | 18.6 | 44.1 | 75 | native_silver:2 hematite:1.5 halite cinnabar:0.4
+Ново-Брдо і Трепча | 21.1 | 42.8 | 60 | native_silver:2 native_gold sphalerite:1.5
+Бор і Майданпек | 22.0 | 44.2 | 60 | malachite:2 native_copper native_gold
+Родопи | 24.8 | 41.7 | 75 | native_silver sphalerite:1.5 native_gold
+Стара Планина й Панагюриште | 24.2 | 42.7 | 65 | malachite:1.5 native_gold:0.7 hematite
+Бургас і Странджа | 27.3 | 42.2 | 55 | malachite:1.5 native_copper:0.6 magnetite
+Перник | 23.0 | 42.6 | 35 | lignite:2
+Пангей і Халкідіка | 23.9 | 40.7 | 60 | native_gold:2 native_silver:1.5 magnetite
+Лавріон | 24.0 | 37.8 | 40 | native_silver:3 sphalerite malachite:0.6
+Евбея | 23.6 | 38.7 | 45 | limonite:1.5 garnierite:1.5 lignite
+Мілос | 24.4 | 36.7 | 35 | sulfur:2 gypsum kaolin
+Албанія | 20.1 | 41.4 | 60 | malachite:1.5 garnierite
+Банат | 21.8 | 45.1 | 50 | malachite magnetite bituminous_coal
+Апусень, Золотий чотирикутник | 23.0 | 46.2 | 50 | native_gold:3 native_silver:1.5 tetrahedrite
+Марамуреш, Бая-Маре | 23.8 | 47.7 | 50 | native_silver:1.5 native_gold tetrahedrite
+Прахова й Слатина | 25.8 | 45.3 | 60 | halite:2.5
+Копаоник | 20.8 | 43.3 | 30 | native_silver:1.5 hematite:1.5
+Рудник | 20.5 | 44.1 | 25 | native_silver:1.5 malachite
+Вареш | 18.3 | 44.15 | 25 | hematite:2.5
+Тузла | 18.7 | 44.55 | 25 | halite:2.5 lignite
+Кратово | 22.2 | 42.1 | 30 | native_silver:1.5 malachite native_gold:0.7
+Самоков | 23.5 | 42.3 | 25 | magnetite:2
+Нін і Паг | 15.2 | 44.3 | 25 | halite:1.2
+Фасос | 24.7 | 40.7 | 20 | native_gold:1.5 malachite hematite
+Сіфнос | 24.7 | 37.0 | 20 | native_silver:2 native_gold
+Наксос | 25.5 | 37.1 | 15 | ruby:0.4
+Лаконія | 22.8 | 36.7 | 30 | hematite:1.5
+Отріс | 22.7 | 39.1 | 30 | malachite
+Крит | 24.8 | 35.2 | 60 | limonite gypsum
+Добруджа, Алтин-Тепе | 28.5 | 44.7 | 35 | malachite:1.5
+Молдавська Бая | 25.9 | 47.5 | 30 | malachite native_silver:0.6
+Тиргу-Окна | 26.6 | 46.3 | 25 | halite:2.5
+Турда і Прайд | 24.5 | 46.5 | 35 | halite:2.5
+Гунедоара | 22.7 | 45.7 | 25 | limonite:2 magnetite:1.5
+Олтенія | 23.3 | 44.9 | 35 | lignite:1.5
+Кешан, Фракія | 26.8 | 40.9 | 35 | lignite:1.5
+## Україна й Східна Європа
+Донбас | 38.3 | 48.3 | 110 | bituminous_coal:3 cinnabar:0.8 graphite:0.5
+Бахмут і Слов'янськ | 37.8 | 48.8 | 35 | halite:3 gypsum
+Криворіжжя | 33.4 | 48.0 | 70 | hematite:3 magnetite:2
+Нікополь і Побужжя | 31.0 | 48.1 | 80 | graphite:2 garnierite native_gold:0.5
+Волинь | 28.4 | 50.6 | 60 | topaz:2 amethyst kaolin:1.5 limonite
+Полісся | 27.0 | 51.4 | 180 | limonite:1.5
+Прикарпаття | 24.0 | 49.0 | 60 | halite:2 sylvite:2 sulfur:2
+Солотвино | 23.9 | 48.0 | 25 | halite:3
+Поділля | 26.5 | 48.9 | 75 | gypsum:2 saltpeter
+Полтавщина | 34.0 | 49.6 | 100 | saltpeter:2 limonite:0.6
+Крим | 34.2 | 45.4 | 70 | halite:1.5
+Керч | 36.4 | 45.3 | 35 | limonite:3
+Курська аномалія | 37.0 | 51.3 | 110 | magnetite:2.5 hematite:1.5
+Тула | 37.8 | 54.0 | 80 | limonite:1.5 lignite:2
+Старая Руса | 31.4 | 58.0 | 60 | halite limonite
+Соликамськ | 56.8 | 59.5 | 70 | halite:3 sylvite:3
+Середній Урал | 60.0 | 57.6 | 170 | malachite:3 native_copper native_gold:1.5 magnetite:2 emerald amethyst garnierite
+Південний Урал | 59.5 | 54.6 | 170 | magnetite:2 limonite:1.5 malachite native_gold topaz ruby:0.4
+Кольський край | 33.5 | 67.8 | 130 | garnierite:2 magnetite amethyst
+Воркута | 64.0 | 67.5 | 130 | bituminous_coal:2
+Архангельськ | 41.0 | 65.0 | 90 | diamond:0.7 gypsum
+Астрахань, Баскунчак | 46.9 | 48.2 | 70 | halite:3 gypsum
+Естонські болота | 25.5 | 59.2 | 60 | limonite
+Аукштота | 25.0 | 55.3 | 70 | limonite:1.2
+Дзукія | 24.3 | 54.1 | 50 | limonite:1.3
+Случчина | 27.5 | 52.8 | 40 | sylvite:2 halite:2
+Мозир | 29.2 | 52.0 | 35 | halite:1.5
+Берегове, Закарпаття | 22.7 | 48.2 | 25 | native_gold:1.2 native_silver kaolin:1.5
+Рахів і Чивчини | 24.4 | 47.9 | 25 | hematite limonite
+Львівсько-Волинський басейн | 24.2 | 50.4 | 35 | bituminous_coal:1.5
+Олександрія | 32.8 | 48.7 | 45 | lignite:2
+Черкащина | 31.5 | 49.2 | 45 | kaolin:1.5 limonite
+Глухів | 33.9 | 51.7 | 35 | kaolin:2 limonite
+Чернігівське Подесення | 31.0 | 51.3 | 60 | limonite:1.3
+Ромни | 33.5 | 50.7 | 25 | halite
+Сиваш | 34.6 | 46.1 | 30 | halite:2.5
+Одеські лимани | 30.6 | 46.4 | 35 | halite:2
+Приазов'я | 37.3 | 47.3 | 40 | graphite:1.5 kaolin:1.5 magnetite topaz:0.3
+Тамань | 37.5 | 45.1 | 30 | limonite:1.5 halite
+Устюжна | 36.4 | 58.8 | 40 | limonite:1.5
+Серегово | 50.7 | 62.3 | 40 | halite:2
+Цильма | 52.0 | 66.0 | 45 | malachite:2 native_silver
+Сіль-Галицька | 42.3 | 59.1 | 35 | halite:2
+Липецьк | 39.6 | 52.6 | 45 | limonite:2
+Самарська Лука | 50.2 | 53.4 | 40 | sulfur:2 gypsum
+Казань | 49.5 | 55.6 | 60 | malachite gypsum
+Гжель | 38.4 | 55.6 | 30 | kaolin:2
+Олонець | 33.5 | 62.3 | 70 | limonite:1.5 malachite native_gold:0.3
+Біломорські солеварні | 36.0 | 64.0 | 50 | halite:1.2
+## Кавказ, Мала Азія, Кіпр
+Колхіда й Сванетія | 42.7 | 42.9 | 80 | native_gold:1.5 malachite magnetite
+Тифліс і Болнісі | 44.4 | 41.4 | 50 | malachite native_gold hematite
+Чіатура | 43.3 | 42.3 | 25 | bituminous_coal limonite
+Алаверді | 44.8 | 41.0 | 45 | malachite:2 native_silver:0.5
+Сюнік | 46.2 | 39.3 | 50 | malachite:1.5 native_gold:0.7
+Нахічевань | 45.4 | 39.2 | 25 | halite:2
+Осетія, Садон | 44.0 | 42.9 | 35 | native_silver sphalerite
+Дашкесан | 46.0 | 40.5 | 35 | magnetite:2.5
+Кюре й Кастамону | 33.7 | 41.8 | 60 | malachite:2 native_copper
+Зонгулдак | 31.8 | 41.4 | 45 | bituminous_coal:2
+Понт, Трабзон | 39.6 | 40.7 | 90 | malachite:1.5 native_silver:1.5 hematite sphalerite
+Ергані | 39.8 | 38.4 | 60 | malachite:3 native_copper:2 magnetite:0.6
+Тавр, Болкардаг | 34.7 | 37.5 | 60 | native_silver:1.5 cassiterite:0.4 hematite
+Лідія, Сарди | 28.0 | 38.5 | 55 | native_gold:2 cinnabar:0.7
+Троада й Баликесір | 27.4 | 39.8 | 60 | native_silver sphalerite magnetite native_gold:0.5
+Сусурлук і Кютах'я | 29.5 | 39.5 | 85 | borax:3 lignite:1.5 native_silver
+Чанкири й озеро Туз | 33.4 | 39.4 | 85 | halite:2.5 gypsum:1.5
+Кіпр | 32.9 | 35.0 | 60 | malachite:3 native_copper:1.5 sulfur:0.4 gypsum
+## Близький Схід, Персія
+Тімна й Фейнан | 35.2 | 30.3 | 65 | malachite:2.5
+Мертве море | 35.5 | 31.4 | 45 | halite:2.5 sylvite:1.5 sulfur:0.6 gypsum
+Аджлун | 35.8 | 32.3 | 35 | limonite:1.5
+Ліван | 35.8 | 34.0 | 45 | limonite:1.2 lignite:0.5
+Месопотамія | 43.5 | 33.5 | 170 | gypsum:1.5 halite saltpeter:0.6
+Мосул | 42.8 | 36.0 | 60 | sulfur:2.5 gypsum
+Махд ад-Дахаб | 41.5 | 23.0 | 170 | native_gold:1.5 native_silver:0.7 malachite
+Оман, Маган | 57.0 | 23.6 | 120 | malachite:2.5 garnierite:0.5
+Ємен | 44.4 | 15.5 | 120 | halite native_silver:0.6 limonite native_gold:0.4
+Ормуз | 56.0 | 27.2 | 80 | hematite:1.5 halite:2 sulfur
+Керман | 56.8 | 30.0 | 130 | malachite:2.5 bituminous_coal native_gold:0.3
+Анарак | 53.7 | 33.3 | 90 | native_copper:2 malachite native_silver garnierite:0.4
+Нішапур | 58.5 | 36.4 | 60 | malachite halite
+Такаб | 47.1 | 36.6 | 60 | native_gold sphalerite cinnabar:0.6
+Ельбурс | 52.5 | 36.0 | 90 | bituminous_coal:1.5 native_silver:0.5 sulfur:0.5
+Бафк | 55.6 | 31.8 | 60 | magnetite:2 hematite
+Бадахшан | 70.8 | 36.3 | 70 | lapis_lazuli:4 ruby
+Панджшер | 69.8 | 35.4 | 40 | native_silver:2.5 emerald:1.5
+Айнак | 69.3 | 34.3 | 50 | malachite:2
+Герат | 62.5 | 34.4 | 90 | cassiterite hematite
+## Середня Азія й Сибір
+Ферганa й Карамазар | 70.0 | 40.7 | 80 | native_silver:2 malachite sphalerite cinnabar
+Зеравшан | 67.5 | 39.5 | 70 | cassiterite:1.5 native_gold:1.5
+Кизилкум | 64.5 | 41.6 | 110 | native_gold:2
+Кугітанг | 66.6 | 37.8 | 60 | halite:2 sylvite:1.5 gypsum
+Каракум | 58.5 | 40.3 | 110 | sulfur:1.5 gypsum
+Джезказган | 67.5 | 47.8 | 120 | malachite:3 native_silver
+Караганда | 73.2 | 49.9 | 100 | bituminous_coal:2.5
+Екібастуз | 75.4 | 51.7 | 60 | bituminous_coal:2
+Рудний Алтай | 82.8 | 50.4 | 130 | native_silver:2 sphalerite:2 malachite:1.5 native_gold
+Калба | 82.0 | 49.0 | 60 | cassiterite:1.5
+Кузбас | 86.5 | 54.4 | 130 | bituminous_coal:3 magnetite
+Мінусинськ і Саяни | 91.0 | 53.5 | 120 | malachite:1.5 magnetite native_gold
+Єнісейський кряж | 93.5 | 59.5 | 150 | native_gold:2 graphite
+Норильськ | 88.2 | 69.3 | 120 | garnierite:3 malachite:2 bituminous_coal
+Якутія, Мирний | 114.0 | 62.5 | 170 | diamond:2
+Лена й Бодайбо | 114.5 | 58.5 | 150 | native_gold:2.5
+Забайкалля, Нерчинськ | 118.0 | 51.5 | 150 | native_silver:2 cassiterite amethyst topaz native_gold
+Колима | 150.0 | 62.5 | 300 | native_gold:2.5 cassiterite
+Янський край | 135.0 | 68.0 | 250 | cassiterite:2 native_silver:0.6
+Чукотка | 172.0 | 68.0 | 250 | cassiterite:1.5 native_gold cinnabar:0.6
+Сахалін | 142.7 | 49.5 | 120 | bituminous_coal:1.5
+Примор'я | 135.5 | 44.4 | 110 | cassiterite:1.5 sphalerite bituminous_coal
+Монголія, Ерденет | 104.0 | 48.9 | 130 | malachite:2 native_gold
+Гобі, Оюу-Толгой | 107.0 | 43.0 | 150 | malachite:1.5 native_gold bituminous_coal
+## Китай, Корея, Японія
+Шаньсі | 112.3 | 37.3 | 180 | bituminous_coal:3 hematite halite:0.7
+Хебей | 114.5 | 37.0 | 100 | magnetite:1.5 bituminous_coal
+Шаньдун | 120.5 | 37.2 | 90 | native_gold:2 graphite
+Ляонін | 123.3 | 41.2 | 120 | magnetite:2 bituminous_coal:1.5 borax:0.7
+Маньчжурія, Хейлунцзян | 130.5 | 46.5 | 180 | graphite:1.5 bituminous_coal native_gold
+Внутрішня Монголія | 110.0 | 41.0 | 130 | hematite:1.5 malachite:0.7 bituminous_coal
+Ганьсу, Байїньчан | 103.5 | 36.8 | 130 | malachite:1.5 garnierite native_gold:0.4
+Цайдам | 95.5 | 37.0 | 170 | halite:2.5 sylvite:2 borax:1.5
+Тибет | 88.0 | 31.0 | 300 | borax:2 native_gold malachite:0.7
+Синьцзян, Алтай | 89.0 | 47.0 | 130 | native_gold topaz malachite
+Турфан | 88.5 | 43.3 | 150 | bituminous_coal:1.5 saltpeter:1.5
+Хенань | 112.5 | 34.3 | 90 | native_silver bituminous_coal hematite native_gold
+Нижня Янцзи, Тунлюйшань | 115.5 | 30.0 | 130 | malachite:3 hematite:1.5
+Цзянсі | 117.0 | 28.8 | 110 | kaolin:4 malachite native_silver
+Південна Цзянсі й Хунань | 113.5 | 25.8 | 160 | cassiterite:2 bismuthinite:2 native_silver sphalerite
+Гуйчжоу | 108.7 | 27.6 | 130 | cinnabar:4 bituminous_coal
+Сичуань | 104.8 | 29.7 | 130 | halite:2.5 saltpeter gypsum
+Паньчжихуа | 101.8 | 26.8 | 80 | magnetite:1.5 garnierite:0.7
+Юньнань, Гецзю | 103.2 | 23.8 | 100 | cassiterite:3 malachite:1.5 native_silver
+Дунчуань | 103.0 | 26.2 | 60 | malachite:2.5 native_silver
+Гуансі | 107.8 | 24.6 | 90 | cassiterite:1.5 sphalerite
+Фуцзянь | 118.0 | 25.8 | 80 | hematite kaolin native_silver:0.7
+Тайвань | 121.6 | 24.9 | 60 | sulfur:1.5 native_gold bituminous_coal
+Північна Корея | 127.5 | 40.3 | 110 | native_gold:1.5 magnetite:1.5 graphite:1.5 native_silver
+Південна Корея | 128.0 | 36.9 | 90 | native_silver bituminous_coal:0.7 kaolin hematite:0.6
+Івамі, Чугоку | 132.6 | 35.0 | 70 | native_silver:3 magnetite malachite
+Садо | 138.4 | 38.0 | 35 | native_gold:2.5 native_silver:2
+Північний Хонсю | 140.6 | 39.8 | 100 | malachite:1.5 native_silver sulfur:1.5 magnetite native_gold:0.6
+Ашіо | 139.4 | 36.7 | 45 | malachite:2 sulfur
+Бессі, Сікоку | 133.3 | 33.8 | 50 | malachite:2.5
+Кюсю | 130.8 | 33.0 | 90 | bituminous_coal:1.5 sulfur kaolin:2 cassiterite:0.5 native_gold
+Хоккайдо | 142.0 | 43.2 | 100 | bituminous_coal:1.5 sulfur native_gold:0.6 cinnabar:0.5
+## Індія
+Хетрі, Раджастхан | 75.6 | 27.8 | 80 | malachite:2.5 
+Завар | 73.7 | 24.4 | 60 | sphalerite:4 native_silver:1.5
+Пенджаб, Соляний кряж | 72.8 | 32.6 | 70 | halite:3 gypsum
+Самбхар і Кач | 71.5 | 24.8 | 130 | halite:1.5 lignite gypsum
+Біхар | 85.6 | 26.0 | 110 | saltpeter:4
+Сінгбхум | 86.0 | 22.6 | 90 | malachite:1.5 hematite:2.5
+Джхарія й Ранігандж | 86.8 | 23.7 | 60 | bituminous_coal:2.5
+Орісса й Бастар | 82.5 | 20.0 | 170 | hematite:2.5 graphite cassiterite:0.5 garnierite:0.5
+Панна | 80.3 | 24.6 | 50 | diamond:1.5
+Голконда | 79.6 | 16.4 | 110 | diamond:4
+Колар | 78.2 | 13.0 | 60 | native_gold:3
+Хутті | 76.6 | 16.2 | 50 | native_gold:1.5
+Белларі й Гоа | 75.8 | 15.2 | 80 | hematite:2.5 magnetite
+Керала й Тамілнад | 77.5 | 9.8 | 100 | graphite:1.5 ruby:0.4 kaolin
+Кашмір | 76.5 | 33.5 | 60 | sapphire:2 bituminous_coal:0.5
+Цейлон | 80.6 | 7.0 | 110 | ruby:2 sapphire:3 graphite:3 topaz amethyst
+Пуга, Ладакх | 78.3 | 33.2 | 50 | borax:3 sulfur
+Ассам | 94.8 | 27.0 | 80 | bituminous_coal limonite
+Непал | 84.0 | 28.0 | 110 | malachite limonite
+## Південно-Східна Азія
+Моґок | 96.5 | 22.9 | 60 | ruby:4 sapphire:2 topaz
+Бодвін | 97.4 | 23.2 | 45 | native_silver:3 sphalerite:2
+Тенасерім і Пхукет | 98.6 | 11.5 | 230 | cassiterite:2
+Малайський півострів | 101.8 | 4.0 | 170 | cassiterite:4 native_gold:0.7 hematite:0.7
+Банка й Белітунг | 106.8 | -2.3 | 100 | cassiterite:4 kaolin
+Чантхабурі й Пайлін | 102.4 | 12.8 | 50 | ruby:2 sapphire:2
+Північний Лаос | 104.5 | 17.8 | 90 | malachite:1.5 cassiterite sylvite
+Тонкін | 106.0 | 21.8 | 110 | bituminous_coal:2 cassiterite sphalerite ruby:0.3
+Північний Борнео й Саравак | 110.2 | 1.3 | 90 | native_gold:1.5 cinnabar:0.6 bituminous_coal
+Південний Борнео | 115.3 | -3.3 | 100 | diamond:1.5 native_gold bituminous_coal:1.5
+Суматра | 101.5 | -2.0 | 200 | native_gold:1.5 bituminous_coal native_silver:0.7
+Ява | 110.0 | -7.5 | 220 | sulfur:2.5 opal:0.5 native_gold:0.4
+Сулавесі | 121.5 | -2.6 | 130 | garnierite:3 native_gold hematite
+Лусон | 120.8 | 16.4 | 110 | native_gold:2 malachite:2 
+Мінданао | 125.8 | 8.6 | 110 | native_gold:1.5 garnierite malachite
+## Австралія й Океанія
+Нова Гвінея, Грасберг | 137.5 | -4.0 | 130 | native_gold:2 malachite:2
+Папуа, Моробе | 146.7 | -7.3 | 130 | native_gold:2 malachite
+Нова Каледонія | 165.5 | -21.3 | 130 | garnierite:4 hematite
+Пілбара | 118.8 | -22.6 | 230 | hematite:4 native_gold:0.4
+Калгурлі | 121.3 | -30.5 | 220 | native_gold:3 garnierite:2
+Кімберлі | 128.2 | -17.0 | 110 | diamond:2 
+Маунт-Айза | 139.5 | -20.8 | 110 | malachite:2 sphalerite:2 native_silver
+Брокен-Гілл | 141.4 | -31.9 | 80 | sphalerite:3 native_silver:3
+Вікторія | 144.0 | -37.0 | 110 | native_gold:3 
+Гіпсленд | 146.6 | -38.2 | 45 | lignite:3
+Новий Південний Уельс | 150.8 | -32.8 | 130 | bituminous_coal:2.5 native_gold:0.7
+Лайтнінг-Рідж | 147.9 | -29.4 | 80 | opal:3
+Кубер-Педі | 134.8 | -29.0 | 110 | opal:4
+Південна Австралія | 137.8 | -33.0 | 130 | malachite:2 hematite
+Квінсленд, Герберт | 145.2 | -17.7 | 110 | cassiterite:1.5 native_gold sapphire:0.5
+Анакі | 147.7 | -23.2 | 80 | sapphire:2 bituminous_coal:2
+Тасманія | 145.5 | -41.6 | 80 | cassiterite:2 malachite sphalerite
+Нова Зеландія, Отаго | 169.5 | -45.0 | 110 | native_gold:2 lignite
+Нова Зеландія, Північний острів | 176.0 | -38.3 | 120 | sulfur:1.5 native_gold magnetite
+## Північна Африка
+Рифські гори | -3.8 | 35.0 | 90 | hematite:1.5 native_silver:0.4
+Середній і Високий Атлас | -6.0 | 32.0 | 150 | malachite sphalerite native_silver:1.5 halite
+Антиатлас | -7.5 | 30.2 | 130 | malachite:2 native_silver:2 native_gold:0.4
+Північний Алжир | 6.0 | 36.3 | 170 | hematite:1.5 sphalerite cinnabar:0.5 halite
+Туніс | 9.2 | 36.3 | 90 | sphalerite hematite halite
+Тегазза й Тауденні | -4.5 | 23.2 | 170 | halite:4
+Білма | 13.0 | 18.8 | 120 | halite:3
+Аїр | 8.6 | 18.0 | 110 | cassiterite malachite
+Лівія | 18.5 | 28.5 | 200 | halite gypsum sulfur:0.5
+Синай | 33.4 | 29.0 | 60 | malachite:2 
+Східна пустеля Єгипту | 33.8 | 25.6 | 150 | native_gold:2.5 emerald:1.5 malachite:0.7 cassiterite:0.3
+Ваді-Натрун і Дельта | 30.4 | 30.4 | 70 | halite saltpeter gypsum
+Нубія | 33.0 | 20.8 | 230 | native_gold:3 
+Мерое | 33.8 | 17.0 | 90 | limonite:2.5
+## Африка на південь від Сахари
+Бамбук і Буре | -11.0 | 12.5 | 200 | native_gold:4 limonite
+Ашанті | -1.8 | 6.2 | 130 | native_gold:4 diamond:0.4
+Сахель, Дженне | -3.0 | 13.5 | 220 | limonite native_gold:0.5
+Сьєрра-Леоне й Ліберія | -10.5 | 7.8 | 150 | diamond:1.5 hematite:2
+Нок, плато Джос | 8.9 | 9.8 | 120 | cassiterite:3 limonite topaz
+Йоруба | 4.6 | 8.0 | 130 | limonite:1.5 native_gold:0.4
+Енугу | 7.5 | 6.5 | 55 | bituminous_coal lignite
+Камерун і Габон | 12.5 | 1.0 | 260 | limonite:1.5 native_gold:0.7 diamond:0.3
+Центральна Африка | 20.0 | 6.0 | 230 | diamond limonite native_gold:0.5
+Конго, Касаї | 22.0 | -6.0 | 170 | diamond:2.5 limonite
+Катанга, мідний пояс | 27.3 | -11.8 | 220 | malachite:4 native_copper sphalerite
+Ківу й Руанда | 28.8 | -2.2 | 150 | cassiterite:2 native_gold
+Ефіопія | 38.0 | 10.0 | 230 | native_gold limonite opal:1.5
+Данакіль | 40.4 | 14.0 | 90 | halite:4 sylvite:2 sulfur:2
+Вікторія, Гейта | 33.5 | -3.2 | 170 | native_gold:2 diamond:0.7 limonite
+Кенія, Магаді | 36.4 | -1.5 | 130 | halite:1.5 ruby:0.6
+Узамбара й Мерелані | 37.6 | -4.0 | 110 | ruby sapphire graphite:1.5
+Мозамбік, Монтепуеш | 39.0 | -13.0 | 150 | ruby:2 graphite:2 
+Зімбабве | 30.2 | -18.8 | 200 | native_gold:3 garnierite limonite
+Хванге | 26.6 | -18.4 | 70 | bituminous_coal:2 cassiterite:0.6
+Вітватерсранд | 27.6 | -26.4 | 130 | native_gold:4 bituminous_coal:1.5
+Бушвельд | 28.8 | -24.7 | 130 | garnierite:2 cassiterite magnetite:2
+Кімберлі, Капський край | 24.7 | -28.7 | 110 | diamond:4
+Ботсвана | 25.0 | -21.6 | 150 | diamond:2.5 malachite garnierite
+Намакваленд | 18.0 | -29.3 | 130 | malachite:2 diamond
+Намібія, Цумеб | 17.0 | -19.8 | 130 | malachite:2 sphalerite native_silver
+Ангола | 15.0 | -13.0 | 230 | hematite:1.5 malachite diamond:0.5
+Мадагаскар | 46.8 | -20.5 | 350 | graphite:2 ruby sapphire:2 garnierite emerald:0.6 amethyst
+## Північна Америка
+Верхнє озеро, Ківіно | -88.6 | 47.3 | 110 | native_copper:4 
+Месабі | -92.4 | 47.4 | 110 | hematite:4 magnetite
+Садбері | -81.0 | 46.6 | 80 | garnierite:4 malachite
+Абітібі | -79.5 | 48.4 | 170 | native_gold:3 malachite sphalerite
+Кобальт | -79.7 | 47.4 | 35 | native_silver:4 bismuthinite
+Лабрадор | -66.8 | 53.8 | 200 | hematite:3 garnierite
+Нова Шотландія | -61.8 | 45.8 | 130 | bituminous_coal:2 gypsum:2 halite native_gold:0.5
+Нью-Брансвік | -66.2 | 47.3 | 70 | sphalerite:2 native_silver
+Онтаріо, Гудзон | -81.7 | 43.5 | 60 | halite:3 gypsum
+Саскачеван | -106.0 | 51.8 | 220 | sylvite:4 halite lignite
+Скелясті гори, Альберта | -114.5 | 50.8 | 170 | bituminous_coal:2.5
+Британська Колумбія | -121.5 | 53.0 | 230 | native_gold:2 malachite:1.5 native_silver
+Юкон, Клондайк | -139.0 | 64.0 | 170 | native_gold:4 native_silver
+Аляска, Фербенкс | -148.0 | 64.8 | 170 | native_gold:2.5 cassiterite:0.4
+Коппер-Рівер | -143.0 | 61.6 | 90 | native_copper:3 malachite:2
+Копперміне, Арктика | -115.5 | 67.4 | 130 | native_copper:3
+Дейвік | -110.5 | 64.6 | 130 | diamond:3
+Гренландія | -48.0 | 61.2 | 170 | cryolite:4 ruby:0.6 hematite:0.6
+Пенсильванія й Аппалачі | -79.5 | 40.0 | 200 | bituminous_coal:3 limonite:1.5
+Західна Вірджинія й Кентуккі | -82.0 | 37.8 | 180 | bituminous_coal:3 saltpeter:1.5 halite
+Алабама | -86.8 | 33.6 | 90 | hematite:2 bituminous_coal:1.5 graphite:0.6
+Каролінський пояс | -81.5 | 35.4 | 130 | native_gold:2 kaolin:2 emerald:0.7 ruby:0.4 cassiterite:0.3
+Нью-Джерсі | -74.6 | 41.0 | 45 | sphalerite:3 magnetite:2
+Адірондак | -74.3 | 44.2 | 70 | magnetite:2 graphite:1.5
+Нью-Йорк, Сіракузи | -76.4 | 42.9 | 60 | halite:3 gypsum
+Нова Англія | -71.5 | 43.9 | 110 | malachite topaz:0.5 limonite
+Міссурі | -90.8 | 37.6 | 90 | hematite:1.5 sphalerite:2
+Іллінойс | -88.7 | 39.0 | 150 | bituminous_coal:2 sphalerite:0.6
+Канзас | -98.0 | 38.0 | 130 | halite:2.5 gypsum:1.5
+Луїзіана й Техас, узбережжя | -93.5 | 30.0 | 170 | sulfur:2.5 halite:2.5
+Блек-Гіллс | -103.7 | 44.1 | 70 | native_gold:3 cassiterite
+Дакота, лігніт | -102.5 | 47.3 | 170 | lignite:3
+Вайомінг | -107.0 | 43.2 | 170 | bituminous_coal:2 
+Б'ютт, Монтана | -112.5 | 46.1 | 110 | malachite:3 native_silver:1.5 native_gold sapphire
+Кер-д'Ален | -116.0 | 47.5 | 70 | native_silver:3 sphalerite:2 tetrahedrite:2
+Колорадо | -106.3 | 39.0 | 130 | native_gold:2 native_silver:2 sphalerite
+Нью-Мексико | -106.2 | 34.6 | 130 | malachite native_silver:0.7 gypsum:1.5 native_gold:0.4
+Карлсбад | -103.9 | 32.3 | 60 | sylvite:3 halite:2
+Аризона | -110.8 | 32.8 | 170 | malachite:4 native_silver native_copper
+Юта, Бінгем | -112.2 | 40.4 | 90 | malachite:3 native_silver halite:2
+Невада, Комсток | -118.5 | 39.3 | 150 | native_silver:3 native_gold:1.5 opal:0.7 cinnabar:0.5
+Долина Смерті | -117.0 | 36.0 | 110 | borax:4 halite
+Каліфорнія, Мазер-Лоуд | -120.6 | 38.6 | 130 | native_gold:4
+Нью-Альмаден | -121.9 | 37.4 | 60 | cinnabar:3 borax:0.5
+Орегон | -122.8 | 43.0 | 110 | native_gold garnierite opal:0.7
+## Мексика, Центральна Америка, Кариби
+Сакатекас і Гуанахуато | -102.0 | 22.2 | 170 | native_silver:5 cinnabar:0.7 native_gold:0.6
+Дуранго | -104.7 | 24.0 | 110 | hematite:2 cassiterite native_silver:1.5
+Чіуауа й Сонора | -108.5 | 28.5 | 200 | native_silver:3 malachite:1.5 native_gold
+Коауїла | -101.4 | 27.8 | 90 | bituminous_coal:1.5
+Мічоакан | -102.0 | 18.8 | 90 | malachite:2 hematite
+Ґерреро, Таско | -99.6 | 18.2 | 90 | native_silver:2 native_gold cassiterite:0.4
+Керетаро | -100.0 | 20.8 | 50 | opal:3 cinnabar:0.7
+Оахака | -96.8 | 16.8 | 80 | native_gold native_silver:0.6
+Юкатан | -89.0 | 21.0 | 130 | halite:2 gypsum
+Гондурас | -87.0 | 14.3 | 110 | native_silver:2 opal
+Нікарагуа й Коста-Рика | -84.8 | 11.8 | 130 | native_gold:1.5 sulfur
+Верагуас | -81.2 | 8.4 | 80 | native_gold:2 malachite:2
+Куба, схід | -75.7 | 20.3 | 110 | malachite:2 garnierite:2 hematite
+Гаїті | -70.8 | 19.0 | 90 | native_gold:2 garnierite
+Малі Антили | -61.5 | 15.5 | 130 | sulfur:2
+## Південна Америка
+Мусо й Чивор | -74.0 | 5.4 | 60 | emerald:5 halite
+Антіокія | -75.5 | 7.0 | 110 | native_gold:3
+Чоко й Попаян | -76.8 | 3.5 | 130 | native_gold:2 
+Венесуела, Гуаяна | -62.5 | 7.0 | 170 | hematite:3 native_gold:1.5 diamond:0.7
+Ґуіани | -56.0 | 4.0 | 230 | native_gold:2 kaolin
+Еквадор | -79.3 | -3.2 | 90 | native_gold:2 native_silver:0.5
+Кахамарка | -78.4 | -7.0 | 100 | native_gold:2 malachite:1.5 native_silver
+Серро-де-Паско | -76.2 | -10.6 | 110 | native_silver:3 sphalerite:2 tetrahedrite:2 bismuthinite
+Уанкавеліка | -75.0 | -12.8 | 50 | cinnabar:4 native_silver
+Куско й Арекіпа | -72.0 | -14.8 | 130 | malachite:2 native_gold native_silver
+Потосі й Оруро | -66.4 | -18.9 | 150 | native_silver:5 cassiterite:4 bismuthinite:2 sphalerite
+Уюні | -67.6 | -20.4 | 80 | halite:4 borax:2
+Чукікамата | -69.0 | -22.6 | 130 | malachite:4 sulfur saltpeter:2
+Атакама, Тарапака | -69.8 | -20.6 | 130 | saltpeter:5 borax halite
+Коп'япо | -70.2 | -27.5 | 110 | malachite:2 native_silver:2 native_gold hematite
+Центральне Чилі | -70.5 | -33.5 | 110 | malachite:3 native_gold:0.6
+Лота, Консепсьйон | -73.1 | -37.2 | 50 | bituminous_coal:2
+Північний захід Аргентини | -66.5 | -25.5 | 170 | malachite native_silver borax:2 cassiterite:0.5
+Патагонія | -69.5 | -48.0 | 230 | native_silver native_gold kaolin lignite
+Мінас-Жерайс | -43.7 | -19.8 | 170 | native_gold:4 hematite:4 topaz:4 diamond:2 emerald
+Баїя | -41.4 | -12.8 | 130 | diamond:2.5 emerald amethyst:1.5
+Гояс | -49.0 | -15.0 | 130 | native_gold:1.5 garnierite:1.5 emerald
+Карахас | -50.2 | -6.2 | 130 | hematite:4 malachite:1.5 native_gold
+Рондонія | -63.0 | -9.8 | 130 | cassiterite:2.5
+Ріу-Ґранді-ду-Сул | -53.2 | -27.8 | 110 | amethyst:4 
+Уругвай | -56.6 | -31.0 | 90 | amethyst:3 
+Санта-Катарина | -49.5 | -28.5 | 60 | bituminous_coal:2 kaolin

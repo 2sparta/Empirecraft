@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Xaero-style options panel for the minimap, radar, waypoints and map features. */
+/** Xaero-style options panel for the minimap, place of death and map features. */
 public final class AtlasOptionsScreen extends Screen {
     private static final int ROW = 20;
     private final Screen parent;
@@ -45,11 +45,6 @@ public final class AtlasOptionsScreen extends Screen {
         }, () -> {
             config.minimapCorner = Math.floorMod(config.minimapCorner + 1, 4);
         }));
-        options.add(new Option("atlas.opt.waypoints_minimap", () -> config.showWaypoints, () -> config.showWaypoints = !config.showWaypoints, "", null, null));
-        options.add(new Option("atlas.opt.edge_waypoints", () -> config.minimapEdgeWaypoints, () -> config.minimapEdgeWaypoints = !config.minimapEdgeWaypoints, "", null, null));
-        options.add(new Option("atlas.opt.radar_hostiles", () -> config.radarHostiles, () -> config.radarHostiles = !config.radarHostiles, "", null, null));
-        options.add(new Option("atlas.opt.radar_players", () -> config.radarPlayers, () -> config.radarPlayers = !config.radarPlayers, "", null, null));
-        options.add(new Option("atlas.opt.radar_animals", () -> config.radarAnimals, () -> config.radarAnimals = !config.radarAnimals, "", null, null));
         options.add(new Option("atlas.opt.death_waypoint", () -> config.deathWaypoint, () -> config.deathWaypoint = !config.deathWaypoint, "", null, null));
         options.add(new Option("atlas.opt.map_grid", () -> config.mapGrid, () -> config.mapGrid = !config.mapGrid, "", null, null));
         options.add(new Option("atlas.opt.side_panel", () -> config.mapSidePanel, () -> config.mapSidePanel = !config.mapSidePanel, "", null, null));
