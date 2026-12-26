@@ -7,17 +7,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.WaterAnimal;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.npc.AbstractVillager;
-import net.minecraft.world.entity.player.Player;
 import ua.empirecraft.atlas.realm.Realm;
 import ua.empirecraft.atlas.realm.client.HereLayer;
 
-/** Xaero-style minimap: round/square bezel, heading-up or north-up, radar dots, waypoint markers, coords/biome/time info. */
+/** Xaero-style minimap: round/square bezel, heading-up or north-up, the place of death, coords/biome/time info. */
 public final class MinimapLayer implements LayeredDraw.Layer {
     private static final int MARGIN = 6;
 
@@ -73,45 +66,40 @@ public final class MinimapLayer implements LayeredDraw.Layer {
         graphics.disableScissor();
         graphics.pose().popPose();
 
-        if (config.radarHostiles || config.radarPlayers || config.radarAnimals) {
-            drawRadar(graphics, client, player, config, px, pz, ppb, midX, midY, size, round, angle);
-        }
-
         double half = size / 2.0;
-        if (config.showWaypoints) {
-            for (Waypoint waypoint : WaypointStore.all(dimension)) {
-                if (!waypoint.visible) {
-                    continue;
+        // the minimap marks nothing but the place of death; own points live on the big map
+        for (Waypoint waypoint : WaypointStore.all(dimension)) {
+            if (!waypoint.death || !waypoint.visible) {
+                continue;
+            }
+            double ox = (waypoint.x + 0.5 - px) * ppb;
+            double oz = (waypoint.z + 0.5 - pz) * ppb;
+            double rx = ox * Math.cos(angle) - oz * Math.sin(angle);
+            double ry = ox * Math.sin(angle) + oz * Math.cos(angle);
+            boolean insideMap = round ? rx * rx + ry * ry <= (half - 4) * (half - 4) : Math.abs(rx) <= half - 4 && Math.abs(ry) <= half - 4;
+            if (insideMap) {
+                double sx = midX + rx;
+                double sy = midY + ry;
+                MapTheme.diamond(graphics, sx, sy, 4, waypoint.color, true);
+                String name = MapTheme.trim(client.font, "☠ " + waypoint.name, 70);
+                boolean labelLeft = sx > midX + 10;
+                int tx = labelLeft ? (int) Math.round(sx - 8 - client.font.width(name)) : (int) Math.round(sx + 8);
+                int ty = (int) Math.round(sy - 10);
+                int maxX = labelLeft ? (int) Math.round(sx - 8) : Math.min((int) midX + size / 2 - 4, tx + client.font.width(name));
+                if ((labelLeft && tx >= left + 2) || (!labelLeft && maxX <= right - 2)) {
+                    graphics.drawString(client.font, name, tx, ty, waypoint.color, true);
+                    double distance = Math.sqrt((waypoint.x + 0.5 - px) * (waypoint.x + 0.5 - px) + (waypoint.z + 0.5 - pz) * (waypoint.z + 0.5 - pz));
+                    String dist = MapTheme.distance(distance);
+                    int dx = labelLeft ? (int) Math.round(sx - 8 - client.font.width(dist)) : (int) Math.round(sx + 8);
+                    graphics.drawString(client.font, dist, dx, ty + 10, MapTheme.TEXT, true);
                 }
-                double ox = (waypoint.x + 0.5 - px) * ppb;
-                double oz = (waypoint.z + 0.5 - pz) * ppb;
-                double rx = ox * Math.cos(angle) - oz * Math.sin(angle);
-                double ry = ox * Math.sin(angle) + oz * Math.cos(angle);
-                boolean insideMap = round ? rx * rx + ry * ry <= (half - 4) * (half - 4) : Math.abs(rx) <= half - 4 && Math.abs(ry) <= half - 4;
-                if (insideMap) {
-                    double sx = midX + rx;
-                    double sy = midY + ry;
-                    MapTheme.diamond(graphics, sx, sy, 4, waypoint.color, true);
-                    String name = MapTheme.trim(client.font, waypoint.death ? "☠ " + waypoint.name : waypoint.name, 70);
-                    boolean labelLeft = sx > midX + 10;
-                    int tx = labelLeft ? (int) Math.round(sx - 8 - client.font.width(name)) : (int) Math.round(sx + 8);
-                    int ty = (int) Math.round(sy - 10);
-                    int maxX = labelLeft ? (int) Math.round(sx - 8) : Math.min((int) midX + size / 2 - 4, tx + client.font.width(name));
-                    if ((labelLeft && tx >= left + 2) || (!labelLeft && maxX <= right - 2)) {
-                        graphics.drawString(client.font, name, tx, ty, waypoint.color, true);
-                        double distance = Math.sqrt((waypoint.x + 0.5 - px) * (waypoint.x + 0.5 - px) + (waypoint.z + 0.5 - pz) * (waypoint.z + 0.5 - pz));
-                        String dist = MapTheme.distance(distance);
-                        int dx = labelLeft ? (int) Math.round(sx - 8 - client.font.width(dist)) : (int) Math.round(sx + 8);
-                        graphics.drawString(client.font, dist, dx, ty + 10, MapTheme.TEXT, true);
-                    }
-                } else if (config.minimapEdgeWaypoints) {
-                    double length = Math.sqrt(rx * rx + ry * ry);
-                    if (length > 0.0001) {
-                        double scale = round ? (half - 6) / length : (half - 6) / Math.max(Math.abs(rx), Math.abs(ry));
-                        double ex = midX + rx * scale;
-                        double ey = midY + ry * scale;
-                        MapTheme.diamond(graphics, ex, ey, 3, waypoint.color, true);
-                    }
+            } else {
+                double length = Math.sqrt(rx * rx + ry * ry);
+                if (length > 0.0001) {
+                    double scale = round ? (half - 6) / length : (half - 6) / Math.max(Math.abs(rx), Math.abs(ry));
+                    double ex = midX + rx * scale;
+                    double ey = midY + ry * scale;
+                    MapTheme.diamond(graphics, ex, ey, 3, waypoint.color, true);
                 }
             }
         }
@@ -135,49 +123,6 @@ public final class MinimapLayer implements LayeredDraw.Layer {
             if (here != null) graphics.drawCenteredString(client.font, MapTheme.trim(client.font, here.name().replace('_', ' '), size + 40), (int) Math.round(midX),
                     topCorner ? baseY + 30 : baseY - 10, MapTheme.ACCENT);
         }
-    }
-
-    private void drawRadar(GuiGraphics graphics, Minecraft client, LocalPlayer player, AtlasConfig config, double px, double pz, double ppb, double midX, double midY, int size, boolean round, double angle) {
-        double half = size / 2.0 - 3;
-        for (Entity entity : client.level.entitiesForRendering()) {
-            if (entity == player || entity.isInvisible()) {
-                continue;
-            }
-            int color = radarColor(entity, config);
-            if (color == 0) {
-                continue;
-            }
-            double ox = (entity.getX() - px) * ppb;
-            double oz = (entity.getZ() - pz) * ppb;
-            double rx = ox * Math.cos(angle) - oz * Math.sin(angle);
-            double ry = ox * Math.sin(angle) + oz * Math.cos(angle);
-            if (round ? rx * rx + ry * ry > half * half : Math.abs(rx) > half || Math.abs(ry) > half) {
-                continue;
-            }
-            int sx = (int) Math.round(midX + rx);
-            int sy = (int) Math.round(midY + ry);
-            graphics.fill(sx - 2, sy - 2, sx + 2, sy + 2, 0xFF000000);
-            graphics.fill(sx - 1, sy - 1, sx + 1, sy + 1, color);
-        }
-    }
-
-    private static int radarColor(Entity entity, AtlasConfig config) {
-        if (entity instanceof Player) {
-            return config.radarPlayers ? 0xFFFFFFFF : 0;
-        }
-        if (entity instanceof Enemy) {
-            return config.radarHostiles ? 0xFFFF4A4A : 0;
-        }
-        if (entity instanceof AbstractVillager) {
-            return config.radarAnimals ? 0xFFFFD24D : 0;
-        }
-        if (entity instanceof Animal || entity instanceof WaterAnimal || entity instanceof net.minecraft.world.entity.ambient.AmbientCreature) {
-            return config.radarAnimals ? 0xFF55DD55 : 0;
-        }
-        if (entity instanceof LivingEntity) {
-            return config.radarAnimals ? 0xFFBBBBBB : 0;
-        }
-        return 0;
     }
 
     private void drawFrame(GuiGraphics graphics, int left, int top, int right, int bottom, boolean round) {

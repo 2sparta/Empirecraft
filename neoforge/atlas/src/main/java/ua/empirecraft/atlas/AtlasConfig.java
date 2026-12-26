@@ -21,11 +21,6 @@ public final class AtlasConfig {
     public boolean minimapRotate = true;
     public boolean minimapCompass = true;
     public boolean minimapInfo = true;
-    public boolean showWaypoints = true;
-    public boolean minimapEdgeWaypoints = true;
-    public boolean radarHostiles = true;
-    public boolean radarPlayers = true;
-    public boolean radarAnimals = true;
     /** Pixels for a block on the world map. */
     public double worldZoom = 0.9;
     public boolean deathWaypoint = true;
@@ -76,11 +71,6 @@ public final class AtlasConfig {
         minimapRotate = other.minimapRotate;
         minimapCompass = other.minimapCompass;
         minimapInfo = other.minimapInfo;
-        showWaypoints = other.showWaypoints;
-        minimapEdgeWaypoints = other.minimapEdgeWaypoints;
-        radarHostiles = other.radarHostiles;
-        radarPlayers = other.radarPlayers;
-        radarAnimals = other.radarAnimals;
         worldZoom = Math.max(MapScreen.MIN_ZOOM, Math.min(MapScreen.MAX_ZOOM, other.worldZoom));
         deathWaypoint = other.deathWaypoint;
         mapGrid = other.mapGrid;
