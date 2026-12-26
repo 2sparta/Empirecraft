@@ -56,6 +56,9 @@ final class Sheet {
         g.pose().pushPose();
         g.pose().translate(left, top, 0);
         g.pose().scale(scale, scale, 1);
+        // without blending the soft edge of the paper shows as bright solid dots
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
         g.blit(texture, -MARGIN, -MARGIN, 0, 0, w + 2 * MARGIN, h + 2 * MARGIN, w + 2 * MARGIN, h + 2 * MARGIN);
     }
 
