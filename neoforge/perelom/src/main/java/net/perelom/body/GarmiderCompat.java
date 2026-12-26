@@ -158,7 +158,7 @@ public final class GarmiderCompat {
                      }
                   }
 
-                  if (var9.isBleeding()) {
+                  if (!varTreatedPart && var9.isBleeding()) {
                      var12 = Math.max(var12, 2);
                      if (!var5) {
                         var5 = true;
@@ -167,6 +167,12 @@ public final class GarmiderCompat {
                   }
 
                   if (var12 > var4[var8]) var4[var8] = var12;
+               }
+            }
+
+            for (int varTreatedIdx = 0; varTreatedIdx < 7; varTreatedIdx++) {
+               if (varTreated[varTreatedIdx]) {
+                  var4[varTreatedIdx] = 0;
                }
             }
 
