@@ -603,7 +603,7 @@ impl App {
         if self.extras.is_empty() {
             let c = list.center();
             p.text(c - vec2(0.0, 16.0), Align2::CENTER_CENTER, "Тут поки порожньо", bold(20.0), CREAM);
-            p.text(c + vec2(0.0, 12.0), Align2::CENTER_CENTER, "Для гри на сервері більше нічого не потрібно, крім того, що праворуч", body(16.0), MUTED);
+            p.text(c + vec2(0.0, 12.0), Align2::CENTER_CENTER, "Для гри на сервері більше нічого не потрібно", body(16.0), MUTED);
         }
         let row = 58.0;
         let hidden = (self.extras.len() as f32 * row - list.height()).max(0.0);

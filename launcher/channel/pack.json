@@ -9,15 +9,7 @@
     {"file": "sodium-neoforge-0.8.13+mc1.21.1.jar", "sha1": "1757289be21ed18db5b0d90703fa3db1b2de5693"},
     {"file": "ismah-6.1.1-neoforge+1.21.1.jar", "sha1": "d6cee42e37fe8a119f243586ad549283b731c1e5"}
   ],
-  "manual": [
-    {
-      "id": "garmider",
-      "name": "Garmider",
-      "jar": "garmider-neoforge-",
-      "needed_by": ["garmider-throwing-"],
-      "note": "Бойовий мод. Автор просить не роздавати його, тому лаунчер сам його не завантажує. Візьміть файл у автора або в адміністрації й додайте сюди."
-    }
-  ],
+  "manual": [],
   "config_skip": [
     "*.bak", "*.disabled", "xshield*", "resourceful-config-web.json", "*discord*", "AdvancedBackups*", "advancedbackups*",
     "chunky/*", "modlog*", "voicechat/*", "spark/*", "quickskin-*", "krypton*", "ultrafastpregen*", "fml.toml", "jei/*",

@@ -182,7 +182,7 @@ mod tests {
         let raw = include_bytes!("../../../channel/neoforge.json");
         let channel = Channel::parse(raw).unwrap();
         assert!(channel.files.iter().filter(|f| f.path.starts_with("mods/")).count() > 150);
-        assert!(!channel.files.iter().any(|f| f.path.contains("garmider-neoforge")), "Garmider роздавати не можна");
+        assert!(channel.files.iter().any(|f| f.path.contains("garmider-neoforge")), "без Garmider не працює garmider-throwing");
         assert!(!String::from_utf8_lossy(raw).contains("resourceful-config-web"));
     }
 
